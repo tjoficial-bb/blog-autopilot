@@ -41,9 +41,12 @@ def cmd_check(blogs) -> None:
         try:
             from autopilot.wordpress import WordPress
             wp = WordPress(blog)
-            r = wp.session.get(f"{wp.base}/users/me", timeout=30)
-            r.raise_for_status()
-            print(f"✔ WordPress {key}: logado como {r.json().get('name')}")
+            r = wp.session.get(f"{wp.base}/users/me", params={"context": "edit"}, timeout=30)
+            if not r.ok:
+                print(f"✘ WordPress {key}: HTTP {r.status_code} {r.text[:300]}")
+                continue
+            me = r.json()
+            print(f"✔ WordPress {key}: logado como {me.get('name')} (funcao: {me.get('roles')})")
         except Exception as e:  # noqa: BLE001
             print(f"✘ WordPress {key}:", e)
 

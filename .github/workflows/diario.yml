@@ -36,10 +36,10 @@ jobs:
       NEURONWRITER_API_KEY: ${{ secrets.NEURONWRITER_API_KEY }}
       PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
       PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
-      WP_PASS_BRASMED: ${{ secrets.WP_PASS_BRASMED }}
-      WP_PASS_FR: ${{ secrets.WP_PASS_FR }}
+      WP_PASS_BRASMED: ${{ secrets.WP_PASS_BRASMED || secrets.BRASMED_DE }}
+      WP_PASS_FR: ${{ secrets.WP_PASS_FR || secrets.BRASMED_FR }}
       WP_PASS_EN: ${{ secrets.WP_PASS_EN || secrets.MYWEBSITEOFFICIAL_US }}
-      WP_PASS_MX: ${{ secrets.WP_PASS_MX }}
+      WP_PASS_MX: ${{ secrets.WP_PASS_MX || secrets.BRASMED_MX }}
       COPYSCAPE_USER: ${{ secrets.COPYSCAPE_USER }}
       COPYSCAPE_KEY: ${{ secrets.COPYSCAPE_KEY }}
       GSC_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
