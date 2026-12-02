@@ -38,7 +38,7 @@ jobs:
       PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
       WP_PASS_BRASMED: ${{ secrets.WP_PASS_BRASMED }}
       WP_PASS_FR: ${{ secrets.WP_PASS_FR }}
-      WP_PASS_EN: ${{ secrets.WP_PASS_EN }}
+      WP_PASS_EN: ${{ secrets.WP_PASS_EN || secrets.MYWEBSITEOFFICIAL_US }}
       WP_PASS_MX: ${{ secrets.WP_PASS_MX }}
       COPYSCAPE_USER: ${{ secrets.COPYSCAPE_USER }}
       COPYSCAPE_KEY: ${{ secrets.COPYSCAPE_KEY }}
@@ -51,6 +51,11 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements.txt
+      - name: Nomes dos secrets (so no modo check, sem valores)
+        if: ${{ inputs.acao == 'check' }}
+        env:
+          SECRETS_JSON: ${{ toJSON(secrets) }}
+        run: python -c "import json,os; print('Secrets encontrados:', sorted(k for k in json.loads(os.environ['SECRETS_JSON']) if k!='github_token'))"
       - name: Search Console (se configurado)
         run: |
           if [ -n "$GSC_JSON" ]; then echo "$GSC_JSON" > config/gsc-service-account.json; fi
