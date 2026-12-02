@@ -120,6 +120,16 @@ def plan(blog: Blog, n: int = 30, seeds: list[str] | None = None) -> list[dict[s
     gsc = striking_distance(gsc_queries(blog))
     seeds = seeds or [t for p in blog.products for t in p.topics[:3]]
     suggestions = {s: autocomplete(s, blog.language_code, blog.country) for s in seeds[:8]}
+    volume_data: list[dict[str, Any]] = []
+    from . import dataforseo
+    if dataforseo.enabled():
+        try:
+            dfs_seeds = list(dict.fromkeys(seeds + [x for v in suggestions.values() for x in v[:3]]))[:20]
+            volume_data = dataforseo.opportunities(dfs_seeds, blog.country, blog.language_code, top=80)
+            write_json(blog.data_dir / "dataforseo_oportunidades.json", volume_data)
+            log(blog.data_dir, f"DataForSEO: {len(volume_data)} palavras com volume e dificuldade")
+        except Exception as e:  # noqa: BLE001
+            log(blog.data_dir, f"DataForSEO falhou: {e}")
     queue = read_json(blog.data_dir / "queue.json", [])
     history = read_json(blog.data_dir / "history.json", [])
     taken = [q["keyword"] for q in queue] + [h["keyword"] for h in history] + \
@@ -135,6 +145,7 @@ Produtos de afiliado: {products}
 
 Search Console - termos em 'distancia de ataque' (posicao 8-30): {gsc[:60]}
 Autocomplete do Google: {suggestions}
+Volume mensal e dificuldade (0-100, DataForSEO/Google Ads; score = oportunidade): {volume_data or 'indisponivel'}
 
 Ja existe / ja na fila (NAO repetir nem canibalizar): {taken}
 
@@ -144,6 +155,8 @@ Regras:
 - Cada artigo precisa de um angulo proprio; nada de variacoes da mesma palavra.
 - Se um termo do Search Console ja tem pagina, so sugira se for outra intencao.
 - Toda palavra-chave deve soar natural para um nativo de {blog.country}.
+- Se houver dados de volume/dificuldade, priorize volume >= 100 e dificuldade <= 30
+  (long-tail com intencao de solucao/compra), e evite termos com dificuldade > 50.
 """
     result = llm.structured(prompt, PLAN_SCHEMA, model=blog.model, max_tokens=24000)
     items = sorted(result["items"], key=lambda x: x["priority"])
@@ -169,3 +182,16 @@ def pop_item(blog: Blog, keyword: str) -> None:
     queue = read_json(blog.data_dir / "queue.json", [])
     queue = [q for q in queue if q["keyword"] != keyword]
     write_json(blog.data_dir / "queue.json", queue)
+
+
+def niche_research(blog: Blog, theme: str) -> dict[str, Any]:
+    """Pesquisa de nicho: tema amplo -> palavras com volume e pouca concorrencia (DataForSEO)."""
+    from . import dataforseo
+    seeds = [theme] + autocomplete(theme, blog.language_code, blog.country)[:19]
+    if not dataforseo.enabled():
+        return {"tema": theme, "aviso": "DataForSEO nao configurado; so autocomplete", "ideias": seeds}
+    opps = dataforseo.opportunities(seeds, blog.country, blog.language_code, top=40)
+    result = {"tema": theme, "blog": blog.key, "pais": blog.country, "criado": now(), "ideias": opps}
+    safe = "".join(ch if ch.isalnum() else "-" for ch in theme.lower())[:40]
+    write_json(blog.data_dir / f"nicho-{safe}.json", result)
+    return result

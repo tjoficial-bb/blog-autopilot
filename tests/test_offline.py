@@ -209,3 +209,19 @@ def test_refresh_existing_post(monkeypatch, tmp_path):
     assert posted["slug"] == "alt" and posted["replaces"] == 7 and posted["title"].startswith("🔄")
     assert rep["refreshed_post"] == 7
     assert [c["id"] for c in refresh.candidates(blog)] == [8]  # nao repete o mesmo post
+
+
+def test_dataforseo_opportunities(monkeypatch):
+    from autopilot import dataforseo
+
+    def fake_post(path, payload):
+        if "keywords_for_keywords" in path:
+            return [{"keyword": "diabetes", "search_volume": 90000}, {"keyword": "medicamento para diabetes",
+                     "search_volume": 2400}, {"keyword": "x raro", "search_volume": 10}]
+        return [{"items": [{"keyword": "diabetes", "keyword_difficulty": 85},
+                           {"keyword": "medicamento para diabetes", "keyword_difficulty": 12}]}]
+
+    monkeypatch.setattr(dataforseo, "_post", fake_post)
+    res = dataforseo.opportunities(["diabetes"], "MX", "es")
+    assert [r["keyword"] for r in res] == ["medicamento para diabetes", "diabetes"]
+    assert res[0]["difficulty"] == 12

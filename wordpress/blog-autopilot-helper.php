@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Blog Autopilot Helper
  * Description: Blog Autopilot: campos SEO (Rank Math/Yoast) pela API, barra de CTA no celular, robots.txt liberado para IAs, /llms.txt e aviso IndexNow (Bing/ChatGPT) ao publicar.
- * Version: 1.3
+ * Version: 1.4
  *
  * Instalacao: envie este arquivo para wp-content/mu-plugins/ (crie a pasta se nao existir).
  * Ou compacte em .zip e instale em Plugins > Adicionar novo > Enviar plugin.
@@ -24,6 +24,14 @@ add_action('init', function () {
             'auth_callback' => function () { return current_user_can('edit_posts'); },
         ));
     }
+});
+
+// 0) Teste de instalacao: /wp-json/autopilot/v1/ping
+add_action('rest_api_init', function () {
+    register_rest_route('autopilot/v1', '/ping', array(
+        'methods' => 'GET', 'permission_callback' => '__return_true',
+        'callback' => function () { return array('ok' => true, 'version' => '1.4'); },
+    ));
 });
 
 // 1a) Ligacao entre o rascunho de atualizacao e o post original

@@ -1,0 +1,88 @@
+"""DataForSEO: volume de buscas (dados do Google Ads / Planejador) e dificuldade.
+
+Configuracao: secrets DATAFORSEO_LOGIN (e-mail da conta) e DATAFORSEO_PASSWORD
+(a "API password" do painel, nao a senha de login).
+Custo aproximado: ideias/volume ~US$ 0,075-0,09 por consulta; dificuldade ~US$ 0,01 + 0,0001/palavra.
+"""
+from __future__ import annotations
+
+from typing import Any
+
+import requests
+
+from .config import env
+
+API = "https://api.dataforseo.com/v3"
+
+LOCATIONS = {"DE": 2276, "FR": 2250, "MX": 2484, "US": 2840, "BR": 2076, "ES": 2724, "GB": 2826}
+
+
+def enabled() -> bool:
+    return bool(env("DATAFORSEO_LOGIN", False) and env("DATAFORSEO_PASSWORD", False))
+
+
+def _post(path: str, payload: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    r = requests.post(f"{API}/{path}", json=payload, timeout=120,
+                      auth=(env("DATAFORSEO_LOGIN"), env("DATAFORSEO_PASSWORD")))
+    r.raise_for_status()
+    data = r.json()
+    task = (data.get("tasks") or [{}])[0]
+    if task.get("status_code") not in (20000, None):
+        raise RuntimeError(f"DataForSEO: {task.get('status_code')} {task.get('status_message')}")
+    return task.get("result") or []
+
+
+def keyword_ideas(seeds: list[str], country: str, lang: str, limit: int = 300) -> list[dict[str, Any]]:
+    """Ideias de palavras-chave a partir de ate 20 sementes (como o Planejador do Google)."""
+    rows = _post("keywords_data/google_ads/keywords_for_keywords/live", [{
+        "keywords": [s[:80] for s in seeds[:20]],
+        "location_code": LOCATIONS.get(country.upper(), 2840),
+        "language_code": lang,
+        "sort_by": "search_volume",
+    }])
+    out = []
+    for r in rows:
+        if not r.get("keyword"):
+            continue
+        out.append({
+            "keyword": r["keyword"],
+            "volume": r.get("search_volume") or 0,
+            "competition": r.get("competition"),            # LOW / MEDIUM / HIGH (anuncios)
+            "cpc": r.get("cpc"),
+        })
+    out.sort(key=lambda x: x["volume"], reverse=True)
+    return out[:limit]
+
+
+def search_volume(keywords: list[str], country: str, lang: str) -> dict[str, int]:
+    rows = _post("keywords_data/google_ads/search_volume/live", [{
+        "keywords": [k[:80] for k in keywords[:1000]],
+        "location_code": LOCATIONS.get(country.upper(), 2840),
+        "language_code": lang,
+    }])
+    return {r["keyword"]: r.get("search_volume") or 0 for r in rows if r.get("keyword")}
+
+
+def difficulty(keywords: list[str], country: str, lang: str) -> dict[str, int]:
+    """Dificuldade organica 0-100 (quanto menor, mais facil ranquear)."""
+    if not keywords:
+        return {}
+    result = _post("dataforseo_labs/google/bulk_keyword_difficulty/live", [{
+        "keywords": keywords[:1000],
+        "location_code": LOCATIONS.get(country.upper(), 2840),
+        "language_code": lang,
+    }])
+    items = (result[0].get("items") if result else None) or []
+    return {i["keyword"]: i.get("keyword_difficulty") for i in items if i.get("keyword")}
+
+
+def opportunities(seeds: list[str], country: str, lang: str, top: int = 60) -> list[dict[str, Any]]:
+    """Ideias + volume + dificuldade, ordenadas por oportunidade (volume alto, dificuldade baixa)."""
+    ideas = keyword_ideas(seeds, country, lang)
+    kd = difficulty([i["keyword"] for i in ideas[:300]], country, lang)
+    for i in ideas:
+        i["difficulty"] = kd.get(i["keyword"])
+        d = i["difficulty"] if i["difficulty"] is not None else 50
+        i["score"] = round(i["volume"] / (1 + d) ** 1.3, 2)
+    ideas = [i for i in ideas if i["volume"] >= 30]
+    return sorted(ideas, key=lambda x: x["score"], reverse=True)[:top]

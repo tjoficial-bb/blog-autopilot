@@ -38,12 +38,25 @@ def cmd_check(blogs) -> None:
                 print(f"    {p.get('project')}  {p.get('name')}  {p.get('language')}  {p.get('engine')}")
         except Exception as e:  # noqa: BLE001
             print("✘ NeuronWriter:", e)
+    try:
+        from autopilot import dataforseo
+        if dataforseo.enabled():
+            import requests
+            r = requests.get("https://api.dataforseo.com/v3/appendix/user_data", timeout=30,
+                             auth=(env("DATAFORSEO_LOGIN"), env("DATAFORSEO_PASSWORD")))
+            r.raise_for_status()
+            bal = r.json()["tasks"][0]["result"][0]["money"]["balance"]
+            print(f"✔ DataForSEO OK (saldo US$ {bal})")
+        else:
+            print("- DataForSEO nao configurado (opcional)")
+    except Exception as e:  # noqa: BLE001
+        print("✘ DataForSEO:", e)
     for key, blog in blogs.items():
         try:
             from autopilot.wordpress import WordPress
             wp = WordPress(blog)
-            plug = wp.session.get(f"{blog.url}/llms.txt", timeout=30)
-            print(f"  {key}: plugin helper {'instalado' if plug.ok and 'Articles' in plug.text else 'NAO encontrado'}")
+            plug = wp.session.get(f"{blog.url}/wp-json/autopilot/v1/ping", timeout=30)
+            print(f"  {key}: plugin helper {('versao ' + plug.json().get('version', '?')) if plug.ok else 'antigo ou NAO encontrado'}")
             r = wp.session.get(f"{wp.base}/users/me", params={"context": "edit"}, timeout=30)
             if not r.ok:
                 print(f"✘ WordPress {key}: HTTP {r.status_code} {r.text[:300]}")
@@ -73,6 +86,11 @@ def cmd_pedidos(blogs) -> None:
                 resultados.append({**item, "erro": "blog desconhecido"})
                 continue
             try:
+                if item.get("nicho"):
+                    from autopilot.keywords import niche_research
+                    res = niche_research(blog, item["nicho"])
+                    resultados.append({**item, "ideias": res.get("ideias", [])[:40]})
+                    continue
                 if item.get("atualizar"):
                     from autopilot.refresh import refresh_one
                     rep = refresh_one(blog, post_url=item["atualizar"])
@@ -93,10 +111,11 @@ def cmd_pedidos(blogs) -> None:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description="Blog Autopilot")
-    ap.add_argument("acao", choices=["check", "analisar", "pautas", "escrever", "diario", "pedidos", "atualizar"])
+    ap.add_argument("acao", choices=["check", "analisar", "pautas", "escrever", "diario", "pedidos", "atualizar", "nicho"])
     ap.add_argument("blog", nargs="?")
     ap.add_argument("--kw", help="palavra-chave especifica (pula a fila)")
     ap.add_argument("--n", type=int, default=30, help="quantas pautas gerar")
+    ap.add_argument("--tema", help="tema amplo para pesquisa de nicho (ex.: diabetes)")
     ap.add_argument("--url", help="post especifico para atualizar")
     ap.add_argument("--teste", action="store_true", help="nao envia ao WordPress")
     args = ap.parse_args()
@@ -155,6 +174,14 @@ def main() -> None:
         from autopilot.keywords import plan
         for it in plan(blog, n=args.n):
             print(f"{it['priority']:>2}. [{it['intent']}] {it['keyword']}  ->  {it['angle']}")
+    elif args.acao == "nicho":
+        from autopilot.keywords import niche_research
+        res = niche_research(blog, args.tema or args.kw or "")
+        for i in res.get("ideias", [])[:40]:
+            if isinstance(i, dict):
+                print(f"{i['volume']:>7}/mes  dif {i['difficulty']}  {i['keyword']}")
+            else:
+                print(i)
     elif args.acao == "atualizar":
         from autopilot.refresh import refresh_one
         rep = refresh_one(blog, post_url=args.url, dry_run=args.teste)

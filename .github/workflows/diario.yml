@@ -10,7 +10,7 @@ on:
   workflow_dispatch:            # botao "Run workflow" para rodar na hora
     inputs:
       acao:
-        description: "diario | check | pautas | atualizar (use blog e, opcional, keyword = URL do post)"
+        description: "diario | check | pautas | atualizar (keyword = URL) | nicho (keyword = tema)"
         required: false
         default: diario
       blog:
@@ -40,6 +40,8 @@ jobs:
       WP_PASS_FR: ${{ secrets.WP_PASS_FR || secrets.BRASMED_FR }}
       WP_PASS_EN: ${{ secrets.WP_PASS_EN || secrets.MYWEBSITEOFFICIAL_US }}
       WP_PASS_MX: ${{ secrets.WP_PASS_MX || secrets.BRASMED_MX }}
+      DATAFORSEO_LOGIN: ${{ secrets.DATAFORSEO_LOGIN }}
+      DATAFORSEO_PASSWORD: ${{ secrets.DATAFORSEO_PASSWORD }}
       COPYSCAPE_USER: ${{ secrets.COPYSCAPE_USER }}
       COPYSCAPE_KEY: ${{ secrets.COPYSCAPE_KEY }}
       GSC_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
@@ -67,6 +69,8 @@ jobs:
           elif [ "${{ inputs.acao }}" = "atualizar" ]; then
             if [ -n "${{ inputs.keyword }}" ]; then python run.py atualizar "${{ inputs.blog }}" --url "${{ inputs.keyword }}";
             else python run.py atualizar "${{ inputs.blog }}"; fi
+          elif [ "${{ inputs.acao }}" = "nicho" ]; then
+            python run.py nicho "${{ inputs.blog }}" --tema "${{ inputs.keyword }}"
           elif [ "${{ inputs.acao }}" = "pautas" ]; then
             python run.py pautas "${{ inputs.blog }}"
           elif [ "${{ github.event_name }}" = "push" ]; then
