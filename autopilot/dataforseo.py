@@ -6,6 +6,7 @@ Custo aproximado: ideias/volume ~US$ 0,075-0,09 por consulta; dificuldade ~US$ 0
 """
 from __future__ import annotations
 
+import math
 from typing import Any
 
 import requests
@@ -83,6 +84,7 @@ def opportunities(seeds: list[str], country: str, lang: str, top: int = 60) -> l
     for i in ideas:
         i["difficulty"] = kd.get(i["keyword"])
         d = i["difficulty"] if i["difficulty"] is not None else 50
-        i["score"] = round(i["volume"] / (1 + d) ** 1.3, 2)
+        # sites pequenos: dificuldade pesa muito mais que volume
+        i["score"] = round(math.log10(max(i["volume"], 1)) * ((100 - min(d, 100)) / 100) ** 2, 3)
     ideas = [i for i in ideas if i["volume"] >= 30]
     return sorted(ideas, key=lambda x: x["score"], reverse=True)[:top]
