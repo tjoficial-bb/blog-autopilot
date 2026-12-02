@@ -58,10 +58,13 @@ class Blog:
     @property
     def wp_password(self) -> str:
         env = self.raw.get("wp_password_env", "")
-        value = os.getenv(env, "")
+        value = os.getenv(env, "").strip()
         if not value:
             raise RuntimeError(f"Defina {env} no arquivo .env (senha de aplicativo do WordPress)")
-        return value
+        # aceita "brasmed.de: abcd efgh ..." -> pega so a senha (6 blocos de 4 caracteres)
+        import re
+        m = re.search(r"((?:[A-Za-z0-9]{4}\s?){6})\s*$", value)
+        return m.group(1).replace(" ", "") if m else value
 
     @property
     def data_dir(self) -> Path:
