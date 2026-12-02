@@ -171,3 +171,41 @@ def test_pedidos(monkeypatch, tmp_path):
         assert e.code == 0
     assert calls == [("teste", "x review", "moringa")]
     assert not (pasta / "p1.yaml").exists() and "url: u" in (pasta / "feitos" / "p1.yaml").read_text()
+
+
+def test_refresh_existing_post(monkeypatch, tmp_path):
+    import autopilot.config as config
+    from autopilot import refresh
+    monkeypatch.setattr(config, "DATA_DIR", tmp_path)
+    monkeypatch.setattr(pipeline, "load_profile", lambda b: {"posts": [{"url": "https://exemplo.de/alt/", "title": "Alt"}]})
+    blog = Blog("t3", {**BLOG.raw, "use_neuronwriter": False, "word_count_min": 10})
+    posted, seen = {}, {}
+
+    class FakeWP:
+        def __init__(self, b, auth=True): pass
+        def all_posts(self):
+            return [{"id": 7, "link": "https://exemplo.de/alt/", "slug": "alt", "title": {"rendered": "Alt"},
+                     "content": {"rendered": "<p>kurz</p>"}},
+                    {"id": 8, "link": "https://exemplo.de/lang/", "slug": "lang", "title": {"rendered": "Lang"},
+                     "content": {"rendered": "<p>" + "wort " * 3000 + "</p>"}}]
+        def get_post(self, i): return {"content": {"raw": "<p>kurz raw</p>"}}
+        def upload_media(self, *a, **k): return {"id": 5, "source_url": "u.jpg"}
+        def create_post(self, **kw):
+            posted.update(kw)
+            return {"id": 99, "status": "draft"}
+
+    def fake_write(b, item, brief, product, links, notes, existing=None):
+        seen["existing"], seen["links"] = existing, links
+        return {**ARTICLE, "html": ARTICLE["html"].replace("heilt alles", "ist Pulver"), "slug": "neuer-slug"}
+
+    monkeypatch.setattr(refresh, "WordPress", FakeWP)
+    monkeypatch.setattr(pipeline, "WordPress", FakeWP)
+    monkeypatch.setattr(refresh, "gsc_queries", lambda b: [])
+    monkeypatch.setattr(refresh.llm, "structured", lambda *a, **k: {"keyword": "alt thema", "product_id": "moringa"})
+    monkeypatch.setattr(writer, "write_article", fake_write)
+    rep = refresh.refresh_one(blog)
+    assert seen["existing"]["id"] == 7 and seen["existing"]["html"] == "<p>kurz raw</p>"  # o mais curto primeiro
+    assert all(l["url"] != "https://exemplo.de/alt/" for l in seen["links"])
+    assert posted["slug"] == "alt" and posted["replaces"] == 7 and posted["title"].startswith("🔄")
+    assert rep["refreshed_post"] == 7
+    assert [c["id"] for c in refresh.candidates(blog)] == [8]  # nao repete o mesmo post

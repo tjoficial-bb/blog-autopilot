@@ -144,7 +144,8 @@ def add_images(blog: Blog, article: dict[str, Any], art_dir: Path, wp: WordPress
 
 
 def run_one(blog: Blog, keyword: str | None = None, dry_run: bool = False,
-            product_id: str | None = None) -> dict[str, Any]:
+            product_id: str | None = None, existing: dict[str, Any] | None = None) -> dict[str, Any]:
+    """existing = post publicado a atualizar: {id, url, slug, title, html}."""
     d = blog.data_dir
     profile = load_profile(blog)
 
@@ -182,7 +183,11 @@ def run_one(blog: Blog, keyword: str | None = None, dry_run: bool = False,
     notes = writer.research(blog, item, product)
     history = read_json(d / "history.json", [])
     links = profile.get("posts", []) + [{"url": x.get("url"), "title": x.get("h1")} for x in history if x.get("url")]
-    article = writer.write_article(blog, item, brief, product, links, notes)
+    if existing:
+        links = [x for x in links if x.get("url", "").rstrip("/") != existing["url"].rstrip("/")]
+    article = writer.write_article(blog, item, brief, product, links, notes, existing=existing)
+    if existing:
+        article["slug"] = existing["slug"]
     log(d, f"Rascunho escrito: {body_words(article['html'])} palavras")
 
     # 4. Revisao: nota NeuronWriter + tamanho minimo + promessas proibidas
@@ -209,11 +214,12 @@ def run_one(blog: Blog, keyword: str | None = None, dry_run: bool = False,
 
     # 5. Originalidade
     try:
-        existing = [strip_html(p.get("content", {}).get("rendered", ""))
-                    for p in WordPress(blog, auth=False).all_posts()]
+        existing_texts = [strip_html(p.get("content", {}).get("rendered", ""))
+                          for p in WordPress(blog, auth=False).all_posts()
+                          if not existing or p.get("id") != existing["id"]]
     except Exception:  # noqa: BLE001
-        existing = []
-    overlap = compliance.internal_overlap(article["html"], existing)
+        existing_texts = []
+    overlap = compliance.internal_overlap(article["html"], existing_texts)
     if overlap > 0.15:
         log(d, f"ATENCAO: {overlap:.0%} do texto repete trechos de um post existente")
     cs = compliance.copyscape(article["html"])
@@ -242,6 +248,7 @@ def run_one(blog: Blog, keyword: str | None = None, dry_run: bool = False,
         "product": product.id if product else None, "tracking_id": tracking_id,
         "banned_claims_left": banned_final, "internal_overlap": overlap,
         "copyscape": cs, "created_at": now(),
+        "refreshed_post": existing["id"] if existing else None,
     }
     (art_dir / f"{article['slug']}.html").write_text(preview_page(article, final_html, cover_url), encoding="utf-8")
     write_json(art_dir / f"{article['slug']}.json", {**report, "article": article})
@@ -249,11 +256,11 @@ def run_one(blog: Blog, keyword: str | None = None, dry_run: bool = False,
     # 7. WordPress + NeuronWriter
     if wp is not None:
         post = wp.create_post(
-            title=article["h1"], content=final_html, slug=article["slug"], excerpt=article["excerpt"],
+            title=("🔄 " + article["h1"]) if existing else article["h1"], content=final_html, slug=article["slug"], excerpt=article["excerpt"],
             status=blog.publish_status, category=item.get("category") or blog.get("wp_category"),
             tags=article.get("tags"), seo_title=article["seo_title"],
             meta_description=article["meta_description"], focus_keyword=item["keyword"],
-            featured_media=cover_id,
+            featured_media=cover_id, replaces=existing["id"] if existing else None,
         )
         report.update({"wp_id": post["id"], "url": post.get("link"), "status": post.get("status")})
         log(d, f"WordPress: post {post['id']} salvo como '{post.get('status')}'")

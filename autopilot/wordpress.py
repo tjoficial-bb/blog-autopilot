@@ -45,6 +45,11 @@ class WordPress:
                 break
         return posts
 
+    def get_post(self, post_id: int) -> dict[str, Any]:
+        r = self.session.get(f"{self.base}/posts/{post_id}", params={"context": "edit"}, timeout=60)
+        r.raise_for_status()
+        return r.json()
+
     def categories(self) -> list[dict[str, Any]]:
         r = self.session.get(f"{self.base}/categories", params={"per_page": 100}, timeout=30)
         r.raise_for_status()
@@ -92,6 +97,7 @@ class WordPress:
         focus_keyword: str = "",
         date: str | None = None,
         featured_media: int | None = None,
+        replaces: int | None = None,
     ) -> dict[str, Any]:
         data: dict[str, Any] = {
             "title": title,
@@ -111,6 +117,7 @@ class WordPress:
         # Campos SEO (Rank Math e Yoast). So sao gravados se o plugin
         # wordpress/blog-autopilot-helper.php estiver instalado.
         data["meta"] = {
+            "_bap_replaces": replaces or 0,
             "rank_math_title": seo_title,
             "rank_math_description": meta_description,
             "rank_math_focus_keyword": focus_keyword,

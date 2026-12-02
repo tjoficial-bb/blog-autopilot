@@ -8,6 +8,7 @@ Exemplos:
   python run.py escrever brasmed --kw "Moringa Wirkung"
   python run.py escrever brasmed --teste       # nao envia ao WordPress, so gera o HTML local
   python run.py diario                         # 1 artigo para cada blog (use no agendador)
+  python run.py atualizar brasmed [--url URL]   # reescreve um post antigo (rascunho "🔄")
   python run.py pedidos                        # escreve os pedidos feitos pelo chat (pasta pedidos/)
 """
 from __future__ import annotations
@@ -72,7 +73,11 @@ def cmd_pedidos(blogs) -> None:
                 resultados.append({**item, "erro": "blog desconhecido"})
                 continue
             try:
-                rep = run_one(blog, keyword=item["keyword"], product_id=item.get("produto"))
+                if item.get("atualizar"):
+                    from autopilot.refresh import refresh_one
+                    rep = refresh_one(blog, post_url=item["atualizar"])
+                else:
+                    rep = run_one(blog, keyword=item["keyword"], product_id=item.get("produto"))
                 resultados.append({**item, "url": rep.get("url"), "palavras": rep["words"],
                                    "nota": rep["neuron_score"]})
                 print(f"[{blog.key}] OK -> {rep.get('url')}")
@@ -88,10 +93,11 @@ def cmd_pedidos(blogs) -> None:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description="Blog Autopilot")
-    ap.add_argument("acao", choices=["check", "analisar", "pautas", "escrever", "diario", "pedidos"])
+    ap.add_argument("acao", choices=["check", "analisar", "pautas", "escrever", "diario", "pedidos", "atualizar"])
     ap.add_argument("blog", nargs="?")
     ap.add_argument("--kw", help="palavra-chave especifica (pula a fila)")
     ap.add_argument("--n", type=int, default=30, help="quantas pautas gerar")
+    ap.add_argument("--url", help="post especifico para atualizar")
     ap.add_argument("--teste", action="store_true", help="nao envia ao WordPress")
     args = ap.parse_args()
 
@@ -112,6 +118,15 @@ def main() -> None:
                 continue
             if "TODO" in str(blog.get("wp_user")):
                 print(f"[{key}] ainda sem usuario do WordPress configurado, pulando")
+                continue
+            if not args.blog and today in (blog.get("refresh_weekdays") or []):
+                try:
+                    from autopilot.refresh import refresh_one
+                    rep = refresh_one(blog)
+                    print(f"[{key}] ATUALIZACAO OK -> rascunho {rep.get('wp_id')} (post {rep.get('refreshed_post')})")
+                except Exception:  # noqa: BLE001
+                    failed = True
+                    print(f"[{key}] ERRO na atualizacao:\n{traceback.format_exc()}")
                 continue
             if not args.blog and today not in (blog.get("weekdays") or range(7)):
                 print(f"[{key}] hoje nao e dia de artigo, pulando")
@@ -140,6 +155,10 @@ def main() -> None:
         from autopilot.keywords import plan
         for it in plan(blog, n=args.n):
             print(f"{it['priority']:>2}. [{it['intent']}] {it['keyword']}  ->  {it['angle']}")
+    elif args.acao == "atualizar":
+        from autopilot.refresh import refresh_one
+        rep = refresh_one(blog, post_url=args.url, dry_run=args.teste)
+        print("Pronto: rascunho de atualizacao", rep.get("wp_id"), "| palavras:", rep["words"])
     elif args.acao == "escrever":
         from autopilot.pipeline import run_one
         rep = run_one(blog, keyword=args.kw, dry_run=args.teste)

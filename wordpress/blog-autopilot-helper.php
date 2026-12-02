@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Blog Autopilot Helper
  * Description: Blog Autopilot: campos SEO (Rank Math/Yoast) pela API, barra de CTA no celular, robots.txt liberado para IAs, /llms.txt e aviso IndexNow (Bing/ChatGPT) ao publicar.
- * Version: 1.2
+ * Version: 1.3
  *
  * Instalacao: envie este arquivo para wp-content/mu-plugins/ (crie a pasta se nao existir).
  * Ou compacte em .zip e instale em Plugins > Adicionar novo > Enviar plugin.
@@ -24,6 +24,49 @@ add_action('init', function () {
             'auth_callback' => function () { return current_user_can('edit_posts'); },
         ));
     }
+});
+
+// 1a) Ligacao entre o rascunho de atualizacao e o post original
+add_action('init', function () {
+    register_post_meta('post', '_bap_replaces', array(
+        'type' => 'integer', 'single' => true, 'show_in_rest' => true, 'default' => 0,
+        'auth_callback' => function () { return current_user_can('edit_posts'); },
+    ));
+});
+
+// 1c) Botao "Aplicar atualizacao" na lista de posts (rascunhos 🔄 do Autopilot)
+add_filter('post_row_actions', function ($actions, $post) {
+    $orig = (int) get_post_meta($post->ID, '_bap_replaces', true);
+    if ($orig && $post->post_status !== 'publish' && current_user_can('edit_post', $orig)) {
+        $url = wp_nonce_url(admin_url('admin-post.php?action=bap_apply&draft=' . $post->ID), 'bap_apply_' . $post->ID);
+        $actions['bap_apply'] = '<a href="' . esc_url($url) . '" style="color:#e8590c;font-weight:600" onclick="return confirm(\'Substituir o conteudo do post publicado por esta versao? A URL continua a mesma.\')">✅ Aplicar atualização</a>';
+        $actions['bap_view_orig'] = '<a href="' . esc_url(get_permalink($orig)) . '" target="_blank">Ver post atual</a>';
+    }
+    return $actions;
+}, 10, 2);
+
+add_action('admin_post_bap_apply', function () {
+    $draft_id = (int) ($_GET['draft'] ?? 0);
+    check_admin_referer('bap_apply_' . $draft_id);
+    $draft = get_post($draft_id);
+    $orig = (int) get_post_meta($draft_id, '_bap_replaces', true);
+    if (!$draft || !$orig || !current_user_can('edit_post', $orig)) wp_die('Sem permissao.');
+    $title = preg_replace('/^🔄\s*/u', '', $draft->post_title);
+    wp_update_post(array(
+        'ID' => $orig, 'post_title' => $title, 'post_content' => $draft->post_content,
+        'post_excerpt' => $draft->post_excerpt,
+    ));
+    $thumb = get_post_thumbnail_id($draft_id);
+    if ($thumb) set_post_thumbnail($orig, $thumb);
+    foreach (array('rank_math_title', 'rank_math_description', '_yoast_wpseo_title', '_yoast_wpseo_metadesc') as $k) {
+        $v = get_post_meta($draft_id, $k, true);
+        if ($v) update_post_meta($orig, $k, $v);
+    }
+    $tags = wp_get_post_tags($draft_id, array('fields' => 'names'));
+    if ($tags) wp_set_post_tags($orig, $tags, true);
+    wp_trash_post($draft_id);
+    wp_safe_redirect(admin_url('post.php?post=' . $orig . '&action=edit&bap_updated=1'));
+    exit;
 });
 
 // 1b) Login pela API mesmo quando a hospedagem remove o cabecalho Authorization

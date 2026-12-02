@@ -92,6 +92,7 @@ def write_article(
     product: Product | None,
     internal_links: list[dict[str, str]],
     notes: str,
+    existing: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     wc_target = (brief or {}).get("word_count_target") or 0
     # sempre acima do minimo (2000) e um pouco acima da media dos concorrentes
@@ -111,8 +112,23 @@ Tom: {blog.tone}
 Escreva TODO o artigo no idioma do blog, como um nativo de {blog.country} escreveria (nada de tradução).
 """
 
-    prompt = f"""Escreva o artigo completo.
+    refresh_block = ""
+    if existing:
+        refresh_block = f"""
+ATUALIZAÇÃO DE UM ARTIGO JÁ PUBLICADO (URL: {existing['url']})
+- O slug é FIXO: use exatamente "{existing['slug']}".
+- Aproveite o que está correto e bom no texto atual, corrija o que estiver desatualizado,
+  impreciso ou fraco, e expanda para cobrir a intenção de busca melhor que os concorrentes.
+- Mantenha o tema e a palavra-chave do artigo (o Google já associa esta URL a ela).
+- Remova promessas de cura/garantia que existirem no texto antigo.
+- Não use links internos para a própria URL.
 
+TÍTULO ATUAL: {existing['title']}
+CONTEÚDO ATUAL (HTML):
+{existing['html'][:60000]}
+"""
+    prompt = f"""Escreva o artigo completo.
+{refresh_block}
 PALAVRA-CHAVE PRINCIPAL: {item['keyword']}
 Secundárias: {item.get('secondary')}
 Intenção de busca: {item.get('intent')} | Tipo: {item.get('article_type')}

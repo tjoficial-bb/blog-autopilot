@@ -14,8 +14,10 @@ defaults:
   competitors_mode: top-intent    # top10 | top30 | top-intent
   research: true                  # pesquisa fontes na web antes de escrever
   # Dias da semana em que cada blog recebe artigo (0=seg ... 6=dom).
-  # 4 blogs x 4 dias = ~69 artigos/mes, dentro das 75 analises do seu NeuronWriter.
-  weekdays: [0, 1, 3, 5]
+  # Cada blog: 3 artigos novos + 1 atualizacao de post antigo por semana.
+  # 4 blogs x 4 = ~69 analises/mes, dentro das 75 do seu NeuronWriter.
+  weekdays: [0, 2, 4]
+  refresh_weekdays: [6]
 
 blogs:
 
@@ -26,7 +28,8 @@ blogs:
     neuron_language: German         # nome do idioma no NeuronWriter
     neuron_engine: google.de
     neuron_project: c1276ba4a73b777c   # pegue na URL do projeto no NeuronWriter
-    weekdays: [0, 2, 4, 6]          # seg, qua, sex, dom
+    weekdays: [0, 2, 4]             # novos: seg, qua, sex
+    refresh_weekdays: [6]           # atualiza post antigo: dom
     author_name: Redaktion Brasmed
     use_neuronwriter: true
     gsc_property: sc-domain:brasmed.de   # ou https://brasmed.de/
@@ -59,7 +62,8 @@ blogs:
     neuron_engine: google.fr
     neuron_project: d66178b3b8d93aca
     use_neuronwriter: true
-    weekdays: [1, 3, 5, 6]          # ter, qui, sab, dom
+    weekdays: [1, 3, 5]             # novos: ter, qui, sab
+    refresh_weekdays: [6]           # atualiza post antigo: dom
     gsc_property: sc-domain:brasmed.fr
     wp_user: TODO_USUARIO_WP
     wp_password_env: WP_PASS_FR
@@ -86,7 +90,8 @@ blogs:
     neuron_engine: google.com
     neuron_project: 22cc7813e60c9a5e
     use_neuronwriter: true
-    weekdays: [0, 2, 4, 5]          # seg, qua, sex, sab
+    weekdays: [0, 2, 4]             # novos: seg, qua, sex
+    refresh_weekdays: [5]           # atualiza post antigo: sab
     gsc_property: sc-domain:mywebsiteofficial.com
     wp_user: jaderalmeidabh@gmail.com
     wp_password_env: WP_PASS_EN
@@ -114,7 +119,8 @@ blogs:
     neuron_engine: google.com.mx
     neuron_project: 52b176c519e4bf20
     use_neuronwriter: true
-    weekdays: [1, 3, 5, 6]          # ter, qui, sab, dom
+    weekdays: [1, 3, 5]             # novos: ter, qui, sab
+    refresh_weekdays: [6]           # atualiza post antigo: dom
     gsc_property: sc-domain:brasmed.com.mx
     wp_user: jaderalmeidabh@gmail.com
     wp_password_env: WP_PASS_MX

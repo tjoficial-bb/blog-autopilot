@@ -1,0 +1,90 @@
+"""Atualiza artigos ja publicados.
+
+Escolhe o post com mais potencial (Search Console: muitas impressoes e posicao 5-30;
+sem Search Console: os mais curtos/antigos), reescreve com o mesmo fluxo dos artigos
+novos (NeuronWriter, pesquisa, 2.000+ palavras, imagens, CTAs, SEO para IAs) e salva
+como RASCUNHO "🔄 ..." ligado ao post original. No WordPress, o botao
+"Aplicar atualizacao" (plugin helper) troca o conteudo do post original sem mudar a URL.
+"""
+from __future__ import annotations
+
+import html
+from typing import Any
+
+from . import llm
+from .config import Blog
+from .keywords import gsc_queries
+from .pipeline import run_one
+from .storage import log, read_json
+from .wordpress import WordPress, strip_html
+
+KW_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "keyword": {"type": "string", "description": "palavra-chave principal do artigo, no idioma do blog"},
+        "product_id": {"type": ["string", "null"]},
+    },
+    "required": ["keyword", "product_id"],
+}
+
+
+def _norm(url: str) -> str:
+    return url.split("#")[0].split("?")[0].rstrip("/").lower()
+
+
+def candidates(blog: Blog) -> list[dict[str, Any]]:
+    posts = WordPress(blog, auth=False).all_posts()
+    done = {h.get("refreshed_post") for h in read_json(blog.data_dir / "history.json", [])}
+    gsc = gsc_queries(blog)
+    by_page: dict[str, dict[str, Any]] = {}
+    for r in gsc:
+        d = by_page.setdefault(_norm(r["page"]), {"impressions": 0, "best_query": None, "best_imp": 0, "pos": 0})
+        d["impressions"] += r["impressions"]
+        if r["impressions"] > d["best_imp"] and 4 <= r["position"] <= 30:
+            d.update(best_query=r["query"], best_imp=r["impressions"], pos=r["position"])
+    out = []
+    for p in posts:
+        if p["id"] in done:
+            continue
+        text = strip_html(p.get("content", {}).get("rendered", ""))
+        g = by_page.get(_norm(p["link"]), {})
+        out.append({
+            "id": p["id"], "url": p["link"], "slug": p["slug"],
+            "title": html.unescape(p["title"]["rendered"]), "words": len(text.split()),
+            "date": p.get("date"), "impressions": g.get("impressions", 0),
+            "gsc_keyword": g.get("best_query"),
+        })
+    # prioridade: impressoes no Google; depois os mais curtos
+    return sorted(out, key=lambda c: (-c["impressions"], c["words"]))
+
+
+def refresh_one(blog: Blog, post_url: str | None = None, dry_run: bool = False) -> dict[str, Any]:
+    cands = candidates(blog)
+    if post_url:
+        cands = [c for c in cands if _norm(c["url"]) == _norm(post_url)] or cands[:0]
+        if not cands:
+            raise RuntimeError(f"Post nao encontrado (ou ja atualizado): {post_url}")
+    if not cands:
+        raise RuntimeError("Nenhum post para atualizar")
+    c = cands[0]
+    wp = WordPress(blog, auth=not dry_run)
+    raw = wp.get_post(c["id"]) if not dry_run else None
+    existing = {
+        "id": c["id"], "url": c["url"], "slug": c["slug"], "title": c["title"],
+        "html": (raw or {}).get("content", {}).get("raw") or "",
+    }
+    if not existing["html"]:
+        pub = [p for p in WordPress(blog, auth=False).all_posts() if p["id"] == c["id"]]
+        existing["html"] = pub[0]["content"]["rendered"] if pub else ""
+
+    keyword, product_id = c.get("gsc_keyword"), None
+    products = [{"id": p.id, "name": p.name, "topics": p.topics} for p in blog.products]
+    guess = llm.structured(
+        f"Artigo: {c['title']} ({c['url']})\nInicio: {strip_html(existing['html'])[:1500]}\n"
+        f"Termo do Search Console: {keyword}\nProdutos: {products}\n"
+        f"Diga a palavra-chave principal (no idioma {blog.language_code}) e o produto que combina (ou null).",
+        KW_SCHEMA, model=blog.model, max_tokens=2000)
+    keyword = keyword or guess["keyword"]
+    product_id = guess.get("product_id")
+    log(blog.data_dir, f"Atualizando {c['url']} (keyword: {keyword}, {c['words']} palavras hoje)")
+    return run_one(blog, keyword=keyword, dry_run=dry_run, product_id=product_id, existing=existing)
