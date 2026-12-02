@@ -41,6 +41,8 @@ def cmd_check(blogs) -> None:
         try:
             from autopilot.wordpress import WordPress
             wp = WordPress(blog)
+            plug = wp.session.get(f"{blog.url}/llms.txt", timeout=30)
+            print(f"  {key}: plugin helper {'instalado' if plug.ok and 'Articles' in plug.text else 'NAO encontrado'}")
             r = wp.session.get(f"{wp.base}/users/me", params={"context": "edit"}, timeout=30)
             if not r.ok:
                 print(f"✘ WordPress {key}: HTTP {r.status_code} {r.text[:300]}")

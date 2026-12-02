@@ -18,7 +18,11 @@ class WordPress:
         self.session = requests.Session()
         self.session.headers.update(UA)
         if auth:
+            import base64
             self.session.auth = (blog.wp_user, blog.wp_password)
+            token = base64.b64encode(f"{blog.wp_user}:{blog.wp_password}".encode()).decode()
+            # muitas hospedagens apagam o cabecalho Authorization; o plugin helper le este
+            self.session.headers["X-Autopilot-Auth"] = f"Basic {token}"
 
     # ---------- leitura (nao precisa de senha) ----------
     def all_posts(self, max_pages: int = 20) -> list[dict[str, Any]]:

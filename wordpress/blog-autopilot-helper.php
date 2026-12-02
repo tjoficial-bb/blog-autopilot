@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Blog Autopilot Helper
  * Description: Blog Autopilot: campos SEO (Rank Math/Yoast) pela API, barra de CTA no celular, robots.txt liberado para IAs, /llms.txt e aviso IndexNow (Bing/ChatGPT) ao publicar.
- * Version: 1.1
+ * Version: 1.2
  *
  * Instalacao: envie este arquivo para wp-content/mu-plugins/ (crie a pasta se nao existir).
  * Ou compacte em .zip e instale em Plugins > Adicionar novo > Enviar plugin.
@@ -25,6 +25,18 @@ add_action('init', function () {
         ));
     }
 });
+
+// 1b) Login pela API mesmo quando a hospedagem remove o cabecalho Authorization
+//     (erro "rest_not_logged_in"). O Autopilot envia o mesmo login no cabecalho X-Autopilot-Auth.
+add_filter('determine_current_user', function ($user_id) {
+    if ($user_id || empty($_SERVER['HTTP_X_AUTOPILOT_AUTH'])) return $user_id;
+    $decoded = base64_decode(preg_replace('/^Basic\s+/i', '', $_SERVER['HTTP_X_AUTOPILOT_AUTH']), true);
+    if (!$decoded || strpos($decoded, ':') === false) return $user_id;
+    list($login, $pass) = explode(':', $decoded, 2);
+    add_filter('application_password_is_api_request', '__return_true');
+    $user = wp_authenticate_application_password(null, $login, $pass);
+    return ($user instanceof WP_User) ? $user->ID : $user_id;
+}, 30);
 
 // 3) IAs: libera os robos de busca de IA no robots.txt (ChatGPT, Perplexity, Claude, Gemini, Copilot)
 add_filter('robots_txt', function ($output, $public) {
