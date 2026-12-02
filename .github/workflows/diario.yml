@@ -9,6 +9,10 @@ on:
     paths: ["pedidos/*.yaml"]
   workflow_dispatch:            # botao "Run workflow" para rodar na hora
     inputs:
+      acao:
+        description: "diario = escrever | check = testar conexoes | pautas = gerar fila"
+        required: false
+        default: diario
       blog:
         description: "Blog (vazio = todos os do dia)"
         required: false
@@ -52,7 +56,11 @@ jobs:
       - name: Escrever artigos
         run: |
           if [ -z "$ANTHROPIC_API_KEY" ]; then echo "Falta configurar os Secrets (ANTHROPIC_API_KEY). Nada a fazer."; exit 0; fi
-          if [ "${{ github.event_name }}" = "push" ]; then
+          if [ "${{ inputs.acao }}" = "check" ]; then
+            python run.py check
+          elif [ "${{ inputs.acao }}" = "pautas" ]; then
+            python run.py pautas "${{ inputs.blog }}"
+          elif [ "${{ github.event_name }}" = "push" ]; then
             python run.py pedidos
           elif [ -n "${{ inputs.keyword }}" ]; then
             python run.py escrever "${{ inputs.blog }}" --kw "${{ inputs.keyword }}"
