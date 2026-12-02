@@ -208,6 +208,8 @@ def run_one(blog: Blog, keyword: str | None = None, dry_run: bool = False,
         if (ok_score and ok_len and not banned) or rnd == blog.max_revisions:
             break
         miss = missing_terms(brief, strip_html(article["html"])) if brief and not ok_score else []
+        if brief and not ok_score:
+            log(d, f"Termos do NeuronWriter faltando: {len(miss)} -> {', '.join(miss[:15])}")
         rev = writer.revise(blog, article, miss, banned, score, min_words=min_words, words=words)
         article.update({k: rev[k] for k in ("html", "seo_title", "meta_description")})
         log(d, f"Revisado: {rev['changes'][:200]}")

@@ -5,6 +5,7 @@ Atencao: cada /new-query gasta 1 analise do seu limite mensal.
 """
 from __future__ import annotations
 
+import re
 import time
 from typing import Any
 
@@ -108,12 +109,30 @@ def brief_from_query(data: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def _terms(value: Any) -> list[str]:
+    """Aceita lista de dicts {'t': ...}, lista de textos ou texto com um termo por linha."""
+    out: list[str] = []
+    if isinstance(value, str):
+        for line in value.splitlines():
+            term = re.split(r"[:\t]| - |\(", line)[0].strip(" -•*")
+            if term:
+                out.append(term)
+    elif isinstance(value, list):
+        for t in value:
+            term = t.get("t") if isinstance(t, dict) else str(t)
+            if term:
+                out.append(term)
+    return out
+
+
 def missing_terms(brief: dict[str, Any], text: str) -> list[str]:
-    """Termos recomendados que ainda nao aparecem no texto."""
+    """Termos recomendados (conteudo, H2 e titulo) que ainda nao aparecem no texto."""
     low = text.lower()
-    out = []
-    for t in brief.get("content_terms") or []:
-        term = t.get("t") if isinstance(t, dict) else None
-        if term and term.lower() not in low:
-            out.append(term)
-    return out[:40]
+    seen, out = set(), []
+    for key in ("content_terms", "h2_terms", "h1_terms", "entities"):
+        for term in _terms(brief.get(key)):
+            k = term.lower()
+            if k not in seen and k not in low:
+                seen.add(k)
+                out.append(term)
+    return out[:50]
