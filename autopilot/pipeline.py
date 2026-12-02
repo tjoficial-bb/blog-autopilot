@@ -127,7 +127,7 @@ def add_images(blog: Blog, article: dict[str, Any], art_dir: Path, wp: WordPress
         if photos:
             p = photos[(i - 1) % len(photos)]
             data = images.download(p["src"]["large"])
-            credit = f' · {tr("photo", lang)}: {h.escape(p.get("photographer", ""))} / Pexels'
+            credit = f' · {tr("photo", lang)}: {h.escape(p.get("photographer", ""))} / {p.get("source", "Pexels")}'
         if not data:
             data = images.make_tip_card(img["tip"], tr("tip", lang))
         url, _ = save(data, f"{slug}-{i}.jpg", img["alt"], img["caption"])

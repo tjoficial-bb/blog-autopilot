@@ -20,10 +20,27 @@ FONT_REG = str(ROOT / "assets/fonts/DejaVuSans.ttf")
 W, H = 1200, 675
 
 
-def pexels_search(query: str, n: int = 3, orientation: str = "landscape") -> list[dict[str, Any]]:
-    key = env("PEXELS_API_KEY", False)
+def pixabay_search(query: str, n: int = 3) -> list[dict[str, Any]]:
+    """Pixabay: gratis, uso comercial, sem atribuicao obrigatoria. Normaliza para o formato do Pexels."""
+    key = env("PIXABAY_API_KEY", False)
     if not key:
         return []
+    try:
+        r = requests.get("https://pixabay.com/api/", params={
+            "key": key, "q": query[:100], "image_type": "photo", "orientation": "horizontal",
+            "per_page": max(3, n), "safesearch": "true", "min_width": 1200}, timeout=30)
+        r.raise_for_status()
+        return [{"src": {"large": h["largeImageURL"], "large2x": h["largeImageURL"]},
+                 "photographer": h.get("user", ""), "source": "Pixabay"} for h in r.json().get("hits", [])][:n]
+    except Exception:  # noqa: BLE001
+        return []
+
+
+def pexels_search(query: str, n: int = 3, orientation: str = "landscape") -> list[dict[str, Any]]:
+    """Busca fotos: Pexels se houver chave, senao Pixabay."""
+    key = env("PEXELS_API_KEY", False)
+    if not key:
+        return pixabay_search(query, n)
     try:
         r = requests.get("https://api.pexels.com/v1/search", headers={"Authorization": key},
                          params={"query": query, "per_page": n, "orientation": orientation}, timeout=30)
