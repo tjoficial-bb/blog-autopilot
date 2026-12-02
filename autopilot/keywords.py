@@ -188,9 +188,21 @@ def niche_research(blog: Blog, theme: str) -> dict[str, Any]:
     """Pesquisa de nicho: tema amplo -> palavras com volume e pouca concorrencia (DataForSEO)."""
     from . import dataforseo
     seeds = [theme] + autocomplete(theme, blog.language_code, blog.country)[:19]
-    if not dataforseo.enabled():
-        return {"tema": theme, "aviso": "DataForSEO nao configurado; so autocomplete", "ideias": seeds}
-    opps = dataforseo.opportunities(seeds, blog.country, blog.language_code, top=40)
+    opps = None
+    if dataforseo.enabled():
+        try:
+            opps = dataforseo.opportunities(seeds, blog.country, blog.language_code, top=40)
+        except Exception as e:  # noqa: BLE001
+            print(f"DataForSEO indisponivel: {str(e)[:200]}")
+    if opps is None:
+        # sem volume: autocomplete expandido (o que as pessoas realmente digitam)
+        extra = []
+        for s2 in seeds[1:8]:
+            extra += autocomplete(s2, blog.language_code, blog.country, expand=False)
+        ideias = list(dict.fromkeys(seeds + extra))
+        for i in ideias:
+            print(f"autocomplete: {i}")
+        return {"tema": theme, "aviso": "sem volume (DataForSEO indisponivel)", "ideias": ideias}
     result = {"tema": theme, "blog": blog.key, "pais": blog.country, "criado": now(), "ideias": opps}
     safe = "".join(ch if ch.isalnum() else "-" for ch in theme.lower())[:40]
     write_json(blog.data_dir / f"nicho-{safe}.json", result)
