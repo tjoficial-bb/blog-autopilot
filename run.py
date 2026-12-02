@@ -1,0 +1,148 @@
+"""Blog Autopilot - linha de comando.
+
+Exemplos:
+  python run.py check                          # testa chaves e conexoes
+  python run.py analisar brasmed               # le o site e gera o perfil
+  python run.py pautas brasmed                 # pesquisa palavras-chave e monta a fila
+  python run.py escrever brasmed               # escreve o proximo artigo da fila (rascunho no WP)
+  python run.py escrever brasmed --kw "Moringa Wirkung"
+  python run.py escrever brasmed --teste       # nao envia ao WordPress, so gera o HTML local
+  python run.py diario                         # 1 artigo para cada blog (use no agendador)
+  python run.py pedidos                        # escreve os pedidos feitos pelo chat (pasta pedidos/)
+"""
+from __future__ import annotations
+
+import argparse
+import sys
+import traceback
+
+from autopilot.config import env, load_blogs
+
+
+def cmd_check(blogs) -> None:
+    print("Blogs configurados:", ", ".join(blogs))
+    try:
+        from autopilot import llm
+        llm.client().messages.create(model="claude-haiku-5-5", max_tokens=5,
+                                     messages=[{"role": "user", "content": "ok"}])
+        print("✔ Claude OK")
+    except Exception as e:  # noqa: BLE001
+        print("✘ Claude:", e)
+    if env("NEURONWRITER_API_KEY", False):
+        try:
+            from autopilot.neuron import Neuron
+            projects = Neuron().list_projects()
+            print("✔ NeuronWriter OK. Projetos:")
+            for p in projects:
+                print(f"    {p.get('project')}  {p.get('name')}  {p.get('language')}  {p.get('engine')}")
+        except Exception as e:  # noqa: BLE001
+            print("✘ NeuronWriter:", e)
+    for key, blog in blogs.items():
+        try:
+            from autopilot.wordpress import WordPress
+            wp = WordPress(blog)
+            r = wp.session.get(f"{wp.base}/users/me", timeout=30)
+            r.raise_for_status()
+            print(f"✔ WordPress {key}: logado como {r.json().get('name')}")
+        except Exception as e:  # noqa: BLE001
+            print(f"✘ WordPress {key}:", e)
+
+
+def cmd_pedidos(blogs) -> None:
+    """Processa pedidos/*.yaml (criados pelo Claude no chat): escreve agora e move para pedidos/feitos/."""
+    from pathlib import Path
+    import yaml
+    from autopilot.pipeline import run_one
+
+    pasta = Path(__file__).parent / "pedidos"
+    feitos = pasta / "feitos"
+    feitos.mkdir(parents=True, exist_ok=True)
+    failed = False
+    for f in sorted(pasta.glob("*.yaml")):
+        pedido = yaml.safe_load(f.read_text(encoding="utf-8")) or {}
+        resultados = []
+        for item in pedido.get("artigos", []):
+            blog = blogs.get(item.get("blog"))
+            if not blog:
+                resultados.append({**item, "erro": "blog desconhecido"})
+                continue
+            try:
+                rep = run_one(blog, keyword=item["keyword"], product_id=item.get("produto"))
+                resultados.append({**item, "url": rep.get("url"), "palavras": rep["words"],
+                                   "nota": rep["neuron_score"]})
+                print(f"[{blog.key}] OK -> {rep.get('url')}")
+            except Exception:  # noqa: BLE001
+                failed = True
+                resultados.append({**item, "erro": traceback.format_exc()[-500:]})
+                print(f"[{item.get('blog')}] ERRO:\n{traceback.format_exc()}")
+        pedido["resultados"] = resultados
+        (feitos / f.name).write_text(yaml.safe_dump(pedido, allow_unicode=True, sort_keys=False), encoding="utf-8")
+        f.unlink()
+    sys.exit(1 if failed else 0)
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description="Blog Autopilot")
+    ap.add_argument("acao", choices=["check", "analisar", "pautas", "escrever", "diario", "pedidos"])
+    ap.add_argument("blog", nargs="?")
+    ap.add_argument("--kw", help="palavra-chave especifica (pula a fila)")
+    ap.add_argument("--n", type=int, default=30, help="quantas pautas gerar")
+    ap.add_argument("--teste", action="store_true", help="nao envia ao WordPress")
+    args = ap.parse_args()
+
+    blogs = load_blogs()
+    if args.acao == "check":
+        return cmd_check(blogs)
+
+    if args.acao == "pedidos":
+        return cmd_pedidos(blogs)
+
+    if args.acao == "diario":
+        from autopilot.pipeline import run_one
+        from datetime import datetime, timedelta, timezone
+        today = datetime.now(timezone(timedelta(hours=-3))).weekday()  # horario de Brasilia
+        failed = False
+        for key, blog in blogs.items():
+            if args.blog and args.blog != key:
+                continue
+            if "TODO" in str(blog.get("wp_user")):
+                print(f"[{key}] ainda sem usuario do WordPress configurado, pulando")
+                continue
+            if not args.blog and today not in (blog.get("weekdays") or range(7)):
+                print(f"[{key}] hoje nao e dia de artigo, pulando")
+                continue
+            for _ in range(blog.posts_per_run):
+                try:
+                    rep = run_one(blog)
+                    print(f"[{key}] OK -> {rep.get('url') or rep['slug']} (nota {rep['neuron_score']})")
+                except Exception:  # noqa: BLE001
+                    failed = True
+                    print(f"[{key}] ERRO:\n{traceback.format_exc()}")
+        sys.exit(1 if failed else 0)
+
+    if not args.blog or args.blog not in blogs:
+        sys.exit(f"Informe o blog: {', '.join(blogs)}")
+    blog = blogs[args.blog]
+
+    if args.acao == "analisar":
+        from autopilot.site_profile import build_profile
+        p = build_profile(blog)
+        print("\nResumo:", p["niche_summary"])
+        print("\nProblemas encontrados:")
+        for i in p["issues"]:
+            print(" -", i)
+    elif args.acao == "pautas":
+        from autopilot.keywords import plan
+        for it in plan(blog, n=args.n):
+            print(f"{it['priority']:>2}. [{it['intent']}] {it['keyword']}  ->  {it['angle']}")
+    elif args.acao == "escrever":
+        from autopilot.pipeline import run_one
+        rep = run_one(blog, keyword=args.kw, dry_run=args.teste)
+        print("\nPronto:", rep.get("url") or f"data/{blog.key}/articles/{rep['slug']}.html")
+        print("Nota NeuronWriter:", rep["neuron_score"], "| Palavras:", rep["words"])
+        if rep["banned_claims_left"]:
+            print("ATENCAO, revise estes trechos:", rep["banned_claims_left"])
+
+
+if __name__ == "__main__":
+    main()

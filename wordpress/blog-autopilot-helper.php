@@ -1,0 +1,87 @@
+<?php
+/**
+ * Plugin Name: Blog Autopilot Helper
+ * Description: Blog Autopilot: campos SEO (Rank Math/Yoast) pela API, barra de CTA no celular, robots.txt liberado para IAs, /llms.txt e aviso IndexNow (Bing/ChatGPT) ao publicar.
+ * Version: 1.1
+ *
+ * Instalacao: envie este arquivo para wp-content/mu-plugins/ (crie a pasta se nao existir).
+ * Ou compacte em .zip e instale em Plugins > Adicionar novo > Enviar plugin.
+ */
+
+if (!defined('ABSPATH')) exit;
+
+// 1) Expor os campos SEO na API REST (so para quem pode editar posts)
+add_action('init', function () {
+    $keys = array(
+        'rank_math_title', 'rank_math_description', 'rank_math_focus_keyword',
+        '_yoast_wpseo_title', '_yoast_wpseo_metadesc', '_yoast_wpseo_focuskw',
+    );
+    foreach ($keys as $key) {
+        register_post_meta('post', $key, array(
+            'type'          => 'string',
+            'single'        => true,
+            'show_in_rest'  => true,
+            'auth_callback' => function () { return current_user_can('edit_posts'); },
+        ));
+    }
+});
+
+// 3) IAs: libera os robos de busca de IA no robots.txt (ChatGPT, Perplexity, Claude, Gemini, Copilot)
+add_filter('robots_txt', function ($output, $public) {
+    if (!$public) return $output;
+    $bots = array('OAI-SearchBot', 'ChatGPT-User', 'GPTBot', 'PerplexityBot', 'ClaudeBot',
+                  'Claude-SearchBot', 'Google-Extended', 'Bingbot', 'Applebot-Extended');
+    $out = "\n# Blog Autopilot: AI search crawlers\n";
+    foreach ($bots as $b) { $out .= "User-agent: $b\nAllow: /\n\n"; }
+    return $output . $out;
+}, 99, 2);
+
+// 4) /llms.txt: indice do site para modelos de IA (lista os 100 posts mais recentes)
+add_action('init', function () {
+    $path = trim(parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH), '/');
+    if ($path !== 'llms.txt') return;
+    header('Content-Type: text/plain; charset=utf-8');
+    echo '# ' . get_bloginfo('name') . "\n\n> " . get_bloginfo('description') . "\n\n## Articles\n\n";
+    $posts = get_posts(array('numberposts' => 100, 'post_status' => 'publish'));
+    foreach ($posts as $p) {
+        $desc = wp_strip_all_tags(get_the_excerpt($p));
+        echo '- [' . html_entity_decode(get_the_title($p)) . '](' . get_permalink($p) . '): ' . mb_substr($desc, 0, 160) . "\n";
+    }
+    exit;
+});
+
+// 5) IndexNow: avisa Bing (que alimenta o ChatGPT Search e o Copilot) quando um post e publicado
+function bap_indexnow_key() {
+    $key = get_option('bap_indexnow_key');
+    if (!$key) { $key = wp_generate_password(32, false, false); update_option('bap_indexnow_key', $key); }
+    return $key;
+}
+add_action('init', function () {
+    $path = trim(parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH), '/');
+    if ($path === bap_indexnow_key() . '.txt') { header('Content-Type: text/plain'); echo bap_indexnow_key(); exit; }
+});
+add_action('transition_post_status', function ($new, $old, $post) {
+    if ($new !== 'publish' || $old === 'publish' || $post->post_type !== 'post') return;
+    $url = get_permalink($post);
+    wp_remote_get('https://api.indexnow.org/indexnow?url=' . rawurlencode($url) . '&key=' . bap_indexnow_key(),
+                  array('timeout' => 5, 'blocking' => false));
+}, 10, 3);
+
+// 2) Estilos dos blocos (resumo + barra fixa de CTA no celular)
+add_action('wp_head', function () {
+    if (!is_singular('post')) return;
+    ?>
+    <style>
+      .bap-summary{background:#f5f5f4;border-radius:12px;padding:6px 20px;margin:20px 0}
+      .bap-cta a:hover{filter:brightness(1.08);transform:translateY(-1px)}
+      @media (max-width:700px){
+        .bap-sticky{display:flex!important;position:fixed;bottom:0;left:0;right:0;z-index:9999;
+          gap:10px;align-items:center;justify-content:space-between;background:#1c1917;color:#fff;
+          padding:10px 14px;font:600 14px/1.3 system-ui,sans-serif;box-shadow:0 -4px 18px rgba(0,0,0,.25)}
+        .bap-sticky a{background:#e8590c;color:#fff!important;padding:10px 14px;border-radius:8px;
+          text-decoration:none;white-space:nowrap}
+        body{padding-bottom:64px}
+      }
+    </style>
+    <?php
+});

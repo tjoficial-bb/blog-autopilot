@@ -1,0 +1,286 @@
+"""Fluxo completo de um artigo: pauta -> NeuronWriter -> pesquisa -> escrita ->
+revisao (nota, tamanho, conformidade) -> imagens -> CTAs -> WordPress (rascunho)."""
+from __future__ import annotations
+
+import html as h
+import json
+import re
+from datetime import date
+from pathlib import Path
+from typing import Any
+
+from . import compliance, cta, images, keywords, writer
+from .config import Blog
+from .neuron import Neuron, brief_from_query, missing_terms
+from .site_profile import load_profile
+from .storage import log, now, read_json, write_json
+from .wordpress import WordPress, strip_html
+
+T = {
+    "faq": {"de": "Häufige Fragen", "fr": "Questions fréquentes", "en": "Frequently Asked Questions",
+            "es": "Preguntas frecuentes"},
+    "note": {"de": "Hinweis", "fr": "Remarque", "en": "Note", "es": "Nota"},
+    "sources": {"de": "Quellen", "fr": "Sources", "en": "Sources", "es": "Fuentes"},
+    "updated": {"de": "Aktualisiert am", "fr": "Mis à jour le", "en": "Updated on", "es": "Actualizado el"},
+    "by": {"de": "von", "fr": "par", "en": "by", "es": "por"},
+    "photo": {"de": "Foto", "fr": "Photo", "en": "Photo", "es": "Foto"},
+    "tip": {"de": "Gut zu wissen", "fr": "Bon à savoir", "en": "Good to know", "es": "Dato clave"},
+}
+
+
+def tr(key: str, lang: str) -> str:
+    return T[key].get(lang, T[key]["en"])
+
+
+def body_words(article_html: str) -> int:
+    clean = re.sub(r"<!--.*?-->", " ", article_html)
+    return len(strip_html(clean).split())
+
+
+def _faq_html(faq: list[dict[str, str]], lang: str) -> str:
+    if not faq:
+        return ""
+    items = "".join(f"<h3>{h.escape(f['q'])}</h3><p>{h.escape(f['a'])}</p>" for f in faq)
+    schema = {
+        "@context": "https://schema.org", "@type": "FAQPage",
+        "mainEntity": [{"@type": "Question", "name": f["q"],
+                        "acceptedAnswer": {"@type": "Answer", "text": f["a"]}} for f in faq],
+    }
+    return (f'<h2>{tr("faq", lang)}</h2>{items}'
+            f'<script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>')
+
+
+def _article_schema(blog: Blog, article: dict[str, Any], cover_url: str | None) -> str:
+    author = blog.get("author_name") or f"Redaktion {blog.url.split('//')[-1]}"
+    schema = {
+        "@context": "https://schema.org", "@type": "Article",
+        "headline": article["h1"][:110], "description": article["meta_description"],
+        "inLanguage": blog.language_code, "datePublished": date.today().isoformat(),
+        "dateModified": date.today().isoformat(),
+        "author": {"@type": "Organization", "name": author, "url": blog.url},
+        "publisher": {"@type": "Organization", "name": blog.url.split("//")[-1], "url": blog.url},
+        "mainEntityOfPage": f"{blog.url}/{article['slug']}/",
+    }
+    if cover_url:
+        schema["image"] = cover_url
+    return f'<script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>'
+
+
+def _sources_html(sources: list[dict[str, str]], lang: str) -> str:
+    good = [s for s in sources or [] if s.get("url", "").startswith("http")]
+    if not good:
+        return ""
+    items = "".join(f'<li><a href="{h.escape(s["url"])}" target="_blank" rel="noopener">{h.escape(s["title"])}</a></li>'
+                    for s in good[:8])
+    return f'<h2>{tr("sources", lang)}</h2><ul class="bap-sources">{items}</ul>'
+
+
+def assemble(blog: Blog, article: dict[str, Any], product, tracking_id: str,
+             cover_url: str | None = None) -> str:
+    lang = blog.language_code
+    body = article["html"]
+    if product:
+        body = cta.inject(body, article["cta_copy"], product, tracking_id, lang)
+    else:
+        for p in cta.PLACEMENTS:
+            body = body.replace(f"<!--CTA:{p}-->", "")
+    body = re.sub(r"<!--IMG:\d-->", "", body)  # marcadores que sobraram
+    author = blog.get("author_name") or f"Redaktion {blog.url.split('//')[-1]}"
+    byline = (f'<p class="bap-byline" style="font-size:14px;color:#78716c;">'
+              f'{tr("updated", lang)} {date.today().strftime("%d.%m.%Y")} · {tr("by", lang)} {h.escape(author)}</p>')
+    disclosure = (f'<p class="bap-disclosure" style="font-size:13px;color:#78716c;border-bottom:1px solid #e7e5e4;'
+                  f'padding-bottom:10px;">{h.escape(blog.affiliate_disclosure.strip())}</p>'
+                  if product and blog.get("affiliate_disclosure") else "")
+    disclaimer = (f'<p class="bap-disclaimer" style="font-size:13px;color:#78716c;border-top:1px solid #e7e5e4;'
+                  f'padding-top:12px;margin-top:30px;"><strong>{tr("note", lang)}:</strong> '
+                  f'{h.escape(blog.medical_disclaimer.strip())}</p>'
+                  if blog.get("medical_disclaimer") else "")
+    return (byline + disclosure + body + _faq_html(article.get("faq", []), lang)
+            + _sources_html(article.get("sources", []), lang) + disclaimer
+            + _article_schema(blog, article, cover_url))
+
+
+def add_images(blog: Blog, article: dict[str, Any], art_dir: Path, wp: WordPress | None) -> tuple[str, int | None, str | None]:
+    """Cria capa + imagens do corpo. Devolve (html com <figure>, id da capa no WP, url da capa)."""
+    slug, lang = article["slug"], blog.language_code
+    html_body = article["html"]
+
+    def save(data: bytes, name: str, alt: str, caption: str) -> tuple[str, int | None]:
+        (art_dir / name).write_bytes(data)
+        if wp is None:
+            return name, None
+        m = wp.upload_media(data, name, alt=alt, caption=caption)
+        return m.get("source_url", name), m.get("id")
+
+    # capa
+    cover_photo = images.pexels_search(article.get("cover_query_en") or article["slug"].replace("-", " "), 1)
+    cover_bytes = images.make_cover(article["h1"], blog.url,
+                                    images.download(cover_photo[0]["src"]["large2x"]) if cover_photo else None)
+    cover_url, cover_id = save(cover_bytes, f"{slug}-cover.jpg", article["h1"], "")
+
+    # corpo
+    for i, img in enumerate(article.get("images", [])[:3], start=1):
+        marker = f"<!--IMG:{i}-->"
+        photos = images.pexels_search(img["photo_query_en"], 3)
+        credit = ""
+        data = None
+        if photos:
+            p = photos[(i - 1) % len(photos)]
+            data = images.download(p["src"]["large"])
+            credit = f' · {tr("photo", lang)}: {h.escape(p.get("photographer", ""))} / Pexels'
+        if not data:
+            data = images.make_tip_card(img["tip"], tr("tip", lang))
+        url, _ = save(data, f"{slug}-{i}.jpg", img["alt"], img["caption"])
+        figure = (f'<figure class="bap-figure"><img src="{h.escape(url)}" alt="{h.escape(img["alt"])}" '
+                  f'loading="lazy" width="1200" style="width:100%;height:auto;border-radius:12px;">'
+                  f'<figcaption style="font-size:13px;color:#78716c;">{h.escape(img["caption"])}{credit}</figcaption></figure>')
+        if marker in html_body:
+            html_body = html_body.replace(marker, figure, 1)
+        else:  # sem marcador: antes do H2 n*2
+            idx = [m.start() for m in re.finditer(r"<h2", html_body)]
+            pos = idx[min(len(idx) - 1, i * 2 - 1)] if idx else len(html_body)
+            html_body = html_body[:pos] + figure + html_body[pos:]
+    return html_body, cover_id, cover_url
+
+
+def run_one(blog: Blog, keyword: str | None = None, dry_run: bool = False,
+            product_id: str | None = None) -> dict[str, Any]:
+    d = blog.data_dir
+    profile = load_profile(blog)
+
+    # 1. Pauta
+    if keyword:
+        item = {"keyword": keyword, "secondary": [], "intent": "", "article_type": "",
+                "angle": "", "product_id": product_id, "category": blog.get("wp_category") or ""}
+    else:
+        item = keywords.next_item(blog)
+        if not item:
+            raise RuntimeError("Fila vazia e nao foi possivel planejar novas pautas")
+    log(d, f"== Artigo: '{item['keyword']}'")
+
+    product = cta.pick_product(blog.products, item.get("product_id"),
+                               item["keyword"] + " " + item.get("angle", ""))
+    log(d, f"Produto: {product.name if product else 'nenhum'}")
+
+    # 2. NeuronWriter (se falhar, ex. limite mensal, segue so com o Claude)
+    brief, query_id, nw = None, None, None
+    if blog.get("use_neuronwriter") and "TODO" not in str(blog.get("neuron_project")):
+        try:
+            nw = Neuron()
+            query_id = nw.find_query(blog.neuron_project, item["keyword"], blog.neuron_language, blog.neuron_engine)
+            if not query_id:
+                query_id = nw.new_query(blog.neuron_project, item["keyword"], blog.neuron_language,
+                                        blog.neuron_engine, blog.get("competitors_mode", "top-intent"))["query"]
+                log(d, f"NeuronWriter: nova analise {query_id} (gasta 1 credito)")
+            brief = brief_from_query(nw.wait_ready(query_id))
+            log(d, f"NeuronWriter: briefing pronto (concorrentes ~{brief.get('word_count_target')} palavras)")
+        except Exception as e:  # noqa: BLE001
+            log(d, f"NeuronWriter indisponivel ({e}); seguindo sem briefing")
+            nw, query_id, brief = None, None, None
+
+    # 3. Pesquisa + escrita
+    notes = writer.research(blog, item, product)
+    history = read_json(d / "history.json", [])
+    links = profile.get("posts", []) + [{"url": x.get("url"), "title": x.get("h1")} for x in history if x.get("url")]
+    article = writer.write_article(blog, item, brief, product, links, notes)
+    log(d, f"Rascunho escrito: {body_words(article['html'])} palavras")
+
+    # 4. Revisao: nota NeuronWriter + tamanho minimo + promessas proibidas
+    score = None
+    min_words = int(blog.word_count_min)
+    for rnd in range(blog.max_revisions + 1):
+        banned = compliance.banned_claims(article["html"] + json.dumps(article["cta_copy"], ensure_ascii=False),
+                                          blog.language_code)
+        words = body_words(article["html"])
+        if nw and query_id:
+            try:
+                score = nw.evaluate(query_id, article["html"], article["seo_title"], article["meta_description"])
+            except Exception as e:  # noqa: BLE001
+                log(d, f"NeuronWriter evaluate falhou: {e}")
+        log(d, f"Rodada {rnd}: nota={score} | palavras={words} | promessas proibidas={len(banned)}")
+        ok_score = score is None or score >= blog.min_neuron_score
+        ok_len = words >= min_words
+        if (ok_score and ok_len and not banned) or rnd == blog.max_revisions:
+            break
+        miss = missing_terms(brief, strip_html(article["html"])) if brief and not ok_score else []
+        rev = writer.revise(blog, article, miss, banned, score, min_words=min_words, words=words)
+        article.update({k: rev[k] for k in ("html", "seo_title", "meta_description")})
+        log(d, f"Revisado: {rev['changes'][:200]}")
+
+    # 5. Originalidade
+    try:
+        existing = [strip_html(p.get("content", {}).get("rendered", ""))
+                    for p in WordPress(blog, auth=False).all_posts()]
+    except Exception:  # noqa: BLE001
+        existing = []
+    overlap = compliance.internal_overlap(article["html"], existing)
+    if overlap > 0.15:
+        log(d, f"ATENCAO: {overlap:.0%} do texto repete trechos de um post existente")
+    cs = compliance.copyscape(article["html"])
+    if cs:
+        log(d, f"Copyscape: maior coincidencia {cs['max_percent']}%")
+
+    # 6. Imagens + montagem final
+    art_dir = d / "articles"
+    art_dir.mkdir(exist_ok=True)
+    wp = None if dry_run else WordPress(blog)
+    try:
+        article["html"], cover_id, cover_url = add_images(blog, article, art_dir, wp)
+        log(d, "Imagens: capa + 3 imagens no corpo")
+    except Exception as e:  # noqa: BLE001
+        cover_id, cover_url = None, None
+        log(d, f"Imagens falharam (artigo segue sem): {e}")
+
+    tracking_id = f"{blog.key[:4]}{article['slug'][:18]}"
+    final_html = assemble(blog, article, product, tracking_id, cover_url)
+    banned_final = compliance.banned_claims(final_html, blog.language_code)
+
+    report = {
+        "keyword": item["keyword"], "h1": article["h1"], "slug": article["slug"],
+        "seo_title": article["seo_title"], "meta_description": article["meta_description"],
+        "neuron_score": score, "neuron_query": query_id, "words": body_words(article["html"]),
+        "product": product.id if product else None, "tracking_id": tracking_id,
+        "banned_claims_left": banned_final, "internal_overlap": overlap,
+        "copyscape": cs, "created_at": now(),
+    }
+    (art_dir / f"{article['slug']}.html").write_text(preview_page(article, final_html, cover_url), encoding="utf-8")
+    write_json(art_dir / f"{article['slug']}.json", {**report, "article": article})
+
+    # 7. WordPress + NeuronWriter
+    if wp is not None:
+        post = wp.create_post(
+            title=article["h1"], content=final_html, slug=article["slug"], excerpt=article["excerpt"],
+            status=blog.publish_status, category=item.get("category") or blog.get("wp_category"),
+            tags=article.get("tags"), seo_title=article["seo_title"],
+            meta_description=article["meta_description"], focus_keyword=item["keyword"],
+            featured_media=cover_id,
+        )
+        report.update({"wp_id": post["id"], "url": post.get("link"), "status": post.get("status")})
+        log(d, f"WordPress: post {post['id']} salvo como '{post.get('status')}'")
+        if nw and query_id:
+            try:
+                nw.import_content(query_id, final_html, article["seo_title"], article["meta_description"])
+            except Exception as e:  # noqa: BLE001
+                log(d, f"NeuronWriter import falhou (nao critico): {e}")
+
+    history.append(report)
+    write_json(d / "history.json", history)
+    if not keyword:
+        keywords.pop_item(blog, item["keyword"])
+    return report
+
+
+def preview_page(article: dict[str, Any], body: str, cover: str | None = None) -> str:
+    cover_tag = f'<img src="{h.escape(cover)}" alt="" style="width:100%;border-radius:14px">' if cover else ''
+    return f"""<!DOCTYPE html><html><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{h.escape(article['seo_title'])}</title>
+<meta name="description" content="{h.escape(article['meta_description'])}">
+<style>body{{font-family:Georgia,serif;max-width:760px;margin:40px auto;padding:0 18px;line-height:1.7;color:#1c1917}}
+h1,h2,h3{{font-family:system-ui,sans-serif;line-height:1.25}} table{{border-collapse:collapse;width:100%}}
+td,th{{border:1px solid #e7e5e4;padding:8px}} .bap-summary{{background:#f5f5f4;border-radius:12px;padding:6px 20px}}
+figure{{margin:28px 0}}
+@media(max-width:700px){{.bap-sticky{{display:flex!important;position:fixed;bottom:0;left:0;right:0;gap:10px;
+align-items:center;justify-content:space-between;background:#1c1917;color:#fff;padding:10px 14px;font:600 14px system-ui;z-index:99}}
+.bap-sticky a{{background:#e8590c;color:#fff;padding:10px 14px;border-radius:8px;text-decoration:none;white-space:nowrap}}}}
+</style></head><body>{cover_tag}<h1>{h.escape(article['h1'])}</h1>{body}</body></html>"""

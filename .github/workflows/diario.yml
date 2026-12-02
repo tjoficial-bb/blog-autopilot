@@ -1,0 +1,72 @@
+# Roda sozinho na nuvem do GitHub (gratis), todo dia as 07:40 de Brasilia.
+# Seu computador pode ficar desligado.
+name: Artigos diarios
+
+on:
+  schedule:
+    - cron: "40 10 * * *"       # 10:40 UTC = 07:40 em Brasilia
+  push:                         # pedidos feitos pelo Claude no chat
+    paths: ["pedidos/*.yaml"]
+  workflow_dispatch:            # botao "Run workflow" para rodar na hora
+    inputs:
+      blog:
+        description: "Blog (vazio = todos os do dia)"
+        required: false
+      keyword:
+        description: "Palavra-chave especifica (opcional, exige blog)"
+        required: false
+
+permissions:
+  contents: write               # para salvar fila/historico de volta no repositorio
+
+concurrency:
+  group: autopilot
+  cancel-in-progress: false
+
+jobs:
+  escrever:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      NEURONWRITER_API_KEY: ${{ secrets.NEURONWRITER_API_KEY }}
+      PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+      WP_PASS_BRASMED: ${{ secrets.WP_PASS_BRASMED }}
+      WP_PASS_FR: ${{ secrets.WP_PASS_FR }}
+      WP_PASS_EN: ${{ secrets.WP_PASS_EN }}
+      WP_PASS_MX: ${{ secrets.WP_PASS_MX }}
+      COPYSCAPE_USER: ${{ secrets.COPYSCAPE_USER }}
+      COPYSCAPE_KEY: ${{ secrets.COPYSCAPE_KEY }}
+      GSC_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
+      GSC_SERVICE_ACCOUNT_JSON: config/gsc-service-account.json
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Search Console (se configurado)
+        run: |
+          if [ -n "$GSC_JSON" ]; then echo "$GSC_JSON" > config/gsc-service-account.json; fi
+      - name: Escrever artigos
+        run: |
+          if [ -z "$ANTHROPIC_API_KEY" ]; then echo "Falta configurar os Secrets (ANTHROPIC_API_KEY). Nada a fazer."; exit 0; fi
+          if [ "${{ github.event_name }}" = "push" ]; then
+            python run.py pedidos
+          elif [ -n "${{ inputs.keyword }}" ]; then
+            python run.py escrever "${{ inputs.blog }}" --kw "${{ inputs.keyword }}"
+          elif [ -n "${{ inputs.blog }}" ]; then
+            python run.py diario "${{ inputs.blog }}"
+          else
+            python run.py diario
+          fi
+      - name: Salvar fila e historico
+        if: always()
+        run: |
+          rm -f config/gsc-service-account.json
+          git config user.name "blog-autopilot"
+          git config user.email "autopilot@users.noreply.github.com"
+          git add -A data pedidos
+          git commit -m "Artigos $(date -u +%F)" || echo "nada novo"
+          git pull --rebase && git push

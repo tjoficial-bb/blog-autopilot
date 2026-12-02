@@ -1,0 +1,93 @@
+"""Carrega blogs.yaml + .env e entrega a configuracao de cada blog."""
+from __future__ import annotations
+
+import os
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any
+
+import yaml
+from dotenv import load_dotenv
+
+ROOT = Path(__file__).resolve().parent.parent
+CONFIG_DIR = ROOT / "config"
+DATA_DIR = ROOT / "data"
+
+load_dotenv(ROOT / ".env")
+
+
+@dataclass
+class Product:
+    id: str
+    name: str
+    hoplink: str
+    tracking_param: str = "tid"
+    topics: list[str] = field(default_factory=list)
+    selling_points: list[str] = field(default_factory=list)
+    guarantee: str = ""
+    offer: str = ""
+
+    def link(self, tracking_id: str) -> str:
+        """Hoplink com ID de rastreio por artigo (para saber qual artigo vendeu)."""
+        if not tracking_id or not self.tracking_param:
+            return self.hoplink
+        sep = "&" if "?" in self.hoplink else "?"
+        # ClickBank aceita ate 24 caracteres alfanumericos no tid
+        clean = "".join(ch for ch in tracking_id if ch.isalnum())[:24]
+        return f"{self.hoplink}{sep}{self.tracking_param}={clean}"
+
+
+@dataclass
+class Blog:
+    key: str
+    raw: dict[str, Any]
+
+    def __getattr__(self, item: str) -> Any:  # acesso tipo blog.url
+        raw = self.__dict__["raw"]
+        if item in raw:
+            return raw[item]
+        raise AttributeError(item)
+
+    def get(self, item: str, default: Any = None) -> Any:
+        return self.raw.get(item, default)
+
+    @property
+    def products(self) -> list[Product]:
+        return [Product(**p) for p in self.raw.get("products", [])]
+
+    @property
+    def wp_password(self) -> str:
+        env = self.raw.get("wp_password_env", "")
+        value = os.getenv(env, "")
+        if not value:
+            raise RuntimeError(f"Defina {env} no arquivo .env (senha de aplicativo do WordPress)")
+        return value
+
+    @property
+    def data_dir(self) -> Path:
+        d = DATA_DIR / self.key
+        d.mkdir(parents=True, exist_ok=True)
+        return d
+
+
+def load_blogs(path: Path | None = None) -> dict[str, Blog]:
+    path = path or CONFIG_DIR / "blogs.yaml"
+    cfg = yaml.safe_load(path.read_text(encoding="utf-8"))
+    defaults = cfg.get("defaults", {})
+    blogs = {}
+    for key, raw in (cfg.get("blogs") or {}).items():
+        merged = {**defaults, **raw}
+        merged["url"] = merged["url"].rstrip("/")
+        blogs[key] = Blog(key=key, raw=merged)
+    return blogs
+
+
+def load_compliance() -> dict[str, list[str]]:
+    return yaml.safe_load((CONFIG_DIR / "compliance.yaml").read_text(encoding="utf-8"))
+
+
+def env(name: str, required: bool = True) -> str:
+    value = os.getenv(name, "")
+    if required and not value:
+        raise RuntimeError(f"Defina {name} no arquivo .env")
+    return value

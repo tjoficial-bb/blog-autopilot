@@ -1,0 +1,44 @@
+# Frases que NAO podem aparecer (promessas de cura / garantia de resultado).
+# Sao expressoes regulares, sem diferenciar maiusculas. Ajuste a vontade.
+# Motivo: FTC (EUA), Reg. UE 1924/2006 + HWG (Alemanha), COFEPRIS (Mexico),
+# e as regras da ClickBank / BuyGoods proibem promessas de cura.
+
+de:
+  - '\bheilt\b'
+  - '\bheilen\b'
+  - '\bheilung\b'
+  - 'garantiert (wirk|hilf|weg|geheilt)'
+  - '100\s?% (wirksam|sicher|natürlich geheilt)'
+  - 'ersetzt (das |die |den )?(medikament|arzt|therapie)'
+  - 'ohne nebenwirkungen'
+  - 'wundermittel'
+  - 'klinisch bewiesen'
+  - 'für immer (los|weg|befreit)'
+fr:
+  - '\bguérit\b'
+  - '\bguérir\b'
+  - 'garanti(e)? (de|à) (guérir|fonctionner)'
+  - 'remplace (le|votre) (médicament|médecin|traitement)'
+  - 'sans effets? secondaires?'
+  - 'remède miracle'
+  - 'cliniquement prouvé'
+  - '100\s?% efficace'
+en:
+  - '\bcures?\b'
+  - '\bcured\b'
+  - 'guaranteed (to work|results|to cure)'
+  - 'replaces? (your )?(medication|doctor|treatment)'
+  - 'no side effects'
+  - 'miracle (cure|pill)'
+  - 'clinically proven'
+  - '100\s?% effective'
+  - 'doctors hate'
+es:
+  - '\bcura\b'
+  - '\bcurar\b'
+  - 'garantizad[oa] (que funciona|resultados)'
+  - 'reemplaza (tu |el |la )?(medicamento|médico|tratamiento)'
+  - 'sin efectos secundarios'
+  - 'remedio milagroso'
+  - 'clínicamente comprobado'
+  - '100\s?% efectivo'

@@ -1,0 +1,134 @@
+# ============================================================
+#  CONFIGURACAO DOS BLOGS
+#  Um bloco por blog. Os campos marcados TODO precisam ser preenchidos.
+# ============================================================
+
+defaults:
+  model: claude-sonnet-5-5        # modelo do Claude para escrever (claude-opus-5-5 = melhor e mais caro)
+  posts_per_run: 1                # artigos por execucao (por blog)
+  publish_status: draft           # draft = rascunho (recomendado) | publish | future
+  min_neuron_score: 70            # nota minima do NeuronWriter antes de salvar
+  max_revisions: 2                # quantas vezes o Claude reescreve para subir a nota
+  word_count_min: 2000            # minimo de palavras por artigo
+  word_count_max: 3500
+  competitors_mode: top-intent    # top10 | top30 | top-intent
+  research: true                  # pesquisa fontes na web antes de escrever
+  # Dias da semana em que cada blog recebe artigo (0=seg ... 6=dom).
+  # 4 blogs x 4 dias = ~69 artigos/mes, dentro das 75 analises do seu NeuronWriter.
+  weekdays: [0, 1, 3, 5]
+
+blogs:
+
+  brasmed:
+    url: https://brasmed.de
+    language_code: de               # de | fr | en | es
+    country: DE
+    neuron_language: German         # nome do idioma no NeuronWriter
+    neuron_engine: google.de
+    neuron_project: TODO_ID_DO_PROJETO   # pegue na URL do projeto no NeuronWriter
+    weekdays: [0, 2, 4, 6]          # seg, qua, sex, dom
+    author_name: Redaktion Brasmed
+    use_neuronwriter: true
+    gsc_property: sc-domain:brasmed.de   # ou https://brasmed.de/
+    wp_user: TODO_USUARIO_WP
+    wp_password_env: WP_PASS_BRASMED
+    wp_category: null               # nome da categoria (cria se nao existir). null = usa a do plano
+    author_persona: >
+      Redaktion Brasmed – ein kleines Team, das Gesundheitsthemen verständlich
+      aufbereitet, Studien und Verbraucherinformationen prüft und offen sagt,
+      wenn die Beweislage dünn ist.
+    tone: "Du-Form, warm, klar, ehrlich, ohne Fachchinesisch"
+    affiliate_disclosure: >
+      Hinweis: Dieser Beitrag enthält Affiliate-Links (Werbung). Wenn du über
+      einen dieser Links kaufst, erhalten wir eine kleine Provision – für dich
+      ändert sich der Preis nicht.
+    medical_disclaimer: >
+      Die Inhalte dieses Artikels dienen ausschließlich der allgemeinen
+      Information und ersetzen keine ärztliche Beratung, Diagnose oder
+      Behandlung. Sprich vor der Einnahme von Nahrungsergänzungsmitteln mit
+      deiner Ärztin oder deinem Arzt – besonders in Schwangerschaft und
+      Stillzeit oder wenn du Medikamente nimmst.
+    # Produtos: sao adicionados pelo Claude quando voce manda nome + link no chat.
+    products: []
+
+  brasmed_fr:
+    url: https://brasmed.fr
+    language_code: fr
+    country: FR
+    neuron_language: French
+    neuron_engine: google.fr
+    neuron_project: TODO_ID_DO_PROJETO
+    use_neuronwriter: true
+    weekdays: [1, 3, 5, 6]          # ter, qui, sab, dom
+    gsc_property: sc-domain:brasmed.fr
+    wp_user: TODO_USUARIO_WP
+    wp_password_env: WP_PASS_FR
+    wp_category: null
+    author_name: Rédaction Brasmed
+    author_persona: >
+      La rédaction de Brasmed : une petite équipe qui vulgarise les sujets de santé,
+      vérifie les études et les sources officielles, et dit clairement quand les preuves manquent.
+    tone: "tutoiement léger ou vouvoiement chaleureux, clair, honnête, sans jargon"
+    affiliate_disclosure: >
+      Transparence : cet article contient des liens d'affiliation. Si vous achetez via
+      l'un de ces liens, nous touchons une petite commission, sans surcoût pour vous.
+    medical_disclaimer: >
+      Les informations de cet article sont fournies à titre général et ne remplacent pas
+      l'avis d'un médecin ou d'un pharmacien. Demandez conseil avant de prendre un
+      complément alimentaire, surtout en cas de grossesse, d'allaitement ou de traitement.
+    products: []
+
+  mywebsite_en:
+    url: https://mywebsiteofficial.com
+    language_code: en
+    country: US
+    neuron_language: English
+    neuron_engine: google.com
+    neuron_project: TODO_ID_DO_PROJETO
+    use_neuronwriter: true
+    weekdays: [0, 2, 4, 5]          # seg, qua, sex, sab
+    gsc_property: sc-domain:mywebsiteofficial.com
+    wp_user: TODO_USUARIO_WP
+    wp_password_env: WP_PASS_EN
+    wp_category: null
+    author_name: MyWebsiteOfficial Editorial Team
+    author_persona: >
+      The MyWebsiteOfficial editorial team reviews health products and supplements,
+      checks official sources and studies, and is upfront about what the evidence
+      does and doesn't show.
+    tone: "friendly, direct, plain American English, honest reviewer voice"
+    affiliate_disclosure: >
+      Disclosure: This article contains affiliate links. If you buy through them, we may
+      earn a commission at no extra cost to you.
+    medical_disclaimer: >
+      This content is for general information only and is not medical advice. Talk to your
+      doctor before taking any supplement, especially if you are pregnant, nursing, or take
+      medication. Statements about supplements have not been evaluated by the FDA.
+    products: []
+
+  brasmed_mx:
+    url: https://brasmed.com.mx
+    language_code: es
+    country: MX
+    neuron_language: Spanish
+    neuron_engine: google.com.mx
+    neuron_project: TODO_ID_DO_PROJETO
+    use_neuronwriter: true
+    weekdays: [1, 3, 5, 6]          # ter, qui, sab, dom
+    gsc_property: sc-domain:brasmed.com.mx
+    wp_user: TODO_USUARIO_WP
+    wp_password_env: WP_PASS_MX
+    wp_category: null
+    author_name: Redacción Brasmed
+    author_persona: >
+      La redacción de Brasmed: un equipo pequeño que explica temas de salud de forma clara,
+      revisa estudios y fuentes oficiales y dice con honestidad cuando la evidencia es limitada.
+    tone: "tú, cercano, español de México, claro y honesto"
+    affiliate_disclosure: >
+      Aviso: este artículo contiene enlaces de afiliado. Si compras a través de ellos,
+      recibimos una pequeña comisión sin costo extra para ti.
+    medical_disclaimer: >
+      La información de este artículo es solo de carácter general y no sustituye la consulta
+      con un médico. Consulta a un profesional antes de tomar suplementos, sobre todo si estás
+      embarazada, en lactancia o tomas medicamentos.
+    products: []

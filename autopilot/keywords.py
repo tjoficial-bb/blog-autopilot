@@ -1,0 +1,171 @@
+"""Pesquisa de palavras-chave: Search Console + autocomplete do Google + planejamento com Claude."""
+from __future__ import annotations
+
+import os
+import time
+from datetime import date, timedelta
+from typing import Any
+
+import requests
+
+from . import llm
+from .config import ROOT, Blog
+from .site_profile import load_profile
+from .storage import log, now, read_json, write_json
+
+
+# ---------------- Google Search Console ----------------
+def gsc_queries(blog: Blog, days: int = 90) -> list[dict[str, Any]]:
+    """Consultas com impressoes nos ultimos X dias (precisa de conta de servico)."""
+    key_path = os.getenv("GSC_SERVICE_ACCOUNT_JSON", "")
+    if not key_path or not blog.get("gsc_property"):
+        return []
+    path = (ROOT / key_path) if not os.path.isabs(key_path) else key_path
+    if not os.path.exists(path):
+        log(blog.data_dir, f"Search Console: arquivo {path} nao encontrado, pulando")
+        return []
+    from google.oauth2 import service_account
+    from googleapiclient.discovery import build
+
+    creds = service_account.Credentials.from_service_account_file(
+        str(path), scopes=["https://www.googleapis.com/auth/webmasters.readonly"])
+    svc = build("searchconsole", "v1", credentials=creds, cache_discovery=False)
+    end = date.today() - timedelta(days=3)
+    body = {
+        "startDate": str(end - timedelta(days=days)),
+        "endDate": str(end),
+        "dimensions": ["query", "page"],
+        "rowLimit": 5000,
+    }
+    try:
+        resp = svc.searchanalytics().query(siteUrl=blog.gsc_property, body=body).execute()
+    except Exception as e:  # noqa: BLE001
+        log(blog.data_dir, f"Search Console falhou: {e}")
+        return []
+    rows = []
+    for r in resp.get("rows", []):
+        rows.append({
+            "query": r["keys"][0], "page": r["keys"][1],
+            "clicks": r["clicks"], "impressions": r["impressions"],
+            "ctr": round(r["ctr"], 4), "position": round(r["position"], 1),
+        })
+    return rows
+
+
+def striking_distance(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Termos entre a posicao 8 e 30 com impressoes: os mais rapidos de subir."""
+    out = [r for r in rows if 8 <= r["position"] <= 30 and r["impressions"] >= 20]
+    return sorted(out, key=lambda r: r["impressions"], reverse=True)[:80]
+
+
+# ---------------- Autocomplete do Google ----------------
+def autocomplete(seed: str, lang: str, country: str, expand: bool = True) -> list[str]:
+    url = "https://suggestqueries.google.com/complete/search"
+    seeds = [seed]
+    if expand:
+        mods = {"de": ["was", "wie", "erfahrungen", "kaufen", "test", "wirkung", "vs"],
+                "fr": ["comment", "pourquoi", "avis", "acheter", "effets", "vs"],
+                "en": ["how", "why", "review", "buy", "best", "vs", "side effects"],
+                "es": ["como", "para que sirve", "opiniones", "comprar", "mejor", "vs"]}
+        seeds += [f"{seed} {m}" for m in mods.get(lang, [])]
+    found: list[str] = []
+    for s in seeds:
+        try:
+            r = requests.get(url, params={"client": "firefox", "hl": lang, "gl": country.lower(), "q": s},
+                             timeout=15, headers={"User-Agent": "Mozilla/5.0"})
+            found += r.json()[1]
+        except Exception:  # noqa: BLE001
+            pass
+        time.sleep(0.7)
+    seen, out = set(), []
+    for f in found:
+        if f.lower() not in seen:
+            seen.add(f.lower())
+            out.append(f)
+    return out
+
+
+# ---------------- Planejamento ----------------
+PLAN_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "items": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "keyword": {"type": "string", "description": "palavra-chave principal, no idioma do blog"},
+                    "secondary": {"type": "array", "items": {"type": "string"}},
+                    "intent": {"type": "string", "enum": ["informational", "commercial", "transactional",
+                                                          "comparison", "review"]},
+                    "article_type": {"type": "string",
+                                     "description": "guia, review, comparativo, lista, how-to..."},
+                    "angle": {"type": "string", "description": "angulo unico do artigo (em portugues)"},
+                    "product_id": {"type": ["string", "null"]},
+                    "category": {"type": "string", "description": "categoria WP no idioma do blog"},
+                    "priority": {"type": "integer", "description": "1 = mais urgente"},
+                    "why": {"type": "string", "description": "por que esse tema (em portugues)"},
+                },
+                "required": ["keyword", "secondary", "intent", "article_type", "angle",
+                             "product_id", "category", "priority", "why"],
+            },
+        }
+    },
+    "required": ["items"],
+}
+
+
+def plan(blog: Blog, n: int = 30, seeds: list[str] | None = None) -> list[dict[str, Any]]:
+    profile = load_profile(blog)
+    gsc = striking_distance(gsc_queries(blog))
+    seeds = seeds or [t for p in blog.products for t in p.topics[:3]]
+    suggestions = {s: autocomplete(s, blog.language_code, blog.country) for s in seeds[:8]}
+    queue = read_json(blog.data_dir / "queue.json", [])
+    history = read_json(blog.data_dir / "history.json", [])
+    taken = [q["keyword"] for q in queue] + [h["keyword"] for h in history] + \
+            [p["title"] for p in profile.get("posts", [])]
+
+    products = [{"id": p.id, "name": p.name, "topics": p.topics} for p in blog.products]
+    prompt = f"""Monte uma fila de {n} artigos para o blog {blog.url}
+(idioma {blog.language_code}, pais {blog.country}).
+
+Perfil do site: {profile.get('niche_summary')}
+Clusters e lacunas: {profile.get('topic_clusters')}
+Produtos de afiliado: {products}
+
+Search Console - termos em 'distancia de ataque' (posicao 8-30): {gsc[:60]}
+Autocomplete do Google: {suggestions}
+
+Ja existe / ja na fila (NAO repetir nem canibalizar): {taken}
+
+Regras:
+- Misture ~60% artigos de fundo de funil (review, 'Erfahrungen', comparativo, 'kaufen',
+  'Wirkung' do produto/ingrediente) e ~40% topo de funil que leve ao produto.
+- Cada artigo precisa de um angulo proprio; nada de variacoes da mesma palavra.
+- Se um termo do Search Console ja tem pagina, so sugira se for outra intencao.
+- Toda palavra-chave deve soar natural para um nativo de {blog.country}.
+"""
+    result = llm.structured(prompt, PLAN_SCHEMA, model=blog.model, max_tokens=24000)
+    items = sorted(result["items"], key=lambda x: x["priority"])
+    for it in items:
+        it["added_at"] = now()
+    queue.extend(items)
+    write_json(blog.data_dir / "queue.json", queue)
+    if gsc:
+        write_json(blog.data_dir / "gsc_striking_distance.json", gsc)
+    log(blog.data_dir, f"{len(items)} pautas novas adicionadas em queue.json")
+    return items
+
+
+def next_item(blog: Blog) -> dict[str, Any] | None:
+    queue = read_json(blog.data_dir / "queue.json", [])
+    if not queue:
+        plan(blog)
+        queue = read_json(blog.data_dir / "queue.json", [])
+    return queue[0] if queue else None
+
+
+def pop_item(blog: Blog, keyword: str) -> None:
+    queue = read_json(blog.data_dir / "queue.json", [])
+    queue = [q for q in queue if q["keyword"] != keyword]
+    write_json(blog.data_dir / "queue.json", queue)

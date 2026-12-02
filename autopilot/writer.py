@@ -1,0 +1,207 @@
+"""Pesquisa + redacao do artigo com o Claude."""
+from __future__ import annotations
+
+from typing import Any
+
+from . import llm
+from .config import Blog, Product
+from .cta import CTA_COPY_SCHEMA
+
+LANG_NAMES = {"de": "alemão (Alemanha)", "fr": "francês (França)", "en": "inglês",
+              "es": "espanhol (México)"}
+
+ARTICLE_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "h1": {"type": "string", "description": "Titulo do artigo (H1)"},
+        "seo_title": {"type": "string", "description": "Title tag, max 60 caracteres, keyword no inicio"},
+        "slug": {"type": "string", "description": "slug curto, sem acentos, com a keyword"},
+        "meta_description": {"type": "string", "description": "120-155 caracteres, com beneficio e chamada"},
+        "excerpt": {"type": "string"},
+        "html": {"type": "string", "description": "Corpo do artigo em HTML (sem H1)"},
+        "faq": {"type": "array", "items": {"type": "object", "properties": {
+            "q": {"type": "string"}, "a": {"type": "string"}}, "required": ["q", "a"]}},
+        "tags": {"type": "array", "items": {"type": "string"}},
+        "cta_copy": CTA_COPY_SCHEMA,
+        "images": {
+            "type": "array",
+            "description": "Exatamente 3 imagens, na ordem dos marcadores <!--IMG:1-->, <!--IMG:2-->, <!--IMG:3-->",
+            "items": {"type": "object", "properties": {
+                "photo_query_en": {"type": "string",
+                                   "description": "busca curta EM INGLES para banco de fotos (ex.: 'moringa leaves powder')"},
+                "alt": {"type": "string", "description": "alt text descritivo no idioma do blog, com a keyword quando natural"},
+                "caption": {"type": "string", "description": "legenda curta no idioma do blog"},
+                "tip": {"type": "string", "description": "frase-chave de ate 15 palavras (usada se nao houver foto)"},
+            }, "required": ["photo_query_en", "alt", "caption", "tip"]},
+        },
+        "cover_query_en": {"type": "string", "description": "busca em ingles para a foto de fundo da capa"},
+        "sources": {"type": "array", "description": "Fontes usadas (das notas de pesquisa)",
+                    "items": {"type": "object", "properties": {
+                        "title": {"type": "string"}, "url": {"type": "string"}},
+                        "required": ["title", "url"]}},
+    },
+    "required": ["h1", "seo_title", "slug", "meta_description", "excerpt", "html", "faq", "tags",
+                 "cta_copy", "images", "cover_query_en", "sources"],
+}
+
+REVISION_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "html": {"type": "string"},
+        "seo_title": {"type": "string"},
+        "meta_description": {"type": "string"},
+        "changes": {"type": "string", "description": "o que mudou (em portugues)"},
+    },
+    "required": ["html", "seo_title", "meta_description", "changes"],
+}
+
+
+def research(blog: Blog, item: dict[str, Any], product: Product | None) -> str:
+    """Pesquisa na web com a ferramenta de busca do Claude. Devolve notas com fontes."""
+    if not blog.get("research", True):
+        return ""
+    prompt = f"""Pesquise para um artigo de blog sobre "{item['keyword']}"
+(publico: {blog.country}, idioma {blog.language_code}).
+Angulo: {item.get('angle')}
+Produto relacionado: {product.name if product else 'nenhum'}
+
+Traga em notas curtas (em portugues), cada uma com a URL da fonte:
+1. Fatos e numeros confiaveis (orgaos de saude, estudos, associacoes medicas, orgaos de consumidor).
+2. O que a ciencia diz e NAO diz (limites das evidencias).
+3. Riscos, contraindicacoes e interacoes relevantes.
+4. Duvidas reais das pessoas sobre o tema.
+Prefira fontes do proprio pais ({blog.country}). Nao invente nada."""
+    try:
+        resp = llm.client().messages.create(
+            model=blog.model,
+            max_tokens=6000,
+            tools=[{"type": blog.get("web_search_tool", "web_search_20250305"),
+                    "name": "web_search", "max_uses": 6}],
+            messages=[{"role": "user", "content": prompt}],
+        )
+        return "\n".join(b.text for b in resp.content if getattr(b, "type", "") == "text")
+    except Exception as e:  # noqa: BLE001 - busca e opcional
+        print(f"  (pesquisa web indisponivel: {e})")
+        return ""
+
+
+def write_article(
+    blog: Blog,
+    item: dict[str, Any],
+    brief: dict[str, Any] | None,
+    product: Product | None,
+    internal_links: list[dict[str, str]],
+    notes: str,
+) -> dict[str, Any]:
+    wc_target = (brief or {}).get("word_count_target") or 0
+    # sempre acima do minimo (2000) e um pouco acima da media dos concorrentes
+    wc = max(blog.word_count_min + 200, min(blog.word_count_max, int(int(wc_target) * 1.1)))
+
+    product_block = "Nenhum produto: use CTA para o artigo mais relevante do blog."
+    if product:
+        product_block = f"""Produto de afiliado: {product.name}
+Pontos de venda reais (use apenas estes, nao invente outros): {product.selling_points}
+Garantia: {product.guarantee}
+Oferta: {product.offer}"""
+
+    system = f"""Você é um redator nativo de {LANG_NAMES.get(blog.language_code, blog.language_code)},
+especialista em SEO e copywriting de afiliados, escrevendo para {blog.url}.
+Persona do autor: {blog.author_persona}
+Tom: {blog.tone}
+Escreva TODO o artigo no idioma do blog, como um nativo de {blog.country} escreveria (nada de tradução).
+"""
+
+    prompt = f"""Escreva o artigo completo.
+
+PALAVRA-CHAVE PRINCIPAL: {item['keyword']}
+Secundárias: {item.get('secondary')}
+Intenção de busca: {item.get('intent')} | Tipo: {item.get('article_type')}
+Ângulo único: {item.get('angle')}
+Tamanho: NO MÍNIMO {wc} palavras de texto corrido no html (sem contar FAQ e CTAs).
+Conteúdo denso e útil — profundidade, exemplos, tabelas e passo a passo; nada de enchimento.
+
+{product_block}
+
+BRIEFING DO NEURONWRITER (use os termos de forma natural, sem enchimento):
+{brief or 'indisponível — siga a intenção de busca e as perguntas reais do público'}
+
+NOTAS DE PESQUISA (única base para fatos, números e fontes):
+{notes or 'sem notas: não cite números nem estudos específicos'}
+
+LINKS INTERNOS disponíveis (use de 2 a 4 onde fizer sentido, com âncora natural):
+{internal_links[:40]}
+
+ESTRUTURA
+- Introdução curta que espelha a dor/dúvida do leitor e promete a resposta (sem enrolação).
+  A palavra-chave aparece na primeira frase.
+- Logo após a introdução: um bloco "resposta rápida" (<div class="bap-summary">) com 3-5 bullets.
+- H2/H3 claros, cobrindo a intenção de busca melhor que os concorrentes.
+
+OTIMIZAÇÃO PARA IAs (ChatGPT, Gemini, Google AI Overviews, Perplexity, Copilot)
+- A maioria dos H2 deve ser uma pergunta real que as pessoas fazem.
+- Logo abaixo de cada H2, um parágrafo de 40-60 palavras que responde direto e sozinho
+  (a IA precisa conseguir copiar esse trecho como resposta). Depois aprofunde.
+- Defina conceitos numa frase objetiva ("X é ...").
+- Use fatos concretos com número e fonte nomeada no texto ("Segundo a [instituição], ...").
+- Nomeie entidades por completo (produto, ingrediente, instituição); evite "ele/isso" ambíguo.
+- Pelo menos 1 tabela comparativa e 1 lista numerada.
+- FAQ com 6-8 perguntas que as pessoas digitam no Google/ChatGPT, respostas de 2-3 frases.
+
+IMAGENS
+- Coloque no html, sozinhos numa linha, os marcadores <!--IMG:1-->, <!--IMG:2--> e <!--IMG:3-->,
+  bem distribuídos (o 1º depois do primeiro H2, o 3º perto do fim). Descreva cada um em images.
+- Se houver produto: uma seção honesta sobre ele (o que é, para quem faz sentido, para quem NÃO
+  faz, prós e contras, como comprar com segurança no site oficial).
+- Tabela comparativa ou checklist quando ajudar.
+- FAQ (vai no campo faq, NÃO repita no html).
+- Conclusão com recomendação clara.
+
+CTAs (fortes e chamativos)
+- Coloque no html, sozinhos numa linha, os marcadores exatos:
+  <!--CTA:top--> depois da resposta rápida;
+  <!--CTA:mid--> logo após a seção que descreve o problema/dor;
+  <!--CTA:box--> dentro/depois da seção do produto;
+  <!--CTA:final--> no fim, depois da conclusão.
+- Escreva os textos em cta_copy: gatilhos de curiosidade, benefício concreto, garantia,
+  escassez/urgência ligada à oferta real, prova de que é o site oficial. Botões com verbo de ação.
+
+REGRAS DE CONFORMIDADE (obrigatórias)
+- Proibido prometer cura, resultado garantido, "sem efeitos colaterais", "clinicamente comprovado"
+  ou dizer que substitui médico/remédio.
+- Proibido inventar depoimentos, estudos, estatísticas, preços, selos ou nomes de médicos.
+- Fale do produto pelo que ele é e pelos motivos de compra, não como tratamento de doença.
+- Inclua quando consultar um médico e contraindicações/interações relevantes.
+- Fontes: cite 2-5 fontes das notas de pesquisa com link no texto
+  (<a href="..." target="_blank" rel="noopener">) e liste-as em sources. Só URLs que estão nas notas.
+
+HTML permitido: h2, h3, p, ul, ol, li, strong, em, a, table, thead, tbody, tr, th, td, blockquote, div.
+Sem H1, sem <html>/<body>, sem estilos inline (exceto nos marcadores de CTA, que serão substituídos).
+"""
+    return llm.structured(prompt, ARTICLE_SCHEMA, system=system, model=blog.model, max_tokens=48000)
+
+
+def revise(blog: Blog, article: dict[str, Any], missing: list[str], banned: list[str],
+           score: float | None, min_words: int = 0, words: int = 0) -> dict[str, Any]:
+    length_rule = ""
+    if min_words and words < min_words:
+        length_rule = (f"\nO texto tem {words} palavras e precisa de NO MÍNIMO {min_words + 150}. "
+                       "Expanda com seções novas e úteis (exemplos, passo a passo, comparações, "
+                       "erros comuns, para quem é/não é), no mesmo padrão de H2-pergunta + resposta direta.\n")
+    prompt = f"""Revise este artigo (idioma: {blog.language_code}) sem mudar o idioma,
+o tom, os marcadores <!--CTA:...--> e <!--IMG:...--> e os links. Devolva o artigo COMPLETO.
+{length_rule}
+
+Nota atual no NeuronWriter: {score}
+Termos recomendados que faltam (inclua os relevantes de forma natural, sem encher linguiça):
+{missing}
+
+Trechos com promessas proibidas (reescreva sem prometer cura/garantia):
+{banned}
+
+SEO title atual: {article['seo_title']}
+Meta description atual: {article['meta_description']}
+
+HTML:
+{article['html']}
+"""
+    return llm.structured(prompt, REVISION_SCHEMA, model=blog.model, max_tokens=48000)
