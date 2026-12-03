@@ -180,7 +180,7 @@ def next_item(blog: Blog) -> dict[str, Any] | None:
 
 def pop_item(blog: Blog, keyword: str) -> None:
     queue = read_json(blog.data_dir / "queue.json", [])
-    queue = [q for q in queue if q["keyword"] != keyword]
+    queue = [q for q in queue if q["keyword"].strip().lower() != keyword.strip().lower()]
     write_json(blog.data_dir / "queue.json", queue)
 
 

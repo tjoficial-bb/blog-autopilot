@@ -378,8 +378,11 @@ def run_one(blog: Blog, keyword: str | None = None, dry_run: bool = False,
 
     history.append(report)
     write_json(d / "history.json", history)
-    if not keyword:
-        keywords.pop_item(blog, item["keyword"])
+    if not existing:  # tira da fila (tambem quando foi pedido pelo painel/chat), para nao escrever duas vezes
+        try:
+            keywords.pop_item(blog, item["keyword"])
+        except Exception:  # noqa: BLE001
+            pass
     if wp is not None:
         if existing and publicar:
             from . import aprovar

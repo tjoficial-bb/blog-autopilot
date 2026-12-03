@@ -35,6 +35,7 @@ button.b,a.b{display:inline-flex;align-items:center;justify-content:center;min-h
 .b.g{background:transparent;color:var(--ink);border-color:var(--line)}
 button.s{min-height:36px;padding:0 10px;font-size:14px}
 button:disabled{opacity:.5;cursor:wait}
+.b.sent,.b.sent:disabled{background:var(--ok);border-color:var(--ok);color:#fff;opacity:1;cursor:default}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #7aa0ff;outline-offset:2px}
 input,select,textarea{font:16px Inter;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-height:44px;width:100%}
 label{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
@@ -188,7 +189,20 @@ async function acao(acao,blog="",keyword="",msg){
   await gh("/actions/workflows/diario.yml/dispatches",{method:"POST",body:JSON.stringify({ref:"main",inputs:{acao,blog,keyword}})});
   toast(msg||"Comando enviado. Acompanhe em Atividade.");setTimeout(loadRuns,8000);
 }
-const run=fn=>async e=>{const b=e.currentTarget;if(!tok()){show("config");toast("Primeiro cole a chave do GitHub.");return}b.disabled=true;try{await fn(b)}catch(err){toast("Não deu certo: "+err.message,8000)}finally{b.disabled=false}};
+const SENT_MS=6*3600e3;
+const sentGet=()=>{try{return JSON.parse(store.get("bap_sent")||"{}")}catch(e){return{}}};
+const hhmm=t=>new Date(t).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"});
+function markSent(root=document){const S=sentGet(),now=Date.now();
+  root.querySelectorAll("[data-key]").forEach(b=>{const t=S[b.dataset.key];if(t&&now-t<SENT_MS&&!b.classList.contains("sent")){b.classList.add("sent");b.disabled=true;b.textContent="✓ Enviado às "+hhmm(t)}})}
+new MutationObserver(()=>{clearTimeout(markSent._t);markSent._t=setTimeout(markSent,50)}).observe(document.body,{childList:true,subtree:true});
+const run=fn=>async e=>{const b=e.currentTarget;if(!tok()){show("config");toast("Primeiro cole a chave do GitHub.");return}
+  const key=b.dataset?.key,S=sentGet();
+  if(key&&S[key]&&Date.now()-S[key]<SENT_MS){toast("Isso já foi enviado às "+hhmm(S[key])+" e está na fila. Acompanhe em Atividade.");return}
+  const label=b.textContent;b.disabled=true;b.textContent="Enviando...";let ok=false;
+  try{await fn(b);ok=true}catch(err){toast("Não deu certo: "+err.message,8000)}
+  if(ok&&b.classList){if(key){S[key]=Date.now();store.set("bap_sent",JSON.stringify(S));markSent()}
+    else{b.classList.add("sent");b.textContent="✓ Enviado";setTimeout(()=>{b.classList.remove("sent");b.textContent=label;b.disabled=false},12000)}}
+  else if(b.classList){b.textContent=label;b.disabled=false}};
 function show(id){for(const[k]of TABS){$("s-"+k).classList.toggle("on",k===id);document.querySelector(`nav [data-t=${k}]`).classList.toggle("on",k===id)}location.hash=id;}
 $("tabs").innerHTML=TABS.map(([k,v])=>`<button data-t="${k}">${v}</button>`).join("");
 $("tabs").addEventListener("click",e=>{const t=e.target.dataset.t;if(t)show(t)});
@@ -226,7 +240,7 @@ const lastRun=()=>D.runs[0];
 function renderDrafts(){
   const rows=[];for(const[k,b]of Object.entries(BLOGS))for(const d of(D.blogs[k]?.rascunhos?.itens||[]))rows.push({k,b,d});
   $("dBody").innerHTML=rows.map(({k,b,d})=>`<tr><td><b>${esc(d.titulo)}</b><div class="mut">${d.palavras?num(d.palavras)+" palavras":""}${d.do_sistema?"":" · feito à mão"}</div></td><td>${esc(b.nome)}</td><td>${d.substitui?'<span class="tag">versão melhorada</span>':'<span class="tag">novo</span>'}</td><td class="n">${d.nota!=null?`<span class="tag ${d.nota>=70?"ok":"warn"}">${num(d.nota)}</span>`:"–"}</td>
-  <td><div class="row"><a class="b g s" href="${esc(d.preview)}">Ver prévia</a><button class="b s" data-ap="${esc(d.id)}" data-bl="${k}">Aprovar</button></div></td></tr>`).join("")||'<tr><td colspan="5" class="mut">Nenhum rascunho esperando. A lista é atualizada a cada execução do sistema.</td></tr>';
+  <td><div class="row"><a class="b g s" href="${esc(d.preview)}">Ver prévia</a><button class="b s" data-ap="${esc(d.id)}" data-bl="${k}" data-key="ap:${k}:${esc(d.id)}">Aprovar</button></div></td></tr>`).join("")||'<tr><td colspan="5" class="mut">Nenhum rascunho esperando. A lista é atualizada a cada execução do sistema.</td></tr>';
   const man=[];for(const[k,b]of Object.entries(BLOGS))for(const m of(D.blogs[k]?.wp_setup?.manual||[])){const id="bap_m_"+k+"_"+m.slice(0,40);man.push(`<label style="font-weight:400;display:flex;gap:10px;align-items:flex-start;margin:8px 0"><input type="checkbox" data-m="${esc(id)}" style="width:22px;min-height:22px;margin-top:2px" ${store.get(id)?"checked":""}><span><b>${esc(b.nome)}:</b> ${esc(m)}</span></label>`)}
   $("manual").innerHTML=man.length?`<h2 style="margin-top:28px">Para você fazer no WordPress</h2><p class="lead">Coisas que o sistema não consegue mudar sozinho. Marque quando fizer.</p><div class="card">${man.join("")}</div>`:"";
 }
@@ -253,7 +267,7 @@ function renderGoogle(){
   const se=o.serie||[];$("gSerieBox").style.display=se.length?"":"none";if(se.length)drawSerie(se);
   const tipo={quase_topo:["Quase no topo","warn"],longe:["Pode subir","warn"],ctr_baixo:["Poucos cliques","bad"],sem_trafego:["Sem aparecer","bad"]};
   $("gOps").innerHTML=(o.oportunidades||[]).map((p,i)=>`<div class="card" style="margin-bottom:10px"><div class="row" style="justify-content:space-between"><div><span class="tag ${tipo[p.tipo][1]}">${tipo[p.tipo][0]}</span> <b>${esc(p.keyword||short(p.url))}</b>${p.posicao?` · posição ${esc(p.posicao)}`:""}${p.volume?` · ${num(p.volume)} buscas/mês`:""}${p.impressoes?` · ${num(p.impressoes)} impressões`:""}</div>
-   <div class="row">${p.tipo==="sem_trafego"?`<button class="b s" data-gi="1">Pedir indexação</button>`:""}${p.keyword?(hasAn(k,p.url)?`<button class="b g s" data-ver="${esc(p.url)}">Ver análise técnica</button>`:`<button class="b g s" data-an="${esc(p.url)}" data-kw="${esc(p.keyword)}">Analisar concorrentes</button>`):""}<button class="b s ${p.tipo==="sem_trafego"?"g":""}" data-gm="${i}">Melhorar este post</button></div></div>
+   <div class="row">${p.tipo==="sem_trafego"?`<button class="b s" data-gi="1" data-key="i:${k}">Pedir indexação</button>`:""}${p.keyword?(hasAn(k,p.url)?`<button class="b g s" data-ver="${esc(p.url)}">Ver análise técnica</button>`:`<button class="b g s" data-an="${esc(p.url)}" data-kw="${esc(p.keyword)}" data-key="${esc("an:"+p.url)}">Analisar concorrentes</button>`):""}<button class="b s ${p.tipo==="sem_trafego"?"g":""}" data-gm="${i}" data-key="${esc("m:"+p.url)}">Melhorar este post</button></div></div>
    <div class="mut" style="margin-top:6px">${esc(p.acao)} <a href="${esc(p.url)}">${esc(short(p.url))}</a></div>
    ${p.concorrentes?.length?`<details style="margin-top:8px"><summary>Quem está na frente (${p.concorrentes.filter(c=>!c.meu).length} concorrentes)</summary><ol style="margin:8px 0 0;padding-left:22px">${p.concorrentes.map(c=>`<li style="${c.meu?"font-weight:700;color:var(--co)":""}">${esc(c.titulo)} <span class="mut">${esc(c.dominio)}${c.meu?" (você)":""}</span></li>`).join("")}</ol></details>`:""}<div class="anbox"></div></div>`).join("")||'<p class="mut">Nenhuma oportunidade encontrada ainda.</p>';
   $("gKw").innerHTML=pal.slice(0,150).map(p=>`<tr><td>${esc(p.keyword)}</td><td class="n"><span class="tag ${p.posicao<=3?"ok":p.posicao<=10?"":"warn"}">${esc(p.posicao??"–")}</span></td><td class="n">${num(p.volume)}</td><td class="n">${num(p.cliques)}</td><td class="n">${num(p.impressoes)}</td><td class="n">${p.ctr!=null?esc(p.ctr)+"%":"–"}</td><td><a href="${esc(p.url)}">${esc(short(p.url))}</a></td></tr>`).join("")||'<tr><td colspan="7" class="mut">Nenhuma palavra ainda.</td></tr>';
@@ -329,7 +343,7 @@ async function verAnalise(k,url,box){const idx=D.blogs[k]?.analises||{};const it
   <tr><td>FAQ</td><td class="n">${m.faq?"sim":"não"}</td><td class="n">${(a.concorrentes||[]).filter(x=>x.faq).length} de ${(a.concorrentes||[]).length}</td></tr><tr><td>Vídeo</td><td class="n">${m.video?"sim":"não"}</td><td class="n">${(a.concorrentes||[]).filter(x=>x.video).length} de ${(a.concorrentes||[]).length}</td></tr></tbody></table></div>
   <h3 style="margin:14px 0 6px">O que eles têm e o meu não tem</h3>${(a.pontos||[]).map(p=>`<div style="padding:8px 0;border-bottom:1px solid var(--line)"><span class="tag ${p.impacto==="alto"?"bad":p.impacto==="medio"?"warn":""}">impacto ${esc(p.impacto)}</span> <b>${esc(p.area)}</b><div class="mut"><b>Concorrentes:</b> ${esc(p.concorrentes)}</div><div class="mut"><b>Meu artigo:</b> ${esc(p.meu_artigo)}</div><div><b>Como corrigir:</b> ${esc(p.como_corrigir)}</div></div>`).join("")}
   <h3 style="margin:14px 0 6px">Concorrentes analisados</h3><ol style="padding-left:20px">${(a.concorrentes||[]).map(x=>`<li>${esc(x.titulo_google||x.titulo_seo)} <span class="mut">${num(x.palavras)} palavras · ${num(x.h2)} H2</span></li>`).join("")}</ol>
-  ${it.aplicada?`<p><span class="tag ok">✓ correções aplicadas em ${esc(String(it.aplicada).slice(0,10))}</span></p>`:`<div class="row"><button class="b s" data-apl="${esc(url)}">Aplicar correções no artigo</button><label style="font-weight:400;display:flex;gap:6px;align-items:center;margin:0"><input type="checkbox" data-aplpub style="width:20px;min-height:20px"> direto no ar</label></div>`}</div>`;
+  ${it.aplicada?`<p><span class="tag ok">✓ correções aplicadas em ${esc(String(it.aplicada).slice(0,10))}</span></p>`:`<div class="row"><button class="b s" data-apl="${esc(url)}" data-key="${esc("m:"+url)}">Aplicar correções no artigo</button><label style="font-weight:400;display:flex;gap:6px;align-items:center;margin:0"><input type="checkbox" data-aplpub style="width:20px;min-height:20px"> direto no ar</label></div>`}</div>`;
 }
 document.addEventListener("click",e=>{const b=e.target.closest("[data-an],[data-ver],[data-apl]");if(!b)return;const k=$("gBlog").value;
   if(b.dataset.ver){const box=b.closest(".card").querySelector(".anbox");box.innerHTML?box.innerHTML="":verAnalise(b.dataset.vk||k,b.dataset.ver,box);return}
@@ -362,9 +376,9 @@ function renderSug(){
     if(k==="brasmed_fr")continue;const q=queue(k),p=prods(k),h=hist(k);
     const seo=D.blogs[k]?.seo;const op=(seo?.oportunidades||[]).find(o=>o.tipo==="quase_topo"||o.tipo==="longe");
     if(!seo)S.push({t:`Ver o ranking do ${b.nome} no Google`,d:"Posições, palavras, concorrentes e o que fazer para subir.",bt:"Buscar dados",f:()=>acao("seo",k)});
-    else if(op)S.push({t:`Subir "${op.keyword}" (posição ${op.posicao}) no ${b.nome}`,d:`${op.volume?num(op.volume)+" buscas/mês. ":""}Melhorar o post com o que os concorrentes do topo têm.`,bt:"Melhorar",f:()=>pedido(k+"-melhorar",[{blog:k,atualizar:op.url}])});
+    else if(op)S.push({t:`Subir "${op.keyword}" (posição ${op.posicao}) no ${b.nome}`,d:`${op.volume?num(op.volume)+" buscas/mês. ":""}Melhorar o post com o que os concorrentes do topo têm.`,bt:"Melhorar",key:"m:"+op.url,f:()=>pedido(k+"-melhorar",[{blog:k,atualizar:op.url}])});
     if(!D.blogs[k]?.wp_setup)S.push({t:`Arrumar o WordPress do ${b.nome}`,d:"Cria categorias certas, fecha comentários e pings em todos os posts.",bt:"Arrumar",f:()=>acao("arrumar-wp",k)});
-    if(q.length){const top=[...q].sort((a,c)=>(c.volume||0)-(a.volume||0))[0];S.push({t:`Escrever "${top.keyword}" no ${b.nome}`,d:`${num(top.volume)} buscas/mês, dificuldade ${num(top.difficulty)}. Produto: ${pname(k,top.product_id)}.`,bt:"Escrever agora",f:()=>pedido(k+"-painel",[{blog:k,keyword:top.keyword,...(top.product_id?{produto:top.product_id}:{})}])});}
+    if(q.length){const top=[...q].sort((a,c)=>(c.volume||0)-(a.volume||0))[0];S.push({t:`Escrever "${top.keyword}" no ${b.nome}`,d:`${num(top.volume)} buscas/mês, dificuldade ${num(top.difficulty)}. Produto: ${pname(k,top.product_id)}.`,bt:"Escrever agora",key:"w:"+k+":"+top.keyword,f:()=>pedido(k+"-painel",[{blog:k,keyword:top.keyword,...(top.product_id?{produto:top.product_id}:{})}])});}
     else if(p.length)S.push({t:`Gerar pautas para os produtos do ${b.nome}`,d:`${p.length} produtos sem pautas. O sistema busca o que as pessoas pesquisam no Google para cada produto.`,bt:"Gerar pautas",f:()=>acao("produto-pautas",k)});
     else S.push({t:`Pesquisar um nicho para o ${b.nome}`,d:"Fila vazia e sem produtos. Vá em Pesquisar nicho e digite um tema.",bt:"Abrir",f:async()=>show("pesquisa")});
     const low=h.filter(x=>x.status==="publish"&&x.neuron_score&&x.neuron_score<70&&!x.refreshed_post);
@@ -373,16 +387,18 @@ function renderSug(){
     const usados=new Set(h.map(x=>x.product));const sem=p.filter(x=>!usados.has(x.id)&&!q.some(y=>y.product_id===x.id));
     if(sem.length)S.push({t:`${sem.length} produtos do ${b.nome} ainda sem artigo`,d:"Ex.: "+sem.slice(0,3).map(x=>x.name).join(", ")+". Gere pautas para eles.",bt:"Gerar pautas",f:()=>acao("produto-pautas",k)});
   }
+  const rodando=D.runs.filter(r=>r.status!=="completed");
+  if(rodando.length)alerts.unshift(`<div class="alert" style="border-color:var(--co)"><b>${rodando.length} ${rodando.length>1?"tarefas":"tarefa"} na fila agora:</b> ${rodando.map(r=>esc(r.display_title||"Artigos diarios")).join(" · ")}. Elas rodam uma por vez. Não precisa clicar de novo.</div>`);
   $("alerts").innerHTML=alerts.join("");
-  $("sug").innerHTML=S.slice(0,8).map((s,i)=>`<div class="card"><div><b>${esc(s.t)}</b><div class="mut">${esc(s.d)}</div></div><button class="b" data-s="${i}">${esc(s.bt)}</button></div>`).join("")||'<p class="mut">Tudo em dia.</p>';
-  $("sug").querySelectorAll("[data-s]").forEach(b=>b.addEventListener("click",run(()=>S[b.dataset.s].f())));
+  $("sug").innerHTML=S.slice(0,8).map((s,i)=>`<div class="card"><div><b>${esc(s.t)}</b><div class="mut">${esc(s.d)}</div></div><button class="b" data-s="${i}" data-key="${esc(s.key||"s:"+s.t)}">${esc(s.bt)}</button></div>`).join("")||'<p class="mut">Tudo em dia.</p>';
+  $("sug").querySelectorAll("[data-s]").forEach(b=>b.addEventListener("click",run(()=>S[b.dataset.s].f())));markSent();
 }
 function renderProdSel(){const k=$("wBlog").value;$("wProd").innerHTML='<option value="">Escolher automaticamente</option>'+prods(k).map(p=>`<option value="${esc(p.id)}">${esc(p.name)} (${esc(p.network)})</option>`).join("")}
 let Q=[];
 function renderQueue(){const k=$("qBlog").value;Q=[...queue(k)];drawQ()}
 function drawQ(){const k=$("qBlog").value;
   $("qBody").innerHTML=Q.map((x,i)=>`<tr><td>${i+1}</td><td><b>${esc(x.keyword)}</b><div class="mut">${esc(x.angle||"")}</div></td><td class="n">${num(x.volume)}</td><td class="n">${num(x.difficulty)}</td><td>${esc(pname(k,x.product_id))}</td>
-  <td><div class="row"><button class="b g s" data-u="${i}" aria-label="Subir">↑</button><button class="b g s" data-d="${i}" aria-label="Descer">↓</button><button class="b g s" data-x="${i}">Remover</button><button class="b s" data-w="${i}">Escrever já</button></div></td></tr>`).join("")||'<tr><td colspan="6" class="mut">Fila vazia.</td></tr>';
+  <td><div class="row"><button class="b g s" data-u="${i}" aria-label="Subir">↑</button><button class="b g s" data-d="${i}" aria-label="Descer">↓</button><button class="b g s" data-x="${i}">Remover</button><button class="b s" data-w="${i}" data-key="${esc("w:"+k+":"+x.keyword)}">Escrever já</button></div></td></tr>`).join("")||'<tr><td colspan="6" class="mut">Fila vazia.</td></tr>';
 }
 $("qBody").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
   if(d.u>0){[Q[d.u-1],Q[d.u]]=[Q[d.u],Q[d.u-1]];drawQ()}
