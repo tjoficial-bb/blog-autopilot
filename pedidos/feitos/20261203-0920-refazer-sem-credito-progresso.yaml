@@ -257,3 +257,12 @@ resultados:
   keyword: innere unruhe
   produto: np-nuvialab-relax
   pulado: ja existe artigo para essa palavra (https://brasmed.de/innere-unruhe-ursachen-symptome-hilfe-2/)
+- blog: brasmed
+  keyword: autogenes training einschlafen
+  produto: np-nuvialab-relax
+  erro: "       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\
+    \  File \"/home/runner/work/blog-autopilot/blog-autopilot/autopilot/pipeline.py\"\
+    , line 259, in run_one\n    raise RuntimeError(f\"'{item['keyword']}' tem a mesma\
+    \ intencao de busca do post {canibal}: \"\nRuntimeError: 'autogenes training einschlafen'\
+    \ tem a mesma intencao de busca do post https://brasmed.de/autogenes-training-einschlafen/:\
+    \ melhore aquele em vez de criar outro (evita canibalizacao no Google)\n"
