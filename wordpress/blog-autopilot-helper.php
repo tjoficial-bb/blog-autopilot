@@ -2,14 +2,25 @@
 /**
  * Plugin Name: Blog Autopilot Helper
  * Description: Blog Autopilot: campos SEO (Rank Math/Yoast/All in One SEO) pela API, barra de CTA no celular, robots.txt liberado para IAs, /llms.txt e aviso IndexNow (Bing/ChatGPT) ao publicar.
- * Version: 1.11
+ * Version: 1.12
  *
  * Instalacao: envie este arquivo para wp-content/mu-plugins/ (crie a pasta se nao existir).
  * Ou compacte em .zip e instale em Plugins > Adicionar novo > Enviar plugin.
  */
 
 if (!defined('ABSPATH')) exit;
-defined('BAP_VERSION') || define('BAP_VERSION', '1.11');
+defined('BAP_VERSION') || define('BAP_VERSION', '1.12');
+// Seguranca: se este arquivo causar um erro fatal, volta sozinho para a copia anterior (.bak) no proximo acesso
+register_shutdown_function(function () {
+    $e = error_get_last();
+    if ($e && in_array($e['type'], array(E_ERROR, E_PARSE, E_COMPILE_ERROR, E_CORE_ERROR), true)
+        && (strpos((string) $e['file'], 'blog-autopilot-helper') !== false || strpos((string) $e['message'], 'memory') !== false)
+        && file_exists(__FILE__ . '.bak') && filesize(__FILE__ . '.bak') > 1000) {
+        @copy(__FILE__, __FILE__ . '.quebrado');
+        @copy(__FILE__ . '.bak', __FILE__);
+        if (function_exists('opcache_invalidate')) @opcache_invalidate(__FILE__, true);
+    }
+});
 
 // 1) Expor os campos SEO na API REST (so para quem pode editar posts)
 add_action('init', function () {
@@ -236,7 +247,7 @@ add_action('wp_footer', function () {
     ?>
     <script>
     (function(){
-      var estilo=<?php echo wp_json_encode($estilo); ?>, L=<?php echo wp_json_encode(strtolower(substr(get_bloginfo('language'),0,2))); ?>;
+      var estilo=<?php echo wp_json_encode($estilo); ?>, L=(document.documentElement.lang||'en').slice(0,2).toLowerCase();
       var TX={de:['Ansehen','Schließen'],es:['Ver oferta','Cerrar'],fr:['Voir l’offre','Fermer'],en:['View offer','Close']}[L]||['View offer','Close'];
       var st=document.querySelector('.bap-sticky'), cta=document.querySelector('.bap-cta a[rel*="sponsored"], a[rel*="sponsored"]');
       if(!st&&!cta)return;
@@ -364,8 +375,10 @@ add_action('update_option_bap_cta_estilo', 'bap_limpar_cache');
 
 // 10) Textos do tema no idioma do site (o tema so vem em ingles): "View Post" -> "Weiterlesen" etc.
 function bap_traducoes() {
-    static $t = null;
+    static $t = null, $calculando = false;
     if ($t !== null) return $t;
+    if ($calculando) return array();   // evita laco infinito (a traducao chamando a traducao)
+    $calculando = true;
     $de = array('Search for:' => 'Suchen nach:', 'Search' => 'Suchen', 'Browsing Category' => 'Kategorie', 'Browsing Tag' => 'Schlagwort',
         'View Post' => 'Weiterlesen', 'Read More' => 'Weiterlesen', 'Read more' => 'Weiterlesen', 'Continue Reading' => 'Weiterlesen',
         'Next' => 'Weiter', 'Previous' => 'Zurück', 'Next Post' => 'Nächster Beitrag', 'Previous Post' => 'Vorheriger Beitrag',
@@ -403,7 +416,9 @@ function bap_traducoes() {
         'Trending' => 'Tendances', 'Latest' => 'Récents', 'Popular' => 'Populaires', 'Subscribe' => 'S’abonner', 'Follow' => 'Suivre', 'min read' => 'min de lecture',
         'Posted in' => 'Publié dans',
         '%s posts' => '%s articles', '%s post' => '%s article', '%d posts' => '%d articles', '%d post' => '%d article');
-    $lang = strtolower(substr(get_bloginfo('language') ?: get_locale(), 0, 2));
+    $loc = (string) get_option('WPLANG');
+    if (!$loc) { $u = parse_url(home_url(), PHP_URL_HOST); $loc = preg_match('/\.de$/', $u) ? 'de' : (preg_match('/\.mx$|\.es$/', $u) ? 'es' : (preg_match('/\.fr$/', $u) ? 'fr' : 'en')); }
+    $lang = strtolower(substr($loc, 0, 2));
     $t = $lang === 'de' ? $de : ($lang === 'es' ? $es : ($lang === 'fr' ? $fr : array()));
     return $t;
 }

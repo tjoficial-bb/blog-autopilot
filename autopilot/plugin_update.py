@@ -29,6 +29,31 @@ def versao_site(wp: WordPress, blog: Blog) -> str | None:
         return None
 
 
+def testar_local() -> str | None:
+    """Antes de mandar para os sites: confere sintaxe e roda o plugin num WordPress simulado
+    (pega erros como o laco infinito da versao 1.11, que derrubou os sites)."""
+    import shutil
+    import subprocess
+    if not shutil.which("php"):
+        return "php nao disponivel para testar o plugin: atualizacao adiada"
+    r = subprocess.run(["php", "-l", str(ARQ)], capture_output=True, text=True)
+    if r.returncode:
+        return "erro de sintaxe no plugin: " + r.stdout[-200:]
+    sim = ROOT / "tests" / "wp_sim.php"
+    r = subprocess.run(["php", "-d", "memory_limit=64M", str(sim), str(ARQ)], capture_output=True, text=True, timeout=60)
+    if r.returncode:
+        return "plugin falhou no teste simulado: " + (r.stdout + r.stderr)[-300:]
+    return None
+
+
+def site_no_ar(blog: Blog) -> bool:
+    import requests
+    try:
+        return requests.get(blog.url + "/", timeout=30, headers={"User-Agent": "Mozilla/5.0"}).status_code < 500
+    except Exception:  # noqa: BLE001
+        return False
+
+
 def atualizar(blog: Blog) -> str:
     wp = WordPress(blog)
     nova, atual = versao_local(), versao_site(wp, blog)
@@ -36,6 +61,11 @@ def atualizar(blog: Blog) -> str:
         return f"plugin ja na versao {atual}"
     if not atual or _v(atual) < (1, 7):
         return f"plugin {atual or 'antigo'}: instale a 1.7 uma vez (depois atualiza sozinho)"
+    erro = testar_local()
+    if erro:
+        return erro
+    if not site_no_ar(blog):
+        return "site fora do ar: nao mexo no plugin agora"
     code = ARQ.read_text(encoding="utf-8")
     r = wp.session.post(f"{blog.url}/wp-json/autopilot/v1/self-update", timeout=60,
                         json={"code": code, "sha256": hashlib.sha256(code.encode("utf-8")).hexdigest()})
@@ -43,7 +73,7 @@ def atualizar(blog: Blog) -> str:
         return f"atualizacao do plugin recusada: {r.text[:200]}"
     time.sleep(3)
     depois = versao_site(wp, blog)
-    if depois != nova:
+    if depois != nova or not site_no_ar(blog):
         wp.session.post(f"{blog.url}/wp-json/autopilot/v1/rollback", timeout=60)
         return f"plugin nao respondeu depois da atualizacao (versao {depois}); voltei para a {atual}"
     try:  # o cache (WP Rocket) guardava a versao antiga das paginas
