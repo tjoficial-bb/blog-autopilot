@@ -46,6 +46,7 @@ jobs:
       WP_PASS_MX: ${{ secrets.WP_PASS_MX || secrets.BRASMED_MX }}
       DIGISTORE24_API_KEY: ${{ secrets.DIGISTORE24_API_KEY }}
       BING_API_KEY: ${{ secrets.BING_API_KEY }}
+      PAGESPEED_API_KEY: ${{ secrets.PAGESPEED_API_KEY }}
       DATAFORSEO_LOGIN: ${{ secrets.DATAFORSEO_LOGIN }}
       DATAFORSEO_PASSWORD: ${{ secrets.DATAFORSEO_PASSWORD }}
       COPYSCAPE_USER: ${{ secrets.COPYSCAPE_USER }}

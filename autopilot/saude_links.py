@@ -17,6 +17,7 @@ from __future__ import annotations
 import html as _html
 import os
 import re
+import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
@@ -33,7 +34,7 @@ UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.3
 
 AFILIADO = ("hop.clickbank.net", "clickbank", "digistore24", "checkout-ds24", "ds24.", "buygoods", "maxweb",
             "awin1.com", "amzn.to", "amazon.", "shareasale", "impact.com", "partnerize", "/go/", "/recommends/",
-            "/refer/", "/out/", "/link/", "hoplink", "aff_id=", "affiliate", "?aff=", "&aff=")
+            "/refer/", "/out/", "/link/", "hoplink", "nplink.net", "bit.ly", "tinyurl.com", "rebrand.ly", "linktr.ee", "aff_id=", "affiliate", "?aff=", "&aff=")
 
 # textos de pagina final que indicam oferta morta (so olhados em links de afiliado)
 MORTO = ("product is no longer available", "this product is not available", "product not found", "offer has expired",
@@ -64,12 +65,32 @@ def _links_do_html(content: str, base: str) -> list[tuple[str, str]]:
     return out
 
 
+_SEM: dict = {}
+_SEM_LOCK = threading.Lock()
+
+
+def _sem(url: str) -> threading.Semaphore:
+    """No maximo 2 acessos ao mesmo site ao mesmo tempo (Digistore e cia. barram rajadas com erro 429)."""
+    h = urlparse(url).netloc
+    with _SEM_LOCK:
+        return _SEM.setdefault(h, threading.Semaphore(2 if any(a in h for a in ("ds24", "digistore", "clickbank")) else 4))
+
+
 def checar(url: str, tipo: str, dominio: str) -> dict:
+    with _sem(url):
+        return _checar(url, tipo, dominio)
+
+
+def _checar(url: str, tipo: str, dominio: str) -> dict:
     """Abre o link como um navegador e diz se esta ok, quebrado, redirecionando ou bloqueando robos."""
     res = {"status": None, "final": url, "problema": None, "redireciona": False}
-    for tentativa in range(2):
+    for tentativa in range(4):
         try:
             r = requests.get(url, headers=UA, timeout=25, allow_redirects=True, stream=True)
+            if r.status_code == 429 and tentativa < 3:  # limite de acessos: espera e tenta de novo
+                r.close()
+                time.sleep(8 * (tentativa + 1))
+                continue
             corpo = ""
             if tipo == "afiliado" or r.status_code >= 400:
                 corpo = r.raw.read(250_000, decode_content=True).decode("utf-8", "ignore").lower()
@@ -79,7 +100,8 @@ def checar(url: str, tipo: str, dominio: str) -> dict:
             if r.status_code in (404, 410) or (r.status_code >= 500 and r.status_code not in BLOQUEIO):
                 res["problema"] = f"erro {r.status_code}"
             elif r.status_code in BLOQUEIO:
-                res["problema"] = "bloqueia robos" if tipo != "afiliado" else f"erro {r.status_code}"
+                # 401/403/429: o site barra robos; nao da para afirmar que o link morreu
+                res["problema"] = "bloqueia robos"
             elif r.status_code >= 400:
                 res["problema"] = f"erro {r.status_code}"
             elif tipo == "afiliado":
@@ -94,8 +116,10 @@ def checar(url: str, tipo: str, dominio: str) -> dict:
                 res["problema"] = "redireciona"
             return res
         except requests.RequestException as e:
-            res["problema"] = "site fora do ar" if tentativa else None
+            res["problema"] = "site fora do ar" if tentativa >= 1 else None
             res["erro"] = type(e).__name__
+            if tentativa >= 1:
+                return res
             time.sleep(3)
     return res
 
@@ -178,6 +202,8 @@ def velocidade(url: str) -> dict:
         params["key"] = os.getenv("PAGESPEED_API_KEY")
     try:
         r = requests.get("https://www.googleapis.com/pagespeedonline/v5/runPagespeed", params=params, timeout=120)
+        if r.status_code == 429:
+            return {"url": url, "erro": "limite gratuito do Google PageSpeed atingido; cadastre a chave PAGESPEED_API_KEY"}
         if not r.ok:
             return {"url": url, "erro": f"PageSpeed {r.status_code}"}
         lh = r.json().get("lighthouseResult") or {}
@@ -302,8 +328,10 @@ def run(blog: Blog, consertar: bool = True, auditoria: bool = True) -> dict:
                if p.get("page", "").rstrip("/") != blog.url.rstrip("/")][:2]
         if len(top) < 2:
             top += [p["link"] for p in posts[: 2 - len(top)]]
-        with ThreadPoolExecutor(3) as ex:
-            out["velocidade"] = list(ex.map(velocidade, [blog.url + "/"] + top))
+        out["velocidade"] = []
+        for u in [blog.url + "/"] + top:
+            out["velocidade"].append(velocidade(u))
+            time.sleep(2)
     write_json(blog.data_dir / "links.json", out)
     return out
 

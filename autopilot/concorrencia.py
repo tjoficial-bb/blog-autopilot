@@ -28,6 +28,10 @@ GIGANTES = {
     "quora.com", "ebay.de", "ebay.com", "mercadolibre.com.mx", "google.com", "apple.com", "microsoft.com",
     "nih.gov", "ncbi.nlm.nih.gov", "who.int", "mayoclinic.org", "webmd.com", "healthline.com", "clevelandclinic.org",
     "medlineplus.gov", "cdc.gov", "nhs.uk", "gutefrage.net", "spiegel.de", "bild.de", "focus.de", "welt.de",
+    "walmart.com", "target.com", "costco.com", "dictionary.cambridge.org", "cambridge.org", "merriam-webster.com",
+    "dictionary.com", "definitions.net", "wordtype.org", "english-web.com", "collinsdictionary.com", "thefreedictionary.com",
+    "vocabulary.com", "wiktionary.org", "duden.de", "rae.es", "wordreference.com", "linguee.com", "britannica.com",
+    "etsy.com", "aliexpress.com", "temu.com", "otto.de", "dm.de", "rossmann.de", "shop-apotheke.com",
 }
 
 
@@ -84,7 +88,7 @@ def descobrir_concorrentes(blog: Blog, seo: dict, n: int = 5) -> list[dict]:
         for it in (rows[0].get("items") or []) if rows else []:
             d = _dom(it.get("domain") or "")
             if d and d != meu and not _gigante(d):
-                pontos[d] += 3 * (it.get("intersections") or 1)
+                pontos[d] += 1 + min(it.get("intersections") or 0, 20) / 10
                 info.setdefault(d, {})["em_comum"] = it.get("intersections")
     except Exception as e:  # noqa: BLE001
         log(blog.data_dir, f"concorrencia competitors_domain: {e}")
@@ -108,7 +112,7 @@ def descobrir_concorrentes(blog: Blog, seo: dict, n: int = 5) -> list[dict]:
                     m = re.match(r"https?://([^/\s›]+)", it.get("breadcrumb") or "")
                     d = _dom(m.group(1)) if m else ""
                 if d and d != meu and not _gigante(d):
-                    pontos[d] += 1
+                    pontos[d] += 3  # aparece no top 10 dos temas do blog: concorrente de verdade
         except Exception as e:  # noqa: BLE001
             log(blog.data_dir, f"concorrencia serp '{v['kw']}': {e}")
     for op in seo.get("oportunidades") or []:
@@ -154,7 +158,7 @@ def _filtrar_nicho(blog: Blog, cands: list[dict], seo: dict) -> list[dict]:
             "informativo ou comparativo NESTE blog (mesmo nicho ou nicho vizinho de saude). Tire: nomes de marcas/lojas/"
             "sites, buscas de navegacao (login, telefone, endereco), medicamentos com receita para compra, temas sem "
             "relacao com o blog, e palavras repetidas com sentido igual (fique com a de mais busca).\n\n" + lista,
-            FILTRO, max_tokens=4000, tag="concorrencia-filtro")
+            FILTRO, max_tokens=12000, tag="concorrencia-filtro")
         ok = {i for i in r.get("manter", []) if 0 <= i < len(cands)}
         return [c for i, c in enumerate(cands) if i in ok]
     except Exception as e:  # noqa: BLE001
@@ -195,7 +199,7 @@ def run(blog: Blog, n_concorrentes: int = 5) -> dict:
                 continue
             g = gap.setdefault(n, {**it, "concorrentes": []})
             g["concorrentes"].append({"dominio": c["dominio"], "posicao": it["posicao"], "url": it["url"]})
-    cands = sorted(gap.values(), key=lambda g: -g["volume"])[:400]
+    cands = sorted(gap.values(), key=lambda g: -g["volume"])[:300]
     cands = _filtrar_nicho(blog, cands, seo)
     for g in cands:
         kd = g["kd"] if g["kd"] is not None else 40
