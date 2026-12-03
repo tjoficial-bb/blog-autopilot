@@ -1,43 +1,71 @@
 {
-  "atualizado": "2026-12-03T20:18:51",
+  "atualizado": "2026-12-03T20:25:07",
   "concorrentes": [
     {
-      "dominio": "behandeln.de",
-      "pontos": 12,
-      "em_comum": 4,
-      "palavras_top20": 300,
-      "trafego_estimado": 1992
-    },
-    {
-      "dominio": "tebonin-tinnitus.de",
-      "pontos": 12,
-      "em_comum": 4,
-      "palavras_top20": 300,
-      "trafego_estimado": 2169
-    },
-    {
-      "dominio": "praktischarzt.de",
-      "pontos": 10,
-      "em_comum": 3,
-      "palavras_top20": 300,
-      "trafego_estimado": 52308
-    },
-    {
-      "dominio": "apotheken-umschau.de",
-      "pontos": 10,
-      "em_comum": 3,
-      "palavras_top20": 300,
-      "trafego_estimado": 769089
-    },
-    {
-      "dominio": "medizinfo.de",
+      "dominio": "fet-ev.eu",
       "pontos": 9,
-      "em_comum": 3,
       "palavras_top20": 300,
-      "trafego_estimado": 589
+      "trafego_estimado": 10560
+    },
+    {
+      "dominio": "sundt.de",
+      "pontos": 6,
+      "palavras_top20": 300,
+      "trafego_estimado": 812
+    },
+    {
+      "dominio": "de.iherb.com",
+      "pontos": 6,
+      "palavras_top20": 300,
+      "trafego_estimado": 26373
+    },
+    {
+      "dominio": "abspecken.de",
+      "pontos": 6,
+      "palavras_top20": 35,
+      "trafego_estimado": 22
+    },
+    {
+      "dominio": "deximed.de",
+      "pontos": 4.2,
+      "em_comum": 2,
+      "palavras_top20": 300,
+      "trafego_estimado": 28045
     }
   ],
   "lacunas": [
+    {
+      "keyword": "magnesium l threonat",
+      "volume": 22200,
+      "cpc": 2.549999952316284,
+      "kd": 0,
+      "intencao": "transactional",
+      "concorrentes": [
+        {
+          "dominio": "de.iherb.com",
+          "posicao": 6,
+          "url": "https://de.iherb.com/blog/magnesium-l-threonate-benefits/1860"
+        },
+        {
+          "dominio": "de.iherb.com",
+          "posicao": 5,
+          "url": "https://de.iherb.com/blog/magnesium-l-threonate-benefits/1860"
+        },
+        {
+          "dominio": "de.iherb.com",
+          "posicao": 2,
+          "url": "https://de.iherb.com/pr/sports-research-magtein-magnesium-l-threonate-180-veggie-capsules-666-mg-per-capsule/134763"
+        },
+        {
+          "dominio": "de.iherb.com",
+          "posicao": 6,
+          "url": "https://de.iherb.com/blog/magnesium-l-threonate-benefits/1860"
+        }
+      ],
+      "score": 8.258,
+      "produto": null,
+      "melhor_posicao": 2
+    },
     {
       "keyword": "psa wert",
       "volume": 60500,
@@ -46,481 +74,2556 @@
       "intencao": "informational",
       "concorrentes": [
         {
-          "dominio": "praktischarzt.de",
-          "posicao": 19,
-          "url": "https://www.praktischarzt.de/untersuchungen/blutuntersuchung/blutwerte/psa-wert/"
+          "dominio": "deximed.de",
+          "posicao": 14,
+          "url": "https://deximed.de/home/klinische-themen/maennergesundheit/patienteninformationen/prostata/psa-wert-erhoehter/"
         },
         {
-          "dominio": "praktischarzt.de",
-          "posicao": 19,
-          "url": "https://www.praktischarzt.de/untersuchungen/blutuntersuchung/blutwerte/psa-wert/"
+          "dominio": "deximed.de",
+          "posicao": 14,
+          "url": "https://deximed.de/home/klinische-themen/maennergesundheit/patienteninformationen/prostata/psa-wert-erhoehter/"
         }
       ],
       "score": 6.216,
       "produto": null,
+      "melhor_posicao": 14
+    },
+    {
+      "keyword": "magengeschwür-symptome",
+      "volume": 27100,
+      "cpc": 0.6700000166893005,
+      "kd": 0,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "deximed.de",
+          "posicao": 14,
+          "url": "https://deximed.de/home/klinische-themen/magen-darm-trakt/patienteninformationen/magen/magengeschwuer-komplikationen/"
+        },
+        {
+          "dominio": "deximed.de",
+          "posicao": 14,
+          "url": "https://deximed.de/home/klinische-themen/magen-darm-trakt/patienteninformationen/magen/magengeschwuer-komplikationen/"
+        }
+      ],
+      "score": 5.763,
+      "produto": null,
+      "melhor_posicao": 14
+    },
+    {
+      "keyword": "herpes lippe",
+      "volume": 33100,
+      "cpc": 0.8299999833106995,
+      "kd": 3,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "deximed.de",
+          "posicao": 8,
+          "url": "https://deximed.de/home/klinische-themen/haut/patienteninformationen/blasen-und-blaeschen/herpes-simplex-lippenblaeschen/"
+        },
+        {
+          "dominio": "deximed.de",
+          "posicao": 7,
+          "url": "https://deximed.de/home/klinische-themen/haut/patienteninformationen/blasen-und-blaeschen/herpes-simplex-lippenblaeschen/"
+        }
+      ],
+      "score": 5.529,
+      "produto": null,
+      "melhor_posicao": 7
+    },
+    {
+      "keyword": "mch wert",
+      "volume": 14800,
+      "cpc": null,
+      "kd": 0,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "fet-ev.eu",
+          "posicao": 16,
+          "url": "https://fet-ev.eu/blutbild/"
+        },
+        {
+          "dominio": "fet-ev.eu",
+          "posicao": 18,
+          "url": "https://fet-ev.eu/blutbild/"
+        }
+      ],
+      "score": 5.421,
+      "produto": null,
+      "melhor_posicao": 16
+    },
+    {
+      "keyword": "glp 1",
+      "volume": 60500,
+      "cpc": 5.380000114440918,
+      "kd": 7,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "fet-ev.eu",
+          "posicao": 4,
+          "url": "https://fet-ev.eu/kurzprofil/glp-1-agonisten-substanzvergleich/"
+        },
+        {
+          "dominio": "fet-ev.eu",
+          "posicao": 5,
+          "url": "https://fet-ev.eu/kurzprofil/glp-1-agonisten-substanzvergleich/"
+        }
+      ],
+      "score": 5.376,
+      "produto": null,
+      "melhor_posicao": 4
+    },
+    {
+      "keyword": "herpes simplex genitalis",
+      "volume": 22200,
+      "cpc": 1.190000057220459,
+      "kd": 6,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "deximed.de",
+          "posicao": 9,
+          "url": "https://deximed.de/home/klinische-themen/maennergesundheit/krankheiten/penis-und-harnroehre/herpes-genitalis-bei-maennern/"
+        },
+        {
+          "dominio": "deximed.de",
+          "posicao": 18,
+          "url": "https://deximed.de/home/klinische-themen/maennergesundheit/krankheiten/penis-und-harnroehre/herpes-genitalis-bei-maennern/"
+        }
+      ],
+      "score": 4.993,
+      "produto": null,
+      "melhor_posicao": 9
+    },
+    {
+      "keyword": "streptokokken",
+      "volume": 90500,
+      "cpc": 0.18000000715255737,
+      "kd": 0,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "deximed.de",
+          "posicao": 1,
+          "url": "https://deximed.de/home/klinische-themen/infektionen/patienteninformationen/bakterielle-infektionen/streptokokken-infektion-gruppe-a-streptokokken/"
+        }
+      ],
+      "score": 4.957,
+      "produto": null,
+      "melhor_posicao": 1
+    },
+    {
+      "keyword": "norovirus symptome",
+      "volume": 33100,
+      "cpc": 0.44999998807907104,
+      "kd": 9,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "deximed.de",
+          "posicao": 6,
+          "url": "https://deximed.de/home/klinische-themen/infektionen/patienteninformationen/virusinfektionen/norovirus-infektion/"
+        },
+        {
+          "dominio": "deximed.de",
+          "posicao": 6,
+          "url": "https://deximed.de/home/klinische-themen/infektionen/patienteninformationen/virusinfektionen/norovirus-infektion/"
+        }
+      ],
+      "score": 4.866,
+      "produto": null,
+      "melhor_posicao": 6
+    },
+    {
+      "keyword": "magnesium glycinate",
+      "volume": 49500,
+      "cpc": 1.8799999952316284,
+      "kd": 0,
+      "intencao": "transactional",
+      "concorrentes": [
+        {
+          "dominio": "de.iherb.com",
+          "posicao": 7,
+          "url": "https://de.iherb.com/blog/magnesium-glycinate-benefits/1760"
+        }
+      ],
+      "score": 4.695,
+      "produto": null,
+      "melhor_posicao": 7
+    },
+    {
+      "keyword": "adenovirus",
+      "volume": 49500,
+      "cpc": 0.5299999713897705,
+      "kd": 0,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "deximed.de",
+          "posicao": 7,
+          "url": "https://deximed.de/home/klinische-themen/infektionen/patienteninformationen/virusinfektionen/adenovirus-infektionen/"
+        }
+      ],
+      "score": 4.695,
+      "produto": null,
+      "melhor_posicao": 7
+    },
+    {
+      "keyword": "borkenflechte",
+      "volume": 49500,
+      "cpc": 0.25999999046325684,
+      "kd": 0,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "deximed.de",
+          "posicao": 17,
+          "url": "https://deximed.de/home/klinische-themen/haut/patienteninformationen/eitriger-ausschlag/borken-grindflechte-impetigo-contagiosa/"
+        }
+      ],
+      "score": 4.695,
+      "produto": null,
+      "melhor_posicao": 17
+    },
+    {
+      "keyword": "mittelohrentzündung",
+      "volume": 49500,
+      "cpc": 0.41999998688697815,
+      "kd": 0,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "deximed.de",
+          "posicao": 15,
+          "url": "https://deximed.de/home/klinische-themen/hals-nase-ohren/patienteninformationen/mittelohr/mittelohrentzuendung-akute/"
+        }
+      ],
+      "score": 4.695,
+      "produto": null,
+      "melhor_posicao": 15
+    },
+    {
+      "keyword": "plantarfasziitis",
+      "volume": 49500,
+      "cpc": 0.7799999713897705,
+      "kd": 0,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "deximed.de",
+          "posicao": 2,
+          "url": "https://deximed.de/home/klinische-themen/physiotherapie-sportmedizin/patienteninformationen/unterschenkel-knoechel-und-fuss/plantarfasziitis/"
+        }
+      ],
+      "score": 4.695,
+      "produto": null,
+      "melhor_posicao": 2
+    },
+    {
+      "keyword": "l theanin",
+      "volume": 33100,
+      "cpc": 2.140000104904175,
+      "kd": 11,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "de.iherb.com",
+          "posicao": 18,
+          "url": "https://de.iherb.com/blog/a-quick-guide-to-l-theanine/389"
+        },
+        {
+          "dominio": "de.iherb.com",
+          "posicao": 18,
+          "url": "https://de.iherb.com/blog/a-quick-guide-to-l-theanine/389"
+        }
+      ],
+      "score": 4.654,
+      "produto": null,
+      "melhor_posicao": 18
+    },
+    {
+      "keyword": "dellwarzen",
+      "volume": 40500,
+      "cpc": 0.1899999976158142,
+      "kd": 0,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "deximed.de",
+          "posicao": 20,
+          "url": "https://deximed.de/home/klinische-themen/haut/patienteninformationen/papeln-knoetchen/dellwarzen/"
+        }
+      ],
+      "score": 4.607,
+      "produto": null,
+      "melhor_posicao": 20
+    },
+    {
+      "keyword": "ganglions",
+      "volume": 40500,
+      "cpc": 0.5600000023841858,
+      "kd": 0,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "deximed.de",
+          "posicao": 7,
+          "url": "https://deximed.de/home/klinische-themen/orthopaedie/patienteninformationen/ellenbogen-unterarm-und-hand/ganglion/"
+        }
+      ],
+      "score": 4.607,
+      "produto": null,
+      "melhor_posicao": 7
+    },
+    {
+      "keyword": "pseudokrupp",
+      "volume": 49500,
+      "cpc": 0.07000000029802322,
+      "kd": 1,
+      "intencao": "transactional",
+      "concorrentes": [
+        {
+          "dominio": "deximed.de",
+          "posicao": 11,
+          "url": "https://deximed.de/home/klinische-themen/paediatrie/patienteninformationen/infektionen/pseudokrupp/"
+        }
+      ],
+      "score": 4.601,
+      "produto": null,
+      "melhor_posicao": 11
+    },
+    {
+      "keyword": "inositol",
+      "volume": 33100,
+      "cpc": 2.059999942779541,
+      "kd": 0,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "de.iherb.com",
+          "posicao": 12,
+          "url": "https://de.iherb.com/blog/inositol-benefits/2238"
+        }
+      ],
+      "score": 4.52,
+      "produto": null,
+      "melhor_posicao": 12
+    },
+    {
+      "keyword": "lipom",
+      "volume": 33100,
+      "cpc": 0.029999999329447746,
+      "kd": 0,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "deximed.de",
+          "posicao": 11,
+          "url": "https://deximed.de/home/klinische-themen/haut/patienteninformationen/knoten-und-zysten/lipom/"
+        }
+      ],
+      "score": 4.52,
+      "produto": null,
+      "melhor_posicao": 11
+    },
+    {
+      "keyword": "nabelbruch",
+      "volume": 33100,
+      "cpc": 0.27000001072883606,
+      "kd": 0,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "deximed.de",
+          "posicao": 20,
+          "url": "https://deximed.de/home/klinische-themen/magen-darm-trakt/patienteninformationen/verschiedene-krankheiten/nabelbruch/"
+        }
+      ],
+      "score": 4.52,
+      "produto": null,
+      "melhor_posicao": 20
+    },
+    {
+      "keyword": "oberschenkelhalsbruch",
+      "volume": 33100,
+      "cpc": 0.20000000298023224,
+      "kd": 0,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "deximed.de",
+          "posicao": 18,
+          "url": "https://deximed.de/home/klinische-themen/orthopaedie/patienteninformationen/knochenbrueche/oberschenkelhalsbruch-hueftfraktur/"
+        }
+      ],
+      "score": 4.52,
+      "produto": null,
+      "melhor_posicao": 18
+    },
+    {
+      "keyword": "ringelflechte",
+      "volume": 33100,
+      "cpc": 0.8299999833106995,
+      "kd": 0,
+      "intencao": "transactional",
+      "concorrentes": [
+        {
+          "dominio": "deximed.de",
+          "posicao": 10,
+          "url": "https://deximed.de/home/klinische-themen/haut/patienteninformationen/schuppiger-ausschlag-z.b.-exzem-und-psoriasis/ringelflechte-tinea-corporis/"
+        }
+      ],
+      "score": 4.52,
+      "produto": null,
+      "melhor_posicao": 10
+    },
+    {
+      "keyword": "trigeminus-neuralgie",
+      "volume": 33100,
+      "cpc": 0.6100000143051147,
+      "kd": 0,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "deximed.de",
+          "posicao": 13,
+          "url": "https://deximed.de/home/klinische-themen/neurologie/patienteninformationen/kopfschmerzen/trigeminusneuralgie/"
+        }
+      ],
+      "score": 4.52,
+      "produto": null,
+      "melhor_posicao": 13
+    },
+    {
+      "keyword": "glucosamine",
+      "volume": 40500,
+      "cpc": 1.4800000190734863,
+      "kd": 1,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "de.iherb.com",
+          "posicao": 20,
+          "url": "https://de.iherb.com/c/glucosamine"
+        }
+      ],
+      "score": 4.516,
+      "produto": null,
+      "melhor_posicao": 20
+    },
+    {
+      "keyword": "arthritiden",
+      "volume": 40500,
+      "cpc": 0.6800000071525574,
+      "kd": 1,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "deximed.de",
+          "posicao": 14,
+          "url": "https://deximed.de/home/klinische-themen/rheumatologie/krankheiten/arthritiden/"
+        }
+      ],
+      "score": 4.516,
+      "produto": null,
+      "melhor_posicao": 14
+    },
+    {
+      "keyword": "blut im stuhl",
+      "volume": 40500,
+      "cpc": 0.6600000262260437,
+      "kd": 1,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "deximed.de",
+          "posicao": 17,
+          "url": "https://deximed.de/home/klinische-themen/magen-darm-trakt/patienteninformationen/was-kann-das-sein/blut-im-stuhl/"
+        }
+      ],
+      "score": 4.516,
+      "produto": null,
+      "melhor_posicao": 17
+    },
+    {
+      "keyword": "myasthenia gravis",
+      "volume": 40500,
+      "cpc": 0.8700000047683716,
+      "kd": 1,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "deximed.de",
+          "posicao": 16,
+          "url": "https://deximed.de/home/klinische-themen/neurologie/patienteninformationen/verschiedene-krankheiten/myasthenia-gravis/"
+        }
+      ],
+      "score": 4.516,
+      "produto": null,
+      "melhor_posicao": 16
+    },
+    {
+      "keyword": "eichenprozessionsspinner ausschlag",
+      "volume": 60500,
+      "cpc": 1.0199999809265137,
+      "kd": 3,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "deximed.de",
+          "posicao": 15,
+          "url": "https://deximed.de/home/klinische-themen/haut/patienteninformationen/juckende-hauterkrankungen/eichenprozessionsspinner-dermatitis/"
+        }
+      ],
+      "score": 4.499,
+      "produto": null,
+      "melhor_posicao": 15
+    },
+    {
+      "keyword": "symptome bei hantavirus",
+      "volume": 60500,
+      "cpc": 0.03999999910593033,
+      "kd": 3,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "deximed.de",
+          "posicao": 6,
+          "url": "https://deximed.de/home/klinische-themen/infektionen/patienteninformationen/virusinfektionen/hantavirus-infektion-nephropathia-epidemica/"
+        }
+      ],
+      "score": 4.499,
+      "produto": null,
+      "melhor_posicao": 6
+    },
+    {
+      "keyword": "vitamins d3",
+      "volume": 74000,
+      "cpc": 1.340000033378601,
+      "kd": 4,
+      "intencao": "transactional",
+      "concorrentes": [
+        {
+          "dominio": "de.iherb.com",
+          "posicao": 13,
+          "url": "https://de.iherb.com/c/vitamin-d3-k2"
+        }
+      ],
+      "score": 4.487,
+      "produto": null,
+      "melhor_posicao": 13
+    },
+    {
+      "keyword": "guillain barre syndrom",
+      "volume": 22200,
+      "cpc": 0.11999999731779099,
+      "kd": 11,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "deximed.de",
+          "posicao": 18,
+          "url": "https://deximed.de/home/klinische-themen/neurologie/patienteninformationen/nervenentzuendungen/guillain-barre-syndrom/"
+        },
+        {
+          "dominio": "deximed.de",
+          "posicao": 19,
+          "url": "https://deximed.de/home/klinische-themen/neurologie/patienteninformationen/nervenentzuendungen/guillain-barre-syndrom/"
+        }
+      ],
+      "score": 4.476,
+      "produto": null,
+      "melhor_posicao": 18
+    },
+    {
+      "keyword": "dyspnoe",
+      "volume": 27100,
+      "cpc": 1.1299999952316284,
+      "kd": 0,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "deximed.de",
+          "posicao": 1,
+          "url": "https://deximed.de/home/klinische-themen/lunge-atemwege/symptome/dyspnoe-bei-erwachsenen/"
+        }
+      ],
+      "score": 4.433,
+      "produto": null,
+      "melhor_posicao": 1
+    },
+    {
+      "keyword": "geschwollene lymphknoten am hals",
+      "volume": 27100,
+      "cpc": 0.47999998927116394,
+      "kd": 0,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "deximed.de",
+          "posicao": 8,
+          "url": "https://deximed.de/home/klinische-themen/blut/patienteninformationen/lymphsystem-erkankungen/lymphknotenschwellung-infektion/"
+        }
+      ],
+      "score": 4.433,
+      "produto": null,
+      "melhor_posicao": 8
+    },
+    {
+      "keyword": "lagerungsschwindel",
+      "volume": 27100,
+      "cpc": 0.4000000059604645,
+      "kd": 0,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "deximed.de",
+          "posicao": 4,
+          "url": "https://deximed.de/home/klinische-themen/neurologie/patienteninformationen/verschiedene-krankheiten/gutartiger-lagerungsschwindel/"
+        }
+      ],
+      "score": 4.433,
+      "produto": null,
+      "melhor_posicao": 4
+    },
+    {
+      "keyword": "lipödem beine",
+      "volume": 27100,
+      "cpc": 1.059999942779541,
+      "kd": 0,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "deximed.de",
+          "posicao": 17,
+          "url": "https://deximed.de/home/klinische-themen/endokrinologie-stoffwechsel/patienteninformationen/fettstoffwechselstoerungen/lipoedem/"
+        }
+      ],
+      "score": 4.433,
+      "produto": null,
+      "melhor_posicao": 17
+    },
+    {
+      "keyword": "mrsa",
+      "volume": 27100,
+      "cpc": 0.9800000190734863,
+      "kd": 0,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "deximed.de",
+          "posicao": 19,
+          "url": "https://deximed.de/home/klinische-themen/infektionen/patienteninformationen/bakterielle-infektionen/mrsa-methicillin-resistenter-staphylococcus-aureus/"
+        }
+      ],
+      "score": 4.433,
+      "produto": null,
       "melhor_posicao": 19
     },
     {
-      "keyword": "pcos",
-      "volume": 110000,
+      "keyword": "plattenepithel karzinom",
+      "volume": 27100,
+      "cpc": 0.75,
+      "kd": 0,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "deximed.de",
+          "posicao": 18,
+          "url": "https://deximed.de/home/klinische-themen/haut/patienteninformationen/hautkrebs/hautkrebs-plattenepithelkarzinom/"
+        }
+      ],
+      "score": 4.433,
+      "produto": null,
+      "melhor_posicao": 18
+    },
+    {
+      "keyword": "rotavirus",
+      "volume": 27100,
+      "cpc": 0.09000000357627869,
+      "kd": 0,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "deximed.de",
+          "posicao": 14,
+          "url": "https://deximed.de/home/klinische-themen/infektionen/patienteninformationen/virusinfektionen/rotavirus-infektion/"
+        }
+      ],
+      "score": 4.433,
+      "produto": null,
+      "melhor_posicao": 14
+    },
+    {
+      "keyword": "schleimbeutel knie entzündung",
+      "volume": 27100,
+      "cpc": 0.3799999952316284,
+      "kd": 0,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "deximed.de",
+          "posicao": 12,
+          "url": "https://deximed.de/home/klinische-themen/physiotherapie-sportmedizin/patienteninformationen/knie/kniegelenk-bursitis-schleimbeutelentzuendung/"
+        }
+      ],
+      "score": 4.433,
+      "produto": null,
+      "melhor_posicao": 12
+    },
+    {
+      "keyword": "spinaliom hautkrebs",
+      "volume": 27100,
+      "cpc": 0.75,
+      "kd": 0,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "deximed.de",
+          "posicao": 17,
+          "url": "https://deximed.de/home/klinische-themen/haut/patienteninformationen/hautkrebs/hautkrebs-plattenepithelkarzinom/"
+        }
+      ],
+      "score": 4.433,
+      "produto": null,
+      "melhor_posicao": 17
+    },
+    {
+      "keyword": "urin blutig",
+      "volume": 27100,
+      "cpc": 0.5199999809265137,
+      "kd": 0,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "deximed.de",
+          "posicao": 2,
+          "url": "https://deximed.de/home/klinische-themen/niere-harnwege/patienteninformationen/was-kann-das-sein/blut-im-urin/"
+        }
+      ],
+      "score": 4.433,
+      "produto": null,
+      "melhor_posicao": 2
+    },
+    {
+      "keyword": "magen darm infekt",
+      "volume": 40500,
+      "cpc": 0.6299999952316284,
+      "kd": 14,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "deximed.de",
+          "posicao": 6,
+          "url": "https://deximed.de/home/klinische-themen/magen-darm-trakt/patienteninformationen/darminfektionen/magen-darm-infekt/"
+        },
+        {
+          "dominio": "deximed.de",
+          "posicao": 6,
+          "url": "https://deximed.de/home/klinische-themen/magen-darm-trakt/patienteninformationen/darminfektionen/magen-darm-infekt/"
+        }
+      ],
+      "score": 4.43,
+      "produto": null,
+      "melhor_posicao": 6
+    },
+    {
+      "keyword": "insulinresistenz",
+      "volume": 40500,
+      "cpc": 1.350000023841858,
+      "kd": 2,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "fet-ev.eu",
+          "posicao": 10,
+          "url": "https://fet-ev.eu/insulinresistenz-ernaehrungstherapie/"
+        }
+      ],
+      "score": 4.425,
+      "produto": null,
+      "melhor_posicao": 10
+    },
+    {
+      "keyword": "alterswarze",
+      "volume": 22200,
+      "cpc": 0.25,
+      "kd": 0,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "deximed.de",
+          "posicao": 8,
+          "url": "https://deximed.de/home/klinische-themen/haut/patienteninformationen/muttermale-pigmentveraenderungen/seborrhoische-keratose-alterswarze/"
+        }
+      ],
+      "score": 4.346,
+      "produto": null,
+      "melhor_posicao": 8
+    },
+    {
+      "keyword": "aszites",
+      "volume": 22200,
+      "cpc": 0.550000011920929,
+      "kd": 0,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "deximed.de",
+          "posicao": 14,
+          "url": "https://deximed.de/home/klinische-themen/magen-darm-trakt/patienteninformationen/was-kann-das-sein/aszites-fluessigkeit-in-der-bauchhoehle/"
+        }
+      ],
+      "score": 4.346,
+      "produto": null,
+      "melhor_posicao": 14
+    },
+    {
+      "keyword": "bandwurm",
+      "volume": 22200,
+      "cpc": 0.2199999988079071,
+      "kd": 0,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "deximed.de",
+          "posicao": 18,
+          "url": "https://deximed.de/home/klinische-themen/infektionen/patienteninformationen/protozoen-und-wuermer/bandwuermer/"
+        }
+      ],
+      "score": 4.346,
+      "produto": null,
+      "melhor_posicao": 18
+    },
+    {
+      "keyword": "gasbrand",
+      "volume": 22200,
+      "cpc": 1.0499999523162842,
+      "kd": 0,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "deximed.de",
+          "posicao": 8,
+          "url": "https://deximed.de/home/klinische-themen/infektionen/patienteninformationen/bakterielle-infektionen/gasbrand/"
+        }
+      ],
+      "score": 4.346,
+      "produto": null,
+      "melhor_posicao": 8
+    },
+    {
+      "keyword": "hiatusgleithernie",
+      "volume": 22200,
+      "cpc": 0.28999999165534973,
+      "kd": 0,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "deximed.de",
+          "posicao": 20,
+          "url": "https://deximed.de/home/klinische-themen/magen-darm-trakt/patienteninformationen/speiseroehre/zwerchfellhernie-hiatushernie/"
+        }
+      ],
+      "score": 4.346,
+      "produto": null,
+      "melhor_posicao": 20
+    },
+    {
+      "keyword": "rachenentzündung",
+      "volume": 22200,
       "cpc": 0.8600000143051147,
       "kd": 0,
       "intencao": "informational",
       "concorrentes": [
         {
-          "dominio": "apotheken-umschau.de",
-          "posicao": 1,
-          "url": "https://www.apotheken-umschau.de/krankheiten-symptome/erkrankungen-der-weiblichen-geschlechtsorgane/pmos-frueher-pcos-symptome-usachen-und-therapie-1116315.html"
+          "dominio": "deximed.de",
+          "posicao": 5,
+          "url": "https://deximed.de/home/klinische-themen/hals-nase-ohren/patienteninformationen/rachen/rachenentzuendung-pharyngitis/"
         }
       ],
-      "score": 5.041,
+      "score": 4.346,
       "produto": null,
-      "melhor_posicao": 1
+      "melhor_posicao": 5
     },
     {
-      "keyword": "schwarzkümmelöl",
-      "volume": 135000,
-      "cpc": 1.4900000095367432,
-      "kd": 2,
-      "intencao": "transactional",
-      "concorrentes": [
-        {
-          "dominio": "apotheken-umschau.de",
-          "posicao": 6,
-          "url": "https://www.apotheken-umschau.de/gesund-bleiben/ernaehrung/schwarzkuemmeloel-gesundheitswirkungen-risiken-und-nebenwirkungen-1432895.html"
-        }
-      ],
-      "score": 4.927,
-      "produto": null,
-      "melhor_posicao": 6
-    },
-    {
-      "keyword": "divertikulitis",
-      "volume": 74000,
-      "cpc": 0.6499999761581421,
+      "keyword": "spondylose",
+      "volume": 22200,
+      "cpc": 0.699999988079071,
       "kd": 0,
       "intencao": "informational",
       "concorrentes": [
         {
-          "dominio": "apotheken-umschau.de",
-          "posicao": 18,
-          "url": "https://www.apotheken-umschau.de/einfache-sprache/krankheiten/divertikulitis-723587.html"
-        }
-      ],
-      "score": 4.869,
-      "produto": null,
-      "melhor_posicao": 18
-    },
-    {
-      "keyword": "testosteron",
-      "volume": 74000,
-      "cpc": 1.0800000429153442,
-      "kd": 14,
-      "intencao": "informational",
-      "concorrentes": [
-        {
-          "dominio": "praktischarzt.de",
-          "posicao": 16,
-          "url": "https://www.praktischarzt.de/untersuchungen/blutuntersuchung/blutwerte/testosteron/"
-        },
-        {
-          "dominio": "apotheken-umschau.de",
-          "posicao": 1,
-          "url": "https://www.apotheken-umschau.de/diagnose/laborwerte/testosteron-das-hormon-des-mannes-740799.html"
-        }
-      ],
-      "score": 4.682,
-      "produto": null,
-      "melhor_posicao": 1
-    },
-    {
-      "keyword": "gastritis",
-      "volume": 74000,
-      "cpc": 0.5799999833106995,
-      "kd": 2,
-      "intencao": "informational",
-      "concorrentes": [
-        {
-          "dominio": "apotheken-umschau.de",
-          "posicao": 20,
-          "url": "https://www.apotheken-umschau.de/krankheiten-symptome/magen-und-darmerkrankungen/magenschleimhautentzuendung-symptome-diagnose-behandlung-739927.html"
-        }
-      ],
-      "score": 4.676,
-      "produto": null,
-      "melhor_posicao": 20
-    },
-    {
-      "keyword": "entgiftung der leber",
-      "volume": 49500,
-      "cpc": 1.4500000476837158,
-      "kd": 1,
-      "intencao": "informational",
-      "concorrentes": [
-        {
-          "dominio": "praktischarzt.de",
-          "posicao": 19,
-          "url": "https://www.praktischarzt.de/ratgeber/leber-entgiften/"
-        }
-      ],
-      "score": 4.601,
-      "produto": null,
-      "melhor_posicao": 19
-    },
-    {
-      "keyword": "colitis ulcerosa",
-      "volume": 60500,
-      "cpc": 0.5600000023841858,
-      "kd": 2,
-      "intencao": "informational",
-      "concorrentes": [
-        {
-          "dominio": "apotheken-umschau.de",
-          "posicao": 1,
-          "url": "https://www.apotheken-umschau.de/krankheiten-symptome/magen-und-darmerkrankungen/colitis-ulcerosa-740031.html"
-        }
-      ],
-      "score": 4.592,
-      "produto": null,
-      "melhor_posicao": 1
-    },
-    {
-      "keyword": "pilates",
-      "volume": 135000,
-      "cpc": 0.8399999737739563,
-      "kd": 6,
-      "intencao": "informational",
-      "concorrentes": [
-        {
-          "dominio": "apotheken-umschau.de",
-          "posicao": 12,
-          "url": "https://www.apotheken-umschau.de/gesund-bleiben/sport-und-bewegung/pilates-fuer-die-gesundheit-wie-das-training-auf-den-koerper-wirkt-1448889.html"
-        }
-      ],
-      "score": 4.533,
-      "produto": "ds-yoga-praevention",
-      "melhor_posicao": 12
-    },
-    {
-      "keyword": "schmerz im knie",
-      "volume": 49500,
-      "cpc": 0.8700000047683716,
-      "kd": 2,
-      "intencao": "informational",
-      "concorrentes": [
-        {
-          "dominio": "praktischarzt.de",
-          "posicao": 6,
-          "url": "https://www.praktischarzt.de/krankheiten/knieschmerzen/anwinkeln-beugen/"
-        }
-      ],
-      "score": 4.509,
-      "produto": null,
-      "melhor_posicao": 6
-    },
-    {
-      "keyword": "cholesterin",
-      "volume": 135000,
-      "cpc": 0.6000000238418579,
-      "kd": 18,
-      "intencao": "informational",
-      "concorrentes": [
-        {
-          "dominio": "praktischarzt.de",
-          "posicao": 14,
-          "url": "https://www.praktischarzt.de/ratgeber/cholesterin-ernaehrung/"
-        },
-        {
-          "dominio": "apotheken-umschau.de",
-          "posicao": 3,
-          "url": "https://www.apotheken-umschau.de/diagnose/laborwerte/cholesterin-und-andere-blutfette-737887.html"
-        }
-      ],
-      "score": 4.485,
-      "produto": "np-lipid-control",
-      "melhor_posicao": 3
-    },
-    {
-      "keyword": "blutdruck tabelle nach alter",
-      "volume": 27100,
-      "cpc": 0.8799999952316284,
-      "kd": 0,
-      "intencao": "informational",
-      "concorrentes": [
-        {
-          "dominio": "praktischarzt.de",
+          "dominio": "deximed.de",
           "posicao": 11,
-          "url": "https://www.praktischarzt.de/untersuchungen/blutdruck-messen/blutdruckwerte/"
+          "url": "https://deximed.de/home/klinische-themen/orthopaedie/patienteninformationen/ruecken-nacken-und-brust/wirbelsaeule-degenerative-veraenderung-spondylose/"
         }
       ],
-      "score": 4.433,
+      "score": 4.346,
       "produto": null,
       "melhor_posicao": 11
     },
     {
-      "keyword": "niedrigen blutdruck",
-      "volume": 49500,
-      "cpc": 0.23999999463558197,
-      "kd": 3,
+      "keyword": "ekzem",
+      "volume": 33100,
+      "cpc": 0.9100000262260437,
+      "kd": 2,
       "intencao": "informational",
       "concorrentes": [
         {
-          "dominio": "praktischarzt.de",
-          "posicao": 10,
-          "url": "https://www.praktischarzt.de/magazin/hausmittel-gegen-niedrigen-blutdruck/"
+          "dominio": "deximed.de",
+          "posicao": 11,
+          "url": "https://deximed.de/home/klinische-themen/haut/patienteninformationen/ekzeme/atopisches-ekzem-neurodermitis/"
         }
       ],
-      "score": 4.417,
+      "score": 4.341,
+      "produto": null,
+      "melhor_posicao": 11
+    },
+    {
+      "keyword": "fußpilz",
+      "volume": 90500,
+      "cpc": 0.8600000143051147,
+      "kd": 7,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "deximed.de",
+          "posicao": 9,
+          "url": "https://deximed.de/home/klinische-themen/haut/patienteninformationen/schuppiger-ausschlag-z.b.-exzem-und-psoriasis/fusspilz/"
+        }
+      ],
+      "score": 4.287,
+      "produto": null,
+      "melhor_posicao": 9
+    },
+    {
+      "keyword": "hämoglobin wert",
+      "volume": 22200,
+      "cpc": 0.5799999833106995,
+      "kd": 1,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "deximed.de",
+          "posicao": 19,
+          "url": "https://deximed.de/home/klinische-themen/blut/patienteninformationen/was-kann-das-sein/haemoglobinwert-erhoehter/"
+        }
+      ],
+      "score": 4.26,
+      "produto": null,
+      "melhor_posicao": 19
+    },
+    {
+      "keyword": "hühnerauge am fuß",
+      "volume": 22200,
+      "cpc": 0.2199999988079071,
+      "kd": 1,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "deximed.de",
+          "posicao": 13,
+          "url": "https://deximed.de/home/klinische-themen/chirurgie/patienteninformationen/plastische-chirurgie-und-haut/hornhaut-und-huehneraugen/"
+        }
+      ],
+      "score": 4.26,
+      "produto": null,
+      "melhor_posicao": 13
+    },
+    {
+      "keyword": "toxoplasmose",
+      "volume": 22200,
+      "cpc": 0.07999999821186066,
+      "kd": 1,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "deximed.de",
+          "posicao": 18,
+          "url": "https://deximed.de/home/klinische-themen/infektionen/patienteninformationen/protozoen-und-wuermer/toxoplasmose/"
+        }
+      ],
+      "score": 4.26,
+      "produto": null,
+      "melhor_posicao": 18
+    },
+    {
+      "keyword": "mchc wert",
+      "volume": 18100,
+      "cpc": null,
+      "kd": 0,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "fet-ev.eu",
+          "posicao": 19,
+          "url": "https://fet-ev.eu/blutbild/"
+        }
+      ],
+      "score": 4.258,
+      "produto": null,
+      "melhor_posicao": 19
+    },
+    {
+      "keyword": "mcv wert",
+      "volume": 18100,
+      "cpc": null,
+      "kd": 0,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "fet-ev.eu",
+          "posicao": 5,
+          "url": "https://fet-ev.eu/blutbild/"
+        }
+      ],
+      "score": 4.258,
+      "produto": null,
+      "melhor_posicao": 5
+    },
+    {
+      "keyword": "magnesiummangel welche symptome",
+      "volume": 18100,
+      "cpc": 0.7400000095367432,
+      "kd": 0,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "sundt.de",
+          "posicao": 20,
+          "url": "https://www.sundt.de/blogs/magazin/magnesiummangel-erkennen"
+        }
+      ],
+      "score": 4.258,
+      "produto": null,
+      "melhor_posicao": 20
+    },
+    {
+      "keyword": "welches magnesium am besten",
+      "volume": 18100,
+      "cpc": 1.409999966621399,
+      "kd": 0,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "de.iherb.com",
+          "posicao": 15,
+          "url": "https://de.iherb.com/blog/4-forms-of-magnesium/1298"
+        }
+      ],
+      "score": 4.258,
+      "produto": null,
+      "melhor_posicao": 15
+    },
+    {
+      "keyword": "ellenbogen schleimbeutelentzündung",
+      "volume": 18100,
+      "cpc": 0.3100000023841858,
+      "kd": 0,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "deximed.de",
+          "posicao": 9,
+          "url": "https://deximed.de/home/klinische-themen/physiotherapie-sportmedizin/patienteninformationen/ellenbogen-und-unterarm/ellenbogenschleimbeutel-entzuendung/"
+        }
+      ],
+      "score": 4.258,
+      "produto": null,
+      "melhor_posicao": 9
+    },
+    {
+      "keyword": "follikulitis",
+      "volume": 18100,
+      "cpc": 0.14000000059604645,
+      "kd": 0,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "deximed.de",
+          "posicao": 13,
+          "url": "https://deximed.de/home/klinische-themen/haut/patienteninformationen/eitriger-ausschlag/follikulitis/"
+        }
+      ],
+      "score": 4.258,
+      "produto": null,
+      "melhor_posicao": 13
+    },
+    {
+      "keyword": "gilbert krankheit",
+      "volume": 18100,
+      "cpc": 26.6200008392334,
+      "kd": 0,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "deximed.de",
+          "posicao": 9,
+          "url": "https://deximed.de/home/klinische-themen/magen-darm-trakt/patienteninformationen/leber/gilbert-meulengracht-syndrom/"
+        }
+      ],
+      "score": 4.258,
+      "produto": null,
+      "melhor_posicao": 9
+    },
+    {
+      "keyword": "hagelkörner auge",
+      "volume": 18100,
+      "cpc": null,
+      "kd": 0,
+      "intencao": "transactional",
+      "concorrentes": [
+        {
+          "dominio": "deximed.de",
+          "posicao": 16,
+          "url": "https://deximed.de/home/klinische-themen/augen/patienteninformationen/augenlid/hagelkorn-chalazion/"
+        }
+      ],
+      "score": 4.258,
+      "produto": null,
+      "melhor_posicao": 16
+    },
+    {
+      "keyword": "kalium zu hoch",
+      "volume": 18100,
+      "cpc": 0.6700000166893005,
+      "kd": 0,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "deximed.de",
+          "posicao": 17,
+          "url": "https://deximed.de/home/klinische-themen/endokrinologie-stoffwechsel/patienteninformationen/verschiedene-krankheiten/kaliumspiegel-erhoehter-hyperkaliaemie/"
+        }
+      ],
+      "score": 4.258,
+      "produto": null,
+      "melhor_posicao": 17
+    },
+    {
+      "keyword": "klinefelter syndrom xxy",
+      "volume": 18100,
+      "cpc": 0.05999999865889549,
+      "kd": 0,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "deximed.de",
+          "posicao": 20,
+          "url": "https://deximed.de/home/klinische-themen/paediatrie/patienteninformationen/erbliche-und-angeborene-erkrankungen/klinefelter-syndrom/"
+        }
+      ],
+      "score": 4.258,
+      "produto": null,
+      "melhor_posicao": 20
+    },
+    {
+      "keyword": "klumpfuss",
+      "volume": 18100,
+      "cpc": 3.509999990463257,
+      "kd": 0,
+      "intencao": "transactional",
+      "concorrentes": [
+        {
+          "dominio": "deximed.de",
+          "posicao": 12,
+          "url": "https://deximed.de/home/klinische-themen/paediatrie/patienteninformationen/knochen-und-gelenke/klumpfuss/"
+        }
+      ],
+      "score": 4.258,
+      "produto": null,
+      "melhor_posicao": 12
+    },
+    {
+      "keyword": "knie-innenseite schmerzen",
+      "volume": 18100,
+      "cpc": 0.5199999809265137,
+      "kd": 0,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "deximed.de",
+          "posicao": 16,
+          "url": "https://deximed.de/home/klinische-themen/orthopaedie/patienteninformationen/knie/seitenbandverletzung-knie-innenseite/"
+        }
+      ],
+      "score": 4.258,
+      "produto": null,
+      "melhor_posicao": 16
+    },
+    {
+      "keyword": "knieschmerzen innenseite",
+      "volume": 18100,
+      "cpc": 0.5199999809265137,
+      "kd": 0,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "deximed.de",
+          "posicao": 20,
+          "url": "https://deximed.de/home/klinische-themen/orthopaedie/patienteninformationen/knie/seitenbandverletzung-knie-innenseite/"
+        }
+      ],
+      "score": 4.258,
+      "produto": null,
+      "melhor_posicao": 20
+    },
+    {
+      "keyword": "milbenbisse",
+      "volume": 18100,
+      "cpc": 0.44999998807907104,
+      "kd": 0,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "deximed.de",
+          "posicao": 17,
+          "url": "https://deximed.de/home/klinische-themen/haut/patienteninformationen/juckende-hauterkrankungen/skabies-kraetze/"
+        }
+      ],
+      "score": 4.258,
+      "produto": null,
+      "melhor_posicao": 17
+    },
+    {
+      "keyword": "quadriceps",
+      "volume": 18100,
+      "cpc": 0.25,
+      "kd": 0,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "deximed.de",
+          "posicao": 10,
+          "url": "https://deximed.de/home/klinische-themen/orthopaedie/patienteninformationen/becken-huefte-und-oberschenkel/verletzung-des-quadrizepsmuskels/"
+        }
+      ],
+      "score": 4.258,
       "produto": null,
       "melhor_posicao": 10
     },
     {
-      "keyword": "probiotika",
-      "volume": 49500,
-      "cpc": 2.2200000286102295,
-      "kd": 4,
+      "keyword": "radiushalsfraktur",
+      "volume": 18100,
+      "cpc": 1.2799999713897705,
+      "kd": 0,
       "intencao": "informational",
       "concorrentes": [
         {
-          "dominio": "praktischarzt.de",
-          "posicao": 3,
-          "url": "https://www.praktischarzt.de/ratgeber/probiotika/"
+          "dominio": "deximed.de",
+          "posicao": 1,
+          "url": "https://deximed.de/home/klinische-themen/orthopaedie/patienteninformationen/knochenbrueche/ellenbogenfraktur-collum-radii/"
         }
       ],
-      "score": 4.327,
+      "score": 4.258,
       "produto": null,
-      "melhor_posicao": 3
+      "melhor_posicao": 1
     },
     {
-      "keyword": "schilddrüsenunterfunktion",
-      "volume": 110000,
-      "cpc": 0.800000011920929,
-      "kd": 10,
+      "keyword": "teratom",
+      "volume": 18100,
+      "cpc": null,
+      "kd": 0,
       "intencao": "informational",
       "concorrentes": [
         {
-          "dominio": "apotheken-umschau.de",
-          "posicao": 6,
-          "url": "https://www.apotheken-umschau.de/krankheiten-symptome/schilddruesen-unterfunktion-wie-wird-festgestellt-und-behandelt-1084355.html"
+          "dominio": "deximed.de",
+          "posicao": 14,
+          "url": "https://deximed.de/home/klinische-themen/paediatrie/patienteninformationen/erbliche-und-angeborene-erkrankungen/teratome-im-Kindes-und-jugendalter/"
         }
       ],
-      "score": 4.084,
+      "score": 4.258,
       "produto": null,
-      "melhor_posicao": 6
+      "melhor_posicao": 14
     },
     {
-      "keyword": "proteinpulver",
-      "volume": 90500,
-      "cpc": 2.2899999618530273,
-      "kd": 10,
-      "intencao": "transactional",
-      "concorrentes": [
-        {
-          "dominio": "apotheken-umschau.de",
-          "posicao": 6,
-          "url": "https://www.apotheken-umschau.de/mein-koerper/muskeln/proteinpulver-sind-die-eiweissprodukte-gesund-oder-gefaehrlich-916197.html"
-        }
-      ],
-      "score": 4.015,
-      "produto": null,
-      "melhor_posicao": 6
-    },
-    {
-      "keyword": "blutdruck",
-      "volume": 110000,
-      "cpc": 0.8999999761581421,
-      "kd": 13,
+      "keyword": "tonsillitis",
+      "volume": 18100,
+      "cpc": 0.699999988079071,
+      "kd": 0,
       "intencao": "informational",
       "concorrentes": [
         {
-          "dominio": "apotheken-umschau.de",
-          "posicao": 15,
-          "url": "https://www.apotheken-umschau.de/krankheiten-symptome/herz-kreislauf-erkrankungen/bluthochdruck-die-schleichende-gefahr-1013191.html"
-        }
-      ],
-      "score": 3.816,
-      "produto": null,
-      "melhor_posicao": 15
-    },
-    {
-      "keyword": "cortisol senken",
-      "volume": 135000,
-      "cpc": 1.1100000143051147,
-      "kd": 17,
-      "intencao": "informational",
-      "concorrentes": [
-        {
-          "dominio": "apotheken-umschau.de",
-          "posicao": 2,
-          "url": "https://www.apotheken-umschau.de/diagnose/laborwerte/cortisol-das-stresshormon-740779.html"
-        }
-      ],
-      "score": 3.534,
-      "produto": null,
-      "melhor_posicao": 2
-    },
-    {
-      "keyword": "bmi rechner",
-      "volume": 673000,
-      "cpc": 0.4000000059604645,
-      "kd": 32,
-      "intencao": "informational",
-      "concorrentes": [
-        {
-          "dominio": "apotheken-umschau.de",
-          "posicao": 17,
-          "url": "https://www.apotheken-umschau.de/gesund-bleiben/abnehmen/body-mass-index-den-bmi-berechnen-706435.html"
-        },
-        {
-          "dominio": "apotheken-umschau.de",
-          "posicao": 17,
-          "url": "https://www.apotheken-umschau.de/gesund-bleiben/abnehmen/body-mass-index-den-bmi-berechnen-706435.html"
-        }
-      ],
-      "score": 3.503,
-      "produto": null,
-      "melhor_posicao": 17
-    },
-    {
-      "keyword": "histaminintoleranz",
-      "volume": 74000,
-      "cpc": 0.6200000047683716,
-      "kd": 16,
-      "intencao": "informational",
-      "concorrentes": [
-        {
-          "dominio": "apotheken-umschau.de",
-          "posicao": 17,
-          "url": "https://www.apotheken-umschau.de/krankheiten-symptome/magen-und-darmerkrankungen/histaminintoleranz-ursachen-symptome-diagnose-808847.html"
-        }
-      ],
-      "score": 3.436,
-      "produto": null,
-      "melhor_posicao": 17
-    },
-    {
-      "keyword": "blutdruck senken",
-      "volume": 27100,
-      "cpc": 0.550000011920929,
-      "kd": 12,
-      "intencao": "informational",
-      "concorrentes": [
-        {
-          "dominio": "praktischarzt.de",
-          "posicao": 15,
-          "url": "https://www.praktischarzt.de/ratgeber/blutdruck-senken-sofortmassnahme/"
-        }
-      ],
-      "score": 3.433,
-      "produto": null,
-      "melhor_posicao": 15
-    },
-    {
-      "keyword": "omega 3",
-      "volume": 135000,
-      "cpc": 2.380000114440918,
-      "kd": 30,
-      "intencao": "transactional",
-      "concorrentes": [
-        {
-          "dominio": "apotheken-umschau.de",
-          "posicao": 3,
-          "url": "https://www.apotheken-umschau.de/gesund-bleiben/ernaehrung/omega-3-fettsaeure-als-multitalent-1326149.html"
-        },
-        {
-          "dominio": "apotheken-umschau.de",
-          "posicao": 2,
-          "url": "https://www.apotheken-umschau.de/gesund-bleiben/ernaehrung/omega-3-fettsaeure-als-multitalent-1326149.html"
-        }
-      ],
-      "score": 3.268,
-      "produto": null,
-      "melhor_posicao": 2
-    },
-    {
-      "keyword": "ischiasschmerzen",
-      "volume": 33100,
-      "cpc": 0.5899999737739563,
-      "kd": 15,
-      "intencao": "informational",
-      "concorrentes": [
-        {
-          "dominio": "behandeln.de",
+          "dominio": "deximed.de",
           "posicao": 8,
-          "url": "https://nervenschmerzen.behandeln.de/ischiasschmerzen-ischialgie-ausstrahlende-nervenschmerzen.html"
+          "url": "https://deximed.de/zielseiten/krankheiten/tonsillitis-akute/"
         }
       ],
-      "score": 3.266,
+      "score": 4.258,
       "produto": null,
       "melhor_posicao": 8
     },
     {
-      "keyword": "kollagen",
-      "volume": 49500,
-      "cpc": 2.869999885559082,
-      "kd": 18,
-      "intencao": "transactional",
+      "keyword": "phlegmone",
+      "volume": 27100,
+      "cpc": 0.029999999329447746,
+      "kd": 2,
+      "intencao": "informational",
       "concorrentes": [
         {
-          "dominio": "praktischarzt.de",
+          "dominio": "deximed.de",
           "posicao": 17,
-          "url": "https://www.praktischarzt.de/ratgeber/kollagen/"
+          "url": "https://deximed.de/home/klinische-themen/haut/krankheiten/erytheme/phlegmone/"
         }
       ],
-      "score": 3.157,
+      "score": 4.257,
       "produto": null,
       "melhor_posicao": 17
     },
     {
-      "keyword": "crohn krankheit",
-      "volume": 110000,
-      "cpc": 0.7300000190734863,
-      "kd": 23,
+      "keyword": "lebensmittelvergiftung",
+      "volume": 33100,
+      "cpc": 0.15000000596046448,
+      "kd": 3,
       "intencao": "informational",
       "concorrentes": [
         {
-          "dominio": "apotheken-umschau.de",
-          "posicao": 10,
-          "url": "https://www.apotheken-umschau.de/krankheiten-symptome/magen-und-darmerkrankungen/morbus-crohn-symptome-ursachen-therapie-740043.html"
+          "dominio": "deximed.de",
+          "posicao": 14,
+          "url": "https://deximed.de/home/klinische-themen/magen-darm-trakt/patienteninformationen/verschiedene-krankheiten/lebensmittelvergiftung/"
         }
       ],
-      "score": 2.989,
+      "score": 4.253,
+      "produto": null,
+      "melhor_posicao": 14
+    },
+    {
+      "keyword": "symptome bei vitamin b12-mangel",
+      "volume": 40500,
+      "cpc": 0.8700000047683716,
+      "kd": 4,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "deximed.de",
+          "posicao": 7,
+          "url": "https://deximed.de/home/klinische-themen/blut/patienteninformationen/anaemien/vitamin-b12-mangel/"
+        }
+      ],
+      "score": 4.246,
+      "produto": null,
+      "melhor_posicao": 7
+    },
+    {
+      "keyword": "serotonin syndrom",
+      "volume": 18100,
+      "cpc": 0.05000000074505806,
+      "kd": 13,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "deximed.de",
+          "posicao": 13,
+          "url": "https://deximed.de/home/klinische-themen/psychische-stoerungen/patienteninformationen/arzneimittel/serotonin-syndrom/"
+        },
+        {
+          "dominio": "deximed.de",
+          "posicao": 14,
+          "url": "https://deximed.de/home/klinische-themen/psychische-stoerungen/patienteninformationen/arzneimittel/serotonin-syndrom/"
+        }
+      ],
+      "score": 4.189,
+      "produto": null,
+      "melhor_posicao": 13
+    },
+    {
+      "keyword": "kleienpilzflechte",
+      "volume": 22200,
+      "cpc": 0.6800000071525574,
+      "kd": 2,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "deximed.de",
+          "posicao": 16,
+          "url": "https://deximed.de/home/klinische-themen/haut/patienteninformationen/schuppiger-ausschlag-z.b.-exzem-und-psoriasis/kleienpilzflechte-pityriasis-versicolor/"
+        }
+      ],
+      "score": 4.174,
+      "produto": null,
+      "melhor_posicao": 16
+    },
+    {
+      "keyword": "blähungen",
+      "volume": 18100,
+      "cpc": 0.9200000166893005,
+      "kd": 1,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "fet-ev.eu",
+          "posicao": 6,
+          "url": "https://fet-ev.eu/blaehungen-ernaehrungstherapie/"
+        }
+      ],
+      "score": 4.173,
+      "produto": "ds-cleansesana",
+      "melhor_posicao": 6
+    },
+    {
+      "keyword": "cayennepfeffer",
+      "volume": 14800,
+      "cpc": 0.47999998927116394,
+      "kd": 0,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "de.iherb.com",
+          "posicao": 9,
+          "url": "https://de.iherb.com/blog/cayenne-pepper-health-benefits-recipes/1836"
+        }
+      ],
+      "score": 4.17,
+      "produto": null,
+      "melhor_posicao": 9
+    },
+    {
+      "keyword": "hgh",
+      "volume": 14800,
+      "cpc": null,
+      "kd": 0,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "de.iherb.com",
+          "posicao": 20,
+          "url": "https://de.iherb.com/pr/source-naturals-hgh-surge-150-tablets/4615"
+        }
+      ],
+      "score": 4.17,
+      "produto": null,
+      "melhor_posicao": 20
+    },
+    {
+      "keyword": "lysin",
+      "volume": 14800,
+      "cpc": 2.069999933242798,
+      "kd": 0,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "de.iherb.com",
+          "posicao": 9,
+          "url": "https://de.iherb.com/blog/lysine-benefits/1922"
+        }
+      ],
+      "score": 4.17,
+      "produto": null,
+      "melhor_posicao": 9
+    },
+    {
+      "keyword": "multivitamin",
+      "volume": 14800,
+      "cpc": 1.4199999570846558,
+      "kd": 0,
+      "intencao": "transactional",
+      "concorrentes": [
+        {
+          "dominio": "de.iherb.com",
+          "posicao": 18,
+          "url": "https://de.iherb.com/c/multivitamins"
+        }
+      ],
+      "score": 4.17,
+      "produto": null,
+      "melhor_posicao": 18
+    },
+    {
+      "keyword": "rosmarinöl",
+      "volume": 14800,
+      "cpc": 1.1299999952316284,
+      "kd": 0,
+      "intencao": "transactional",
+      "concorrentes": [
+        {
+          "dominio": "de.iherb.com",
+          "posicao": 13,
+          "url": "https://de.iherb.com/blog/rosemary-oil-hair-health-benefits/1802"
+        }
+      ],
+      "score": 4.17,
+      "produto": null,
+      "melhor_posicao": 13
+    },
+    {
+      "keyword": "eiweiß im urin",
+      "volume": 14800,
+      "cpc": 0.949999988079071,
+      "kd": 0,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "deximed.de",
+          "posicao": 8,
+          "url": "https://deximed.de/home/klinische-themen/niere-harnwege/patienteninformationen/was-kann-das-sein/proteinurie-eiweiss-im-urin/"
+        }
+      ],
+      "score": 4.17,
+      "produto": null,
+      "melhor_posicao": 8
+    },
+    {
+      "keyword": "erhöhte thrombozyten",
+      "volume": 14800,
+      "cpc": null,
+      "kd": 0,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "deximed.de",
+          "posicao": 18,
+          "url": "https://deximed.de/home/klinische-themen/blut/patienteninformationen/blutungskrankheiten-gerinnungsstoerungen/thrombozytose/"
+        }
+      ],
+      "score": 4.17,
+      "produto": null,
+      "melhor_posicao": 18
+    },
+    {
+      "keyword": "erythema nodosum",
+      "volume": 14800,
+      "cpc": null,
+      "kd": 0,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "deximed.de",
+          "posicao": 16,
+          "url": "https://deximed.de/home/klinische-themen/haut/patienteninformationen/roter-ausschlag/erythema-nodosum/"
+        }
+      ],
+      "score": 4.17,
+      "produto": null,
+      "melhor_posicao": 16
+    },
+    {
+      "keyword": "faktor v leiden",
+      "volume": 14800,
+      "cpc": 0.4699999988079071,
+      "kd": 0,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "deximed.de",
+          "posicao": 12,
+          "url": "https://deximed.de/home/klinische-themen/blut/patienteninformationen/blutungskrankheiten-gerinnungsstoerungen/apc-resistenz-faktor-v-leiden-mutation/"
+        }
+      ],
+      "score": 4.17,
+      "produto": null,
+      "melhor_posicao": 12
+    },
+    {
+      "keyword": "helicobacter symptome",
+      "volume": 14800,
+      "cpc": 0.41999998688697815,
+      "kd": 0,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "deximed.de",
+          "posicao": 20,
+          "url": "https://deximed.de/home/klinische-themen/magen-darm-trakt/patienteninformationen/magen/helicobacter-pylori-infektion/"
+        }
+      ],
+      "score": 4.17,
+      "produto": null,
+      "melhor_posicao": 20
+    },
+    {
+      "keyword": "hyperlipidämie",
+      "volume": 14800,
+      "cpc": 1,
+      "kd": 0,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "deximed.de",
+          "posicao": 14,
+          "url": "https://deximed.de/home/klinische-themen/endokrinologie-stoffwechsel/patienteninformationen/fettstoffwechselstoerungen/blutfettwerte-hohe-hyperlipidaemie/"
+        }
+      ],
+      "score": 4.17,
+      "produto": null,
+      "melhor_posicao": 14
+    },
+    {
+      "keyword": "mastitis",
+      "volume": 14800,
+      "cpc": 0.2199999988079071,
+      "kd": 0,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "deximed.de",
+          "posicao": 9,
+          "url": "https://deximed.de/home/klinische-themen/schwangerschaft-geburtshilfe/patienteninformationen/nach-der-geburt/brustentzuendung-mastitis/"
+        }
+      ],
+      "score": 4.17,
+      "produto": null,
+      "melhor_posicao": 9
+    },
+    {
+      "keyword": "pityriasis versicolor",
+      "volume": 14800,
+      "cpc": 0.6899999976158142,
+      "kd": 0,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "deximed.de",
+          "posicao": 1,
+          "url": "https://deximed.de/home/klinische-themen/haut/krankheiten/schuppige-hauterkrankungen/pityriasis-versicolor/"
+        }
+      ],
+      "score": 4.17,
+      "produto": null,
+      "melhor_posicao": 1
+    },
+    {
+      "keyword": "rhabdomyolyse",
+      "volume": 14800,
+      "cpc": null,
+      "kd": 0,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "deximed.de",
+          "posicao": 15,
+          "url": "https://deximed.de/home/klinische-themen/orthopaedie/patienteninformationen/verschiedene-krankheiten/rhabdomyolyse/"
+        }
+      ],
+      "score": 4.17,
+      "produto": null,
+      "melhor_posicao": 15
+    },
+    {
+      "keyword": "schmerzen steißbein",
+      "volume": 14800,
+      "cpc": 0.41999998688697815,
+      "kd": 0,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "deximed.de",
+          "posicao": 20,
+          "url": "https://deximed.de/home/klinische-themen/orthopaedie/patienteninformationen/knochenbrueche/steissbeinschmerzen/"
+        }
+      ],
+      "score": 4.17,
+      "produto": null,
+      "melhor_posicao": 20
+    },
+    {
+      "keyword": "supraspinatussehne",
+      "volume": 14800,
+      "cpc": 0.7099999785423279,
+      "kd": 0,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "deximed.de",
+          "posicao": 16,
+          "url": "https://deximed.de/home/klinische-themen/physiotherapie-sportmedizin/patienteninformationen/schulter-und-oberarm/supraspinatus-sehnenschaden/"
+        }
+      ],
+      "score": 4.17,
+      "produto": null,
+      "melhor_posicao": 16
+    },
+    {
+      "keyword": "gallensteine",
+      "volume": 49500,
+      "cpc": 0.4099999964237213,
+      "kd": 6,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "deximed.de",
+          "posicao": 20,
+          "url": "https://deximed.de/home/klinische-themen/magen-darm-trakt/patienteninformationen/gallenwege/gallensteine/"
+        }
+      ],
+      "score": 4.148,
+      "produto": null,
+      "melhor_posicao": 20
+    },
+    {
+      "keyword": "magengeschwür",
+      "volume": 22200,
+      "cpc": 0.5299999713897705,
+      "kd": 3,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "deximed.de",
+          "posicao": 6,
+          "url": "https://deximed.de/home/klinische-themen/magen-darm-trakt/patienteninformationen/magen/magengeschwuer-komplikationen/"
+        }
+      ],
+      "score": 4.089,
+      "produto": null,
+      "melhor_posicao": 6
+    },
+    {
+      "keyword": "impetigo",
+      "volume": 18100,
+      "cpc": null,
+      "kd": 2,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "deximed.de",
+          "posicao": 8,
+          "url": "https://deximed.de/home/klinische-themen/haut/patienteninformationen/eitriger-ausschlag/borken-grindflechte-impetigo-contagiosa/"
+        }
+      ],
+      "score": 4.089,
+      "produto": null,
+      "melhor_posicao": 8
+    },
+    {
+      "keyword": "ketoazidose",
+      "volume": 14800,
+      "cpc": 1.0199999809265137,
+      "kd": 1,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "deximed.de",
+          "posicao": 6,
+          "url": "https://deximed.de/home/klinische-themen/endokrinologie-stoffwechsel/patienteninformationen/diabetes/diabetische-ketoazidose/"
+        }
+      ],
+      "score": 4.087,
+      "produto": "ds-ketosana",
+      "melhor_posicao": 6
+    },
+    {
+      "keyword": "oxalsäure",
+      "volume": 12100,
+      "cpc": 0.36000001430511475,
+      "kd": 0,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "fet-ev.eu",
+          "posicao": 4,
+          "url": "https://fet-ev.eu/arbeitshilfe/oxalsaeure/"
+        }
+      ],
+      "score": 4.083,
+      "produto": null,
+      "melhor_posicao": 4
+    },
+    {
+      "keyword": "5-htp",
+      "volume": 12100,
+      "cpc": 2.309999942779541,
+      "kd": 0,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "sundt.de",
+          "posicao": 16,
+          "url": "https://www.sundt.de/blogs/magazin/5-htp"
+        }
+      ],
+      "score": 4.083,
+      "produto": null,
+      "melhor_posicao": 16
+    },
+    {
+      "keyword": "erdbeere kalorien",
+      "volume": 12100,
+      "cpc": 0.6700000166893005,
+      "kd": 0,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "sundt.de",
+          "posicao": 18,
+          "url": "https://www.sundt.de/blogs/magazin/erdbeeren-naehrwerte"
+        }
+      ],
+      "score": 4.083,
+      "produto": null,
+      "melhor_posicao": 18
+    },
+    {
+      "keyword": "centella",
+      "volume": 12100,
+      "cpc": 0.6700000166893005,
+      "kd": 0,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "de.iherb.com",
+          "posicao": 14,
+          "url": "https://de.iherb.com/blog/centella-asiatica/1201"
+        }
+      ],
+      "score": 4.083,
+      "produto": null,
+      "melhor_posicao": 14
+    },
+    {
+      "keyword": "hericium lion's mane",
+      "volume": 12100,
+      "cpc": 1.7799999713897705,
+      "kd": 0,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "de.iherb.com",
+          "posicao": 11,
+          "url": "https://de.iherb.com/c/lions-mane"
+        }
+      ],
+      "score": 4.083,
+      "produto": null,
+      "melhor_posicao": 11
+    },
+    {
+      "keyword": "mandelentzündung symptome",
+      "volume": 14800,
+      "cpc": 0.4099999964237213,
+      "kd": 2,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "deximed.de",
+          "posicao": 10,
+          "url": "https://deximed.de/home/klinische-themen/hals-nase-ohren/patienteninformationen/rachen/mandelentzuendung-spaetfolgen/"
+        }
+      ],
+      "score": 4.005,
       "produto": null,
       "melhor_posicao": 10
     },
     {
-      "keyword": "melatonin",
-      "volume": 110000,
-      "cpc": 1.2200000286102295,
-      "kd": 23,
+      "keyword": "pots",
+      "volume": 40500,
+      "cpc": 0.5899999737739563,
+      "kd": 7,
+      "intencao": "transactional",
+      "concorrentes": [
+        {
+          "dominio": "deximed.de",
+          "posicao": 18,
+          "url": "https://deximed.de/home/klinische-themen/neurologie/patienteninformationen/verschiedene-krankheiten/posturales-tachykardiesyndrom-pots/"
+        }
+      ],
+      "score": 3.985,
+      "produto": null,
+      "melhor_posicao": 18
+    },
+    {
+      "keyword": "schuppenflechte",
+      "volume": 74000,
+      "cpc": 0.8100000023841858,
+      "kd": 10,
       "intencao": "informational",
       "concorrentes": [
         {
-          "dominio": "apotheken-umschau.de",
-          "posicao": 2,
-          "url": "https://www.apotheken-umschau.de/medikamente/wirkstoffe/melatonin-mythos-wirkung-und-risiken-des-schlafhormons-1421035.html"
+          "dominio": "deximed.de",
+          "posicao": 13,
+          "url": "https://deximed.de/home/klinische-themen/haut/patienteninformationen/schuppiger-ausschlag-z.b.-exzem-und-psoriasis/psoriasis-schuppenflechte/"
         }
       ],
-      "score": 2.989,
+      "score": 3.944,
+      "produto": null,
+      "melhor_posicao": 13
+    },
+    {
+      "keyword": "ballaststoffreiche lebensmittel",
+      "volume": 27100,
+      "cpc": 0.6100000143051147,
+      "kd": 6,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "de.iherb.com",
+          "posicao": 19,
+          "url": "https://de.iherb.com/blog/top-high-fiber-foods/1775"
+        }
+      ],
+      "score": 3.917,
+      "produto": null,
+      "melhor_posicao": 19
+    },
+    {
+      "keyword": "hefeflocken",
+      "volume": 27100,
+      "cpc": 0.33000001311302185,
+      "kd": 6,
+      "intencao": "transactional",
+      "concorrentes": [
+        {
+          "dominio": "de.iherb.com",
+          "posicao": 13,
+          "url": "https://de.iherb.com/blog/nutritional-yeast-is-the-vegan-substitute-worth-the-hype/605"
+        }
+      ],
+      "score": 3.917,
+      "produto": null,
+      "melhor_posicao": 13
+    },
+    {
+      "keyword": "a vitamine",
+      "volume": 33100,
+      "cpc": 2.5799999237060547,
+      "kd": 7,
+      "intencao": "transactional",
+      "concorrentes": [
+        {
+          "dominio": "fet-ev.eu",
+          "posicao": 7,
+          "url": "https://fet-ev.eu/vitamin-a/"
+        }
+      ],
+      "score": 3.909,
+      "produto": null,
+      "melhor_posicao": 7
+    },
+    {
+      "keyword": "lupus erythematodes",
+      "volume": 40500,
+      "cpc": 0.38999998569488525,
+      "kd": 8,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "deximed.de",
+          "posicao": 20,
+          "url": "https://deximed.de/home/klinische-themen/rheumatologie/patienteninformationen/verschiedene-krankheiten/lupus-erythematodes-sle/"
+        }
+      ],
+      "score": 3.9,
+      "produto": null,
+      "melhor_posicao": 20
+    },
+    {
+      "keyword": "fistel",
+      "volume": 22200,
+      "cpc": null,
+      "kd": 6,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "deximed.de",
+          "posicao": 8,
+          "url": "https://deximed.de/home/klinische-themen/gynaekologie/patienteninformationen/genitalbereich-Beschwerden/genitalfisteln/"
+        }
+      ],
+      "score": 3.84,
+      "produto": null,
+      "melhor_posicao": 8
+    },
+    {
+      "keyword": "intertrigo",
+      "volume": 22200,
+      "cpc": 0.5799999833106995,
+      "kd": 6,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "deximed.de",
+          "posicao": 17,
+          "url": "https://deximed.de/home/klinische-themen/haut/patienteninformationen/roter-ausschlag/intertrigo/"
+        }
+      ],
+      "score": 3.84,
+      "produto": null,
+      "melhor_posicao": 17
+    },
+    {
+      "keyword": "jet lag",
+      "volume": 22200,
+      "cpc": 0.5600000023841858,
+      "kd": 6,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "deximed.de",
+          "posicao": 19,
+          "url": "https://deximed.de/home/klinische-themen/reisemedizin-impfungen/reise-und-tropen-krankheiten/jetlag/"
+        }
+      ],
+      "score": 3.84,
+      "produto": null,
+      "melhor_posicao": 19
+    },
+    {
+      "keyword": "glutathione",
+      "volume": 27100,
+      "cpc": 2.3600001335144043,
+      "kd": 7,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "de.iherb.com",
+          "posicao": 17,
+          "url": "https://de.iherb.com/blog/glutathione-guide/1015"
+        }
+      ],
+      "score": 3.834,
+      "produto": null,
+      "melhor_posicao": 17
+    },
+    {
+      "keyword": "analfissur",
+      "volume": 33100,
+      "cpc": 1,
+      "kd": 8,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "deximed.de",
+          "posicao": 17,
+          "url": "https://deximed.de/home/klinische-themen/magen-darm-trakt/patienteninformationen/enddarm/analfissur/"
+        }
+      ],
+      "score": 3.826,
+      "produto": null,
+      "melhor_posicao": 17
+    },
+    {
+      "keyword": "fazialisparese",
+      "volume": 14800,
+      "cpc": 0.009999999776482582,
+      "kd": 5,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "deximed.de",
+          "posicao": 5,
+          "url": "https://deximed.de/home/klinische-themen/neurologie/patienteninformationen/nervenschaeden/fazialisparese-gesichtslaehmung/"
+        }
+      ],
+      "score": 3.764,
+      "produto": null,
+      "melhor_posicao": 5
+    },
+    {
+      "keyword": "typ 1 diabetes",
+      "volume": 40500,
+      "cpc": 0.8600000143051147,
+      "kd": 21,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "deximed.de",
+          "posicao": 9,
+          "url": "https://deximed.de/home/klinische-themen/endokrinologie-stoffwechsel/patienteninformationen/diabetes/typ-1-diabetes/"
+        },
+        {
+          "dominio": "deximed.de",
+          "posicao": 11,
+          "url": "https://deximed.de/home/klinische-themen/endokrinologie-stoffwechsel/patienteninformationen/diabetes/typ-1-diabetes/"
+        }
+      ],
+      "score": 3.738,
+      "produto": null,
+      "melhor_posicao": 9
+    },
+    {
+      "keyword": "lepra",
+      "volume": 40500,
+      "cpc": 17.809999465942383,
+      "kd": 10,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "deximed.de",
+          "posicao": 17,
+          "url": "https://deximed.de/home/klinische-themen/infektionen/patienteninformationen/reise-und-tropenkrankheiten/lepra/"
+        }
+      ],
+      "score": 3.732,
+      "produto": null,
+      "melhor_posicao": 17
+    },
+    {
+      "keyword": "bindehautentzündung",
+      "volume": 110000,
+      "cpc": 0.4099999964237213,
+      "kd": 14,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "deximed.de",
+          "posicao": 14,
+          "url": "https://deximed.de/home/klinische-themen/augen/patienteninformationen/aeusseres-auge/bindehautentzuendung-konjunktivitis-allergische/"
+        }
+      ],
+      "score": 3.729,
+      "produto": null,
+      "melhor_posicao": 14
+    },
+    {
+      "keyword": "colostrum",
+      "volume": 12100,
+      "cpc": 3.2300000190734863,
+      "kd": 5,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "de.iherb.com",
+          "posicao": 5,
+          "url": "https://de.iherb.com/blog/colostrum-benefits/2247"
+        }
+      ],
+      "score": 3.685,
+      "produto": null,
+      "melhor_posicao": 5
+    },
+    {
+      "keyword": "aureus staphylococcus",
+      "volume": 18100,
+      "cpc": 0.05000000074505806,
+      "kd": 7,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "deximed.de",
+          "posicao": 16,
+          "url": "https://deximed.de/home/klinische-themen/infektionen/patienteninformationen/bakterielle-infektionen/mrsa-methicillin-resistenter-staphylococcus-aureus/"
+        }
+      ],
+      "score": 3.682,
+      "produto": null,
+      "melhor_posicao": 16
+    },
+    {
+      "keyword": "warzen füße",
+      "volume": 18100,
+      "cpc": 0.3199999928474426,
+      "kd": 7,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "deximed.de",
+          "posicao": 19,
+          "url": "https://deximed.de/home/klinische-themen/haut/patienteninformationen/papeln-knoetchen/warzen-an-fingern-und-fuessen/"
+        }
+      ],
+      "score": 3.682,
+      "produto": null,
+      "melhor_posicao": 19
+    },
+    {
+      "keyword": "gastro-enteritis",
+      "volume": 22200,
+      "cpc": 1.8399999141693115,
+      "kd": 8,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "deximed.de",
+          "posicao": 10,
+          "url": "https://deximed.de/home/klinische-themen/magen-darm-trakt/krankheiten/magen/lebensmittelvergiftung-gastroenteritis/"
+        }
+      ],
+      "score": 3.679,
+      "produto": null,
+      "melhor_posicao": 10
+    },
+    {
+      "keyword": "arthrose im finger",
+      "volume": 27100,
+      "cpc": 0.8199999928474426,
+      "kd": 9,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "deximed.de",
+          "posicao": 19,
+          "url": "https://deximed.de/home/klinische-themen/orthopaedie/patienteninformationen/ellenbogen-unterarm-und-hand/fingerpolyarthrose/"
+        }
+      ],
+      "score": 3.671,
+      "produto": null,
+      "melhor_posicao": 19
+    },
+    {
+      "keyword": "glucose index",
+      "volume": 49500,
+      "cpc": 0.9599999785423279,
+      "kd": 12,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "fet-ev.eu",
+          "posicao": 11,
+          "url": "https://fet-ev.eu/glykaemischer-index/"
+        }
+      ],
+      "score": 3.636,
+      "produto": null,
+      "melhor_posicao": 11
+    },
+    {
+      "keyword": "strahlentherapie",
+      "volume": 14800,
+      "cpc": 0.6899999976158142,
+      "kd": 7,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "deximed.de",
+          "posicao": 11,
+          "url": "https://deximed.de/home/klinische-themen/onkologie/krankheiten/onkologie-allgemeines/strahlentherapie/"
+        }
+      ],
+      "score": 3.607,
+      "produto": null,
+      "melhor_posicao": 11
+    },
+    {
+      "keyword": "thiamine b1",
+      "volume": 40500,
+      "cpc": 1.0299999713897705,
+      "kd": 12,
+      "intencao": "transactional",
+      "concorrentes": [
+        {
+          "dominio": "de.iherb.com",
+          "posicao": 12,
+          "url": "https://de.iherb.com/c/vitamin-b1-thiamine"
+        }
+      ],
+      "score": 3.568,
+      "produto": null,
+      "melhor_posicao": 12
+    },
+    {
+      "keyword": "vaskuläre demenzen",
+      "volume": 14800,
+      "cpc": 1.0499999523162842,
+      "kd": 8,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "deximed.de",
+          "posicao": 14,
+          "url": "https://deximed.de/home/klinische-themen/geriatrie/patienteninformationen/demenz/demenz-vaskulaere/"
+        }
+      ],
+      "score": 3.53,
+      "produto": null,
+      "melhor_posicao": 14
+    },
+    {
+      "keyword": "b2 vitamin",
+      "volume": 14800,
+      "cpc": 4.690000057220459,
+      "kd": 9,
+      "intencao": "transactional",
+      "concorrentes": [
+        {
+          "dominio": "fet-ev.eu",
+          "posicao": 19,
+          "url": "https://fet-ev.eu/vitamin-b2/"
+        }
+      ],
+      "score": 3.453,
+      "produto": null,
+      "melhor_posicao": 19
+    },
+    {
+      "keyword": "balanitis",
+      "volume": 27100,
+      "cpc": 0.6299999952316284,
+      "kd": 12,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "deximed.de",
+          "posicao": 10,
+          "url": "https://deximed.de/home/klinische-themen/maennergesundheit/patienteninformationen/penis/entzuendung-der-eichel-balanitis/"
+        }
+      ],
+      "score": 3.433,
+      "produto": null,
+      "melhor_posicao": 10
+    },
+    {
+      "keyword": "intervallfasten",
+      "volume": 40500,
+      "cpc": 1.0199999809265137,
+      "kd": 14,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "fet-ev.eu",
+          "posicao": 17,
+          "url": "https://fet-ev.eu/fasten-intervallfasten/"
+        }
+      ],
+      "score": 3.408,
+      "produto": null,
+      "melhor_posicao": 17
+    },
+    {
+      "keyword": "astaxanthin wirkungen",
+      "volume": 14800,
+      "cpc": 1.2699999809265137,
+      "kd": 10,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "de.iherb.com",
+          "posicao": 19,
+          "url": "https://de.iherb.com/blog/nutrient-highlight-astaxanthin/15"
+        }
+      ],
+      "score": 3.378,
+      "produto": null,
+      "melhor_posicao": 19
+    },
+    {
+      "keyword": "norovirus",
+      "volume": 135000,
+      "cpc": 0.15000000596046448,
+      "kd": 19,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "deximed.de",
+          "posicao": 8,
+          "url": "https://deximed.de/home/klinische-themen/infektionen/patienteninformationen/virusinfektionen/norovirus-infektion/"
+        }
+      ],
+      "score": 3.366,
+      "produto": null,
+      "melhor_posicao": 8
+    },
+    {
+      "keyword": "unterleibsschmerzen",
+      "volume": 22200,
+      "cpc": 0.7400000095367432,
+      "kd": 12,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "deximed.de",
+          "posicao": 17,
+          "url": "https://deximed.de/home/klinische-themen/gynaekologie/patienteninformationen/genitalbereich-Beschwerden/unterleibschmerzen-akute/"
+        }
+      ],
+      "score": 3.366,
+      "produto": null,
+      "melhor_posicao": 17
+    },
+    {
+      "keyword": "natrium",
+      "volume": 22200,
+      "cpc": 0.3799999952316284,
+      "kd": 14,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "fet-ev.eu",
+          "posicao": 3,
+          "url": "https://fet-ev.eu/natrium/"
+        }
+      ],
+      "score": 3.215,
+      "produto": null,
+      "melhor_posicao": 3
+    },
+    {
+      "keyword": "sarkopenie",
+      "volume": 14800,
+      "cpc": 0.8399999737739563,
+      "kd": 13,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "fet-ev.eu",
+          "posicao": 19,
+          "url": "https://fet-ev.eu/kurzprofil/sarkopenie-krankheitsbild/"
+        }
+      ],
+      "score": 3.156,
+      "produto": null,
+      "melhor_posicao": 19
+    },
+    {
+      "keyword": "hernia",
+      "volume": 14800,
+      "cpc": 0.9300000071525574,
+      "kd": 13,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "deximed.de",
+          "posicao": 13,
+          "url": "https://deximed.de/home/klinische-themen/magen-darm-trakt/krankheiten/verschiedene-krankheiten/hernie/"
+        }
+      ],
+      "score": 3.156,
+      "produto": null,
+      "melhor_posicao": 13
+    },
+    {
+      "keyword": "entzündung der nebenhöhlen",
+      "volume": 14800,
+      "cpc": 0.8299999833106995,
+      "kd": 14,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "deximed.de",
+          "posicao": 12,
+          "url": "https://deximed.de/home/klinische-themen/hals-nase-ohren/krankheiten/nase-und-nebenhoehlen/"
+        }
+      ],
+      "score": 3.084,
+      "produto": null,
+      "melhor_posicao": 12
+    },
+    {
+      "keyword": "zerkarien",
+      "volume": 14800,
+      "cpc": null,
+      "kd": 14,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "deximed.de",
+          "posicao": 20,
+          "url": "https://deximed.de/zerkariendermatitis/"
+        }
+      ],
+      "score": 3.084,
+      "produto": null,
+      "melhor_posicao": 20
+    },
+    {
+      "keyword": "cushing's syndrome",
+      "volume": 49500,
+      "cpc": 0.38999998569488525,
+      "kd": 19,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "deximed.de",
+          "posicao": 19,
+          "url": "https://deximed.de/home/klinische-themen/endokrinologie-stoffwechsel/krankheiten/nebennierenerkrankungen/cushing-syndrom/"
+        }
+      ],
+      "score": 3.08,
+      "produto": null,
+      "melhor_posicao": 19
+    },
+    {
+      "keyword": "lungenentzündung",
+      "volume": 60500,
+      "cpc": 0.5899999737739563,
+      "kd": 20,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "deximed.de",
+          "posicao": 12,
+          "url": "https://deximed.de/home/klinische-themen/lunge-atemwege/patienteninformationen/infektionen/lungenentzuendung-pneumonie/"
+        }
+      ],
+      "score": 3.06,
+      "produto": null,
+      "melhor_posicao": 12
+    },
+    {
+      "keyword": "phosphor",
+      "volume": 12100,
+      "cpc": null,
+      "kd": 14,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "fet-ev.eu",
+          "posicao": 2,
+          "url": "https://fet-ev.eu/phosphor/"
+        }
+      ],
+      "score": 3.02,
       "produto": null,
       "melhor_posicao": 2
     },
     {
-      "keyword": "ashwagandha",
-      "volume": 201000,
-      "cpc": 1.4900000095367432,
-      "kd": 25,
+      "keyword": "als",
+      "volume": 110000,
+      "cpc": 2.2200000286102295,
+      "kd": 23,
       "intencao": "informational",
       "concorrentes": [
         {
-          "dominio": "apotheken-umschau.de",
-          "posicao": 1,
-          "url": "https://www.apotheken-umschau.de/gesund-bleiben/ernaehrung/ashwagandha-bundesinstitut-warnt-vor-schlafbeeren-praeparaten-1164539.html"
+          "dominio": "deximed.de",
+          "posicao": 17,
+          "url": "https://deximed.de/home/klinische-themen/neurologie/patienteninformationen/verschiedene-krankheiten/amyotrophe-lateralsklerose-als/"
         }
       ],
-      "score": 2.983,
+      "score": 2.989,
       "produto": null,
-      "melhor_posicao": 1
+      "melhor_posicao": 17
+    },
+    {
+      "keyword": "haut ausschlag",
+      "volume": 14800,
+      "cpc": 1.1299999952316284,
+      "kd": 16,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "deximed.de",
+          "posicao": 20,
+          "url": "https://deximed.de/home/klinische-themen/haut/patienteninformationen/ekzeme/atopisches-ekzem-neurodermitis/"
+        }
+      ],
+      "score": 2.943,
+      "produto": null,
+      "melhor_posicao": 20
+    },
+    {
+      "keyword": "keloids",
+      "volume": 14800,
+      "cpc": 0.9800000190734863,
+      "kd": 16,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "deximed.de",
+          "posicao": 15,
+          "url": "https://deximed.de/home/klinische-themen/haut/krankheiten/hautatrophie-und-narben/keloide-und-hypertrophe-narben/"
+        }
+      ],
+      "score": 2.943,
+      "produto": null,
+      "melhor_posicao": 15
+    },
+    {
+      "keyword": "hyperthyreose",
+      "volume": 18100,
+      "cpc": 0.28999999165534973,
+      "kd": 17,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "deximed.de",
+          "posicao": 4,
+          "url": "https://deximed.de/hyperthyreose/"
+        }
+      ],
+      "score": 2.933,
+      "produto": null,
+      "melhor_posicao": 4
     },
     {
       "keyword": "type 2 diabetes",
@@ -530,228 +2633,405 @@
       "intencao": "informational",
       "concorrentes": [
         {
-          "dominio": "apotheken-umschau.de",
-          "posicao": 1,
-          "url": "https://www.apotheken-umschau.de/krankheiten-symptome/diabetes/typ-2/diabetes-mellitus-typ-2-808639.html"
+          "dominio": "deximed.de",
+          "posicao": 8,
+          "url": "https://deximed.de/home/klinische-themen/endokrinologie-stoffwechsel/patienteninformationen/diabetes/typ-2-diabetes/"
         }
       ],
       "score": 2.887,
       "produto": null,
-      "melhor_posicao": 1
+      "melhor_posicao": 8
     },
     {
-      "keyword": "blutzucker werte",
-      "volume": 49500,
-      "cpc": 0.9100000262260437,
-      "kd": 26,
+      "keyword": "glutenfree",
+      "volume": 12100,
+      "cpc": 0.47999998927116394,
+      "kd": 16,
+      "intencao": "transactional",
+      "concorrentes": [
+        {
+          "dominio": "de.iherb.com",
+          "posicao": 16,
+          "url": "https://de.iherb.com/blog/gluten-free-essentials/1348"
+        }
+      ],
+      "score": 2.881,
+      "produto": null,
+      "melhor_posicao": 16
+    },
+    {
+      "keyword": "anaphylaktische reaktion",
+      "volume": 18100,
+      "cpc": 0.8899999856948853,
+      "kd": 18,
       "intencao": "informational",
       "concorrentes": [
         {
-          "dominio": "praktischarzt.de",
-          "posicao": 2,
-          "url": "https://www.praktischarzt.de/untersuchungen/blutzucker-messen/blutzuckerwerte/"
+          "dominio": "deximed.de",
+          "posicao": 13,
+          "url": "https://deximed.de/home/klinische-themen/erste-hilfe-notfallmedizin/patienteninformationen/medizinische-notfallsituationen/anaphylaktischer-schock/"
         }
       ],
-      "score": 2.571,
-      "produto": "np-sugar-control",
+      "score": 2.863,
+      "produto": null,
+      "melhor_posicao": 13
+    },
+    {
+      "keyword": "calcium",
+      "volume": 27100,
+      "cpc": 1.4700000286102295,
+      "kd": 20,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "fet-ev.eu",
+          "posicao": 13,
+          "url": "https://fet-ev.eu/kalzium/"
+        }
+      ],
+      "score": 2.837,
+      "produto": null,
+      "melhor_posicao": 13
+    },
+    {
+      "keyword": "viszerales fett",
+      "volume": 12100,
+      "cpc": 1.090000033378601,
+      "kd": 17,
+      "intencao": "transactional",
+      "concorrentes": [
+        {
+          "dominio": "fet-ev.eu",
+          "posicao": 2,
+          "url": "https://fet-ev.eu/viszerales-fettgewebe-bauchfett/"
+        }
+      ],
+      "score": 2.813,
+      "produto": null,
       "melhor_posicao": 2
     },
     {
-      "keyword": "vitamin d",
-      "volume": 201000,
-      "cpc": 1.5699999332427979,
-      "kd": 40,
+      "keyword": "omega 3 fettsäuren",
+      "volume": 40500,
+      "cpc": 1.4800000190734863,
+      "kd": 22,
+      "intencao": "transactional",
+      "concorrentes": [
+        {
+          "dominio": "fet-ev.eu",
+          "posicao": 11,
+          "url": "https://fet-ev.eu/omega-3-fettsaeuren/"
+        }
+      ],
+      "score": 2.803,
+      "produto": null,
+      "melhor_posicao": 11
+    },
+    {
+      "keyword": "mediterran ernährung",
+      "volume": 12100,
+      "cpc": 0.4699999988079071,
+      "kd": 18,
       "intencao": "informational",
       "concorrentes": [
         {
-          "dominio": "apotheken-umschau.de",
-          "posicao": 1,
-          "url": "https://www.apotheken-umschau.de/mein-koerper/haut-und-haare/vitamin-d-711907.html"
-        },
-        {
-          "dominio": "apotheken-umschau.de",
-          "posicao": 1,
-          "url": "https://www.apotheken-umschau.de/mein-koerper/haut-und-haare/vitamin-d-711907.html"
+          "dominio": "fet-ev.eu",
+          "posicao": 15,
+          "url": "https://fet-ev.eu/mediterrane-ernaehrung/"
         }
       ],
-      "score": 2.482,
+      "score": 2.745,
       "produto": null,
-      "melhor_posicao": 1
+      "melhor_posicao": 15
     },
     {
-      "keyword": "zöliakie",
-      "volume": 90500,
-      "cpc": 0.46000000834465027,
+      "keyword": "zoster",
+      "volume": 18100,
+      "cpc": 1.1800000667572021,
+      "kd": 20,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "deximed.de",
+          "posicao": 9,
+          "url": "https://deximed.de/home/klinische-themen/haut/patienteninformationen/blasen-und-blaeschen/guertelrose-zoster/"
+        }
+      ],
+      "score": 2.725,
+      "produto": null,
+      "melhor_posicao": 9
+    },
+    {
+      "keyword": "d-aspartic acid",
+      "volume": 12100,
+      "cpc": 3.2699999809265137,
+      "kd": 19,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "de.iherb.com",
+          "posicao": 10,
+          "url": "https://de.iherb.com/pr/evlution-nutrition-d-aspartic-acid-unflavored-3-3-oz-94-g/115227"
+        }
+      ],
+      "score": 2.679,
+      "produto": null,
+      "melhor_posicao": 10
+    },
+    {
+      "keyword": "histaminintolerant symptome",
+      "volume": 18100,
+      "cpc": 0.5899999737739563,
+      "kd": 21,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "fet-ev.eu",
+          "posicao": 19,
+          "url": "https://fet-ev.eu/histaminintoleranz-ernaehrungstherapie/"
+        }
+      ],
+      "score": 2.657,
+      "produto": null,
+      "melhor_posicao": 19
+    },
+    {
+      "keyword": "selen",
+      "volume": 33100,
+      "cpc": 1.6200000047683716,
+      "kd": 24,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "de.iherb.com",
+          "posicao": 18,
+          "url": "https://de.iherb.com/blog/selenium-supplement-health-benefits/1210"
+        }
+      ],
+      "score": 2.611,
+      "produto": null,
+      "melhor_posicao": 18
+    },
+    {
+      "keyword": "zınk",
+      "volume": 33100,
+      "cpc": 2.4200000762939453,
+      "kd": 24,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "de.iherb.com",
+          "posicao": 18,
+          "url": "https://de.iherb.com/blog/13-health-benefits-of-zinc/307"
+        }
+      ],
+      "score": 2.611,
+      "produto": null,
+      "melhor_posicao": 18
+    },
+    {
+      "keyword": "antioxidantien",
+      "volume": 14800,
+      "cpc": 1.7999999523162842,
+      "kd": 21,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "fet-ev.eu",
+          "posicao": 5,
+          "url": "https://fet-ev.eu/antioxidantien/"
+        }
+      ],
+      "score": 2.603,
+      "produto": null,
+      "melhor_posicao": 5
+    },
+    {
+      "keyword": "gerd gerd",
+      "volume": 27100,
+      "cpc": 0.8299999833106995,
+      "kd": 24,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "deximed.de",
+          "posicao": 10,
+          "url": "https://deximed.de/home/klinische-themen/magen-darm-trakt/krankheiten/speiseroehre/gastrooesophageale-refluxkrankheit/"
+        }
+      ],
+      "score": 2.56,
+      "produto": null,
+      "melhor_posicao": 10
+    },
+    {
+      "keyword": "vitamin b6",
+      "volume": 33100,
+      "cpc": 1.3700000047683716,
+      "kd": 25,
+      "intencao": "transactional",
+      "concorrentes": [
+        {
+          "dominio": "fet-ev.eu",
+          "posicao": 11,
+          "url": "https://fet-ev.eu/vitamin-b6/"
+        }
+      ],
+      "score": 2.542,
+      "produto": null,
+      "melhor_posicao": 11
+    },
+    {
+      "keyword": "insulin",
+      "volume": 18100,
+      "cpc": 0.699999988079071,
+      "kd": 23,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "fet-ev.eu",
+          "posicao": 19,
+          "url": "https://fet-ev.eu/insulin-blutzuckerspiegel/"
+        }
+      ],
+      "score": 2.524,
+      "produto": null,
+      "melhor_posicao": 19
+    },
+    {
+      "keyword": "hitzschlag",
+      "volume": 18100,
+      "cpc": 0.9399999976158142,
+      "kd": 24,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "deximed.de",
+          "posicao": 15,
+          "url": "https://deximed.de/home/klinische-themen/erste-hilfe-notfallmedizin/patienteninformationen/waerme-und-kaelte-schaeden/ueberhitzung-und-hitzschlag/"
+        }
+      ],
+      "score": 2.459,
+      "produto": null,
+      "melhor_posicao": 15
+    },
+    {
+      "keyword": "schlaganfall#",
+      "volume": 49500,
+      "cpc": 0.9200000166893005,
+      "kd": 29,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "deximed.de",
+          "posicao": 17,
+          "url": "https://deximed.de/home/klinische-themen/herz-gefaesse-kreislauf/patienteninformationen/schlaganfall/schlaganfall/"
+        }
+      ],
+      "score": 2.367,
+      "produto": null,
+      "melhor_posicao": 17
+    },
+    {
+      "keyword": "aminosäure",
+      "volume": 40500,
+      "cpc": 1.8899999856948853,
+      "kd": 29,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "fet-ev.eu",
+          "posicao": 13,
+          "url": "https://fet-ev.eu/proteine-aminosaeuren/"
+        }
+      ],
+      "score": 2.323,
+      "produto": null,
+      "melhor_posicao": 13
+    },
+    {
+      "keyword": "detoxing cleanse",
+      "volume": 22200,
+      "cpc": 1.7699999809265137,
       "kd": 31,
       "intencao": "informational",
       "concorrentes": [
         {
-          "dominio": "apotheken-umschau.de",
-          "posicao": 4,
-          "url": "https://www.apotheken-umschau.de/krankheiten-symptome/autoimmunerkrankungen/was-ist-die-zoeliakie-742641.html"
+          "dominio": "de.iherb.com",
+          "posicao": 17,
+          "url": "https://de.iherb.com/pr/michael-s-health-ultimate-detox-cleanse-42-individual-packets/17207"
         }
       ],
-      "score": 2.36,
+      "score": 2.069,
       "produto": null,
-      "melhor_posicao": 4
+      "melhor_posicao": 17
     },
     {
-      "keyword": "cortisol",
-      "volume": 110000,
-      "cpc": 1.0199999809265137,
+      "keyword": "hypertonie arterielle",
+      "volume": 33100,
+      "cpc": 1.559999942779541,
       "kd": 34,
       "intencao": "informational",
       "concorrentes": [
         {
-          "dominio": "apotheken-umschau.de",
-          "posicao": 1,
-          "url": "https://www.apotheken-umschau.de/diagnose/laborwerte/cortisol-das-stresshormon-740779.html"
+          "dominio": "deximed.de",
+          "posicao": 15,
+          "url": "https://deximed.de/home/klinische-themen/herz-gefaesse-kreislauf/patienteninformationen/bluthochdruck-hypertonie/bluthochdruck-hyptertonie/"
         }
       ],
-      "score": 2.196,
+      "score": 1.969,
       "produto": null,
-      "melhor_posicao": 1
+      "melhor_posicao": 15
     },
     {
-      "keyword": "kalorienrechner",
-      "volume": 74000,
-      "cpc": 0.6100000143051147,
-      "kd": 33,
+      "keyword": "gesättigte fettsäuren",
+      "volume": 18100,
+      "cpc": 0.4699999988079071,
+      "kd": 34,
       "intencao": "informational",
       "concorrentes": [
         {
-          "dominio": "apotheken-umschau.de",
-          "posicao": 4,
-          "url": "https://www.apotheken-umschau.de/gesund-bleiben/abnehmen/kalorienrechner-wie-viele-kalorien-verbrenne-ich-707855.html"
+          "dominio": "fet-ev.eu",
+          "posicao": 20,
+          "url": "https://fet-ev.eu/kurzprofil/gesaettigte-fettsaeuren-steckbrief/"
         }
       ],
-      "score": 2.186,
+      "score": 1.855,
       "produto": null,
-      "melhor_posicao": 4
+      "melhor_posicao": 20
     },
     {
-      "keyword": "vitamin d3",
-      "volume": 74000,
-      "cpc": 1.340000033378601,
-      "kd": 37,
+      "keyword": "kohlenhydrat",
+      "volume": 40500,
+      "cpc": 0.8500000238418579,
+      "kd": 38,
       "intencao": "informational",
       "concorrentes": [
         {
-          "dominio": "apotheken-umschau.de",
-          "posicao": 1,
-          "url": "https://www.apotheken-umschau.de/mein-koerper/haut-und-haare/vitamin-d-711907.html"
+          "dominio": "fet-ev.eu",
+          "posicao": 9,
+          "url": "https://fet-ev.eu/kohlenhydrate/"
         }
       ],
-      "score": 1.933,
+      "score": 1.771,
       "produto": null,
-      "melhor_posicao": 1
+      "melhor_posicao": 9
     },
     {
-      "keyword": "arthrose",
-      "volume": 135000,
-      "cpc": 0.949999988079071,
-      "kd": 39,
+      "keyword": "probiotics",
+      "volume": 14800,
+      "cpc": 1.4600000381469727,
+      "kd": 69,
       "intencao": "informational",
       "concorrentes": [
         {
-          "dominio": "apotheken-umschau.de",
+          "dominio": "de.iherb.com",
           "posicao": 7,
-          "url": "https://www.apotheken-umschau.de/krankheiten-symptome/gelenks-und-knochenerkrankungen/arthrose-gelenkverschleiss-aufhalten-und-behandeln-736915.html"
+          "url": "https://de.iherb.com/c/probiotics"
         }
       ],
-      "score": 1.909,
-      "produto": "np-nuvialab-flex",
+      "score": 0.401,
+      "produto": null,
       "melhor_posicao": 7
-    },
-    {
-      "keyword": "bmi",
-      "volume": 201000,
-      "cpc": 0.3100000023841858,
-      "kd": 41,
-      "intencao": "informational",
-      "concorrentes": [
-        {
-          "dominio": "apotheken-umschau.de",
-          "posicao": 14,
-          "url": "https://www.apotheken-umschau.de/gesund-bleiben/bmi-was-der-body-mass-index-wirklich-aussagt-1346609.html"
-        }
-      ],
-      "score": 1.846,
-      "produto": null,
-      "melhor_posicao": 14
-    },
-    {
-      "keyword": "adhs",
-      "volume": 110000,
-      "cpc": 1.5799999237060547,
-      "kd": 42,
-      "intencao": "informational",
-      "concorrentes": [
-        {
-          "dominio": "apotheken-umschau.de",
-          "posicao": 3,
-          "url": "https://www.apotheken-umschau.de/krankheiten-symptome/psychische-krankheiten/aufmerksamkeitsdefizit-hyperaktivitaetsstoerung-ads-adhs-790235.html"
-        }
-      ],
-      "score": 1.696,
-      "produto": null,
-      "melhor_posicao": 3
-    },
-    {
-      "keyword": "vitamin b12",
-      "volume": 165000,
-      "cpc": 1.3600000143051147,
-      "kd": 45,
-      "intencao": "transactional",
-      "concorrentes": [
-        {
-          "dominio": "apotheken-umschau.de",
-          "posicao": 1,
-          "url": "https://www.apotheken-umschau.de/gesund-bleiben/ernaehrung/vitamin-b12-cobalamin-was-es-im-koerper-bewirkt-und-wie-sich-ein-mangel-zeigt-712027.html"
-        }
-      ],
-      "score": 1.578,
-      "produto": null,
-      "melhor_posicao": 1
-    },
-    {
-      "keyword": "blasenentzündung",
-      "volume": 90500,
-      "cpc": 0.9100000262260437,
-      "kd": 45,
-      "intencao": "informational",
-      "concorrentes": [
-        {
-          "dominio": "apotheken-umschau.de",
-          "posicao": 1,
-          "url": "https://www.apotheken-umschau.de/krankheiten-symptome/nieren-und-harnwegserkrankungen/blasenentzuendung-erkennen-und-richtig-behandeln-733893.html"
-        }
-      ],
-      "score": 1.499,
-      "produto": "np-uticarin",
-      "melhor_posicao": 1
-    },
-    {
-      "keyword": "depression",
-      "volume": 60500,
-      "cpc": 1.2400000095367432,
-      "kd": 52,
-      "intencao": "informational",
-      "concorrentes": [
-        {
-          "dominio": "apotheken-umschau.de",
-          "posicao": 4,
-          "url": "https://www.apotheken-umschau.de/krankheiten-symptome/psychische-krankheiten/depressionen-ursachen-anzeichen-therapie-735639.html"
-        },
-        {
-          "dominio": "apotheken-umschau.de",
-          "posicao": 5,
-          "url": "https://www.apotheken-umschau.de/krankheiten-symptome/psychische-krankheiten/depressionen-ursachen-anzeichen-therapie-735639.html"
-        }
-      ],
-      "score": 1.432,
-      "produto": null,
-      "melhor_posicao": 4
     }
   ]
 }

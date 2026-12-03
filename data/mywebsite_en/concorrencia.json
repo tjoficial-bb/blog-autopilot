@@ -1,54 +1,3182 @@
 {
-  "atualizado": "2026-12-03T20:20:01",
+  "atualizado": "2026-12-03T20:26:22",
   "concorrentes": [
     {
-      "dominio": "dictionary.cambridge.org",
-      "pontos": 4,
+      "dominio": "ubuy.com.ni",
+      "pontos": 6,
       "palavras_top20": 300,
-      "trafego_estimado": 2289655
+      "trafego_estimado": 956
     },
     {
-      "dominio": "definitions.net",
-      "pontos": 4,
+      "dominio": "findatopdoc.com",
+      "pontos": 6,
       "palavras_top20": 300,
-      "trafego_estimado": 35275
+      "trafego_estimado": 3595
     },
     {
-      "dominio": "walmart.com",
-      "pontos": 2,
+      "dominio": "ubuy.ec",
+      "pontos": 3,
       "palavras_top20": 300,
-      "trafego_estimado": 46058588
+      "trafego_estimado": 1507
     },
     {
-      "dominio": "english-web.com",
-      "pontos": 2,
-      "palavras_top20": 6,
-      "trafego_estimado": 17
+      "dominio": "ubuy.com.pa",
+      "pontos": 3,
+      "palavras_top20": 300,
+      "trafego_estimado": 664
     },
     {
-      "dominio": "wordtype.org",
-      "pontos": 2,
+      "dominio": "montenegro.desertcart.com",
+      "pontos": 3,
       "palavras_top20": 300,
-      "trafego_estimado": 20390
+      "trafego_estimado": 197
     }
   ],
   "lacunas": [
     {
-      "keyword": "mangoes",
-      "volume": 1000000,
-      "cpc": 0.3499999940395355,
+      "keyword": "chest scan",
+      "volume": 110000,
+      "cpc": 6.269999980926514,
+      "kd": 0,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 20,
+          "url": "https://www.findatopdoc.com/Questions/How-is-a-CT-scan-of-your-chest-done"
+        }
+      ],
+      "score": 5.041,
+      "produto": null,
+      "melhor_posicao": 20
+    },
+    {
+      "keyword": "medications for gerd otc",
+      "volume": 90500,
+      "cpc": 0.6200000047683716,
+      "kd": 0,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 15,
+          "url": "https://www.findatopdoc.com/Questions/What-are-the-over-the-counter-and-prescription-medications-for-GERD"
+        }
+      ],
+      "score": 4.957,
+      "produto": null,
+      "melhor_posicao": 15
+    },
+    {
+      "keyword": "lower left abdominal pain",
+      "volume": 165000,
+      "cpc": 2.5399999618530273,
+      "kd": 3,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 17,
+          "url": "https://www.findatopdoc.com/Questions/Lower-left-abdominal-pain"
+        }
+      ],
+      "score": 4.909,
+      "produto": null,
+      "melhor_posicao": 17
+    },
+    {
+      "keyword": "chest pain right side of chest",
+      "volume": 60500,
+      "cpc": 2.3299999237060547,
+      "kd": 0,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 10,
+          "url": "https://www.findatopdoc.com/Top-Videos-and-Slideshows/Right-Sided-Chest-Pain"
+        }
+      ],
+      "score": 4.782,
+      "produto": null,
+      "melhor_posicao": 10
+    },
+    {
+      "keyword": "astigmatism glasses",
+      "volume": 40500,
+      "cpc": 2.549999952316284,
+      "kd": 0,
+      "intencao": "transactional",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 11,
+          "url": "https://www.findatopdoc.com/Questions/Which-glasses-are-best-for-astigmatism"
+        }
+      ],
+      "score": 4.607,
+      "produto": null,
+      "melhor_posicao": 11
+    },
+    {
+      "keyword": "right side ache",
+      "volume": 40500,
+      "cpc": 7.389999866485596,
+      "kd": 0,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 15,
+          "url": "https://www.findatopdoc.com/Questions/Lower-right-side-stomach-pain"
+        }
+      ],
+      "score": 4.607,
+      "produto": null,
+      "melhor_posicao": 15
+    },
+    {
+      "keyword": "cough up green mucus",
+      "volume": 27100,
+      "cpc": 2.759999990463257,
+      "kd": 0,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 18,
+          "url": "https://www.findatopdoc.com/Healthy-Living/reasons-for-coughing-up-green-mucus"
+        }
+      ],
+      "score": 4.433,
+      "produto": null,
+      "melhor_posicao": 18
+    },
+    {
+      "keyword": "ache lower right back",
+      "volume": 40500,
+      "cpc": 1.3899999856948853,
+      "kd": 2,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 14,
+          "url": "https://www.findatopdoc.com/Questions/Lower-right-back-pain"
+        }
+      ],
+      "score": 4.425,
+      "produto": null,
+      "melhor_posicao": 14
+    },
+    {
+      "keyword": "ingrown pubic hair",
+      "volume": 33100,
+      "cpc": 1.2100000381469727,
+      "kd": 2,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 8,
+          "url": "https://www.findatopdoc.com/Questions/Ingrown-hair-in-pubic-area"
+        }
+      ],
+      "score": 4.341,
+      "produto": null,
+      "melhor_posicao": 8
+    },
+    {
+      "keyword": "discomfort lower right abdomen",
+      "volume": 74000,
+      "cpc": 3.700000047683716,
+      "kd": 6,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 20,
+          "url": "https://www.findatopdoc.com/Questions/causes-of-right-lower-abdominal-pain"
+        }
+      ],
+      "score": 4.302,
+      "produto": null,
+      "melhor_posicao": 20
+    },
+    {
+      "keyword": "urine is very cloudy",
+      "volume": 90500,
+      "cpc": 1.350000023841858,
+      "kd": 7,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 18,
+          "url": "https://www.findatopdoc.com/Questions/what-causes-cloudy-urine"
+        }
+      ],
+      "score": 4.287,
+      "produto": null,
+      "melhor_posicao": 18
+    },
+    {
+      "keyword": "pain killers for kidney stones",
+      "volume": 18100,
+      "cpc": 1.100000023841858,
+      "kd": 0,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 11,
+          "url": "https://www.findatopdoc.com/Questions/How-to-get-rid-of-kidney-stone-pain"
+        }
+      ],
+      "score": 4.258,
+      "produto": null,
+      "melhor_posicao": 11
+    },
+    {
+      "keyword": "urinary tract infection with e coli",
+      "volume": 18100,
+      "cpc": 1.7999999523162842,
+      "kd": 0,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 19,
+          "url": "https://www.findatopdoc.com/Healthy-Living/e-coli-and-urinary-tract-infections"
+        }
+      ],
+      "score": 4.258,
+      "produto": null,
+      "melhor_posicao": 19
+    },
+    {
+      "keyword": "armpit pain",
+      "volume": 27100,
+      "cpc": 5.519999980926514,
+      "kd": 2,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 10,
+          "url": "https://www.findatopdoc.com/Questions/what-could-be-pain-in-armpits"
+        }
+      ],
+      "score": 4.257,
+      "produto": null,
+      "melhor_posicao": 10
+    },
+    {
+      "keyword": "map calculation blood pressure",
+      "volume": 14800,
+      "cpc": 1.5799999237060547,
+      "kd": 0,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 18,
+          "url": "https://www.findatopdoc.com/Expert/85023614-Sam-Billing/Top-7-MAP-Calculators-for-Accurate-Blood-Pressure-Analysis"
+        }
+      ],
+      "score": 4.17,
+      "produto": null,
+      "melhor_posicao": 18
+    },
+    {
+      "keyword": "boil on vulva",
+      "volume": 33100,
+      "cpc": 0.25,
+      "kd": 4,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 19,
+          "url": "https://www.findatopdoc.com/Questions/I-m-fairly-certain-I-have-a-vaginal-boil-how-should-I-treat-it"
+        }
+      ],
+      "score": 4.165,
+      "produto": null,
+      "melhor_posicao": 19
+    },
+    {
+      "keyword": "burst capillary in eye",
+      "volume": 33100,
+      "cpc": 4.699999809265137,
+      "kd": 4,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 14,
+          "url": "https://www.findatopdoc.com/Medical-Library/Diseases-and-Conditions/Subconjunctival-Hemorrhage"
+        }
+      ],
+      "score": 4.165,
+      "produto": null,
+      "melhor_posicao": 14
+    },
+    {
+      "keyword": "bumps back of throat",
+      "volume": 12100,
+      "cpc": null,
+      "kd": 0,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 14,
+          "url": "https://www.findatopdoc.com/Questions/what-does-it-mean-when-you-have-bumps-in-the-back-of-your-throat"
+        }
+      ],
+      "score": 4.083,
+      "produto": null,
+      "melhor_posicao": 14
+    },
+    {
+      "keyword": "bunion ache",
+      "volume": 12100,
+      "cpc": 0.6899999976158142,
+      "kd": 0,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 6,
+          "url": "https://www.findatopdoc.com/Questions/what-are-the-symptoms-of-a-bunion"
+        }
+      ],
+      "score": 4.083,
+      "produto": null,
+      "melhor_posicao": 6
+    },
+    {
+      "keyword": "cough in newborns",
+      "volume": 12100,
+      "cpc": 1.159999966621399,
+      "kd": 0,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 17,
+          "url": "https://www.findatopdoc.com/Questions/cough-treated-in-a-newborn-baby"
+        }
+      ],
+      "score": 4.083,
+      "produto": null,
+      "melhor_posicao": 17
+    },
+    {
+      "keyword": "shoulder pain and sleeping on side",
+      "volume": 12100,
+      "cpc": 1.4600000381469727,
+      "kd": 0,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 9,
+          "url": "https://www.findatopdoc.com/Questions/Can-sleeping-on-your-side-cause-shoulder-pain"
+        }
+      ],
+      "score": 4.083,
+      "produto": null,
+      "melhor_posicao": 9
+    },
+    {
+      "keyword": "sole foot itch",
+      "volume": 12100,
+      "cpc": 1.9600000381469727,
+      "kd": 0,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 20,
+          "url": "https://www.findatopdoc.com/Questions/Why-could-my-feet-be-so-itchy"
+        }
+      ],
+      "score": 4.083,
+      "produto": null,
+      "melhor_posicao": 20
+    },
+    {
+      "keyword": "can mucinex make you sleepy",
+      "volume": 9900,
+      "cpc": 0.46000000834465027,
+      "kd": 0,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 16,
+          "url": "https://www.findatopdoc.com/Medical-Library/Drugs-and-Supplements/Mucinex"
+        }
+      ],
+      "score": 3.996,
+      "produto": null,
+      "melhor_posicao": 16
+    },
+    {
+      "keyword": "zoloft with alcohol",
+      "volume": 9900,
+      "cpc": 0.3400000035762787,
+      "kd": 0,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 19,
+          "url": "https://www.findatopdoc.com/Questions/Is-it-safe-to-drink-alcohol-while-taking-Zoloft"
+        }
+      ],
+      "score": 3.996,
+      "produto": null,
+      "melhor_posicao": 19
+    },
+    {
+      "keyword": "low mean corpuscular volume",
+      "volume": 18100,
+      "cpc": 0.07999999821186066,
+      "kd": 4,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 20,
+          "url": "https://www.findatopdoc.com/Questions/Lab-reports"
+        }
+      ],
+      "score": 3.924,
+      "produto": null,
+      "melhor_posicao": 20
+    },
+    {
+      "keyword": "how long does dental fillings last",
+      "volume": 8100,
+      "cpc": 7.949999809265137,
+      "kd": 0,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 16,
+          "url": "https://www.findatopdoc.com/Questions/how-long-does-a-dental-filling-last"
+        }
+      ],
+      "score": 3.908,
+      "produto": null,
+      "melhor_posicao": 16
+    },
+    {
+      "keyword": "what foods high vitamin d",
+      "volume": 8100,
+      "cpc": 0.1599999964237213,
+      "kd": 0,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 3,
+          "url": "https://www.findatopdoc.com/Diet-and-Nutrition/vitamin-d-rich-foods-vs-supplements"
+        }
+      ],
+      "score": 3.908,
+      "produto": null,
+      "melhor_posicao": 3
+    },
+    {
+      "keyword": "white spots on foot",
+      "volume": 8100,
+      "cpc": 5.529999732971191,
+      "kd": 0,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 12,
+          "url": "https://www.findatopdoc.com/Questions/I-have-white-spots-on-the-bottom-of-my-feet"
+        }
+      ],
+      "score": 3.908,
+      "produto": null,
+      "melhor_posicao": 12
+    },
+    {
+      "keyword": "hurt under left breast",
+      "volume": 14800,
+      "cpc": 0.9100000262260437,
+      "kd": 4,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 15,
+          "url": "https://www.findatopdoc.com/Questions/I-have-pain-under-my-left-breast"
+        }
+      ],
+      "score": 3.843,
+      "produto": null,
+      "melhor_posicao": 15
+    },
+    {
+      "keyword": "nasal drip remedies",
+      "volume": 8100,
+      "cpc": 0.7200000286102295,
+      "kd": 1,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 16,
+          "url": "https://www.findatopdoc.com/Healthy-Living/post-nasal-drip-home-remedies"
+        }
+      ],
+      "score": 3.831,
+      "produto": null,
+      "melhor_posicao": 16
+    },
+    {
+      "keyword": "candida hongo",
+      "volume": 6600,
+      "cpc": 0.8199999928474426,
+      "kd": 0,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 7,
+          "url": "https://www.findatopdoc.com/Diet-and-Nutrition/What-is-Candida"
+        }
+      ],
+      "score": 3.82,
+      "produto": null,
+      "melhor_posicao": 7
+    },
+    {
+      "keyword": "knees buckling",
+      "volume": 6600,
+      "cpc": 1.9100000858306885,
+      "kd": 0,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 13,
+          "url": "https://www.findatopdoc.com/Questions/Knee-buckling"
+        }
+      ],
+      "score": 3.82,
+      "produto": null,
+      "melhor_posicao": 13
+    },
+    {
+      "keyword": "pain in lower back pain right side",
+      "volume": 6600,
+      "cpc": 0.7900000214576721,
+      "kd": 0,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 8,
+          "url": "https://www.findatopdoc.com/Questions/Lower-right-back-pain"
+        }
+      ],
+      "score": 3.82,
+      "produto": null,
+      "melhor_posicao": 8
+    },
+    {
+      "keyword": "sharp pain below left breast",
+      "volume": 6600,
+      "cpc": 1,
+      "kd": 0,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 16,
+          "url": "https://www.findatopdoc.com/Questions/I-have-pain-under-my-left-breast"
+        }
+      ],
+      "score": 3.82,
+      "produto": null,
+      "melhor_posicao": 16
+    },
+    {
+      "keyword": "can you live with 1 lung",
+      "volume": 12100,
+      "cpc": 5.199999809265137,
+      "kd": 4,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 15,
+          "url": "https://www.findatopdoc.com/Questions/is-it-possible-to-live-with-one-lung"
+        }
+      ],
+      "score": 3.763,
+      "produto": null,
+      "melhor_posicao": 15
+    },
+    {
+      "keyword": "dry heave meaning",
+      "volume": 6600,
+      "cpc": null,
+      "kd": 1,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 17,
+          "url": "https://www.findatopdoc.com/Questions/Dry-Heaving"
+        }
+      ],
+      "score": 3.744,
+      "produto": null,
+      "melhor_posicao": 17
+    },
+    {
+      "keyword": "epidural or spinal",
+      "volume": 6600,
+      "cpc": null,
+      "kd": 1,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 20,
+          "url": "https://www.findatopdoc.com/Questions/what-is-the-difference-between-epidural-and-spinal-anesthesia"
+        }
+      ],
+      "score": 3.744,
+      "produto": null,
+      "melhor_posicao": 20
+    },
+    {
+      "keyword": "is watermelon healthy for a diabetic",
+      "volume": 6600,
+      "cpc": 0.6499999761581421,
+      "kd": 1,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 12,
+          "url": "https://www.findatopdoc.com/Questions/watermelon-good-for-diabetes-patients"
+        }
+      ],
+      "score": 3.744,
+      "produto": null,
+      "melhor_posicao": 12
+    },
+    {
+      "keyword": "backache middle of back",
+      "volume": 40500,
+      "cpc": 3.190000057220459,
+      "kd": 10,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 13,
+          "url": "https://www.findatopdoc.com/Questions/what-the-reason-behind-mid-back-pain"
+        }
+      ],
+      "score": 3.732,
+      "produto": null,
+      "melhor_posicao": 13
+    },
+    {
+      "keyword": "cavity in a wisdom tooth",
+      "volume": 5400,
+      "cpc": 11.289999961853027,
+      "kd": 0,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 10,
+          "url": "https://www.findatopdoc.com/Questions/should-I-treat-the-cavity-or-remove-the-wisdom-tooth"
+        }
+      ],
+      "score": 3.732,
+      "produto": null,
+      "melhor_posicao": 10
+    },
+    {
+      "keyword": "does fluoxetine cause weight gain",
+      "volume": 5400,
+      "cpc": 0.17000000178813934,
+      "kd": 0,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 12,
+          "url": "https://www.findatopdoc.com/Questions/prozac-use-lead-to-weight-gain"
+        }
+      ],
+      "score": 3.732,
+      "produto": null,
+      "melhor_posicao": 12
+    },
+    {
+      "keyword": "ekg versus echo",
+      "volume": 5400,
+      "cpc": 1.1299999952316284,
+      "kd": 0,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 15,
+          "url": "https://www.findatopdoc.com/Questions/whats-difference-between-echocardiogram-and-ekg"
+        }
+      ],
+      "score": 3.732,
+      "produto": null,
+      "melhor_posicao": 15
+    },
+    {
+      "keyword": "physical therapy for hip surgery",
+      "volume": 5400,
+      "cpc": 5.769999980926514,
+      "kd": 0,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 11,
+          "url": "https://www.findatopdoc.com/Questions/How-long-is-physical-therapy-after-hip-surgery"
+        }
+      ],
+      "score": 3.732,
+      "produto": null,
+      "melhor_posicao": 11
+    },
+    {
+      "keyword": "will eye floaters go away",
+      "volume": 5400,
+      "cpc": 1.2000000476837158,
+      "kd": 0,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 11,
+          "url": "https://www.findatopdoc.com/Questions/will-eye-floaters-go-away-on-their-own"
+        }
+      ],
+      "score": 3.732,
+      "produto": null,
+      "melhor_posicao": 11
+    },
+    {
+      "keyword": "preauricular pits",
+      "volume": 14800,
+      "cpc": null,
+      "kd": 6,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 17,
+          "url": "https://www.findatopdoc.com/Questions/is-there-way-to-fill-in-preauricular-pit"
+        }
+      ],
+      "score": 3.685,
+      "produto": null,
+      "melhor_posicao": 17
+    },
+    {
+      "keyword": "bright green phlegm",
+      "volume": 6600,
+      "cpc": 1.3300000429153442,
+      "kd": 2,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 13,
+          "url": "https://www.findatopdoc.com/Healthy-Living/reasons-for-coughing-up-green-mucus"
+        }
+      ],
+      "score": 3.668,
+      "produto": null,
+      "melhor_posicao": 13
+    },
+    {
+      "keyword": "inner thigh cyst",
+      "volume": 6600,
+      "cpc": 4.039999961853027,
+      "kd": 2,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 18,
+          "url": "https://www.findatopdoc.com/Questions/Bump-on-inner-thighs2"
+        }
+      ],
+      "score": 3.668,
+      "produto": null,
+      "melhor_posicao": 18
+    },
+    {
+      "keyword": "can i give blood as a diabetic",
+      "volume": 5400,
+      "cpc": 3.190000057220459,
+      "kd": 1,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 16,
+          "url": "https://www.findatopdoc.com/Questions/can-i-donate-blood-if-i-am-diabetic"
+        }
+      ],
+      "score": 3.658,
+      "produto": null,
+      "melhor_posicao": 16
+    },
+    {
+      "keyword": "lymphocytes absolute",
+      "volume": 40500,
+      "cpc": 6.5,
+      "kd": 11,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 20,
+          "url": "https://www.findatopdoc.com/Questions/Absolute-lymphocytes-Count"
+        }
+      ],
+      "score": 3.65,
+      "produto": null,
+      "melhor_posicao": 20
+    },
+    {
+      "keyword": "best toothpaste for cavities",
+      "volume": 4400,
+      "cpc": 1.9700000286102295,
+      "kd": 0,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 12,
+          "url": "https://www.findatopdoc.com/Questions/Which-toothpaste-is-best-for-cavity-protection"
+        }
+      ],
+      "score": 3.643,
+      "produto": null,
+      "melhor_posicao": 12
+    },
+    {
+      "keyword": "dry skin in ears",
+      "volume": 4400,
+      "cpc": 2.109999895095825,
+      "kd": 0,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 18,
+          "url": "https://www.findatopdoc.com/Questions/Dry-skin-on-ear-lobe"
+        }
+      ],
+      "score": 3.643,
+      "produto": null,
+      "melhor_posicao": 18
+    },
+    {
+      "keyword": "face numbness one side",
+      "volume": 4400,
+      "cpc": 1.8600000143051147,
+      "kd": 0,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 15,
+          "url": "https://www.findatopdoc.com/Questions/Left-side-face-numbness-tingling"
+        }
+      ],
+      "score": 3.643,
+      "produto": null,
+      "melhor_posicao": 15
+    },
+    {
+      "keyword": "natural remedy for strep",
+      "volume": 4400,
+      "cpc": 1.2599999904632568,
+      "kd": 0,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 14,
+          "url": "https://www.findatopdoc.com/Questions/strep-throat-natural-remedies-or-medicine"
+        }
+      ],
+      "score": 3.643,
+      "produto": null,
+      "melhor_posicao": 14
+    },
+    {
+      "keyword": "popping sternum",
+      "volume": 4400,
+      "cpc": null,
+      "kd": 0,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 13,
+          "url": "https://www.findatopdoc.com/Questions/Can-you-pop-your-chest"
+        }
+      ],
+      "score": 3.643,
+      "produto": null,
+      "melhor_posicao": 13
+    },
+    {
+      "keyword": "wired jaw shut",
+      "volume": 4400,
+      "cpc": null,
+      "kd": 0,
+      "intencao": "transactional",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 19,
+          "url": "https://www.findatopdoc.com/Questions/how-do-they-wire-a-jaw-shut"
+        }
+      ],
+      "score": 3.643,
+      "produto": null,
+      "melhor_posicao": 19
+    },
+    {
+      "keyword": "can you survive with one kidney",
+      "volume": 9900,
+      "cpc": 2.6700000762939453,
+      "kd": 5,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 18,
+          "url": "https://www.findatopdoc.com/Questions/how-long-can-you-live-with-one-kidney"
+        }
+      ],
+      "score": 3.606,
+      "produto": null,
+      "melhor_posicao": 18
+    },
+    {
+      "keyword": "deep water fear",
+      "volume": 6600,
+      "cpc": null,
+      "kd": 3,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 16,
+          "url": "https://www.findatopdoc.com/Expert/85024010-Pankaj-Gorav/Understanding-the-Fear-of-Deep-Water-Causes-and-Symptoms"
+        }
+      ],
+      "score": 3.594,
+      "produto": null,
+      "melhor_posicao": 16
+    },
+    {
+      "keyword": "food that is high in potassium",
+      "volume": 246000,
+      "cpc": 0.10000000149011612,
+      "kd": 19,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 17,
+          "url": "https://www.findatopdoc.com/Diet-and-Nutrition/potassium-rich-foods"
+        }
+      ],
+      "score": 3.537,
+      "produto": null,
+      "melhor_posicao": 17
+    },
+    {
+      "keyword": "can a torn meniscus heal on its own",
+      "volume": 12100,
+      "cpc": 0.8100000023841858,
+      "kd": 7,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 20,
+          "url": "https://www.findatopdoc.com/Questions/how-long-does-it-take-for-a-torn-meniscus-to-heal-on-its-own"
+        }
+      ],
+      "score": 3.531,
+      "produto": null,
+      "melhor_posicao": 20
+    },
+    {
+      "keyword": "skin tags in armpit",
+      "volume": 12100,
+      "cpc": 0.4399999976158142,
+      "kd": 7,
+      "intencao": "transactional",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 19,
+          "url": "https://www.findatopdoc.com/Questions/what-causes-skin-tags-in-armpits"
+        }
+      ],
+      "score": 3.531,
+      "produto": null,
+      "melhor_posicao": 19
+    },
+    {
+      "keyword": "how to stop palpitations",
+      "volume": 9900,
+      "cpc": 1.9800000190734863,
+      "kd": 6,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 19,
+          "url": "https://www.findatopdoc.com/Questions/how-can-I-stop-heart-palpitations-immediately"
+        }
+      ],
+      "score": 3.531,
+      "produto": null,
+      "melhor_posicao": 19
+    },
+    {
+      "keyword": "how to bring creatinine levels down",
+      "volume": 14800,
+      "cpc": 0.9900000095367432,
+      "kd": 8,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 17,
+          "url": "https://www.findatopdoc.com/Questions/How-can-I-reduce-my-creatinine-levels"
+        }
+      ],
+      "score": 3.53,
+      "produto": null,
+      "melhor_posicao": 17
+    },
+    {
+      "keyword": "best way sleep lower back pain",
+      "volume": 5400,
+      "cpc": 0.5299999713897705,
+      "kd": 3,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 19,
+          "url": "https://www.findatopdoc.com/Questions/How-should-I-sleep-to-relieve-lower-back-pain"
+        }
+      ],
+      "score": 3.512,
+      "produto": null,
+      "melhor_posicao": 19
+    },
+    {
+      "keyword": "tooth throbbing",
+      "volume": 5400,
+      "cpc": 6.840000152587891,
+      "kd": 3,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 20,
+          "url": "https://www.findatopdoc.com/Questions/what-does-throbbing-tooth-pain-mean"
+        }
+      ],
+      "score": 3.512,
+      "produto": null,
+      "melhor_posicao": 20
+    },
+    {
+      "keyword": "average lifespan diabetes type 1",
+      "volume": 4400,
+      "cpc": 6.909999847412109,
+      "kd": 2,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 18,
+          "url": "https://www.findatopdoc.com/Questions/whats-life-expectancy-of-child-with-type-1-diabetes"
+        }
+      ],
+      "score": 3.499,
+      "produto": null,
+      "melhor_posicao": 18
+    },
+    {
+      "keyword": "can i take naproxen with ibuprofen",
+      "volume": 4400,
+      "cpc": 1.4800000190734863,
+      "kd": 2,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 20,
+          "url": "https://www.findatopdoc.com/Healthy-Living/Naproxen-vs-Ibuprofen"
+        }
+      ],
+      "score": 3.499,
+      "produto": null,
+      "melhor_posicao": 20
+    },
+    {
+      "keyword": "how long does a tooth extraction take",
+      "volume": 4400,
+      "cpc": 6.909999847412109,
+      "kd": 2,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 15,
+          "url": "https://www.findatopdoc.com/Questions/how-long-does-oral-surgery-take-for-wisdom-teeth"
+        }
+      ],
+      "score": 3.499,
+      "produto": null,
+      "melhor_posicao": 15
+    },
+    {
+      "keyword": "sore neck ice or heat",
+      "volume": 4400,
+      "cpc": 1.059999942779541,
+      "kd": 2,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 9,
+          "url": "https://www.findatopdoc.com/Questions/Is-ice-or-heat-better-for-neck-pain"
+        }
+      ],
+      "score": 3.499,
+      "produto": null,
+      "melhor_posicao": 9
+    },
+    {
+      "keyword": "what is cause of mucus in stool",
+      "volume": 4400,
+      "cpc": 4.190000057220459,
+      "kd": 2,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 20,
+          "url": "https://www.findatopdoc.com/Top-Videos-and-Slideshows/what-does-mucus-in-stool-mean"
+        }
+      ],
+      "score": 3.499,
+      "produto": null,
+      "melhor_posicao": 20
+    },
+    {
+      "keyword": "relief for eye strain",
+      "volume": 90500,
+      "cpc": 2.0899999141693115,
+      "kd": 16,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 18,
+          "url": "https://www.findatopdoc.com/Questions/What-home-remedy-is-best-for-eye-strain"
+        }
+      ],
+      "score": 3.497,
+      "produto": null,
+      "melhor_posicao": 18
+    },
+    {
+      "keyword": "discomfort in upper left side of abdomen",
+      "volume": 9900,
+      "cpc": 3.0799999237060547,
+      "kd": 7,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 19,
+          "url": "https://www.findatopdoc.com/Questions/Upper-left-abdomen-swelling-and-pain"
+        }
+      ],
+      "score": 3.456,
+      "produto": null,
+      "melhor_posicao": 19
+    },
+    {
+      "keyword": "black and tarry stool",
+      "volume": 33100,
+      "cpc": 2.3600001335144043,
+      "kd": 13,
+      "intencao": "transactional",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 18,
+          "url": "https://www.findatopdoc.com/Questions/Black-tarry-stools"
+        }
+      ],
+      "score": 3.421,
+      "produto": null,
+      "melhor_posicao": 18
+    },
+    {
+      "keyword": "antibiotic for gastritis",
+      "volume": 14800,
+      "cpc": 7.940000057220459,
+      "kd": 10,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 12,
+          "url": "https://www.findatopdoc.com/Questions/What-is-the-best-drug-to-treat-gastritis"
+        }
+      ],
+      "score": 3.378,
+      "produto": null,
+      "melhor_posicao": 12
+    },
+    {
+      "keyword": "can toothpaste help a pimple",
+      "volume": 6600,
+      "cpc": 0.5199999809265137,
+      "kd": 6,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 18,
+          "url": "https://www.findatopdoc.com/Questions/Should-I-use-toothpaste-to-treat-my-pimples"
+        }
+      ],
+      "score": 3.375,
+      "produto": null,
+      "melhor_posicao": 18
+    },
+    {
+      "keyword": "best pain med for tooth pain",
+      "volume": 5400,
+      "cpc": 3.1600000858306885,
+      "kd": 5,
+      "intencao": "commercial",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 10,
+          "url": "https://www.findatopdoc.com/Questions/what-is-the-strongest-over-the-counter-pain-reliever-for-a-toothache"
+        }
+      ],
+      "score": 3.368,
+      "produto": null,
+      "melhor_posicao": 10
+    },
+    {
+      "keyword": "ct scan how long does it take to get results",
+      "volume": 5400,
+      "cpc": null,
+      "kd": 5,
+      "intencao": "commercial",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 9,
+          "url": "https://www.findatopdoc.com/Questions/What-is-the-typical-turnaround-time-for-receiving-the-results-of-the-CT-scan"
+        }
+      ],
+      "score": 3.368,
+      "produto": null,
+      "melhor_posicao": 9
+    },
+    {
+      "keyword": "intestinal blockage surgery",
+      "volume": 5400,
+      "cpc": 2.4700000286102295,
+      "kd": 5,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 19,
+          "url": "https://www.findatopdoc.com/Questions/What-surgery-is-done-for-bowel-obstruction"
+        }
+      ],
+      "score": 3.368,
+      "produto": null,
+      "melhor_posicao": 19
+    },
+    {
+      "keyword": "blood clots in wisdom teeth",
+      "volume": 4400,
+      "cpc": null,
+      "kd": 4,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 15,
+          "url": "https://www.findatopdoc.com/Questions/is-there-supposed-to-be-a-hole-after-wisdom-tooth-extraction"
+        }
+      ],
+      "score": 3.358,
+      "produto": null,
+      "melhor_posicao": 15
+    },
+    {
+      "keyword": "constipation from dehydration",
+      "volume": 4400,
+      "cpc": 0.8299999833106995,
+      "kd": 4,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 18,
+          "url": "https://www.findatopdoc.com/Questions/can-dehydration-be-cause-of-constipation"
+        }
+      ],
+      "score": 3.358,
+      "produto": null,
+      "melhor_posicao": 18
+    },
+    {
+      "keyword": "low platelets count causes",
+      "volume": 14800,
+      "cpc": 2.869999885559082,
+      "kd": 11,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 19,
+          "url": "https://www.findatopdoc.com/Questions/What-is-the-cause-of-low-platelet-count"
+        }
+      ],
+      "score": 3.303,
+      "produto": null,
+      "melhor_posicao": 19
+    },
+    {
+      "keyword": "heart murmur treatment",
+      "volume": 5400,
+      "cpc": 6.050000190734863,
+      "kd": 6,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 13,
+          "url": "https://www.findatopdoc.com/Questions/What-is-the-treatment-for-heart-murmur"
+        }
+      ],
+      "score": 3.298,
+      "produto": null,
+      "melhor_posicao": 13
+    },
+    {
+      "keyword": "bulging eyes",
+      "volume": 18100,
+      "cpc": 4.779999732971191,
+      "kd": 12,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 14,
+          "url": "https://www.findatopdoc.com/Questions/Signs-of-bulging-eyes"
+        }
+      ],
+      "score": 3.297,
+      "produto": null,
+      "melhor_posicao": 14
+    },
+    {
+      "keyword": "back surgery stenosis",
+      "volume": 6600,
+      "cpc": 4.079999923706055,
+      "kd": 8,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 11,
+          "url": "https://www.findatopdoc.com/Healthy-Living/What-Is-Lumbar-Spinal-Stenosis-Surgery"
+        }
+      ],
+      "score": 3.233,
+      "produto": null,
+      "melhor_posicao": 11
+    },
+    {
+      "keyword": "can someone live without liver",
+      "volume": 14800,
+      "cpc": 8.609999656677246,
+      "kd": 12,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 11,
+          "url": "https://www.findatopdoc.com/Questions/How-long-can-you-live-with-liver-cirrhosis"
+        }
+      ],
+      "score": 3.229,
+      "produto": null,
+      "melhor_posicao": 11
+    },
+    {
+      "keyword": "best back pain killer",
+      "volume": 4400,
+      "cpc": 2.4100000858306885,
+      "kd": 6,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 14,
+          "url": "https://www.findatopdoc.com/Questions/What-are-the-best-pain-medications-for-lower-back-pain-with-the-least-side-effects"
+        }
+      ],
+      "score": 3.219,
+      "produto": null,
+      "melhor_posicao": 14
+    },
+    {
+      "keyword": "how to pop lower back",
+      "volume": 4400,
+      "cpc": 1.3799999952316284,
+      "kd": 6,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 17,
+          "url": "https://www.findatopdoc.com/Questions/how-can-I-crack-my-lower-back-like-a-chiropractor"
+        }
+      ],
+      "score": 3.219,
+      "produto": null,
+      "melhor_posicao": 17
+    },
+    {
+      "keyword": "pain in head on right side",
+      "volume": 4400,
+      "cpc": 4.510000228881836,
+      "kd": 6,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 20,
+          "url": "https://www.findatopdoc.com/Questions/What-does-it-mean-if-I-have-a-sharp-headache-on-the-right-side-of-my-head"
+        }
+      ],
+      "score": 3.219,
+      "produto": null,
+      "melhor_posicao": 20
+    },
+    {
+      "keyword": "chlamydia what antibiotics",
+      "volume": 74000,
+      "cpc": 5.679999828338623,
+      "kd": 19,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 19,
+          "url": "https://www.findatopdoc.com/Questions/How-is-chlamydia-usually-treated"
+        }
+      ],
+      "score": 3.195,
+      "produto": null,
+      "melhor_posicao": 19
+    },
+    {
+      "keyword": "can ibuprofen help with a sore throat",
+      "volume": 14800,
+      "cpc": 1.100000023841858,
+      "kd": 13,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 20,
+          "url": "https://www.findatopdoc.com/Questions/Is-ibuprofen-good-for-a-sore-throat"
+        }
+      ],
+      "score": 3.156,
+      "produto": null,
+      "melhor_posicao": 20
+    },
+    {
+      "keyword": "eye pain drops",
+      "volume": 4400,
+      "cpc": 0.8899999856948853,
+      "kd": 7,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 12,
+          "url": "https://www.findatopdoc.com/Questions/which-eye-drop-is-best-for-eye-pain"
+        }
+      ],
+      "score": 3.151,
+      "produto": null,
+      "melhor_posicao": 12
+    },
+    {
+      "keyword": "how to treat ringworms",
+      "volume": 22200,
+      "cpc": 0.5199999809265137,
+      "kd": 15,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 19,
+          "url": "https://www.findatopdoc.com/Questions/how-to-treat-ringworm"
+        }
+      ],
+      "score": 3.14,
+      "produto": null,
+      "melhor_posicao": 19
+    },
+    {
+      "keyword": "canine teeth people",
+      "volume": 8100,
+      "cpc": null,
+      "kd": 11,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 12,
+          "url": "https://www.findatopdoc.com/Questions/why-are-some-peoples-canine-teeth-sharper"
+        }
+      ],
+      "score": 3.096,
+      "produto": null,
+      "melhor_posicao": 12
+    },
+    {
+      "keyword": "hands and feet itching",
+      "volume": 8100,
+      "cpc": 5.690000057220459,
+      "kd": 11,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 14,
+          "url": "https://www.findatopdoc.com/Questions/My-feet-and-hands-are-constantly-itching"
+        }
+      ],
+      "score": 3.096,
+      "produto": null,
+      "melhor_posicao": 14
+    },
+    {
+      "keyword": "antibiotics ear drops",
+      "volume": 9900,
+      "cpc": 2.309999942779541,
+      "kd": 12,
+      "intencao": "transactional",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 16,
+          "url": "https://www.findatopdoc.com/Questions/what-are-the-best-ear-drops-for-an-ear-infection"
+        }
+      ],
+      "score": 3.094,
+      "produto": null,
+      "melhor_posicao": 16
+    },
+    {
+      "keyword": "back pain and epidural",
+      "volume": 5400,
+      "cpc": 3.950000047683716,
       "kd": 9,
       "intencao": "informational",
       "concorrentes": [
         {
-          "dominio": "walmart.com",
-          "posicao": 4,
-          "url": "https://www.walmart.com/ip/Fresh-Mangoes-Each-Sweet/994998279"
+          "dominio": "findatopdoc.com",
+          "posicao": 18,
+          "url": "https://www.findatopdoc.com/Questions/Is-back-pain-possible-after-an-epidural"
         }
       ],
-      "score": 4.969,
+      "score": 3.091,
       "produto": null,
-      "melhor_posicao": 4
+      "melhor_posicao": 18
+    },
+    {
+      "keyword": "hydrogen peroxide in infected ear",
+      "volume": 5400,
+      "cpc": 1.600000023841858,
+      "kd": 9,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 18,
+          "url": "https://www.findatopdoc.com/Questions/hydrogen-peroxide"
+        }
+      ],
+      "score": 3.091,
+      "produto": null,
+      "melhor_posicao": 18
+    },
+    {
+      "keyword": "otc drugs for sinus infection",
+      "volume": 5400,
+      "cpc": 1.090000033378601,
+      "kd": 9,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 11,
+          "url": "https://www.findatopdoc.com/Questions/What-medications-help-with-sinus-infections"
+        }
+      ],
+      "score": 3.091,
+      "produto": null,
+      "melhor_posicao": 11
+    },
+    {
+      "keyword": "does stress cause pain in chest",
+      "volume": 4400,
+      "cpc": 0.5899999737739563,
+      "kd": 9,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 16,
+          "url": "https://www.findatopdoc.com/Questions/is-stress-giving-me-chest-pains"
+        }
+      ],
+      "score": 3.017,
+      "produto": null,
+      "melhor_posicao": 16
+    },
+    {
+      "keyword": "antihistamine for mold allergy",
+      "volume": 5400,
+      "cpc": 0.3799999952316284,
+      "kd": 11,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 11,
+          "url": "https://www.findatopdoc.com/Questions/What-fixes-allergic-rhinitis"
+        }
+      ],
+      "score": 2.956,
+      "produto": null,
+      "melhor_posicao": 11
+    },
+    {
+      "keyword": "dieting and gallstones",
+      "volume": 5400,
+      "cpc": 0.11999999731779099,
+      "kd": 11,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 17,
+          "url": "https://www.findatopdoc.com/Diet-and-Nutrition/Can-My-Diet-Cause-Gallstones"
+        }
+      ],
+      "score": 2.956,
+      "produto": null,
+      "melhor_posicao": 17
+    },
+    {
+      "keyword": "side effects from insulin",
+      "volume": 5400,
+      "cpc": 4.019999980926514,
+      "kd": 11,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 11,
+          "url": "https://www.findatopdoc.com/Questions/what-are-the-side-effects-of-insulin-injection"
+        }
+      ],
+      "score": 2.956,
+      "produto": null,
+      "melhor_posicao": 11
+    },
+    {
+      "keyword": "throw up after eating",
+      "volume": 5400,
+      "cpc": 2.9200000762939453,
+      "kd": 11,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 18,
+          "url": "https://www.findatopdoc.com/Healthy-Living/5-Reasons-You-May-Be-Nauseous-After-Eating"
+        }
+      ],
+      "score": 2.956,
+      "produto": null,
+      "melhor_posicao": 18
+    },
+    {
+      "keyword": "what is the difference between palliative care and hospice care",
+      "volume": 5400,
+      "cpc": 1.7200000286102295,
+      "kd": 11,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 11,
+          "url": "https://www.findatopdoc.com/Questions/what-s-the-difference-between-palliative-care-and-hospice-care"
+        }
+      ],
+      "score": 2.956,
+      "produto": null,
+      "melhor_posicao": 11
+    },
+    {
+      "keyword": "what dermatologist do",
+      "volume": 9900,
+      "cpc": 7.690000057220459,
+      "kd": 14,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 16,
+          "url": "https://www.findatopdoc.com/Healthy-Living/what-to-expect-from-a-dermatologist"
+        }
+      ],
+      "score": 2.955,
+      "produto": null,
+      "melhor_posicao": 16
+    },
+    {
+      "keyword": "what do kidney stones feel like",
+      "volume": 22200,
+      "cpc": 0.3100000023841858,
+      "kd": 18,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 14,
+          "url": "https://www.findatopdoc.com/Questions/what-does-it-feel-like-when-you-have-a-kidney-stone"
+        }
+      ],
+      "score": 2.922,
+      "produto": null,
+      "melhor_posicao": 14
+    },
+    {
+      "keyword": "fear for height",
+      "volume": 60500,
+      "cpc": null,
+      "kd": 22,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 18,
+          "url": "https://www.findatopdoc.com/Questions/overcome-my-fear-of-heights"
+        }
+      ],
+      "score": 2.909,
+      "produto": null,
+      "melhor_posicao": 18
+    },
+    {
+      "keyword": "spasm of esophagus",
+      "volume": 33100,
+      "cpc": 3.4100000858306885,
+      "kd": 20,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 14,
+          "url": "https://www.findatopdoc.com/Medical-Library/Diseases-and-Conditions/Esophageal-Spasm"
+        }
+      ],
+      "score": 2.893,
+      "produto": null,
+      "melhor_posicao": 14
+    },
+    {
+      "keyword": "army 3 day diet",
+      "volume": 6600,
+      "cpc": 0.38999998569488525,
+      "kd": 13,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 19,
+          "url": "https://www.findatopdoc.com/Diet-and-Nutrition/what-is-the-3-day-military-diet"
+        }
+      ],
+      "score": 2.891,
+      "produto": null,
+      "melhor_posicao": 19
+    },
+    {
+      "keyword": "protein increase in blood",
+      "volume": 6600,
+      "cpc": 8.319999694824219,
+      "kd": 13,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 16,
+          "url": "https://www.findatopdoc.com/Questions/What-causes-high-protein-in-blood"
+        }
+      ],
+      "score": 2.891,
+      "produto": null,
+      "melhor_posicao": 16
+    },
+    {
+      "keyword": "ramsay hunt",
+      "volume": 5400,
+      "cpc": 1.159999966621399,
+      "kd": 12,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 11,
+          "url": "https://www.findatopdoc.com/Medical-Library/Diseases-and-Conditions/Ramsay-Hunt-Syndrome"
+        }
+      ],
+      "score": 2.89,
+      "produto": null,
+      "melhor_posicao": 11
+    },
+    {
+      "keyword": "how many days past ovulation does implantation occur",
+      "volume": 4400,
+      "cpc": 1.059999942779541,
+      "kd": 11,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 9,
+          "url": "https://www.findatopdoc.com/Questions/How-long-after-ovulation-does-conception-and-implantation-occur"
+        }
+      ],
+      "score": 2.886,
+      "produto": null,
+      "melhor_posicao": 9
+    },
+    {
+      "keyword": "pictures of facial shingles",
+      "volume": 4400,
+      "cpc": 3.180000066757202,
+      "kd": 11,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 11,
+          "url": "https://www.findatopdoc.com/Healthy-Living/Shingles-Pictures"
+        }
+      ],
+      "score": 2.886,
+      "produto": null,
+      "melhor_posicao": 11
+    },
+    {
+      "keyword": "swollen vulva",
+      "volume": 4400,
+      "cpc": 2.0799999237060547,
+      "kd": 11,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 18,
+          "url": "https://www.findatopdoc.com/Questions/why-is-vagina-swollen-and-itchy"
+        }
+      ],
+      "score": 2.886,
+      "produto": null,
+      "melhor_posicao": 18
+    },
+    {
+      "keyword": "lose weight metabolic syndrome",
+      "volume": 12100,
+      "cpc": 4.929999828338623,
+      "kd": 16,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 10,
+          "url": "https://www.findatopdoc.com/Questions/how-should-i-manage-weight-with-metabolic-syndrome"
+        }
+      ],
+      "score": 2.881,
+      "produto": null,
+      "melhor_posicao": 10
+    },
+    {
+      "keyword": "missing a beat heart",
+      "volume": 12100,
+      "cpc": 2.130000114440918,
+      "kd": 17,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 16,
+          "url": "https://www.findatopdoc.com/Questions/what-causes-the-heart-to-skip-a-beat"
+        }
+      ],
+      "score": 2.813,
+      "produto": null,
+      "melhor_posicao": 16
+    },
+    {
+      "keyword": "red patches on hand",
+      "volume": 4400,
+      "cpc": 5.760000228881836,
+      "kd": 13,
+      "intencao": "transactional",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 17,
+          "url": "https://www.findatopdoc.com/Questions/red-spots-on-hands"
+        }
+      ],
+      "score": 2.758,
+      "produto": null,
+      "melhor_posicao": 17
+    },
+    {
+      "keyword": "treat wrist pain",
+      "volume": 12100,
+      "cpc": 2.880000114440918,
+      "kd": 18,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 14,
+          "url": "https://www.findatopdoc.com/Questions/What-helps-with-wrist-pain"
+        }
+      ],
+      "score": 2.745,
+      "produto": null,
+      "melhor_posicao": 14
+    },
+    {
+      "keyword": "conjunctivitis how long is it contagious",
+      "volume": 22200,
+      "cpc": 1.0199999809265137,
+      "kd": 21,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 19,
+          "url": "https://www.findatopdoc.com/Questions/How-long-is-pink-eye-contagious"
+        }
+      ],
+      "score": 2.713,
+      "produto": null,
+      "melhor_posicao": 19
+    },
+    {
+      "keyword": "hepatitis treatments",
+      "volume": 5400,
+      "cpc": 8.90999984741211,
+      "kd": 15,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 19,
+          "url": "https://www.findatopdoc.com/Healthy-Living/Treatment-for-Hepatitis"
+        }
+      ],
+      "score": 2.697,
+      "produto": null,
+      "melhor_posicao": 19
+    },
+    {
+      "keyword": "scapulae muscles",
+      "volume": 9900,
+      "cpc": 0.18000000715255737,
+      "kd": 18,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 16,
+          "url": "https://www.findatopdoc.com/Healthy-Living/levator-scapulae-muscle"
+        }
+      ],
+      "score": 2.687,
+      "produto": null,
+      "melhor_posicao": 16
+    },
+    {
+      "keyword": "eyes fluttering meaning",
+      "volume": 18100,
+      "cpc": 0.2800000011920929,
+      "kd": 21,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 17,
+          "url": "https://www.findatopdoc.com/Healthy-Living/eye-twitching-causes-and-treatment"
+        }
+      ],
+      "score": 2.657,
+      "produto": null,
+      "melhor_posicao": 17
+    },
+    {
+      "keyword": "sacral dimple newborn",
+      "volume": 5400,
+      "cpc": 1.5699999332427979,
+      "kd": 16,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 11,
+          "url": "https://www.findatopdoc.com/Top-Videos-and-Slideshows/what-is-a-sacral-dimple"
+        }
+      ],
+      "score": 2.634,
+      "produto": null,
+      "melhor_posicao": 11
+    },
+    {
+      "keyword": "avoid acid reflux foods",
+      "volume": 14800,
+      "cpc": 0.1899999976158142,
+      "kd": 22,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 20,
+          "url": "https://www.findatopdoc.com/Questions/What-should-I-avoid-eating-with-acid-reflux"
+        }
+      ],
+      "score": 2.537,
+      "produto": null,
+      "melhor_posicao": 20
+    },
+    {
+      "keyword": "effectiveness of iuds",
+      "volume": 6600,
+      "cpc": 8,
+      "kd": 19,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 15,
+          "url": "https://www.findatopdoc.com/Women-s-Health/The-Benefits-and-Risks-of-an-IUD"
+        }
+      ],
+      "score": 2.506,
+      "produto": null,
+      "melhor_posicao": 15
+    },
+    {
+      "keyword": "foot hand and mouth disease virus",
+      "volume": 8100,
+      "cpc": 0.17000000178813934,
+      "kd": 20,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 20,
+          "url": "https://www.findatopdoc.com/Questions/hand-foot-mouth-disease"
+        }
+      ],
+      "score": 2.501,
+      "produto": null,
+      "melhor_posicao": 20
+    },
+    {
+      "keyword": "eye infection treatment",
+      "volume": 9900,
+      "cpc": 2.440000057220459,
+      "kd": 21,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 20,
+          "url": "https://www.findatopdoc.com/Healthy-Living/Treatments-for-Conjunctivitis"
+        }
+      ],
+      "score": 2.494,
+      "produto": null,
+      "melhor_posicao": 20
+    },
+    {
+      "keyword": "vertigo dizziness medication",
+      "volume": 33100,
+      "cpc": 0.7699999809265137,
+      "kd": 26,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 19,
+          "url": "https://www.findatopdoc.com/Questions/what-medication-is-used-to-treat-vertigo"
+        }
+      ],
+      "score": 2.475,
+      "produto": null,
+      "melhor_posicao": 19
+    },
+    {
+      "keyword": "prostatitis treatments",
+      "volume": 9900,
+      "cpc": 3.3899998664855957,
+      "kd": 23,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 12,
+          "url": "https://www.findatopdoc.com/Questions/what-are-treatment-options-for-prostatitis"
+        }
+      ],
+      "score": 2.369,
+      "produto": null,
+      "melhor_posicao": 12
+    },
+    {
+      "keyword": "eye medication for pink eye",
+      "volume": 14800,
+      "cpc": 2.3600001335144043,
+      "kd": 25,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 14,
+          "url": "https://www.findatopdoc.com/Questions/What-eye-drops-are-good-for-pink-eye"
+        }
+      ],
+      "score": 2.346,
+      "produto": null,
+      "melhor_posicao": 14
+    },
+    {
+      "keyword": "foods to stay away from with ibs",
+      "volume": 5400,
+      "cpc": 0.3100000023841858,
+      "kd": 21,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 18,
+          "url": "https://www.findatopdoc.com/Diet-and-Nutrition/Foods-to-Avoid-When-Suffering-From-IBS"
+        }
+      ],
+      "score": 2.329,
+      "produto": null,
+      "melhor_posicao": 18
+    },
+    {
+      "keyword": "supplements for kidneys",
+      "volume": 5400,
+      "cpc": 1.7699999809265137,
+      "kd": 21,
+      "intencao": "commercial",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 13,
+          "url": "https://www.findatopdoc.com/Questions/What-supplements-help-with-kidney-function"
+        }
+      ],
+      "score": 2.329,
+      "produto": null,
+      "melhor_posicao": 13
+    },
+    {
+      "keyword": "can sle lupus kill you",
+      "volume": 6600,
+      "cpc": 0.7400000095367432,
+      "kd": 22,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 14,
+          "url": "https://www.findatopdoc.com/Questions/death-from-lupus"
+        }
+      ],
+      "score": 2.324,
+      "produto": null,
+      "melhor_posicao": 14
+    },
+    {
+      "keyword": "gallbladder pain how to relieve",
+      "volume": 9900,
+      "cpc": 0.7300000190734863,
+      "kd": 24,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 19,
+          "url": "https://www.findatopdoc.com/Questions/how-can-I-relieve-gallbladder-pain"
+        }
+      ],
+      "score": 2.308,
+      "produto": null,
+      "melhor_posicao": 19
+    },
+    {
+      "keyword": "what is a cupping therapy",
+      "volume": 12100,
+      "cpc": 0.36000001430511475,
+      "kd": 25,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 14,
+          "url": "https://www.findatopdoc.com/Healthy-Living/What-is-Cupping-Therapy"
+        }
+      ],
+      "score": 2.297,
+      "produto": null,
+      "melhor_posicao": 14
+    },
+    {
+      "keyword": "intestinal pain medicine",
+      "volume": 14800,
+      "cpc": 0.9300000071525574,
+      "kd": 26,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 20,
+          "url": "https://www.findatopdoc.com/Questions/which-medicine-is-best-for-stomach-pain"
+        }
+      ],
+      "score": 2.284,
+      "produto": null,
+      "melhor_posicao": 20
+    },
+    {
+      "keyword": "how to.diagnose celiac",
+      "volume": 5400,
+      "cpc": 1.690000057220459,
+      "kd": 22,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 11,
+          "url": "https://www.findatopdoc.com/Questions/How-do-you-diagnose-Celiac"
+        }
+      ],
+      "score": 2.271,
+      "produto": null,
+      "melhor_posicao": 11
+    },
+    {
+      "keyword": "underarm heat rash",
+      "volume": 5400,
+      "cpc": 0.36000001430511475,
+      "kd": 22,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 16,
+          "url": "https://www.findatopdoc.com/Healthy-Living/Heat-Rash-What-Is-Miliaria-Profunda"
+        }
+      ],
+      "score": 2.271,
+      "produto": null,
+      "melhor_posicao": 16
+    },
+    {
+      "keyword": "fractured ankle heal time",
+      "volume": 6600,
+      "cpc": 1.0199999809265137,
+      "kd": 23,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 11,
+          "url": "https://www.findatopdoc.com/Questions/how-long-ankle-fractured-take-for-recover"
+        }
+      ],
+      "score": 2.265,
+      "produto": null,
+      "melhor_posicao": 11
+    },
+    {
+      "keyword": "anxiety gad treatment",
+      "volume": 18100,
+      "cpc": 6.75,
+      "kd": 28,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 11,
+          "url": "https://www.findatopdoc.com/Questions/What-is-generalized-anxiety-disorder-and-how-is-it-treated"
+        }
+      ],
+      "score": 2.207,
+      "produto": null,
+      "melhor_posicao": 11
+    },
+    {
+      "keyword": "what symptoms are food poisoning",
+      "volume": 14800,
+      "cpc": 0.12999999523162842,
+      "kd": 28,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 13,
+          "url": "https://www.findatopdoc.com/Questions/what-are-the-signs-of-food-poisoning"
+        }
+      ],
+      "score": 2.162,
+      "produto": null,
+      "melhor_posicao": 13
+    },
+    {
+      "keyword": "best multivitamin for kids",
+      "volume": 9900,
+      "cpc": 5.079999923706055,
+      "kd": 27,
+      "intencao": "commercial",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 14,
+          "url": "https://www.findatopdoc.com/Questions/what-is-the-best-kind-of-vitamins-for-kids"
+        }
+      ],
+      "score": 2.129,
+      "produto": null,
+      "melhor_posicao": 14
+    },
+    {
+      "keyword": "how long does rabies vaccination last",
+      "volume": 9900,
+      "cpc": 1.2100000381469727,
+      "kd": 27,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 14,
+          "url": "https://www.findatopdoc.com/Questions/How-long-does-a-rabbis-vaccine-last"
+        }
+      ],
+      "score": 2.129,
+      "produto": null,
+      "melhor_posicao": 14
+    },
+    {
+      "keyword": "adults jaundice",
+      "volume": 5400,
+      "cpc": 9.9399995803833,
+      "kd": 26,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 19,
+          "url": "https://www.findatopdoc.com/Questions/How-can-jaundice-happen-in-adults"
+        }
+      ],
+      "score": 2.044,
+      "produto": null,
+      "melhor_posicao": 19
+    },
+    {
+      "keyword": "grains for gluten free diet",
+      "volume": 18100,
+      "cpc": 0.6200000047683716,
+      "kd": 31,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 14,
+          "url": "https://www.findatopdoc.com/Diet-and-Nutrition/grains-for-celiac-disease-patients"
+        }
+      ],
+      "score": 2.027,
+      "produto": null,
+      "melhor_posicao": 14
+    },
+    {
+      "keyword": "achilles rupture recovery time",
+      "volume": 6600,
+      "cpc": 1.340000033378601,
+      "kd": 28,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 19,
+          "url": "https://www.findatopdoc.com/Questions/How-long-does-it-take-to-recover-from-an-Achilles-rupture"
+        }
+      ],
+      "score": 1.98,
+      "produto": null,
+      "melhor_posicao": 19
+    },
+    {
+      "keyword": "does fish oil lower your cholesterol",
+      "volume": 5400,
+      "cpc": 0.9700000286102295,
+      "kd": 28,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 15,
+          "url": "https://www.findatopdoc.com/Questions/does-fish-oil-help-with-cholesterol"
+        }
+      ],
+      "score": 1.935,
+      "produto": null,
+      "melhor_posicao": 15
+    },
+    {
+      "keyword": "twisting of the testicle",
+      "volume": 5400,
+      "cpc": null,
+      "kd": 28,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 15,
+          "url": "https://www.findatopdoc.com/Medical-Library/Diseases-and-Conditions/Testicular-Torsion"
+        }
+      ],
+      "score": 1.935,
+      "produto": null,
+      "melhor_posicao": 15
+    },
+    {
+      "keyword": "relieve constipation in newborn",
+      "volume": 14800,
+      "cpc": 0.7200000286102295,
+      "kd": 32,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 16,
+          "url": "https://www.findatopdoc.com/Questions/Newborn-constipation-what-can-I-do"
+        }
+      ],
+      "score": 1.928,
+      "produto": null,
+      "melhor_posicao": 16
+    },
+    {
+      "keyword": "itchy legs red bumps",
+      "volume": 6600,
+      "cpc": 4.489999771118164,
+      "kd": 29,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 11,
+          "url": "https://www.findatopdoc.com/Questions/Red-itchy-bumps-on-legs"
+        }
+      ],
+      "score": 1.925,
+      "produto": null,
+      "melhor_posicao": 11
+    },
+    {
+      "keyword": "what does oral yeast infection look like",
+      "volume": 6600,
+      "cpc": 0.07000000029802322,
+      "kd": 29,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 17,
+          "url": "https://www.findatopdoc.com/Questions/oral-thrush-look-like"
+        }
+      ],
+      "score": 1.925,
+      "produto": null,
+      "melhor_posicao": 17
+    },
+    {
+      "keyword": "what is the asperger's syndrome",
+      "volume": 49500,
+      "cpc": 1.9900000095367432,
+      "kd": 36,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 20,
+          "url": "https://www.findatopdoc.com/Pregnancy/What-is-Asperger-s-Syndrome"
+        }
+      ],
+      "score": 1.923,
+      "produto": null,
+      "melhor_posicao": 20
+    },
+    {
+      "keyword": "sacroiliac-joint syndrome",
+      "volume": 18100,
+      "cpc": 1.5,
+      "kd": 33,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 15,
+          "url": "https://www.findatopdoc.com/Medical-Library/Diseases-and-Conditions/Sacroiliitis"
+        }
+      ],
+      "score": 1.911,
+      "produto": null,
+      "melhor_posicao": 15
+    },
+    {
+      "keyword": "treatment of periodontitis gum disease",
+      "volume": 40500,
+      "cpc": 3.259999990463257,
+      "kd": 36,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 18,
+          "url": "https://www.findatopdoc.com/Questions/What-is-the-treatment-for-periodontitis2"
+        }
+      ],
+      "score": 1.887,
+      "produto": null,
+      "melhor_posicao": 18
+    },
+    {
+      "keyword": "how many days to ovulate after period",
+      "volume": 27100,
+      "cpc": 3.6399998664855957,
+      "kd": 35,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 15,
+          "url": "https://www.findatopdoc.com/Questions/how-many-days-after-your-period-do-you-ovulate"
+        }
+      ],
+      "score": 1.873,
+      "produto": null,
+      "melhor_posicao": 15
+    },
+    {
+      "keyword": "treatment for thrush in mouth",
+      "volume": 49500,
+      "cpc": 1.5499999523162842,
+      "kd": 37,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 11,
+          "url": "https://www.findatopdoc.com/Questions/how-is-oral-thrush-treated"
+        }
+      ],
+      "score": 1.863,
+      "produto": null,
+      "melhor_posicao": 11
+    },
+    {
+      "keyword": "best antibiotic for tooth infection",
+      "volume": 8100,
+      "cpc": 7.970000267028809,
+      "kd": 33,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 15,
+          "url": "https://www.findatopdoc.com/Questions/what-is-best-antibiotic-for-tooth-infection"
+        }
+      ],
+      "score": 1.755,
+      "produto": null,
+      "melhor_posicao": 15
+    },
+    {
+      "keyword": "antiviral medication for cold sores",
+      "volume": 33100,
+      "cpc": 6.070000171661377,
+      "kd": 38,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 18,
+          "url": "https://www.findatopdoc.com/Healthy-Living/What-Are-the-Treatments-for-Cold-Sores"
+        }
+      ],
+      "score": 1.737,
+      "produto": null,
+      "melhor_posicao": 18
+    },
+    {
+      "keyword": "alzheimer's disease treatment",
+      "volume": 22200,
+      "cpc": 7.409999847412109,
+      "kd": 39,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 10,
+          "url": "https://www.findatopdoc.com/Questions/what-are-the-treatment-options-for-Alzheimer-s-disease"
+        }
+      ],
+      "score": 1.617,
+      "produto": null,
+      "melhor_posicao": 10
+    },
+    {
+      "keyword": "low tsh levels",
+      "volume": 5400,
+      "cpc": 1.4800000190734863,
+      "kd": 35,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 11,
+          "url": "https://www.findatopdoc.com/Questions/what-are-the-symptoms-of-a-low-TSH-level"
+        }
+      ],
+      "score": 1.577,
+      "produto": null,
+      "melhor_posicao": 11
+    },
+    {
+      "keyword": "puffiness around eyes",
+      "volume": 9900,
+      "cpc": 1.3700000047683716,
+      "kd": 38,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 14,
+          "url": "https://www.findatopdoc.com/Beauty-and-Anti-Aging/Puffy-Eyes-You-Can-Fix-That"
+        }
+      ],
+      "score": 1.536,
+      "produto": null,
+      "melhor_posicao": 14
+    },
+    {
+      "keyword": "treatments for dementia",
+      "volume": 18100,
+      "cpc": 7.239999771118164,
+      "kd": 40,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 15,
+          "url": "https://www.findatopdoc.com/Healthy-Living/What-Are-the-Treatment-Options-for-Dementia"
+        }
+      ],
+      "score": 1.533,
+      "produto": null,
+      "melhor_posicao": 15
+    },
+    {
+      "keyword": "what is glaucoma of the eye",
+      "volume": 5400,
+      "cpc": 2.440000057220459,
+      "kd": 36,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 12,
+          "url": "https://www.findatopdoc.com/Questions/What-exactly-is-glaucoma"
+        }
+      ],
+      "score": 1.529,
+      "produto": null,
+      "melhor_posicao": 12
+    },
+    {
+      "keyword": "how to reduce water retention",
+      "volume": 4400,
+      "cpc": 0.3700000047683716,
+      "kd": 36,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 20,
+          "url": "https://www.findatopdoc.com/Questions/how-to-treat-fluid-retention-naturally"
+        }
+      ],
+      "score": 1.492,
+      "produto": null,
+      "melhor_posicao": 20
+    },
+    {
+      "keyword": "ringworm infection on legs",
+      "volume": 4400,
+      "cpc": 1.5899999141693115,
+      "kd": 36,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 19,
+          "url": "https://www.findatopdoc.com/Healthy-Living/What-Is-Ringworm"
+        }
+      ],
+      "score": 1.492,
+      "produto": null,
+      "melhor_posicao": 19
+    },
+    {
+      "keyword": "type i diabetes treatments",
+      "volume": 5400,
+      "cpc": 6.519999980926514,
+      "kd": 37,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 10,
+          "url": "https://www.findatopdoc.com/Questions/What-are-the-treatments-for-type-1-diabetes"
+        }
+      ],
+      "score": 1.481,
+      "produto": null,
+      "melhor_posicao": 10
+    },
+    {
+      "keyword": "dysarthria means",
+      "volume": 12100,
+      "cpc": 6.210000038146973,
+      "kd": 40,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 19,
+          "url": "https://www.findatopdoc.com/Healthy-Living/what-is-dysarthria"
+        }
+      ],
+      "score": 1.47,
+      "produto": null,
+      "melhor_posicao": 19
+    },
+    {
+      "keyword": "how are kidney stones diagnosed",
+      "volume": 5400,
+      "cpc": 1.0499999523162842,
+      "kd": 39,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 16,
+          "url": "https://www.findatopdoc.com/Questions/How-do-they-check-for-kidney-stones"
+        }
+      ],
+      "score": 1.389,
+      "produto": null,
+      "melhor_posicao": 16
+    },
+    {
+      "keyword": "natural laxatives for constipation",
+      "volume": 5400,
+      "cpc": 0.3100000023841858,
+      "kd": 39,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 17,
+          "url": "https://www.findatopdoc.com/Diet-and-Nutrition/natural-laxatives"
+        }
+      ],
+      "score": 1.389,
+      "produto": null,
+      "melhor_posicao": 17
+    },
+    {
+      "keyword": "cataracts disease",
+      "volume": 201000,
+      "cpc": 2.690000057220459,
+      "kd": 49,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 15,
+          "url": "https://www.findatopdoc.com/Beauty-and-Anti-Aging/What-are-the-Signs-and-Symptoms-of-Cataracts"
+        }
+      ],
+      "score": 1.379,
+      "produto": null,
+      "melhor_posicao": 15
+    },
+    {
+      "keyword": "what can cause impotence",
+      "volume": 14800,
+      "cpc": 2.8600001335144043,
+      "kd": 43,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 16,
+          "url": "https://www.findatopdoc.com/Men-s-Health/What-Is-Erectile-Dysfunction-Get-the-Facts"
+        }
+      ],
+      "score": 1.355,
+      "produto": null,
+      "melhor_posicao": 16
+    },
+    {
+      "keyword": "sciatica best pain relief",
+      "volume": 6600,
+      "cpc": 2.130000114440918,
+      "kd": 42,
+      "intencao": "commercial",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 11,
+          "url": "https://www.findatopdoc.com/Questions/what-is-the-most-effective-pain-relief-for-sciatica"
+        }
+      ],
+      "score": 1.285,
+      "produto": null,
+      "melhor_posicao": 11
+    },
+    {
+      "keyword": "what is the plague",
+      "volume": 12100,
+      "cpc": 0.5899999737739563,
+      "kd": 44,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 11,
+          "url": "https://www.findatopdoc.com/Medical-Library/Diseases-and-Conditions/Plague"
+        }
+      ],
+      "score": 1.28,
+      "produto": null,
+      "melhor_posicao": 11
+    },
+    {
+      "keyword": "treatment for posttraumatic stress disorder",
+      "volume": 40500,
+      "cpc": 10.40999984741211,
+      "kd": 48,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 20,
+          "url": "https://www.findatopdoc.com/Questions/What-are-the-treatment-options-for-post-traumatic-stress-disorder"
+        }
+      ],
+      "score": 1.246,
+      "produto": null,
+      "melhor_posicao": 20
+    },
+    {
+      "keyword": "treatments for low blood pressure",
+      "volume": 8100,
+      "cpc": 0.4300000071525574,
+      "kd": 46,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 12,
+          "url": "https://www.findatopdoc.com/Questions/What-medications-help-with-low-blood-pressure"
+        }
+      ],
+      "score": 1.14,
+      "produto": null,
+      "melhor_posicao": 12
+    },
+    {
+      "keyword": "what are causes of coughing",
+      "volume": 6600,
+      "cpc": 1.4500000476837158,
+      "kd": 46,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 11,
+          "url": "https://www.findatopdoc.com/Questions/What-causes-constant-coughing"
+        }
+      ],
+      "score": 1.114,
+      "produto": null,
+      "melhor_posicao": 11
+    },
+    {
+      "keyword": "bad posture",
+      "volume": 9900,
+      "cpc": 0.4300000071525574,
+      "kd": 48,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 20,
+          "url": "https://www.findatopdoc.com/Questions/How-to-fix-bad-posture"
+        }
+      ],
+      "score": 1.08,
+      "produto": null,
+      "melhor_posicao": 20
+    },
+    {
+      "keyword": "best medicine for belly pain",
+      "volume": 4400,
+      "cpc": 1.0199999809265137,
+      "kd": 47,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 18,
+          "url": "https://www.findatopdoc.com/Questions/Which-medicine-is-best-for-stomach-pain2"
+        }
+      ],
+      "score": 1.023,
+      "produto": null,
+      "melhor_posicao": 18
+    },
+    {
+      "keyword": "what are fibroids in the womb",
+      "volume": 12100,
+      "cpc": 1.6299999952316284,
+      "kd": 50,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 17,
+          "url": "https://www.findatopdoc.com/Pregnancy/What-are-Fibroids"
+        }
+      ],
+      "score": 1.021,
+      "produto": null,
+      "melhor_posicao": 17
+    },
+    {
+      "keyword": "what cause kidney failure",
+      "volume": 22200,
+      "cpc": 3.0399999618530273,
+      "kd": 52,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 16,
+          "url": "https://www.findatopdoc.com/Questions/causes-of-kidney-failure"
+        }
+      ],
+      "score": 1.001,
+      "produto": null,
+      "melhor_posicao": 16
+    },
+    {
+      "keyword": "what is indigestion and what does it feel like",
+      "volume": 12100,
+      "cpc": 1.2799999713897705,
+      "kd": 52,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 15,
+          "url": "https://www.findatopdoc.com/Medical-Library/Diseases-and-Conditions/Indigestion"
+        }
+      ],
+      "score": 0.941,
+      "produto": null,
+      "melhor_posicao": 15
+    },
+    {
+      "keyword": "gonorrhea",
+      "volume": 246000,
+      "cpc": 3.690000057220459,
+      "kd": 59,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 19,
+          "url": "https://www.findatopdoc.com/Healthy-Living/Gonorrhea-The-Top-20-Questions"
+        }
+      ],
+      "score": 0.906,
+      "produto": null,
+      "melhor_posicao": 19
+    },
+    {
+      "keyword": "what are causes of panic attacks",
+      "volume": 18100,
+      "cpc": 1.059999942779541,
+      "kd": 62,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 11,
+          "url": "https://www.findatopdoc.com/Questions/what-causes-panic-attacks-in-a-person"
+        }
+      ],
+      "score": 0.615,
+      "produto": null,
+      "melhor_posicao": 11
+    },
+    {
+      "keyword": "diarrhea symptoms",
+      "volume": 8100,
+      "cpc": 3.9100000858306885,
+      "kd": 64,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 20,
+          "url": "https://www.findatopdoc.com/Healthy-Living/What-Are-the-Symptoms-of-Diarrhea"
+        }
+      ],
+      "score": 0.507,
+      "produto": null,
+      "melhor_posicao": 20
+    },
+    {
+      "keyword": "what is cause of meningitis",
+      "volume": 9900,
+      "cpc": 2.950000047683716,
+      "kd": 65,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 20,
+          "url": "https://www.findatopdoc.com/Healthy-Living/What-are-the-Causes-and-Symptoms-of-Meningitis"
+        }
+      ],
+      "score": 0.489,
+      "produto": null,
+      "melhor_posicao": 20
+    },
+    {
+      "keyword": "acidic stomach",
+      "volume": 22200,
+      "cpc": 1.1100000143051147,
+      "kd": 68,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "findatopdoc.com",
+          "posicao": 17,
+          "url": "https://www.findatopdoc.com/Questions/What-are-the-symptoms-of-too-much-acid-in-your-stomach2"
+        }
+      ],
+      "score": 0.445,
+      "produto": null,
+      "melhor_posicao": 17
     }
   ]
 }
