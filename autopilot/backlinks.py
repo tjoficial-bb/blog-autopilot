@@ -106,7 +106,7 @@ def _serp(blog: Blog, q: str) -> list[dict]:
 def _abrir(c: dict, meu: str) -> dict:
     """Abre a pagina: ja linka para o blog? tem e-mail? onde fica o contato?"""
     try:
-        r = requests.get(c["url"], headers=UA, timeout=25)
+        r = requests.get(c["url"], headers=UA, timeout=15)
         h = r.text
     except requests.RequestException:
         c["erro"] = "nao abriu"
@@ -121,7 +121,7 @@ def _abrir(c: dict, meu: str) -> dict:
         if m:
             contato = urljoin(c["url"], _html.unescape(m.group(1)))
             try:
-                h2 = requests.get(contato, headers=UA, timeout=20).text
+                h2 = requests.get(contato, headers=UA, timeout=15).text
                 emails = [e for e in EMAIL.findall(_html.unescape(h2).replace("[at]", "@").replace("(at)", "@"))
                           if not any(x in e.lower() for x in RUINS)]
             except requests.RequestException:
@@ -185,18 +185,24 @@ def oportunidades(blog: Blog, antigas: dict[str, dict], status: dict[str, str], 
     conc = read_json(blog.data_dir / "concorrencia.json", {})
     bloqueados |= {c["dominio"] for c in conc.get("concorrentes") or []}
     cands: dict[str, dict] = {}
-    for tema in _temas(blog):
-        for q, tipo in BUSCAS.get(blog.language_code, BUSCAS["en"]):
-            try:
-                for it in _serp(blog, f"{tema} {q}"):
-                    d = _dom(it["url"])
-                    if d == meu or d in bloqueados or d in cands or _gigante(d) or d.endswith((".gov", ".edu")):
-                        continue
-                    cands[d] = {**it, "dominio": d, "tipo": tipo, "tema": tema}
-            except Exception as e:  # noqa: BLE001
-                log(blog.data_dir, f"backlinks serp '{tema} {q}': {e}")
+    buscas = [(tema, q, tipo) for tema in _temas(blog)[:6] for q, tipo in BUSCAS.get(blog.language_code, BUSCAS["en"])]
+
+    def _uma(b):
+        try:
+            return b, _serp(blog, f"{b[0]} {b[1]}")
+        except Exception as e:  # noqa: BLE001
+            log(blog.data_dir, f"backlinks serp '{b[0]} {b[1]}': {e}")
+            return b, []
+    with ThreadPoolExecutor(8) as ex:  # buscas em paralelo: menos minutos do GitHub
+        resultados = list(ex.map(_uma, buscas))
+    for (tema, q, tipo), its in resultados:
+        for it in its:
+            d = _dom(it["url"])
+            if d == meu or d in bloqueados or d in cands or _gigante(d) or d.endswith((".gov", ".edu")):
+                continue
+            cands[d] = {**it, "dominio": d, "tipo": tipo, "tema": tema}
     lista = list(cands.values())[:80]
-    with ThreadPoolExecutor(10) as ex:
+    with ThreadPoolExecutor(16) as ex:
         lista = list(ex.map(lambda c: _abrir(c, meu), lista))
     lista = [c for c in lista if not c.get("erro") and not c.get("ja_linka")]
     lista.sort(key=lambda c: (not c.get("email"), c["tipo"] != "recursos"))
