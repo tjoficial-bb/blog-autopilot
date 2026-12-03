@@ -49,7 +49,7 @@ jobs:
       GSC_SERVICE_ACCOUNT_JSON: config/gsc-service-account.json
     steps:
       - name: Esperar a vez (uma execucao por vez, sem cancelar pedidos)
-        if: ${{ inputs.acao != 'status' }}
+        if: ${{ inputs.acao != 'status' && inputs.acao != 'pedido-rapido' }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -105,6 +105,8 @@ jobs:
             python run.py nicho "${{ inputs.blog }}" --tema "${{ inputs.keyword }}"
           elif [ "${{ inputs.acao }}" = "pautas" ]; then
             python run.py pautas "${{ inputs.blog }}"
+          elif [ "${{ inputs.acao }}" = "pedido-rapido" ]; then
+            python run.py pedidos --arquivo "${{ inputs.keyword }}"
           elif [ "${{ github.event_name }}" = "push" ] || [ "${{ inputs.acao }}" = "pedidos" ]; then
             python run.py pedidos
           elif [ -n "${{ inputs.keyword }}" ]; then
@@ -133,7 +135,7 @@ jobs:
           git commit -m "Artigos $(date -u +%F)" || echo "nada novo"
           for i in 1 2 3 4 5; do git pull --rebase -X theirs && git push && break; sleep 7; done
       - name: Continuar pedidos que sobraram
-        if: always()
+        if: ${{ always() && inputs.acao != 'pedido-rapido' && inputs.acao != 'status' }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

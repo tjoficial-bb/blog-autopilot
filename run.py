@@ -77,7 +77,7 @@ def cmd_check(blogs) -> None:
             print(f"✘ WordPress {key}:", e)
 
 
-def cmd_pedidos(blogs) -> None:
+def cmd_pedidos(blogs, arquivo: str | None = None) -> None:
     """Processa pedidos/*.yaml (criados pelo Claude no chat): escreve agora e move para pedidos/feitos/."""
     from pathlib import Path
     import yaml
@@ -92,6 +92,8 @@ def cmd_pedidos(blogs) -> None:
     import time as _t
     inicio = _t.time()
     for f in sorted(pasta.glob("*.yaml")):
+        if arquivo and f.name != arquivo:
+            continue
         if _t.time() - inicio > 150 * 60:  # deixa o resto para a proxima execucao (o GitHub corta em 4h)
             print("Tempo da execucao quase no fim: o resto dos pedidos continua na proxima")
             break
@@ -164,6 +166,7 @@ def main() -> None:
     ap.add_argument("--n", type=int, default=30, help="quantas pautas gerar")
     ap.add_argument("--tema", help="tema amplo para pesquisa de nicho (ex.: diabetes)")
     ap.add_argument("--url", help="post especifico para atualizar")
+    ap.add_argument("--arquivo", help="processa so este pedido (pedido rapido)")
     ap.add_argument("--ids", help="ids dos rascunhos a aprovar, separados por virgula")
     ap.add_argument("--teste", action="store_true", help="nao envia ao WordPress")
     args = ap.parse_args()
@@ -249,7 +252,7 @@ def main() -> None:
         return
 
     if args.acao == "pedidos":
-        return cmd_pedidos(blogs)
+        return cmd_pedidos(blogs, args.arquivo)
 
     if args.acao == "diario":
         from autopilot.pipeline import run_one

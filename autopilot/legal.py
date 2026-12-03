@@ -12,6 +12,9 @@ from .wordpress import WordPress
 def impressum_html(d: dict[str, Any]) -> str:
     e = lambda k: h.escape(str(d.get(k) or "").strip())
     empresa = f"<p>{e('empresa')}<br>" if d.get("empresa") else "<p>"
+    if d.get("responsavel"):
+        empresa = f"<p>{e('nome')}<br>Vertreten durch: {e('responsavel')}<br>"
+        d = {**d, "nome": ""}
     contato = f"E-Mail: <a href=\"mailto:{e('email')}\">{e('email')}</a>"
     if d.get("telefone"):
         contato += f"<br>Telefon: {e('telefone')}"
@@ -19,11 +22,10 @@ def impressum_html(d: dict[str, Any]) -> str:
     if d.get("registro"):
         extra += f"<h2>Registereintrag / Steuer</h2><p>{e('registro')}</p>"
     return f"""<h2>Angaben gemäß § 5 DDG</h2>
-{empresa}{e('nome')}<br>{e('endereco')}<br>{e('cep_cidade')}<br>{e('pais') or 'Brasilien'}</p>
+{empresa}{e('nome') + '<br>' if d.get('nome') else ''}{e('endereco')}<br>{e('cep_cidade')}<br>{e('pais') or 'Brasilien'}</p>
 <h2>Kontakt</h2>
 <p>{contato}</p>{extra}
-<h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
-<p>{e('nome')}<br>{e('endereco')}<br>{e('cep_cidade')}<br>{e('pais') or 'Brasilien'}</p>
+{f"<h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2><p>{e('responsavel')}<br>{e('endereco')}<br>{e('cep_cidade')}<br>{e('pais') or 'Brasilien'}</p>" if d.get('responsavel') else ""}
 <h2>Hinweis zu Affiliate-Links</h2>
 <p>Diese Website enthält Affiliate-Links (Werbung). Wenn Sie über einen solchen Link ein Produkt kaufen,
 erhalten wir eine Provision. Für Sie entstehen dadurch keine Mehrkosten.</p>
