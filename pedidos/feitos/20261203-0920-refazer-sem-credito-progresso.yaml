@@ -325,3 +325,12 @@ resultados:
   url: https://brasmed.de/d-mannose-bei-blasenentzuendung/
   palavras: 3096
   nota: 70.0
+- blog: brasmed
+  keyword: blasenentzündung hausmittel
+  produto: np-uticarin
+  erro: ")\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\
+    \  File \"/home/runner/work/blog-autopilot/blog-autopilot/autopilot/pipeline.py\"\
+    , line 259, in run_one\n    raise RuntimeError(f\"'{item['keyword']}' tem a mesma\
+    \ intencao de busca do post {canibal}: \"\nRuntimeError: 'blasenentzündung hausmittel'\
+    \ tem a mesma intencao de busca do post https://brasmed.de/blasenentzuendung-hausmittel/:\
+    \ melhore aquele em vez de criar outro (evita canibalizacao no Google)\n"
