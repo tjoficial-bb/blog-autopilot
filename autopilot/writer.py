@@ -1,6 +1,7 @@
 """Pesquisa + redacao do artigo com o Claude."""
 from __future__ import annotations
 
+import re
 from typing import Any
 
 from . import llm
@@ -48,12 +49,19 @@ ARTICLE_SCHEMA = {
 REVISION_SCHEMA = {
     "type": "object",
     "properties": {
-        "html": {"type": "string"},
+        "inserts": {"type": "array", "description": "trechos NOVOS em HTML, cada um inserido depois de um H2 existente",
+                    "items": {"type": "object", "properties": {
+                        "after_heading": {"type": "string", "description": "texto exato de um H2 do artigo"},
+                        "html": {"type": "string"}}, "required": ["after_heading", "html"]}},
+        "replacements": {"type": "array", "description": "frases a trocar (promessas proibidas, termos faltando)",
+                         "items": {"type": "object", "properties": {
+                             "old": {"type": "string", "description": "trecho EXATO como esta no HTML"},
+                             "new": {"type": "string"}}, "required": ["old", "new"]}},
         "seo_title": {"type": "string"},
         "meta_description": {"type": "string"},
         "changes": {"type": "string", "description": "o que mudou (em portugues)"},
     },
-    "required": ["html", "seo_title", "meta_description", "changes"],
+    "required": ["inserts", "replacements", "seo_title", "meta_description", "changes"],
 }
 
 
@@ -77,9 +85,10 @@ Prefira fontes do proprio pais ({blog.country}). Nao invente nada."""
             model=blog.model,
             max_tokens=6000,
             tools=[{"type": blog.get("web_search_tool", "web_search_20250305"),
-                    "name": "web_search", "max_uses": 6}],
+                    "name": "web_search", "max_uses": 4}],
             messages=[{"role": "user", "content": prompt}],
         )
+        llm.record(resp, blog.model, "pesquisa")
         return "\n".join(b.text for b in resp.content if getattr(b, "type", "") == "text")
     except Exception as e:  # noqa: BLE001 - busca e opcional
         print(f"  (pesquisa web indisponivel: {e})")
@@ -195,7 +204,8 @@ REGRAS DE CONFORMIDADE (obrigatórias)
 HTML permitido: h2, h3, p, ul, ol, li, strong, em, a, table, thead, tbody, tr, th, td, blockquote, div, span.
 Sem H1, sem <html>/<body>, sem estilos inline (exceto nos marcadores de CTA, que serão substituídos).
 """
-    return llm.structured(prompt, ARTICLE_SCHEMA, system=system, model=blog.model, max_tokens=48000)
+    model = blog.get("model_premium", blog.model) if item.get("premium") else blog.model
+    return llm.structured(prompt, ARTICLE_SCHEMA, system=system, model=model, max_tokens=32000, tag="escrita")
 
 
 def revise(blog: Blog, article: dict[str, Any], missing: list[str], banned: list[str],
@@ -205,8 +215,10 @@ def revise(blog: Blog, article: dict[str, Any], missing: list[str], banned: list
         length_rule = (f"\nO texto tem {words} palavras e precisa de NO MÍNIMO {min_words + 150}. "
                        "Expanda com seções novas e úteis (exemplos, passo a passo, comparações, "
                        "erros comuns, para quem é/não é), no mesmo padrão de H2-pergunta + resposta direta.\n")
-    prompt = f"""Revise este artigo (idioma: {blog.language_code}) sem mudar o idioma,
-o tom, os marcadores <!--CTA:...--> e <!--IMG:...--> e os links. Devolva o artigo COMPLETO.
+    prompt = f"""Melhore este artigo (idioma: {blog.language_code}) SEM reescrevê-lo inteiro (para economizar):
+- em "inserts", mande só parágrafos/seções NOVAS (HTML) e diga depois de qual H2 entram;
+- em "replacements", troque só frases específicas (copie o trecho antigo EXATO).
+Mantenha idioma, tom, marcadores <!--CTA:...--> e <!--IMG:...--> e links.
 {length_rule}
 
 Nota atual no NeuronWriter: {score}
@@ -222,4 +234,20 @@ Meta description atual: {article['meta_description']}
 HTML:
 {article['html']}
 """
-    return llm.structured(prompt, REVISION_SCHEMA, model=blog.model, max_tokens=48000)
+    rev = llm.structured(prompt, REVISION_SCHEMA, model=blog.model, max_tokens=12000, tag="revisao")
+    html_body = article["html"]
+    for r in rev.get("replacements", []):
+        if r.get("old") and r["old"] in html_body:
+            html_body = html_body.replace(r["old"], r["new"], 1)
+    for ins in rev.get("inserts", []):
+        heads = list(re.finditer(r"<h2[^>]*>(.*?)</h2>", html_body, flags=re.S))
+        target = next((m for m in heads if ins["after_heading"].strip().lower()
+                       in re.sub(r"<[^>]+>", "", m.group(1)).lower()), None)
+        if target:  # insere no fim da secao (antes do proximo H2)
+            nxt = html_body.find("<h2", target.end())
+            pos = nxt if nxt >= 0 else len(html_body)
+        else:       # sem H2 correspondente: antes da conclusao
+            pos = heads[-1].start() if heads else len(html_body)
+        html_body = html_body[:pos] + ins["html"] + html_body[pos:]
+    return {"html": html_body, "seo_title": rev["seo_title"], "meta_description": rev["meta_description"],
+            "changes": rev["changes"]}

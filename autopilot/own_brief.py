@@ -65,8 +65,9 @@ Responda com um resumo detalhado em texto (vou estruturar depois)."""
     try:
         resp = llm.client().messages.create(
             model=blog.model, max_tokens=6000,
-            tools=[{"type": blog.get("web_search_tool", "web_search_20250305"), "name": "web_search", "max_uses": 6}],
+            tools=[{"type": blog.get("web_search_tool", "web_search_20250305"), "name": "web_search", "max_uses": 4}],
             messages=[{"role": "user", "content": prompt}])
+        llm.record(resp, blog.model, "briefing")
         notes = "\n".join(b.text for b in resp.content if getattr(b, "type", "") == "text")
     except Exception as e:  # noqa: BLE001
         notes = f"(busca indisponivel: {e}) Use seu conhecimento do tema."

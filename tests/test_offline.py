@@ -248,3 +248,16 @@ def test_own_brief_coverage_and_budget(monkeypatch, tmp_path):
     assert ob.neuron_credits_left(75) == 73
     b = {"content_terms": [{"t": "prostata", "uses": "3"}, {"t": "kürbiskerne", "uses": "2"}], "entities": ["Phytosterole"], "h2_terms": []}
     assert ob.coverage_score(b, "Kürbiskerne und Prostata") == 66.7
+
+
+def test_patch_revision(monkeypatch):
+    from autopilot import llm as L
+    art = {"html": "<p>Moringa heilt alles.</p><h2>Wirkung</h2><p>a</p><h2>Fazit</h2><p>b</p>",
+           "seo_title": "t", "meta_description": "m"}
+    monkeypatch.setattr(L, "structured", lambda *a, **k: {
+        "inserts": [{"after_heading": "Wirkung", "html": "<p>NEU</p>"}, {"after_heading": "nicht da", "html": "<p>X</p>"}],
+        "replacements": [{"old": "heilt alles", "new": "ist ein Blattpulver"}],
+        "seo_title": "t2", "meta_description": "m2", "changes": "ok"})
+    out = writer.revise(BLOG, art, ["x"], ["heilt"], 50)
+    assert "heilt" not in out["html"] and out["html"].index("NEU") < out["html"].index("<h2>Fazit")
+    assert out["html"].index("<p>X</p>") < out["html"].index("<h2>Fazit") and out["seo_title"] == "t2"
