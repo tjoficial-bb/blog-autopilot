@@ -74,7 +74,9 @@ def impressum(blog: Blog, dados: dict[str, Any], publicar: bool = True) -> list[
         if not str(dados.get(k) or "").strip():
             raise ValueError(f"Falta o campo obrigatorio '{k}' para o Impressum")
     wp = WordPress(blog)
-    data = {"title": "Impressum", "slug": "impressum", "content": impressum_html(dados),
+    import re
+    conteudo = re.sub(r"\s*\n\s*", " ", impressum_html(dados)).replace("> <", "><")
+    data = {"title": "Impressum", "slug": "impressum", "content": conteudo,
             "status": "publish" if publicar else "draft", "comment_status": "closed", "ping_status": "closed"}
     atual = _page(wp, "impressum")
     r = wp.session.post(f"{wp.base}/pages/{atual['id']}" if atual else f"{wp.base}/pages", json=data, timeout=60)
