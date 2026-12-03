@@ -1,0 +1,33 @@
+name: Publicar painel (GitHub Pages)
+# Publica o painel num endereco fixo. Nao ha dados nem senhas na pagina:
+# ela so mostra informacoes depois que voce cola a sua chave do GitHub (guardada so no seu navegador).
+on:
+  push:
+    branches: [main]
+    paths: ["painel/**"]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: painel
+  cancel-in-progress: true
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: painel
+      - run: mkdir -p _site && cp painel/Painel-Blog-Autopilot.html _site/index.html && touch _site/.nojekyll
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v4
