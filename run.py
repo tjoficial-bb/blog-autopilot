@@ -13,6 +13,7 @@ Exemplos:
 """
 from __future__ import annotations
 
+import os
 import argparse
 import sys
 import traceback
@@ -121,12 +122,13 @@ def cmd_pedidos(blogs) -> None:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description="Blog Autopilot")
-    ap.add_argument("acao", choices=["check", "analisar", "pautas", "escrever", "diario", "pedidos", "atualizar", "nicho", "ofertas", "catalogo", "produto-pautas", "arrumar-wp"])
+    ap.add_argument("acao", choices=["check", "analisar", "pautas", "escrever", "diario", "pedidos", "atualizar", "nicho", "ofertas", "catalogo", "produto-pautas", "arrumar-wp", "rascunhos", "aprovar"])
     ap.add_argument("blog", nargs="?")
     ap.add_argument("--kw", help="palavra-chave especifica (pula a fila)")
     ap.add_argument("--n", type=int, default=30, help="quantas pautas gerar")
     ap.add_argument("--tema", help="tema amplo para pesquisa de nicho (ex.: diabetes)")
     ap.add_argument("--url", help="post especifico para atualizar")
+    ap.add_argument("--ids", help="ids dos rascunhos a aprovar, separados por virgula")
     ap.add_argument("--teste", action="store_true", help="nao envia ao WordPress")
     args = ap.parse_args()
 
@@ -140,6 +142,21 @@ def main() -> None:
         print(f"Digistore24: {len(offers)} ofertas salvas em data/ofertas/digistore24.json")
         for o in offers[:15]:
             print(f"  {o['product_id']}  {o['name']}  lang={o['language']}  comissao={o['commission']}")
+        return
+
+    if args.acao in ("rascunhos", "aprovar"):
+        from autopilot import aprovar
+        for key, b in blogs.items():
+            if (args.blog and key != args.blog) or "TODO" in str(b.get("wp_user")) or not os.getenv(b.get("wp_password_env") or "", ""):
+                continue
+            try:
+                if args.acao == "aprovar":
+                    ids = [int(x) for x in (args.ids or "").replace(" ", "").split(",") if x.isdigit()]
+                    print(f"[{key}] APROVADOS:", *aprovar.aprovar(b, ids), sep="\n  - ")
+                else:
+                    print(f"[{key}] {len(aprovar.listar(b))} rascunhos esperando aprovacao")
+            except Exception as e:  # noqa: BLE001
+                print(f"[{key}] ERRO rascunhos: {e}")
         return
 
     if args.acao == "arrumar-wp":

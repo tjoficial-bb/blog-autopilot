@@ -55,6 +55,23 @@ class WordPress:
         r.raise_for_status()
         return r.json()
 
+    def drafts(self) -> list[dict[str, Any]]:
+        r = self.session.get(f"{self.base}/posts", params={"status": "draft", "per_page": 100, "context": "edit",
+                             "_fields": "id,title,link,modified,meta,featured_media"}, timeout=60)
+        r.raise_for_status()
+        return r.json()
+
+    def update_post(self, post_id: int, data: dict[str, Any]) -> dict[str, Any]:
+        r = self.session.post(f"{self.base}/posts/{post_id}", json=data, timeout=120)
+        if r.status_code == 400 and "meta" in r.text and "meta" in data:
+            data = {k: v for k, v in data.items() if k != "meta"}
+            r = self.session.post(f"{self.base}/posts/{post_id}", json=data, timeout=120)
+        r.raise_for_status()
+        return r.json()
+
+    def trash(self, post_id: int) -> None:
+        self.session.delete(f"{self.base}/posts/{post_id}", timeout=60).raise_for_status()
+
     # ---------- escrita ----------
     def ensure_term(self, taxonomy: str, name: str) -> int:
         """Devolve o ID da categoria/tag; cria se nao existir."""

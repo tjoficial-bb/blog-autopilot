@@ -32,7 +32,7 @@ section{display:none}section.on{display:block}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:var(--co)}
 button.b,a.b{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--co);background:var(--co);color:#fff;font:600 15px Inter;cursor:pointer;text-decoration:none}
-button.g{background:transparent;color:var(--ink);border-color:var(--line)}
+.b.g{background:transparent;color:var(--ink);border-color:var(--line)}
 button.s{min-height:36px;padding:0 10px;font-size:14px}
 button:disabled{opacity:.5;cursor:wait}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #7aa0ff;outline-offset:2px}
@@ -66,6 +66,9 @@ h2{font-size:clamp(24px,3vw,32px);margin:8px 0 6px}
   <div id="alerts"></div>
   <h2>Sugestões para hoje</h2><p class="lead">O painel olha a fila, os produtos, as notas e os créditos e sugere o próximo passo. Um clique dispara o trabalho.</p>
   <div class="sug" id="sug"></div>
+  <h2 style="margin-top:28px">Rascunhos esperando sua aprovação</h2><p class="lead">Veja a prévia (precisa estar logado no WordPress) e aprove. Artigo novo é publicado; versão melhorada substitui o post antigo no mesmo endereço.</p>
+  <div class="scroll"><table class="stack"><thead><tr><th>Artigo</th><th>Blog</th><th>Tipo</th><th class="n">Nota</th><th></th></tr></thead><tbody id="dBody"></tbody></table></div>
+  <div id="manual"></div>
   <h2 style="margin-top:28px">Seus blogs</h2><div class="grid" id="blogs"></div>
   <h2 style="margin-top:28px">Créditos e custos do mês</h2><div class="grid" id="custos"></div>
 </section>
@@ -164,7 +167,7 @@ async function loadAll(){
   $("sub").textContent="Carregando dados do GitHub...";
   try{
     const ks=Object.keys(BLOGS);
-    const files=["queue","history","produtos","wp_setup","buscas_por_produto"];
+    const files=["queue","history","produtos","wp_setup","buscas_por_produto","rascunhos"];
     const res=await Promise.all(ks.flatMap(k=>files.map(f=>readJSON(`data/${k}/${f}.json`))));
     ks.forEach((k,i)=>{const o={};files.forEach((f,j)=>o[f]=res[i*files.length+j]);D.blogs[k]=o});
     D.custos=await readJSON("data/custos.json")||{};D.neuron=await readJSON("data/neuron_usage.json")||{};
@@ -186,7 +189,18 @@ const queue=k=>D.blogs[k]?.queue||[];const hist=k=>D.blogs[k]?.history||[];const
 const pname=(k,id)=>(prods(k).find(p=>p.id===id)||{}).name||id||"–";
 const lastRun=()=>D.runs[0];
 
-function renderAll(){renderBlogs();renderCustos();renderSug();renderProdSel();renderQueue();renderProds();renderHist();renderRuns();renderIdeias()}
+function renderDrafts(){
+  const rows=[];for(const[k,b]of Object.entries(BLOGS))for(const d of(D.blogs[k]?.rascunhos?.itens||[]))rows.push({k,b,d});
+  $("dBody").innerHTML=rows.map(({k,b,d})=>`<tr><td><b>${esc(d.titulo)}</b><div class="mut">${d.palavras?num(d.palavras)+" palavras":""}${d.do_sistema?"":" · feito à mão"}</div></td><td>${esc(b.nome)}</td><td>${d.substitui?'<span class="tag">versão melhorada</span>':'<span class="tag">novo</span>'}</td><td class="n">${d.nota!=null?`<span class="tag ${d.nota>=70?"ok":"warn"}">${num(d.nota)}</span>`:"–"}</td>
+  <td><div class="row"><a class="b g s" href="${esc(d.preview)}">Ver prévia</a><button class="b s" data-ap="${esc(d.id)}" data-bl="${k}">Aprovar</button></div></td></tr>`).join("")||'<tr><td colspan="5" class="mut">Nenhum rascunho esperando. A lista é atualizada a cada execução do sistema.</td></tr>';
+  const man=[];for(const[k,b]of Object.entries(BLOGS))for(const m of(D.blogs[k]?.wp_setup?.manual||[])){const id="bap_m_"+k+"_"+m.slice(0,40);man.push(`<label style="font-weight:400;display:flex;gap:10px;align-items:flex-start;margin:8px 0"><input type="checkbox" data-m="${esc(id)}" style="width:22px;min-height:22px;margin-top:2px" ${store.get(id)?"checked":""}><span><b>${esc(b.nome)}:</b> ${esc(m)}</span></label>`)}
+  $("manual").innerHTML=man.length?`<h2 style="margin-top:28px">Para você fazer no WordPress</h2><p class="lead">Coisas que o sistema não consegue mudar sozinho. Marque quando fizer.</p><div class="card">${man.join("")}</div>`:"";
+}
+$("dBody").addEventListener("click",e=>{const b=e.target.closest("[data-ap]");if(!b)return;
+  if(!b.dataset.ok){b.dataset.ok=1;b.textContent="Confirmar?";setTimeout(()=>{delete b.dataset.ok;b.textContent="Aprovar"},5000);return}
+  run(()=>acao("aprovar",b.dataset.bl,b.dataset.ap,"Aprovando. Em 1 a 2 minutos o post está no ar."))({currentTarget:b});b.closest("tr").style.opacity=.4});
+document.addEventListener("change",e=>{const id=e.target.dataset?.m;if(id){e.target.checked?store.set(id,"1"):store.del(id)}});
+function renderAll(){renderDrafts();renderBlogs();renderCustos();renderSug();renderProdSel();renderQueue();renderProds();renderHist();renderRuns();renderIdeias()}
 function renderBlogs(){
   const maxQ=Math.max(1,...Object.keys(BLOGS).map(k=>queue(k).length));
   $("blogs").innerHTML=Object.entries(BLOGS).map(([k,b])=>{const q=queue(k).length,h=hist(k).length,p=prods(k).length,ws=D.blogs[k]?.wp_setup;
