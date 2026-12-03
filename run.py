@@ -222,7 +222,7 @@ def cmd_pedidos(blogs, arquivo: str | None = None) -> None:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description="Blog Autopilot")
-    ap.add_argument("acao", choices=["check", "analisar", "pautas", "escrever", "diario", "pedidos", "atualizar", "nicho", "ofertas", "catalogo", "produto-pautas", "arrumar-wp", "rascunhos", "aprovar", "seo", "indexar", "capas", "config-site", "bing", "duplicados", "confianca", "links-internos", "minutos-registrar", "minutos-ok", "idioma", "concorrencia", "links", "trocar-link"])
+    ap.add_argument("acao", choices=["check", "analisar", "pautas", "escrever", "diario", "pedidos", "atualizar", "nicho", "ofertas", "catalogo", "produto-pautas", "arrumar-wp", "rascunhos", "aprovar", "seo", "indexar", "capas", "config-site", "bing", "duplicados", "confianca", "links-internos", "minutos-registrar", "minutos-ok", "idioma", "concorrencia", "links", "trocar-link", "volumes"])
     ap.add_argument("blog", nargs="?")
     ap.add_argument("--kw", help="palavra-chave especifica (pula a fila)")
     ap.add_argument("--n", type=int, default=30, help="quantas pautas gerar")
@@ -270,6 +270,18 @@ def main() -> None:
                     print(f"[{key}] {st.get('posts_publicados', '?')} posts no ar | plugin helper {st.get('helper_versao') or 'antigo/nao encontrado'}")
             except Exception as e:  # noqa: BLE001
                 print(f"[{key}] ERRO rascunhos: {e}")
+        return
+
+    if args.acao == "volumes":
+        # buscas/mes e CPC (quanto o anunciante paga por clique) de uma lista de palavras: "a; b; c"
+        from autopilot import dataforseo
+        b = blogs[args.blog]
+        kws = [k.strip() for k in (args.kw or "").split(";") if k.strip()]
+        rows = dataforseo._post("keywords_data/google_ads/search_volume/live", [{
+            "keywords": [dataforseo._limpa_kw(k) for k in kws][:1000],
+            "location_code": dataforseo.LOCATIONS.get(b.country.upper(), 2840), "language_code": b.language_code}])
+        for r in sorted(rows, key=lambda r: -(r.get("search_volume") or 0)):
+            print(f"VOL [{args.blog}] {r.get('keyword')} | {r.get('search_volume')} | cpc {r.get('cpc')} | {r.get('competition')}")
         return
 
     if args.acao in ("concorrencia", "links", "trocar-link"):
