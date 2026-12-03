@@ -10,7 +10,7 @@ on:
   workflow_dispatch:            # botao "Run workflow" para rodar na hora
     inputs:
       acao:
-        description: "diario | check | seo | indexar | aprovar (keyword = ids) | rascunhos | pautas | atualizar (keyword = URL) | nicho (keyword = tema) | produto-pautas | catalogo"
+        description: "diario | pedidos | check | seo | indexar | aprovar (keyword = ids) | rascunhos | pautas | atualizar (keyword = URL) | nicho (keyword = tema) | produto-pautas | catalogo"
         required: false
         default: diario
       blog:
@@ -105,7 +105,7 @@ jobs:
             python run.py nicho "${{ inputs.blog }}" --tema "${{ inputs.keyword }}"
           elif [ "${{ inputs.acao }}" = "pautas" ]; then
             python run.py pautas "${{ inputs.blog }}"
-          elif [ "${{ github.event_name }}" = "push" ]; then
+          elif [ "${{ github.event_name }}" = "push" ] || [ "${{ inputs.acao }}" = "pedidos" ]; then
             python run.py pedidos
           elif [ -n "${{ inputs.keyword }}" ]; then
             python run.py escrever "${{ inputs.blog }}" --kw "${{ inputs.keyword }}"
@@ -132,3 +132,12 @@ jobs:
           git add -A data pedidos
           git commit -m "Artigos $(date -u +%F)" || echo "nada novo"
           for i in 1 2 3 4 5; do git pull --rebase -X theirs && git push && break; sleep 7; done
+      - name: Continuar pedidos que sobraram
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ls pedidos/*.yaml >/dev/null 2>&1; then
+            echo "Ainda ha pedidos na fila: agendando a continuacao"
+            gh workflow run diario.yml -R ${{ github.repository }} -f acao=pedidos
+          fi

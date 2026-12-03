@@ -89,7 +89,12 @@ def cmd_pedidos(blogs) -> None:
     failed = False
     vistos = set()
     from autopilot.storage import read_json as _rj
+    import time as _t
+    inicio = _t.time()
     for f in sorted(pasta.glob("*.yaml")):
+        if _t.time() - inicio > 150 * 60:  # deixa o resto para a proxima execucao (o GitHub corta em 4h)
+            print("Tempo da execucao quase no fim: o resto dos pedidos continua na proxima")
+            break
         pedido = yaml.safe_load(f.read_text(encoding="utf-8")) or {}
         resultados = []
         for item in pedido.get("artigos", []):
