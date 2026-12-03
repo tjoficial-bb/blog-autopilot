@@ -189,6 +189,17 @@ def oportunidades(blog: Blog, out: dict, max_concorrentes: int = 5) -> None:
                             f"do topo cobrem, resposta direta no inicio e FAQ. Subir para o top 3 pode multiplicar os cliques."})
         if len(vistos) >= 10:
             break
+    # 1b) ainda longe (21-100) mas com buscas: o Google ja liga o post ao tema
+    for p in sorted([p for p in pal if p.get("posicao") and p["posicao"] > 20 and (p.get("volume") or 0) >= 100],
+                    key=lambda p: -(p.get("volume") or 0)):
+        if p["url"] in vistos:
+            continue
+        vistos.add(p["url"])
+        ops.append({"tipo": "longe", "keyword": p["keyword"], "url": p["url"], "posicao": p["posicao"], "volume": p.get("volume"),
+                    "acao": f"O Google ja associa o post a '{p['keyword']}' ({p['volume']} buscas/mes), mas na posicao {p['posicao']}. "
+                            "Uma reescrita completa focada nessa palavra, com o que o top 10 cobre, pode trazer o post para a 1a pagina."})
+        if len(vistos) >= 15:
+            break
     # 2) CTR baixo: aparece bem mas pouca gente clica -> titulo e descricao mais chamativos
     for p in pal:
         pos = round(p.get("posicao") or 99)
@@ -208,7 +219,7 @@ def oportunidades(blog: Blog, out: dict, max_concorrentes: int = 5) -> None:
     # concorrentes das melhores oportunidades
     if dataforseo.enabled():
         dom = urlparse(blog.url).netloc.replace("www.", "")
-        for op in [o for o in ops if o["tipo"] == "quase_topo"][:max_concorrentes]:
+        for op in [o for o in ops if o["tipo"] in ("quase_topo", "longe")][:max_concorrentes]:
             try:
                 op["concorrentes"] = concorrentes(blog, op["keyword"], dom)
             except Exception as e:  # noqa: BLE001

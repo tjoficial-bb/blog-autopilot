@@ -226,7 +226,7 @@ function renderGoogle(){
    <div class="card"><h3>CTR e posição média</h3><div class="big">${t.ctr}%</div><div class="mut">posição média ${t.posicao}</div></div>`:"")+
    `<div class="card"><h3>Palavras no Google</h3><div class="big">${num(pal.length)}</div><div class="mut">top 3: ${n(1,3)} · 4 a 10: ${n(4,10)} · 11 a 20: ${n(11,20)} · 21+: ${pal.filter(p=>p.posicao>20).length}</div></div>`;
   const se=o.serie||[];$("gSerieBox").style.display=se.length?"":"none";if(se.length)drawSerie(se);
-  const tipo={quase_topo:["Quase no topo","warn"],ctr_baixo:["Poucos cliques","bad"],sem_trafego:["Sem aparecer","bad"]};
+  const tipo={quase_topo:["Quase no topo","warn"],longe:["Pode subir","warn"],ctr_baixo:["Poucos cliques","bad"],sem_trafego:["Sem aparecer","bad"]};
   $("gOps").innerHTML=(o.oportunidades||[]).map((p,i)=>`<div class="card" style="margin-bottom:10px"><div class="row" style="justify-content:space-between"><div><span class="tag ${tipo[p.tipo][1]}">${tipo[p.tipo][0]}</span> <b>${esc(p.keyword||short(p.url))}</b>${p.posicao?` · posição ${esc(p.posicao)}`:""}${p.volume?` · ${num(p.volume)} buscas/mês`:""}${p.impressoes?` · ${num(p.impressoes)} impressões`:""}</div>
    <div class="row">${p.tipo==="sem_trafego"?`<button class="b s" data-gi="1">Pedir indexação</button>`:""}<button class="b s ${p.tipo==="sem_trafego"?"g":""}" data-gm="${i}">Melhorar este post</button></div></div>
    <div class="mut" style="margin-top:6px">${esc(p.acao)} <a href="${esc(p.url)}">${esc(short(p.url))}</a></div>
@@ -234,7 +234,8 @@ function renderGoogle(){
   $("gKw").innerHTML=pal.slice(0,150).map(p=>`<tr><td>${esc(p.keyword)}</td><td class="n"><span class="tag ${p.posicao<=3?"ok":p.posicao<=10?"":"warn"}">${esc(p.posicao??"–")}</span></td><td class="n">${num(p.volume)}</td><td class="n">${num(p.cliques)}</td><td class="n">${num(p.impressoes)}</td><td class="n">${p.ctr!=null?esc(p.ctr)+"%":"–"}</td><td><a href="${esc(p.url)}">${esc(short(p.url))}</a></td></tr>`).join("")||'<tr><td colspan="7" class="mut">Nenhuma palavra ainda.</td></tr>';
   const ix=o.indexacao||{},pl=o.plugins||[];const seoPl=pl.filter(p=>/index|seo|rank|yoast|sitemap|cache|speed|autopilot/i.test(p.nome));
   const insp=ix.inspecao||[];const okI=insp.filter(i=>i.veredito==="PASS").length;
-  $("gIdxBox").innerHTML=`<div class="card"><h3>Plugin Blog Autopilot Helper</h3><div class="big" style="font-size:24px">${o.helper_instalado?'<span class="tag ok">instalado</span>':'<span class="tag bad">não encontrado</span>'}</div><div class="mut">${o.helper_instalado?"IndexNow avisa Bing/ChatGPT a cada post publicado.":"Instale a versão 1.5 para avisar Bing/ChatGPT na hora e gravar título SEO."}</div></div>
+  const hp=pl.find(p=>/autopilot/i.test(p.nome));
+  $("gIdxBox").innerHTML=`<div class="card"><h3>Plugin Blog Autopilot Helper</h3><div class="big" style="font-size:24px">${o.helper_instalado?'<span class="tag ok">atualizado</span>':hp?`<span class="tag warn">versão ${esc(hp.versao)} antiga</span>`:'<span class="tag bad">não encontrado</span>'}</div><div class="mut">${o.helper_instalado?"IndexNow avisa Bing/ChatGPT a cada post publicado.":"Instale a versão 1.5 para avisar Bing/ChatGPT na hora e gravar título SEO."}</div></div>
    <div class="card"><h3>Plugins de SEO e indexação</h3>${seoPl.map(p=>`<div>${p.ativo?'<span class="tag ok">ativo</span>':'<span class="tag warn">desativado</span>'} ${esc(p.nome)} <span class="mut">${esc(p.versao||"")}</span></div>`).join("")||'<div class="mut">Nenhum encontrado.</div>'}</div>
    <div class="card"><h3>Google</h3>${ix.robots_bloqueia||ix.noindex_no_site?'<div class="alert">O site está bloqueando o Google (robots/noindex). Confira Configurações → Leitura.</div>':'<div class="mut">Site liberado para o Google.</div>'}
    ${(ix.sitemaps||[]).map(m=>`<div class="mut">Sitemap ${esc(short(m.url))}: lido em ${esc((m.lido||"–").slice(0,10))}${m.erros?`, ${m.erros} erros`:""}</div>`).join("")}
@@ -273,7 +274,7 @@ function renderSug(){
   if(left<=10)alerts.push(`<div class="alert" style="border-color:var(--warn)">Restam ${left} análises do NeuronWriter este mês. O sistema guarda as últimas para artigos de produto e usa a análise própria nos outros.</div>`);
   for(const[k,b]of Object.entries(BLOGS)){
     if(k==="brasmed_fr")continue;const q=queue(k),p=prods(k),h=hist(k);
-    const seo=D.blogs[k]?.seo;const op=(seo?.oportunidades||[]).find(o=>o.tipo==="quase_topo");
+    const seo=D.blogs[k]?.seo;const op=(seo?.oportunidades||[]).find(o=>o.tipo==="quase_topo"||o.tipo==="longe");
     if(!seo)S.push({t:`Ver o ranking do ${b.nome} no Google`,d:"Posições, palavras, concorrentes e o que fazer para subir.",bt:"Buscar dados",f:()=>acao("seo",k)});
     else if(op)S.push({t:`Subir "${op.keyword}" (posição ${op.posicao}) no ${b.nome}`,d:`${op.volume?num(op.volume)+" buscas/mês. ":""}Melhorar o post com o que os concorrentes do topo têm.`,bt:"Melhorar",f:()=>pedido(k+"-melhorar",[{blog:k,atualizar:op.url}])});
     if(!D.blogs[k]?.wp_setup)S.push({t:`Arrumar o WordPress do ${b.nome}`,d:"Cria categorias certas, fecha comentários e pings em todos os posts.",bt:"Arrumar",f:()=>acao("arrumar-wp",k)});
