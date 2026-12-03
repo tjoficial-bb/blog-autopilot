@@ -40,6 +40,7 @@ jobs:
       WP_PASS_FR: ${{ secrets.WP_PASS_FR || secrets.BRASMED_FR }}
       WP_PASS_EN: ${{ secrets.WP_PASS_EN || secrets.MYWEBSITEOFFICIAL_US }}
       WP_PASS_MX: ${{ secrets.WP_PASS_MX || secrets.BRASMED_MX }}
+      DIGISTORE24_API_KEY: ${{ secrets.DIGISTORE24_API_KEY }}
       DATAFORSEO_LOGIN: ${{ secrets.DATAFORSEO_LOGIN }}
       DATAFORSEO_PASSWORD: ${{ secrets.DATAFORSEO_PASSWORD }}
       COPYSCAPE_USER: ${{ secrets.COPYSCAPE_USER }}
@@ -69,6 +70,8 @@ jobs:
           elif [ "${{ inputs.acao }}" = "atualizar" ]; then
             if [ -n "${{ inputs.keyword }}" ]; then python run.py atualizar "${{ inputs.blog }}" --url "${{ inputs.keyword }}";
             else python run.py atualizar "${{ inputs.blog }}"; fi
+          elif [ "${{ inputs.acao }}" = "ofertas" ]; then
+            python run.py ofertas
           elif [ "${{ inputs.acao }}" = "nicho" ]; then
             python run.py nicho "${{ inputs.blog }}" --tema "${{ inputs.keyword }}"
           elif [ "${{ inputs.acao }}" = "pautas" ]; then

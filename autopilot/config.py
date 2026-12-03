@@ -26,9 +26,14 @@ class Product:
     selling_points: list[str] = field(default_factory=list)
     guarantee: str = ""
     offer: str = ""
+    network: str = ""
 
     def link(self, tracking_id: str) -> str:
-        """Hoplink com ID de rastreio por artigo (para saber qual artigo vendeu)."""
+        """Link de afiliado com ID de rastreio por artigo (para saber qual artigo vendeu)."""
+        if self.network == "digistore24" or "checkout-ds24.com/redir/" in self.hoplink:
+            # Digistore24: campaign key vai no fim do caminho
+            clean = "".join(ch for ch in tracking_id if ch.isalnum())[:30]
+            return f"{self.hoplink.rstrip('/')}/{clean}" if clean else self.hoplink
         if not tracking_id or not self.tracking_param:
             return self.hoplink
         sep = "&" if "?" in self.hoplink else "?"

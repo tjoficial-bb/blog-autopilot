@@ -225,3 +225,12 @@ def test_dataforseo_opportunities(monkeypatch):
     res = dataforseo.opportunities(["diabetes"], "MX", "es")
     assert [r["keyword"] for r in res] == ["medicamento para diabetes", "diabetes"]
     assert res[0]["difficulty"] == 12
+
+
+def test_digistore_links():
+    from autopilot import digistore
+    assert digistore.promolink(220831) == "https://www.checkout-ds24.com/redir/220831/mourabh"
+    p = Product("x", "X", digistore.promolink(220831), network="digistore24")
+    assert p.link("bras-prostata-was") == "https://www.checkout-ds24.com/redir/220831/mourabh/brasprostatawas"
+    n = digistore.normalize({"product_id": "5", "name": "Prost", "language": "de", "affiliate_commission": 50})
+    assert n["link"].endswith("/5/mourabh") and n["commission"] == 50

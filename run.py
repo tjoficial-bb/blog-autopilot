@@ -38,6 +38,15 @@ def cmd_check(blogs) -> None:
                 print(f"    {p.get('project')}  {p.get('name')}  {p.get('language')}  {p.get('engine')}")
         except Exception as e:  # noqa: BLE001
             print("✘ NeuronWriter:", e)
+    if env("DIGISTORE24_API_KEY", False):
+        try:
+            from autopilot import digistore
+            info = digistore.call("getUserInfo")
+            print(f"✔ Digistore24 OK (usuario: {(info or {}).get('user_name') or (info or {}).get('user_id') or '?'})")
+        except Exception as e:  # noqa: BLE001
+            print("✘ Digistore24:", e)
+    else:
+        print("- Digistore24 nao configurado")
     try:
         from autopilot import dataforseo
         if dataforseo.enabled():
@@ -111,7 +120,7 @@ def cmd_pedidos(blogs) -> None:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description="Blog Autopilot")
-    ap.add_argument("acao", choices=["check", "analisar", "pautas", "escrever", "diario", "pedidos", "atualizar", "nicho"])
+    ap.add_argument("acao", choices=["check", "analisar", "pautas", "escrever", "diario", "pedidos", "atualizar", "nicho", "ofertas"])
     ap.add_argument("blog", nargs="?")
     ap.add_argument("--kw", help="palavra-chave especifica (pula a fila)")
     ap.add_argument("--n", type=int, default=30, help="quantas pautas gerar")
@@ -123,6 +132,14 @@ def main() -> None:
     blogs = load_blogs()
     if args.acao == "check":
         return cmd_check(blogs)
+
+    if args.acao == "ofertas":
+        from autopilot import digistore
+        offers = digistore.sync_marketplace()
+        print(f"Digistore24: {len(offers)} ofertas salvas em data/ofertas/digistore24.json")
+        for o in offers[:15]:
+            print(f"  {o['product_id']}  {o['name']}  lang={o['language']}  comissao={o['commission']}")
+        return
 
     if args.acao == "pedidos":
         return cmd_pedidos(blogs)
