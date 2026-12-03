@@ -130,6 +130,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          if [ -f data/alerta.json ]; then echo "Parado por limite de gasto ou falta de credito: continua amanha"; exit 0; fi
           if ls pedidos/*.yaml >/dev/null 2>&1; then
             echo "Ainda ha pedidos na fila: agendando a continuacao"
             gh workflow run diario.yml -R ${{ github.repository }} -f acao=pedidos
