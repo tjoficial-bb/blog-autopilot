@@ -115,84 +115,103 @@ def cmd_pedidos(blogs, arquivo: str | None = None) -> None:
             break
         pedido = yaml.safe_load(f.read_text(encoding="utf-8")) or {}
         resultados = []
-        for item in pedido.get("artigos", []):
-            blog = blogs.get(item.get("blog"))
-            if item.get("acao"):
-                # comando do painel (seo, indexar, arrumar-wp, produto-pautas, diario, aprovar...) na mesma fila
-                import subprocess as _sp
-                cmd = [sys.executable, str(Path(__file__)), str(item["acao"])] + ([item["blog"]] if item.get("blog") else [])
-                if item["acao"] == "aprovar":
-                    cmd += ["--ids", str(item.get("keyword") or "")]
-                elif item["acao"] == "nicho":
-                    cmd += ["--tema", str(item.get("keyword") or "")]
-                rc = _sp.run(cmd).returncode
-                resultados.append({**item, "ok": rc == 0})
-                continue
-            # nao faz o mesmo pedido duas vezes (cliques repetidos no painel)
-            chave = (item.get("blog"), str(item.get("keyword") or "").lower().strip(), str(item.get("atualizar") or ""),
-                     str(item.get("analisar") or ""), str(item.get("nicho") or ""))
-            if chave in vistos and str(item.get("atualizar")).lower() not in ("proximo", "auto"):
-                resultados.append({**item, "pulado": "pedido repetido"})
-                continue
-            vistos.add(chave)
-            if blog and item.get("keyword") and not item.get("analisar") and not item.get("atualizar"):
-                ja = [h for h in _rj(blog.data_dir / "history.json", [])
-                      if str(h.get("keyword", "")).lower().strip() == chave[1] and not h.get("refreshed_post")]
-                if ja and not item.get("forcar"):
-                    resultados.append({**item, "pulado": f"ja existe artigo para essa palavra ({ja[-1].get('url')})"})
-                    print(f"[{blog.key}] pulado (ja escrito): {item['keyword']}")
-                    continue
-            if not blog:
-                resultados.append({**item, "erro": "blog desconhecido"})
-                continue
+        itens = list(pedido.get("artigos", []) or [])
+        parar = False
+        for idx, item in enumerate(itens):
+            if _t.time() - inicio > 150 * 60:
+                print("Tempo da execucao quase no fim: o resto dos pedidos continua na proxima")
+                parar = True
+                break
             try:
-                if item.get("nicho"):
-                    from autopilot.keywords import niche_research
-                    res = niche_research(blog, item["nicho"])
-                    resultados.append({**item, "ideias": res.get("ideias", [])[:40]})
+                blog = blogs.get(item.get("blog"))
+                if item.get("acao"):
+                    # comando do painel (seo, indexar, arrumar-wp, produto-pautas, diario, aprovar...) na mesma fila
+                    import subprocess as _sp
+                    cmd = [sys.executable, str(Path(__file__)), str(item["acao"])] + ([item["blog"]] if item.get("blog") else [])
+                    if item["acao"] == "aprovar":
+                        cmd += ["--ids", str(item.get("keyword") or "")]
+                    elif item["acao"] == "nicho":
+                        cmd += ["--tema", str(item.get("keyword") or "")]
+                    rc = _sp.run(cmd).returncode
+                    resultados.append({**item, "ok": rc == 0})
                     continue
-                pub = item.get("publicar")
-                publicar = None if pub in (None, "") else str(pub).lower() in ("sim", "true", "1", "yes")
-                if item.get("impressum"):
-                    from autopilot import legal
-                    feitos_l = legal.impressum(blog, item, publicar=publicar is not False)
-                    print(f"[{blog.key}] IMPRESSUM:", *feitos_l, sep="\n  - ")
-                    resultados.append({"blog": item.get("blog"), "impressum": "ok", "resultado": feitos_l})
+                # nao faz o mesmo pedido duas vezes (cliques repetidos no painel)
+                chave = (item.get("blog"), str(item.get("keyword") or "").lower().strip(), str(item.get("atualizar") or ""),
+                         str(item.get("analisar") or ""), str(item.get("nicho") or ""))
+                if chave in vistos and str(item.get("atualizar")).lower() not in ("proximo", "auto"):
+                    resultados.append({**item, "pulado": "pedido repetido"})
                     continue
-                if item.get("analisar"):
-                    from autopilot import analise
-                    a = analise.analisar(blog, item["analisar"], item.get("keyword") or "", item.get("posicao"))
-                    resultados.append({**item, "pontos": len(a["pontos"]), "resumo": a["resumo"][:300]})
-                    print(f"[{blog.key}] ANALISE OK -> {len(a['pontos'])} pontos")
+                vistos.add(chave)
+                if blog and item.get("keyword") and not item.get("analisar") and not item.get("atualizar"):
+                    ja = [h for h in _rj(blog.data_dir / "history.json", [])
+                          if str(h.get("keyword", "")).lower().strip() == chave[1] and not h.get("refreshed_post")]
+                    if ja and not item.get("forcar"):
+                        resultados.append({**item, "pulado": f"ja existe artigo para essa palavra ({ja[-1].get('url')})"})
+                        print(f"[{blog.key}] pulado (ja escrito): {item['keyword']}")
+                        continue
+                if not blog:
+                    resultados.append({**item, "erro": "blog desconhecido"})
                     continue
-                if item.get("atualizar"):
-                    from autopilot.refresh import refresh_one
-                    alvo = item["atualizar"]
-                    rep = refresh_one(blog, post_url=None if str(alvo).lower() in ("proximo", "auto") else alvo,
-                                      publicar=publicar)
-                else:
-                    rep = run_one(blog, keyword=item["keyword"], product_id=item.get("produto"), publicar=publicar)
-                resultados.append({**item, "url": rep.get("url"), "palavras": rep["words"],
-                                   "nota": rep["neuron_score"]})
-                print(f"[{blog.key}] OK -> {rep.get('url')}")
-            except Exception as e:  # noqa: BLE001
-                failed = True
-                from autopilot.llm import OrcamentoEsgotado
-                if isinstance(e, OrcamentoEsgotado):
-                    print(f"{e}. Pedidos continuam na fila.")
-                    from autopilot.storage import write_json as _wj
-                    _wj(ROOT / "data" / "alerta.json", {"tipo": "orcamento", "quando": __import__("datetime").datetime.now().isoformat(timespec="seconds"),
-                                                         "mensagem": str(e)})
-                    sys.exit(0)
-                if "credit balance is too low" in str(e):
-                    # sem saldo na API do Claude: para tudo e deixa os pedidos na fila para quando houver credito
-                    print("SEM CREDITO NA API DO CLAUDE: pedidos continuam na fila. Recarregue em console.anthropic.com > Billing.")
-                    from autopilot.storage import write_json as _wj
-                    _wj(ROOT / "data" / "alerta.json", {"tipo": "sem_credito", "quando": __import__("datetime").datetime.now().isoformat(timespec="seconds"),
-                                                         "mensagem": "A API do Claude ficou sem credito. Recarregue em console.anthropic.com > Billing; os pedidos esperam na fila."})
-                    sys.exit(1)
-                resultados.append({**item, "erro": traceback.format_exc()[-500:]})
-                print(f"[{item.get('blog')}] ERRO:\n{traceback.format_exc()}")
+                try:
+                    if item.get("nicho"):
+                        from autopilot.keywords import niche_research
+                        res = niche_research(blog, item["nicho"])
+                        resultados.append({**item, "ideias": res.get("ideias", [])[:40]})
+                        continue
+                    pub = item.get("publicar")
+                    publicar = None if pub in (None, "") else str(pub).lower() in ("sim", "true", "1", "yes")
+                    if item.get("impressum"):
+                        from autopilot import legal
+                        feitos_l = legal.impressum(blog, item, publicar=publicar is not False)
+                        print(f"[{blog.key}] IMPRESSUM:", *feitos_l, sep="\n  - ")
+                        resultados.append({"blog": item.get("blog"), "impressum": "ok", "resultado": feitos_l})
+                        continue
+                    if item.get("analisar"):
+                        from autopilot import analise
+                        a = analise.analisar(blog, item["analisar"], item.get("keyword") or "", item.get("posicao"))
+                        resultados.append({**item, "pontos": len(a["pontos"]), "resumo": a["resumo"][:300]})
+                        print(f"[{blog.key}] ANALISE OK -> {len(a['pontos'])} pontos")
+                        continue
+                    if item.get("atualizar"):
+                        from autopilot.refresh import refresh_one
+                        alvo = item["atualizar"]
+                        rep = refresh_one(blog, post_url=None if str(alvo).lower() in ("proximo", "auto") else alvo,
+                                          publicar=publicar)
+                    else:
+                        rep = run_one(blog, keyword=item["keyword"], product_id=item.get("produto"), publicar=publicar)
+                    resultados.append({**item, "url": rep.get("url"), "palavras": rep["words"],
+                                       "nota": rep["neuron_score"]})
+                    print(f"[{blog.key}] OK -> {rep.get('url')}")
+                except Exception as e:  # noqa: BLE001
+                    failed = True
+                    from autopilot.llm import OrcamentoEsgotado
+                    if isinstance(e, OrcamentoEsgotado):
+                        print(f"{e}. Pedidos continuam na fila.")
+                        from autopilot.storage import write_json as _wj
+                        _wj(ROOT / "data" / "alerta.json", {"tipo": "orcamento", "quando": __import__("datetime").datetime.now().isoformat(timespec="seconds"),
+                                                             "mensagem": str(e)})
+                        sys.exit(0)
+                    if "credit balance is too low" in str(e):
+                        # sem saldo na API do Claude: para tudo e deixa os pedidos na fila para quando houver credito
+                        print("SEM CREDITO NA API DO CLAUDE: pedidos continuam na fila. Recarregue em console.anthropic.com > Billing.")
+                        from autopilot.storage import write_json as _wj
+                        _wj(ROOT / "data" / "alerta.json", {"tipo": "sem_credito", "quando": __import__("datetime").datetime.now().isoformat(timespec="seconds"),
+                                                             "mensagem": "A API do Claude ficou sem credito. Recarregue em console.anthropic.com > Billing; os pedidos esperam na fila."})
+                        sys.exit(1)
+                    resultados.append({**item, "erro": traceback.format_exc()[-500:]})
+                    print(f"[{item.get('blog')}] ERRO:\n{traceback.format_exc()}")
+            finally:
+                if os.getenv("GITHUB_ACTIONS"):
+                    # salva o progresso a cada pedido: o que falta fica no arquivo, o que foi feito vai para feitos/
+                    resto = itens[idx:] if sys.exc_info()[0] is SystemExit else itens[idx + 1:]
+                    if resto:
+                        f.write_text(yaml.safe_dump({**pedido, "artigos": resto}, allow_unicode=True, sort_keys=False), encoding="utf-8")
+                    (feitos / f"{f.stem}-progresso.yaml").write_text(
+                        yaml.safe_dump({"resultados": resultados}, allow_unicode=True, sort_keys=False), encoding="utf-8")
+                    subprocess.run("git add -A data pedidos && git -c user.name=bap -c user.email=bap@x commit -qm 'progresso' ; "
+                                   "git pull -q --rebase -X theirs && git push -q", shell=True)
+        if parar:
+            break
         pedido["resultados"] = resultados
         (feitos / f.name).write_text(yaml.safe_dump(pedido, allow_unicode=True, sort_keys=False), encoding="utf-8")
         f.unlink()
