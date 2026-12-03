@@ -120,7 +120,7 @@ def cmd_pedidos(blogs) -> None:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description="Blog Autopilot")
-    ap.add_argument("acao", choices=["check", "analisar", "pautas", "escrever", "diario", "pedidos", "atualizar", "nicho", "ofertas", "catalogo"])
+    ap.add_argument("acao", choices=["check", "analisar", "pautas", "escrever", "diario", "pedidos", "atualizar", "nicho", "ofertas", "catalogo", "produto-pautas"])
     ap.add_argument("blog", nargs="?")
     ap.add_argument("--kw", help="palavra-chave especifica (pula a fila)")
     ap.add_argument("--n", type=int, default=30, help="quantas pautas gerar")
@@ -210,6 +210,10 @@ def main() -> None:
                 print(f"{i['volume']:>7}/mes  dif {i['difficulty']}  {i['keyword']}")
             else:
                 print(i)
+    elif args.acao == "produto-pautas":
+        from autopilot.keywords import product_keywords
+        for p in product_keywords(blog):
+            print(f"{str(p['volume'] or '-'):>7}/mes  dif {str(p['difficulty'] or '-'):>4}  {p['keyword']:45}  -> {p['product_id']}")
     elif args.acao == "atualizar":
         from autopilot.refresh import refresh_one
         rep = refresh_one(blog, post_url=args.url, dry_run=args.teste)

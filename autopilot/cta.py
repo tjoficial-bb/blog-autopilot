@@ -71,18 +71,29 @@ def _button(url: str, label: str, big: bool = False) -> str:
     )
 
 
+def _img(product: Product, url: str, size: int) -> str:
+    if not getattr(product, "image_url", ""):
+        return ""
+    return (f'<a href="{_e(url)}" target="_blank" rel="nofollow sponsored noopener">'
+            f'<img src="{_e(product.image_url)}" alt="{_e(product.name)}" loading="lazy" '
+            f'style="max-height:{size}px;max-width:100%;width:auto;height:auto;display:block;margin:0 auto 14px;"></a>')
+
+
 def render(placement: str, copy: dict[str, Any], product: Product, url: str, lang: str) -> str:
     L = LABELS.get(lang, LABELS["en"])
     c = copy.get(placement, {})
     if placement == "top":
         return (
             f'<div class="bap-cta bap-top" style="border:2px solid {ACCENT};background:{SOFT};'
-            f'border-radius:14px;padding:22px;margin:28px 0;">'
+            f'border-radius:14px;padding:22px;margin:28px 0;overflow:hidden;">'
+            + (f'<div style="float:right;width:130px;margin:0 0 8px 16px;">{_img(product, url, 130)}</div>'
+               if product.image_url else "") +
             f'<p style="margin:0 0 6px;font-size:12px;text-transform:uppercase;color:#9a3412;'
             f'letter-spacing:.06em;">{_e(L["ad"])} · {_e(product.name)}</p>'
             f'<p style="margin:0 0 8px;font-size:21px;font-weight:800;color:#1c1917;">{_e(c.get("headline"))}</p>'
             f'<p style="margin:0 0 16px;color:#44403c;">{_e(c.get("text"))}</p>'
-            f'{_button(url, c.get("button") or L["official"])}</div>'
+            f'{_button(url, c.get("button") or L["official"])}'
+            + (f'<div style="clear:both"></div>' if product.image_url else "") + '</div>'
         )
     if placement == "mid":
         return (
@@ -102,6 +113,7 @@ def render(placement: str, copy: dict[str, Any], product: Product, url: str, lan
         return (
             f'<div class="bap-cta bap-box" style="background:#fff;border:1px solid #e7e5e4;'
             f'box-shadow:0 10px 30px rgba(0,0,0,.08);border-radius:16px;padding:26px;margin:34px 0;">'
+            f'{_img(product, url, 200)}'
             f'<p style="margin:0 0 14px;font-size:22px;font-weight:800;color:#1c1917;">{_e(c.get("headline"))}</p>'
             f'<ul style="list-style:none;margin:0 0 20px;padding:0;color:#292524;">{bullets}</ul>'
             f'<div style="text-align:center;">{_button(url, c.get("button") or L["official"], big=True)}'
@@ -114,6 +126,8 @@ def render(placement: str, copy: dict[str, Any], product: Product, url: str, lan
         return (
             f'<div class="bap-cta bap-final" style="background:linear-gradient(135deg,#1c1917,#44403c);'
             f'color:#fff;border-radius:18px;padding:30px;margin:36px 0;text-align:center;">'
+            + (f'<div style="background:#fff7ed;border-radius:14px;padding:14px;display:inline-block;margin:0 auto 18px;">'
+               f'{_img(product, url, 170)}</div>' if product.image_url else "") +
             f'<p style="margin:0 0 10px;font-size:24px;font-weight:800;color:#fff;">{_e(c.get("headline"))}</p>'
             f'<p style="margin:0 0 14px;color:#e7e5e4;">{_e(c.get("text"))}</p>'
             f'<p style="margin:0 0 18px;color:#fdba74;font-weight:700;">⏳ {_e(c.get("urgency"))}</p>'

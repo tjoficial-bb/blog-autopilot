@@ -25,6 +25,8 @@ T = {
     "by": {"de": "von", "fr": "par", "en": "by", "es": "por"},
     "photo": {"de": "Foto", "fr": "Photo", "en": "Photo", "es": "Foto"},
     "tip": {"de": "Gut zu wissen", "fr": "Bon à savoir", "en": "Good to know", "es": "Dato clave"},
+    "label": {"de": "Ratgeber", "fr": "Guide", "en": "Guide", "es": "Guía"},
+    "review": {"de": "Im Test", "fr": "Avis", "en": "Review", "es": "Opinión"},
 }
 
 
@@ -100,7 +102,8 @@ def assemble(blog: Blog, article: dict[str, Any], product, tracking_id: str,
             + _article_schema(blog, article, cover_url))
 
 
-def add_images(blog: Blog, article: dict[str, Any], art_dir: Path, wp: WordPress | None) -> tuple[str, int | None, str | None]:
+def add_images(blog: Blog, article: dict[str, Any], art_dir: Path, wp: WordPress | None,
+               product=None) -> tuple[str, int | None, str | None]:
     """Cria capa + imagens do corpo. Devolve (html com <figure>, id da capa no WP, url da capa)."""
     slug, lang = article["slug"], blog.language_code
     html_body = article["html"]
@@ -114,8 +117,18 @@ def add_images(blog: Blog, article: dict[str, Any], art_dir: Path, wp: WordPress
 
     # capa
     cover_photo = images.pexels_search(article.get("cover_query_en") or article["slug"].replace("-", " "), 1)
+    packshot = None
+    if product is not None:
+        from . import product_media
+        try:
+            packshot = product_media.get_packshot(blog, product)
+            product.image_url = product_media.wp_image_url(blog, product, wp) or "" if wp else ""
+        except Exception as e:  # noqa: BLE001
+            log(blog.data_dir, f"Foto do produto indisponivel: {e}")
+    is_review = product is not None and product.name.split()[0].lower() in article["h1"].lower()
     cover_bytes = images.make_cover(article["h1"], blog.url,
-                                    images.download(cover_photo[0]["src"]["large2x"]) if cover_photo else None)
+                                    images.download(cover_photo[0]["src"]["large2x"]) if cover_photo else None,
+                                    packshot=packshot, label=tr("review" if is_review else "label", lang))
     cover_url, cover_id = save(cover_bytes, f"{slug}-cover.jpg", article["h1"], "")
 
     # corpo
@@ -233,7 +246,7 @@ def run_one(blog: Blog, keyword: str | None = None, dry_run: bool = False,
     art_dir.mkdir(exist_ok=True)
     wp = None if dry_run else WordPress(blog)
     try:
-        article["html"], cover_id, cover_url = add_images(blog, article, art_dir, wp)
+        article["html"], cover_id, cover_url = add_images(blog, article, art_dir, wp, product)
         log(d, "Imagens: capa + 3 imagens no corpo")
     except Exception as e:  # noqa: BLE001
         cover_id, cover_url = None, None

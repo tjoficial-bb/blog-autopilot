@@ -207,3 +207,89 @@ def niche_research(blog: Blog, theme: str) -> dict[str, Any]:
     safe = "".join(ch if ch.isalnum() else "-" for ch in theme.lower())[:40]
     write_json(blog.data_dir / f"nicho-{safe}.json", result)
     return result
+
+
+# ---------------- Buscas do Google -> produto ----------------
+MAP_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "pautas": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "keyword": {"type": "string"},
+                    "product_id": {"type": "string"},
+                    "volume": {"type": ["integer", "null"]},
+                    "difficulty": {"type": ["integer", "null"]},
+                    "intent": {"type": "string", "enum": ["informational", "commercial", "transactional",
+                                                          "comparison", "review"]},
+                    "article_type": {"type": "string"},
+                    "angle": {"type": "string", "description": "angulo do artigo (em portugues)"},
+                    "category": {"type": "string", "description": "categoria WP no idioma do blog"},
+                    "why": {"type": "string", "description": "por que essa busca leva ao produto (em portugues)"},
+                },
+                "required": ["keyword", "product_id", "volume", "difficulty", "intent", "article_type",
+                             "angle", "category", "why"],
+            },
+        }
+    },
+    "required": ["pautas"],
+}
+
+
+def product_keywords(blog: Blog, per_product: int = 3, add_to_queue: bool = True) -> list[dict[str, Any]]:
+    """Para cada produto do blog: buscas reais do Google com volume e pouca concorrencia que levam a ele."""
+    from . import dataforseo
+    products = blog.products
+    if not products:
+        return []
+    seeds_by_product = {p.id: [t for t in p.topics[:3]] for p in products}
+    all_seeds = list(dict.fromkeys(t for ts in seeds_by_product.values() for t in ts))
+    data: list[dict[str, Any]] = []
+    source = "autocomplete"
+    if dataforseo.enabled():
+        try:
+            for i in range(0, len(all_seeds), 20):
+                data += dataforseo.opportunities(all_seeds[i:i + 20], blog.country, blog.language_code, top=120)
+            source = "dataforseo"
+        except Exception as e:  # noqa: BLE001
+            log(blog.data_dir, f"DataForSEO falhou ({e}); usando autocomplete")
+            data = []
+    if not data:
+        for s in all_seeds[:25]:
+            data += [{"keyword": k, "volume": None, "difficulty": None} for k in autocomplete(s, blog.language_code, blog.country, expand=False)]
+    # remove duplicadas
+    seen, uniq = set(), []
+    for d in data:
+        if d["keyword"].lower() not in seen:
+            seen.add(d["keyword"].lower())
+            uniq.append(d)
+    history = read_json(blog.data_dir / "history.json", [])
+    queue = read_json(blog.data_dir / "queue.json", [])
+    taken = [h.get("keyword") for h in history] + [q.get("keyword") for q in queue]
+    prods = [{"id": p.id, "name": p.name, "topics": p.topics} for p in products]
+    prompt = f"""Blog {blog.url} (idioma {blog.language_code}, pais {blog.country}).
+Produtos de afiliado: {prods}
+
+Buscas reais do Google (fonte: {source}; volume mensal e dificuldade 0-100 quando houver):
+{uniq[:400]}
+
+Ja publicadas ou na fila (NAO repetir): {taken}
+
+Para CADA produto, escolha ate {per_product} buscas desta lista (use o texto exato da busca) que:
+- tenham ligacao natural com o produto (o leitor que busca isso tem o problema que o produto atende);
+- tenham volume bom e dificuldade baixa (priorize dificuldade <= 30);
+- tenham intencao de solucao/compra ou duvida que leve a uma recomendacao.
+Nao invente buscas fora da lista. Nao use a mesma busca para dois produtos.
+Inclua volume e dificuldade exatamente como vieram (ou null)."""
+    result = llm.structured(prompt, MAP_SCHEMA, model=blog.model, max_tokens=12000)
+    pautas = result["pautas"]
+    write_json(blog.data_dir / "buscas_por_produto.json", {"fonte": source, "criado": now(), "pautas": pautas})
+    if add_to_queue:
+        for p in pautas:
+            p.update({"secondary": [], "priority": 1, "added_at": now(), "origem": "buscas_por_produto"})
+        # pautas de produto entram na frente da fila
+        write_json(blog.data_dir / "queue.json", pautas + [q for q in queue if q.get("keyword") not in {x["keyword"] for x in pautas}])
+    log(blog.data_dir, f"Buscas por produto: {len(pautas)} pautas ({source})")
+    return pautas

@@ -27,6 +27,8 @@ class Product:
     guarantee: str = ""
     offer: str = ""
     network: str = ""
+    sales_page: str = ""
+    image_url: str = ""
 
     def link(self, tracking_id: str) -> str:
         """Link de afiliado com ID de rastreio por artigo (para saber qual artigo vendeu)."""

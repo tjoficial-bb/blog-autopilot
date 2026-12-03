@@ -10,7 +10,7 @@ on:
   workflow_dispatch:            # botao "Run workflow" para rodar na hora
     inputs:
       acao:
-        description: "diario | check | pautas | atualizar (keyword = URL) | nicho (keyword = tema)"
+        description: "diario | check | pautas | atualizar (keyword = URL) | nicho (keyword = tema) | produto-pautas | catalogo"
         required: false
         default: diario
       blog:
@@ -70,6 +70,8 @@ jobs:
           elif [ "${{ inputs.acao }}" = "atualizar" ]; then
             if [ -n "${{ inputs.keyword }}" ]; then python run.py atualizar "${{ inputs.blog }}" --url "${{ inputs.keyword }}";
             else python run.py atualizar "${{ inputs.blog }}"; fi
+          elif [ "${{ inputs.acao }}" = "produto-pautas" ]; then
+            python run.py produto-pautas "${{ inputs.blog }}"
           elif [ "${{ inputs.acao }}" = "catalogo" ]; then
             python run.py catalogo ${{ inputs.blog }}
           elif [ "${{ inputs.acao }}" = "ofertas" ]; then
