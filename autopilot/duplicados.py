@@ -38,6 +38,13 @@ def plano(blog: Blog) -> list[dict[str, Any]]:
     for h in read_json(blog.data_dir / "history.json", []):  # versao melhorada publicada como post novo
         if h.get("refreshed_post") and h.get("wp_id"):
             unir(h["wp_id"], h["refreshed_post"])
+    por_slug: dict[str, int] = {}
+    for i, p in posts.items():  # mesmo endereco com -2, -3... = mesmo tema
+        base = re.sub(r"-\d+$", "", p.get("slug") or "")
+        if base in por_slug:
+            unir(i, por_slug[base])
+        else:
+            por_slug[base] = i
     por_titulo: dict[str, int] = {}
     for i, p in posts.items():
         k = _norm(p["title"]["rendered"])
