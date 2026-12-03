@@ -56,13 +56,29 @@ def keyword_ideas(seeds: list[str], country: str, lang: str, limit: int = 300) -
     return out[:limit]
 
 
+def _limpa_kw(k: str) -> str:
+    """O Google Ads recusa ? ! , etc. e frases com mais de 10 palavras."""
+    import re as _re
+    return " ".join(_re.sub(r"[^\w\s\-]", " ", k, flags=_re.UNICODE).split()[:10])[:80]
+
+
 def search_volume(keywords: list[str], country: str, lang: str) -> dict[str, int]:
+    limpos = {}
+    for k in keywords[:1000]:
+        c = _limpa_kw(k)
+        if c:
+            limpos.setdefault(c.lower(), []).append(k)
     rows = _post("keywords_data/google_ads/search_volume/live", [{
-        "keywords": [k[:80] for k in keywords[:1000]],
+        "keywords": list(limpos)[:1000],
         "location_code": LOCATIONS.get(country.upper(), 2840),
         "language_code": lang,
     }])
-    return {r["keyword"]: r.get("search_volume") or 0 for r in rows if r.get("keyword")}
+    out = {}
+    for r in rows:
+        for orig in limpos.get(str(r.get("keyword", "")).lower(), [r.get("keyword")]):
+            if orig:
+                out[orig] = r.get("search_volume") or 0
+    return out
 
 
 def difficulty(keywords: list[str], country: str, lang: str) -> dict[str, int]:
