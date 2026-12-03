@@ -388,7 +388,7 @@ function renderSug(){
     if(sem.length)S.push({t:`${sem.length} produtos do ${b.nome} ainda sem artigo`,d:"Ex.: "+sem.slice(0,3).map(x=>x.name).join(", ")+". Gere pautas para eles.",bt:"Gerar pautas",f:()=>acao("produto-pautas",k)});
   }
   const rodando=D.runs.filter(r=>r.status!=="completed");
-  if(rodando.length)alerts.unshift(`<div class="alert" style="border-color:var(--co)"><b>${rodando.length} ${rodando.length>1?"tarefas":"tarefa"} na fila agora:</b> ${rodando.map(r=>esc(r.display_title||"Artigos diarios")).join(" · ")}. Elas rodam uma por vez. Não precisa clicar de novo.</div>`);
+  if(rodando.length)alerts.unshift(`<div class="alert" style="border-color:var(--co)"><b>${rodando.length} ${rodando.length>1?"tarefas":"tarefa"} na fila agora:</b> ${[...new Set(rodando.map(r=>r.display_title||"Artigos diarios"))].slice(0,4).map(esc).join(" · ")}. Elas rodam uma por vez e cada execução faz todos os pedidos que estiverem na fila. Não precisa clicar de novo.</div>`);
   $("alerts").innerHTML=alerts.join("");
   $("sug").innerHTML=S.slice(0,8).map((s,i)=>`<div class="card"><div><b>${esc(s.t)}</b><div class="mut">${esc(s.d)}</div></div><button class="b" data-s="${i}" data-key="${esc(s.key||"s:"+s.t)}">${esc(s.bt)}</button></div>`).join("")||'<p class="mut">Tudo em dia.</p>';
   $("sug").querySelectorAll("[data-s]").forEach(b=>b.addEventListener("click",run(()=>S[b.dataset.s].f())));markSent();
