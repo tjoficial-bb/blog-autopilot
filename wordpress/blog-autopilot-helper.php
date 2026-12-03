@@ -2,14 +2,14 @@
 /**
  * Plugin Name: Blog Autopilot Helper
  * Description: Blog Autopilot: campos SEO (Rank Math/Yoast/All in One SEO) pela API, barra de CTA no celular, robots.txt liberado para IAs, /llms.txt e aviso IndexNow (Bing/ChatGPT) ao publicar.
- * Version: 1.8
+ * Version: 1.9
  *
  * Instalacao: envie este arquivo para wp-content/mu-plugins/ (crie a pasta se nao existir).
  * Ou compacte em .zip e instale em Plugins > Adicionar novo > Enviar plugin.
  */
 
 if (!defined('ABSPATH')) exit;
-defined('BAP_VERSION') || define('BAP_VERSION', '1.8');
+defined('BAP_VERSION') || define('BAP_VERSION', '1.9');
 
 // 1) Expor os campos SEO na API REST (so para quem pode editar posts)
 add_action('init', function () {
@@ -187,24 +187,45 @@ add_action('wp_head', function () {
       .bap-summary{background:#f5f5f4;border-radius:12px;padding:6px 20px;margin:20px 0}
       .bap-cta a:hover{filter:brightness(1.08);transform:translateY(-1px)}
       .bap-sticky{display:none!important}
-      .bap-fx{position:fixed;z-index:9999;font:600 14px/1.3 system-ui,-apple-system,sans-serif;opacity:0;transform:translateY(20px);
-        transition:opacity .35s,transform .35s;pointer-events:none}
+      .bap-fx,.bap-fx *{box-sizing:border-box!important;margin:0!important;float:none!important;text-transform:none!important;letter-spacing:normal!important}
+      .bap-fx{position:fixed!important;z-index:99999!important;font:600 15px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif!important;
+        opacity:0;transform:translateY(24px);transition:opacity .35s,transform .35s;pointer-events:none;-webkit-font-smoothing:antialiased}
       .bap-fx.on{opacity:1;transform:none;pointer-events:auto}
-      .bap-fx a.bap-go{background:#e8590c;color:#fff!important;text-decoration:none;border-radius:999px;padding:10px 16px;white-space:nowrap;
-        box-shadow:0 4px 0 #b4440a}
+      .bap-fx a.bap-go{display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 0 auto!important;min-height:44px!important;
+        background:#e8590c!important;color:#fff!important;text-decoration:none!important;border:0!important;border-radius:999px!important;padding:0 18px!important;
+        font-weight:700!important;font-size:15px!important;line-height:1!important;font-family:inherit!important;white-space:nowrap!important;box-shadow:0 4px 0 #b4440a!important;width:auto!important}
       .bap-fx a.bap-go:hover{filter:brightness(1.07)}
-      .bap-fx .bap-x{background:none;border:0;color:inherit;opacity:.6;font-size:18px;cursor:pointer;padding:4px 6px;line-height:1}
-      .bap-bar{left:0;right:0;bottom:0;display:flex;gap:12px;align-items:center;justify-content:center;background:rgba(28,25,23,.96);color:#fff;
-        padding:10px 14px;box-shadow:0 -4px 18px rgba(0,0,0,.2)}
-      .bap-bar span{max-width:560px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-      .bap-pill{right:18px;bottom:18px;display:flex;gap:10px;align-items:center;background:#fff;color:#1c1917;border-radius:999px;
-        padding:6px 6px 6px 8px;box-shadow:0 10px 30px rgba(0,0,0,.18);border:1px solid #f1e7df;max-width:min(420px,calc(100vw - 36px))}
-      .bap-pill img{width:40px;height:40px;object-fit:contain;border-radius:50%;background:#fff7ed}
-      .bap-pill span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+      .bap-fx button.bap-x{all:unset;box-sizing:border-box!important;flex:0 0 36px!important;width:36px!important;height:36px!important;display:flex!important;
+        align-items:center!important;justify-content:center!important;border-radius:50%!important;font:400 22px/1 system-ui,sans-serif!important;
+        cursor:pointer!important;opacity:.6;color:inherit!important;background:transparent!important}
+      .bap-fx button.bap-x:hover{opacity:1;background:rgba(127,127,127,.15)!important}
+      .bap-fx img{flex:0 0 auto!important;width:42px!important;height:42px!important;max-width:none!important;object-fit:contain!important;border-radius:10px!important;background:#fff7ed!important;padding:3px!important}
+      .bap-fx .bap-t{flex:1 1 auto!important;min-width:0!important;overflow:hidden!important;display:-webkit-box!important;-webkit-line-clamp:2!important;
+        -webkit-box-orient:vertical!important;white-space:normal!important;word-break:break-word}
+      .bap-bar{left:0!important;right:0!important;bottom:0!important;width:100%!important;max-width:100vw!important;background:rgba(28,25,23,.97)!important;color:#fff!important;
+        box-shadow:0 -6px 22px rgba(0,0,0,.22)!important;padding:10px max(14px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))!important}
+      .bap-bar .bap-in{display:flex!important;align-items:center!important;gap:12px!important;max-width:820px!important;margin:0 auto!important}
+      .bap-pill{right:18px!important;bottom:18px!important;max-width:min(440px,calc(100vw - 24px))!important;background:#fff!important;color:#1c1917!important;
+        border-radius:999px!important;padding:6px 6px 6px 8px!important;box-shadow:0 10px 30px rgba(0,0,0,.18)!important;border:1px solid #f1e7df!important}
+      .bap-pill .bap-in{display:flex!important;gap:10px!important;align-items:center!important}
+      .bap-pill img{border-radius:50%!important;width:40px!important;height:40px!important}
+      .bap-pill .bap-t{-webkit-line-clamp:1!important}
       @keyframes bapPulse{0%,100%{box-shadow:0 4px 0 #b4440a,0 0 0 0 rgba(232,89,12,.45)}50%{box-shadow:0 4px 0 #b4440a,0 0 0 10px rgba(232,89,12,0)}}
       .bap-fx.on a.bap-go{animation:bapPulse 2.6s ease-in-out 3}
       @media(prefers-reduced-motion:reduce){.bap-fx{transition:none}.bap-fx.on a.bap-go{animation:none}}
-      @media(max-width:700px){.bap-bar span{font-size:13px}body.bap-has-bar{padding-bottom:64px}}
+      @media(max-width:700px){
+        .bap-fx{font-size:14px!important}
+        .bap-bar{padding-top:9px!important;padding-bottom:max(9px,env(safe-area-inset-bottom))!important}
+        .bap-bar .bap-in{gap:10px!important}
+        .bap-fx a.bap-go{padding:0 14px!important;font-size:14px!important}
+        .bap-pill{left:12px!important;right:12px!important;bottom:max(12px,env(safe-area-inset-bottom))!important;max-width:none!important;border-radius:18px!important}
+        .bap-pill .bap-t{-webkit-line-clamp:2!important}
+        body.bap-has-bar{padding-bottom:76px!important}}
+      @media(max-width:360px){.bap-fx img{display:none!important}.bap-fx a.bap-go{padding:0 12px!important}}
+      /* tabelas largas rolam de lado no celular, sem quebrar a pagina */
+      @media(max-width:700px){.entry-content table,article table{display:block!important;overflow-x:auto!important;-webkit-overflow-scrolling:touch;max-width:100%!important}
+        .entry-content img,article img{max-width:100%!important;height:auto!important}
+        .bap-cta div[style*="float:right"]{float:none!important;width:auto!important;margin:0 auto 12px!important;text-align:center}}
     </style>
     <?php
 });
@@ -224,8 +245,8 @@ add_action('wp_footer', function () {
       var img=document.querySelector('.bap-cta img'); var mobile=matchMedia('(max-width:700px)').matches;
       var modo=estilo==='ambos'?(mobile?'barra':'flutuante'):estilo;
       var el=document.createElement('div'); el.className='bap-fx '+(modo==='barra'?'bap-bar':'bap-pill');
-      el.innerHTML=(modo!=='barra'&&img?'<img alt="" src="'+img.src+'">':'')+'<span></span><a class="bap-go" target="_blank" rel="nofollow sponsored noopener"></a><button class="bap-x" aria-label="Schließen">×</button>';
-      el.querySelector('span').textContent=txt; var a=el.querySelector('a'); a.href=href; a.textContent=btn;
+      el.innerHTML='<div class="bap-in">'+(img?'<img alt="" src="'+img.src+'">':'')+'<span class="bap-t"></span><a class="bap-go" target="_blank" rel="nofollow sponsored noopener"></a><button type="button" class="bap-x" aria-label="Schließen">×</button></div>';
+      el.querySelector('.bap-t').textContent=txt; var a=el.querySelector('a'); a.href=href; a.textContent=btn;
       el.querySelector('.bap-x').onclick=function(){el.remove();document.body.classList.remove('bap-has-bar');try{sessionStorage.setItem('bapFxOff','1')}catch(e){}};
       document.body.appendChild(el); if(modo==='barra')document.body.classList.add('bap-has-bar');
       var vis=new Set(), rolou=false;
