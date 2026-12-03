@@ -7,6 +7,7 @@ DataForSEO ~US$ 0,03 por blog (posicoes) + ~US$ 0,002 por palavra analisada (con
 from __future__ import annotations
 
 import os
+import re
 from datetime import date, datetime, timedelta
 from typing import Any
 from urllib.parse import urlparse
@@ -138,9 +139,13 @@ def concorrentes(blog: Blog, keyword: str, meu_dominio: str) -> list[dict]:
     for it in (rows[0].get("items") or []) if rows else []:
         if it.get("type") != "organic":
             continue
-        dom = (it.get("domain") or "").replace("www.", "")
+        dom, url = (it.get("domain") or "").replace("www.", ""), it.get("url")
+        if dom.startswith("google."):  # Google agora devolve links /goto: pega o site real pelo breadcrumb
+            m = re.match(r"https?://([^/\s›]+)", it.get("breadcrumb") or "")
+            dom = (m.group(1) if m else it.get("website_name") or dom).replace("www.", "")
+            url = "https://" + dom if m else url
         out.append({"posicao": it.get("rank_group"), "dominio": dom, "titulo": it.get("title"),
-                    "url": it.get("url"), "meu": meu_dominio in dom})
+                    "url": url, "meu": meu_dominio in dom})
     return out[:10]
 
 
