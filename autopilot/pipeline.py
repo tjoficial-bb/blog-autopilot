@@ -9,7 +9,7 @@ from datetime import date
 from pathlib import Path
 from typing import Any
 
-from . import compliance, cta, design, images, keywords, writer
+from . import compliance, cta, design, images, keywords, llm, writer
 from .config import Blog
 from .neuron import Neuron, brief_from_query, missing_terms
 from .site_profile import load_profile
@@ -179,6 +179,33 @@ def preferencias(blog: Blog) -> dict[str, Any]:
     return read_json(blog.data_dir / "preferencias.json", {})
 
 
+INTENCAO_SCHEMA = {"type": "object", "properties": {"duplicado_de": {"type": ["integer", "null"]}},
+                   "required": ["duplicado_de"], "additionalProperties": False}
+
+
+def mesma_intencao(blog: Blog, keyword: str) -> str | None:
+    """Evita dois posts para a mesma busca (ex.: 'prostatavergroesserung' e 'vergroesserte prostata')."""
+    if not keyword:
+        return None
+    try:
+        posts = [{"url": x.get("url"), "titulo": x.get("h1"), "kw": x.get("keyword")}
+                 for x in read_json(blog.data_dir / "history.json", []) if not x.get("refreshed_post") and x.get("url")]
+        posts += [{"url": p.get("url"), "titulo": p.get("title"), "kw": ""} for p in load_profile(blog).get("posts", [])]
+        if not posts:
+            return None
+        lista = "\n".join(f"{i}. {p['titulo']} ({p['kw']})" for i, p in enumerate(posts[:150]))
+        r = llm.structured(
+            f"Palavra-chave nova: \"{keyword}\" (idioma {blog.language_code}).\nArtigos que ja existem no blog:\n{lista}\n\n"
+            "Algum desses artigos ja atende EXATAMENTE a mesma intencao de busca (o Google mostraria o mesmo resultado "
+            "para as duas buscas, ex.: sinonimos, singular/plural, palavra composta)? Responda o numero ou null. "
+            "Temas relacionados mas com intencao diferente (ex.: sintomas x tratamento especifico) NAO contam.",
+            INTENCAO_SCHEMA, max_tokens=200, tag="canibalizacao")
+        i = r.get("duplicado_de")
+        return posts[i]["url"] if isinstance(i, int) and 0 <= i < len(posts) else None
+    except Exception:  # noqa: BLE001
+        return None
+
+
 def run_one(blog: Blog, keyword: str | None = None, dry_run: bool = False,
             product_id: str | None = None, existing: dict[str, Any] | None = None,
             publicar: bool | None = None, instrucoes: str | None = None) -> dict[str, Any]:
@@ -200,6 +227,18 @@ def run_one(blog: Blog, keyword: str | None = None, dry_run: bool = False,
                                item["keyword"] + " " + item.get("angle", ""))
     log(d, f"Produto: {product.name if product else 'nenhum'}")
 
+    if keyword and not existing and not dry_run:
+        ja = [h for h in read_json(d / "history.json", [])
+              if str(h.get("keyword", "")).strip().lower() == keyword.strip().lower() and not h.get("refreshed_post")]
+        if ja:
+            raise RuntimeError(f"Ja existe artigo para '{keyword}' ({ja[-1].get('url')}): nao escrevo de novo")
+    if not existing and not dry_run:
+        canibal = mesma_intencao(blog, item["keyword"])
+        if canibal:
+            keywords.pop_item(blog, item["keyword"])
+            log(d, f"Pulado: '{item['keyword']}' tem a mesma intencao de busca de {canibal}")
+            raise RuntimeError(f"'{item['keyword']}' tem a mesma intencao de busca do post {canibal}: "
+                               "melhore aquele em vez de criar outro (evita canibalizacao no Google)")
     # 2. NeuronWriter (se falhar, ex. limite mensal, segue so com o Claude)
     brief, query_id, nw = None, None, None
     from . import own_brief
@@ -236,11 +275,7 @@ def run_one(blog: Blog, keyword: str | None = None, dry_run: bool = False,
 
     if instrucoes:
         item["instrucoes_extra"] = instrucoes
-    if keyword and not existing and not dry_run:
-        ja = [h for h in read_json(d / "history.json", [])
-              if str(h.get("keyword", "")).strip().lower() == keyword.strip().lower() and not h.get("refreshed_post")]
-        if ja:
-            raise RuntimeError(f"Ja existe artigo para '{keyword}' ({ja[-1].get('url')}): nao escrevo de novo")
+
     # 3. Pesquisa + escrita
     notes = writer.research(blog, item, product)
     history = read_json(d / "history.json", [])
