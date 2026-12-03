@@ -220,7 +220,7 @@ def cmd_pedidos(blogs, arquivo: str | None = None) -> None:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description="Blog Autopilot")
-    ap.add_argument("acao", choices=["check", "analisar", "pautas", "escrever", "diario", "pedidos", "atualizar", "nicho", "ofertas", "catalogo", "produto-pautas", "arrumar-wp", "rascunhos", "aprovar", "seo", "indexar", "capas", "config-site", "bing", "duplicados", "confianca", "links-internos", "minutos-registrar", "minutos-ok"])
+    ap.add_argument("acao", choices=["check", "analisar", "pautas", "escrever", "diario", "pedidos", "atualizar", "nicho", "ofertas", "catalogo", "produto-pautas", "arrumar-wp", "rascunhos", "aprovar", "seo", "indexar", "capas", "config-site", "bing", "duplicados", "confianca", "links-internos", "minutos-registrar", "minutos-ok", "idioma"])
     ap.add_argument("blog", nargs="?")
     ap.add_argument("--kw", help="palavra-chave especifica (pula a fila)")
     ap.add_argument("--n", type=int, default=30, help="quantas pautas gerar")
@@ -268,6 +268,19 @@ def main() -> None:
                     print(f"[{key}] {st.get('posts_publicados', '?')} posts no ar | plugin helper {st.get('helper_versao') or 'antigo/nao encontrado'}")
             except Exception as e:  # noqa: BLE001
                 print(f"[{key}] ERRO rascunhos: {e}")
+        return
+
+    if args.acao == "idioma":
+        from autopilot.wordpress import WordPress
+        formatos = {"de": "j. F Y", "es": "j \\d\\e F \\d\\e Y", "fr": "j F Y", "en": "F j, Y"}
+        for key, b in blogs.items():
+            if (args.blog and key != args.blog) or not os.getenv(b.get("wp_password_env") or "", ""):
+                continue
+            wp = WordPress(b)
+            fmt = formatos.get(b.language_code, "F j, Y")
+            r = wp.session.post(f"{wp.base}/settings", json={"date_format": fmt}, timeout=60)
+            print(f"[{key}] formato de data: {fmt} ->", "OK" if r.ok else r.text[:150])
+            wp.session.post(f"{b.url}/wp-json/autopilot/v1/purge", timeout=60)
         return
 
     if args.acao == "minutos-registrar":

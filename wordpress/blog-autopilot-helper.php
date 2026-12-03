@@ -2,14 +2,14 @@
 /**
  * Plugin Name: Blog Autopilot Helper
  * Description: Blog Autopilot: campos SEO (Rank Math/Yoast/All in One SEO) pela API, barra de CTA no celular, robots.txt liberado para IAs, /llms.txt e aviso IndexNow (Bing/ChatGPT) ao publicar.
- * Version: 1.10
+ * Version: 1.11
  *
  * Instalacao: envie este arquivo para wp-content/mu-plugins/ (crie a pasta se nao existir).
  * Ou compacte em .zip e instale em Plugins > Adicionar novo > Enviar plugin.
  */
 
 if (!defined('ABSPATH')) exit;
-defined('BAP_VERSION') || define('BAP_VERSION', '1.10');
+defined('BAP_VERSION') || define('BAP_VERSION', '1.11');
 
 // 1) Expor os campos SEO na API REST (so para quem pode editar posts)
 add_action('init', function () {
@@ -236,16 +236,17 @@ add_action('wp_footer', function () {
     ?>
     <script>
     (function(){
-      var estilo=<?php echo wp_json_encode($estilo); ?>;
+      var estilo=<?php echo wp_json_encode($estilo); ?>, L=<?php echo wp_json_encode(strtolower(substr(get_bloginfo('language'),0,2))); ?>;
+      var TX={de:['Ansehen','Schließen'],es:['Ver oferta','Cerrar'],fr:['Voir l’offre','Fermer'],en:['View offer','Close']}[L]||['View offer','Close'];
       var st=document.querySelector('.bap-sticky'), cta=document.querySelector('.bap-cta a[rel*="sponsored"], a[rel*="sponsored"]');
       if(!st&&!cta)return;
       try{if(sessionStorage.getItem('bapFxOff'))return}catch(e){}
       var href=(st&&st.querySelector('a')||cta).href, txt=st?st.querySelector('span').textContent:document.title.split(/[:|–-]/)[0];
-      var btn=st?st.querySelector('a').textContent:'Ansehen';
+      var btn=st?st.querySelector('a').textContent:TX[0];
       var img=document.querySelector('.bap-cta img'); var mobile=matchMedia('(max-width:700px)').matches;
       var modo=estilo==='ambos'?(mobile?'barra':'flutuante'):estilo;
       var el=document.createElement('div'); el.className='bap-fx '+(modo==='barra'?'bap-bar':'bap-pill');
-      el.innerHTML='<div class="bap-in">'+(img?'<img alt="" src="'+img.src+'">':'')+'<span class="bap-t"></span><a class="bap-go" target="_blank" rel="nofollow sponsored noopener"></a><button type="button" class="bap-x" aria-label="Schließen">×</button></div>';
+      el.innerHTML='<div class="bap-in">'+(img?'<img alt="" src="'+img.src+'">':'')+'<span class="bap-t"></span><a class="bap-go" target="_blank" rel="nofollow sponsored noopener"></a><button type="button" class="bap-x" aria-label="'+TX[1]+'">×</button></div>';
       el.querySelector('.bap-t').textContent=txt; var a=el.querySelector('a'); a.href=href; a.textContent=btn;
       el.querySelector('.bap-x').onclick=function(){el.remove();document.body.classList.remove('bap-has-bar');try{sessionStorage.setItem('bapFxOff','1')}catch(e){}};
       document.body.appendChild(el); if(modo==='barra')document.body.classList.add('bap-has-bar');
@@ -359,3 +360,76 @@ add_action('rest_api_init', function () {
     ));
 });
 add_action('update_option_bap_cta_estilo', 'bap_limpar_cache');
+
+
+// 10) Textos do tema no idioma do site (o tema so vem em ingles): "View Post" -> "Weiterlesen" etc.
+function bap_traducoes() {
+    static $t = null;
+    if ($t !== null) return $t;
+    $de = array('Search for:' => 'Suchen nach:', 'Search' => 'Suchen', 'Browsing Category' => 'Kategorie', 'Browsing Tag' => 'Schlagwort',
+        'View Post' => 'Weiterlesen', 'Read More' => 'Weiterlesen', 'Read more' => 'Weiterlesen', 'Continue Reading' => 'Weiterlesen',
+        'Next' => 'Weiter', 'Previous' => 'Zurück', 'Next Post' => 'Nächster Beitrag', 'Previous Post' => 'Vorheriger Beitrag',
+        'Related Tags' => 'Schlagwörter', 'Tags' => 'Schlagwörter', 'You May Also Like' => 'Das könnte Sie auch interessieren',
+        'You may also like' => 'Das könnte Sie auch interessieren', 'Related Posts' => 'Ähnliche Beiträge', 'Search Results' => 'Suchergebnisse',
+        'Enter your search topic' => 'Wonach suchen Sie?', 'Page not found' => 'Seite nicht gefunden', 'Nothing Found' => 'Nichts gefunden',
+        'Back to Home' => 'Zur Startseite', 'Back to homepage' => 'Zur Startseite', 'Categories' => 'Kategorien', 'Recent Posts' => 'Aktuelle Beiträge',
+        'Older Posts' => 'Ältere Beiträge', 'Newer Posts' => 'Neuere Beiträge', 'Load More' => 'Mehr laden', 'Menu' => 'Menü', 'Close' => 'Schließen',
+        'Share' => 'Teilen', 'Comments' => 'Kommentare', 'Leave a comment' => 'Kommentar schreiben', 'Trending' => 'Beliebt', 'Latest' => 'Neueste',
+        'Popular' => 'Beliebt', 'Subscribe' => 'Abonnieren', 'Follow' => 'Folgen', 'min read' => 'Min. Lesezeit', 'Posted in' => 'Veröffentlicht in',
+        'Sorry, but nothing matched your search terms. Please try again with some different keywords.' => 'Leider wurde nichts gefunden. Bitte versuchen Sie es mit anderen Suchbegriffen.',
+        'It looks like nothing was found at this location. Maybe try a search?' => 'Hier wurde leider nichts gefunden. Vielleicht hilft die Suche?',
+        '%s posts' => '%s Beiträge', '%s post' => '%s Beitrag', '%d posts' => '%d Beiträge', '%d post' => '%d Beitrag');
+    $es = array('Search for:' => 'Buscar:', 'Search' => 'Buscar', 'Browsing Category' => 'Categoría', 'Browsing Tag' => 'Etiqueta',
+        'View Post' => 'Leer más', 'Read More' => 'Leer más', 'Read more' => 'Leer más', 'Continue Reading' => 'Seguir leyendo',
+        'Next' => 'Siguiente', 'Previous' => 'Anterior', 'Next Post' => 'Siguiente artículo', 'Previous Post' => 'Artículo anterior',
+        'Related Tags' => 'Etiquetas', 'Tags' => 'Etiquetas', 'You May Also Like' => 'También te puede interesar', 'You may also like' => 'También te puede interesar',
+        'Related Posts' => 'Artículos relacionados', 'Search Results' => 'Resultados de búsqueda', 'Enter your search topic' => '¿Qué estás buscando?',
+        'Page not found' => 'Página no encontrada', 'Nothing Found' => 'No se encontró nada', 'Back to Home' => 'Volver al inicio', 'Back to homepage' => 'Volver al inicio',
+        'Categories' => 'Categorías', 'Recent Posts' => 'Artículos recientes', 'Older Posts' => 'Artículos anteriores', 'Newer Posts' => 'Artículos más recientes',
+        'Load More' => 'Cargar más', 'Menu' => 'Menú', 'Close' => 'Cerrar', 'Share' => 'Compartir', 'Comments' => 'Comentarios', 'Leave a comment' => 'Deja un comentario',
+        'Trending' => 'Tendencias', 'Latest' => 'Lo más nuevo', 'Popular' => 'Populares', 'Subscribe' => 'Suscribirse', 'Follow' => 'Seguir', 'min read' => 'min de lectura',
+        'Posted in' => 'Publicado en',
+        'Sorry, but nothing matched your search terms. Please try again with some different keywords.' => 'No encontramos resultados. Intenta con otras palabras.',
+        'It looks like nothing was found at this location. Maybe try a search?' => 'No encontramos esta página. ¿Quieres buscar?',
+        '%s posts' => '%s artículos', '%s post' => '%s artículo', '%d posts' => '%d artículos', '%d post' => '%d artículo');
+    $fr = array('Search for:' => 'Rechercher :', 'Search' => 'Rechercher', 'Browsing Category' => 'Catégorie', 'Browsing Tag' => 'Mot-clé',
+        'View Post' => 'Lire la suite', 'Read More' => 'Lire la suite', 'Read more' => 'Lire la suite', 'Continue Reading' => 'Lire la suite',
+        'Next' => 'Suivant', 'Previous' => 'Précédent', 'Next Post' => 'Article suivant', 'Previous Post' => 'Article précédent',
+        'Related Tags' => 'Mots-clés', 'Tags' => 'Mots-clés', 'You May Also Like' => 'Vous aimerez aussi', 'You may also like' => 'Vous aimerez aussi',
+        'Related Posts' => 'Articles similaires', 'Search Results' => 'Résultats de recherche', 'Enter your search topic' => 'Que recherchez-vous ?',
+        'Page not found' => 'Page introuvable', 'Nothing Found' => 'Aucun résultat', 'Back to Home' => 'Retour à l’accueil', 'Back to homepage' => 'Retour à l’accueil',
+        'Categories' => 'Catégories', 'Recent Posts' => 'Articles récents', 'Older Posts' => 'Articles plus anciens', 'Newer Posts' => 'Articles plus récents',
+        'Load More' => 'Voir plus', 'Menu' => 'Menu', 'Close' => 'Fermer', 'Share' => 'Partager', 'Comments' => 'Commentaires', 'Leave a comment' => 'Laisser un commentaire',
+        'Trending' => 'Tendances', 'Latest' => 'Récents', 'Popular' => 'Populaires', 'Subscribe' => 'S’abonner', 'Follow' => 'Suivre', 'min read' => 'min de lecture',
+        'Posted in' => 'Publié dans',
+        '%s posts' => '%s articles', '%s post' => '%s article', '%d posts' => '%d articles', '%d post' => '%d article');
+    $lang = strtolower(substr(get_bloginfo('language') ?: get_locale(), 0, 2));
+    $t = $lang === 'de' ? $de : ($lang === 'es' ? $es : ($lang === 'fr' ? $fr : array()));
+    return $t;
+}
+if (!is_admin()) {
+    add_filter('gettext', function ($tr, $text) { $m = bap_traducoes(); return ($tr === $text && isset($m[$text])) ? $m[$text] : $tr; }, 20, 2);
+    add_filter('gettext_with_context', function ($tr, $text) { $m = bap_traducoes(); return ($tr === $text && isset($m[$text])) ? $m[$text] : $tr; }, 20, 2);
+    add_filter('ngettext', function ($tr, $single, $plural, $n) { $m = bap_traducoes(); $k = $n == 1 ? $single : $plural;
+        return ($tr === $k && isset($m[$k])) ? $m[$k] : $tr; }, 20, 4);
+}
+// reserva: textos que o tema escreve direto no HTML (sem passar pela traducao)
+add_action('wp_footer', function () {
+    $m = bap_traducoes();
+    if (!$m) return;
+    $simples = array();
+    foreach ($m as $en => $loc) if (strpos($en, '%') === false) $simples[$en] = $loc;
+    $plural = isset($m['%s posts']) ? array($m['%s post'], $m['%s posts']) : null;
+    ?>
+    <script>
+    (function(){var M=<?php echo wp_json_encode($simples); ?>,P=<?php echo wp_json_encode($plural); ?>;
+      function tr(root){var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),n,list=[];while(n=w.nextNode())list.push(n);
+        list.forEach(function(n){if(n.parentElement&&n.parentElement.closest('.entry-content,script,style,textarea'))return;var s=n.nodeValue,t=s.trim();if(!t)return;
+          if(M[t]){n.nodeValue=s.replace(t,M[t]);return}
+          var m=t.match(/^(\d+)\s+posts?$/i);if(m&&P){n.nodeValue=s.replace(t,m[1]+' '+(m[1]==='1'?P[0]:P[1]).replace(/%s\s*/,''));}});
+        root.querySelectorAll('[placeholder],[aria-label],input[type=submit][value]').forEach(function(e){['placeholder','aria-label','value'].forEach(function(a){var v=e.getAttribute(a);if(v&&M[v.trim()])e.setAttribute(a,M[v.trim()])})});}
+      tr(document.body);
+    })();
+    </script>
+    <?php
+}, 5);
