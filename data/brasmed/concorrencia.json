@@ -1,0 +1,757 @@
+{
+  "atualizado": "2026-12-03T20:18:51",
+  "concorrentes": [
+    {
+      "dominio": "behandeln.de",
+      "pontos": 12,
+      "em_comum": 4,
+      "palavras_top20": 300,
+      "trafego_estimado": 1992
+    },
+    {
+      "dominio": "tebonin-tinnitus.de",
+      "pontos": 12,
+      "em_comum": 4,
+      "palavras_top20": 300,
+      "trafego_estimado": 2169
+    },
+    {
+      "dominio": "praktischarzt.de",
+      "pontos": 10,
+      "em_comum": 3,
+      "palavras_top20": 300,
+      "trafego_estimado": 52308
+    },
+    {
+      "dominio": "apotheken-umschau.de",
+      "pontos": 10,
+      "em_comum": 3,
+      "palavras_top20": 300,
+      "trafego_estimado": 769089
+    },
+    {
+      "dominio": "medizinfo.de",
+      "pontos": 9,
+      "em_comum": 3,
+      "palavras_top20": 300,
+      "trafego_estimado": 589
+    }
+  ],
+  "lacunas": [
+    {
+      "keyword": "psa wert",
+      "volume": 60500,
+      "cpc": 0.4099999964237213,
+      "kd": 0,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "praktischarzt.de",
+          "posicao": 19,
+          "url": "https://www.praktischarzt.de/untersuchungen/blutuntersuchung/blutwerte/psa-wert/"
+        },
+        {
+          "dominio": "praktischarzt.de",
+          "posicao": 19,
+          "url": "https://www.praktischarzt.de/untersuchungen/blutuntersuchung/blutwerte/psa-wert/"
+        }
+      ],
+      "score": 6.216,
+      "produto": null,
+      "melhor_posicao": 19
+    },
+    {
+      "keyword": "pcos",
+      "volume": 110000,
+      "cpc": 0.8600000143051147,
+      "kd": 0,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "apotheken-umschau.de",
+          "posicao": 1,
+          "url": "https://www.apotheken-umschau.de/krankheiten-symptome/erkrankungen-der-weiblichen-geschlechtsorgane/pmos-frueher-pcos-symptome-usachen-und-therapie-1116315.html"
+        }
+      ],
+      "score": 5.041,
+      "produto": null,
+      "melhor_posicao": 1
+    },
+    {
+      "keyword": "schwarzkümmelöl",
+      "volume": 135000,
+      "cpc": 1.4900000095367432,
+      "kd": 2,
+      "intencao": "transactional",
+      "concorrentes": [
+        {
+          "dominio": "apotheken-umschau.de",
+          "posicao": 6,
+          "url": "https://www.apotheken-umschau.de/gesund-bleiben/ernaehrung/schwarzkuemmeloel-gesundheitswirkungen-risiken-und-nebenwirkungen-1432895.html"
+        }
+      ],
+      "score": 4.927,
+      "produto": null,
+      "melhor_posicao": 6
+    },
+    {
+      "keyword": "divertikulitis",
+      "volume": 74000,
+      "cpc": 0.6499999761581421,
+      "kd": 0,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "apotheken-umschau.de",
+          "posicao": 18,
+          "url": "https://www.apotheken-umschau.de/einfache-sprache/krankheiten/divertikulitis-723587.html"
+        }
+      ],
+      "score": 4.869,
+      "produto": null,
+      "melhor_posicao": 18
+    },
+    {
+      "keyword": "testosteron",
+      "volume": 74000,
+      "cpc": 1.0800000429153442,
+      "kd": 14,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "praktischarzt.de",
+          "posicao": 16,
+          "url": "https://www.praktischarzt.de/untersuchungen/blutuntersuchung/blutwerte/testosteron/"
+        },
+        {
+          "dominio": "apotheken-umschau.de",
+          "posicao": 1,
+          "url": "https://www.apotheken-umschau.de/diagnose/laborwerte/testosteron-das-hormon-des-mannes-740799.html"
+        }
+      ],
+      "score": 4.682,
+      "produto": null,
+      "melhor_posicao": 1
+    },
+    {
+      "keyword": "gastritis",
+      "volume": 74000,
+      "cpc": 0.5799999833106995,
+      "kd": 2,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "apotheken-umschau.de",
+          "posicao": 20,
+          "url": "https://www.apotheken-umschau.de/krankheiten-symptome/magen-und-darmerkrankungen/magenschleimhautentzuendung-symptome-diagnose-behandlung-739927.html"
+        }
+      ],
+      "score": 4.676,
+      "produto": null,
+      "melhor_posicao": 20
+    },
+    {
+      "keyword": "entgiftung der leber",
+      "volume": 49500,
+      "cpc": 1.4500000476837158,
+      "kd": 1,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "praktischarzt.de",
+          "posicao": 19,
+          "url": "https://www.praktischarzt.de/ratgeber/leber-entgiften/"
+        }
+      ],
+      "score": 4.601,
+      "produto": null,
+      "melhor_posicao": 19
+    },
+    {
+      "keyword": "colitis ulcerosa",
+      "volume": 60500,
+      "cpc": 0.5600000023841858,
+      "kd": 2,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "apotheken-umschau.de",
+          "posicao": 1,
+          "url": "https://www.apotheken-umschau.de/krankheiten-symptome/magen-und-darmerkrankungen/colitis-ulcerosa-740031.html"
+        }
+      ],
+      "score": 4.592,
+      "produto": null,
+      "melhor_posicao": 1
+    },
+    {
+      "keyword": "pilates",
+      "volume": 135000,
+      "cpc": 0.8399999737739563,
+      "kd": 6,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "apotheken-umschau.de",
+          "posicao": 12,
+          "url": "https://www.apotheken-umschau.de/gesund-bleiben/sport-und-bewegung/pilates-fuer-die-gesundheit-wie-das-training-auf-den-koerper-wirkt-1448889.html"
+        }
+      ],
+      "score": 4.533,
+      "produto": "ds-yoga-praevention",
+      "melhor_posicao": 12
+    },
+    {
+      "keyword": "schmerz im knie",
+      "volume": 49500,
+      "cpc": 0.8700000047683716,
+      "kd": 2,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "praktischarzt.de",
+          "posicao": 6,
+          "url": "https://www.praktischarzt.de/krankheiten/knieschmerzen/anwinkeln-beugen/"
+        }
+      ],
+      "score": 4.509,
+      "produto": null,
+      "melhor_posicao": 6
+    },
+    {
+      "keyword": "cholesterin",
+      "volume": 135000,
+      "cpc": 0.6000000238418579,
+      "kd": 18,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "praktischarzt.de",
+          "posicao": 14,
+          "url": "https://www.praktischarzt.de/ratgeber/cholesterin-ernaehrung/"
+        },
+        {
+          "dominio": "apotheken-umschau.de",
+          "posicao": 3,
+          "url": "https://www.apotheken-umschau.de/diagnose/laborwerte/cholesterin-und-andere-blutfette-737887.html"
+        }
+      ],
+      "score": 4.485,
+      "produto": "np-lipid-control",
+      "melhor_posicao": 3
+    },
+    {
+      "keyword": "blutdruck tabelle nach alter",
+      "volume": 27100,
+      "cpc": 0.8799999952316284,
+      "kd": 0,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "praktischarzt.de",
+          "posicao": 11,
+          "url": "https://www.praktischarzt.de/untersuchungen/blutdruck-messen/blutdruckwerte/"
+        }
+      ],
+      "score": 4.433,
+      "produto": null,
+      "melhor_posicao": 11
+    },
+    {
+      "keyword": "niedrigen blutdruck",
+      "volume": 49500,
+      "cpc": 0.23999999463558197,
+      "kd": 3,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "praktischarzt.de",
+          "posicao": 10,
+          "url": "https://www.praktischarzt.de/magazin/hausmittel-gegen-niedrigen-blutdruck/"
+        }
+      ],
+      "score": 4.417,
+      "produto": null,
+      "melhor_posicao": 10
+    },
+    {
+      "keyword": "probiotika",
+      "volume": 49500,
+      "cpc": 2.2200000286102295,
+      "kd": 4,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "praktischarzt.de",
+          "posicao": 3,
+          "url": "https://www.praktischarzt.de/ratgeber/probiotika/"
+        }
+      ],
+      "score": 4.327,
+      "produto": null,
+      "melhor_posicao": 3
+    },
+    {
+      "keyword": "schilddrüsenunterfunktion",
+      "volume": 110000,
+      "cpc": 0.800000011920929,
+      "kd": 10,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "apotheken-umschau.de",
+          "posicao": 6,
+          "url": "https://www.apotheken-umschau.de/krankheiten-symptome/schilddruesen-unterfunktion-wie-wird-festgestellt-und-behandelt-1084355.html"
+        }
+      ],
+      "score": 4.084,
+      "produto": null,
+      "melhor_posicao": 6
+    },
+    {
+      "keyword": "proteinpulver",
+      "volume": 90500,
+      "cpc": 2.2899999618530273,
+      "kd": 10,
+      "intencao": "transactional",
+      "concorrentes": [
+        {
+          "dominio": "apotheken-umschau.de",
+          "posicao": 6,
+          "url": "https://www.apotheken-umschau.de/mein-koerper/muskeln/proteinpulver-sind-die-eiweissprodukte-gesund-oder-gefaehrlich-916197.html"
+        }
+      ],
+      "score": 4.015,
+      "produto": null,
+      "melhor_posicao": 6
+    },
+    {
+      "keyword": "blutdruck",
+      "volume": 110000,
+      "cpc": 0.8999999761581421,
+      "kd": 13,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "apotheken-umschau.de",
+          "posicao": 15,
+          "url": "https://www.apotheken-umschau.de/krankheiten-symptome/herz-kreislauf-erkrankungen/bluthochdruck-die-schleichende-gefahr-1013191.html"
+        }
+      ],
+      "score": 3.816,
+      "produto": null,
+      "melhor_posicao": 15
+    },
+    {
+      "keyword": "cortisol senken",
+      "volume": 135000,
+      "cpc": 1.1100000143051147,
+      "kd": 17,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "apotheken-umschau.de",
+          "posicao": 2,
+          "url": "https://www.apotheken-umschau.de/diagnose/laborwerte/cortisol-das-stresshormon-740779.html"
+        }
+      ],
+      "score": 3.534,
+      "produto": null,
+      "melhor_posicao": 2
+    },
+    {
+      "keyword": "bmi rechner",
+      "volume": 673000,
+      "cpc": 0.4000000059604645,
+      "kd": 32,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "apotheken-umschau.de",
+          "posicao": 17,
+          "url": "https://www.apotheken-umschau.de/gesund-bleiben/abnehmen/body-mass-index-den-bmi-berechnen-706435.html"
+        },
+        {
+          "dominio": "apotheken-umschau.de",
+          "posicao": 17,
+          "url": "https://www.apotheken-umschau.de/gesund-bleiben/abnehmen/body-mass-index-den-bmi-berechnen-706435.html"
+        }
+      ],
+      "score": 3.503,
+      "produto": null,
+      "melhor_posicao": 17
+    },
+    {
+      "keyword": "histaminintoleranz",
+      "volume": 74000,
+      "cpc": 0.6200000047683716,
+      "kd": 16,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "apotheken-umschau.de",
+          "posicao": 17,
+          "url": "https://www.apotheken-umschau.de/krankheiten-symptome/magen-und-darmerkrankungen/histaminintoleranz-ursachen-symptome-diagnose-808847.html"
+        }
+      ],
+      "score": 3.436,
+      "produto": null,
+      "melhor_posicao": 17
+    },
+    {
+      "keyword": "blutdruck senken",
+      "volume": 27100,
+      "cpc": 0.550000011920929,
+      "kd": 12,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "praktischarzt.de",
+          "posicao": 15,
+          "url": "https://www.praktischarzt.de/ratgeber/blutdruck-senken-sofortmassnahme/"
+        }
+      ],
+      "score": 3.433,
+      "produto": null,
+      "melhor_posicao": 15
+    },
+    {
+      "keyword": "omega 3",
+      "volume": 135000,
+      "cpc": 2.380000114440918,
+      "kd": 30,
+      "intencao": "transactional",
+      "concorrentes": [
+        {
+          "dominio": "apotheken-umschau.de",
+          "posicao": 3,
+          "url": "https://www.apotheken-umschau.de/gesund-bleiben/ernaehrung/omega-3-fettsaeure-als-multitalent-1326149.html"
+        },
+        {
+          "dominio": "apotheken-umschau.de",
+          "posicao": 2,
+          "url": "https://www.apotheken-umschau.de/gesund-bleiben/ernaehrung/omega-3-fettsaeure-als-multitalent-1326149.html"
+        }
+      ],
+      "score": 3.268,
+      "produto": null,
+      "melhor_posicao": 2
+    },
+    {
+      "keyword": "ischiasschmerzen",
+      "volume": 33100,
+      "cpc": 0.5899999737739563,
+      "kd": 15,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "behandeln.de",
+          "posicao": 8,
+          "url": "https://nervenschmerzen.behandeln.de/ischiasschmerzen-ischialgie-ausstrahlende-nervenschmerzen.html"
+        }
+      ],
+      "score": 3.266,
+      "produto": null,
+      "melhor_posicao": 8
+    },
+    {
+      "keyword": "kollagen",
+      "volume": 49500,
+      "cpc": 2.869999885559082,
+      "kd": 18,
+      "intencao": "transactional",
+      "concorrentes": [
+        {
+          "dominio": "praktischarzt.de",
+          "posicao": 17,
+          "url": "https://www.praktischarzt.de/ratgeber/kollagen/"
+        }
+      ],
+      "score": 3.157,
+      "produto": null,
+      "melhor_posicao": 17
+    },
+    {
+      "keyword": "crohn krankheit",
+      "volume": 110000,
+      "cpc": 0.7300000190734863,
+      "kd": 23,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "apotheken-umschau.de",
+          "posicao": 10,
+          "url": "https://www.apotheken-umschau.de/krankheiten-symptome/magen-und-darmerkrankungen/morbus-crohn-symptome-ursachen-therapie-740043.html"
+        }
+      ],
+      "score": 2.989,
+      "produto": null,
+      "melhor_posicao": 10
+    },
+    {
+      "keyword": "melatonin",
+      "volume": 110000,
+      "cpc": 1.2200000286102295,
+      "kd": 23,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "apotheken-umschau.de",
+          "posicao": 2,
+          "url": "https://www.apotheken-umschau.de/medikamente/wirkstoffe/melatonin-mythos-wirkung-und-risiken-des-schlafhormons-1421035.html"
+        }
+      ],
+      "score": 2.989,
+      "produto": null,
+      "melhor_posicao": 2
+    },
+    {
+      "keyword": "ashwagandha",
+      "volume": 201000,
+      "cpc": 1.4900000095367432,
+      "kd": 25,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "apotheken-umschau.de",
+          "posicao": 1,
+          "url": "https://www.apotheken-umschau.de/gesund-bleiben/ernaehrung/ashwagandha-bundesinstitut-warnt-vor-schlafbeeren-praeparaten-1164539.html"
+        }
+      ],
+      "score": 2.983,
+      "produto": null,
+      "melhor_posicao": 1
+    },
+    {
+      "keyword": "type 2 diabetes",
+      "volume": 74000,
+      "cpc": 0.9399999976158142,
+      "kd": 23,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "apotheken-umschau.de",
+          "posicao": 1,
+          "url": "https://www.apotheken-umschau.de/krankheiten-symptome/diabetes/typ-2/diabetes-mellitus-typ-2-808639.html"
+        }
+      ],
+      "score": 2.887,
+      "produto": null,
+      "melhor_posicao": 1
+    },
+    {
+      "keyword": "blutzucker werte",
+      "volume": 49500,
+      "cpc": 0.9100000262260437,
+      "kd": 26,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "praktischarzt.de",
+          "posicao": 2,
+          "url": "https://www.praktischarzt.de/untersuchungen/blutzucker-messen/blutzuckerwerte/"
+        }
+      ],
+      "score": 2.571,
+      "produto": "np-sugar-control",
+      "melhor_posicao": 2
+    },
+    {
+      "keyword": "vitamin d",
+      "volume": 201000,
+      "cpc": 1.5699999332427979,
+      "kd": 40,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "apotheken-umschau.de",
+          "posicao": 1,
+          "url": "https://www.apotheken-umschau.de/mein-koerper/haut-und-haare/vitamin-d-711907.html"
+        },
+        {
+          "dominio": "apotheken-umschau.de",
+          "posicao": 1,
+          "url": "https://www.apotheken-umschau.de/mein-koerper/haut-und-haare/vitamin-d-711907.html"
+        }
+      ],
+      "score": 2.482,
+      "produto": null,
+      "melhor_posicao": 1
+    },
+    {
+      "keyword": "zöliakie",
+      "volume": 90500,
+      "cpc": 0.46000000834465027,
+      "kd": 31,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "apotheken-umschau.de",
+          "posicao": 4,
+          "url": "https://www.apotheken-umschau.de/krankheiten-symptome/autoimmunerkrankungen/was-ist-die-zoeliakie-742641.html"
+        }
+      ],
+      "score": 2.36,
+      "produto": null,
+      "melhor_posicao": 4
+    },
+    {
+      "keyword": "cortisol",
+      "volume": 110000,
+      "cpc": 1.0199999809265137,
+      "kd": 34,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "apotheken-umschau.de",
+          "posicao": 1,
+          "url": "https://www.apotheken-umschau.de/diagnose/laborwerte/cortisol-das-stresshormon-740779.html"
+        }
+      ],
+      "score": 2.196,
+      "produto": null,
+      "melhor_posicao": 1
+    },
+    {
+      "keyword": "kalorienrechner",
+      "volume": 74000,
+      "cpc": 0.6100000143051147,
+      "kd": 33,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "apotheken-umschau.de",
+          "posicao": 4,
+          "url": "https://www.apotheken-umschau.de/gesund-bleiben/abnehmen/kalorienrechner-wie-viele-kalorien-verbrenne-ich-707855.html"
+        }
+      ],
+      "score": 2.186,
+      "produto": null,
+      "melhor_posicao": 4
+    },
+    {
+      "keyword": "vitamin d3",
+      "volume": 74000,
+      "cpc": 1.340000033378601,
+      "kd": 37,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "apotheken-umschau.de",
+          "posicao": 1,
+          "url": "https://www.apotheken-umschau.de/mein-koerper/haut-und-haare/vitamin-d-711907.html"
+        }
+      ],
+      "score": 1.933,
+      "produto": null,
+      "melhor_posicao": 1
+    },
+    {
+      "keyword": "arthrose",
+      "volume": 135000,
+      "cpc": 0.949999988079071,
+      "kd": 39,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "apotheken-umschau.de",
+          "posicao": 7,
+          "url": "https://www.apotheken-umschau.de/krankheiten-symptome/gelenks-und-knochenerkrankungen/arthrose-gelenkverschleiss-aufhalten-und-behandeln-736915.html"
+        }
+      ],
+      "score": 1.909,
+      "produto": "np-nuvialab-flex",
+      "melhor_posicao": 7
+    },
+    {
+      "keyword": "bmi",
+      "volume": 201000,
+      "cpc": 0.3100000023841858,
+      "kd": 41,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "apotheken-umschau.de",
+          "posicao": 14,
+          "url": "https://www.apotheken-umschau.de/gesund-bleiben/bmi-was-der-body-mass-index-wirklich-aussagt-1346609.html"
+        }
+      ],
+      "score": 1.846,
+      "produto": null,
+      "melhor_posicao": 14
+    },
+    {
+      "keyword": "adhs",
+      "volume": 110000,
+      "cpc": 1.5799999237060547,
+      "kd": 42,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "apotheken-umschau.de",
+          "posicao": 3,
+          "url": "https://www.apotheken-umschau.de/krankheiten-symptome/psychische-krankheiten/aufmerksamkeitsdefizit-hyperaktivitaetsstoerung-ads-adhs-790235.html"
+        }
+      ],
+      "score": 1.696,
+      "produto": null,
+      "melhor_posicao": 3
+    },
+    {
+      "keyword": "vitamin b12",
+      "volume": 165000,
+      "cpc": 1.3600000143051147,
+      "kd": 45,
+      "intencao": "transactional",
+      "concorrentes": [
+        {
+          "dominio": "apotheken-umschau.de",
+          "posicao": 1,
+          "url": "https://www.apotheken-umschau.de/gesund-bleiben/ernaehrung/vitamin-b12-cobalamin-was-es-im-koerper-bewirkt-und-wie-sich-ein-mangel-zeigt-712027.html"
+        }
+      ],
+      "score": 1.578,
+      "produto": null,
+      "melhor_posicao": 1
+    },
+    {
+      "keyword": "blasenentzündung",
+      "volume": 90500,
+      "cpc": 0.9100000262260437,
+      "kd": 45,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "apotheken-umschau.de",
+          "posicao": 1,
+          "url": "https://www.apotheken-umschau.de/krankheiten-symptome/nieren-und-harnwegserkrankungen/blasenentzuendung-erkennen-und-richtig-behandeln-733893.html"
+        }
+      ],
+      "score": 1.499,
+      "produto": "np-uticarin",
+      "melhor_posicao": 1
+    },
+    {
+      "keyword": "depression",
+      "volume": 60500,
+      "cpc": 1.2400000095367432,
+      "kd": 52,
+      "intencao": "informational",
+      "concorrentes": [
+        {
+          "dominio": "apotheken-umschau.de",
+          "posicao": 4,
+          "url": "https://www.apotheken-umschau.de/krankheiten-symptome/psychische-krankheiten/depressionen-ursachen-anzeichen-therapie-735639.html"
+        },
+        {
+          "dominio": "apotheken-umschau.de",
+          "posicao": 5,
+          "url": "https://www.apotheken-umschau.de/krankheiten-symptome/psychische-krankheiten/depressionen-ursachen-anzeichen-therapie-735639.html"
+        }
+      ],
+      "score": 1.432,
+      "produto": null,
+      "melhor_posicao": 4
+    }
+  ]
+}
