@@ -1,0 +1,14 @@
+artigos:
+- blog: brasmed
+  keyword: langzeit zuckerwert
+  produto: np-sugar-control
+resultados:
+- blog: brasmed
+  keyword: langzeit zuckerwert
+  produto: np-sugar-control
+  erro: "^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/anthropic/_base_client.py\"\
+    , line 1353, in _request\n    raise self._make_status_error_from_response(response)\
+    \ from None\nanthropic.BadRequestError: Error code: 400 - {'type': 'error', 'error':\
+    \ {'type': 'invalid_request_error', 'message': 'Your credit balance is too low\
+    \ to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase\
+    \ credits.'}, 'request_id': 'req_011CheRWMizdRthEXcG8jaY5'}\n"
