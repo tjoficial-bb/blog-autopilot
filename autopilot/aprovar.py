@@ -80,3 +80,20 @@ def aprovar(blog: Blog, ids: list[int], registrar_feito: bool = True) -> list[st
     except Exception:  # noqa: BLE001
         pass
     return feitos
+
+
+def limpar_titulos(blog: Blog) -> list[str]:
+    """Tira o simbolo 🔄 (marca de rascunho de melhoria) de posts que ja estao no ar."""
+    wp = WordPress(blog)
+    feitos = []
+    for p in wp.all_posts():
+        t = (p.get("title") or {}).get("rendered", "")
+        if "🔄" in t or "&#x1f504;" in t.lower():
+            r = wp.session.get(f"{wp.base}/posts/{p['id']}", params={"context": "edit", "_fields": "title"}, timeout=60).json()
+            novo = (r.get("title") or {}).get("raw", "").replace("🔄", "").strip()
+            if novo:
+                wp.update_post(p["id"], {"title": novo})
+                feitos.append(f"Titulo corrigido: {novo}")
+    if feitos:
+        registrar(blog.data_dir, "site ajustado", f"{len(feitos)} titulos sem o simbolo 🔄", blog.url, feitos)
+    return feitos

@@ -221,6 +221,8 @@ def main() -> None:
                     print(f"[{key}] APROVADOS:", *aprovar.aprovar(b, ids), sep="\n  - ")
                 else:
                     print(f"[{key}] {len(aprovar.listar(b))} rascunhos esperando aprovacao")
+                    for t in aprovar.limpar_titulos(b):
+                        print(f"[{key}] {t}")
                     from autopilot import plugin_update, seo_data
                     print(f"[{key}]", plugin_update.atualizar(b))
                     try:
