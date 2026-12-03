@@ -1,6 +1,42 @@
 {
-  "atualizado": "2026-12-03T18:10:55",
-  "indexacao": {},
-  "erro": "500 Server Error: Internal Server Error for url: https://mywebsiteofficial.com/wp-json/wp/v2/posts?per_page=100&page=1&status=publish&_fields=id%2Clink%2Cslug%2Ctitle%2Cexcerpt%2Ccontent%2Ccategories%",
+  "atualizado": "2026-12-03T19:37:10",
+  "indexacao": {
+    "robots_bloqueia": false,
+    "noindex_no_site": false
+  },
+  "posts_publicados": 30,
+  "plugins": [
+    {
+      "nome": "All in One SEO Pro",
+      "ativo": true,
+      "versao": "4.9.0"
+    },
+    {
+      "nome": "Blog Autopilot Helper",
+      "ativo": false,
+      "versao": "1.10"
+    },
+    {
+      "nome": "Icegram Engage Max",
+      "ativo": true,
+      "versao": "2.1.2"
+    },
+    {
+      "nome": "Kirki",
+      "ativo": true,
+      "versao": "6.4.3"
+    },
+    {
+      "nome": "Pretty Links",
+      "ativo": true,
+      "versao": "4.0.15"
+    },
+    {
+      "nome": "WP Rocket",
+      "ativo": true,
+      "versao": "3.21.1"
+    }
+  ],
+  "helper_instalado": false,
   "helper_versao": null
 }
