@@ -159,3 +159,12 @@ resultados:
     \ line 158, in structured\n    raise RuntimeError(\"Resposta cortada (max_tokens);\
     \ aumente max_tokens\")\nRuntimeError: Resposta cortada (max_tokens); aumente\
     \ max_tokens\n"
+- blog: brasmed
+  keyword: abnehmen ohne sport
+  produto: ds-schlank-ohne-diaet
+  erro: "publicar=publicar)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\
+    \  File \"/home/runner/work/blog-autopilot/blog-autopilot/autopilot/pipeline.py\"\
+    , line 259, in run_one\n    raise RuntimeError(f\"'{item['keyword']}' tem a mesma\
+    \ intencao de busca do post {canibal}: \"\nRuntimeError: 'abnehmen ohne sport'\
+    \ tem a mesma intencao de busca do post https://brasmed.de/abnehmen-ohne-sport/:\
+    \ melhore aquele em vez de criar outro (evita canibalizacao no Google)\n"
