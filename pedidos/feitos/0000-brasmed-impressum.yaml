@@ -1,0 +1,15 @@
+artigos:
+- blog: brasmed
+  impressum: sim
+  nome: JM DIGITAL
+  endereco: Aroldo Garcia Rosa 1090
+  cep_cidade: 30520-310 Belo Horizonte
+  pais: Brasilien
+  email: jadermourabh@gmail.com
+resultados:
+- blog: brasmed
+  impressum: ok
+  resultado:
+  - 'Pagina Impressum criada (publish): https://brasmed.de/impressum/'
+  - 'Link no rodape: nao consegui (403 Client Error: Forbidden for url: https://brasmed.de/wp-json/wp/v2/menu-items);
+    adicione a mao'
