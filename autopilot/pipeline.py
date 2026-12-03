@@ -183,6 +183,11 @@ INTENCAO_SCHEMA = {"type": "object", "properties": {"duplicado_de": {"type": ["i
                    "required": ["duplicado_de"], "additionalProperties": False}
 
 
+def html_unescape(t: str) -> str:
+    import html as _h
+    return _h.unescape(t or "").replace("🔄", "").strip()
+
+
 def mesma_intencao(blog: Blog, keyword: str) -> str | None:
     """Evita dois posts para a mesma busca (ex.: 'prostatavergroesserung' e 'vergroesserte prostata')."""
     if not keyword:
@@ -190,10 +195,24 @@ def mesma_intencao(blog: Blog, keyword: str) -> str | None:
     try:
         posts = [{"url": x.get("url"), "titulo": x.get("h1"), "kw": x.get("keyword")}
                  for x in read_json(blog.data_dir / "history.json", []) if not x.get("refreshed_post") and x.get("url")]
-        posts += [{"url": p.get("url"), "titulo": p.get("title"), "kw": ""} for p in load_profile(blog).get("posts", [])]
+        try:  # posts que estao no site agora (publicados e rascunhos), mesmo os que nao estao no historico
+            wp = WordPress(blog)
+            vivos = wp.all_posts() + wp.drafts()
+            posts += [{"url": p.get("link"), "titulo": html_unescape((p.get("title") or {}).get("rendered")
+                                                                      or (p.get("title") or {}).get("raw") or ""), "kw": ""}
+                      for p in vivos]
+        except Exception:  # noqa: BLE001
+            posts += [{"url": p.get("url"), "titulo": p.get("title"), "kw": ""} for p in load_profile(blog).get("posts", [])]
         if not posts:
             return None
-        lista = "\n".join(f"{i}. {p['titulo']} ({p['kw']})" for i, p in enumerate(posts[:150]))
+        vistos_t, unicos = set(), []
+        for p in posts:
+            t = (p.get("titulo") or "").lower()
+            if t and t not in vistos_t:
+                vistos_t.add(t)
+                unicos.append(p)
+        posts = unicos[:200]
+        lista = "\n".join(f"{i}. {p['titulo']} ({p['kw']})" for i, p in enumerate(posts))
         r = llm.structured(
             f"Palavra-chave nova: \"{keyword}\" (idioma {blog.language_code}).\nArtigos que ja existem no blog:\n{lista}\n\n"
             "Algum desses artigos ja atende EXATAMENTE a mesma intencao de busca (o Google mostraria o mesmo resultado "
