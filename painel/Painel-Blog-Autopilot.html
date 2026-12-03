@@ -174,6 +174,10 @@ h2{font-size:clamp(24px,3vw,32px);margin:8px 0 6px}
   <label style="font-weight:400;display:flex;gap:10px;align-items:center"><input type="checkbox" id="jConsertar" style="width:22px;min-height:22px"> <span><b>Consertar links sozinho</b> (internos, fontes que sumiram e afiliado com link novo no cadastro)</span></label>
   <label style="font-weight:400;display:flex;gap:10px;align-items:center"><input type="checkbox" id="jSemConc" style="width:22px;min-height:22px"> <span><b>Buscar palavras dos concorrentes</b> (≈ US$ 0,30 por semana)</span></label>
   <label style="font-weight:400;display:flex;gap:10px;align-items:center"><input type="checkbox" id="jSemBl" style="width:22px;min-height:22px"> <span><b>Buscar sites para backlink</b> (≈ US$ 0,10 por semana)</span></label>
+  <h3 style="margin:18px 0 4px">Amazon</h3>
+  <div class="row"><span>Tag de afiliado da Amazon deste país</span><input id="jAmz" placeholder="ex.: brasmed-21" style="max-width:200px"></div>
+  <label style="font-weight:400;display:flex;gap:10px;align-items:center"><input type="checkbox" id="jAmzBox" style="width:22px;min-height:22px"> <span><b>Vitrine de produtos da Amazon</b> nos artigos de compra ("Test", "beste", "best", "mejores"...): destaques, tabela comparativa e um cartão por produto</span></label>
+  <p class="mut" style="margin:4px 0 0">Sem preço e sem estrelas da Amazon (regra da Amazon até a API liberar, depois de 10 vendas em 30 dias). A nota é da redação e o aviso de afiliado entra sozinho.</p>
   <h3 style="margin:18px 0 4px">Agenda</h3>
   <label>Dias de artigo novo</label><div class="row" id="jDias"></div>
   <label>Dia de melhorar post antigo</label><div class="row" id="jRef"></div>
@@ -531,7 +535,7 @@ function renderAgenda(){const f=$("aBlog").value,it=agendaItems().filter(x=>!f||
    return h+`<div class="row" style="padding:6px 0;border-bottom:1px solid var(--line)"><span class="tag ${x.tipo==="novo"?"":"warn"}">${x.tipo==="novo"?"novo":"melhoria"}</span><b>${esc(x.txt)}</b><span class="mut">${esc(BLOGS[x.k].nome)}${x.x?.volume?" · "+num(x.x.volume)+" buscas/mês":""}${x.x?.product_id?" · "+esc(pname(x.k,x.x.product_id)):""}</span>${pub}</div>`}).join("")}
 function renderAjustes(){const k=$("jBlog").value,c=blogCfg(k);
   $("jCta").value=D.blogs[k]?.preferencias?.cta_estilo||"ambos";ctaPreview();$("oDia").value=(D.orc||{}).diario??5;$("oMes").value=(D.orc||{}).mensal??50;$("oMin").value=minLim();$("jPubNovo").checked=c.pubNovo;$("jPubMel").checked=c.pubMel;
-  {const P=D.blogs[k]?.preferencias||{},on=v=>v!==false;$("jAuto").checked=!!P.aprovar_auto;$("jTrava").checked=on(P.trava_qualidade);$("jNota").value=P.nota_minima||(BLOGS[k]?.nota||70);$("jPal").value=P.palavras_minimas||1500;$("jSemLinks").checked=on(P.semanal_links);$("jConsertar").checked=on(P.consertar_links);$("jSemConc").checked=on(P.semanal_concorrencia);$("jSemBl").checked=on(P.semanal_backlinks)}$("jN").value=String(c.n);
+  {const P=D.blogs[k]?.preferencias||{},on=v=>v!==false;$("jAuto").checked=!!P.aprovar_auto;$("jTrava").checked=on(P.trava_qualidade);$("jNota").value=P.nota_minima||(BLOGS[k]?.nota||70);$("jPal").value=P.palavras_minimas||1500;$("jSemLinks").checked=on(P.semanal_links);$("jConsertar").checked=on(P.consertar_links);$("jSemConc").checked=on(P.semanal_concorrencia);$("jSemBl").checked=on(P.semanal_backlinks);$("jAmz").value=P.amazon_tag||"";$("jAmzBox").checked=on(P.amazon_boxes)}$("jN").value=String(c.n);
   $("jDias").innerHTML=DIAS.map((d,i)=>`<label style="font-weight:400;display:flex;gap:6px;align-items:center;margin:0 10px 0 0"><input type="checkbox" data-jd="${i}" style="width:22px;min-height:22px" ${c.weekdays.includes(i)?"checked":""}>${d}</label>`).join("");
   $("jRef").innerHTML=DIAS.map((d,i)=>`<label style="font-weight:400;display:flex;gap:6px;align-items:center;margin:0 10px 0 0"><input type="checkbox" data-jr="${i}" style="width:22px;min-height:22px" ${c.refresh.includes(i)?"checked":""}>${d}</label>`).join("");
   const per=c.weekdays.length*c.n*4.3+c.refresh.length*4.3;$("jCusto").textContent=`≈ ${Math.round(per)} artigos por mês neste blog, uns US$ ${(per*0.08).toFixed(2)} de API do Claude.`;
@@ -540,7 +544,7 @@ $("jSave").addEventListener("click",run(async()=>{const k=$("jBlog").value,p=`da
   const prefs={...(D.blogs[k]?.preferencias||{}),publicar_novos_direto:$("jPubNovo").checked,aplicar_melhorias_direto:$("jPubMel").checked,
     weekdays:[...document.querySelectorAll("[data-jd]:checked")].map(x=>+x.dataset.jd),refresh_weekdays:[...document.querySelectorAll("[data-jr]:checked")].map(x=>+x.dataset.jr),posts_por_dia:+$("jN").value,cta_estilo:$("jCta").value,
     aprovar_auto:$("jAuto").checked,trava_qualidade:$("jTrava").checked,nota_minima:Math.min(100,Math.max(40,+$("jNota").value||70)),palavras_minimas:Math.min(5000,Math.max(600,+$("jPal").value||1500)),
-    semanal_links:$("jSemLinks").checked,consertar_links:$("jConsertar").checked,semanal_concorrencia:$("jSemConc").checked,semanal_backlinks:$("jSemBl").checked};
+    semanal_links:$("jSemLinks").checked,consertar_links:$("jConsertar").checked,semanal_concorrencia:$("jSemConc").checked,semanal_backlinks:$("jSemBl").checked,amazon_tag:$("jAmz").value.trim(),amazon_boxes:$("jAmzBox").checked};
   const mudouCta=(D.blogs[k]?.preferencias?.cta_estilo||"ambos")!==prefs.cta_estilo;
   await putFile(p,JSON.stringify(prefs,null,2),"Ajustes pelo painel: "+k);
   const mm=Math.max(300,+$("oMin").value||2500);

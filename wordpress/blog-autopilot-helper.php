@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Blog Autopilot Helper
  * Description: Blog Autopilot: campos SEO (Rank Math/Yoast/All in One SEO) pela API, barra de CTA no celular, robots.txt liberado para IAs, /llms.txt e aviso IndexNow (Bing/ChatGPT) ao publicar.
- * Version: 1.13
+ * Version: 1.14
  *
  * Instalacao: envie este arquivo para wp-content/mu-plugins/ (crie a pasta se nao existir).
  * Ou compacte em .zip e instale em Plugins > Adicionar novo > Enviar plugin.
@@ -19,7 +19,7 @@ if (defined('BAP_CARREGADO') || function_exists('bap_indexnow_key')) {
     return;
 }
 define('BAP_CARREGADO', __FILE__);
-defined('BAP_VERSION') || define('BAP_VERSION', '1.13');
+defined('BAP_VERSION') || define('BAP_VERSION', '1.14');
 // Seguranca: se este arquivo causar um erro fatal, volta sozinho para a copia anterior (.bak) no proximo acesso
 register_shutdown_function(function () {
     $e = error_get_last();
@@ -306,6 +306,17 @@ add_action('wp_head', function () {
        . 'a[href*="/author/"]{display:none!important}</style>';
 }, 99);
 add_filter('wp_sitemaps_add_provider', function ($p, $name) { return $name === 'users' ? false : $p; }, 10, 2);
+
+// 6b) Vitrine de produtos da Amazon nos artigos de compra (estilo de loja, sem preco/estrelas da Amazon)
+add_action('wp_head', function () {
+    if (!is_singular()) return;
+    $p = get_post();
+    if (!$p || strpos((string) $p->post_content, 'bap-amz') === false) return;
+    echo '<style id="bap-amz">' . <<<'CSS'
+.bap-amz{all:revert;box-sizing:border-box;font-family:inherit;border:1px solid #e3e6e6;border-radius:12px;background:#fff;padding:18px 20px;margin:26px 0;color:#0f1111;line-height:1.5}.bap-amz *{box-sizing:border-box}.bap-amz-h{font-weight:800;font-size:1.15em;margin:0 0 12px}.bap-amz-top{background:#f7fafa;border-color:#d5d9d9}.bap-amz-grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}.bap-amz-pick{background:#fff;border:1px solid #e3e6e6;border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:6px}.bap-amz-name{font-weight:700;margin:0;font-size:1em}.bap-amz-stars{color:#de7921;margin:0;font-size:.95em;letter-spacing:1px}.bap-amz-stars b{color:#0f1111;letter-spacing:0}.bap-amz-stars span{color:#565959;letter-spacing:0;font-size:.9em}.bap-amz-for{margin:0;font-size:.92em;color:#333}.bap-amz-badge{display:inline-block;align-self:flex-start;font-size:.75em;font-weight:700;padding:3px 9px;border-radius:4px;background:#232f3e;color:#fff;text-transform:uppercase;letter-spacing:.03em}.bap-amz-b-melhor{background:#c45500}.bap-amz-b-custo{background:#067d62}.bap-amz-b-premium{background:#232f3e}.bap-amz-btn{display:inline-block;text-align:center;background:#ffd814;border:1px solid #fcd200;color:#0f1111 !important;text-decoration:none !important;font-weight:700;border-radius:999px;padding:10px 16px;margin-top:auto;font-size:.95em;box-shadow:0 2px 5px rgba(213,217,217,.5)}.bap-amz-btn:hover{background:#f7ca00}.bap-amz-big{display:block;max-width:360px;margin:14px 0 0;padding:13px 18px;font-size:1.02em}.bap-amz-sm{padding:6px 12px;font-size:.85em}.bap-amz-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}.bap-amz table{width:100%;border-collapse:collapse;font-size:.93em;margin:0}.bap-amz th,.bap-amz td{border-bottom:1px solid #e3e6e6;padding:9px 8px;text-align:left;vertical-align:middle}.bap-amz thead th{background:#f0f2f2;font-weight:700}.bap-amz-card{position:relative}.bap-amz-title{margin:8px 0 4px !important;font-size:1.25em !important}.bap-amz-pc{display:grid;gap:10px;grid-template-columns:1fr 1fr;margin:10px 0}.bap-amz-pc ul{margin:4px 0 0;padding-left:18px}.bap-amz-pro{color:#067d62;font-weight:700;margin:0}.bap-amz-con{color:#b12704;font-weight:700;margin:0}.bap-amz-specs{margin-top:8px !important}.bap-amz-specs caption{text-align:left;font-weight:700;padding:6px 0}.bap-amz-specs th{width:42%;background:#f7fafa;font-weight:600}.bap-amz-disc{font-size:.78em;color:#565959;margin:10px 0 0}.bap-amz-how{font-size:.95em;color:#333}@media(max-width:600px){.bap-amz{padding:14px;border-radius:10px}.bap-amz-pc{grid-template-columns:1fr}.bap-amz-big{max-width:none}}
+CSS
+    . '</style>';
+}, 50);
 
 // 7) Atualizacao automatica deste plugin pelo sistema (sem baixar/subir arquivo)
 //    So administradores (senha de aplicativo). Confere a sintaxe antes de gravar e guarda copia de seguranca.

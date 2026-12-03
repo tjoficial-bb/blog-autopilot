@@ -369,6 +369,16 @@ def run_one(blog: Blog, keyword: str | None = None, dry_run: bool = False,
 
     tracking_id = f"{blog.key[:4]}{article['slug'][:18]}"
     final_html = assemble(blog, article, product, tracking_id, cover_url)
+    if not existing:  # artigo de compra: vitrine de produtos da Amazon (so com a tag do blog configurada)
+        try:
+            from . import amazon
+            if amazon.ativo(blog) and amazon.eh_artigo_de_compra(item["keyword"], item.get("intent", "")):
+                dados_amz = amazon.escolher_produtos(blog, item["keyword"])
+                if len(dados_amz.get("produtos") or []) >= 3:
+                    final_html = amazon.inserir(final_html, amazon.blocos(blog, dados_amz))
+                    log(d, f"Amazon: {len(dados_amz['produtos'])} produtos na vitrine do artigo")
+        except Exception as e:  # noqa: BLE001
+            log(d, f"Amazon: vitrine nao montada ({e})")
     banned_final = compliance.banned_claims(final_html, blog.language_code)
 
     report = {
