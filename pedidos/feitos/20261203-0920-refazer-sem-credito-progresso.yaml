@@ -309,3 +309,13 @@ resultados:
   keyword: knie schmerzen
   produto: np-nuvialab-flex
   pulado: ja existe artigo para essa palavra (https://brasmed.de/knieschmerzen-ursachen-symptome-behandlung/)
+- blog: brasmed
+  keyword: harnwegsinfekte
+  produto: np-uticarin
+  erro: "pilot/writer.py\", line 222, in write_article\n    return llm.structured(prompt\
+    \ + \"\\n\\nIMPORTANTE: no maximo 3000 palavras no total. Nao repita trechos,\
+    \ \"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\
+    \  File \"/home/runner/work/blog-autopilot/blog-autopilot/autopilot/llm.py\",\
+    \ line 158, in structured\n    raise RuntimeError(\"Resposta cortada (max_tokens);\
+    \ aumente max_tokens\")\nRuntimeError: Resposta cortada (max_tokens); aumente\
+    \ max_tokens\n"
