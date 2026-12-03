@@ -72,6 +72,17 @@ h2{font-size:clamp(24px,3vw,32px);margin:8px 0 6px}
   <h2 style="margin-top:28px">Seus blogs</h2><div class="grid" id="blogs"></div>
   <h2 style="margin-top:28px">Créditos e custos do mês</h2><div class="grid" id="custos"></div>
 </section>
+<section id="s-google">
+  <h2>Google e ranking</h2><p class="lead">Quantos posts o blog tem, em que posição aparecem no Google, quem está na frente e o que fazer para passar.</p>
+  <div class="row"><select id="gBlog" style="max-width:260px"></select><button class="b" id="gUpd">Atualizar dados do Google</button><button class="b g" id="gIdx">Pedir indexação de tudo</button></div>
+  <p class="mut" id="gSrc" style="margin-top:10px"></p><div id="gAv"></div>
+  <div class="grid" id="gKpi" style="margin-top:10px"></div>
+  <div class="card" id="gSerieBox" style="margin-top:14px;display:none"><h3>Cliques e impressões por dia</h3><div class="fig" style="min-height:220px"><svg id="gSerie"></svg></div><div class="mut"><span style="color:var(--co)">━</span> cliques &nbsp; <span style="color:var(--mut)">┅</span> impressões</div></div>
+  <h2 style="margin-top:28px">Oportunidades para subir</h2><div id="gOps"></div>
+  <h2 style="margin-top:28px">Palavras em que o blog aparece</h2>
+  <div class="scroll"><table class="stack"><thead><tr><th>Palavra-chave</th><th class="n">Posição</th><th class="n">Buscas/mês</th><th class="n">Cliques</th><th class="n">Impressões</th><th class="n">CTR</th><th>Página</th></tr></thead><tbody id="gKw"></tbody></table></div>
+  <h2 style="margin-top:28px">Indexação e plugins</h2><div class="grid" id="gIdxBox"></div>
+</section>
 <section id="s-escrever">
   <h2>Escrever um artigo</h2><p class="lead">Escolha o blog, a palavra-chave e (se quiser) o produto. Em uns 10 a 15 minutos o rascunho aparece no WordPress.</p>
   <div class="form">
@@ -126,7 +137,7 @@ h2{font-size:clamp(24px,3vw,32px);margin:8px 0 6px}
 <script>
 {
 const BLOGS={brasmed:{nome:"brasmed.de",pais:"Alemanha"},brasmed_fr:{nome:"brasmed.fr",pais:"França"},brasmed_mx:{nome:"brasmed.com.mx",pais:"México"},mywebsite_en:{nome:"mywebsiteofficial.com",pais:"EUA"}};
-const TABS=[["inicio","Início"],["escrever","Escrever"],["fila","Fila de pautas"],["produtos","Produtos"],["melhorar","Melhorar posts"],["pesquisa","Pesquisar nicho"],["atividade","Atividade"],["config","Conexão"]];
+const TABS=[["inicio","Início"],["google","Google e ranking"],["escrever","Escrever"],["fila","Fila de pautas"],["produtos","Produtos"],["melhorar","Melhorar posts"],["pesquisa","Pesquisar nicho"],["atividade","Atividade"],["config","Conexão"]];
 const NEURON_LIMIT=75;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -159,15 +170,15 @@ function show(id){for(const[k]of TABS){$("s-"+k).classList.toggle("on",k===id);d
 $("tabs").innerHTML=TABS.map(([k,v])=>`<button data-t="${k}">${v}</button>`).join("");
 $("tabs").addEventListener("click",e=>{const t=e.target.dataset.t;if(t)show(t)});
 const opts=()=>Object.entries(BLOGS).map(([k,b])=>`<option value="${k}">${b.nome} (${b.pais})</option>`).join("");
-for(const id of["wBlog","qBlog","pBlog","mBlog","nBlog"]){$(id).innerHTML=opts();$(id).value=store.get("bap_blog")||"brasmed";$(id).addEventListener("change",e=>{store.set("bap_blog",e.target.value);sync(e.target.value)})}
-function sync(v){for(const id of["wBlog","qBlog","pBlog","mBlog","nBlog"])$(id).value=v;renderProdSel();renderQueue();renderProds();renderHist()}
+for(const id of["wBlog","qBlog","pBlog","mBlog","nBlog","gBlog"]){$(id).innerHTML=opts();$(id).value=store.get("bap_blog")||"brasmed";$(id).addEventListener("change",e=>{store.set("bap_blog",e.target.value);sync(e.target.value)})}
+function sync(v){for(const id of["wBlog","qBlog","pBlog","mBlog","nBlog","gBlog"])$(id).value=v;renderProdSel();renderQueue();renderProds();renderHist();renderGoogle()}
 
 async function loadAll(){
   if(!tok()){show("config");$("tokMsg").textContent="Cole a chave para começar.";return}
   $("sub").textContent="Carregando dados do GitHub...";
   try{
     const ks=Object.keys(BLOGS);
-    const files=["queue","history","produtos","wp_setup","buscas_por_produto","rascunhos"];
+    const files=["queue","history","produtos","wp_setup","buscas_por_produto","rascunhos","seo"];
     const res=await Promise.all(ks.flatMap(k=>files.map(f=>readJSON(`data/${k}/${f}.json`))));
     ks.forEach((k,i)=>{const o={};files.forEach((f,j)=>o[f]=res[i*files.length+j]);D.blogs[k]=o});
     D.custos=await readJSON("data/custos.json")||{};D.neuron=await readJSON("data/neuron_usage.json")||{};
@@ -200,7 +211,46 @@ $("dBody").addEventListener("click",e=>{const b=e.target.closest("[data-ap]");if
   if(!b.dataset.ok){b.dataset.ok=1;b.textContent="Confirmar?";setTimeout(()=>{delete b.dataset.ok;b.textContent="Aprovar"},5000);return}
   run(()=>acao("aprovar",b.dataset.bl,b.dataset.ap,"Aprovando. Em 1 a 2 minutos o post está no ar."))({currentTarget:b});b.closest("tr").style.opacity=.4});
 document.addEventListener("change",e=>{const id=e.target.dataset?.m;if(id){e.target.checked?store.set(id,"1"):store.del(id)}});
-function renderAll(){renderDrafts();renderBlogs();renderCustos();renderSug();renderProdSel();renderQueue();renderProds();renderHist();renderRuns();renderIdeias()}
+const short=u=>{try{const x=new URL(u);return decodeURIComponent(x.pathname).replace(/\/$/,"")||"/"}catch(e){return u||""}};
+function renderGoogle(){
+  const k=$("gBlog").value,o=D.blogs[k]?.seo;
+  if(!o){$("gSrc").textContent="Ainda sem dados. Clique em Atualizar dados do Google (leva uns 3 minutos).";for(const id of["gKpi","gOps","gKw","gIdxBox","gAv"])$(id).innerHTML="";$("gSerieBox").style.display="none";return}
+  const fonte={search_console:"Search Console (dados reais do Google)",dataforseo:"DataForSEO (posições estimadas; cliques e CTR só com o Search Console)",nenhuma:"sem fonte"}[o.fonte];
+  $("gSrc").textContent="Fonte: "+fonte+" · atualizado em "+new Date(o.atualizado).toLocaleString("pt-BR");
+  $("gAv").innerHTML=(o.avisos||[]).map(a=>`<div class="alert" style="border-color:var(--warn)">${esc(a)}</div>`).join("");
+  const pal=o.palavras||[],t=o.totais;const n=(a,b)=>pal.filter(p=>p.posicao>=a&&p.posicao<=b).length;
+  const delta=(a,b)=>b?` <span class="tag ${a>=b?"ok":"bad"}">${a>=b?"+":""}${Math.round((a-b)/b*100)}%</span>`:"";
+  $("gKpi").innerHTML=`<div class="card"><h3>Posts no ar</h3><div class="big">${num(o.posts_publicados)}</div><div class="mut">${num((D.blogs[k]?.rascunhos?.itens||[]).length)} rascunhos esperando</div></div>`+
+   (t?`<div class="card"><h3>Cliques</h3><div class="big">${num(t.cliques)}</div><div class="mut">${t.periodo}${delta(t.cliques,t.anterior?.cliques)}</div></div>
+   <div class="card"><h3>Impressões</h3><div class="big">${num(t.impressoes)}</div><div class="mut">vezes que apareceu no Google${delta(t.impressoes,t.anterior?.impressoes)}</div></div>
+   <div class="card"><h3>CTR e posição média</h3><div class="big">${t.ctr}%</div><div class="mut">posição média ${t.posicao}</div></div>`:"")+
+   `<div class="card"><h3>Palavras no Google</h3><div class="big">${num(pal.length)}</div><div class="mut">top 3: ${n(1,3)} · 4 a 10: ${n(4,10)} · 11 a 20: ${n(11,20)} · 21+: ${pal.filter(p=>p.posicao>20).length}</div></div>`;
+  const se=o.serie||[];$("gSerieBox").style.display=se.length?"":"none";if(se.length)drawSerie(se);
+  const tipo={quase_topo:["Quase no topo","warn"],ctr_baixo:["Poucos cliques","bad"],sem_trafego:["Sem aparecer","bad"]};
+  $("gOps").innerHTML=(o.oportunidades||[]).map((p,i)=>`<div class="card" style="margin-bottom:10px"><div class="row" style="justify-content:space-between"><div><span class="tag ${tipo[p.tipo][1]}">${tipo[p.tipo][0]}</span> <b>${esc(p.keyword||short(p.url))}</b>${p.posicao?` · posição ${esc(p.posicao)}`:""}${p.volume?` · ${num(p.volume)} buscas/mês`:""}${p.impressoes?` · ${num(p.impressoes)} impressões`:""}</div>
+   <div class="row">${p.tipo==="sem_trafego"?`<button class="b s" data-gi="1">Pedir indexação</button>`:""}<button class="b s ${p.tipo==="sem_trafego"?"g":""}" data-gm="${i}">Melhorar este post</button></div></div>
+   <div class="mut" style="margin-top:6px">${esc(p.acao)} <a href="${esc(p.url)}">${esc(short(p.url))}</a></div>
+   ${p.concorrentes?.length?`<details style="margin-top:8px"><summary>Quem está na frente (${p.concorrentes.filter(c=>!c.meu).length} concorrentes)</summary><ol style="margin:8px 0 0;padding-left:22px">${p.concorrentes.map(c=>`<li style="${c.meu?"font-weight:700;color:var(--co)":""}">${esc(c.titulo)} <span class="mut">${esc(c.dominio)}${c.meu?" (você)":""}</span></li>`).join("")}</ol></details>`:""}</div>`).join("")||'<p class="mut">Nenhuma oportunidade encontrada ainda.</p>';
+  $("gKw").innerHTML=pal.slice(0,150).map(p=>`<tr><td>${esc(p.keyword)}</td><td class="n"><span class="tag ${p.posicao<=3?"ok":p.posicao<=10?"":"warn"}">${esc(p.posicao??"–")}</span></td><td class="n">${num(p.volume)}</td><td class="n">${num(p.cliques)}</td><td class="n">${num(p.impressoes)}</td><td class="n">${p.ctr!=null?esc(p.ctr)+"%":"–"}</td><td><a href="${esc(p.url)}">${esc(short(p.url))}</a></td></tr>`).join("")||'<tr><td colspan="7" class="mut">Nenhuma palavra ainda.</td></tr>';
+  const ix=o.indexacao||{},pl=o.plugins||[];const seoPl=pl.filter(p=>/index|seo|rank|yoast|sitemap|cache|speed|autopilot/i.test(p.nome));
+  const insp=ix.inspecao||[];const okI=insp.filter(i=>i.veredito==="PASS").length;
+  $("gIdxBox").innerHTML=`<div class="card"><h3>Plugin Blog Autopilot Helper</h3><div class="big" style="font-size:24px">${o.helper_instalado?'<span class="tag ok">instalado</span>':'<span class="tag bad">não encontrado</span>'}</div><div class="mut">${o.helper_instalado?"IndexNow avisa Bing/ChatGPT a cada post publicado.":"Instale a versão 1.5 para avisar Bing/ChatGPT na hora e gravar título SEO."}</div></div>
+   <div class="card"><h3>Plugins de SEO e indexação</h3>${seoPl.map(p=>`<div>${p.ativo?'<span class="tag ok">ativo</span>':'<span class="tag warn">desativado</span>'} ${esc(p.nome)} <span class="mut">${esc(p.versao||"")}</span></div>`).join("")||'<div class="mut">Nenhum encontrado.</div>'}</div>
+   <div class="card"><h3>Google</h3>${ix.robots_bloqueia||ix.noindex_no_site?'<div class="alert">O site está bloqueando o Google (robots/noindex). Confira Configurações → Leitura.</div>':'<div class="mut">Site liberado para o Google.</div>'}
+   ${(ix.sitemaps||[]).map(m=>`<div class="mut">Sitemap ${esc(short(m.url))}: lido em ${esc((m.lido||"–").slice(0,10))}${m.erros?`, ${m.erros} erros`:""}</div>`).join("")}
+   ${insp.length?`<div class="mut">${okI} de ${insp.length} posts verificados estão indexados.</div>`:""}</div>`;
+}
+function drawSerie(se){const s=$("gSerie"),draw=()=>{const W=s.clientWidth,H=s.clientHeight,pad=28;const mc=Math.max(1,...se.map(d=>d.cliques)),mi=Math.max(1,...se.map(d=>d.impressoes));
+  const x=i=>pad+i*(W-2*pad)/Math.max(1,se.length-1),line=(f,m)=>se.map((d,i)=>(i?"L":"M")+x(i).toFixed(1)+","+(H-pad-(f(d)/m)*(H-2*pad)).toFixed(1)).join("");
+  s.innerHTML=`<path d="${line(d=>d.impressoes,mi)}" fill="none" stroke="var(--mut)" stroke-dasharray="4 4" stroke-width="1.5"/><path d="${line(d=>d.cliques,mc)}" fill="none" stroke="var(--co)" stroke-width="2.5"/>
+  <text x="${pad}" y="${H-6}" font-size="12" fill="var(--mut)">${esc(se[0].data.slice(5))}</text><text x="${W-pad}" y="${H-6}" font-size="12" fill="var(--mut)" text-anchor="end">${esc(se[se.length-1].data.slice(5))}</text>
+  <text x="${pad}" y="14" font-size="12" fill="var(--co)">máx. ${mc} cliques/dia</text>`};if(!s._ro){s._ro=new ResizeObserver(draw);s._ro.observe(s)}draw()}
+$("gOps").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const k=$("gBlog").value;
+  if(b.dataset.gi)return run(()=>acao("indexar",k,"","Pedindo indexação ao Google e ao Bing."))({currentTarget:b});
+  const op=(D.blogs[k].seo.oportunidades||[])[+b.dataset.gm];run(()=>pedido(k+"-melhorar",[{blog:k,atualizar:op.url}],"Melhorando o post. A versão nova chega como rascunho para você aprovar."))({currentTarget:b})});
+$("gUpd").addEventListener("click",run(()=>acao("seo",$("gBlog").value,"","Buscando dados do Google. Em uns 3 minutos clique em Atualizar dados.")));
+$("gIdx").addEventListener("click",run(()=>acao("indexar",$("gBlog").value,"","Pedindo indexação de todos os posts ao Google (sitemap) e ao Bing/ChatGPT (IndexNow).")));
+function renderAll(){renderGoogle();renderDrafts();renderBlogs();renderCustos();renderSug();renderProdSel();renderQueue();renderProds();renderHist();renderRuns();renderIdeias()}
 function renderBlogs(){
   const maxQ=Math.max(1,...Object.keys(BLOGS).map(k=>queue(k).length));
   $("blogs").innerHTML=Object.entries(BLOGS).map(([k,b])=>{const q=queue(k).length,h=hist(k).length,p=prods(k).length,ws=D.blogs[k]?.wp_setup;
@@ -223,6 +273,9 @@ function renderSug(){
   if(left<=10)alerts.push(`<div class="alert" style="border-color:var(--warn)">Restam ${left} análises do NeuronWriter este mês. O sistema guarda as últimas para artigos de produto e usa a análise própria nos outros.</div>`);
   for(const[k,b]of Object.entries(BLOGS)){
     if(k==="brasmed_fr")continue;const q=queue(k),p=prods(k),h=hist(k);
+    const seo=D.blogs[k]?.seo;const op=(seo?.oportunidades||[]).find(o=>o.tipo==="quase_topo");
+    if(!seo)S.push({t:`Ver o ranking do ${b.nome} no Google`,d:"Posições, palavras, concorrentes e o que fazer para subir.",bt:"Buscar dados",f:()=>acao("seo",k)});
+    else if(op)S.push({t:`Subir "${op.keyword}" (posição ${op.posicao}) no ${b.nome}`,d:`${op.volume?num(op.volume)+" buscas/mês. ":""}Melhorar o post com o que os concorrentes do topo têm.`,bt:"Melhorar",f:()=>pedido(k+"-melhorar",[{blog:k,atualizar:op.url}])});
     if(!D.blogs[k]?.wp_setup)S.push({t:`Arrumar o WordPress do ${b.nome}`,d:"Cria categorias certas, fecha comentários e pings em todos os posts.",bt:"Arrumar",f:()=>acao("arrumar-wp",k)});
     if(q.length){const top=[...q].sort((a,c)=>(c.volume||0)-(a.volume||0))[0];S.push({t:`Escrever "${top.keyword}" no ${b.nome}`,d:`${num(top.volume)} buscas/mês, dificuldade ${num(top.difficulty)}. Produto: ${pname(k,top.product_id)}.`,bt:"Escrever agora",f:()=>pedido(k+"-painel",[{blog:k,keyword:top.keyword,...(top.product_id?{produto:top.product_id}:{})}])});}
     else if(p.length)S.push({t:`Gerar pautas para os produtos do ${b.nome}`,d:`${p.length} produtos sem pautas. O sistema busca o que as pessoas pesquisam no Google para cada produto.`,bt:"Gerar pautas",f:()=>acao("produto-pautas",k)});

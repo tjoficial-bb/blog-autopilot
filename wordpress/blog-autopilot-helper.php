@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name: Blog Autopilot Helper
- * Description: Blog Autopilot: campos SEO (Rank Math/Yoast) pela API, barra de CTA no celular, robots.txt liberado para IAs, /llms.txt e aviso IndexNow (Bing/ChatGPT) ao publicar.
+ * Description: Blog Autopilot: campos SEO (Rank Math/Yoast/All in One SEO) pela API, barra de CTA no celular, robots.txt liberado para IAs, /llms.txt e aviso IndexNow (Bing/ChatGPT) ao publicar.
  * Version: 1.5
  *
  * Instalacao: envie este arquivo para wp-content/mu-plugins/ (crie a pasta se nao existir).
@@ -33,6 +33,21 @@ add_action('rest_api_init', function () {
         'callback' => function () { return array('ok' => true, 'version' => '1.5'); },
     ));
 });
+
+// 0a) All in One SEO: copia titulo/descricao/palavra-foco enviados pelo sistema para o AIOSEO
+function bap_sync_aioseo($post_id) {
+    if (!class_exists('\\AIOSEO\\Plugin\\Common\\Models\\Post')) return;
+    $t = get_post_meta($post_id, 'rank_math_title', true);
+    $d = get_post_meta($post_id, 'rank_math_description', true);
+    $k = get_post_meta($post_id, 'rank_math_focus_keyword', true);
+    if (!$t && !$d) return;
+    $data = array();
+    if ($t) $data['title'] = $t;
+    if ($d) $data['description'] = $d;
+    if ($k) $data['keyphrases'] = array('focus' => array('keyphrase' => $k), 'additional' => array());
+    try { \AIOSEO\Plugin\Common\Models\Post::savePost($post_id, $data); } catch (\Throwable $e) {}
+}
+add_action('rest_after_insert_post', function ($post) { bap_sync_aioseo($post->ID); }, 20);
 
 // 0b) IndexNow em lote (o sistema chama para avisar Bing/ChatGPT/Copilot sobre varios posts)
 add_action('rest_api_init', function () {
@@ -91,6 +106,7 @@ add_action('admin_post_bap_apply', function () {
         $v = get_post_meta($draft_id, $k, true);
         if ($v) update_post_meta($orig, $k, $v);
     }
+    bap_sync_aioseo($orig);
     $tags = wp_get_post_tags($draft_id, array('fields' => 'names'));
     if ($tags) wp_set_post_tags($orig, $tags, true);
     wp_trash_post($draft_id);
