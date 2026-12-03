@@ -22,7 +22,7 @@ on:
 
 permissions:
   contents: write               # para salvar fila/historico de volta no repositorio
-  actions: read                 # para esperar a vez (fila de execucoes)
+  actions: write                # para esperar a vez e cancelar execucoes repetidas
 
 # Sem "concurrency": o GitHub cancelaria pedidos que ficam esperando.
 # Em vez disso, cada execucao espera as anteriores terminarem (passo "Esperar a vez").
@@ -53,6 +53,12 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          # pedido repetido: se ja existe execucao MAIS NOVA do mesmo tipo, ela vai processar tudo -> esta se cancela
+          newer=$(gh api "repos/${{ github.repository }}/actions/workflows/diario.yml/runs?event=${{ github.event_name }}&per_page=50" \
+              -q "[.workflow_runs[] | select(.run_number > ${{ github.run_number }} and .status != \"completed\")] | length")
+          if [ "${{ github.event_name }}" = "push" ] && [ "$newer" != "0" ]; then
+            echo "Ha uma execucao mais nova para os pedidos; esta nao e necessaria."; gh run cancel ${{ github.run_id }} -R ${{ github.repository }}; sleep 60
+          fi
           for i in $(seq 1 450); do
             n=$(gh api "repos/${{ github.repository }}/actions/workflows/diario.yml/runs?status=in_progress&per_page=100" \
                 -q "[.workflow_runs[] | select(.run_number < ${{ github.run_number }})] | length")

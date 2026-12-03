@@ -87,11 +87,27 @@ def cmd_pedidos(blogs) -> None:
     feitos = pasta / "feitos"
     feitos.mkdir(parents=True, exist_ok=True)
     failed = False
+    vistos = set()
+    from autopilot.storage import read_json as _rj
     for f in sorted(pasta.glob("*.yaml")):
         pedido = yaml.safe_load(f.read_text(encoding="utf-8")) or {}
         resultados = []
         for item in pedido.get("artigos", []):
             blog = blogs.get(item.get("blog"))
+            # nao faz o mesmo pedido duas vezes (cliques repetidos no painel)
+            chave = (item.get("blog"), str(item.get("keyword") or "").lower().strip(), str(item.get("atualizar") or ""),
+                     str(item.get("analisar") or ""), str(item.get("nicho") or ""))
+            if chave in vistos and str(item.get("atualizar")).lower() not in ("proximo", "auto"):
+                resultados.append({**item, "pulado": "pedido repetido"})
+                continue
+            vistos.add(chave)
+            if blog and item.get("keyword") and not item.get("analisar") and not item.get("atualizar"):
+                ja = [h for h in _rj(blog.data_dir / "history.json", [])
+                      if str(h.get("keyword", "")).lower().strip() == chave[1] and not h.get("refreshed_post")]
+                if ja and not item.get("forcar"):
+                    resultados.append({**item, "pulado": f"ja existe artigo para essa palavra ({ja[-1].get('url')})"})
+                    print(f"[{blog.key}] pulado (ja escrito): {item['keyword']}")
+                    continue
             if not blog:
                 resultados.append({**item, "erro": "blog desconhecido"})
                 continue
