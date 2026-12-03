@@ -31,3 +31,12 @@ resultados:
     \ intencao de busca do post {canibal}: \"\nRuntimeError: 'übungen unterer rücken\
     \ schmerzen' tem a mesma intencao de busca do post https://brasmed.de/uebungen-unterer-ruecken-schmerzen/:\
     \ melhore aquele em vez de criar outro (evita canibalizacao no Google)\n"
+- blog: brasmed
+  keyword: yoga in meiner nähe
+  produto: ds-yoga-praevention
+  erro: "ublicar=publicar)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\
+    \  File \"/home/runner/work/blog-autopilot/blog-autopilot/autopilot/pipeline.py\"\
+    , line 259, in run_one\n    raise RuntimeError(f\"'{item['keyword']}' tem a mesma\
+    \ intencao de busca do post {canibal}: \"\nRuntimeError: 'yoga in meiner nähe'\
+    \ tem a mesma intencao de busca do post https://brasmed.de/yoga-in-meiner-naehe/:\
+    \ melhore aquele em vez de criar outro (evita canibalizacao no Google)\n"
