@@ -180,7 +180,8 @@ def cmd_pedidos(blogs, arquivo: str | None = None) -> None:
                         rep = refresh_one(blog, post_url=None if str(alvo).lower() in ("proximo", "auto") else alvo,
                                           publicar=publicar)
                     else:
-                        rep = run_one(blog, keyword=item["keyword"], product_id=item.get("produto"), publicar=publicar)
+                        rep = run_one(blog, keyword=item["keyword"], product_id=item.get("produto"), publicar=publicar,
+                                      layout=item.get("layout") or None)
                     resultados.append({**item, "url": rep.get("url"), "palavras": rep["words"],
                                        "nota": rep["neuron_score"]})
                     print(f"[{blog.key}] OK -> {rep.get('url')}")
@@ -222,7 +223,7 @@ def cmd_pedidos(blogs, arquivo: str | None = None) -> None:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description="Blog Autopilot")
-    ap.add_argument("acao", choices=["check", "analisar", "pautas", "escrever", "diario", "pedidos", "atualizar", "nicho", "ofertas", "catalogo", "produto-pautas", "arrumar-wp", "rascunhos", "aprovar", "seo", "indexar", "capas", "config-site", "bing", "duplicados", "confianca", "links-internos", "minutos-registrar", "minutos-ok", "idioma", "concorrencia", "links", "trocar-link", "volumes", "expandir", "backlinks", "consumo"])
+    ap.add_argument("acao", choices=["check", "analisar", "pautas", "escrever", "diario", "pedidos", "atualizar", "nicho", "ofertas", "catalogo", "produto-pautas", "arrumar-wp", "rascunhos", "aprovar", "seo", "indexar", "capas", "config-site", "bing", "duplicados", "confianca", "links-internos", "minutos-registrar", "minutos-ok", "idioma", "concorrencia", "links", "trocar-link", "volumes", "expandir", "backlinks", "consumo", "lead-config"])
     ap.add_argument("blog", nargs="?")
     ap.add_argument("--kw", help="palavra-chave especifica (pula a fila)")
     ap.add_argument("--n", type=int, default=30, help="quantas pautas gerar")
@@ -243,6 +244,20 @@ def main() -> None:
         print(f"Digistore24: {len(offers)} ofertas salvas em data/ofertas/digistore24.json")
         for o in offers[:15]:
             print(f"  {o['product_id']}  {o['name']}  lang={o['language']}  comissao={o['commission']}")
+        return
+
+    if args.acao == "lead-config":
+        # manda o contato de quem alugou o site (WhatsApp, telefone, e-mail) para o plugin
+        from autopilot.pipeline import preferencias as _pf
+        from autopilot.wordpress import WordPress
+        for key, b in blogs.items():
+            if (args.blog and key != args.blog) or not os.getenv(b.get("wp_password_env") or "", ""):
+                continue
+            lead = _pf(b).get("lead")
+            if not lead:
+                continue
+            r = WordPress(b).session.post(f"{b.url}/wp-json/autopilot/v1/lead-config", json=lead, timeout=60)
+            print(f"[{key}] contato do site:", "OK" if r.ok else f"precisa do plugin 1.15 ({r.status_code})")
         return
 
     if args.acao == "consumo":
@@ -278,6 +293,15 @@ def main() -> None:
                             print(f"[{key}]", n)
                     except Exception as e:  # noqa: BLE001
                         print(f"[{key}] nome publico: {e}")
+                    if _pf(b).get("lead") or _pf(b).get("tipo_site") == "aluguel":
+                        try:
+                            from autopilot.wordpress import WordPress as _WP
+                            from autopilot.storage import write_json as _wj2
+                            rl = _WP(b).session.get(f"{b.url}/wp-json/autopilot/v1/lead-stats", timeout=60)
+                            if rl.ok:
+                                _wj2(b.data_dir / "leads.json", rl.json())
+                        except Exception as e:  # noqa: BLE001
+                            print(f"[{key}] contatos: {e}")
                     st = seo_data.status(b)
                     print(f"[{key}] {st.get('posts_publicados', '?')} posts no ar | plugin helper {st.get('helper_versao') or 'antigo/nao encontrado'}")
             except Exception as e:  # noqa: BLE001

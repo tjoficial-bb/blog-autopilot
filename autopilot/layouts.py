@@ -1,0 +1,393 @@
+"""Modelos de layout que entram dentro dos artigos.
+
+Tres familias:
+  fisico  (Amazon e lojas): loja, revista, ranking, comparador
+  digital (Digistore24, ClickBank, Hotmart, NutriProfits): review, bridge
+  local   (aluguel de sites / geracao de contatos): servico, orcamento
+
+Cada modelo devolve {"topo": html depois da introducao, "corpo": html antes do FAQ}.
+O visual vem do CSS do plugin (classes bap-lx-*), entao muda em todos os posts sem reescrever nada.
+Os botoes de WhatsApp/telefone/formulario dos modelos locais NAO gravam o numero no texto: o plugin coloca
+o contato atual de quem esta alugando o site. Trocou o inquilino, trocou o contato em todos os posts na hora.
+"""
+from __future__ import annotations
+
+import html
+import re
+from typing import Any, Callable
+
+T = {
+    "de": dict(escolha="Unsere Empfehlungen auf einen Blick", melhor="Testsieger", custo="Preis-Leistungs-Tipp", premium="Premium-Wahl",
+               botao="Preis auf Amazon prüfen", tabela="Vergleichstabelle", produto="Produkt", ideal="Ideal für", nota="Bewertung der Redaktion",
+               pros="Vorteile", contras="Nachteile", dados="Wichtigste Daten", ver="Ansehen", como="So haben wir ausgewählt",
+               vencedor="Unsere Wahl", tambem="Auch gut", veredito="Fazit", ranking="Die besten im Vergleich", criterios="Bewertung im Detail",
+               sim="ja", nao="nein", recebe="Das bekommst du", paraquem="Passt zu dir, wenn …", naopara="Eher nicht, wenn …",
+               garantia="Garantie", botao_dig="Zum offiziellen Angebot", resumo="Kurz zusammengefasst",
+               aviso_amz="Als Amazon-Partner verdienen wir an qualifizierten Verkäufen. Für dich ändert sich der Preis nicht. Preise und Verfügbarkeit können sich ändern.",
+               aviso_dig="Hinweis: Dieser Link ist ein Partnerlink. Kaufst du darüber, erhalten wir eine Provision; der Preis ändert sich für dich nicht."),
+    "en": dict(escolha="Our top picks at a glance", melhor="Best overall", custo="Best value", premium="Premium pick",
+               botao="Check price on Amazon", tabela="Comparison table", produto="Product", ideal="Best for", nota="Our rating",
+               pros="Pros", contras="Cons", dados="Key facts", ver="View", como="How we chose",
+               vencedor="Our pick", tambem="Also great", veredito="Verdict", ranking="The best, ranked", criterios="Scores in detail",
+               sim="yes", nao="no", recebe="What you get", paraquem="Right for you if…", naopara="Skip it if…",
+               garantia="Guarantee", botao_dig="Go to the official site", resumo="Quick summary",
+               aviso_amz="As an Amazon Associate we earn from qualifying purchases, at no extra cost to you. Prices and availability change.",
+               aviso_dig="Disclosure: this is an affiliate link. If you buy through it we may earn a commission at no extra cost to you."),
+    "es": dict(escolha="Nuestras recomendaciones de un vistazo", melhor="La mejor opción", custo="Mejor calidad-precio", premium="Opción premium",
+               botao="Ver precio en Amazon", tabela="Tabla comparativa", produto="Producto", ideal="Ideal para", nota="Calificación de la redacción",
+               pros="Ventajas", contras="Desventajas", dados="Datos clave", ver="Ver", como="Cómo elegimos",
+               vencedor="Nuestra elección", tambem="También muy bueno", veredito="Veredicto", ranking="Los mejores, en orden", criterios="Calificación detallada",
+               sim="sí", nao="no", recebe="Lo que recibes", paraquem="Es para ti si…", naopara="Mejor no, si…",
+               garantia="Garantía", botao_dig="Ir al sitio oficial", resumo="En resumen",
+               aviso_amz="Como afiliados de Amazon, ganamos una comisión por compras que cumplen los requisitos, sin costo extra para ti. Precios y disponibilidad pueden cambiar.",
+               aviso_dig="Aviso: este es un enlace de afiliado. Si compras a través de él, recibimos una comisión sin costo extra para ti."),
+    "pt": dict(escolha="Nossas recomendações", melhor="Melhor escolha", custo="Melhor custo-benefício", premium="Opção premium",
+               botao="Ver preço na Amazon", tabela="Tabela comparativa", produto="Produto", ideal="Ideal para", nota="Nota da redação",
+               pros="Pontos fortes", contras="Pontos fracos", dados="Dados principais", ver="Ver", como="Como escolhemos",
+               vencedor="Nossa escolha", tambem="Também é ótimo", veredito="Veredito", ranking="Os melhores, em ordem", criterios="Notas em detalhe",
+               sim="sim", nao="não", recebe="O que você recebe", paraquem="É para você se…", naopara="Não é para você se…",
+               garantia="Garantia", botao_dig="Ir para o site oficial", resumo="Resumo rápido",
+               aviso_amz="Como associados da Amazon, ganhamos com compras qualificadas, sem custo extra para você. Preços e disponibilidade podem mudar.",
+               aviso_dig="Aviso: este é um link de afiliado. Se você comprar por ele, recebemos uma comissão, sem custo extra para você."),
+}
+TL = {  # textos dos modelos locais
+    "pt": dict(whats="Chamar no WhatsApp", ligar="Ligar agora", orc="Pedir orçamento grátis", servicos="Serviços", bairros="Atendemos em",
+               passos="Como funciona", porque="Por que escolher", nome="Seu nome", tel="WhatsApp ou telefone", msg="O que você precisa?",
+               enviar="Enviar pedido de orçamento", ok="Recebemos seu pedido! Respondemos em breve.", resposta="Resposta rápida, sem compromisso",
+               etapa="Passo"),
+    "de": dict(whats="Per WhatsApp schreiben", ligar="Jetzt anrufen", orc="Kostenloses Angebot anfordern", servicos="Leistungen", bairros="Einsatzgebiet",
+               passos="So funktioniert's", porque="Warum wir", nome="Ihr Name", tel="Telefon", msg="Worum geht es?", enviar="Anfrage senden",
+               ok="Danke! Wir melden uns in Kürze.", resposta="Schnelle Antwort, unverbindlich", etapa="Schritt"),
+    "en": dict(whats="Message us on WhatsApp", ligar="Call now", orc="Get a free quote", servicos="Services", bairros="Areas we serve",
+               passos="How it works", porque="Why choose us", nome="Your name", tel="Phone", msg="What do you need?", enviar="Request my quote",
+               ok="Thanks! We'll get back to you shortly.", resposta="Fast reply, no obligation", etapa="Step"),
+    "es": dict(whats="Escríbenos por WhatsApp", ligar="Llamar ahora", orc="Pide tu cotización gratis", servicos="Servicios", bairros="Zonas que atendemos",
+               passos="Cómo funciona", porque="Por qué elegirnos", nome="Tu nombre", tel="WhatsApp o teléfono", msg="¿Qué necesitas?",
+               enviar="Enviar solicitud", ok="¡Recibimos tu solicitud! Te respondemos pronto.", resposta="Respuesta rápida, sin compromiso", etapa="Paso"),
+}
+
+MODELOS: dict[str, dict[str, Any]] = {
+    "loja": {"familia": "fisico", "nome": "Loja", "inspiracao": "vitrines de comparação de preço",
+             "descricao": "3 destaques com selo logo no começo, tabela comparativa e um cartão completo por produto. Bom para 'beste X' com muitos produtos."},
+    "revista": {"familia": "fisico", "nome": "Revista (vencedor + alternativas)", "inspiracao": "Wirecutter e Stiftung Warentest",
+                "descricao": "Um vencedor em destaque com veredito, depois 'também é ótimo' e como testamos. Passa confiança; bom para temas de saúde."},
+    "ranking": {"familia": "fisico", "nome": "Ranking com notas", "inspiracao": "RTINGS (notas por critério)",
+                "descricao": "Lista numerada 1, 2, 3 com barras de nota por critério (precisão, uso, custo-benefício). Bom para 'Test' e 'Top 5'."},
+    "comparador": {"familia": "fisico", "nome": "Comparador lado a lado", "inspiracao": "comparadores de ficha técnica",
+                   "descricao": "Tabela grande com ✓/✗ por recurso e cartões curtos. Bom para 'X vs Y' e produtos técnicos."},
+    "review": {"familia": "digital", "nome": "Review de infoproduto", "inspiracao": "reviews honestas de cursos e programas",
+               "descricao": "Caixa de resumo com nota, o que você recebe, para quem é e para quem não é, garantia, prós/contras e veredito."},
+    "bridge": {"familia": "digital", "nome": "Página ponte (pré-venda)", "inspiracao": "bridge pages de afiliados de marketplace",
+               "descricao": "Curta e direta: problema, o que o produto propõe, 3 benefícios, garantia e botão. Para Digistore24/ClickBank/Hotmart."},
+    "servico": {"familia": "local", "nome": "Serviço local", "inspiracao": "sites de rank & rent de serviços",
+                "descricao": "Faixa com WhatsApp e telefone no topo, serviços, bairros atendidos, como funciona e formulário de orçamento."},
+    "orcamento": {"familia": "local", "nome": "Orçamento rápido", "inspiracao": "landing pages de geração de contatos",
+                  "descricao": "Formulário de orçamento em destaque logo no começo, 3 passos e botão de WhatsApp fixo. Para pegar o máximo de contatos."},
+}
+
+
+def _e(s: Any) -> str:
+    return html.escape(str(s or ""))
+
+
+def _t(lang: str) -> dict:
+    return T.get(lang, T["en"])
+
+
+def _estrelas(n: float) -> str:
+    c = round(float(n or 0) * 2) / 2
+    return "".join("★" if i + 1 <= c else ("⯪" if i + 0.5 == c else "☆") for i in range(5))
+
+
+REL = 'rel="sponsored nofollow noopener" target="_blank"'
+SEL = ("melhor", "custo", "premium")
+
+
+def _selo(p: dict, t: dict) -> str:
+    s = p.get("selo")
+    return f'<span class="bap-lx-badge bap-lx-b-{_e(s)}">{_e(t[s])}</span>' if s in SEL else ""
+
+
+def _btn(href: str, txt: str, extra: str = "") -> str:
+    return f'<a class="bap-lx-btn {extra}" href="{_e(href)}" {REL}>{_e(txt)}</a>'
+
+
+def _pc(p: dict, t: dict) -> str:
+    return (f'<div class="bap-lx-pc"><div><p class="bap-lx-pro">{_e(t["pros"])}</p><ul>' + "".join(f"<li>{_e(x)}</li>" for x in p.get("pros") or []) +
+            f'</ul></div><div><p class="bap-lx-con">{_e(t["contras"])}</p><ul>' + "".join(f"<li>{_e(x)}</li>" for x in p.get("contras") or []) + "</ul></div></div>")
+
+
+def _specs(p: dict, t: dict) -> str:
+    d = p.get("dados") or []
+    return (f'<table class="bap-lx-specs"><caption>{_e(t["dados"])}</caption>' +
+            "".join(f'<tr><th>{_e(x["k"])}</th><td>{_e(x["v"])}</td></tr>' for x in d) + "</table>") if d else ""
+
+
+def _nota(p: dict) -> str:
+    return f'<span class="bap-lx-stars">{_estrelas(p.get("nota"))}</span> <b>{float(p.get("nota") or 0):.1f}</b>'
+
+
+def _aviso(txt: str) -> str:
+    return f'<p class="bap-lx-disc">{_e(txt)}</p>'
+
+
+# ---------------- fisicos ----------------
+def _loja(lang, d, link):
+    t, ps = _t(lang), d.get("produtos") or []
+    dest = [p for p in ps if p.get("selo") in SEL][:3] or ps[:3]
+    topo = (f'<div class="bap-lx bap-lx-loja-top"><p class="bap-lx-h">{_e(t["escolha"])}</p><div class="bap-lx-grid">' +
+            "".join(f'<div class="bap-lx-pick">{_selo(p, t)}<p class="bap-lx-name">{_e(p["nome"])}</p><p>{_nota(p)}</p>'
+                    f'<p class="bap-lx-for">{_e(t["ideal"])}: {_e(p.get("ideal_para"))}</p>{_btn(link(p), t["botao"])}</div>' for p in dest) +
+            f'</div>{_aviso(t["aviso_amz"])}</div>')
+    tab = (f'<div class="bap-lx"><p class="bap-lx-h">{_e(t["tabela"])}</p><div class="bap-lx-scroll"><table><thead><tr><th>{_e(t["produto"])}</th>'
+           f'<th>{_e(t["nota"])}</th><th>{_e(t["ideal"])}</th><th></th></tr></thead><tbody>' +
+           "".join(f'<tr><td><b>{_e(p["nome"])}</b><br>{_selo(p, t)}</td><td>{_nota(p)}</td><td>{_e(p.get("ideal_para"))}</td>'
+                   f'<td>{_btn(link(p), t["ver"], "bap-lx-sm")}</td></tr>' for p in ps) + "</tbody></table></div></div>")
+    cards = "".join(f'<div class="bap-lx bap-lx-card" id="produto-{i + 1}">{_selo(p, t)}<h3 class="bap-lx-title">{i + 1}. {_e(p["nome"])}</h3>'
+                    f'<p>{_nota(p)} <span class="bap-lx-mut">· {_e(t["nota"])}</span></p><p>{_e(p.get("resumo"))}</p>'
+                    f'<p class="bap-lx-for"><b>{_e(t["ideal"])}:</b> {_e(p.get("ideal_para"))}</p>{_pc(p, t)}{_specs(p, t)}'
+                    f'{_btn(link(p), t["botao"], "bap-lx-big")}</div>' for i, p in enumerate(ps))
+    como = f'<p class="bap-lx-how"><b>{_e(t["como"])}:</b> {_e(d.get("como_escolhemos"))}</p>' if d.get("como_escolhemos") else ""
+    return {"topo": topo, "corpo": tab + como + cards + _aviso(t["aviso_amz"])}
+
+
+def _revista(lang, d, link):
+    t, ps = _t(lang), d.get("produtos") or []
+    if not ps:
+        return {"topo": "", "corpo": ""}
+    w = next((p for p in ps if p.get("selo") == "melhor"), ps[0])
+    outros = [p for p in ps if p is not w]
+    topo = (f'<div class="bap-lx bap-lx-rev"><p class="bap-lx-kicker">{_e(t["vencedor"])}</p><h3 class="bap-lx-title">{_e(w["nome"])}</h3>'
+            f'<p class="bap-lx-verdict">{_e(w.get("veredito") or w.get("resumo"))}</p><p>{_nota(w)} <span class="bap-lx-mut">· {_e(t["nota"])}</span></p>'
+            f'{_btn(link(w), t["botao"])}' +
+            (f'<div class="bap-lx-also"><p class="bap-lx-kicker2">{_e(t["tambem"])}</p>' +
+             "".join(f'<p><b>{_e(t[p["selo"]]) + ": " if p.get("selo") in SEL else ""}{_e(p["nome"])}</b> — {_e(p.get("ideal_para"))} '
+                     f'<a href="{_e(link(p))}" {REL}>{_e(t["ver"])} →</a></p>' for p in outros[:3]) + "</div>" if outros else "") +
+            f'{_aviso(t["aviso_amz"])}</div>')
+    corpo = (f'<div class="bap-lx bap-lx-rev-how"><p class="bap-lx-h">{_e(t["como"])}</p><p>{_e(d.get("como_escolhemos"))}</p></div>' if d.get("como_escolhemos") else "")
+    corpo += "".join(f'<div class="bap-lx bap-lx-card bap-lx-rev-card">{_selo(p, t)}<h3 class="bap-lx-title">{_e(p["nome"])}</h3>'
+                     f'<p class="bap-lx-verdict">{_e(p.get("veredito") or p.get("resumo"))}</p><p>{_nota(p)}</p>{_pc(p, t)}{_specs(p, t)}'
+                     f'{_btn(link(p), t["botao"], "bap-lx-big")}</div>' for p in ps)
+    return {"topo": topo, "corpo": corpo + _aviso(t["aviso_amz"])}
+
+
+def _barras(p: dict) -> str:
+    cs = p.get("criterios") or []
+    return ('<div class="bap-lx-bars">' + "".join(
+        f'<div class="bap-lx-bar"><span>{_e(c["k"])}</span><i><b style="width:{max(0, min(100, float(c.get("nota") or 0) * 10)):.0f}%"></b></i>'
+        f'<em>{float(c.get("nota") or 0):.1f}</em></div>' for c in cs) + "</div>") if cs else ""
+
+
+def _ranking(lang, d, link):
+    t, ps = _t(lang), d.get("produtos") or []
+    ps = sorted(ps, key=lambda p: -float(p.get("nota") or 0))
+    topo = (f'<div class="bap-lx bap-lx-rank-top"><p class="bap-lx-h">{_e(t["ranking"])}</p><ol class="bap-lx-ol">' +
+            "".join(f'<li><a href="#produto-{i + 1}"><span class="bap-lx-n">{i + 1}</span><span class="bap-lx-rn">{_e(p["nome"])}</span>'
+                    f'<span class="bap-lx-score">{float(p.get("nota") or 0) * 2:.1f}</span></a></li>' for i, p in enumerate(ps)) +
+            f'</ol>{_aviso(t["aviso_amz"])}</div>')
+    corpo = "".join(f'<div class="bap-lx bap-lx-card bap-lx-rank-card" id="produto-{i + 1}"><div class="bap-lx-rhead"><span class="bap-lx-big-n">{i + 1}</span>'
+                    f'<div><h3 class="bap-lx-title">{_e(p["nome"])}</h3>{_selo(p, t)}</div><span class="bap-lx-score bap-lx-score-big">{float(p.get("nota") or 0) * 2:.1f}</span></div>'
+                    f'<p>{_e(p.get("resumo"))}</p>{_barras(p)}<p class="bap-lx-for"><b>{_e(t["ideal"])}:</b> {_e(p.get("ideal_para"))}</p>'
+                    f'{_pc(p, t)}{_btn(link(p), t["botao"], "bap-lx-big")}</div>' for i, p in enumerate(ps))
+    return {"topo": topo, "corpo": corpo + _aviso(t["aviso_amz"])}
+
+
+def _comparador(lang, d, link):
+    t, ps = _t(lang), d.get("produtos") or []
+    chaves: list[str] = []
+    for p in ps:
+        for x in p.get("dados") or []:
+            if x["k"] not in chaves:
+                chaves.append(x["k"])
+    chaves = chaves[:8]
+
+    def cel(p, k):
+        v = next((x["v"] for x in p.get("dados") or [] if x["k"] == k), None)
+        if v is None:
+            return '<td class="bap-lx-x">✗</td>'
+        if str(v).strip().lower() in ("ja", "yes", "sí", "si", "sim", "✓"):
+            return '<td class="bap-lx-ok">✓</td>'
+        return f"<td>{_e(v)}</td>"
+    tab = (f'<div class="bap-lx bap-lx-cmp"><p class="bap-lx-h">{_e(t["tabela"])}</p><div class="bap-lx-scroll"><table><thead><tr><th></th>' +
+           "".join(f'<th>{_e(p["nome"])}<br>{_selo(p, t)}</th>' for p in ps) + "</tr></thead><tbody>" +
+           f'<tr><th>{_e(t["nota"])}</th>' + "".join(f"<td>{_nota(p)}</td>" for p in ps) + "</tr>" +
+           "".join(f"<tr><th>{_e(k)}</th>" + "".join(cel(p, k) for p in ps) + "</tr>" for k in chaves) +
+           f'<tr><th>{_e(t["ideal"])}</th>' + "".join(f"<td>{_e(p.get('ideal_para'))}</td>" for p in ps) + "</tr>" +
+           "<tr><th></th>" + "".join(f"<td>{_btn(link(p), t['ver'], 'bap-lx-sm')}</td>" for p in ps) + "</tr>" +
+           f'</tbody></table></div>{_aviso(t["aviso_amz"])}</div>')
+    corpo = '<div class="bap-lx-mini">' + "".join(
+        f'<div class="bap-lx bap-lx-card">{_selo(p, t)}<p class="bap-lx-name">{_e(p["nome"])}</p><p>{_e(p.get("resumo"))}</p>{_pc(p, t)}'
+        f'{_btn(link(p), t["botao"])}</div>' for p in ps) + "</div>"
+    return {"topo": tab, "corpo": corpo + _aviso(t["aviso_amz"])}
+
+
+# ---------------- digitais ----------------
+def _review(lang, d, link):
+    t = _t(lang)
+    p = d.get("produto") or {}
+    href = link(p)
+    lista = lambda xs: "<ul>" + "".join(f"<li>{_e(x)}</li>" for x in xs or []) + "</ul>"  # noqa: E731
+    topo = (f'<div class="bap-lx bap-lx-dig"><div class="bap-lx-dhead"><div><p class="bap-lx-kicker">{_e(t["resumo"])}</p>'
+            f'<h3 class="bap-lx-title">{_e(p.get("nome"))}</h3><p>{_e(p.get("oque_e"))}</p></div>'
+            f'<div class="bap-lx-dscore"><b>{float(p.get("nota") or 0):.1f}</b><span>{_estrelas(p.get("nota"))}</span><small>{_e(t["nota"])}</small></div></div>'
+            f'{_btn(href, t["botao_dig"], "bap-lx-big bap-lx-green")}{_aviso(t["aviso_dig"])}</div>')
+    corpo = (f'<div class="bap-lx bap-lx-dig2"><div class="bap-lx-cols"><div><p class="bap-lx-h">{_e(t["recebe"])}</p>{lista(p.get("oque_recebe"))}</div>'
+             f'<div><p class="bap-lx-h">{_e(t["paraquem"])}</p>{lista(p.get("para_quem"))}<p class="bap-lx-h">{_e(t["naopara"])}</p>{lista(p.get("nao_para_quem"))}</div></div>'
+             f'{_pc(p, t)}' + (f'<p class="bap-lx-guar">🛡 <b>{_e(t["garantia"])}:</b> {_e(p.get("garantia"))}</p>' if p.get("garantia") else "") +
+             f'<div class="bap-lx-verdict-box"><p class="bap-lx-kicker">{_e(t["veredito"])}</p><p>{_e(p.get("veredito"))}</p>{_btn(href, t["botao_dig"], "bap-lx-big bap-lx-green")}</div>'
+             f'{_aviso(t["aviso_dig"])}</div>')
+    return {"topo": topo, "corpo": corpo}
+
+
+def _bridge(lang, d, link):
+    t = _t(lang)
+    p = d.get("produto") or {}
+    href = link(p)
+    topo = (f'<div class="bap-lx bap-lx-bridge"><p class="bap-lx-problem">{_e(p.get("problema"))}</p><h3 class="bap-lx-title">{_e(p.get("nome"))}</h3>'
+            f'<p>{_e(p.get("oque_e"))}</p><ul class="bap-lx-checks">' + "".join(f"<li>{_e(x)}</li>" for x in (p.get("beneficios") or p.get("oque_recebe") or [])[:3]) +
+            "</ul>" + (f'<p class="bap-lx-guar">🛡 {_e(p.get("garantia"))}</p>' if p.get("garantia") else "") +
+            f'{_btn(href, t["botao_dig"], "bap-lx-big bap-lx-green")}{_aviso(t["aviso_dig"])}</div>')
+    corpo = (f'<div class="bap-lx bap-lx-bridge bap-lx-bridge2"><p class="bap-lx-h">{_e(t["veredito"])}</p><p>{_e(p.get("veredito"))}</p>'
+             f'{_btn(href, t["botao_dig"], "bap-lx-big bap-lx-green")}</div>')
+    return {"topo": topo, "corpo": corpo}
+
+
+# ---------------- locais (aluguel de sites) ----------------
+def _wa(txt: str, extra: str = "") -> str:  # o plugin troca #bap-wa pelo WhatsApp atual do inquilino
+    return f'<a class="bap-lx-btn bap-lx-wa {extra}" href="#bap-wa" data-bap-lead="whatsapp">{_e(txt)}</a>'
+
+
+def _tel(txt: str) -> str:
+    return f'<a class="bap-lx-btn bap-lx-tel" href="#bap-tel" data-bap-lead="telefone">{_e(txt)}</a>'
+
+
+def _form(tl: dict) -> str:
+    return (f'<form class="bap-lead-form" data-bap-lead="form"><input type="text" name="nome" placeholder="{_e(tl["nome"])}" required>'
+            f'<input type="tel" name="telefone" placeholder="{_e(tl["tel"])}" required><textarea name="mensagem" rows="3" placeholder="{_e(tl["msg"])}"></textarea>'
+            f'<input type="text" name="site" class="bap-hp" tabindex="-1" autocomplete="off"><button type="submit" class="bap-lx-btn bap-lx-big">{_e(tl["enviar"])}</button>'
+            f'<p class="bap-lead-ok" hidden>{_e(tl["ok"])}</p></form>')
+
+
+def _servico(lang, d, link):
+    tl = TL.get(lang, TL["pt"])
+    topo = (f'<div class="bap-lx bap-lx-local"><p class="bap-lx-h">{_e(d.get("chamada") or tl["orc"])}</p><p class="bap-lx-mut">{_e(tl["resposta"])}</p>'
+            f'<div class="bap-lx-row">{_wa(tl["whats"])}{_tel(tl["ligar"])}</div></div>')
+    sv = d.get("servicos") or []
+    corpo = ""
+    if sv:
+        corpo += (f'<div class="bap-lx"><p class="bap-lx-h">{_e(tl["servicos"])}</p><div class="bap-lx-grid">' +
+                  "".join(f'<div class="bap-lx-pick"><p class="bap-lx-name">{_e(s.get("titulo"))}</p><p>{_e(s.get("texto"))}</p></div>' for s in sv) + "</div></div>")
+    if d.get("passos"):
+        corpo += (f'<div class="bap-lx"><p class="bap-lx-h">{_e(tl["passos"])}</p><ol class="bap-lx-steps">' +
+                  "".join(f"<li>{_e(x)}</li>" for x in d["passos"]) + "</ol></div>")
+    if d.get("bairros"):
+        corpo += f'<div class="bap-lx"><p class="bap-lx-h">{_e(tl["bairros"])}</p><p class="bap-lx-tags">' + "".join(f"<span>{_e(b)}</span>" for b in d["bairros"]) + "</p></div>"
+    corpo += f'<div class="bap-lx bap-lx-local" id="orcamento"><p class="bap-lx-h">{_e(tl["orc"])}</p>{_form(tl)}<div class="bap-lx-row">{_wa(tl["whats"])}</div></div>'
+    return {"topo": topo, "corpo": corpo}
+
+
+def _orcamento(lang, d, link):
+    tl = TL.get(lang, TL["pt"])
+    topo = (f'<div class="bap-lx bap-lx-local bap-lx-orc" id="orcamento"><div class="bap-lx-cols"><div><p class="bap-lx-h">{_e(d.get("chamada") or tl["orc"])}</p>'
+            f'<ol class="bap-lx-steps">' + "".join(f"<li>{_e(x)}</li>" for x in (d.get("passos") or [])[:3]) + f'</ol>{_wa(tl["whats"])}</div>'
+            f'<div>{_form(tl)}</div></div></div>')
+    corpo = (f'<div class="bap-lx bap-lx-local"><p class="bap-lx-h">{_e(tl["orc"])}</p><div class="bap-lx-row">{_wa(tl["whats"])}{_tel(tl["ligar"])}'
+             f'<a class="bap-lx-btn" href="#orcamento">{_e(tl["enviar"])}</a></div></div>')
+    return {"topo": topo, "corpo": corpo}
+
+
+RENDER: dict[str, Callable] = {"loja": _loja, "revista": _revista, "ranking": _ranking, "comparador": _comparador,
+                               "review": _review, "bridge": _bridge, "servico": _servico, "orcamento": _orcamento}
+
+
+def escolher(familia: str, keyword: str, preferido: str | None = None) -> str:
+    """Modelo a usar: o pedido no artigo/ajuste, ou automatico pela palavra-chave."""
+    if preferido and preferido in MODELOS and MODELOS[preferido]["familia"] == familia:
+        return preferido
+    k = f" {keyword.lower()} "
+    if familia == "fisico":
+        if re.search(r"\bvs\.?\b|versus| oder | o | or ", k):
+            return "comparador"
+        if any(x in k for x in (" test", "testsieger", " top ", "ranking", " mejores ", " best ")):
+            return "ranking"
+        if any(x in k for x in ("beste ", "empfehlung", "mejor ", "recomend", "melhor ")):
+            return "revista"
+        return "loja"
+    if familia == "digital":
+        return "review" if any(x in k for x in ("review", "erfahrung", "test", "opinion", "opiniones", "funciona", "seriös", "legit", "scam")) else "bridge"
+    return "servico"
+
+
+def render(modelo: str, lang: str, dados: dict, link: Callable[[dict], str]) -> dict[str, str]:
+    return RENDER[modelo](lang, dados, link)
+
+
+def inserir(html_body: str, partes: dict[str, str]) -> str:
+    """Topo depois da introducao (antes do 1o H2); corpo antes do FAQ/fontes, ou no fim."""
+    h2 = [m.start() for m in re.finditer(r"<h2", html_body)]
+    pos_topo = h2[0] if h2 else 0
+    m = re.search(r'<(?:h2|div)[^>]*>\s*(?:Häufige Fragen|FAQ|Preguntas frecuentes|Perguntas frequentes|Frequently Asked|Quellen|Fuentes|Fontes|Sources)', html_body)
+    pos_corpo = m.start() if m and m.start() >= pos_topo else len(html_body)
+    return html_body[:pos_topo] + partes.get("topo", "") + html_body[pos_topo:pos_corpo] + partes.get("corpo", "") + html_body[pos_corpo:]
+
+
+CSS = """
+.bap-lx{all:revert;box-sizing:border-box;font-family:inherit;border:1px solid #e3e6e6;border-radius:12px;background:#fff;padding:18px 20px;margin:26px 0;color:#0f1111;line-height:1.5}
+.bap-lx *{box-sizing:border-box}.bap-lx p{margin:.4em 0}.bap-lx ul,.bap-lx ol{margin:.3em 0;padding-left:20px}
+.bap-lx-h{font-weight:800;font-size:1.12em;margin:0 0 10px!important}.bap-lx-mut{color:#565959;font-size:.9em}
+.bap-lx-grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.bap-lx-pick{background:#fff;border:1px solid #e3e6e6;border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:4px}
+.bap-lx-loja-top{background:#f7fafa;border-color:#d5d9d9}
+.bap-lx-name{font-weight:700;margin:0}.bap-lx-for{font-size:.93em;color:#333}
+.bap-lx-stars{color:#de7921;letter-spacing:1px}
+.bap-lx-badge{display:inline-block;align-self:flex-start;font-size:.72em;font-weight:700;padding:3px 9px;border-radius:4px;background:#232f3e;color:#fff;text-transform:uppercase;letter-spacing:.03em}
+.bap-lx-b-melhor{background:#c45500}.bap-lx-b-custo{background:#067d62}.bap-lx-b-premium{background:#232f3e}
+.bap-lx-btn{display:inline-block;text-align:center;background:#ffd814;border:1px solid #fcd200;color:#0f1111!important;text-decoration:none!important;font-weight:700;border-radius:999px;padding:10px 18px;margin-top:auto;font-size:.95em;box-shadow:0 2px 5px rgba(0,0,0,.08);cursor:pointer}
+.bap-lx-btn:hover{filter:brightness(.96)}.bap-lx-big{display:block;max-width:380px;margin:14px 0 0;padding:13px 18px;font-size:1.02em}.bap-lx-sm{padding:6px 12px;font-size:.85em}
+.bap-lx-green{background:#16a34a;border-color:#15803d;color:#fff!important}
+.bap-lx-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.bap-lx table{width:100%;border-collapse:collapse;font-size:.93em;margin:0}
+.bap-lx th,.bap-lx td{border-bottom:1px solid #e3e6e6;padding:9px 8px;text-align:left;vertical-align:middle}
+.bap-lx thead th{background:#f0f2f2}
+.bap-lx-title{margin:6px 0 4px!important;font-size:1.25em!important;line-height:1.25!important}
+.bap-lx-pc{display:grid;gap:10px;grid-template-columns:1fr 1fr;margin:10px 0}
+.bap-lx-pro{color:#067d62;font-weight:700}.bap-lx-con{color:#b12704;font-weight:700}
+.bap-lx-specs{margin-top:8px!important}.bap-lx-specs caption{text-align:left;font-weight:700;padding:6px 0}.bap-lx-specs th{width:42%;background:#f7fafa;font-weight:600}
+.bap-lx-disc{font-size:.78em!important;color:#565959}.bap-lx-how{font-size:.95em;color:#333}
+.bap-lx-rev{border:0;border-top:4px solid #111;border-radius:0;background:#faf8f3;padding:22px}
+.bap-lx-kicker{font-size:.78em;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#b45309;margin:0!important}
+.bap-lx-kicker2{font-weight:800;margin:14px 0 4px!important}
+.bap-lx-verdict{font-size:1.05em;font-style:italic}.bap-lx-also{border-top:1px solid #e7e2d6;margin-top:14px;padding-top:6px}
+.bap-lx-also a{color:#b45309;font-weight:700}
+.bap-lx-rank-top{background:#0f172a;color:#f8fafc;border:0}.bap-lx-rank-top .bap-lx-disc{color:#94a3b8}
+.bap-lx-ol{list-style:none;padding:0!important}.bap-lx-ol a{display:flex;align-items:center;gap:12px;color:#f8fafc!important;text-decoration:none!important;padding:8px 0;border-bottom:1px solid #1e293b}
+.bap-lx-n{width:28px;height:28px;border-radius:50%;background:#f59e0b;color:#0f172a;font-weight:800;display:grid;place-items:center;flex:none}
+.bap-lx-rn{flex:1}.bap-lx-score{font-weight:800;background:#22c55e;color:#04210f;border-radius:6px;padding:2px 8px}
+.bap-lx-rhead{display:flex;align-items:center;gap:12px}.bap-lx-big-n{font-size:2.4em;font-weight:900;color:#cbd5e1;line-height:1}
+.bap-lx-rhead>div{flex:1}.bap-lx-score-big{font-size:1.3em;padding:6px 10px}
+.bap-lx-bars{display:grid;gap:6px;margin:10px 0}.bap-lx-bar{display:grid;grid-template-columns:minmax(90px,30%) 1fr 34px;align-items:center;gap:8px;font-size:.9em}
+.bap-lx-bar i{height:8px;background:#e5e7eb;border-radius:9px;overflow:hidden}.bap-lx-bar b{display:block;height:100%;background:#22c55e}.bap-lx-bar em{font-style:normal;font-weight:700;text-align:right}
+.bap-lx-cmp th{background:#f8fafc;white-space:nowrap}.bap-lx-cmp thead th{vertical-align:bottom}
+.bap-lx-ok{color:#16a34a;font-weight:800;font-size:1.1em}.bap-lx-x{color:#dc2626;font-weight:800}
+.bap-lx-mini{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}.bap-lx-mini .bap-lx{margin:0}
+.bap-lx-dig{background:linear-gradient(135deg,#f0fdf4,#fff);border-color:#bbf7d0}
+.bap-lx-dhead{display:flex;gap:16px;align-items:flex-start}.bap-lx-dhead>div:first-child{flex:1}
+.bap-lx-dscore{text-align:center;background:#16a34a;color:#fff;border-radius:12px;padding:10px 14px;min-width:96px}
+.bap-lx-dscore b{font-size:2em;display:block;line-height:1}.bap-lx-dscore span{color:#fde68a;display:block}.bap-lx-dscore small{font-size:.7em;opacity:.9}
+.bap-lx-cols{display:grid;gap:16px;grid-template-columns:1fr 1fr}
+.bap-lx-guar{background:#fefce8;border:1px dashed #eab308;border-radius:8px;padding:10px 12px}
+.bap-lx-verdict-box{background:#f8fafc;border-radius:10px;padding:14px;margin-top:12px}
+.bap-lx-bridge{border:2px solid #16a34a;background:#fff}.bap-lx-problem{font-weight:700;color:#b91c1c}
+.bap-lx-checks{list-style:none;padding:0!important}.bap-lx-checks li{padding-left:28px;position:relative;margin:6px 0}
+.bap-lx-checks li::before{content:"✓";position:absolute;left:0;top:-1px;width:20px;height:20px;border-radius:50%;background:#16a34a;color:#fff;font-size:.8em;display:grid;place-items:center}
+.bap-lx-local{background:#0b3b5c;color:#fff;border:0}.bap-lx-local .bap-lx-mut{color:#cfe3f1}
+.bap-lx-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.bap-lx-wa{background:#25d366;border-color:#1ebe5b;color:#fff!important}.bap-lx-tel{background:#fff;border-color:#fff}
+.bap-lx-steps{counter-reset:s;list-style:none;padding:0!important}.bap-lx-steps li{counter-increment:s;padding-left:38px;position:relative;margin:10px 0}
+.bap-lx-steps li::before{content:counter(s);position:absolute;left:0;top:-2px;width:28px;height:28px;border-radius:50%;background:#f59e0b;color:#111;font-weight:800;display:grid;place-items:center}
+.bap-lx-tags span{display:inline-block;background:#eef2f7;border-radius:99px;padding:4px 12px;margin:3px;font-size:.9em}
+.bap-lead-form{display:grid;gap:8px}.bap-lead-form input,.bap-lead-form textarea{width:100%;font:inherit;font-size:16px;padding:12px;border:1px solid #cbd5e1;border-radius:8px;color:#111;background:#fff}
+.bap-hp{position:absolute!important;left:-9999px!important}.bap-lead-ok{background:#dcfce7;color:#14532d;border-radius:8px;padding:10px}
+.bap-lx-orc .bap-lx-cols{align-items:start}
+@media(max-width:600px){.bap-lx{padding:14px;border-radius:10px}.bap-lx-pc,.bap-lx-cols{grid-template-columns:1fr}.bap-lx-big{max-width:none}.bap-lx-dhead{flex-direction:column}}
+"""

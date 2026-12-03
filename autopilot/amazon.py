@@ -91,11 +91,13 @@ ESQUEMA = {"type": "object", "properties": {
     "produtos": {"type": "array", "items": {"type": "object", "properties": {
         "nome": {"type": "string"}, "marca": {"type": "string"}, "asin": {"type": "string"}, "busca": {"type": "string"},
         "selo": {"type": "string", "enum": ["melhor", "custo", "premium", "nenhum"]},
-        "nota": {"type": "number"}, "ideal_para": {"type": "string"}, "resumo": {"type": "string"},
+        "nota": {"type": "number"}, "ideal_para": {"type": "string"}, "resumo": {"type": "string"}, "veredito": {"type": "string"},
+        "criterios": {"type": "array", "items": {"type": "object", "properties": {"k": {"type": "string"}, "nota": {"type": "number"}},
+                                                 "required": ["k", "nota"]}},
         "pros": {"type": "array", "items": {"type": "string"}}, "contras": {"type": "array", "items": {"type": "string"}},
         "dados": {"type": "array", "items": {"type": "object", "properties": {"k": {"type": "string"}, "v": {"type": "string"}},
                                              "required": ["k", "v"]}}},
-        "required": ["nome", "marca", "asin", "busca", "selo", "nota", "ideal_para", "resumo", "pros", "contras", "dados"]}}},
+        "required": ["nome", "marca", "asin", "busca", "selo", "nota", "ideal_para", "resumo", "veredito", "criterios", "pros", "contras", "dados"]}}},
     "required": ["como_escolhemos", "produtos"]}
 
 
@@ -111,6 +113,9 @@ def escolher_produtos(blog: Blog, keyword: str, n: int = 5) -> dict[str, Any]:
               "- selo: exatamente um 'melhor', um 'custo' e um 'premium'; o resto 'nenhum'.\n"
               "- nota: nota da redacao de 1.0 a 5.0 (criterio proprio, nunca as estrelas da Amazon).\n"
               "- dados: 3 a 5 especificacoes objetivas (tamanho, potencia, dose, material...). Nunca preco.\n"
+              "- veredito: 1 frase de conclusao da redacao sobre o produto.\n"
+              "- criterios: 4 notas de 0 a 10 com os MESMOS nomes para todos os produtos (ex.: precisao, uso, recursos, custo-beneficio).\n"
+              "- dados: use as MESMAS chaves para todos os produtos (para a tabela comparativa); recurso sim/nao como 'ja'/'yes'/'sí'.\n"
               "- pros 3, contras 2, honestos. Nada de promessa de cura. Textos no idioma do blog.\n"
               "- como_escolhemos: 2 frases no idioma do blog explicando os criterios.")
     notas = ""

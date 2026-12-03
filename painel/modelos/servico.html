@@ -1,0 +1,66 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Modelo Serviço local</title><style>body{margin:0;background:#f4f4f5;font:17px/1.7 Georgia,serif;color:#1d1d1f}
+.note{font:14px/1.5 system-ui,sans-serif;background:#1f2937;color:#fff;padding:10px 16px}main{max-width:760px;margin:0 auto;background:#fff;padding:26px 20px 40px}
+h1{font-size:1.8em;line-height:1.2}h2{font-size:1.35em;margin-top:1.5em}.bap-lx{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px}
+
+.bap-lx{all:revert;box-sizing:border-box;font-family:inherit;border:1px solid #e3e6e6;border-radius:12px;background:#fff;padding:18px 20px;margin:26px 0;color:#0f1111;line-height:1.5}
+.bap-lx *{box-sizing:border-box}.bap-lx p{margin:.4em 0}.bap-lx ul,.bap-lx ol{margin:.3em 0;padding-left:20px}
+.bap-lx-h{font-weight:800;font-size:1.12em;margin:0 0 10px!important}.bap-lx-mut{color:#565959;font-size:.9em}
+.bap-lx-grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.bap-lx-pick{background:#fff;border:1px solid #e3e6e6;border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:4px}
+.bap-lx-loja-top{background:#f7fafa;border-color:#d5d9d9}
+.bap-lx-name{font-weight:700;margin:0}.bap-lx-for{font-size:.93em;color:#333}
+.bap-lx-stars{color:#de7921;letter-spacing:1px}
+.bap-lx-badge{display:inline-block;align-self:flex-start;font-size:.72em;font-weight:700;padding:3px 9px;border-radius:4px;background:#232f3e;color:#fff;text-transform:uppercase;letter-spacing:.03em}
+.bap-lx-b-melhor{background:#c45500}.bap-lx-b-custo{background:#067d62}.bap-lx-b-premium{background:#232f3e}
+.bap-lx-btn{display:inline-block;text-align:center;background:#ffd814;border:1px solid #fcd200;color:#0f1111!important;text-decoration:none!important;font-weight:700;border-radius:999px;padding:10px 18px;margin-top:auto;font-size:.95em;box-shadow:0 2px 5px rgba(0,0,0,.08);cursor:pointer}
+.bap-lx-btn:hover{filter:brightness(.96)}.bap-lx-big{display:block;max-width:380px;margin:14px 0 0;padding:13px 18px;font-size:1.02em}.bap-lx-sm{padding:6px 12px;font-size:.85em}
+.bap-lx-green{background:#16a34a;border-color:#15803d;color:#fff!important}
+.bap-lx-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.bap-lx table{width:100%;border-collapse:collapse;font-size:.93em;margin:0}
+.bap-lx th,.bap-lx td{border-bottom:1px solid #e3e6e6;padding:9px 8px;text-align:left;vertical-align:middle}
+.bap-lx thead th{background:#f0f2f2}
+.bap-lx-title{margin:6px 0 4px!important;font-size:1.25em!important;line-height:1.25!important}
+.bap-lx-pc{display:grid;gap:10px;grid-template-columns:1fr 1fr;margin:10px 0}
+.bap-lx-pro{color:#067d62;font-weight:700}.bap-lx-con{color:#b12704;font-weight:700}
+.bap-lx-specs{margin-top:8px!important}.bap-lx-specs caption{text-align:left;font-weight:700;padding:6px 0}.bap-lx-specs th{width:42%;background:#f7fafa;font-weight:600}
+.bap-lx-disc{font-size:.78em!important;color:#565959}.bap-lx-how{font-size:.95em;color:#333}
+.bap-lx-rev{border:0;border-top:4px solid #111;border-radius:0;background:#faf8f3;padding:22px}
+.bap-lx-kicker{font-size:.78em;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#b45309;margin:0!important}
+.bap-lx-kicker2{font-weight:800;margin:14px 0 4px!important}
+.bap-lx-verdict{font-size:1.05em;font-style:italic}.bap-lx-also{border-top:1px solid #e7e2d6;margin-top:14px;padding-top:6px}
+.bap-lx-also a{color:#b45309;font-weight:700}
+.bap-lx-rank-top{background:#0f172a;color:#f8fafc;border:0}.bap-lx-rank-top .bap-lx-disc{color:#94a3b8}
+.bap-lx-ol{list-style:none;padding:0!important}.bap-lx-ol a{display:flex;align-items:center;gap:12px;color:#f8fafc!important;text-decoration:none!important;padding:8px 0;border-bottom:1px solid #1e293b}
+.bap-lx-n{width:28px;height:28px;border-radius:50%;background:#f59e0b;color:#0f172a;font-weight:800;display:grid;place-items:center;flex:none}
+.bap-lx-rn{flex:1}.bap-lx-score{font-weight:800;background:#22c55e;color:#04210f;border-radius:6px;padding:2px 8px}
+.bap-lx-rhead{display:flex;align-items:center;gap:12px}.bap-lx-big-n{font-size:2.4em;font-weight:900;color:#cbd5e1;line-height:1}
+.bap-lx-rhead>div{flex:1}.bap-lx-score-big{font-size:1.3em;padding:6px 10px}
+.bap-lx-bars{display:grid;gap:6px;margin:10px 0}.bap-lx-bar{display:grid;grid-template-columns:minmax(90px,30%) 1fr 34px;align-items:center;gap:8px;font-size:.9em}
+.bap-lx-bar i{height:8px;background:#e5e7eb;border-radius:9px;overflow:hidden}.bap-lx-bar b{display:block;height:100%;background:#22c55e}.bap-lx-bar em{font-style:normal;font-weight:700;text-align:right}
+.bap-lx-cmp th{background:#f8fafc;white-space:nowrap}.bap-lx-cmp thead th{vertical-align:bottom}
+.bap-lx-ok{color:#16a34a;font-weight:800;font-size:1.1em}.bap-lx-x{color:#dc2626;font-weight:800}
+.bap-lx-mini{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}.bap-lx-mini .bap-lx{margin:0}
+.bap-lx-dig{background:linear-gradient(135deg,#f0fdf4,#fff);border-color:#bbf7d0}
+.bap-lx-dhead{display:flex;gap:16px;align-items:flex-start}.bap-lx-dhead>div:first-child{flex:1}
+.bap-lx-dscore{text-align:center;background:#16a34a;color:#fff;border-radius:12px;padding:10px 14px;min-width:96px}
+.bap-lx-dscore b{font-size:2em;display:block;line-height:1}.bap-lx-dscore span{color:#fde68a;display:block}.bap-lx-dscore small{font-size:.7em;opacity:.9}
+.bap-lx-cols{display:grid;gap:16px;grid-template-columns:1fr 1fr}
+.bap-lx-guar{background:#fefce8;border:1px dashed #eab308;border-radius:8px;padding:10px 12px}
+.bap-lx-verdict-box{background:#f8fafc;border-radius:10px;padding:14px;margin-top:12px}
+.bap-lx-bridge{border:2px solid #16a34a;background:#fff}.bap-lx-problem{font-weight:700;color:#b91c1c}
+.bap-lx-checks{list-style:none;padding:0!important}.bap-lx-checks li{padding-left:28px;position:relative;margin:6px 0}
+.bap-lx-checks li::before{content:"✓";position:absolute;left:0;top:-1px;width:20px;height:20px;border-radius:50%;background:#16a34a;color:#fff;font-size:.8em;display:grid;place-items:center}
+.bap-lx-local{background:#0b3b5c;color:#fff;border:0}.bap-lx-local .bap-lx-mut{color:#cfe3f1}
+.bap-lx-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.bap-lx-wa{background:#25d366;border-color:#1ebe5b;color:#fff!important}.bap-lx-tel{background:#fff;border-color:#fff}
+.bap-lx-steps{counter-reset:s;list-style:none;padding:0!important}.bap-lx-steps li{counter-increment:s;padding-left:38px;position:relative;margin:10px 0}
+.bap-lx-steps li::before{content:counter(s);position:absolute;left:0;top:-2px;width:28px;height:28px;border-radius:50%;background:#f59e0b;color:#111;font-weight:800;display:grid;place-items:center}
+.bap-lx-tags span{display:inline-block;background:#eef2f7;border-radius:99px;padding:4px 12px;margin:3px;font-size:.9em}
+.bap-lead-form{display:grid;gap:8px}.bap-lead-form input,.bap-lead-form textarea{width:100%;font:inherit;font-size:16px;padding:12px;border:1px solid #cbd5e1;border-radius:8px;color:#111;background:#fff}
+.bap-hp{position:absolute!important;left:-9999px!important}.bap-lead-ok{background:#dcfce7;color:#14532d;border-radius:8px;padding:10px}
+.bap-lx-orc .bap-lx-cols{align-items:start}
+@media(max-width:600px){.bap-lx{padding:14px;border-radius:10px}.bap-lx-pc,.bap-lx-cols{grid-template-columns:1fr}.bap-lx-big{max-width:none}.bap-lx-dhead{flex-direction:column}}
+</style></head><body><div class="note"><b>Serviço local</b> · Faixa com WhatsApp e telefone no topo, serviços, bairros atendidos, como funciona e formulário de orçamento. Produtos, nomes e notas são fictícios.</div>
+<main><h1>Vidraçaria em Belo Horizonte: box, espelho e vidro temperado</h1><p>Procurando vidraçaria em BH? Explicamos tipos de vidro, cuidados e como pedir um orçamento sem compromisso.</p><div class="bap-lx bap-lx-local"><p class="bap-lx-h">Precisa de box, espelho ou vidro temperado em BH?</p><p class="bap-lx-mut">Resposta rápida, sem compromisso</p><div class="bap-lx-row"><a class="bap-lx-btn bap-lx-wa " href="#bap-wa" data-bap-lead="whatsapp">Chamar no WhatsApp</a><a class="bap-lx-btn bap-lx-tel" href="#bap-tel" data-bap-lead="telefone">Ligar agora</a></div></div><h2>O que observar antes de escolher</h2><p>Este é o texto normal do artigo, escrito pelo sistema com a palavra-chave, as dúvidas das pessoas e as fontes. O layout entra antes e depois dele.</p><div class="bap-lx"><p class="bap-lx-h">Serviços</p><div class="bap-lx-grid"><div class="bap-lx-pick"><p class="bap-lx-name">Box para banheiro</p><p>Box de vidro temperado sob medida, instalado em poucos dias.</p></div><div class="bap-lx-pick"><p class="bap-lx-name">Espelhos</p><p>Espelhos para banheiro, sala e academia, com ou sem moldura.</p></div><div class="bap-lx-pick"><p class="bap-lx-name">Janelas e portas</p><p>Vidro temperado e laminado para janelas, portas e sacadas.</p></div><div class="bap-lx-pick"><p class="bap-lx-name">Guarda-corpo</p><p>Guarda-corpo de vidro para escadas, varandas e piscinas.</p></div><div class="bap-lx-pick"><p class="bap-lx-name">Manutenção</p><p>Troca de roldanas, borrachas e ajustes em box e janelas.</p></div></div></div><div class="bap-lx"><p class="bap-lx-h">Como funciona</p><ol class="bap-lx-steps"><li>Mande uma mensagem com o que precisa</li><li>Agendamos a medição sem custo</li><li>Receba o orçamento e marque a instalação</li></ol></div><div class="bap-lx"><p class="bap-lx-h">Atendemos em</p><p class="bap-lx-tags"><span>Savassi</span><span>Funcionários</span><span>Lourdes</span><span>Pampulha</span><span>Buritis</span><span>Belvedere</span><span>Castelo</span><span>Sion</span><span>Cidade Nova</span><span>Barreiro</span><span>Venda Nova</span><span>Santa Efigênia</span></p></div><div class="bap-lx bap-lx-local" id="orcamento"><p class="bap-lx-h">Pedir orçamento grátis</p><form class="bap-lead-form" data-bap-lead="form"><input type="text" name="nome" placeholder="Seu nome" required><input type="tel" name="telefone" placeholder="WhatsApp ou telefone" required><textarea name="mensagem" rows="3" placeholder="O que você precisa?"></textarea><input type="text" name="site" class="bap-hp" tabindex="-1" autocomplete="off"><button type="submit" class="bap-lx-btn bap-lx-big">Enviar pedido de orçamento</button><p class="bap-lead-ok" hidden>Recebemos seu pedido! Respondemos em breve.</p></form><div class="bap-lx-row"><a class="bap-lx-btn bap-lx-wa " href="#bap-wa" data-bap-lead="whatsapp">Chamar no WhatsApp</a></div></div><h2>Perguntas frequentes</h2><p><b>Exemplo de pergunta?</b> Exemplo de resposta curta e útil.</p></main><script>document.querySelectorAll('a[href="#bap-wa"],a[href="#bap-tel"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();alert('No site, aqui abre o WhatsApp/telefone de quem alugou o site.')}));
+document.querySelectorAll('.bap-lead-form').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();f.querySelector('.bap-lead-ok').hidden=false}));</script></body></html>

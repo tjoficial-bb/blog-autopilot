@@ -24,7 +24,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           sparse-checkout: painel
-      - run: mkdir -p _site && cp painel/Painel-Blog-Autopilot.html _site/index.html && touch _site/.nojekyll
+      - run: mkdir -p _site && cp painel/Painel-Blog-Autopilot.html _site/index.html && cp -r painel/modelos _site/modelos && touch _site/.nojekyll
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

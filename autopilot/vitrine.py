@@ -1,0 +1,98 @@
+"""Monta e insere o modelo de layout certo em cada artigo novo (produto fisico, produto digital ou site de aluguel)."""
+from __future__ import annotations
+
+from typing import Any
+
+from . import layouts, llm
+from .config import Blog
+from .storage import log
+
+DIGITAIS = ("digistore24", "clickbank", "hotmart", "nutriprofits", "buygoods", "maxweb")
+
+ESQ_DIG = {"type": "object", "properties": {"produto": {"type": "object", "properties": {
+    "nome": {"type": "string"}, "oque_e": {"type": "string"}, "problema": {"type": "string"}, "nota": {"type": "number"},
+    "oque_recebe": {"type": "array", "items": {"type": "string"}}, "beneficios": {"type": "array", "items": {"type": "string"}},
+    "para_quem": {"type": "array", "items": {"type": "string"}}, "nao_para_quem": {"type": "array", "items": {"type": "string"}},
+    "garantia": {"type": "string"}, "pros": {"type": "array", "items": {"type": "string"}},
+    "contras": {"type": "array", "items": {"type": "string"}}, "veredito": {"type": "string"}},
+    "required": ["nome", "oque_e", "problema", "nota", "oque_recebe", "beneficios", "para_quem", "nao_para_quem", "garantia",
+                 "pros", "contras", "veredito"]}}, "required": ["produto"]}
+
+ESQ_LOCAL = {"type": "object", "properties": {
+    "chamada": {"type": "string"}, "servicos": {"type": "array", "items": {"type": "object", "properties": {
+        "titulo": {"type": "string"}, "texto": {"type": "string"}}, "required": ["titulo", "texto"]}},
+    "passos": {"type": "array", "items": {"type": "string"}}, "bairros": {"type": "array", "items": {"type": "string"}}},
+    "required": ["chamada", "servicos", "passos", "bairros"]}
+
+
+def _attr(product: Any, k: str) -> Any:
+    return product.get(k) if isinstance(product, dict) else getattr(product, k, None)
+
+
+def _prefs(blog: Blog) -> dict:
+    from .pipeline import preferencias
+    return preferencias(blog)
+
+
+def familia_do_artigo(blog: Blog, item: dict, product: Any) -> str | None:
+    p = _prefs(blog)
+    if p.get("tipo_site") == "aluguel":
+        return "local"
+    from . import amazon
+    if amazon.ativo(blog) and amazon.eh_artigo_de_compra(item["keyword"], item.get("intent", "")):
+        return "fisico"
+    rede = str(_attr(product, "network") or "").lower() if product else ""
+    if product and rede in DIGITAIS and p.get("layout_digital", "auto") != "nenhum" and \
+            (item.get("intent") in ("review", "commercial", "transactional") or item.get("layout") in ("review", "bridge")):
+        return "digital"
+    return None
+
+
+def _dados_digital(blog: Blog, item: dict, product: Any) -> dict:
+    info = {k: _attr(product, k) for k in ("name", "selling_points", "guarantee", "offer", "topics")}
+    return llm.structured(
+        f"Produto digital de afiliado: {info}\nArtigo do blog {blog.url} (idioma {blog.language_code}) sobre '{item['keyword']}'.\n"
+        "Monte o resumo honesto do produto para o leitor, no idioma do blog: o que e, o problema que resolve, o que a pessoa recebe "
+        "(so o que constar nas informacoes), para quem e e para quem nao e, garantia (vazio se nao houver), 3 pros e 2 contras reais, "
+        "nota da redacao 1.0-5.0 e veredito de 1-2 frases. Nada de promessa de cura ou resultado garantido; nada inventado.",
+        ESQ_DIG, model=blog.model, max_tokens=3000, tag="vitrine-digital")
+
+
+def _dados_local(blog: Blog, item: dict) -> dict:
+    lead = _prefs(blog).get("lead") or {}
+    return llm.structured(
+        f"Site de servico local: {lead.get('servico') or blog.get('niche') or ''} em {lead.get('cidade') or ''} ({blog.url}, idioma {blog.language_code}).\n"
+        f"Artigo sobre '{item['keyword']}'. Gere: chamada curta para pedir orcamento ligada ao tema do artigo; 4 a 6 servicos (titulo + 1 frase); "
+        "3 passos de como funciona o atendimento; 8 a 15 bairros/regioes reais da cidade. Nada de preco, avaliacao ou numero inventado.",
+        ESQ_LOCAL, model=blog.model, max_tokens=2500, tag="vitrine-local")
+
+
+def aplicar(blog: Blog, item: dict, product: Any, final_html: str) -> tuple[str, str | None]:
+    """Devolve (html, modelo usado ou None)."""
+    fam = familia_do_artigo(blog, item, product)
+    if not fam:
+        return final_html, None
+    p = _prefs(blog)
+    pref = item.get("layout") or p.get({"fisico": "layout_fisico", "digital": "layout_digital", "local": "layout_local"}[fam])
+    pref = None if pref in (None, "", "auto") else pref
+    modelo = layouts.escolher(fam, item["keyword"], pref)
+    try:
+        if fam == "fisico":
+            from . import amazon
+            dados = amazon.escolher_produtos(blog, item["keyword"])
+            if len(dados.get("produtos") or []) < 3:
+                return final_html, None
+            link = lambda pr: amazon.link(blog, pr)  # noqa: E731
+        elif fam == "digital":
+            dados = _dados_digital(blog, item, product)
+            href = _attr(product, "hoplink") or ""
+            link = lambda pr: href  # noqa: E731
+        else:
+            dados = _dados_local(blog, item)
+            link = lambda pr: "#bap-wa"  # noqa: E731
+        partes = layouts.render(modelo, blog.language_code, dados, link)
+        log(blog.data_dir, f"Layout '{modelo}' ({fam}) aplicado no artigo")
+        return layouts.inserir(final_html, partes), modelo
+    except Exception as e:  # noqa: BLE001
+        log(blog.data_dir, f"Layout {modelo}: nao aplicado ({e})")
+        return final_html, None

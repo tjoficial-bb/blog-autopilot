@@ -227,8 +227,8 @@ def mesma_intencao(blog: Blog, keyword: str) -> str | None:
 
 def run_one(blog: Blog, keyword: str | None = None, dry_run: bool = False,
             product_id: str | None = None, existing: dict[str, Any] | None = None,
-            publicar: bool | None = None, instrucoes: str | None = None) -> dict[str, Any]:
-    """existing = post publicado a atualizar: {id, url, slug, title, html}."""
+            publicar: bool | None = None, instrucoes: str | None = None, layout: str | None = None) -> dict[str, Any]:
+    """existing = post publicado a atualizar: {id, url, slug, title, html}. layout = modelo de vitrine escolhido a mao."""
     d = blog.data_dir
     profile = load_profile(blog)
 
@@ -240,6 +240,8 @@ def run_one(blog: Blog, keyword: str | None = None, dry_run: bool = False,
         item = keywords.next_item(blog)
         if not item:
             raise RuntimeError("Fila vazia e nao foi possivel planejar novas pautas")
+    if layout:
+        item = {**item, "layout": layout}
     log(d, f"== Artigo: '{item['keyword']}'")
 
     product = cta.pick_product(blog.products, item.get("product_id"),
@@ -369,16 +371,10 @@ def run_one(blog: Blog, keyword: str | None = None, dry_run: bool = False,
 
     tracking_id = f"{blog.key[:4]}{article['slug'][:18]}"
     final_html = assemble(blog, article, product, tracking_id, cover_url)
-    if not existing:  # artigo de compra: vitrine de produtos da Amazon (so com a tag do blog configurada)
-        try:
-            from . import amazon
-            if amazon.ativo(blog) and amazon.eh_artigo_de_compra(item["keyword"], item.get("intent", "")):
-                dados_amz = amazon.escolher_produtos(blog, item["keyword"])
-                if len(dados_amz.get("produtos") or []) >= 3:
-                    final_html = amazon.inserir(final_html, amazon.blocos(blog, dados_amz))
-                    log(d, f"Amazon: {len(dados_amz['produtos'])} produtos na vitrine do artigo")
-        except Exception as e:  # noqa: BLE001
-            log(d, f"Amazon: vitrine nao montada ({e})")
+    layout_usado = None
+    if not existing:  # vitrine: produtos da Amazon, review de produto digital ou contato do site de aluguel
+        from . import vitrine
+        final_html, layout_usado = vitrine.aplicar(blog, item, product, final_html)
     banned_final = compliance.banned_claims(final_html, blog.language_code)
 
     report = {
@@ -418,6 +414,9 @@ def run_one(blog: Blog, keyword: str | None = None, dry_run: bool = False,
     mudancas += [f"Revisao: {r}" for r in revisoes]
     if banned_final:
         mudancas.append(f"ATENCAO: frases de promessa ainda presentes: {', '.join(banned_final[:3])}")
+    if layout_usado:
+        mudancas.append(f"Layout de vitrine: {layout_usado}")
+        report["layout"] = layout_usado
     report["mudancas"] = mudancas
 
     # publicar direto? (escolha do painel) - com trava de qualidade

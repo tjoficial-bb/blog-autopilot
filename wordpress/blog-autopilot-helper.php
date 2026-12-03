@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Blog Autopilot Helper
  * Description: Blog Autopilot: campos SEO (Rank Math/Yoast/All in One SEO) pela API, barra de CTA no celular, robots.txt liberado para IAs, /llms.txt e aviso IndexNow (Bing/ChatGPT) ao publicar.
- * Version: 1.14
+ * Version: 1.15
  *
  * Instalacao: envie este arquivo para wp-content/mu-plugins/ (crie a pasta se nao existir).
  * Ou compacte em .zip e instale em Plugins > Adicionar novo > Enviar plugin.
@@ -19,7 +19,7 @@ if (defined('BAP_CARREGADO') || function_exists('bap_indexnow_key')) {
     return;
 }
 define('BAP_CARREGADO', __FILE__);
-defined('BAP_VERSION') || define('BAP_VERSION', '1.14');
+defined('BAP_VERSION') || define('BAP_VERSION', '1.15');
 // Seguranca: se este arquivo causar um erro fatal, volta sozinho para a copia anterior (.bak) no proximo acesso
 register_shutdown_function(function () {
     $e = error_get_last();
@@ -307,16 +307,121 @@ add_action('wp_head', function () {
 }, 99);
 add_filter('wp_sitemaps_add_provider', function ($p, $name) { return $name === 'users' ? false : $p; }, 10, 2);
 
-// 6b) Vitrine de produtos da Amazon nos artigos de compra (estilo de loja, sem preco/estrelas da Amazon)
+// 6b) Modelos de layout dentro dos artigos (vitrine Amazon, review de infoproduto, servico local)
 add_action('wp_head', function () {
     if (!is_singular()) return;
     $p = get_post();
-    if (!$p || strpos((string) $p->post_content, 'bap-amz') === false) return;
-    echo '<style id="bap-amz">' . <<<'CSS'
-.bap-amz{all:revert;box-sizing:border-box;font-family:inherit;border:1px solid #e3e6e6;border-radius:12px;background:#fff;padding:18px 20px;margin:26px 0;color:#0f1111;line-height:1.5}.bap-amz *{box-sizing:border-box}.bap-amz-h{font-weight:800;font-size:1.15em;margin:0 0 12px}.bap-amz-top{background:#f7fafa;border-color:#d5d9d9}.bap-amz-grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}.bap-amz-pick{background:#fff;border:1px solid #e3e6e6;border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:6px}.bap-amz-name{font-weight:700;margin:0;font-size:1em}.bap-amz-stars{color:#de7921;margin:0;font-size:.95em;letter-spacing:1px}.bap-amz-stars b{color:#0f1111;letter-spacing:0}.bap-amz-stars span{color:#565959;letter-spacing:0;font-size:.9em}.bap-amz-for{margin:0;font-size:.92em;color:#333}.bap-amz-badge{display:inline-block;align-self:flex-start;font-size:.75em;font-weight:700;padding:3px 9px;border-radius:4px;background:#232f3e;color:#fff;text-transform:uppercase;letter-spacing:.03em}.bap-amz-b-melhor{background:#c45500}.bap-amz-b-custo{background:#067d62}.bap-amz-b-premium{background:#232f3e}.bap-amz-btn{display:inline-block;text-align:center;background:#ffd814;border:1px solid #fcd200;color:#0f1111 !important;text-decoration:none !important;font-weight:700;border-radius:999px;padding:10px 16px;margin-top:auto;font-size:.95em;box-shadow:0 2px 5px rgba(213,217,217,.5)}.bap-amz-btn:hover{background:#f7ca00}.bap-amz-big{display:block;max-width:360px;margin:14px 0 0;padding:13px 18px;font-size:1.02em}.bap-amz-sm{padding:6px 12px;font-size:.85em}.bap-amz-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}.bap-amz table{width:100%;border-collapse:collapse;font-size:.93em;margin:0}.bap-amz th,.bap-amz td{border-bottom:1px solid #e3e6e6;padding:9px 8px;text-align:left;vertical-align:middle}.bap-amz thead th{background:#f0f2f2;font-weight:700}.bap-amz-card{position:relative}.bap-amz-title{margin:8px 0 4px !important;font-size:1.25em !important}.bap-amz-pc{display:grid;gap:10px;grid-template-columns:1fr 1fr;margin:10px 0}.bap-amz-pc ul{margin:4px 0 0;padding-left:18px}.bap-amz-pro{color:#067d62;font-weight:700;margin:0}.bap-amz-con{color:#b12704;font-weight:700;margin:0}.bap-amz-specs{margin-top:8px !important}.bap-amz-specs caption{text-align:left;font-weight:700;padding:6px 0}.bap-amz-specs th{width:42%;background:#f7fafa;font-weight:600}.bap-amz-disc{font-size:.78em;color:#565959;margin:10px 0 0}.bap-amz-how{font-size:.95em;color:#333}@media(max-width:600px){.bap-amz{padding:14px;border-radius:10px}.bap-amz-pc{grid-template-columns:1fr}.bap-amz-big{max-width:none}}
+    if (!$p || strpos((string) $p->post_content, 'bap-lx') === false) return;
+    echo '<style id="bap-lx">' . <<<'CSS'
+.bap-lx{all:revert;box-sizing:border-box;font-family:inherit;border:1px solid #e3e6e6;border-radius:12px;background:#fff;padding:18px 20px;margin:26px 0;color:#0f1111;line-height:1.5}.bap-lx *{box-sizing:border-box}.bap-lx p{margin:.4em 0}.bap-lx ul,.bap-lx ol{margin:.3em 0;padding-left:20px}.bap-lx-h{font-weight:800;font-size:1.12em;margin:0 0 10px!important}.bap-lx-mut{color:#565959;font-size:.9em}.bap-lx-grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}.bap-lx-pick{background:#fff;border:1px solid #e3e6e6;border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:4px}.bap-lx-loja-top{background:#f7fafa;border-color:#d5d9d9}.bap-lx-name{font-weight:700;margin:0}.bap-lx-for{font-size:.93em;color:#333}.bap-lx-stars{color:#de7921;letter-spacing:1px}.bap-lx-badge{display:inline-block;align-self:flex-start;font-size:.72em;font-weight:700;padding:3px 9px;border-radius:4px;background:#232f3e;color:#fff;text-transform:uppercase;letter-spacing:.03em}.bap-lx-b-melhor{background:#c45500}.bap-lx-b-custo{background:#067d62}.bap-lx-b-premium{background:#232f3e}.bap-lx-btn{display:inline-block;text-align:center;background:#ffd814;border:1px solid #fcd200;color:#0f1111!important;text-decoration:none!important;font-weight:700;border-radius:999px;padding:10px 18px;margin-top:auto;font-size:.95em;box-shadow:0 2px 5px rgba(0,0,0,.08);cursor:pointer}.bap-lx-btn:hover{filter:brightness(.96)}.bap-lx-big{display:block;max-width:380px;margin:14px 0 0;padding:13px 18px;font-size:1.02em}.bap-lx-sm{padding:6px 12px;font-size:.85em}.bap-lx-green{background:#16a34a;border-color:#15803d;color:#fff!important}.bap-lx-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}.bap-lx table{width:100%;border-collapse:collapse;font-size:.93em;margin:0}.bap-lx th,.bap-lx td{border-bottom:1px solid #e3e6e6;padding:9px 8px;text-align:left;vertical-align:middle}.bap-lx thead th{background:#f0f2f2}.bap-lx-title{margin:6px 0 4px!important;font-size:1.25em!important;line-height:1.25!important}.bap-lx-pc{display:grid;gap:10px;grid-template-columns:1fr 1fr;margin:10px 0}.bap-lx-pro{color:#067d62;font-weight:700}.bap-lx-con{color:#b12704;font-weight:700}.bap-lx-specs{margin-top:8px!important}.bap-lx-specs caption{text-align:left;font-weight:700;padding:6px 0}.bap-lx-specs th{width:42%;background:#f7fafa;font-weight:600}.bap-lx-disc{font-size:.78em!important;color:#565959}.bap-lx-how{font-size:.95em;color:#333}.bap-lx-rev{border:0;border-top:4px solid #111;border-radius:0;background:#faf8f3;padding:22px}.bap-lx-kicker{font-size:.78em;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#b45309;margin:0!important}.bap-lx-kicker2{font-weight:800;margin:14px 0 4px!important}.bap-lx-verdict{font-size:1.05em;font-style:italic}.bap-lx-also{border-top:1px solid #e7e2d6;margin-top:14px;padding-top:6px}.bap-lx-also a{color:#b45309;font-weight:700}.bap-lx-rank-top{background:#0f172a;color:#f8fafc;border:0}.bap-lx-rank-top .bap-lx-disc{color:#94a3b8}.bap-lx-ol{list-style:none;padding:0!important}.bap-lx-ol a{display:flex;align-items:center;gap:12px;color:#f8fafc!important;text-decoration:none!important;padding:8px 0;border-bottom:1px solid #1e293b}.bap-lx-n{width:28px;height:28px;border-radius:50%;background:#f59e0b;color:#0f172a;font-weight:800;display:grid;place-items:center;flex:none}.bap-lx-rn{flex:1}.bap-lx-score{font-weight:800;background:#22c55e;color:#04210f;border-radius:6px;padding:2px 8px}.bap-lx-rhead{display:flex;align-items:center;gap:12px}.bap-lx-big-n{font-size:2.4em;font-weight:900;color:#cbd5e1;line-height:1}.bap-lx-rhead>div{flex:1}.bap-lx-score-big{font-size:1.3em;padding:6px 10px}.bap-lx-bars{display:grid;gap:6px;margin:10px 0}.bap-lx-bar{display:grid;grid-template-columns:minmax(90px,30%) 1fr 34px;align-items:center;gap:8px;font-size:.9em}.bap-lx-bar i{height:8px;background:#e5e7eb;border-radius:9px;overflow:hidden}.bap-lx-bar b{display:block;height:100%;background:#22c55e}.bap-lx-bar em{font-style:normal;font-weight:700;text-align:right}.bap-lx-cmp th{background:#f8fafc;white-space:nowrap}.bap-lx-cmp thead th{vertical-align:bottom}.bap-lx-ok{color:#16a34a;font-weight:800;font-size:1.1em}.bap-lx-x{color:#dc2626;font-weight:800}.bap-lx-mini{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}.bap-lx-mini .bap-lx{margin:0}.bap-lx-dig{background:linear-gradient(135deg,#f0fdf4,#fff);border-color:#bbf7d0}.bap-lx-dhead{display:flex;gap:16px;align-items:flex-start}.bap-lx-dhead>div:first-child{flex:1}.bap-lx-dscore{text-align:center;background:#16a34a;color:#fff;border-radius:12px;padding:10px 14px;min-width:96px}.bap-lx-dscore b{font-size:2em;display:block;line-height:1}.bap-lx-dscore span{color:#fde68a;display:block}.bap-lx-dscore small{font-size:.7em;opacity:.9}.bap-lx-cols{display:grid;gap:16px;grid-template-columns:1fr 1fr}.bap-lx-guar{background:#fefce8;border:1px dashed #eab308;border-radius:8px;padding:10px 12px}.bap-lx-verdict-box{background:#f8fafc;border-radius:10px;padding:14px;margin-top:12px}.bap-lx-bridge{border:2px solid #16a34a;background:#fff}.bap-lx-problem{font-weight:700;color:#b91c1c}.bap-lx-checks{list-style:none;padding:0!important}.bap-lx-checks li{padding-left:28px;position:relative;margin:6px 0}.bap-lx-checks li::before{content:"✓";position:absolute;left:0;top:-1px;width:20px;height:20px;border-radius:50%;background:#16a34a;color:#fff;font-size:.8em;display:grid;place-items:center}.bap-lx-local{background:#0b3b5c;color:#fff;border:0}.bap-lx-local .bap-lx-mut{color:#cfe3f1}.bap-lx-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}.bap-lx-wa{background:#25d366;border-color:#1ebe5b;color:#fff!important}.bap-lx-tel{background:#fff;border-color:#fff}.bap-lx-steps{counter-reset:s;list-style:none;padding:0!important}.bap-lx-steps li{counter-increment:s;padding-left:38px;position:relative;margin:10px 0}.bap-lx-steps li::before{content:counter(s);position:absolute;left:0;top:-2px;width:28px;height:28px;border-radius:50%;background:#f59e0b;color:#111;font-weight:800;display:grid;place-items:center}.bap-lx-tags span{display:inline-block;background:#eef2f7;border-radius:99px;padding:4px 12px;margin:3px;font-size:.9em}.bap-lead-form{display:grid;gap:8px}.bap-lead-form input,.bap-lead-form textarea{width:100%;font:inherit;font-size:16px;padding:12px;border:1px solid #cbd5e1;border-radius:8px;color:#111;background:#fff}.bap-hp{position:absolute!important;left:-9999px!important}.bap-lead-ok{background:#dcfce7;color:#14532d;border-radius:8px;padding:10px}.bap-lx-orc .bap-lx-cols{align-items:start}@media(max-width:600px){.bap-lx{padding:14px;border-radius:10px}.bap-lx-pc,.bap-lx-cols{grid-template-columns:1fr}.bap-lx-big{max-width:none}.bap-lx-dhead{flex-direction:column}}
 CSS
     . '</style>';
 }, 50);
+
+// 6c) Aluguel de sites: o contato de quem alugou (WhatsApp, telefone, e-mail) entra em todos os botoes e formularios
+if (!function_exists('bap_lead_cfg')) {
+function bap_lead_cfg() { $c = get_option('bap_lead'); return is_array($c) ? $c : array(); }
+}
+if (!function_exists('bap_lead_contar')) {
+function bap_lead_contar($tipo, $pagina) {
+    $s = get_option('bap_lead_stats', array());
+    if (!is_array($s)) $s = array();
+    $m = gmdate('Y-m');
+    if (!isset($s[$m]) || !is_array($s[$m])) $s[$m] = array();
+    $s[$m][$tipo] = (isset($s[$m][$tipo]) ? (int) $s[$m][$tipo] : 0) + 1;
+    $pg = substr((string) $pagina, 0, 200);
+    if ($pg) {
+        if (!isset($s[$m]['paginas']) || !is_array($s[$m]['paginas'])) $s[$m]['paginas'] = array();
+        $s[$m]['paginas'][$pg] = (isset($s[$m]['paginas'][$pg]) ? (int) $s[$m]['paginas'][$pg] : 0) + 1;
+        arsort($s[$m]['paginas']);
+        $s[$m]['paginas'] = array_slice($s[$m]['paginas'], 0, 30, true);
+    }
+    update_option('bap_lead_stats', array_slice($s, -24, null, true), false);
+}
+}
+if (!function_exists('bap_lead_receber')) {
+function bap_lead_receber($r) {
+    $p = $r->get_json_params();
+    if (!is_array($p)) $p = $r->get_params();
+    if (!empty($p['site'])) return array('ok' => true); // robo (campo escondido preenchido)
+    $ip = isset($_SERVER['REMOTE_ADDR']) ? (string) $_SERVER['REMOTE_ADDR'] : '';
+    $k = 'bap_lead_' . md5($ip);
+    $n = (int) get_transient($k);
+    if ($n >= 5) return new WP_Error('limite', 'Muitos envios', array('status' => 429));
+    set_transient($k, $n + 1, HOUR_IN_SECONDS);
+    $nome = sanitize_text_field(isset($p['nome']) ? $p['nome'] : '');
+    $tel = sanitize_text_field(isset($p['telefone']) ? $p['telefone'] : '');
+    $msg = sanitize_textarea_field(isset($p['mensagem']) ? $p['mensagem'] : '');
+    $pag = esc_url_raw(isset($p['pagina']) ? $p['pagina'] : '');
+    if ($nome === '' || $tel === '') return new WP_Error('dados', 'Preencha nome e telefone', array('status' => 400));
+    $c = bap_lead_cfg();
+    $para = !empty($c['email']) ? $c['email'] : get_option('admin_email');
+    $assunto = 'Novo pedido de orçamento pelo site: ' . $nome;
+    $corpo = "Nome: $nome\nTelefone/WhatsApp: $tel\nMensagem: $msg\nPágina: $pag\n\nEnviado pelo site " . home_url('/');
+    @wp_mail($para, $assunto, $corpo);
+    bap_lead_contar('form', $pag);
+    $u = get_option('bap_lead_ultimos', array());
+    if (!is_array($u)) $u = array();
+    array_unshift($u, array('quando' => current_time('mysql'), 'nome' => mb_substr($nome, 0, 40), 'pagina' => $pag));
+    update_option('bap_lead_ultimos', array_slice($u, 0, 30), false);
+    return array('ok' => true);
+}
+}
+add_action('rest_api_init', function () {
+    register_rest_route('autopilot/v1', '/lead-config', array(
+        'methods' => 'POST', 'permission_callback' => function () { return current_user_can('manage_options'); },
+        'callback' => function ($r) {
+            $p = $r->get_json_params();
+            $c = bap_lead_cfg();
+            foreach (array('empresa', 'whatsapp', 'telefone', 'email', 'mensagem') as $k) {
+                if (isset($p[$k])) $c[$k] = $k === 'email' ? sanitize_email($p[$k]) : sanitize_text_field($p[$k]);
+            }
+            foreach (array('ativo', 'flutuante') as $k) {
+                if (isset($p[$k])) $c[$k] = (bool) $p[$k];
+            }
+            update_option('bap_lead', $c, false);
+            if (function_exists('bap_limpar_cache')) bap_limpar_cache();
+            return array('ok' => true, 'cfg' => $c);
+        },
+    ));
+    register_rest_route('autopilot/v1', '/lead-stats', array(
+        'methods' => 'GET', 'permission_callback' => function () { return current_user_can('manage_options'); },
+        'callback' => function () {
+            return array('stats' => get_option('bap_lead_stats', array()), 'cfg' => bap_lead_cfg(), 'ultimos' => get_option('bap_lead_ultimos', array()));
+        },
+    ));
+    register_rest_route('autopilot/v1', '/lead', array('methods' => 'POST', 'permission_callback' => '__return_true', 'callback' => 'bap_lead_receber'));
+    register_rest_route('autopilot/v1', '/lead-click', array(
+        'methods' => 'POST', 'permission_callback' => '__return_true',
+        'callback' => function ($r) {
+            $t = sanitize_key((string) $r->get_param('tipo'));
+            if (in_array($t, array('whatsapp', 'telefone'), true)) bap_lead_contar($t, esc_url_raw((string) $r->get_param('pagina')));
+            return array('ok' => true);
+        },
+    ));
+});
+add_action('wp_footer', function () {
+    if (is_admin()) return;
+    $c = bap_lead_cfg();
+    $wa = preg_replace('/\D+/', '', isset($c['whatsapp']) ? $c['whatsapp'] : '');
+    $tel = preg_replace('/[^\d+]+/', '', isset($c['telefone']) ? $c['telefone'] : '');
+    $cfg = array('ativo' => !empty($c['ativo']), 'wa' => $wa, 'tel' => $tel ? $tel : $wa,
+                 'msg' => isset($c['mensagem']) && $c['mensagem'] !== '' ? $c['mensagem'] : 'Olá! Vi o site e gostaria de um orçamento.',
+                 'flutuante' => !empty($c['flutuante']), 'api' => esc_url_raw(rest_url('autopilot/v1/')));
+    echo '<script id="bap-lead">(function(){var C=' . wp_json_encode($cfg) . ';'
+       . 'var els=document.querySelectorAll(\'[data-bap-lead],a[href="#bap-wa"],a[href="#bap-tel"]\');'
+       . 'if(!C.ativo||!C.wa){els.forEach(function(e){if(e.tagName!=="FORM")e.style.display="none"});}'
+       . 'function hit(t){try{navigator.sendBeacon(C.api+"lead-click",new Blob([JSON.stringify({tipo:t,pagina:location.href})],{type:"application/json"}))}catch(e){}}'
+       . 'document.querySelectorAll(\'a[href="#bap-wa"]\').forEach(function(a){a.href="https://wa.me/"+C.wa+"?text="+encodeURIComponent(C.msg);a.target="_blank";a.rel="noopener";a.addEventListener("click",function(){hit("whatsapp")})});'
+       . 'document.querySelectorAll(\'a[href="#bap-tel"]\').forEach(function(a){a.href="tel:"+C.tel;a.addEventListener("click",function(){hit("telefone")})});'
+       . 'document.querySelectorAll(".bap-lead-form").forEach(function(f){f.addEventListener("submit",function(e){e.preventDefault();var d={};new FormData(f).forEach(function(v,k){d[k]=v});d.pagina=location.href;'
+       . 'var b=f.querySelector("button");if(b)b.disabled=true;fetch(C.api+"lead",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(d)}).then(function(r){return r.json()}).then(function(){var ok=f.querySelector(".bap-lead-ok");if(ok)ok.hidden=false;f.querySelectorAll("input,textarea").forEach(function(i){i.value=""})}).catch(function(){if(b)b.disabled=false})})});'
+       . 'if(C.ativo&&C.wa&&C.flutuante){var w=document.createElement("a");w.href="https://wa.me/"+C.wa+"?text="+encodeURIComponent(C.msg);w.target="_blank";w.rel="noopener";w.setAttribute("aria-label","WhatsApp");'
+       . 'w.style.cssText="position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));width:58px;height:58px;border-radius:50%;background:#25d366;box-shadow:0 6px 18px rgba(0,0,0,.25);z-index:99999;display:flex;align-items:center;justify-content:center";'
+       . 'w.innerHTML=\'<svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3.1.2.1.7-.1 1.3z"/></svg>\';'
+       . 'w.addEventListener("click",function(){hit("whatsapp")});document.body.appendChild(w);}'
+       . '})();</script>';
+}, 30);
 
 // 7) Atualizacao automatica deste plugin pelo sistema (sem baixar/subir arquivo)
 //    So administradores (senha de aplicativo). Confere a sintaxe antes de gravar e guarda copia de seguranca.
