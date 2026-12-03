@@ -132,6 +132,8 @@ def cmd_pedidos(blogs, arquivo: str | None = None) -> None:
                         cmd += ["--ids", str(item.get("keyword") or "")]
                     elif item["acao"] == "nicho":
                         cmd += ["--tema", str(item.get("keyword") or "")]
+                    elif item["acao"] in ("trocar-link", "links", "concorrencia") and item.get("keyword"):
+                        cmd += ["--kw", str(item["keyword"])]
                     rc = _sp.run(cmd).returncode
                     resultados.append({**item, "ok": rc == 0})
                     continue
@@ -220,7 +222,7 @@ def cmd_pedidos(blogs, arquivo: str | None = None) -> None:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description="Blog Autopilot")
-    ap.add_argument("acao", choices=["check", "analisar", "pautas", "escrever", "diario", "pedidos", "atualizar", "nicho", "ofertas", "catalogo", "produto-pautas", "arrumar-wp", "rascunhos", "aprovar", "seo", "indexar", "capas", "config-site", "bing", "duplicados", "confianca", "links-internos", "minutos-registrar", "minutos-ok", "idioma"])
+    ap.add_argument("acao", choices=["check", "analisar", "pautas", "escrever", "diario", "pedidos", "atualizar", "nicho", "ofertas", "catalogo", "produto-pautas", "arrumar-wp", "rascunhos", "aprovar", "seo", "indexar", "capas", "config-site", "bing", "duplicados", "confianca", "links-internos", "minutos-registrar", "minutos-ok", "idioma", "concorrencia", "links", "trocar-link"])
     ap.add_argument("blog", nargs="?")
     ap.add_argument("--kw", help="palavra-chave especifica (pula a fila)")
     ap.add_argument("--n", type=int, default=30, help="quantas pautas gerar")
@@ -269,6 +271,40 @@ def main() -> None:
             except Exception as e:  # noqa: BLE001
                 print(f"[{key}] ERRO rascunhos: {e}")
         return
+
+    if args.acao in ("concorrencia", "links", "trocar-link"):
+        falhou = False
+        for key, b in blogs.items():
+            if (args.blog and key != args.blog) or not os.getenv(b.get("wp_password_env") or "", ""):
+                continue
+            try:
+                if args.acao == "concorrencia":
+                    from autopilot import concorrencia
+                    o = concorrencia.run(b)
+                    print(f"[{key}] CONCORRENTES:", ", ".join(c["dominio"] for c in o["concorrentes"]) or "nenhum")
+                    print(f"[{key}] {len(o['lacunas'])} palavras que eles tem e o blog nao. Top 10:",
+                          *[f"{g['keyword']} | {g['volume']} buscas | dif {g['kd']} | {len(g['concorrentes'])} conc."
+                            for g in o["lacunas"][:10]], sep="\n  - ")
+                elif args.acao == "links":
+                    from autopilot import saude_links
+                    o = saude_links.run(b, consertar=(args.kw or "") != "so-ver")
+                    r = o["resumo"]
+                    print(f"[{key}] LINKS: {r['links']} testados | {r['afiliados']} de afiliado | {r['quebrados']} com problema "
+                          f"({r['afiliados_quebrados']} de afiliado) | {r['consertados']} consertados | {r['precisam_de_voce']} precisam de voce")
+                    for l in [l for l in o["links"] if l["problema"] and l["problema"] != "bloqueia robos"][:20]:
+                        print(f"    {l['tipo']}: {l['url']} -> {l['problema']} | {l.get('conserto') or 'precisa do link novo'}")
+                    for v in o.get("velocidade") or []:
+                        print(f"    velocidade celular {v['url']}: {v.get('nota', v.get('erro'))}")
+                    if o.get("auditoria"):
+                        print(f"    auditoria: nota media {round(sum(a['nota'] for a in o['auditoria']) / len(o['auditoria']))}")
+                else:
+                    de, _, para = (args.kw or "").partition(" => ")
+                    from autopilot import saude_links
+                    print(f"[{key}] TROCA DE LINK:", *saude_links.trocar_link(b, de, para), sep="\n  - ")
+            except Exception as e:  # noqa: BLE001
+                falhou = True
+                print(f"[{key}] ERRO {args.acao}: {traceback.format_exc()[-800:]}")
+        sys.exit(1 if falhou else 0)
 
     if args.acao == "idioma":
         from autopilot.wordpress import WordPress

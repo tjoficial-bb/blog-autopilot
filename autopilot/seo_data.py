@@ -115,9 +115,10 @@ def enviar_sitemap(blog: Blog) -> list[str]:
 
 
 # ---------------- DataForSEO (sem Search Console, ou para ver concorrentes) ----------------
-def ranked_keywords(blog: Blog, limit: int = 200) -> list[dict]:
+def ranked_keywords(blog: Blog, limit: int = 500, motor: str = "google") -> list[dict]:
+    """Palavras em que o proprio blog aparece (visao de fora, independente do Search Console)."""
     dominio = urlparse(blog.url).netloc.replace("www.", "")
-    rows = dataforseo._post("dataforseo_labs/google/ranked_keywords/live", [{
+    rows = dataforseo._post(f"dataforseo_labs/{motor}/ranked_keywords/live", [{
         "target": dominio, "location_code": dataforseo.LOCATIONS.get(blog.country.upper(), 2840),
         "language_code": blog.language_code, "limit": limit,
         "order_by": ["keyword_data.keyword_info.search_volume,desc"]}])
@@ -126,6 +127,7 @@ def ranked_keywords(blog: Blog, limit: int = 200) -> list[dict]:
         kd = it.get("keyword_data") or {}
         se = (it.get("ranked_serp_element") or {}).get("serp_item") or {}
         out.append({"keyword": kd.get("keyword"), "volume": (kd.get("keyword_info") or {}).get("search_volume"),
+                    "kd": (kd.get("keyword_properties") or {}).get("keyword_difficulty"),
                     "posicao": se.get("rank_group"), "url": se.get("url"), "cliques": None, "impressoes": None,
                     "ctr": None, "trafego_estimado": round(se.get("etv") or 0, 1)})
     return out
@@ -264,6 +266,10 @@ def run(blog: Blog, inspecionar_urls: bool = True) -> dict:
         try:
             rk = ranked_keywords(blog)
             out["ranking_dataforseo"] = rk
+            try:  # mesma visao no Bing (so alguns paises tem dados)
+                out["ranking_bing_dataforseo"] = ranked_keywords(blog, 300, "bing")
+            except Exception as e:  # noqa: BLE001
+                out["avisos"].append(f"DataForSEO Bing: {str(e)[:120]}")
             if gsc_ok:  # junta volume real de busca nas palavras do Search Console
                 vol = {r["keyword"]: r["volume"] for r in rk}
                 faltam = [p["keyword"] for p in out["palavras"] if p["keyword"] not in vol][:300]

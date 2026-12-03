@@ -28,7 +28,7 @@ permissions:
 # que estiver na fila faz TODOS os pedidos pendentes: se o GitHub trocar uma execucao pendente
 # por outra mais nova, nada se perde. Acoes rapidas (status, bing...) rodam fora da fila.
 concurrency:
-  group: ${{ contains(fromJSON('["status","bing","config-site","pedido-rapido","duplicados","seo","confianca","links-internos","idioma"]'), inputs.acao) && format('rapido-{0}', github.run_id) || 'autopilot' }}
+  group: ${{ contains(fromJSON('["status","bing","config-site","pedido-rapido","duplicados","seo","confianca","links-internos","idioma","links","concorrencia","trocar-link"]'), inputs.acao) && format('rapido-{0}', github.run_id) || 'autopilot' }}
   cancel-in-progress: false
 
 jobs:
@@ -71,6 +71,8 @@ jobs:
         run: |
           if [ -n "$GSC_JSON" ]; then echo "$GSC_JSON" > config/gsc-service-account.json; fi
       - name: Escrever artigos
+        env:
+          KW: ${{ inputs.keyword }}
         run: |
           if [ -z "$ANTHROPIC_API_KEY" ]; then echo "Falta configurar os Secrets (ANTHROPIC_API_KEY). Nada a fazer."; exit 0; fi
           # trabalho pesado (artigos, melhorias, fila) so roda se ainda houver minutos no mes
@@ -87,6 +89,8 @@ jobs:
             else python run.py atualizar "${{ inputs.blog }}"; fi
           elif [ "${{ inputs.acao }}" = "seo" ] || [ "${{ inputs.acao }}" = "indexar" ] || [ "${{ inputs.acao }}" = "capas" ] || [ "${{ inputs.acao }}" = "config-site" ] || [ "${{ inputs.acao }}" = "bing" ] || [ "${{ inputs.acao }}" = "duplicados" ] || [ "${{ inputs.acao }}" = "confianca" ] || [ "${{ inputs.acao }}" = "links-internos" ] || [ "${{ inputs.acao }}" = "idioma" ]; then
             python run.py ${{ inputs.acao }} ${{ inputs.blog }} --kw "${{ inputs.keyword }}"
+          elif [ "${{ inputs.acao }}" = "links" ] || [ "${{ inputs.acao }}" = "concorrencia" ] || [ "${{ inputs.acao }}" = "trocar-link" ]; then
+            python run.py ${{ inputs.acao }} ${{ inputs.blog }} --kw "$KW"
           elif [ "${{ inputs.acao }}" = "aprovar" ]; then
             python run.py aprovar "${{ inputs.blog }}" --ids "${{ inputs.keyword }}"
           elif [ "${{ inputs.acao }}" = "arrumar-wp" ]; then
@@ -117,7 +121,7 @@ jobs:
         if: ${{ github.event_name == 'schedule' && always() }}
         continue-on-error: true
         run: |
-          if [ "$(date -u +%u)" = "1" ]; then python run.py seo; fi
+          if [ "$(date -u +%u)" = "1" ]; then python run.py seo; python run.py links || true; python run.py concorrencia || true; fi
       - name: Lista de rascunhos e situacao dos sites para o painel
         if: always()
         continue-on-error: true
@@ -133,7 +137,7 @@ jobs:
           git commit -m "Artigos $(date -u +%F)" || echo "nada novo"
           for i in 1 2 3 4 5; do git pull --rebase -X theirs && git push && break; sleep 7; done
       - name: Continuar pedidos que sobraram
-        if: ${{ always() && inputs.acao != 'pedido-rapido' && inputs.acao != 'status' && inputs.acao != 'config-site' && inputs.acao != 'bing' && inputs.acao != 'duplicados' && inputs.acao != 'seo' && inputs.acao != 'confianca' && inputs.acao != 'links-internos' && inputs.acao != 'idioma' }}
+        if: ${{ always() && inputs.acao != 'pedido-rapido' && inputs.acao != 'status' && inputs.acao != 'config-site' && inputs.acao != 'bing' && inputs.acao != 'duplicados' && inputs.acao != 'seo' && inputs.acao != 'confianca' && inputs.acao != 'links-internos' && inputs.acao != 'idioma' && inputs.acao != 'links' && inputs.acao != 'concorrencia' && inputs.acao != 'trocar-link' }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
