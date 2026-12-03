@@ -338,3 +338,12 @@ resultados:
   keyword: abnehmpillen
   produto: np-night-mega-burner
   pulado: ja existe artigo para essa palavra (https://brasmed.de/abnehmpillen-was-wirklich-hilft/)
+- blog: brasmed
+  keyword: abnehmtabletten
+  produto: np-night-mega-burner
+  erro: "=publicar)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\
+    \  File \"/home/runner/work/blog-autopilot/blog-autopilot/autopilot/pipeline.py\"\
+    , line 259, in run_one\n    raise RuntimeError(f\"'{item['keyword']}' tem a mesma\
+    \ intencao de busca do post {canibal}: \"\nRuntimeError: 'abnehmtabletten' tem\
+    \ a mesma intencao de busca do post https://brasmed.de/abnehmpillen-was-wirklich-hilft/:\
+    \ melhore aquele em vez de criar outro (evita canibalizacao no Google)\n"
