@@ -120,7 +120,7 @@ def cmd_pedidos(blogs) -> None:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description="Blog Autopilot")
-    ap.add_argument("acao", choices=["check", "analisar", "pautas", "escrever", "diario", "pedidos", "atualizar", "nicho", "ofertas"])
+    ap.add_argument("acao", choices=["check", "analisar", "pautas", "escrever", "diario", "pedidos", "atualizar", "nicho", "ofertas", "catalogo"])
     ap.add_argument("blog", nargs="?")
     ap.add_argument("--kw", help="palavra-chave especifica (pula a fila)")
     ap.add_argument("--n", type=int, default=30, help="quantas pautas gerar")
@@ -139,6 +139,17 @@ def main() -> None:
         print(f"Digistore24: {len(offers)} ofertas salvas em data/ofertas/digistore24.json")
         for o in offers[:15]:
             print(f"  {o['product_id']}  {o['name']}  lang={o['language']}  comissao={o['commission']}")
+        return
+
+    if args.acao == "catalogo":
+        from autopilot.catalog import select_for_blog
+        targets = [blogs[args.blog]] if args.blog else list(blogs.values())
+        for b in targets:
+            chosen = select_for_blog(b)
+            print(f"[{b.key}] {len(chosen)} produtos")
+            for c in chosen:
+                m = c["metrics"]
+                print(f"   {c['pid']:>7}  {c['name'][:50]:50}  conv {m['conv']}%  epc {m['epc']}  auto={m['auto']}")
         return
 
     if args.acao == "pedidos":

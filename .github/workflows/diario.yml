@@ -70,6 +70,8 @@ jobs:
           elif [ "${{ inputs.acao }}" = "atualizar" ]; then
             if [ -n "${{ inputs.keyword }}" ]; then python run.py atualizar "${{ inputs.blog }}" --url "${{ inputs.keyword }}";
             else python run.py atualizar "${{ inputs.blog }}"; fi
+          elif [ "${{ inputs.acao }}" = "catalogo" ]; then
+            python run.py catalogo ${{ inputs.blog }}
           elif [ "${{ inputs.acao }}" = "ofertas" ]; then
             python run.py ofertas
           elif [ "${{ inputs.acao }}" = "nicho" ]; then

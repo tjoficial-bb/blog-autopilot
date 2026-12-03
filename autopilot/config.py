@@ -58,7 +58,17 @@ class Blog:
 
     @property
     def products(self) -> list[Product]:
-        return [Product(**p) for p in self.raw.get("products", [])]
+        """Produtos do blogs.yaml + os escolhidos automaticamente do catalogo (data/<blog>/produtos.json)."""
+        import json
+        items = [Product(**p) for p in self.raw.get("products", [])]
+        auto = DATA_DIR / self.key / "produtos.json"
+        if auto.exists():
+            known = {p.id for p in items}
+            fields = Product.__dataclass_fields__
+            for p in json.loads(auto.read_text(encoding="utf-8")):
+                if p.get("id") not in known:
+                    items.append(Product(**{k: v for k, v in p.items() if k in fields}))
+        return items
 
     @property
     def wp_password(self) -> str:
