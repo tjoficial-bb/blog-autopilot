@@ -105,6 +105,8 @@ class WordPress:
             "slug": slug,
             "excerpt": excerpt,
             "status": status,
+            "comment_status": "closed",
+            "ping_status": "closed",
         }
         if featured_media:
             data["featured_media"] = featured_media

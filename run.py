@@ -121,7 +121,7 @@ def cmd_pedidos(blogs) -> None:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description="Blog Autopilot")
-    ap.add_argument("acao", choices=["check", "analisar", "pautas", "escrever", "diario", "pedidos", "atualizar", "nicho", "ofertas", "catalogo", "produto-pautas"])
+    ap.add_argument("acao", choices=["check", "analisar", "pautas", "escrever", "diario", "pedidos", "atualizar", "nicho", "ofertas", "catalogo", "produto-pautas", "arrumar-wp"])
     ap.add_argument("blog", nargs="?")
     ap.add_argument("--kw", help="palavra-chave especifica (pula a fila)")
     ap.add_argument("--n", type=int, default=30, help="quantas pautas gerar")
@@ -140,6 +140,20 @@ def main() -> None:
         print(f"Digistore24: {len(offers)} ofertas salvas em data/ofertas/digistore24.json")
         for o in offers[:15]:
             print(f"  {o['product_id']}  {o['name']}  lang={o['language']}  comissao={o['commission']}")
+        return
+
+    if args.acao == "arrumar-wp":
+        from autopilot import wp_setup
+        for key, b in blogs.items():
+            if args.blog and key != args.blog:
+                continue
+            try:
+                rep = wp_setup.run(b)
+                print(f"[{key}] FEITO:", *rep["feito"], sep="\n  - ")
+                print(f"[{key}] CATEGORIAS:", ", ".join(c["name"] for c in rep["categorias"]))
+                print(f"[{key}] FAZER A MAO:", *rep["manual"], sep="\n  - ")
+            except Exception as e:  # noqa: BLE001
+                print(f"[{key}] ERRO: {e}")
         return
 
     if args.acao == "catalogo":

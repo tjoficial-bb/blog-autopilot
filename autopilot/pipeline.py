@@ -156,6 +156,22 @@ def add_images(blog: Blog, article: dict[str, Any], art_dir: Path, wp: WordPress
     return html_body, cover_id, cover_url
 
 
+def pick_category(blog: Blog, item: dict[str, Any], article: dict[str, Any]) -> str | None:
+    """Usa as categorias criadas pelo 'arrumar-wp'; nunca inventa categoria nova."""
+    setup = read_json(blog.data_dir / "wp_setup.json", {})
+    cats = setup.get("categorias") or []
+    if not cats:
+        return item.get("category") or blog.get("wp_category")
+    words = set(re.findall(r"\w{4,}", f"{item.get('keyword','')} {item.get('category','')} {article.get('h1','')}".lower()))
+    best, score = None, 0
+    for c in cats:
+        cw = set(re.findall(r"\w{4,}", f"{c['name']} {c.get('description','')}".lower()))
+        sc = len(words & cw) + sum(1 for w in words for x in cw if len(w) > 5 and (w in x or x in w)) * 0.5
+        if sc > score:
+            best, score = c["name"], sc
+    return best  # None = categoria padrao do site
+
+
 def run_one(blog: Blog, keyword: str | None = None, dry_run: bool = False,
             product_id: str | None = None, existing: dict[str, Any] | None = None) -> dict[str, Any]:
     """existing = post publicado a atualizar: {id, url, slug, title, html}."""
@@ -292,7 +308,7 @@ def run_one(blog: Blog, keyword: str | None = None, dry_run: bool = False,
     if wp is not None:
         post = wp.create_post(
             title=("🔄 " + article["h1"]) if existing else article["h1"], content=final_html, slug=article["slug"], excerpt=article["excerpt"],
-            status=blog.publish_status, category=item.get("category") or blog.get("wp_category"),
+            status=blog.publish_status, category=pick_category(blog, item, article),
             tags=article.get("tags"), seo_title=article["seo_title"],
             meta_description=article["meta_description"], focus_keyword=item["keyword"],
             featured_media=cover_id, replaces=existing["id"] if existing else None,
