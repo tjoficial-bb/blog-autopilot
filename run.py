@@ -177,6 +177,13 @@ def cmd_pedidos(blogs, arquivo: str | None = None) -> None:
                 print(f"[{blog.key}] OK -> {rep.get('url')}")
             except Exception as e:  # noqa: BLE001
                 failed = True
+                from autopilot.llm import OrcamentoEsgotado
+                if isinstance(e, OrcamentoEsgotado):
+                    print(f"{e}. Pedidos continuam na fila.")
+                    from autopilot.storage import write_json as _wj
+                    _wj(ROOT / "data" / "alerta.json", {"tipo": "orcamento", "quando": __import__("datetime").datetime.now().isoformat(timespec="seconds"),
+                                                         "mensagem": str(e)})
+                    sys.exit(0)
                 if "credit balance is too low" in str(e):
                     # sem saldo na API do Claude: para tudo e deixa os pedidos na fila para quando houver credito
                     print("SEM CREDITO NA API DO CLAUDE: pedidos continuam na fila. Recarregue em console.anthropic.com > Billing.")

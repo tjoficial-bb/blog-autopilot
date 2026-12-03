@@ -81,11 +81,12 @@ Traga em notas curtas (em portugues), cada uma com a URL da fonte:
 4. Duvidas reais das pessoas sobre o tema.
 Prefira fontes do proprio pais ({blog.country}). Nao invente nada."""
     try:
+        llm.checar_orcamento()
         resp = llm.client().messages.create(
             model=blog.model,
             max_tokens=6000,
             tools=[{"type": blog.get("web_search_tool", "web_search_20250305"),
-                    "name": "web_search", "max_uses": 4}],
+                    "name": "web_search", "max_uses": 2}],
             messages=[{"role": "user", "content": prompt}],
         )
         llm.record(resp, blog.model, "pesquisa")
@@ -214,12 +215,13 @@ Sem H1, sem <html>/<body>, sem estilos inline (exceto nos marcadores de CTA, que
     try:
         return llm.structured(prompt, ARTICLE_SCHEMA, system=system, model=model, max_tokens=32000, tag="escrita")
     except RuntimeError as e:
-        # o modelo economico as vezes "dispara" e repete texto ate o limite: tenta uma vez com o modelo forte
-        premium = blog.get("model_premium")
-        if "max_tokens" not in str(e) or not premium or premium == model:
+        # o modelo economico as vezes "dispara" e repete texto ate o limite: tenta de novo com ele mesmo
+        # (o modelo forte custava ~20x mais e era o maior gasto por artigo)
+        if "max_tokens" not in str(e):
             raise
-        return llm.structured(prompt + "\n\nIMPORTANTE: entre 2000 e 3500 palavras no total. Nao repita trechos.",
-                              ARTICLE_SCHEMA, system=system, model=premium, max_tokens=32000, tag="escrita-premium")
+        return llm.structured(prompt + "\n\nIMPORTANTE: no maximo 3000 palavras no total. Nao repita trechos, "
+                              "nao liste palavras-chave, termine o JSON corretamente.",
+                              ARTICLE_SCHEMA, system=system, model=model, max_tokens=24000, tag="escrita-retry")
 
 
 def revise(blog: Blog, article: dict[str, Any], missing: list[str], banned: list[str],

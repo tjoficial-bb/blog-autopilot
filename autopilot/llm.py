@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import copy
 import json
+import os
 import time
 from typing import Any
 
@@ -22,31 +23,81 @@ def _limpa_alerta() -> None:
         pass
 
 
+class OrcamentoEsgotado(RuntimeError):
+    """Limite de gasto do dia/mes atingido: o sistema para e deixa os pedidos na fila."""
+
+
+def _run_id() -> str:
+    return os.getenv("GITHUB_RUN_ID") or "local"
+
+
+def _partes(prefixo: str) -> list[dict]:
+    pasta = DATA_DIR / "custos"
+    return [json.loads(f.read_text()) for f in sorted(pasta.glob(f"{prefixo}*.json"))] if pasta.exists() else []
+
+
+def gasto(periodo: str) -> float:
+    """Gasto registrado num dia (AAAA-MM-DD) ou mes (AAAA-MM), somando todas as execucoes."""
+    return round(sum(p.get("usd", 0) for p in _partes(periodo)), 4)
+
+
+def orcamento() -> dict:
+    f = DATA_DIR / "orcamento.json"
+    o = json.loads(f.read_text()) if f.exists() else {}
+    return {"diario": float(o.get("diario", 3)), "mensal": float(o.get("mensal", 40))}
+
+
+def checar_orcamento() -> None:
+    from datetime import date
+    o, hoje = orcamento(), date.today()
+    if gasto(hoje.isoformat()) >= o["diario"]:
+        raise OrcamentoEsgotado(f"Orcamento do dia atingido (US$ {o['diario']:.2f}): o resto fica na fila para amanha")
+    if gasto(hoje.strftime("%Y-%m")) >= o["mensal"]:
+        raise OrcamentoEsgotado(f"Orcamento do mes atingido (US$ {o['mensal']:.2f}): o resto fica na fila")
+
+
 def record(msg: Any, model: str, tag: str = "") -> float:
+    """Registra o custo da chamada (um arquivo por execucao, para nada se perder) e o total do mes."""
     _limpa_alerta()
-    """Soma o custo da chamada em data/custos.json (por mes e por tipo de tarefa)."""
     try:
         from datetime import date
         u = msg.usage
-        inp = (u.input_tokens or 0) + (getattr(u, "cache_creation_input_tokens", 0) or 0) * 1.25 \
-            + (getattr(u, "cache_read_input_tokens", 0) or 0) * 0.1
+        cw = getattr(u, "cache_creation_input_tokens", 0) or 0
+        cr = getattr(u, "cache_read_input_tokens", 0) or 0
         pin, pout = PRICES.get(model, (2.0, 10.0))
-        if model == "claude-haiku-5-5" and (u.input_tokens or 0) > 100_000:
-            pin, pout = 0.50, 2.50
-        usd = inp / 1e6 * pin + (u.output_tokens or 0) / 1e6 * pout
+        cw_p, cr_p = pin * 1.25, pin * 0.1
+        if model == "claude-haiku-5-5":
+            longo = (u.input_tokens or 0) + cw + cr > 100_000
+            pin, pout, cw_p, cr_p = (0.50, 2.50, 0.625, 0.05) if longo else (0.10, 0.50, 0.125, 0.01)
+        usd = ((u.input_tokens or 0) * pin + cw * cw_p + cr * cr_p + (u.output_tokens or 0) * pout) / 1e6
         searches = getattr(getattr(u, "server_tool_use", None), "web_search_requests", 0) or 0
         usd += searches * 0.01
-        f = DATA_DIR / "custos.json"
-        data = json.loads(f.read_text()) if f.exists() else {}
-        m = data.setdefault(date.today().strftime("%Y-%m"), {"usd": 0.0, "chamadas": 0, "por_tarefa": {}})
-        m["usd"] = round(m["usd"] + usd, 4)
-        m["chamadas"] += 1
-        m["por_tarefa"][tag or "outros"] = round(m["por_tarefa"].get(tag or "outros", 0) + usd, 4)
-        f.parent.mkdir(parents=True, exist_ok=True)
-        f.write_text(json.dumps(data, indent=2))
+        hoje = date.today().isoformat()
+        pasta = DATA_DIR / "custos"
+        pasta.mkdir(parents=True, exist_ok=True)
+        f = pasta / f"{hoje}-{_run_id()}.json"
+        parte = json.loads(f.read_text()) if f.exists() else {"dia": hoje, "usd": 0.0, "chamadas": 0, "buscas": 0, "por_tarefa": {}}
+        parte["usd"] = round(parte["usd"] + usd, 5)
+        parte["chamadas"] += 1
+        parte["buscas"] += searches
+        parte["por_tarefa"][tag or "outros"] = round(parte["por_tarefa"].get(tag or "outros", 0) + usd, 5)
+        f.write_text(json.dumps(parte, indent=1))
+        # resumo do mes (para o painel), recalculado a partir das partes
+        mes = hoje[:7]
+        resumo = json.loads((DATA_DIR / "custos.json").read_text()) if (DATA_DIR / "custos.json").exists() else {}
+        partes = _partes(mes)
+        tarefas: dict[str, float] = {}
+        for pt in partes:
+            for k, v in pt.get("por_tarefa", {}).items():
+                tarefas[k] = round(tarefas.get(k, 0) + v, 4)
+        resumo[mes] = {"usd": round(sum(p["usd"] for p in partes), 4), "chamadas": sum(p["chamadas"] for p in partes),
+                       "buscas": sum(p.get("buscas", 0) for p in partes), "por_tarefa": tarefas,
+                       "por_dia": {d: round(sum(p["usd"] for p in partes if p["dia"] == d), 4) for d in sorted({p["dia"] for p in partes})}}
+        (DATA_DIR / "custos.json").write_text(json.dumps(resumo, indent=2))
         return usd
     except Exception:  # noqa: BLE001
         return 0.0
+
 
 _client: anthropic.Anthropic | None = None
 
@@ -87,6 +138,7 @@ def structured(
     tag: str = "",
 ) -> dict[str, Any]:
     """Pede ao Claude uma resposta que segue exatamente o JSON schema dado."""
+    checar_orcamento()
     last_err: Exception | None = None
     for attempt in range(4):
         try:
