@@ -9,7 +9,7 @@ from datetime import date
 from pathlib import Path
 from typing import Any
 
-from . import compliance, cta, images, keywords, writer
+from . import compliance, cta, design, images, keywords, writer
 from .config import Blog
 from .neuron import Neuron, brief_from_query, missing_terms
 from .site_profile import load_profile
@@ -42,13 +42,12 @@ def body_words(article_html: str) -> int:
 def _faq_html(faq: list[dict[str, str]], lang: str) -> str:
     if not faq:
         return ""
-    items = "".join(f"<h3>{h.escape(f['q'])}</h3><p>{h.escape(f['a'])}</p>" for f in faq)
     schema = {
         "@context": "https://schema.org", "@type": "FAQPage",
         "mainEntity": [{"@type": "Question", "name": f["q"],
                         "acceptedAnswer": {"@type": "Answer", "text": f["a"]}} for f in faq],
     }
-    return (f'<h2>{tr("faq", lang)}</h2>{items}'
+    return (design.faq_html(faq, tr("faq", lang)) +
             f'<script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>')
 
 
@@ -80,7 +79,7 @@ def _sources_html(sources: list[dict[str, str]], lang: str) -> str:
 def assemble(blog: Blog, article: dict[str, Any], product, tracking_id: str,
              cover_url: str | None = None) -> str:
     lang = blog.language_code
-    body = article["html"]
+    body = design.decorate(article["html"], lang)
     if product:
         body = cta.inject(body, article["cta_copy"], product, tracking_id, lang)
     else:
@@ -89,7 +88,8 @@ def assemble(blog: Blog, article: dict[str, Any], product, tracking_id: str,
     body = re.sub(r"<!--IMG:\d-->", "", body)  # marcadores que sobraram
     author = blog.get("author_name") or f"Redaktion {blog.url.split('//')[-1]}"
     byline = (f'<p class="bap-byline" style="font-size:14px;color:#78716c;">'
-              f'{tr("updated", lang)} {date.today().strftime("%d.%m.%Y")} · {tr("by", lang)} {h.escape(author)}</p>')
+              f'{tr("updated", lang)} {date.today().strftime("%d.%m.%Y")} · {tr("by", lang)} {h.escape(author)}'
+              f' · ⏱ {design.reading_minutes(body_words(article["html"]))} {design.LBL["read"].get(lang, "min")}</p>')
     disclosure = (f'<p class="bap-disclosure" style="font-size:13px;color:#78716c;border-bottom:1px solid #e7e5e4;'
                   f'padding-bottom:10px;">{h.escape(blog.affiliate_disclosure.strip())}</p>'
                   if product and blog.get("affiliate_disclosure") else "")

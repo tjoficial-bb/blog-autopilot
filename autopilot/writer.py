@@ -6,6 +6,7 @@ from typing import Any
 from . import llm
 from .config import Blog, Product
 from .cta import CTA_COPY_SCHEMA
+from .design import COMPONENT_GUIDE
 
 LANG_NAMES = {"de": "alemão (Alemanha)", "fr": "francês (França)", "en": "inglês",
               "es": "espanhol (México)"}
@@ -163,6 +164,7 @@ OTIMIZAÇÃO PARA IAs (ChatGPT, Gemini, Google AI Overviews, Perplexity, Copilot
 - Pelo menos 1 tabela comparativa e 1 lista numerada.
 - FAQ com 6-8 perguntas que as pessoas digitam no Google/ChatGPT, respostas de 2-3 frases.
 
+{COMPONENT_GUIDE}
 IMAGENS
 - Coloque no html, sozinhos numa linha, os marcadores <!--IMG:1-->, <!--IMG:2--> e <!--IMG:3-->,
   bem distribuídos (o 1º depois do primeiro H2, o 3º perto do fim). Descreva cada um em images.
@@ -190,7 +192,7 @@ REGRAS DE CONFORMIDADE (obrigatórias)
 - Fontes: cite 2-5 fontes das notas de pesquisa com link no texto
   (<a href="..." target="_blank" rel="noopener">) e liste-as em sources. Só URLs que estão nas notas.
 
-HTML permitido: h2, h3, p, ul, ol, li, strong, em, a, table, thead, tbody, tr, th, td, blockquote, div.
+HTML permitido: h2, h3, p, ul, ol, li, strong, em, a, table, thead, tbody, tr, th, td, blockquote, div, span.
 Sem H1, sem <html>/<body>, sem estilos inline (exceto nos marcadores de CTA, que serão substituídos).
 """
     return llm.structured(prompt, ARTICLE_SCHEMA, system=system, model=blog.model, max_tokens=48000)
