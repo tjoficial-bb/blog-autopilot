@@ -43,7 +43,7 @@ DIAG: dict = {}
 EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 CONTATO = re.compile(r'href=["\']([^"\']*(?:kontakt|impressum|contact|contacto|about|ueber-uns|uber-uns|aviso-legal)[^"\']*)["\']', re.I)
 RUINS = ("example.", "sentry", "wixpress", "@2x", ".png", ".jpg", ".webp", "noreply", "no-reply", "datenschutz@", "privacy@",
-         "company.com", "domain.com", "email.com", "yourname", "yourdomain", "name@", "user@", "test@", "jane@", "john@")
+         "company.com", "domain.com", "email.com", "yourname", "yourdomain", "name@", "user@", "test@", "jane@", "john@", "filler@", "godaddy")
 
 
 def _dom(u: str) -> str:
@@ -77,10 +77,8 @@ def monitorar(blog: Blog) -> dict:
 
 # ---------------- 2) achar oportunidades ----------------
 def _temas(blog: Blog) -> list[str]:
+    # so temas que o blog JA tem artigo publicado (o e-mail precisa apontar para algo que existe)
     temas = []
-    for nc in read_json(blog.data_dir / "nichos.json", []):
-        if nc.get("seeds"):
-            temas.append(nc["seeds"][0])
     seo = read_json(blog.data_dir / "seo.json", {})
     kp = sorted((v for v in (seo.get("kw_principal") or {}).values() if v and v.get("kw")), key=lambda v: -(v.get("vol") or 0))
     for v in kp:
@@ -182,7 +180,9 @@ Para cada pagina:
 - serve: true so se for um site real e relevante (associacao, grupo de autoajuda, blog do tema, pagina de links uteis,
   blog que aceita artigo de convidado). false para lojas, concorrentes diretos, sites governamentais, foruns, spam.
 - artigo: numero do artigo do blog que mais ajuda os leitores DESSA pagina. So guias informativos; nunca review/pagina
-  de produto. Se nenhum artigo tem o MESMO tema da pagina, serve=false.
+  de produto. Se nenhum artigo tem tema proximo ao da pagina, serve=false.
+- Prefira sites pequenos e medios (blogs, associacoes, grupos de autoajuda, clinicas locais); serve=false para grandes
+  portais, revistas, universidades e hospitais grandes (quase nunca respondem).
 - assunto e corpo: e-mail curto (max 120 palavras) no idioma {blog.language_code}, educado, pessoal, citando a pagina deles,
   explicando em 1 frase por que o artigo ajuda os leitores deles, sem bajulacao, sem prometer nada em troca, sem pressa.
   Para 'convidado': ofereca escrever um artigo inedito sobre um tema do blog deles. Assine como "Redaktion {nome}" (ou
