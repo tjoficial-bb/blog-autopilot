@@ -201,8 +201,12 @@ def test_refresh_existing_post(monkeypatch, tmp_path):
     monkeypatch.setattr(refresh, "WordPress", FakeWP)
     monkeypatch.setattr(pipeline, "WordPress", FakeWP)
     monkeypatch.setattr(refresh, "gsc_queries", lambda b: [])
+    import autopilot.own_brief as ob
+    monkeypatch.setattr(ob, "build", lambda b, k: {"source": "claude", "content_terms": [{"t": "kurz", "uses": "1"}], "entities": [], "h2_terms": []})
     monkeypatch.setattr(refresh.llm, "structured", lambda *a, **k: {"keyword": "alt thema", "product_id": "moringa"})
     monkeypatch.setattr(writer, "write_article", fake_write)
+    monkeypatch.setattr(writer, "revise", lambda b, art, *a, **k: {"html": art["html"] + "<p>kurz</p>",
+                        "seo_title": art["seo_title"], "meta_description": art["meta_description"], "changes": "x"})
     rep = refresh.refresh_one(blog)
     assert seen["existing"]["id"] == 7 and seen["existing"]["html"] == "<p>kurz raw</p>"  # o mais curto primeiro
     assert all(l["url"] != "https://exemplo.de/alt/" for l in seen["links"])
@@ -234,3 +238,13 @@ def test_digistore_links():
     assert p.link("bras-prostata-was") == "https://www.checkout-ds24.com/redir/220831/mourabh/brasprostatawas"
     n = digistore.normalize({"product_id": "5", "name": "Prost", "language": "de", "affiliate_commission": 50})
     assert n["link"].endswith("/5/mourabh") and n["commission"] == 50
+
+
+def test_own_brief_coverage_and_budget(monkeypatch, tmp_path):
+    import autopilot.own_brief as ob
+    monkeypatch.setattr(ob, "USAGE_FILE", tmp_path / "u.json")
+    assert ob.neuron_credits_left(75) == 75
+    ob.register_neuron_use(); ob.register_neuron_use()
+    assert ob.neuron_credits_left(75) == 73
+    b = {"content_terms": [{"t": "prostata", "uses": "3"}, {"t": "kürbiskerne", "uses": "2"}], "entities": ["Phytosterole"], "h2_terms": []}
+    assert ob.coverage_score(b, "Kürbiskerne und Prostata") == 66.7

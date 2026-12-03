@@ -178,19 +178,37 @@ def run_one(blog: Blog, keyword: str | None = None, dry_run: bool = False,
 
     # 2. NeuronWriter (se falhar, ex. limite mensal, segue so com o Claude)
     brief, query_id, nw = None, None, None
+    from . import own_brief
+    limit = int(blog.get("neuron_monthly_limit", 75))
+    reserve = int(blog.get("neuron_reserve", 5))
+    left = own_brief.neuron_credits_left(limit)
+    # creditos baixos: guarda o NeuronWriter para pautas de compra/review
+    save_credit = left <= reserve or (left <= 20 and item.get("intent") == "informational")
     if blog.get("use_neuronwriter") and "TODO" not in str(blog.get("neuron_project")):
         try:
             nw = Neuron()
             query_id = nw.find_query(blog.neuron_project, item["keyword"], blog.neuron_language, blog.neuron_engine)
-            if not query_id:
+            if not query_id and not save_credit:
                 query_id = nw.new_query(blog.neuron_project, item["keyword"], blog.neuron_language,
                                         blog.neuron_engine, blog.get("competitors_mode", "top-intent"))["query"]
-                log(d, f"NeuronWriter: nova analise {query_id} (gasta 1 credito)")
-            brief = brief_from_query(nw.wait_ready(query_id))
-            log(d, f"NeuronWriter: briefing pronto (concorrentes ~{brief.get('word_count_target')} palavras)")
+                own_brief.register_neuron_use()
+                log(d, f"NeuronWriter: nova analise {query_id} (gasta 1 credito; restam ~{left - 1} no mes)")
+            if query_id:
+                brief = brief_from_query(nw.wait_ready(query_id))
+                log(d, f"NeuronWriter: briefing pronto (concorrentes ~{brief.get('word_count_target')} palavras)")
+            else:
+                nw = None
+                log(d, f"NeuronWriter: poupando credito (restam {left}); usando briefing proprio")
         except Exception as e:  # noqa: BLE001
-            log(d, f"NeuronWriter indisponivel ({e}); seguindo sem briefing")
+            log(d, f"NeuronWriter indisponivel ({e}); usando briefing proprio")
             nw, query_id, brief = None, None, None
+    if brief is None:
+        try:
+            brief = own_brief.build(blog, item["keyword"])
+            log(d, f"Briefing proprio pronto: {len(brief.get('content_terms', []))} termos, "
+                   f"meta ~{brief.get('word_count_target')} palavras")
+        except Exception as e:  # noqa: BLE001
+            log(d, f"Briefing proprio falhou ({e}); seguindo so com a pesquisa")
 
     # 3. Pesquisa + escrita
     notes = writer.research(blog, item, product)
@@ -215,6 +233,8 @@ def run_one(blog: Blog, keyword: str | None = None, dry_run: bool = False,
                 score = nw.evaluate(query_id, article["html"], article["seo_title"], article["meta_description"])
             except Exception as e:  # noqa: BLE001
                 log(d, f"NeuronWriter evaluate falhou: {e}")
+        elif brief and brief.get("source") == "claude":
+            score = own_brief.coverage_score(brief, strip_html(article["html"]) + " " + article["seo_title"])
         log(d, f"Rodada {rnd}: nota={score} | palavras={words} | promessas proibidas={len(banned)}")
         ok_score = score is None or score >= blog.min_neuron_score
         ok_len = words >= min_words
