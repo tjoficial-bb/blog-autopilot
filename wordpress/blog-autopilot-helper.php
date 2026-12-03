@@ -2,13 +2,14 @@
 /**
  * Plugin Name: Blog Autopilot Helper
  * Description: Blog Autopilot: campos SEO (Rank Math/Yoast/All in One SEO) pela API, barra de CTA no celular, robots.txt liberado para IAs, /llms.txt e aviso IndexNow (Bing/ChatGPT) ao publicar.
- * Version: 1.6
+ * Version: 1.7
  *
  * Instalacao: envie este arquivo para wp-content/mu-plugins/ (crie a pasta se nao existir).
  * Ou compacte em .zip e instale em Plugins > Adicionar novo > Enviar plugin.
  */
 
 if (!defined('ABSPATH')) exit;
+defined('BAP_VERSION') || define('BAP_VERSION', '1.7');
 
 // 1) Expor os campos SEO na API REST (so para quem pode editar posts)
 add_action('init', function () {
@@ -30,7 +31,7 @@ add_action('init', function () {
 add_action('rest_api_init', function () {
     register_rest_route('autopilot/v1', '/ping', array(
         'methods' => 'GET', 'permission_callback' => '__return_true',
-        'callback' => function () { return array('ok' => true, 'version' => '1.6'); },
+        'callback' => function () { return array('ok' => true, 'version' => BAP_VERSION); },
     ));
 });
 
@@ -235,4 +236,62 @@ add_action('wp_footer', function () {
     })();
     </script>
     <?php
+});
+
+
+// 6) Sem nome de autor em lugar nenhum do site (nome, link, avatar, pagina de autor, "von ..." nos posts)
+if (!is_admin()) {
+    add_filter('the_author', '__return_empty_string', 99);
+    add_filter('get_the_author_display_name', '__return_empty_string', 99);
+    add_filter('author_link', function () { return home_url('/'); }, 99);
+    add_filter('the_author_posts_link', '__return_empty_string', 99);
+}
+add_action('template_redirect', function () {
+    if (is_author()) { wp_safe_redirect(home_url('/'), 301); exit; }
+});
+add_filter('the_content', function ($c) {
+    // posts antigos do sistema: tira " · von Redaktion ..." / " · by ..." da linha de data
+    return preg_replace('~(<p class="bap-byline"[^>]*>[^<]*?)\s·\s(?:von|by|par|por)\s[^·<]+~u', '$1', $c);
+}, 20);
+add_action('wp_head', function () {
+    echo '<style>.author,.byline,.post-author,.entry-author,.meta-author,.author-name,.author-box,.about-author,'
+       . '.post-meta .avatar,.entry-meta .avatar,.meta-item.author,[class*="author-avatar"],[class*="post-author"],'
+       . 'a[href*="/author/"]{display:none!important}</style>';
+}, 99);
+add_filter('wp_sitemaps_add_provider', function ($p, $name) { return $name === 'users' ? false : $p; }, 10, 2);
+
+// 7) Atualizacao automatica deste plugin pelo sistema (sem baixar/subir arquivo)
+//    So administradores (senha de aplicativo). Confere a sintaxe antes de gravar e guarda copia de seguranca.
+add_action('rest_api_init', function () {
+    register_rest_route('autopilot/v1', '/self-update', array(
+        'methods' => 'POST',
+        'permission_callback' => function () { return current_user_can('manage_options'); },
+        'callback' => function ($req) {
+            $code = (string) $req->get_param('code');
+            $sha  = (string) $req->get_param('sha256');
+            if (!$code || hash('sha256', $code) !== $sha) return new WP_Error('bap_hash', 'Conteudo corrompido', array('status' => 400));
+            if (strpos($code, 'Plugin Name: Blog Autopilot Helper') === false) return new WP_Error('bap_hdr', 'Arquivo errado', array('status' => 400));
+            try { token_get_all($code, TOKEN_PARSE); } catch (\Throwable $e) {
+                return new WP_Error('bap_syntax', 'Erro de sintaxe: ' . $e->getMessage(), array('status' => 400));
+            }
+            $file = __FILE__;
+            if (!is_writable($file)) return new WP_Error('bap_perm', 'Sem permissao para gravar o plugin', array('status' => 500));
+            @copy($file, $file . '.bak');
+            $tmp = $file . '.tmp';
+            if (file_put_contents($tmp, $code) === false || !rename($tmp, $file)) return new WP_Error('bap_write', 'Falha ao gravar', array('status' => 500));
+            if (function_exists('opcache_invalidate')) @opcache_invalidate($file, true);
+            return array('ok' => true, 'anterior' => BAP_VERSION);
+        },
+    ));
+    register_rest_route('autopilot/v1', '/rollback', array(
+        'methods' => 'POST',
+        'permission_callback' => function () { return current_user_can('manage_options'); },
+        'callback' => function () {
+            $file = __FILE__;
+            if (!file_exists($file . '.bak')) return new WP_Error('bap_nobak', 'Sem copia', array('status' => 404));
+            copy($file . '.bak', $file);
+            if (function_exists('opcache_invalidate')) @opcache_invalidate($file, true);
+            return array('ok' => true);
+        },
+    ));
 });

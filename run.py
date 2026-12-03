@@ -210,7 +210,14 @@ def main() -> None:
                     print(f"[{key}] APROVADOS:", *aprovar.aprovar(b, ids), sep="\n  - ")
                 else:
                     print(f"[{key}] {len(aprovar.listar(b))} rascunhos esperando aprovacao")
-                    from autopilot import seo_data
+                    from autopilot import plugin_update, seo_data
+                    print(f"[{key}]", plugin_update.atualizar(b))
+                    try:
+                        n = plugin_update.nome_publico(b)
+                        if n:
+                            print(f"[{key}]", n)
+                    except Exception as e:  # noqa: BLE001
+                        print(f"[{key}] nome publico: {e}")
                     st = seo_data.status(b)
                     print(f"[{key}] {st.get('posts_publicados', '?')} posts no ar | plugin helper {st.get('helper_versao') or 'antigo/nao encontrado'}")
             except Exception as e:  # noqa: BLE001

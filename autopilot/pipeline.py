@@ -90,7 +90,7 @@ def assemble(blog: Blog, article: dict[str, Any], product, tracking_id: str,
     body = re.sub(r"<!--IMG:\d-->", "", body)  # marcadores que sobraram
     author = blog.get("author_name") or f"Redaktion {blog.url.split('//')[-1]}"
     byline = (f'<p class="bap-byline" style="font-size:14px;color:#78716c;">'
-              f'{tr("updated", lang)} {date.today().strftime("%d.%m.%Y")} · {tr("by", lang)} {h.escape(author)}'
+              f'{tr("updated", lang)} {date.today().strftime("%d.%m.%Y")}'
               f' · ⏱ {design.reading_minutes(body_words(article["html"]))} {design.LBL["read"].get(lang, "min")}</p>')
     disclosure = (f'<p class="bap-disclosure" style="font-size:13px;color:#78716c;border-bottom:1px solid #e7e5e4;'
                   f'padding-bottom:10px;">{h.escape(blog.affiliate_disclosure.strip())}</p>'
