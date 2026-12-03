@@ -2,14 +2,24 @@
 /**
  * Plugin Name: Blog Autopilot Helper
  * Description: Blog Autopilot: campos SEO (Rank Math/Yoast/All in One SEO) pela API, barra de CTA no celular, robots.txt liberado para IAs, /llms.txt e aviso IndexNow (Bing/ChatGPT) ao publicar.
- * Version: 1.12
+ * Version: 1.13
  *
  * Instalacao: envie este arquivo para wp-content/mu-plugins/ (crie a pasta se nao existir).
  * Ou compacte em .zip e instale em Plugins > Adicionar novo > Enviar plugin.
  */
 
 if (!defined('ABSPATH')) exit;
-defined('BAP_VERSION') || define('BAP_VERSION', '1.12');
+// Se outra copia do plugin ja estiver carregada (ex.: versao antiga em mu-plugins ou pasta duplicada), nao carrega de novo
+if (defined('BAP_CARREGADO') || function_exists('bap_indexnow_key')) {
+    $bap_outro = '';
+    try { if (function_exists('bap_indexnow_key')) { $rf = new ReflectionFunction('bap_indexnow_key'); $bap_outro = $rf->getFileName(); } } catch (\Throwable $e) {}
+    add_action('admin_notices', function () use ($bap_outro) {
+        echo '<div class="notice notice-error"><p><b>Blog Autopilot Helper:</b> existe outra copia do plugin carregada em <code>' . esc_html($bap_outro) . '</code>. Apague esse arquivo antigo para a versao nova funcionar.</p></div>';
+    });
+    return;
+}
+define('BAP_CARREGADO', __FILE__);
+defined('BAP_VERSION') || define('BAP_VERSION', '1.13');
 // Seguranca: se este arquivo causar um erro fatal, volta sozinho para a copia anterior (.bak) no proximo acesso
 register_shutdown_function(function () {
     $e = error_get_last();
@@ -47,6 +57,7 @@ add_action('rest_api_init', function () {
 });
 
 // 0a) All in One SEO: copia titulo/descricao/palavra-foco enviados pelo sistema para o AIOSEO
+if (!function_exists('bap_sync_aioseo')) {
 function bap_sync_aioseo($post_id) {
     if (!class_exists('\\AIOSEO\\Plugin\\Common\\Models\\Post')) return;
     $t = get_post_meta($post_id, 'rank_math_title', true);
@@ -58,6 +69,7 @@ function bap_sync_aioseo($post_id) {
     if ($d) $data['description'] = $d;
     if ($k) $data['keyphrases'] = array('focus' => array('keyphrase' => $k), 'additional' => array());
     try { \AIOSEO\Plugin\Common\Models\Post::savePost($post_id, $data); } catch (\Throwable $e) {}
+}
 }
 add_action('rest_after_insert_post', function ($post) { bap_sync_aioseo($post->ID); }, 20);
 
@@ -163,10 +175,12 @@ add_action('init', function () {
 });
 
 // 5) IndexNow: avisa Bing (que alimenta o ChatGPT Search e o Copilot) quando um post e publicado
+if (!function_exists('bap_indexnow_key')) {
 function bap_indexnow_key() {
     $key = get_option('bap_indexnow_key');
     if (!$key) { $key = wp_generate_password(32, false, false); update_option('bap_indexnow_key', $key); }
     return $key;
+}
 }
 add_action('init', function () {
     $path = trim(parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH), '/');
@@ -355,6 +369,7 @@ add_action('rest_api_init', function () {
 
 
 // 9) Limpa o cache do site (WP Rocket e outros) para as mudancas aparecerem na hora
+if (!function_exists('bap_limpar_cache')) {
 function bap_limpar_cache() {
     if (function_exists('rocket_clean_domain')) rocket_clean_domain();
     if (function_exists('rocket_clean_minify')) rocket_clean_minify();
@@ -362,6 +377,7 @@ function bap_limpar_cache() {
     if (function_exists('w3tc_flush_all')) w3tc_flush_all();
     if (class_exists('LiteSpeed\Purge')) do_action('litespeed_purge_all');
     wp_cache_flush();
+}
 }
 add_action('rest_api_init', function () {
     register_rest_route('autopilot/v1', '/purge', array(
@@ -374,6 +390,7 @@ add_action('update_option_bap_cta_estilo', 'bap_limpar_cache');
 
 
 // 10) Textos do tema no idioma do site (o tema so vem em ingles): "View Post" -> "Weiterlesen" etc.
+if (!function_exists('bap_traducoes')) {
 function bap_traducoes() {
     static $t = null, $calculando = false;
     if ($t !== null) return $t;
@@ -421,6 +438,7 @@ function bap_traducoes() {
     $lang = strtolower(substr($loc, 0, 2));
     $t = $lang === 'de' ? $de : ($lang === 'es' ? $es : ($lang === 'fr' ? $fr : array()));
     return $t;
+}
 }
 if (!is_admin()) {
     add_filter('gettext', function ($tr, $text) { $m = bap_traducoes(); return ($tr === $text && isset($m[$text])) ? $m[$text] : $tr; }, 20, 2);
