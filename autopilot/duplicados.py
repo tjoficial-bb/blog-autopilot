@@ -48,12 +48,17 @@ def plano(blog: Blog) -> list[dict[str, Any]]:
     grupos: dict[int, list[int]] = {}
     for i in posts:
         grupos.setdefault(raiz(i), []).append(i)
+    criado = {h.get("wp_id"): (h.get("created_at") or "", h.get("neuron_score") or 0)
+              for h in read_json(blog.data_dir / "history.json", []) if h.get("wp_id")}
     out = []
     for ids in grupos.values():
         if len(ids) < 2:
             continue
-        ordem = sorted(ids, key=lambda i: posts[i]["date"])
-        manter, melhor = ordem[0], ordem[-1]  # endereco mais antigo, conteudo mais novo
+        # fica o endereco mais limpo (sem -2, -3...), depois o mais curto e o mais antigo
+        manter = min(ids, key=lambda i: (bool(re.search(r"-\d+$", posts[i]["slug"])), len(posts[i]["slug"]), posts[i]["date"]))
+        # conteudo: a versao mais nova feita pelo sistema (melhorada), senao a mais recente
+        melhor = max(ids, key=lambda i: (criado.get(i, ("", 0))[0], posts[i].get("date", "")))
+        ordem = [manter] + [i for i in ids if i != manter]
         out.append({"manter": manter, "manter_url": posts[manter]["link"], "conteudo_de": melhor,
                     "titulo": html.unescape(posts[melhor]["title"]["rendered"]).replace("🔄", "").strip(),
                     "remover": [{"id": i, "url": posts[i]["link"]} for i in ordem[1:]]})
