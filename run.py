@@ -102,7 +102,8 @@ def cmd_pedidos(blogs) -> None:
                     continue
                 if item.get("atualizar"):
                     from autopilot.refresh import refresh_one
-                    rep = refresh_one(blog, post_url=item["atualizar"])
+                    alvo = item["atualizar"]
+                    rep = refresh_one(blog, post_url=None if str(alvo).lower() in ("proximo", "auto") else alvo)
                 else:
                     rep = run_one(blog, keyword=item["keyword"], product_id=item.get("produto"))
                 resultados.append({**item, "url": rep.get("url"), "palavras": rep["words"],
