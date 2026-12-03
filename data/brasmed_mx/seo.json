@@ -1,12 +1,11 @@
 {
   "blog": "brasmed_mx",
-  "atualizado": "2026-12-03T18:13:28",
+  "atualizado": "2026-12-03T20:01:13",
   "fonte": "search_console",
-  "avisos": [
-    "WordPress: 500 Server Error: Internal Server Error for url: https://brasmed.com.mx/wp-json/wp/v2/posts?per_page=100&page=1&status=publish&_fields=id%2Clink%2Cslug%2Ctitle%2Cexcerpt%2Ccontent%2Ccategories%2Cdate",
-    "DataForSEO: DataForSEO dataforseo_labs/google/ranked_keywords/live: HTTP 402 {\"version\":\"0.1.20261117\",\"status_code\":20000,\"status_message\":\"Ok.\",\"time\":\"0 sec.\",\"cost\":0,\"tasks_count\":1,\"tasks_error\":1,\"tasks\":["
-  ],
+  "avisos": [],
   "indexacao": {
+    "robots_bloqueia": false,
+    "noindex_no_site": false,
     "sitemaps": [
       {
         "url": "https://brasmed.com.mx/sitemap.xml",
@@ -16,8 +15,139 @@
         "avisos": 0
       }
     ],
-    "inspecao": []
+    "inspecao": [
+      {
+        "url": "https://brasmed.com.mx/luteina-y-zeaxantina-que-es-la-luteina-y-para-que-sirve/",
+        "veredito": "PASS",
+        "estado": "Submitted and indexed",
+        "ultimo_rastreio": "2026-11-01T03:49:02Z"
+      },
+      {
+        "url": "https://brasmed.com.mx/ojos-cansados-sintomas-y-causas-de-la-fatiga-ocular-y-visual/",
+        "veredito": "PASS",
+        "estado": "Submitted and indexed",
+        "ultimo_rastreio": "2026-11-29T10:08:47Z"
+      },
+      {
+        "url": "https://brasmed.com.mx/ojos-cansados-fatiga-ocular-sintomas-y-causas/",
+        "veredito": "PASS",
+        "estado": "Submitted and indexed",
+        "ultimo_rastreio": "2026-11-27T20:37:06Z"
+      },
+      {
+        "url": "https://brasmed.com.mx/presbicia-o-vista-cansada-que-es-causas-y-fatiga-ocular/",
+        "veredito": "PASS",
+        "estado": "Submitted and indexed",
+        "ultimo_rastreio": "2026-12-02T21:30:05Z"
+      },
+      {
+        "url": "https://brasmed.com.mx/ojo-seco-sintomas-y-tratamiento-ojos-secos-al-despertar/",
+        "veredito": "PASS",
+        "estado": "Submitted and indexed",
+        "ultimo_rastreio": "2026-11-25T13:14:34Z"
+      },
+      {
+        "url": "https://brasmed.com.mx/vision-borrosa-repentina-causas-y-tratamiento/",
+        "veredito": "PASS",
+        "estado": "Submitted and indexed",
+        "ultimo_rastreio": "2026-11-28T02:02:01Z"
+      },
+      {
+        "url": "https://brasmed.com.mx/presbicia-o-vista-cansada-que-es-sintomas-y-fatiga-ocular/",
+        "veredito": "PASS",
+        "estado": "Submitted and indexed",
+        "ultimo_rastreio": "2026-10-31T14:21:05Z"
+      },
+      {
+        "url": "https://brasmed.com.mx/vitaminas-para-los-ojos-suplemento-para-mejorar-la-vista/",
+        "veredito": "PASS",
+        "estado": "Submitted and indexed",
+        "ultimo_rastreio": "2026-12-02T20:58:15Z"
+      }
+    ]
   },
+  "posts_publicados": 8,
+  "posts": [
+    {
+      "id": 70,
+      "url": "https://brasmed.com.mx/luteina-y-zeaxantina-que-es-la-luteina-y-para-que-sirve/",
+      "titulo": "Luteína y zeaxantina: ¿qué es la luteína y para qué sirve?",
+      "data": "2026-09-04",
+      "palavras": 2120
+    },
+    {
+      "id": 66,
+      "url": "https://brasmed.com.mx/ojos-cansados-sintomas-y-causas-de-la-fatiga-ocular-y-visual/",
+      "titulo": "Ojos Cansados: Síntomas y Causas de la Fatiga Ocular y Visual",
+      "data": "2026-09-04",
+      "palavras": 1919
+    },
+    {
+      "id": 59,
+      "url": "https://brasmed.com.mx/ojos-cansados-fatiga-ocular-sintomas-y-causas/",
+      "titulo": "Ojos Cansados: Fatiga Ocular, Síntomas y Causas",
+      "data": "2026-09-04",
+      "palavras": 2308
+    },
+    {
+      "id": 55,
+      "url": "https://brasmed.com.mx/presbicia-o-vista-cansada-que-es-causas-y-fatiga-ocular/",
+      "titulo": "Presbicia o vista cansada: qué es, causas y fatiga ocular",
+      "data": "2026-09-04",
+      "palavras": 2151
+    },
+    {
+      "id": 51,
+      "url": "https://brasmed.com.mx/ojo-seco-sintomas-y-tratamiento-ojos-secos-al-despertar/",
+      "titulo": "Ojo seco: síntomas y tratamiento, ojos secos al despertar",
+      "data": "2026-09-04",
+      "palavras": 2124
+    },
+    {
+      "id": 46,
+      "url": "https://brasmed.com.mx/vision-borrosa-repentina-causas-y-tratamiento/",
+      "titulo": "Vision Borrosa Repentina: Causas y Tratamiento",
+      "data": "2026-09-04",
+      "palavras": 1886
+    },
+    {
+      "id": 41,
+      "url": "https://brasmed.com.mx/presbicia-o-vista-cansada-que-es-sintomas-y-fatiga-ocular/",
+      "titulo": "Presbicia o vista cansada: qué es, síntomas y fatiga ocular",
+      "data": "2026-09-04",
+      "palavras": 1632
+    },
+    {
+      "id": 18,
+      "url": "https://brasmed.com.mx/vitaminas-para-los-ojos-suplemento-para-mejorar-la-vista/",
+      "titulo": "Vitaminas para los ojos: ¿Suplemento para mejorar la vista?",
+      "data": "2026-09-04",
+      "palavras": 1849
+    }
+  ],
+  "plugins": [
+    {
+      "nome": "All in One SEO Pro",
+      "ativo": false,
+      "versao": "4.9.0"
+    },
+    {
+      "nome": "Blog Autopilot Helper",
+      "ativo": true,
+      "versao": "1.13"
+    },
+    {
+      "nome": "Kirki",
+      "ativo": true,
+      "versao": "6.4.3"
+    },
+    {
+      "nome": "WP Rocket",
+      "ativo": true,
+      "versao": "3.21.1"
+    }
+  ],
+  "helper_instalado": true,
   "totais": {
     "cliques": 0,
     "impressoes": 219,
@@ -244,7 +374,7 @@
       "cliques": 0,
       "impressoes": 10,
       "ctr": 0,
-      "volume": null
+      "volume": 10
     },
     {
       "keyword": "cansancio ocular",
@@ -253,7 +383,7 @@
       "cliques": 0,
       "impressoes": 7,
       "ctr": 0,
-      "volume": null
+      "volume": 110
     },
     {
       "keyword": "ojos cansados",
@@ -262,7 +392,7 @@
       "cliques": 0,
       "impressoes": 6,
       "ctr": 0,
-      "volume": null
+      "volume": 1900
     },
     {
       "keyword": "vitaminas para los ojos",
@@ -271,7 +401,7 @@
       "cliques": 0,
       "impressoes": 6,
       "ctr": 0,
-      "volume": null
+      "volume": 2900
     },
     {
       "keyword": "zeaxantina",
@@ -280,7 +410,7 @@
       "cliques": 0,
       "impressoes": 6,
       "ctr": 0,
-      "volume": null
+      "volume": 1600
     },
     {
       "keyword": "luteina para que sirve",
@@ -289,7 +419,7 @@
       "cliques": 0,
       "impressoes": 5,
       "ctr": 0,
-      "volume": null
+      "volume": 6600
     },
     {
       "keyword": "luteína y zeaxantina",
@@ -298,7 +428,7 @@
       "cliques": 0,
       "impressoes": 5,
       "ctr": 0,
-      "volume": null
+      "volume": 2900
     },
     {
       "keyword": "vitamina para los ojos",
@@ -307,7 +437,7 @@
       "cliques": 0,
       "impressoes": 5,
       "ctr": 0,
-      "volume": null
+      "volume": 2900
     },
     {
       "keyword": "luteina",
@@ -316,7 +446,7 @@
       "cliques": 0,
       "impressoes": 4,
       "ctr": 0,
-      "volume": null
+      "volume": 8100
     },
     {
       "keyword": "luteina zeaxantina",
@@ -325,7 +455,7 @@
       "cliques": 0,
       "impressoes": 4,
       "ctr": 0,
-      "volume": null
+      "volume": 5400
     },
     {
       "keyword": "luteína",
@@ -334,7 +464,7 @@
       "cliques": 0,
       "impressoes": 4,
       "ctr": 0,
-      "volume": null
+      "volume": 8100
     },
     {
       "keyword": "ojos cansados",
@@ -343,7 +473,7 @@
       "cliques": 0,
       "impressoes": 4,
       "ctr": 0,
-      "volume": null
+      "volume": 1900
     },
     {
       "keyword": "vitamina para la vista borrosa",
@@ -352,7 +482,7 @@
       "cliques": 0,
       "impressoes": 4,
       "ctr": 0,
-      "volume": null
+      "volume": 1300
     },
     {
       "keyword": "vitaminas para la vista",
@@ -361,7 +491,7 @@
       "cliques": 0,
       "impressoes": 4,
       "ctr": 0,
-      "volume": null
+      "volume": 2400
     },
     {
       "keyword": "vitaminas para la vista borrosa",
@@ -370,7 +500,7 @@
       "cliques": 0,
       "impressoes": 4,
       "ctr": 0,
-      "volume": null
+      "volume": 1300
     },
     {
       "keyword": "luteina zeaxantina para que sirve",
@@ -379,7 +509,7 @@
       "cliques": 0,
       "impressoes": 3,
       "ctr": 0,
-      "volume": null
+      "volume": 1900
     },
     {
       "keyword": "ojos cansados y doloridos",
@@ -388,7 +518,7 @@
       "cliques": 0,
       "impressoes": 3,
       "ctr": 0,
-      "volume": null
+      "volume": 10
     },
     {
       "keyword": "ojos pesados",
@@ -397,7 +527,7 @@
       "cliques": 0,
       "impressoes": 3,
       "ctr": 0,
-      "volume": null
+      "volume": 170
     },
     {
       "keyword": "pesadez en los ojos",
@@ -406,7 +536,7 @@
       "cliques": 0,
       "impressoes": 3,
       "ctr": 0,
-      "volume": null
+      "volume": 260
     },
     {
       "keyword": "vista cansada sintomas",
@@ -415,7 +545,7 @@
       "cliques": 0,
       "impressoes": 3,
       "ctr": 0,
-      "volume": null
+      "volume": 880
     },
     {
       "keyword": "vista cansada síntomas",
@@ -424,7 +554,7 @@
       "cliques": 0,
       "impressoes": 3,
       "ctr": 0,
-      "volume": null
+      "volume": 880
     },
     {
       "keyword": "vitaminas ojos",
@@ -433,7 +563,7 @@
       "cliques": 0,
       "impressoes": 3,
       "ctr": 0,
-      "volume": null
+      "volume": 170
     },
     {
       "keyword": "vitaminas para la vista y el cerebro",
@@ -442,7 +572,7 @@
       "cliques": 0,
       "impressoes": 3,
       "ctr": 0,
-      "volume": null
+      "volume": 320
     },
     {
       "keyword": "astenopia",
@@ -451,7 +581,7 @@
       "cliques": 0,
       "impressoes": 2,
       "ctr": 0,
-      "volume": null
+      "volume": 1000
     },
     {
       "keyword": "luteina y zeaxantina",
@@ -460,7 +590,7 @@
       "cliques": 0,
       "impressoes": 2,
       "ctr": 0,
-      "volume": null
+      "volume": 2900
     },
     {
       "keyword": "luteina y zeaxantina para que sirve",
@@ -469,7 +599,7 @@
       "cliques": 0,
       "impressoes": 2,
       "ctr": 0,
-      "volume": null
+      "volume": 1000
     },
     {
       "keyword": "luteína y zeaxantina para que sirve",
@@ -478,7 +608,7 @@
       "cliques": 0,
       "impressoes": 2,
       "ctr": 0,
-      "volume": null
+      "volume": 1000
     },
     {
       "keyword": "ojo cansado",
@@ -487,7 +617,7 @@
       "cliques": 0,
       "impressoes": 2,
       "ctr": 0,
-      "volume": null
+      "volume": 1900
     },
     {
       "keyword": "ojos cansados y sueño",
@@ -496,7 +626,7 @@
       "cliques": 0,
       "impressoes": 2,
       "ctr": 0,
-      "volume": null
+      "volume": 10
     },
     {
       "keyword": "para que sirve la luteina con zeaxantina",
@@ -505,7 +635,7 @@
       "cliques": 0,
       "impressoes": 2,
       "ctr": 0,
-      "volume": null
+      "volume": 720
     },
     {
       "keyword": "para que sirve la luteína",
@@ -514,7 +644,7 @@
       "cliques": 0,
       "impressoes": 2,
       "ctr": 0,
-      "volume": null
+      "volume": 1900
     },
     {
       "keyword": "perdida de la vision repentina",
@@ -523,7 +653,7 @@
       "cliques": 0,
       "impressoes": 2,
       "ctr": 0,
-      "volume": null
+      "volume": 40
     },
     {
       "keyword": "porque siento los ojos pesados y con sueño",
@@ -532,7 +662,7 @@
       "cliques": 0,
       "impressoes": 2,
       "ctr": 0,
-      "volume": null
+      "volume": 590
     },
     {
       "keyword": "sintomas vista cansada",
@@ -541,7 +671,7 @@
       "cliques": 0,
       "impressoes": 2,
       "ctr": 0,
-      "volume": null
+      "volume": 880
     },
     {
       "keyword": "sintomas vista cansada",
@@ -550,7 +680,7 @@
       "cliques": 0,
       "impressoes": 2,
       "ctr": 0,
-      "volume": null
+      "volume": 880
     },
     {
       "keyword": "suplemento para la vista",
@@ -559,7 +689,7 @@
       "cliques": 0,
       "impressoes": 2,
       "ctr": 0,
-      "volume": null
+      "volume": 170
     },
     {
       "keyword": "síntomas de la vista cansada",
@@ -568,7 +698,7 @@
       "cliques": 0,
       "impressoes": 2,
       "ctr": 0,
-      "volume": null
+      "volume": 720
     },
     {
       "keyword": "síntomas de vista cansada",
@@ -577,7 +707,7 @@
       "cliques": 0,
       "impressoes": 2,
       "ctr": 0,
-      "volume": null
+      "volume": 720
     },
     {
       "keyword": "vista cansada sintomas",
@@ -586,7 +716,7 @@
       "cliques": 0,
       "impressoes": 2,
       "ctr": 0,
-      "volume": null
+      "volume": 880
     },
     {
       "keyword": "zeaxantina para que sirve",
@@ -595,7 +725,7 @@
       "cliques": 0,
       "impressoes": 2,
       "ctr": 0,
-      "volume": null
+      "volume": 1900
     },
     {
       "keyword": "brasmed",
@@ -604,7 +734,7 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": null
+      "volume": 10
     },
     {
       "keyword": "cansancio ocular",
@@ -613,7 +743,7 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": null
+      "volume": 110
     },
     {
       "keyword": "cansancio ocular sintomas",
@@ -622,7 +752,7 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": null
+      "volume": 20
     },
     {
       "keyword": "como recuperar la vista borrosa",
@@ -631,7 +761,7 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": null
+      "volume": 480
     },
     {
       "keyword": "distroeyes para que sirve",
@@ -640,7 +770,7 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": null
+      "volume": 10
     },
     {
       "keyword": "eye vitamin and mineral supplement para que sirve",
@@ -649,7 +779,7 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": null
+      "volume": 30
     },
     {
       "keyword": "fatiga ocular severa",
@@ -658,7 +788,7 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": null
+      "volume": 10
     },
     {
       "keyword": "fatiga ocular tratamiento",
@@ -667,7 +797,7 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": null
+      "volume": 90
     },
     {
       "keyword": "fatiga visual sintomas",
@@ -676,7 +806,7 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": null
+      "volume": 260
     },
     {
       "keyword": "fatiga visual sintomas",
@@ -685,7 +815,7 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": null
+      "volume": 260
     },
     {
       "keyword": "lentes de vista cansada",
@@ -694,7 +824,7 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": null
+      "volume": 390
     },
     {
       "keyword": "lutein",
@@ -703,7 +833,7 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": null
+      "volume": 480
     },
     {
       "keyword": "luteina con zeaxantina",
@@ -712,7 +842,7 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": null
+      "volume": 390
     },
     {
       "keyword": "luteina para que serve",
@@ -721,7 +851,7 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": null
+      "volume": 10
     },
     {
       "keyword": "luteina y zeaxantina beneficios",
@@ -730,7 +860,7 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": null
+      "volume": 10
     },
     {
       "keyword": "luteina y zeaxantina capsulas para que sirve",
@@ -739,7 +869,7 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": null
+      "volume": 210
     },
     {
       "keyword": "luteina zeaxantina para que serve",
@@ -748,7 +878,7 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": null
+      "volume": 10
     },
     {
       "keyword": "luteína para que sirve",
@@ -757,7 +887,7 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": null
+      "volume": 1900
     },
     {
       "keyword": "luteína para que sirve y como se toma",
@@ -766,7 +896,7 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": null
+      "volume": 110
     },
     {
       "keyword": "luteína zeaxantina",
@@ -775,7 +905,7 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": null
+      "volume": 5400
     },
     {
       "keyword": "mercado mexicano de suplementos para la salud ocular",
@@ -784,7 +914,7 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": null
+      "volume": 0
     },
     {
       "keyword": "meso zeaxantina",
@@ -793,7 +923,7 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": null
+      "volume": 170
     },
     {
       "keyword": "ojos cansados a que se debe",
@@ -802,7 +932,7 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": null
+      "volume": 10
     },
     {
       "keyword": "ojos cansados que hacer",
@@ -811,7 +941,7 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": null
+      "volume": 10
     },
     {
       "keyword": "ojos cansados sintomas",
@@ -820,7 +950,7 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": null
+      "volume": 170
     },
     {
       "keyword": "ojos cansados y vista borrosa",
@@ -829,7 +959,7 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": null
+      "volume": 20
     },
     {
       "keyword": "ojos muy cansados",
@@ -838,7 +968,7 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": null
+      "volume": 10
     },
     {
       "keyword": "ojos secos síntomas",
@@ -847,7 +977,7 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": null
+      "volume": 2400
     },
     {
       "keyword": "para la vista vitaminas",
@@ -856,7 +986,7 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": null
+      "volume": 2400
     },
     {
       "keyword": "para qué sirve la luteína",
@@ -865,7 +995,7 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": null
+      "volume": 1900
     },
     {
       "keyword": "pesadez en los ojos",
@@ -874,7 +1004,7 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": null
+      "volume": 260
     },
     {
       "keyword": "porque me pesan los ojos",
@@ -883,7 +1013,7 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": null
+      "volume": 20
     },
     {
       "keyword": "porque se me cansan los ojos",
@@ -892,7 +1022,7 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": null
+      "volume": 10
     },
     {
       "keyword": "porque sientes los ojos pesados",
@@ -901,7 +1031,7 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": null
+      "volume": 110
     },
     {
       "keyword": "porque siento los ojos pesados y con sueño",
@@ -910,7 +1040,7 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": null
+      "volume": 590
     },
     {
       "keyword": "que es fatiga visual",
@@ -919,7 +1049,7 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": null
+      "volume": 390
     },
     {
       "keyword": "que es fatiga visual",
@@ -928,7 +1058,7 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": null
+      "volume": 390
     },
     {
       "keyword": "que es luteina",
@@ -937,7 +1067,7 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": null
+      "volume": 320
     },
     {
       "keyword": "que es luteina y para que sirve",
@@ -946,7 +1076,7 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": null
+      "volume": 6600
     },
     {
       "keyword": "se me cansan los ojos",
@@ -955,7 +1085,7 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": null
+      "volume": 10
     },
     {
       "keyword": "se me cansan los ojos",
@@ -964,7 +1094,7 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": null
+      "volume": 10
     },
     {
       "keyword": "se me cierran los ojos como si tuviera sueño",
@@ -973,7 +1103,7 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": null
+      "volume": 210
     },
     {
       "keyword": "sentir ojos pesados",
@@ -982,7 +1112,7 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": null
+      "volume": 10
     },
     {
       "keyword": "sintomas de vista cansada",
@@ -991,7 +1121,7 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": null
+      "volume": 720
     },
     {
       "keyword": "suplementos para la vista",
@@ -1000,7 +1130,7 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": null
+      "volume": 170
     },
     {
       "keyword": "síntoma de vista cansada",
@@ -1009,7 +1139,7 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": null
+      "volume": 720
     },
     {
       "keyword": "síntoma de vista cansada",
@@ -1018,7 +1148,7 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": null
+      "volume": 720
     },
     {
       "keyword": "tengo los ojos cansados",
@@ -1027,7 +1157,7 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": null
+      "volume": 10
     },
     {
       "keyword": "tratamiento para ojos cansados",
@@ -1036,7 +1166,7 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": null
+      "volume": 20
     },
     {
       "keyword": "visión borrosa repentina",
@@ -1045,7 +1175,7 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": null
+      "volume": 720
     },
     {
       "keyword": "vista borrosa de un ojo repentina",
@@ -1054,7 +1184,7 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": null
+      "volume": 10
     },
     {
       "keyword": "vista borrosa repentina",
@@ -1063,7 +1193,7 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": null
+      "volume": 720
     },
     {
       "keyword": "vista cansada",
@@ -1072,7 +1202,7 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": null
+      "volume": 1900
     },
     {
       "keyword": "vista cansada",
@@ -1081,7 +1211,7 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": null
+      "volume": 1900
     },
     {
       "keyword": "vista cansada tratamiento",
@@ -1090,7 +1220,7 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": null
+      "volume": 140
     },
     {
       "keyword": "vista distorsionada de repente",
@@ -1099,7 +1229,7 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": null
+      "volume": 10
     },
     {
       "keyword": "vitamina para la vista",
@@ -1108,7 +1238,7 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": null
+      "volume": 2400
     },
     {
       "keyword": "vitamina para vista",
@@ -1117,7 +1247,7 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": null
+      "volume": 2400
     },
     {
       "keyword": "vitamina para vistas",
@@ -1126,7 +1256,7 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": null
+      "volume": 2400
     },
     {
       "keyword": "vitaminas para la vista cansada",
@@ -1135,7 +1265,7 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": null
+      "volume": 170
     },
     {
       "keyword": "vitaminas para los ojos pastillas",
@@ -1144,7 +1274,7 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": null
+      "volume": 170
     },
     {
       "keyword": "vitaminas para mejorar la vista",
@@ -1153,7 +1283,7 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": null
+      "volume": 210
     },
     {
       "keyword": "vitaminas para retina",
@@ -1162,7 +1292,7 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": null
+      "volume": 70
     },
     {
       "keyword": "vitaminas para vista",
@@ -1171,13 +1301,680 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": null
+      "volume": 2400
+    }
+  ],
+  "ranking_dataforseo": [
+    {
+      "keyword": "luteina",
+      "volume": 8100,
+      "posicao": 98,
+      "url": "https://brasmed.com.mx/luteina-y-zeaxantina-que-es-la-luteina-y-para-que-sirve/",
+      "cliques": null,
+      "impressoes": null,
+      "ctr": null,
+      "trafego_estimado": 1.2
+    },
+    {
+      "keyword": "luteina para que sirve",
+      "volume": 6600,
+      "posicao": 94,
+      "url": "https://brasmed.com.mx/luteina-y-zeaxantina-que-es-la-luteina-y-para-que-sirve/",
+      "cliques": null,
+      "impressoes": null,
+      "ctr": null,
+      "trafego_estimado": 0.9
+    },
+    {
+      "keyword": "que es luteina y para que sirve",
+      "volume": 6600,
+      "posicao": 82,
+      "url": "https://brasmed.com.mx/luteina-y-zeaxantina-que-es-la-luteina-y-para-que-sirve/",
+      "cliques": null,
+      "impressoes": null,
+      "ctr": null,
+      "trafego_estimado": 0.0
+    },
+    {
+      "keyword": "vitamina para la vista",
+      "volume": 2400,
+      "posicao": 67,
+      "url": "https://brasmed.com.mx/vitaminas-para-los-ojos-suplemento-para-mejorar-la-vista/",
+      "cliques": null,
+      "impressoes": null,
+      "ctr": null,
+      "trafego_estimado": 0.0
+    },
+    {
+      "keyword": "vitamina para vistas",
+      "volume": 2400,
+      "posicao": 80,
+      "url": "https://brasmed.com.mx/vitaminas-para-los-ojos-suplemento-para-mejorar-la-vista/",
+      "cliques": null,
+      "impressoes": null,
+      "ctr": null,
+      "trafego_estimado": 0.0
+    },
+    {
+      "keyword": "vitaminas para la vista",
+      "volume": 2400,
+      "posicao": 96,
+      "url": "https://brasmed.com.mx/vitaminas-para-los-ojos-suplemento-para-mejorar-la-vista/",
+      "cliques": null,
+      "impressoes": null,
+      "ctr": null,
+      "trafego_estimado": 0.4
+    },
+    {
+      "keyword": "vitaminas para vista",
+      "volume": 2400,
+      "posicao": 60,
+      "url": "https://brasmed.com.mx/vitaminas-para-los-ojos-suplemento-para-mejorar-la-vista/",
+      "cliques": null,
+      "impressoes": null,
+      "ctr": null,
+      "trafego_estimado": 0.0
+    },
+    {
+      "keyword": "luteína #zeaxantina para que sirve",
+      "volume": 1900,
+      "posicao": 93,
+      "url": "https://brasmed.com.mx/luteina-y-zeaxantina-que-es-la-luteina-y-para-que-sirve/",
+      "cliques": null,
+      "impressoes": null,
+      "ctr": null,
+      "trafego_estimado": 0.0
+    },
+    {
+      "keyword": "para qué sirve la luteína",
+      "volume": 1900,
+      "posicao": 88,
+      "url": "https://brasmed.com.mx/luteina-y-zeaxantina-que-es-la-luteina-y-para-que-sirve/",
+      "cliques": null,
+      "impressoes": null,
+      "ctr": null,
+      "trafego_estimado": 0.4
+    },
+    {
+      "keyword": "zeaxantina para que sirve",
+      "volume": 1900,
+      "posicao": 85,
+      "url": "https://brasmed.com.mx/luteina-y-zeaxantina-que-es-la-luteina-y-para-que-sirve/",
+      "cliques": null,
+      "impressoes": null,
+      "ctr": null,
+      "trafego_estimado": 0.2
+    },
+    {
+      "keyword": "zeaxantina para qué sirve",
+      "volume": 1900,
+      "posicao": 77,
+      "url": "https://brasmed.com.mx/luteina-y-zeaxantina-que-es-la-luteina-y-para-que-sirve/",
+      "cliques": null,
+      "impressoes": null,
+      "ctr": null,
+      "trafego_estimado": 0.2
+    },
+    {
+      "keyword": "zeaxantina",
+      "volume": 1600,
+      "posicao": 93,
+      "url": "https://brasmed.com.mx/luteina-y-zeaxantina-que-es-la-luteina-y-para-que-sirve/",
+      "cliques": null,
+      "impressoes": null,
+      "ctr": null,
+      "trafego_estimado": 0.3
+    },
+    {
+      "keyword": "vitaminas para la vista borrosa",
+      "volume": 1300,
+      "posicao": 82,
+      "url": "https://brasmed.com.mx/vitaminas-para-los-ojos-suplemento-para-mejorar-la-vista/",
+      "cliques": null,
+      "impressoes": null,
+      "ctr": null,
+      "trafego_estimado": 0.1
+    },
+    {
+      "keyword": "luteína y zeaxantina para que sirve",
+      "volume": 1000,
+      "posicao": 78,
+      "url": "https://brasmed.com.mx/luteina-y-zeaxantina-que-es-la-luteina-y-para-que-sirve/",
+      "cliques": null,
+      "impressoes": null,
+      "ctr": null,
+      "trafego_estimado": 0.2
+    },
+    {
+      "keyword": "vista cansada sintomas",
+      "volume": 880,
+      "posicao": 89,
+      "url": "https://brasmed.com.mx/presbicia-o-vista-cansada-que-es-causas-y-fatiga-ocular/",
+      "cliques": null,
+      "impressoes": null,
+      "ctr": null,
+      "trafego_estimado": 0.1
+    },
+    {
+      "keyword": "síntoma de vista cansada",
+      "volume": 720,
+      "posicao": 88,
+      "url": "https://brasmed.com.mx/presbicia-o-vista-cansada-que-es-sintomas-y-fatiga-ocular/",
+      "cliques": null,
+      "impressoes": null,
+      "ctr": null,
+      "trafego_estimado": 0.0
+    },
+    {
+      "keyword": "síntomas de la vista cansada",
+      "volume": 720,
+      "posicao": 92,
+      "url": "https://brasmed.com.mx/presbicia-o-vista-cansada-que-es-sintomas-y-fatiga-ocular/",
+      "cliques": null,
+      "impressoes": null,
+      "ctr": null,
+      "trafego_estimado": 0.0
+    },
+    {
+      "keyword": "porque siento los ojos pesados y con sueño",
+      "volume": 590,
+      "posicao": 91,
+      "url": "https://brasmed.com.mx/ojos-cansados-fatiga-ocular-sintomas-y-causas/",
+      "cliques": null,
+      "impressoes": null,
+      "ctr": null,
+      "trafego_estimado": 0.1
+    },
+    {
+      "keyword": "luteina con zeaxantina",
+      "volume": 390,
+      "posicao": 61,
+      "url": "https://brasmed.com.mx/luteina-y-zeaxantina-que-es-la-luteina-y-para-que-sirve/",
+      "cliques": null,
+      "impressoes": null,
+      "ctr": null,
+      "trafego_estimado": 0.1
+    },
+    {
+      "keyword": "vitaminas para la vista y el cerebro",
+      "volume": 320,
+      "posicao": 89,
+      "url": "https://brasmed.com.mx/vitaminas-para-los-ojos-suplemento-para-mejorar-la-vista/",
+      "cliques": null,
+      "impressoes": null,
+      "ctr": null,
+      "trafego_estimado": 0.1
+    },
+    {
+      "keyword": "para que sirve la zeaxantina",
+      "volume": 260,
+      "posicao": 99,
+      "url": "https://brasmed.com.mx/luteina-y-zeaxantina-que-es-la-luteina-y-para-que-sirve/",
+      "cliques": null,
+      "impressoes": null,
+      "ctr": null,
+      "trafego_estimado": 0.1
+    },
+    {
+      "keyword": "luteina para que sirve en mujeres",
+      "volume": 210,
+      "posicao": 83,
+      "url": "https://brasmed.com.mx/luteina-y-zeaxantina-que-es-la-luteina-y-para-que-sirve/",
+      "cliques": null,
+      "impressoes": null,
+      "ctr": null,
+      "trafego_estimado": 0.0
+    },
+    {
+      "keyword": "luteína para que sirve en mujeres",
+      "volume": 210,
+      "posicao": 78,
+      "url": "https://brasmed.com.mx/luteina-y-zeaxantina-que-es-la-luteina-y-para-que-sirve/",
+      "cliques": null,
+      "impressoes": null,
+      "ctr": null,
+      "trafego_estimado": 0.0
+    },
+    {
+      "keyword": "meso-zeaxantina",
+      "volume": 170,
+      "posicao": 97,
+      "url": "https://brasmed.com.mx/luteina-y-zeaxantina-que-es-la-luteina-y-para-que-sirve/",
+      "cliques": null,
+      "impressoes": null,
+      "ctr": null,
+      "trafego_estimado": 0.0
+    },
+    {
+      "keyword": "zeaxantina luteína",
+      "volume": 170,
+      "posicao": 89,
+      "url": "https://brasmed.com.mx/luteina-y-zeaxantina-que-es-la-luteina-y-para-que-sirve/",
+      "cliques": null,
+      "impressoes": null,
+      "ctr": null,
+      "trafego_estimado": 0.0
+    },
+    {
+      "keyword": "la mejor vitamina para la vista",
+      "volume": 140,
+      "posicao": 72,
+      "url": "https://brasmed.com.mx/vitaminas-para-los-ojos-suplemento-para-mejorar-la-vista/",
+      "cliques": null,
+      "impressoes": null,
+      "ctr": null,
+      "trafego_estimado": 0.0
+    },
+    {
+      "keyword": "ojos cansados y tristes",
+      "volume": 140,
+      "posicao": 74,
+      "url": "https://brasmed.com.mx/ojos-cansados-sintomas-y-causas-de-la-fatiga-ocular-y-visual/",
+      "cliques": null,
+      "impressoes": null,
+      "ctr": null,
+      "trafego_estimado": 0.0
     }
   ],
   "bing": {
     "cliques": 0,
     "impressoes": 0
   },
-  "kw_principal": {},
-  "oportunidades": []
+  "kw_principal": {
+    "https://brasmed.com.mx/luteina-y-zeaxantina-que-es-la-luteina-y-para-que-sirve/": {
+      "kw": "zeaxantina",
+      "vol": 1600
+    },
+    "https://brasmed.com.mx/ojos-cansados-sintomas-y-causas-de-la-fatiga-ocular-y-visual/": {
+      "kw": "cansancio ocular",
+      "vol": 110
+    },
+    "https://brasmed.com.mx/ojos-cansados-fatiga-ocular-sintomas-y-causas/": {
+      "kw": "ojos cansados",
+      "vol": 1900
+    },
+    "https://brasmed.com.mx/presbicia-o-vista-cansada-que-es-causas-y-fatiga-ocular/": {
+      "kw": "astigmatismo y vista cansada",
+      "vol": 10
+    },
+    "https://brasmed.com.mx/ojo-seco-sintomas-y-tratamiento-ojos-secos-al-despertar/": {
+      "kw": "ojos secos síntomas",
+      "vol": 2400
+    },
+    "https://brasmed.com.mx/vision-borrosa-repentina-causas-y-tratamiento/": {
+      "kw": "perdida de la vision repentina",
+      "vol": 40
+    },
+    "https://brasmed.com.mx/presbicia-o-vista-cansada-que-es-sintomas-y-fatiga-ocular/": {
+      "kw": "vista cansada síntomas",
+      "vol": 880
+    },
+    "https://brasmed.com.mx/vitaminas-para-los-ojos-suplemento-para-mejorar-la-vista/": {
+      "kw": "vitaminas para los ojos",
+      "vol": 2900
+    }
+  },
+  "oportunidades": [
+    {
+      "tipo": "longe",
+      "keyword": "luteina",
+      "url": "https://brasmed.com.mx/luteina-y-zeaxantina-que-es-la-luteina-y-para-que-sirve/",
+      "posicao": 85.8,
+      "volume": 8100,
+      "acao": "O Google ja associa o post a 'luteina' (8100 buscas/mes), mas na posicao 85.8. Uma reescrita completa focada nessa palavra, com o que o top 10 cobre, pode trazer o post para a 1a pagina.",
+      "concorrentes": [
+        {
+          "posicao": 1,
+          "dominio": "suplint.mx",
+          "titulo": "Los Secretos de la Luteína: Para Qué Sirve en tu Salud - Suplint",
+          "url": "https://suplint.mx",
+          "meu": false
+        },
+        {
+          "posicao": 2,
+          "dominio": "saludbox.com",
+          "titulo": "Luteína_ Poder Natural para tus Ojos - Saludbox",
+          "url": "https://saludbox.com",
+          "meu": false
+        },
+        {
+          "posicao": 3,
+          "dominio": "laboticaverde.mx",
+          "titulo": "https://laboticaverde.mx/products/lutein-10mg-60caps",
+          "url": "https://laboticaverde.mx",
+          "meu": false
+        },
+        {
+          "posicao": 4,
+          "dominio": "blog.supermercadonaturista.com",
+          "titulo": "Luteína y zeaxantina: ¿Qué es? ¿Para qué sirve? - Supernat",
+          "url": "https://blog.supermercadonaturista.com",
+          "meu": false
+        },
+        {
+          "posicao": 5,
+          "dominio": "eluniversal.com.co",
+          "titulo": "Qué es la luteína y por qué es buena para sus ojos",
+          "url": "https://eluniversal.com.co",
+          "meu": false
+        },
+        {
+          "posicao": 6,
+          "dominio": "youtube.com",
+          "titulo": "¿Qué es y Para qué Sirve la Luteína? Beneficios y Propiedades",
+          "url": "https://youtube.com",
+          "meu": false
+        },
+        {
+          "posicao": 7,
+          "dominio": "liverpool.com.mx",
+          "titulo": "https://www.liverpool.com.mx/tienda/pdp/NAIMA%2BLu...",
+          "url": "https://liverpool.com.mx",
+          "meu": false
+        },
+        {
+          "posicao": 8,
+          "dominio": "paraquesirven.com",
+          "titulo": "¿Para qué sirve la luteína? - Paraquesirven.com",
+          "url": "https://paraquesirven.com",
+          "meu": false
+        }
+      ]
+    },
+    {
+      "tipo": "longe",
+      "keyword": "vitaminas para los ojos",
+      "url": "https://brasmed.com.mx/vitaminas-para-los-ojos-suplemento-para-mejorar-la-vista/",
+      "posicao": 78.3,
+      "volume": 2900,
+      "acao": "O Google ja associa o post a 'vitaminas para los ojos' (2900 buscas/mes), mas na posicao 78.3. Uma reescrita completa focada nessa palavra, com o que o top 10 cobre, pode trazer o post para a 1a pagina.",
+      "concorrentes": [
+        {
+          "posicao": 1,
+          "dominio": "mercadolibre.com.mx",
+          "titulo": "Luteína para los Ojos en Cápsulas, Apoyo Visual Diario ...",
+          "url": "https://mercadolibre.com.mx",
+          "meu": false
+        },
+        {
+          "posicao": 2,
+          "dominio": "oftalvist.es",
+          "titulo": "Vitaminas para los ojos ¿Cuáles recomiendan los ...",
+          "url": "https://oftalvist.es",
+          "meu": false
+        },
+        {
+          "posicao": 3,
+          "dominio": "wellishabrams.com",
+          "titulo": "Las 5 vitaminas principales para la salud ocular",
+          "url": "https://wellishabrams.com",
+          "meu": false
+        },
+        {
+          "posicao": 4,
+          "dominio": "google.com",
+          "titulo": "¡Cuida tus ojos! 👀 Las vitaminas para la salud visual ...",
+          "url": "https://google.com/goto?url=CAESzAEBxCJF195URF_pugmQSe7cEhtY0s5azZNYADJsEBaJYYFGpk4wCmg8apDzI-r1fM4IKEQlEMt8uMk_wKJ45myHw0zkGdsBLzHooBRsECZHYXq-w96wmE9hXXJfTpa_zFnTnhkt3l8fvBdDjouNmf_UrSsijzyw1jywQoUWtmqxc01qKQfLVpeAv82Nk5-ZMXkx5o9pXpsqrH11UK2sTc3aFxe2SDcSEBRzle51pT8J9nRAXGO4Gn8wdoLLwHTS4Z-wCJY79UG0Qhk-d2I&gsessionid=AuVz9djBSFvP9_qDF8u0HxNuLUQyEUeqQyEYqyntj5xDuU9pJQod7Q",
+          "meu": false
+        },
+        {
+          "posicao": 5,
+          "dominio": "aao.org",
+          "titulo": "36 alimentos fabulosos para sus ojos",
+          "url": "https://aao.org",
+          "meu": false
+        },
+        {
+          "posicao": 6,
+          "dominio": "amazon.com",
+          "titulo": "OjosLabs AREDS 2 Vitaminas oculares, luteína y ...",
+          "url": "https://amazon.com",
+          "meu": false
+        },
+        {
+          "posicao": 7,
+          "dominio": "westtexaseye.com",
+          "titulo": "Nutrientes para la salud ocular: las mejores vitaminas y ...",
+          "url": "https://westtexaseye.com",
+          "meu": false
+        },
+        {
+          "posicao": 8,
+          "dominio": "oscarwylee.ca",
+          "titulo": "Las 10 mejores vitaminas y suplementos para los ojos",
+          "url": "https://oscarwylee.ca",
+          "meu": false
+        }
+      ]
+    },
+    {
+      "tipo": "longe",
+      "keyword": "ojos secos síntomas",
+      "url": "https://brasmed.com.mx/ojo-seco-sintomas-y-tratamiento-ojos-secos-al-despertar/",
+      "posicao": 98,
+      "volume": 2400,
+      "acao": "O Google ja associa o post a 'ojos secos síntomas' (2400 buscas/mes), mas na posicao 98. Uma reescrita completa focada nessa palavra, com o que o top 10 cobre, pode trazer o post para a 1a pagina.",
+      "concorrentes": [
+        {
+          "posicao": 1,
+          "dominio": "webconsultas.com",
+          "titulo": "https://www.webconsultas.com/salud-al-dia/ojo-seco...",
+          "url": "https://webconsultas.com",
+          "meu": false
+        },
+        {
+          "posicao": 2,
+          "dominio": "elespectador.com",
+          "titulo": "Sequedad ocular: ¿Qué es el síndrome del ojo seco y ...",
+          "url": "https://elespectador.com",
+          "meu": false
+        },
+        {
+          "posicao": 3,
+          "dominio": "supersano.es",
+          "titulo": "Ojos secos: síntomas y causas - Supersano",
+          "url": "https://supersano.es",
+          "meu": false
+        },
+        {
+          "posicao": 4,
+          "dominio": "intermountainhealthib.staywellsolutionsonline.com",
+          "titulo": "¿Qué es el ojo seco? | Intermountain Health",
+          "url": "https://intermountainhealthib.staywellsolutionsonline.com",
+          "meu": false
+        },
+        {
+          "posicao": 5,
+          "dominio": "sightsage.com",
+          "titulo": "Signos tempranos del síndrome del ojo seco (actualizado ...",
+          "url": "https://sightsage.com",
+          "meu": false
+        },
+        {
+          "posicao": 6,
+          "dominio": "google.com",
+          "titulo": "Ojo seco: causas, síntomas y cómo evitar daños",
+          "url": "https://google.com/goto?url=CAES2gEBxCJF1wJY-qjMk4UaBtAbizissELWgNvx_Zwt-HiVK4v3xeoXzPiApoGOYv_yPm5mJc1dJBRKYG75336pJ5zkDl0tS6pXrdvwFouv9ihrFM4PeGgqdohkt1LNiYSAHy_J_Nmxz7wrBL80Cd7mMnHX4KAO5MqdT3mlvYUebgEVlD7dFr6YzmrfdfbKOpOzeREQwGLiAKvUir_T_T0T5k1OQ7NVrDRN8P07-b4dOxjcCNfA4Kxu47oq-aIJLWND-5aUXjUhfhhRHbS2m_29NpXTKCqgzY3GxizKfw&gsessionid=qZqt5Iz3-62pGbYG-o3qnsSQuBLVt4W3dXSvNU2RqHP2Mailnd96Hg",
+          "meu": false
+        },
+        {
+          "posicao": 7,
+          "dominio": "dryeye-society.com",
+          "titulo": "OJO SECO : SÍNTOMAS Y CAUSAS",
+          "url": "https://dryeye-society.com",
+          "meu": false
+        },
+        {
+          "posicao": 8,
+          "dominio": "clinicamariacristina.com",
+          "titulo": "SEQUEDAD OCULAR: SÍNTOMAS Y CAUSAS",
+          "url": "https://clinicamariacristina.com",
+          "meu": false
+        },
+        {
+          "posicao": 9,
+          "dominio": "topdoctors.mx",
+          "titulo": "Síndrome del Ojo Seco: qué es y cómo hay que tratarlo",
+          "url": "https://topdoctors.mx",
+          "meu": false
+        }
+      ]
+    },
+    {
+      "tipo": "longe",
+      "keyword": "ojos cansados",
+      "url": "https://brasmed.com.mx/ojos-cansados-fatiga-ocular-sintomas-y-causas/",
+      "posicao": 86,
+      "volume": 1900,
+      "acao": "O Google ja associa o post a 'ojos cansados' (1900 buscas/mes), mas na posicao 86. Uma reescrita completa focada nessa palavra, com o que o top 10 cobre, pode trazer o post para a 1a pagina.",
+      "concorrentes": [
+        {
+          "posicao": 1,
+          "dominio": "facebook.com",
+          "titulo": "👀 ¿Sientes tus ojos más cansados de lo normal al final del ...",
+          "url": "https://facebook.com",
+          "meu": false
+        },
+        {
+          "posicao": 2,
+          "dominio": "vozpopuli.com",
+          "titulo": "Vista cansada y fatiga ocular: las señales que mandan tus ...",
+          "url": "https://vozpopuli.com",
+          "meu": false
+        },
+        {
+          "posicao": 3,
+          "dominio": "es.dreamstime.com",
+          "titulo": "Imágenes de ojos secos y cansados y fotos de stock",
+          "url": "https://es.dreamstime.com",
+          "meu": false
+        },
+        {
+          "posicao": 4,
+          "dominio": "sipse.com",
+          "titulo": "¡Ojo! Vista cansada delata trastornos oculares",
+          "url": "https://sipse.com",
+          "meu": false
+        },
+        {
+          "posicao": 5,
+          "dominio": "facebook.com",
+          "titulo": "“¿Tus ojos te hacen ver más cansada de lo que estás?” ...",
+          "url": "https://facebook.com",
+          "meu": false
+        },
+        {
+          "posicao": 6,
+          "dominio": "optrex.es",
+          "titulo": "https://www.optrex.es/trucos-y-consejos/cuidado-di...",
+          "url": "https://optrex.es",
+          "meu": false
+        },
+        {
+          "posicao": 7,
+          "dominio": "co.pinterest.com",
+          "titulo": "¡Ojo con la fatiga visual! 😵‍💫💻 ¿Sientes tus ojos cansados, ...",
+          "url": "https://co.pinterest.com",
+          "meu": false
+        },
+        {
+          "posicao": 8,
+          "dominio": "vizinexmexico.com.mx",
+          "titulo": "Fatiga visual: causas, síntomas y cómo aliviarla hoy mismo",
+          "url": "https://vizinexmexico.com.mx",
+          "meu": false
+        }
+      ]
+    },
+    {
+      "tipo": "longe",
+      "keyword": "ojos cansados",
+      "url": "https://brasmed.com.mx/ojos-cansados-sintomas-y-causas-de-la-fatiga-ocular-y-visual/",
+      "posicao": 92.8,
+      "volume": 1900,
+      "acao": "O Google ja associa o post a 'ojos cansados' (1900 buscas/mes), mas na posicao 92.8. Uma reescrita completa focada nessa palavra, com o que o top 10 cobre, pode trazer o post para a 1a pagina.",
+      "concorrentes": [
+        {
+          "posicao": 1,
+          "dominio": "clinicaelbrillante.com",
+          "titulo": "Vista cansada: causas y síntomas",
+          "url": "https://clinicaelbrillante.com",
+          "meu": false
+        },
+        {
+          "posicao": 2,
+          "dominio": "google.com",
+          "titulo": "¿Ojos cansados? La fatiga ocular es común, pero en ...",
+          "url": "https://google.com/goto?url=CAES0QEBxCJF17egxZdRZFUpeHZGorjU46dC0D4VCjzdQTH6AVs5ecP_8iHFnYu-v0SXd32oKwmhPBgybbO550AqlazpvkObGd4zE3booE6TfuoT1ZdPTW0eOth51FNmHo__4KsO7w6EKtmA7Pm9aZ8dfPBjVV49qKI4akVq4JMOqzijTVApAwiaq90OwedvCPvovNWFCqGVUGoYexUzsK-h6DojlsFRBBDIXUJbm0Z2RKJH6mYsUGZ-rGLURTSvW4UwNyFmNdmc1cKeYW90_NJ1UKRz7A&gsessionid=aXDgRozniTXIHwnxnlf_Z-Axyt-BbznGdxtwfuHIPyLL83P8t8IxKw",
+          "meu": false
+        },
+        {
+          "posicao": 3,
+          "dominio": "google.com",
+          "titulo": "Centro Oftalmologico Santa Clara",
+          "url": "https://google.com/goto?url=CAESkQEBxCJF19jK-Cy4FhHoZw7slbmTTUz-bz5QOb1_FLJnaqiESBD5-JUVzUrItaiTxCoQEbWuu_KZ2gcJjXa9RRJcegJIxyQmdz-RJmNGzFoRMaEvrWekjB-cQ_9MoN8UQNqaEIYKRJCaesAc7U-kbXOppCl2A2DNr3DjX3ISzfBHVbjw1unXmVDOMSPaqjiIQUgM&gsessionid=aXDgRozniTXIHwnxnlf_Z-Axyt-BbznGdxtwfuHIPyLL83P8t8IxKw",
+          "meu": false
+        },
+        {
+          "posicao": 4,
+          "dominio": "lazosdelagente.com",
+          "titulo": "¿Ojos con apariencia de cansancio? Llénalos vida, ...",
+          "url": "https://lazosdelagente.com",
+          "meu": false
+        },
+        {
+          "posicao": 5,
+          "dominio": "es.dreamstime.com",
+          "titulo": "Imágenes de ojos cansados – 78807 fotos",
+          "url": "https://es.dreamstime.com",
+          "meu": false
+        },
+        {
+          "posicao": 6,
+          "dominio": "google.com",
+          "titulo": "¿Sientes los ojos cansados al final del día? 👁️ No es ...",
+          "url": "https://google.com/goto?url=CAES3gEBxCJF1yrhYlnWbd2b4m7SaZa2NF666BKPu19e-jmngQYofuzoOpbR5aAL3ZwIxb7iDJOWUQKskGhZCxNo3VNqViIb_kG5ijvDeNMl3m7_1E6vlQb2EExt9lEboXGDF5jYljjYLQPUV0zQlV6RqZ0_g_jw293yEJGuiZTltk-4aQNNl8fDbCQvcdujM0NL5jbsp4uAP9aoTc2ZerwHpQXMc1dgNAS3dEjeQaLYr_vIoizMursNjb3KhC8eGs904D8_Iz5ac8eQFjY-FnlKgwaSj3Br3Md2OSiBRRuSVI4&gsessionid=aXDgRozniTXIHwnxnlf_Z-Axyt-BbznGdxtwfuHIPyLL83P8t8IxKw",
+          "meu": false
+        },
+        {
+          "posicao": 7,
+          "dominio": "sanareva.es",
+          "titulo": "Fatiga y resequedad ocular: ¡nuestras explicaciones y ...",
+          "url": "https://sanareva.es",
+          "meu": false
+        },
+        {
+          "posicao": 8,
+          "dominio": "fucsia.co",
+          "titulo": "10 consejos para ojos cansados - Fucsia",
+          "url": "https://fucsia.co",
+          "meu": false
+        }
+      ]
+    },
+    {
+      "tipo": "longe",
+      "keyword": "vista cansada",
+      "url": "https://brasmed.com.mx/presbicia-o-vista-cansada-que-es-causas-y-fatiga-ocular/",
+      "posicao": 74,
+      "volume": 1900,
+      "acao": "O Google ja associa o post a 'vista cansada' (1900 buscas/mes), mas na posicao 74. Uma reescrita completa focada nessa palavra, com o que o top 10 cobre, pode trazer o post para a 1a pagina."
+    },
+    {
+      "tipo": "longe",
+      "keyword": "vista cansada",
+      "url": "https://brasmed.com.mx/presbicia-o-vista-cansada-que-es-sintomas-y-fatiga-ocular/",
+      "posicao": 73,
+      "volume": 1900,
+      "acao": "O Google ja associa o post a 'vista cansada' (1900 buscas/mes), mas na posicao 73. Uma reescrita completa focada nessa palavra, com o que o top 10 cobre, pode trazer o post para a 1a pagina."
+    },
+    {
+      "tipo": "longe",
+      "keyword": "visión borrosa repentina",
+      "url": "https://brasmed.com.mx/vision-borrosa-repentina-causas-y-tratamiento/",
+      "posicao": 78,
+      "volume": 720,
+      "acao": "O Google ja associa o post a 'visión borrosa repentina' (720 buscas/mes), mas na posicao 78. Uma reescrita completa focada nessa palavra, com o que o top 10 cobre, pode trazer o post para a 1a pagina."
+    }
+  ]
 }
