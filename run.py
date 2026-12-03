@@ -124,6 +124,12 @@ def cmd_pedidos(blogs) -> None:
                     continue
                 pub = item.get("publicar")
                 publicar = None if pub in (None, "") else str(pub).lower() in ("sim", "true", "1", "yes")
+                if item.get("impressum"):
+                    from autopilot import legal
+                    feitos_l = legal.impressum(blog, item, publicar=publicar is not False)
+                    print(f"[{blog.key}] IMPRESSUM:", *feitos_l, sep="\n  - ")
+                    resultados.append({"blog": item.get("blog"), "impressum": "ok", "resultado": feitos_l})
+                    continue
                 if item.get("analisar"):
                     from autopilot import analise
                     a = analise.analisar(blog, item["analisar"], item.get("keyword") or "", item.get("posicao"))
