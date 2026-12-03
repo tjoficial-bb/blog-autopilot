@@ -1,66 +1,116 @@
 [
- {
-  "categoria": "Pflege & Alter",
-  "descricao": "Ratgeber für Senioren und Angehörige: Pflegegrad, Pflegegeld, Hausnotruf, Treppenlift, Hörgeräte.",
-  "seeds": [
-   "pflegegrad beantragen",
-   "pflegegeld",
-   "hausnotruf",
-   "treppenlift kosten",
-   "hörgeräte kosten",
-   "demenz anzeichen"
-  ],
-  "n": 8,
-  "feito": false
- },
- {
-  "categoria": "Versicherung & Gesundheit",
-  "descricao": "Verständlich erklärt: Zahnzusatzversicherung, private Krankenversicherung, Pflegezusatzversicherung und Kosten.",
-  "seeds": [
-   "zahnzusatzversicherung",
-   "private krankenversicherung",
-   "pflegezusatzversicherung",
-   "zahnersatz kosten",
-   "krankenkasse wechseln"
-  ],
-  "n": 8,
-  "feito": false
- },
- {
-  "categoria": "Schlaf",
-  "descricao": "Besser schlafen: Ursachen von Schlafstörungen, Melatonin, Schlafapnoe und Schlafhygiene.",
-  "seeds": [
-   "melatonin",
-   "schlafstörungen",
-   "einschlafen tipps",
-   "schlafapnoe",
-   "durchschlafen"
-  ],
-  "n": 8,
-  "feito": false
- },
- {
-  "categoria": "Haut & Haare",
-  "descricao": "Kollagen, Haarausfall, Hautalterung: was wirklich hilft.",
-  "seeds": [
-   "kollagen",
-   "haarausfall frau",
-   "falten reduzieren",
-   "hautpflege ab 50"
-  ],
-  "n": 8,
-  "feito": false
- },
- {
-  "categoria": "Psyche & Angst",
-  "descricao": "",
-  "seeds": [
-   "narzissmus",
-   "selbstwertgefühl stärken",
-   "bindungsangst",
-   "toxische beziehung"
-  ],
-  "n": 8,
-  "feito": false
- }
+  {
+    "categoria": "Pflege & Alter",
+    "descricao": "Ratgeber für Senioren und Angehörige: Pflegegrad, Pflegegeld, Hausnotruf, Treppenlift, Hörgeräte.",
+    "seeds": [
+      "pflegegrad beantragen",
+      "pflegegeld",
+      "hausnotruf",
+      "treppenlift kosten",
+      "hörgeräte kosten",
+      "demenz anzeichen"
+    ],
+    "n": 8,
+    "feito": true,
+    "pautas": [
+      "pflegestufe beantragen",
+      "pflegegrad 2 wieviel geld",
+      "johanniter hausnotruf",
+      "hörgeräte preise",
+      "dak verhinderungspflege antrag",
+      "landespflegegeld",
+      "nachteile pflegegeld",
+      "pflegegrad 1 voraussetzungen"
+    ]
+  },
+  {
+    "categoria": "Versicherung & Gesundheit",
+    "descricao": "Verständlich erklärt: Zahnzusatzversicherung, private Krankenversicherung, Pflegezusatzversicherung und Kosten.",
+    "seeds": [
+      "zahnzusatzversicherung",
+      "private krankenversicherung",
+      "pflegezusatzversicherung",
+      "zahnersatz kosten",
+      "krankenkasse wechseln"
+    ],
+    "n": 8,
+    "feito": true,
+    "pautas": [
+      "zahnzusatzversicherung bei kindern",
+      "waizmanntabelle",
+      "zahnzusatzversicherung ohne wartezeit",
+      "zahnimplantate kosten",
+      "zahnersatz kosten",
+      "allianz zahnzusatzversicherung",
+      "debeka private krankenversicherung",
+      "dkv auslandskrankenversicherung"
+    ]
+  },
+  {
+    "categoria": "Schlaf",
+    "descricao": "Besser schlafen: Ursachen von Schlafstörungen, Melatonin, Schlafapnoe und Schlafhygiene.",
+    "seeds": [
+      "melatonin",
+      "schlafstörungen",
+      "einschlafen tipps",
+      "schlafapnoe",
+      "durchschlafen"
+    ],
+    "n": 8,
+    "feito": true,
+    "pautas": [
+      "zungenschrittmacher",
+      "behandlung schlafapnoe",
+      "schlafapnoe selbsttest",
+      "gerät für schlafapnoe",
+      "melatonin kaufen",
+      "schneller einschlafen",
+      "schlafapnoe ursachen",
+      "melatoninspray"
+    ]
+  },
+  {
+    "categoria": "Haut & Haare",
+    "descricao": "Kollagen, Haarausfall, Hautalterung: was wirklich hilft.",
+    "seeds": [
+      "kollagen",
+      "haarausfall frau",
+      "falten reduzieren",
+      "hautpflege ab 50"
+    ],
+    "n": 8,
+    "feito": true,
+    "pautas": [
+      "minoxidil frauen",
+      "kollagenpulver",
+      "haarausfall frauen",
+      "glow 25 kollagen",
+      "kollagen testsieger",
+      "kollagenhydrolysat",
+      "kreisrunder haarausfall frauen",
+      "haarausfall wechseljahre"
+    ]
+  },
+  {
+    "categoria": "Psyche & Angst",
+    "descricao": "",
+    "seeds": [
+      "narzissmus",
+      "selbstwertgefühl stärken",
+      "bindungsangst",
+      "toxische beziehung"
+    ],
+    "n": 8,
+    "feito": true,
+    "pautas": [
+      "toxische beziehung",
+      "histrionische persönlichkeitsstörung",
+      "vulnerabler narzissmus",
+      "dunkle triade",
+      "selbstwertgefühl stärken",
+      "trennung von einem narzissten",
+      "beziehung mit einem narzissten",
+      "maligner narzissmus"
+    ]
+  }
 ]

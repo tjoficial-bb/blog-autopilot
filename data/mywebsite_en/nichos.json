@@ -1,63 +1,113 @@
 [
- {
-  "categoria": "Sleep",
-  "descricao": "Sleep better: insomnia, sleep apnea, melatonin and sleep habits.",
-  "seeds": [
-   "sleep apnea",
-   "insomnia",
-   "how to fall asleep fast",
-   "melatonin dosage"
-  ],
-  "n": 8,
-  "feito": false
- },
- {
-  "categoria": "Weight Loss",
-  "descricao": "Evidence-based weight loss, fasting and metabolism.",
-  "seeds": [
-   "weight loss",
-   "intermittent fasting",
-   "menopause weight gain",
-   "metabolism boost"
-  ],
-  "n": 8,
-  "feito": false
- },
- {
-  "categoria": "Health Costs & Insurance",
-  "descricao": "What health treatments really cost and how insurance covers them.",
-  "seeds": [
-   "dental implants cost",
-   "lasik cost",
-   "hearing aids cost",
-   "medicare supplement plans",
-   "dentures cost"
-  ],
-  "n": 8,
-  "feito": false
- },
- {
-  "categoria": "Wellness Tech",
-  "descricao": "Red light therapy, teeth whitening, mattresses and other wellness gear explained.",
-  "seeds": [
-   "red light therapy",
-   "teeth whitening",
-   "best mattress for back pain",
-   "massage gun benefits"
-  ],
-  "n": 8,
-  "feito": false
- },
- {
-  "categoria": "Mind & Manifestation",
-  "descricao": "Anxiety relief, mindset and manifestation.",
-  "seeds": [
-   "manifestation",
-   "anxiety relief",
-   "law of attraction",
-   "self confidence"
-  ],
-  "n": 8,
-  "feito": false
- }
+  {
+    "categoria": "Sleep",
+    "descricao": "Sleep better: insomnia, sleep apnea, melatonin and sleep habits.",
+    "seeds": [
+      "sleep apnea",
+      "insomnia",
+      "how to fall asleep fast",
+      "melatonin dosage"
+    ],
+    "n": 8,
+    "feito": true,
+    "pautas": [
+      "insomnia sleep disorder",
+      "cpap alternatives",
+      "central sleep apnea",
+      "sleep apnea testing near me",
+      "best sleep aids",
+      "mandibular advancement",
+      "sleep apnea treatment",
+      "insomnia therapies"
+    ]
+  },
+  {
+    "categoria": "Weight Loss",
+    "descricao": "Evidence-based weight loss, fasting and metabolism.",
+    "seeds": [
+      "weight loss",
+      "intermittent fasting",
+      "menopause weight gain",
+      "metabolism boost"
+    ],
+    "n": 8,
+    "feito": true,
+    "pautas": [
+      "weight loss clinic",
+      "low calorie snacks",
+      "72 hour fasting",
+      "protein drinks for weight loss",
+      "menopause weight gain",
+      "pcos weight loss",
+      "lapband",
+      "3 day detox cleanse"
+    ]
+  },
+  {
+    "categoria": "Health Costs & Insurance",
+    "descricao": "What health treatments really cost and how insurance covers them.",
+    "seeds": [
+      "dental implants cost",
+      "lasik cost",
+      "hearing aids cost",
+      "medicare supplement plans",
+      "dentures cost"
+    ],
+    "n": 8,
+    "feito": true,
+    "pautas": [
+      "teeth implants cost",
+      "lasik cost",
+      "all on 4 dental implants",
+      "denture prices",
+      "affordable dental implants",
+      "nuvia dental implant cost",
+      "hearing device price",
+      "dental transplant cost"
+    ]
+  },
+  {
+    "categoria": "Wellness Tech",
+    "descricao": "Red light therapy, teeth whitening, mattresses and other wellness gear explained.",
+    "seeds": [
+      "red light therapy",
+      "teeth whitening",
+      "best mattress for back pain",
+      "massage gun benefits"
+    ],
+    "n": 8,
+    "feito": true,
+    "pautas": [
+      "teeth whitening",
+      "mattress for back pain",
+      "red light panels",
+      "colgate optic white",
+      "rosacea and red light therapy",
+      "mattress for back sleepers",
+      "teeth whitening for sensitive teeth",
+      "red light therapy wand"
+    ]
+  },
+  {
+    "categoria": "Mind & Manifestation",
+    "descricao": "Anxiety relief, mindset and manifestation.",
+    "seeds": [
+      "manifestation",
+      "anxiety relief",
+      "law of attraction",
+      "self confidence"
+    ],
+    "n": 8,
+    "feito": true,
+    "pautas": [
+      "anxiety treatment therapy",
+      "low self esteem",
+      "manifestation meaning",
+      "law of attraction book",
+      "meditation and manifestation",
+      "coaching for confidence",
+      "manifesting money",
+      "scripting manifestation"
+    ]
+  }
 ]
