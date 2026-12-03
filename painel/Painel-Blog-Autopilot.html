@@ -133,7 +133,7 @@ let D={blogs:{},runs:[],custos:{},neuron:{},feitos:[]};
 const tok=()=>store.get("bap_token")||"";const repo=()=>store.get("bap_repo")||"tjoficial-bb/blog-autopilot";
 function toast(m,ms=4500){const t=$("toast");t.textContent=m;t.style.display="block";clearTimeout(t._h);t._h=setTimeout(()=>t.style.display="none",ms)}
 async function gh(path,opt={}){
-  const r=await fetch("https://api.github.com/repos/"+repo()+path,{...opt,headers:{Authorization:"Bearer "+tok(),Accept:opt.raw?"application/vnd.github.raw+json":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28",...(opt.body?{"Content-Type":"application/json"}:{})}});
+  let r;try{r=await fetch("https://api.github.com/repos/"+repo()+path,{...opt,headers:{Authorization:"Bearer "+tok(),Accept:opt.raw?"application/vnd.github.raw+json":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28",...(opt.body?{"Content-Type":"application/json"}:{})}})}catch(e){throw new Error(location.protocol==="file:"?"sem conexão com o GitHub (verifique a internet ou desative bloqueador de anúncios para api.github.com)":"esta janela bloqueia a conexão. Baixe o arquivo e abra no Chrome com dois cliques")}
   if(r.status===404&&opt.soft)return null;
   if(!r.ok){let m="";try{m=(await r.json()).message}catch(e){}throw new Error(r.status+" "+m)}
   if(r.status===204)return true;
