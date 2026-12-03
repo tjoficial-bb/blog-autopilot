@@ -14,7 +14,16 @@ from .config import DATA_DIR, env
 PRICES = {"claude-haiku-5-5": (0.10, 0.50), "claude-sonnet-5-5": (2.0, 10.0), "claude-opus-5-5": (4.0, 20.0)}
 
 
+def _limpa_alerta() -> None:
+    try:
+        from .config import ROOT
+        (ROOT / "data" / "alerta.json").unlink(missing_ok=True)
+    except Exception:  # noqa: BLE001
+        pass
+
+
 def record(msg: Any, model: str, tag: str = "") -> float:
+    _limpa_alerta()
     """Soma o custo da chamada em data/custos.json (por mes e por tipo de tarefa)."""
     try:
         from datetime import date

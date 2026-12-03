@@ -339,7 +339,7 @@ async function loadAll(){
     const files=["queue","history","produtos","wp_setup","buscas_por_produto","rascunhos","seo","status","feito","preferencias","analises","bing"];
     const res=await Promise.all(ks.flatMap(k=>files.map(f=>readJSON(`data/${k}/${f}.json`))));
     ks.forEach((k,i)=>{const o={};files.forEach((f,j)=>o[f]=res[i*files.length+j]);D.blogs[k]=o});
-    await loadCfg();D.custos=await readJSON("data/custos.json")||{};D.neuron=await readJSON("data/neuron_usage.json")||{};
+    await loadCfg();D.custos=await readJSON("data/custos.json")||{};D.alerta=await readJSON("data/alerta.json");D.neuron=await readJSON("data/neuron_usage.json")||{};
     await Promise.all([loadRuns(true),loadFeitos()]);
     $("sub").textContent="Dados atualizados às "+new Date().toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"});
     renderAll();
@@ -558,6 +558,7 @@ function renderSug(){
     const usados=new Set(h.map(x=>x.product));const sem=p.filter(x=>!usados.has(x.id)&&!q.some(y=>y.product_id===x.id));
     if(sem.length)S.push({t:`${sem.length} produtos do ${b.nome} ainda sem artigo`,d:"Ex.: "+sem.slice(0,3).map(x=>x.name).join(", ")+". Gere pautas para eles.",bt:"Gerar pautas",key:"pp:"+k,f:()=>acao("produto-pautas",k)});
   }
+  if(D.alerta?.tipo==="sem_credito")alerts.unshift(`<div class="alert"><b>A API do Claude está sem crédito.</b> Nada é escrito até recarregar em <a href="https://console.anthropic.com/settings/billing">console.anthropic.com → Billing</a>. Os pedidos ficam esperando na fila e voltam a rodar sozinhos depois.</div>`);
   const rodando=D.runs.filter(r=>r.status!=="completed");
   if(rodando.length)alerts.unshift(`<div class="alert" style="border-color:var(--co)"><b>${rodando.length} ${rodando.length>1?"tarefas":"tarefa"} na fila agora:</b> ${[...new Set(rodando.map(r=>r.display_title||"Artigos diarios"))].slice(0,4).map(esc).join(" · ")}. Elas rodam uma por vez e cada execução faz todos os pedidos que estiverem na fila. Não precisa clicar de novo.</div>`);
   $("alerts").innerHTML=alerts.join("");

@@ -18,7 +18,7 @@ import argparse
 import sys
 import traceback
 
-from autopilot.config import env, load_blogs
+from autopilot.config import ROOT, env, load_blogs
 
 
 def cmd_check(blogs) -> None:
@@ -175,8 +175,15 @@ def cmd_pedidos(blogs, arquivo: str | None = None) -> None:
                 resultados.append({**item, "url": rep.get("url"), "palavras": rep["words"],
                                    "nota": rep["neuron_score"]})
                 print(f"[{blog.key}] OK -> {rep.get('url')}")
-            except Exception:  # noqa: BLE001
+            except Exception as e:  # noqa: BLE001
                 failed = True
+                if "credit balance is too low" in str(e):
+                    # sem saldo na API do Claude: para tudo e deixa os pedidos na fila para quando houver credito
+                    print("SEM CREDITO NA API DO CLAUDE: pedidos continuam na fila. Recarregue em console.anthropic.com > Billing.")
+                    from autopilot.storage import write_json as _wj
+                    _wj(ROOT / "data" / "alerta.json", {"tipo": "sem_credito", "quando": __import__("datetime").datetime.now().isoformat(timespec="seconds"),
+                                                         "mensagem": "A API do Claude ficou sem credito. Recarregue em console.anthropic.com > Billing; os pedidos esperam na fila."})
+                    sys.exit(1)
                 resultados.append({**item, "erro": traceback.format_exc()[-500:]})
                 print(f"[{item.get('blog')}] ERRO:\n{traceback.format_exc()}")
         pedido["resultados"] = resultados
