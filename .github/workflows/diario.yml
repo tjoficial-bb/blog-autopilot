@@ -22,15 +22,15 @@ on:
 
 permissions:
   contents: write               # para salvar fila/historico de volta no repositorio
+  actions: read                 # para esperar a vez (fila de execucoes)
 
-concurrency:
-  group: autopilot
-  cancel-in-progress: false
+# Sem "concurrency": o GitHub cancelaria pedidos que ficam esperando.
+# Em vez disso, cada execucao espera as anteriores terminarem (passo "Esperar a vez").
 
 jobs:
   escrever:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 240
     env:
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
       NEURONWRITER_API_KEY: ${{ secrets.NEURONWRITER_API_KEY }}
@@ -48,6 +48,17 @@ jobs:
       GSC_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
       GSC_SERVICE_ACCOUNT_JSON: config/gsc-service-account.json
     steps:
+      - name: Esperar a vez (uma execucao por vez, sem cancelar pedidos)
+        if: ${{ inputs.acao != 'status' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in $(seq 1 450); do
+            n=$(gh api "repos/${{ github.repository }}/actions/workflows/diario.yml/runs?status=in_progress&per_page=100" \
+                -q "[.workflow_runs[] | select(.run_number < ${{ github.run_number }})] | length")
+            [ "$n" = "0" ] && exit 0
+            echo "Esperando $n execucao(oes) anterior(es) terminar..."; sleep 20
+          done
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
@@ -114,4 +125,4 @@ jobs:
           git config user.email "autopilot@users.noreply.github.com"
           git add -A data pedidos
           git commit -m "Artigos $(date -u +%F)" || echo "nada novo"
-          git pull --rebase -X theirs && git push
+          for i in 1 2 3 4 5; do git pull --rebase -X theirs && git push && break; sleep 7; done
