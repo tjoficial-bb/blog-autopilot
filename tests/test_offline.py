@@ -61,7 +61,7 @@ def test_cta_injection_and_assembly():
     assert 'rel="nofollow sponsored noopener"' in out
     assert "60 Tage" in out and "20 % Rabatt" in out
     assert "FAQPage" in out and '<p class="bap-disclosure"' in out
-    assert out.startswith('<p class="bap-byline"') and '"@type": "Article"' in out and "Quellen" in out
+    assert out.startswith('<p class="bap-byline"') and '"Article"' in out and "Quellen" in out
     assert "<!--IMG" not in out
 
 

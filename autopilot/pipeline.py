@@ -54,7 +54,9 @@ def _faq_html(faq: list[dict[str, str]], lang: str) -> str:
 def _article_schema(blog: Blog, article: dict[str, Any], cover_url: str | None) -> str:
     author = blog.get("author_name") or f"Redaktion {blog.url.split('//')[-1]}"
     schema = {
-        "@context": "https://schema.org", "@type": "Article",
+        "@context": "https://schema.org", "@type": ["Article", "MedicalWebPage"],
+        "about": {"@type": "MedicalCondition", "name": article.get("tema") or article["h1"].split(":")[0][:80]},
+        "lastReviewed": date.today().isoformat(),
         "headline": article["h1"][:110], "description": article["meta_description"],
         "inLanguage": blog.language_code, "datePublished": date.today().isoformat(),
         "dateModified": date.today().isoformat(),

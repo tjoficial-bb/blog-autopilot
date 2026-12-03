@@ -61,6 +61,15 @@ def cmd_check(blogs) -> None:
             print("- DataForSEO nao configurado (opcional)")
     except Exception as e:  # noqa: BLE001
         print("✘ DataForSEO:", e)
+    try:
+        from autopilot import bing
+        if bing.enabled():
+            sites = [s.get("Url") for s in (bing._get("GetUserSites") or [])]
+            print("✔ Bing Webmaster OK. Sites:", ", ".join(sites))
+        else:
+            print("- Bing Webmaster nao configurado (secret BING_API_KEY)")
+    except Exception as e:  # noqa: BLE001
+        print("✘ Bing:", e)
     for key, blog in blogs.items():
         try:
             from autopilot.wordpress import WordPress
@@ -167,7 +176,7 @@ def cmd_pedidos(blogs, arquivo: str | None = None) -> None:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description="Blog Autopilot")
-    ap.add_argument("acao", choices=["check", "analisar", "pautas", "escrever", "diario", "pedidos", "atualizar", "nicho", "ofertas", "catalogo", "produto-pautas", "arrumar-wp", "rascunhos", "aprovar", "seo", "indexar", "capas"])
+    ap.add_argument("acao", choices=["check", "analisar", "pautas", "escrever", "diario", "pedidos", "atualizar", "nicho", "ofertas", "catalogo", "produto-pautas", "arrumar-wp", "rascunhos", "aprovar", "seo", "indexar", "capas", "config-site"])
     ap.add_argument("blog", nargs="?")
     ap.add_argument("--kw", help="palavra-chave especifica (pula a fila)")
     ap.add_argument("--n", type=int, default=30, help="quantas pautas gerar")
@@ -206,6 +215,20 @@ def main() -> None:
                     print(f"[{key}] {st.get('posts_publicados', '?')} posts no ar | plugin helper {st.get('helper_versao') or 'antigo/nao encontrado'}")
             except Exception as e:  # noqa: BLE001
                 print(f"[{key}] ERRO rascunhos: {e}")
+        return
+
+    if args.acao == "config-site":
+        from autopilot.pipeline import preferencias
+        from autopilot.wordpress import WordPress
+        for key, b in blogs.items():
+            if (args.blog and key != args.blog) or not os.getenv(b.get("wp_password_env") or "", ""):
+                continue
+            estilo = preferencias(b).get("cta_estilo", "ambos")
+            r = WordPress(b).session.post(f"{b.url}/wp-json/autopilot/v1/config", json={"cta_estilo": estilo}, timeout=60)
+            print(f"[{key}] CTA fixo: {estilo} ->", "OK" if r.ok else f"precisa do plugin 1.6 ({r.status_code})")
+            if r.ok:
+                from autopilot.storage import registrar
+                registrar(b.data_dir, "site ajustado", f"Botao fixo de compra: {estilo}", b.url, [f"Estilo do CTA fixo: {estilo}"])
         return
 
     if args.acao == "capas":

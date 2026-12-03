@@ -37,10 +37,28 @@ PLANO_SCHEMA = {
 }
 
 
-def _real_url(url: str) -> str:
-    """Google devolve links /goto: segue o redirecionamento para achar a pagina real."""
+def _from_breadcrumb(bc: str | None) -> str | None:
+    """'https://www.aok.de › gesundheit › tinnitus' -> https://www.aok.de/gesundheit/tinnitus"""
+    if not bc or not bc.startswith("http"):
+        return None
+    parts = [p.strip() for p in re.split(r"\s*›\s*", bc) if p.strip()]
+    if any("..." in p or "…" in p for p in parts):
+        parts = [p for p in parts if "..." not in p and "…" not in p]
+    return parts[0].rstrip("/") + ("/" + "/".join(parts[1:]) if len(parts) > 1 else "/")
+
+
+def _real_url(url: str, breadcrumb: str | None = None) -> str:
+    """Google devolve links /goto: tenta o breadcrumb e depois o redirecionamento para achar a pagina real."""
     if "google." not in urlparse(url).netloc:
         return url
+    bc = _from_breadcrumb(breadcrumb)
+    if bc:
+        try:
+            r = requests.get(bc, headers=UA, timeout=20)
+            if r.ok and len(r.text) > 5000:
+                return r.url
+        except Exception:  # noqa: BLE001
+            pass
     try:
         r = requests.get(url, headers=UA, timeout=20, allow_redirects=True)
         if "google." not in urlparse(r.url).netloc:
@@ -111,12 +129,13 @@ def analisar(blog: Blog, url: str, keyword: str, posicao: float | None = None) -
     top = [c for c in serp(blog, keyword) if dom not in (c.get("breadcrumb") or "") + (c.get("url") or "")][:4]
     conc = []
     for c in top:
-        real = _real_url(c["url"])
+        real = _real_url(c["url"], c.get("breadcrumb"))
         try:
             m = metricas(real)
             m.update({"posicao": c["posicao"], "titulo_google": c["titulo"]})
             m.pop("inicio", None)
-            conc.append(m)
+            if m.get("palavras", 0) >= 120:
+                conc.append(m)
         except Exception as e:  # noqa: BLE001
             conc.append({"posicao": c["posicao"], "titulo_google": c["titulo"], "url": real, "erro": str(e)[:100],
                          "descricao_google": c.get("descricao")})
@@ -150,6 +169,11 @@ CONCORRENTES (media: {json.dumps(resumo_num)}):
     registrar(blog.data_dir, "analise de concorrentes", f"'{keyword}': {len(plano['pontos'])} pontos para corrigir", url,
               [f"[{p['impacto']}] {p['area']}: {p['como_corrigir']}" for p in plano["pontos"]])
     log(blog.data_dir, f"Analise de concorrentes '{keyword}': {len(plano['pontos'])} pontos")
+    try:
+        from . import aprendizados
+        aprendizados.atualizar(out)
+    except Exception as e:  # noqa: BLE001
+        log(blog.data_dir, f"Aprendizados nao atualizados: {e}")
     return out
 
 

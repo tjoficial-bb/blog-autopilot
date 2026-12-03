@@ -198,12 +198,15 @@ REGRAS DE CONFORMIDADE (obrigatórias)
 - Proibido inventar depoimentos, estudos, estatísticas, preços, selos ou nomes de médicos.
 - Fale do produto pelo que ele é e pelos motivos de compra, não como tratamento de doença.
 - Inclua quando consultar um médico e contraindicações/interações relevantes.
-- Fontes: cite 2-5 fontes das notas de pesquisa com link no texto
+- Fontes: cite 5-8 fontes das notas de pesquisa com link no texto
   (<a href="..." target="_blank" rel="noopener">) e liste-as em sources. Só URLs que estão nas notas.
 
 HTML permitido: h2, h3, p, ul, ol, li, strong, em, a, table, thead, tbody, tr, th, td, blockquote, div, span.
 Sem H1, sem <html>/<body>, sem estilos inline (exceto nos marcadores de CTA, que serão substituídos).
 """
+    from . import aprendizados
+    prompt += ("\n\nREGRAS QUE OS ARTIGOS DA 1a PAGINA DO GOOGLE SEGUEM (aprendidas nas analises de concorrentes; "
+               "aplique todas):\n" + aprendizados.texto())
     if item.get("instrucoes_extra"):
         prompt += ("\n\nPLANO DE MELHORIA (analise tecnica dos concorrentes que estao na 1a pagina do Google). "
                    "Aplique TODOS os pontos abaixo no artigo:\n" + str(item["instrucoes_extra"])[:6000])

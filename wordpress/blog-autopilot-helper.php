@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Blog Autopilot Helper
  * Description: Blog Autopilot: campos SEO (Rank Math/Yoast/All in One SEO) pela API, barra de CTA no celular, robots.txt liberado para IAs, /llms.txt e aviso IndexNow (Bing/ChatGPT) ao publicar.
- * Version: 1.5
+ * Version: 1.6
  *
  * Instalacao: envie este arquivo para wp-content/mu-plugins/ (crie a pasta se nao existir).
  * Ou compacte em .zip e instale em Plugins > Adicionar novo > Enviar plugin.
@@ -30,7 +30,7 @@ add_action('init', function () {
 add_action('rest_api_init', function () {
     register_rest_route('autopilot/v1', '/ping', array(
         'methods' => 'GET', 'permission_callback' => '__return_true',
-        'callback' => function () { return array('ok' => true, 'version' => '1.5'); },
+        'callback' => function () { return array('ok' => true, 'version' => '1.6'); },
     ));
 });
 
@@ -167,21 +167,72 @@ add_action('transition_post_status', function ($new, $old, $post) {
                   array('timeout' => 5, 'blocking' => false));
 }, 10, 3);
 
-// 2) Estilos dos blocos (resumo + barra fixa de CTA no celular)
+// 2) Estilos dos blocos + CTA fixo (barra ou flutuante), escolhido no painel
+add_action('rest_api_init', function () {
+    register_rest_route('autopilot/v1', '/config', array(
+        'methods' => 'POST',
+        'permission_callback' => function () { return current_user_can('manage_options'); },
+        'callback' => function ($req) {
+            $e = sanitize_key($req->get_param('cta_estilo'));
+            if (in_array($e, array('barra', 'flutuante', 'ambos', 'nenhum'), true)) update_option('bap_cta_estilo', $e);
+            return array('cta_estilo' => get_option('bap_cta_estilo', 'ambos'));
+        },
+    ));
+});
 add_action('wp_head', function () {
     if (!is_singular('post')) return;
     ?>
     <style>
       .bap-summary{background:#f5f5f4;border-radius:12px;padding:6px 20px;margin:20px 0}
       .bap-cta a:hover{filter:brightness(1.08);transform:translateY(-1px)}
-      @media (max-width:700px){
-        .bap-sticky{display:flex!important;position:fixed;bottom:0;left:0;right:0;z-index:9999;
-          gap:10px;align-items:center;justify-content:space-between;background:#1c1917;color:#fff;
-          padding:10px 14px;font:600 14px/1.3 system-ui,sans-serif;box-shadow:0 -4px 18px rgba(0,0,0,.25)}
-        .bap-sticky a{background:#e8590c;color:#fff!important;padding:10px 14px;border-radius:8px;
-          text-decoration:none;white-space:nowrap}
-        body{padding-bottom:64px}
-      }
+      .bap-sticky{display:none!important}
+      .bap-fx{position:fixed;z-index:9999;font:600 14px/1.3 system-ui,-apple-system,sans-serif;opacity:0;transform:translateY(20px);
+        transition:opacity .35s,transform .35s;pointer-events:none}
+      .bap-fx.on{opacity:1;transform:none;pointer-events:auto}
+      .bap-fx a.bap-go{background:#e8590c;color:#fff!important;text-decoration:none;border-radius:999px;padding:10px 16px;white-space:nowrap;
+        box-shadow:0 4px 0 #b4440a}
+      .bap-fx a.bap-go:hover{filter:brightness(1.07)}
+      .bap-fx .bap-x{background:none;border:0;color:inherit;opacity:.6;font-size:18px;cursor:pointer;padding:4px 6px;line-height:1}
+      .bap-bar{left:0;right:0;bottom:0;display:flex;gap:12px;align-items:center;justify-content:center;background:rgba(28,25,23,.96);color:#fff;
+        padding:10px 14px;box-shadow:0 -4px 18px rgba(0,0,0,.2)}
+      .bap-bar span{max-width:560px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+      .bap-pill{right:18px;bottom:18px;display:flex;gap:10px;align-items:center;background:#fff;color:#1c1917;border-radius:999px;
+        padding:6px 6px 6px 8px;box-shadow:0 10px 30px rgba(0,0,0,.18);border:1px solid #f1e7df;max-width:min(420px,calc(100vw - 36px))}
+      .bap-pill img{width:40px;height:40px;object-fit:contain;border-radius:50%;background:#fff7ed}
+      .bap-pill span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+      @keyframes bapPulse{0%,100%{box-shadow:0 4px 0 #b4440a,0 0 0 0 rgba(232,89,12,.45)}50%{box-shadow:0 4px 0 #b4440a,0 0 0 10px rgba(232,89,12,0)}}
+      .bap-fx.on a.bap-go{animation:bapPulse 2.6s ease-in-out 3}
+      @media(prefers-reduced-motion:reduce){.bap-fx{transition:none}.bap-fx.on a.bap-go{animation:none}}
+      @media(max-width:700px){.bap-bar span{font-size:13px}body.bap-has-bar{padding-bottom:64px}}
     </style>
+    <?php
+});
+add_action('wp_footer', function () {
+    if (!is_singular('post')) return;
+    $estilo = get_option('bap_cta_estilo', 'ambos');
+    if ($estilo === 'nenhum') return;
+    ?>
+    <script>
+    (function(){
+      var estilo=<?php echo wp_json_encode($estilo); ?>;
+      var st=document.querySelector('.bap-sticky'), cta=document.querySelector('.bap-cta a[rel*="sponsored"], a[rel*="sponsored"]');
+      if(!st&&!cta)return;
+      try{if(sessionStorage.getItem('bapFxOff'))return}catch(e){}
+      var href=(st&&st.querySelector('a')||cta).href, txt=st?st.querySelector('span').textContent:document.title.split(/[:|–-]/)[0];
+      var btn=st?st.querySelector('a').textContent:'Ansehen';
+      var img=document.querySelector('.bap-cta img'); var mobile=matchMedia('(max-width:700px)').matches;
+      var modo=estilo==='ambos'?(mobile?'barra':'flutuante'):estilo;
+      var el=document.createElement('div'); el.className='bap-fx '+(modo==='barra'?'bap-bar':'bap-pill');
+      el.innerHTML=(modo!=='barra'&&img?'<img alt="" src="'+img.src+'">':'')+'<span></span><a class="bap-go" target="_blank" rel="nofollow sponsored noopener"></a><button class="bap-x" aria-label="Schließen">×</button>';
+      el.querySelector('span').textContent=txt; var a=el.querySelector('a'); a.href=href; a.textContent=btn;
+      el.querySelector('.bap-x').onclick=function(){el.remove();document.body.classList.remove('bap-has-bar');try{sessionStorage.setItem('bapFxOff','1')}catch(e){}};
+      document.body.appendChild(el); if(modo==='barra')document.body.classList.add('bap-has-bar');
+      var vis=new Set(), rolou=false;
+      function upd(){el.classList.toggle('on',rolou&&vis.size===0)}
+      addEventListener('scroll',function(){var p=scrollY/(document.body.scrollHeight-innerHeight||1);rolou=p>.2;upd()},{passive:true});
+      if('IntersectionObserver'in window){var io=new IntersectionObserver(function(es){es.forEach(function(x){x.isIntersecting?vis.add(x.target):vis.delete(x.target)});upd()});
+        document.querySelectorAll('.bap-cta').forEach(function(c){io.observe(c)})}
+    })();
+    </script>
     <?php
 });

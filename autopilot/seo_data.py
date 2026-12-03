@@ -273,6 +273,15 @@ def run(blog: Blog, inspecionar_urls: bool = True) -> dict:
                 out["fonte"] = "dataforseo"
         except Exception as e:  # noqa: BLE001
             out["avisos"].append(f"DataForSEO: {str(e)[:200]}")
+    from . import bing
+    if bing.enabled():
+        try:
+            b = bing.run(blog)
+            out["bing"] = {"cliques": b["totais"]["cliques"], "impressoes": b["totais"]["impressoes"]}
+        except Exception as e:  # noqa: BLE001
+            out["avisos"].append(f"Bing: {str(e)[:200]}")
+    else:
+        out["avisos"].append("Bing ainda nao conectado: crie a chave de API no Bing Webmaster e salve no GitHub como BING_API_KEY.")
     oportunidades(blog, out)
     if gsc_ok and inspecionar_urls:
         hist = [h["url"] for h in read_json(blog.data_dir / "history.json", []) if h.get("status") == "publish" and h.get("url")]
@@ -287,6 +296,12 @@ def indexar(blog: Blog) -> list[str]:
     feitos = enviar_sitemap(blog)
     wp = WordPress(blog)
     urls = [p["link"] for p in wp.all_posts()]
+    from . import bing
+    if bing.enabled():
+        try:
+            feitos.append(bing.enviar_urls(blog, urls))
+        except Exception as e:  # noqa: BLE001
+            feitos.append(f"Bing: {str(e)[:150]}")
     r = wp.session.post(f"{blog.url}/wp-json/autopilot/v1/indexnow", json={"urls": urls}, timeout=60)
     if r.ok:
         feitos.append(f"IndexNow (Bing, ChatGPT Search, Copilot, Yandex): {len(urls)} enderecos enviados")
