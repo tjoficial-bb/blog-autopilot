@@ -1,0 +1,90 @@
+{
+  "atualizado": "2026-12-03T20:30:05-03:00",
+  "claude": {
+    "mes": 6.7314,
+    "hoje": 4.786,
+    "chamadas_mes": 764,
+    "buscas_web_mes": 188,
+    "por_tarefa": {
+      "pesquisa": 3.1951,
+      "escrita": 1.4904,
+      "revisao": 0.8914,
+      "escrita-premium": 0.4892,
+      "briefing": 0.2537,
+      "escrita-retry": 0.1827,
+      "backlinks-email": 0.067,
+      "outros": 0.0617
+    },
+    "por_dia": {
+      "2026-12-02": 1.9454,
+      "2026-12-03": 4.786
+    },
+    "total_registrado": 6.7314,
+    "limites": {
+      "diario": 5,
+      "mensal": 50,
+      "minutos_mes": 2500,
+      "minutos_por_mes": {
+        "2026-12": 5500
+      }
+    }
+  },
+  "dataforseo": {
+    "conectado": true,
+    "saldo": 49.71,
+    "depositado_total": 56.0,
+    "gasto_hoje": 0.0,
+    "gasto_mes": 0.0
+  },
+  "neuronwriter": {
+    "usados": 38,
+    "limite": 75
+  },
+  "github": {
+    "usados": 2924,
+    "limite_sistema": 5500,
+    "incluidos": 3000,
+    "excedente_min": 0,
+    "excedente_usd": 0.0,
+    "por_acao": {
+      "antes do controle": 2750,
+      "status": 15,
+      "idioma": 18,
+      "seo": 17,
+      "concorrencia": 16,
+      "links": 13,
+      "volumes": 6,
+      "expandir": 10,
+      "backlinks": 72,
+      "aprovar": 3,
+      "duplicados": 4
+    }
+  },
+  "gratis": [
+    {
+      "nome": "Google Search Console",
+      "uso": "cliques, posições, indexação",
+      "ligado": true
+    },
+    {
+      "nome": "Bing Webmaster",
+      "uso": "Bing, backlinks, envio de URLs",
+      "ligado": true
+    },
+    {
+      "nome": "Google PageSpeed",
+      "uso": "velocidade no celular",
+      "ligado": false
+    },
+    {
+      "nome": "Pexels / Pixabay",
+      "uso": "imagens dos artigos",
+      "ligado": true
+    },
+    {
+      "nome": "Digistore24",
+      "uso": "links de afiliado e vendas",
+      "ligado": true
+    }
+  ]
+}
