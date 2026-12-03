@@ -281,6 +281,7 @@ def main() -> None:
                 o = backlinks.run(b)
                 m = o.get("monitor") or {}
                 print(f"[{key}] BACKLINKS: {m.get('total', m.get('erro'))} links de {len(m.get('dominios') or [])} sites (Bing)")
+                print(f"[{key}] diagnostico: {o.get('diagnostico')}")
                 novas = [x for x in o["oportunidades"] if x["status"] == "novo"]
                 print(f"[{key}] {len(novas)} oportunidades com e-mail pronto:",
                       *[f"{x['dominio']} | {x['tipo']} | {x.get('email') or 'sem e-mail (formulario)'} | -> {x.get('artigo_titulo')}" for x in novas[:15]], sep="\n  - ")

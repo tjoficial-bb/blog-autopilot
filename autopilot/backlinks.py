@@ -39,6 +39,7 @@ BUSCAS = {
            ('"escribe para nosotros"', "convidado"), ('"artículo invitado"', "convidado")],
     "fr": [('"liens utiles"', "recursos"), ("groupe de soutien", "autoajuda"), ('"article invité"', "convidado")],
 }
+DIAG: dict = {}
 EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 CONTATO = re.compile(r'href=["\']([^"\']*(?:kontakt|impressum|contact|contacto|about|ueber-uns|uber-uns|aviso-legal)[^"\']*)["\']', re.I)
 RUINS = ("example.", "sentry", "wixpress", "@2x", ".png", ".jpg", "noreply", "no-reply", "datenschutz@", "privacy@")
@@ -89,6 +90,27 @@ def _temas(blog: Blog) -> list[str]:
     return temas[:9]
 
 
+def _url_real(it: dict) -> str | None:
+    """O Google as vezes devolve links google.com/url?...: tira o endereco real do link ou do breadcrumb."""
+    from urllib.parse import parse_qs, unquote
+    url = it.get("url") or ""
+    if "google." not in _dom(url):
+        return url
+    qs = parse_qs(urlparse(url).query)
+    for k in ("url", "q", "u", "adurl", "dest"):
+        for v in qs.get(k, []):
+            v = unquote(v)
+            if v.startswith("http") and "google." not in _dom(v):
+                return v
+    bc = (it.get("breadcrumb") or "").replace("\u203a", "›")
+    partes = [x.strip() for x in bc.split("›") if x.strip()]
+    if partes and partes[0].startswith("http"):
+        base = partes[0].rstrip("/")
+        caminho = [x for x in partes[1:] if " " not in x and "..." not in x and "…" not in x]
+        return base + ("/" + "/".join(caminho) if caminho and len(caminho) == len(partes) - 1 else "/")
+    return None
+
+
 def _serp(blog: Blog, q: str) -> list[dict]:
     rows = dataforseo._post("serp/google/organic/live/regular", [{
         "keyword": q, "location_code": dataforseo.LOCATIONS.get(blog.country.upper(), 2840),
@@ -96,8 +118,8 @@ def _serp(blog: Blog, q: str) -> list[dict]:
     out = []
     for it in (rows[0].get("items") or []) if rows else []:
         if it.get("type") == "organic" and it.get("url"):
-            url = it["url"]
-            if "google." in _dom(url):
+            url = _url_real(it)
+            if not url:
                 continue
             out.append({"url": url, "titulo": it.get("title") or "", "trecho": it.get("description") or ""})
     return out
@@ -201,16 +223,22 @@ def oportunidades(blog: Blog, antigas: dict[str, dict], status: dict[str, str], 
             if d == meu or d in bloqueados or d in cands or _gigante(d) or d.endswith((".gov", ".edu")):
                 continue
             cands[d] = {**it, "dominio": d, "tipo": tipo, "tema": tema}
+    diag = {"buscas": len(buscas), "resultados": sum(len(x[1]) for x in resultados), "candidatos": len(cands)}
     lista = list(cands.values())[:80]
     with ThreadPoolExecutor(16) as ex:
         lista = list(ex.map(lambda c: _abrir(c, meu), lista))
+    diag["abriram"] = sum(1 for c in lista if not c.get("erro"))
+    diag["ja_linkam"] = sum(1 for c in lista if c.get("ja_linka"))
     lista = [c for c in lista if not c.get("erro") and not c.get("ja_linka")]
+    diag["com_email"] = sum(1 for c in lista if c.get("email"))
     lista.sort(key=lambda c: (not c.get("email"), c["tipo"] != "recursos"))
     lista = lista[:max_novas + 10]
     seo = read_json(blog.data_dir / "seo.json", {})
     posts = [{"url": p["url"], "titulo": _html.unescape(p.get("titulo") or "")} for p in seo.get("posts") or []][:120]
     if posts and lista:
         _escrever(blog, lista, posts)
+    diag["aprovados_ia"] = sum(1 for c in lista if c.get("serve"))
+    DIAG[blog.key] = diag
     novas = []
     for c in lista:
         if not c.get("serve") or not c.get("corpo"):
@@ -252,6 +280,7 @@ def run(blog: Blog) -> dict:
     todas = list(antigas.values()) + novas
     for o in todas:
         o["status"] = status.get(o["id"], o.get("status") or "novo")
+    out["diagnostico"] = DIAG.get(blog.key, {})
     out["oportunidades"] = sorted(todas, key=lambda o: (["novo", "enviado", "conseguiu", "descartado"].index(o["status"])
                                                         if o["status"] in ("novo", "enviado", "conseguiu", "descartado") else 9,
                                                         not o.get("email")))[:150]
