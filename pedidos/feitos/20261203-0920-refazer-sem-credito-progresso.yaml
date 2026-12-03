@@ -4,3 +4,12 @@ resultados:
   url: https://brasmed.de/?p=758
   palavras: 3604
   nota: 82.0
+- blog: brasmed
+  keyword: klaustrophobie
+  produto: ds-mission-angstfrei
+  erro: "car)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\
+    \  File \"/home/runner/work/blog-autopilot/blog-autopilot/autopilot/pipeline.py\"\
+    , line 259, in run_one\n    raise RuntimeError(f\"'{item['keyword']}' tem a mesma\
+    \ intencao de busca do post {canibal}: \"\nRuntimeError: 'klaustrophobie' tem\
+    \ a mesma intencao de busca do post https://brasmed.de/klaustrophobie-angst-vor-engen-raeumen/:\
+    \ melhore aquele em vez de criar outro (evita canibalizacao no Google)\n"
