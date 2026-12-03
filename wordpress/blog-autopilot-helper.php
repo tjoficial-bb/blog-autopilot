@@ -2,14 +2,14 @@
 /**
  * Plugin Name: Blog Autopilot Helper
  * Description: Blog Autopilot: campos SEO (Rank Math/Yoast/All in One SEO) pela API, barra de CTA no celular, robots.txt liberado para IAs, /llms.txt e aviso IndexNow (Bing/ChatGPT) ao publicar.
- * Version: 1.9
+ * Version: 1.10
  *
  * Instalacao: envie este arquivo para wp-content/mu-plugins/ (crie a pasta se nao existir).
  * Ou compacte em .zip e instale em Plugins > Adicionar novo > Enviar plugin.
  */
 
 if (!defined('ABSPATH')) exit;
-defined('BAP_VERSION') || define('BAP_VERSION', '1.9');
+defined('BAP_VERSION') || define('BAP_VERSION', '1.10');
 
 // 1) Expor os campos SEO na API REST (so para quem pode editar posts)
 add_action('init', function () {
@@ -340,3 +340,22 @@ add_action('rest_api_init', function () {
         },
     ));
 });
+
+
+// 9) Limpa o cache do site (WP Rocket e outros) para as mudancas aparecerem na hora
+function bap_limpar_cache() {
+    if (function_exists('rocket_clean_domain')) rocket_clean_domain();
+    if (function_exists('rocket_clean_minify')) rocket_clean_minify();
+    if (function_exists('wp_cache_clear_cache')) wp_cache_clear_cache();
+    if (function_exists('w3tc_flush_all')) w3tc_flush_all();
+    if (class_exists('LiteSpeed\Purge')) do_action('litespeed_purge_all');
+    wp_cache_flush();
+}
+add_action('rest_api_init', function () {
+    register_rest_route('autopilot/v1', '/purge', array(
+        'methods' => 'POST',
+        'permission_callback' => function () { return current_user_can('manage_options'); },
+        'callback' => function () { bap_limpar_cache(); return array('ok' => true); },
+    ));
+});
+add_action('update_option_bap_cta_estilo', 'bap_limpar_cache');

@@ -46,6 +46,10 @@ def atualizar(blog: Blog) -> str:
     if depois != nova:
         wp.session.post(f"{blog.url}/wp-json/autopilot/v1/rollback", timeout=60)
         return f"plugin nao respondeu depois da atualizacao (versao {depois}); voltei para a {atual}"
+    try:  # o cache (WP Rocket) guardava a versao antiga das paginas
+        wp.session.post(f"{blog.url}/wp-json/autopilot/v1/purge", timeout=60)
+    except Exception:  # noqa: BLE001
+        pass
     registrar(blog.data_dir, "plugin atualizado", f"Blog Autopilot Helper {atual} -> {nova}", blog.url,
               [f"Atualizado sozinho de {atual} para {nova}, sem baixar arquivo"])
     return f"plugin atualizado {atual} -> {nova}"
