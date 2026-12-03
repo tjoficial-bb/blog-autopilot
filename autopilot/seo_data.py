@@ -176,6 +176,23 @@ def wordpress_info(blog: Blog, out: dict) -> list[dict]:
     return posts
 
 
+def status(blog: Blog) -> dict:
+    """Checagem rapida e gratis (roda no fim de toda execucao): posts, plugins, plugin helper, bloqueios."""
+    out: dict[str, Any] = {"atualizado": datetime.now().isoformat(timespec="seconds"), "indexacao": {}}
+    try:
+        wordpress_info(blog, out)
+        out.pop("posts", None)
+    except Exception as e:  # noqa: BLE001
+        out["erro"] = str(e)[:200]
+    try:
+        r = requests.get(f"{blog.url}/wp-json/autopilot/v1/ping", timeout=30, headers={"User-Agent": "Mozilla/5.0"})
+        out["helper_versao"] = r.json().get("version") if r.ok else None
+    except Exception:  # noqa: BLE001
+        out["helper_versao"] = None
+    write_json(blog.data_dir / "status.json", out)
+    return out
+
+
 # ---------------- Oportunidades ----------------
 def oportunidades(blog: Blog, out: dict, max_concorrentes: int = 5) -> None:
     ops = []

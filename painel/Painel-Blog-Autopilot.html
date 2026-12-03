@@ -178,7 +178,7 @@ async function loadAll(){
   $("sub").textContent="Carregando dados do GitHub...";
   try{
     const ks=Object.keys(BLOGS);
-    const files=["queue","history","produtos","wp_setup","buscas_por_produto","rascunhos","seo"];
+    const files=["queue","history","produtos","wp_setup","buscas_por_produto","rascunhos","seo","status"];
     const res=await Promise.all(ks.flatMap(k=>files.map(f=>readJSON(`data/${k}/${f}.json`))));
     ks.forEach((k,i)=>{const o={};files.forEach((f,j)=>o[f]=res[i*files.length+j]);D.blogs[k]=o});
     D.custos=await readJSON("data/custos.json")||{};D.neuron=await readJSON("data/neuron_usage.json")||{};
@@ -213,10 +213,11 @@ $("dBody").addEventListener("click",e=>{const b=e.target.closest("[data-ap]");if
 document.addEventListener("change",e=>{const id=e.target.dataset?.m;if(id){e.target.checked?store.set(id,"1"):store.del(id)}});
 const short=u=>{try{const x=new URL(u);return decodeURIComponent(x.pathname).replace(/\/$/,"")||"/"}catch(e){return u||""}};
 function renderGoogle(){
-  const k=$("gBlog").value,o=D.blogs[k]?.seo;
+  const k=$("gBlog").value,st=D.blogs[k]?.status;let o=D.blogs[k]?.seo;
+  if(o&&st&&st.atualizado>o.atualizado)o={...o,posts_publicados:st.posts_publicados??o.posts_publicados,plugins:st.plugins||o.plugins,helper_instalado:st.helper_instalado,helper_versao:st.helper_versao,indexacao:{...o.indexacao,...st.indexacao},verificado:st.atualizado};
   if(!o){$("gSrc").textContent="Ainda sem dados. Clique em Atualizar dados do Google (leva uns 3 minutos).";for(const id of["gKpi","gOps","gKw","gIdxBox","gAv"])$(id).innerHTML="";$("gSerieBox").style.display="none";return}
   const fonte={search_console:"Search Console (dados reais do Google)",dataforseo:"DataForSEO (posições estimadas; cliques e CTR só com o Search Console)",nenhuma:"sem fonte"}[o.fonte];
-  $("gSrc").textContent="Fonte: "+fonte+" · atualizado em "+new Date(o.atualizado).toLocaleString("pt-BR");
+  $("gSrc").textContent="Fonte: "+fonte+" · ranking de "+new Date(o.atualizado).toLocaleString("pt-BR")+(o.verificado?" · plugins e posts conferidos em "+new Date(o.verificado).toLocaleString("pt-BR"):"");
   $("gAv").innerHTML=(o.avisos||[]).map(a=>`<div class="alert" style="border-color:var(--warn)">${esc(a)}</div>`).join("");
   const pal=o.palavras||[],t=o.totais;const n=(a,b)=>pal.filter(p=>p.posicao>=a&&p.posicao<=b).length;
   const delta=(a,b)=>b?` <span class="tag ${a>=b?"ok":"bad"}">${a>=b?"+":""}${Math.round((a-b)/b*100)}%</span>`:"";
@@ -235,7 +236,7 @@ function renderGoogle(){
   const ix=o.indexacao||{},pl=o.plugins||[];const seoPl=pl.filter(p=>/index|seo|rank|yoast|sitemap|cache|speed|autopilot/i.test(p.nome));
   const insp=ix.inspecao||[];const okI=insp.filter(i=>i.veredito==="PASS").length;
   const hp=pl.find(p=>/autopilot/i.test(p.nome));
-  $("gIdxBox").innerHTML=`<div class="card"><h3>Plugin Blog Autopilot Helper</h3><div class="big" style="font-size:24px">${o.helper_instalado?'<span class="tag ok">atualizado</span>':hp?`<span class="tag warn">versão ${esc(hp.versao)} antiga</span>`:'<span class="tag bad">não encontrado</span>'}</div><div class="mut">${o.helper_instalado?"IndexNow avisa Bing/ChatGPT a cada post publicado.":"Instale a versão 1.5 para avisar Bing/ChatGPT na hora e gravar título SEO."}</div></div>
+  $("gIdxBox").innerHTML=`<div class="card"><h3>Plugin Blog Autopilot Helper</h3><div class="big" style="font-size:24px">${o.helper_instalado||(hp&&hp.versao>="1.5")?`<span class="tag ok">versão ${esc(o.helper_versao||hp?.versao||"")} ok</span>`:hp?`<span class="tag warn">versão ${esc(hp.versao)} antiga</span>`:'<span class="tag bad">não encontrado</span>'}</div><div class="mut">${o.helper_instalado||(hp&&hp.versao>="1.5")?"IndexNow avisa Bing/ChatGPT a cada post publicado e o título SEO vai para o All in One SEO.":"Instale a versão 1.5 para avisar Bing/ChatGPT na hora e gravar título SEO."}</div></div>
    <div class="card"><h3>Plugins de SEO e indexação</h3>${seoPl.map(p=>`<div>${p.ativo?'<span class="tag ok">ativo</span>':'<span class="tag warn">desativado</span>'} ${esc(p.nome)} <span class="mut">${esc(p.versao||"")}</span></div>`).join("")||'<div class="mut">Nenhum encontrado.</div>'}</div>
    <div class="card"><h3>Google</h3>${ix.robots_bloqueia||ix.noindex_no_site?'<div class="alert">O site está bloqueando o Google (robots/noindex). Confira Configurações → Leitura.</div>':'<div class="mut">Site liberado para o Google.</div>'}
    ${(ix.sitemaps||[]).map(m=>`<div class="mut">Sitemap ${esc(short(m.url))}: lido em ${esc((m.lido||"–").slice(0,10))}${m.erros?`, ${m.erros} erros`:""}</div>`).join("")}
@@ -257,7 +258,7 @@ function renderBlogs(){
   $("blogs").innerHTML=Object.entries(BLOGS).map(([k,b])=>{const q=queue(k).length,h=hist(k).length,p=prods(k).length,ws=D.blogs[k]?.wp_setup;
     return `<div class="card"><h3>${b.nome}</h3><div class="mut">${b.pais}${k==="brasmed_fr"?" · aguardando senha do WordPress":""}</div>
     <div class="big">${h}</div><div class="mut">artigos feitos pelo sistema</div>
-    <div class="bar"><i style="width:${q/maxQ*100}%"></i></div><div class="mut">${q} pautas na fila · ${p} produtos · WordPress ${ws?'<span class="tag ok">arrumado</span>':'<span class="tag warn">não arrumado</span>'}</div></div>`}).join("");
+    <div class="bar"><i style="width:${q/maxQ*100}%"></i></div><div class="mut">${D.blogs[k]?.status?.posts_publicados!=null?`${D.blogs[k].status.posts_publicados} posts no ar · `:""}${q} pautas na fila · ${p} produtos · WordPress ${ws?'<span class="tag ok">arrumado</span>':'<span class="tag warn">não arrumado</span>'}</div></div>`}).join("");
 }
 function renderCustos(){
   const m=D.custos[month()]||{usd:0,chamadas:0,por_tarefa:{}};const used=D.neuron[month()]||0;const left=Math.max(0,NEURON_LIMIT-used);
@@ -337,7 +338,19 @@ $("nGo").addEventListener("click",run(()=>{const t=$("nTema").value.trim();if(!t
 $("tokSave").addEventListener("click",async()=>{const t=$("tok").value.trim();if(t)store.set("bap_token",t);store.set("bap_repo",$("repo").value.trim()||"tjoficial-bb/blog-autopilot");$("tok").value="";
   try{const r=await gh("");$("tokMsg").textContent="Conectado ao repositório "+r.full_name+".";show("inicio");loadAll()}catch(e){$("tokMsg").textContent="A chave não funcionou ("+e.message+"). Confira se deu acesso ao blog-autopilot com Actions e Contents em Read and write."}});
 $("tokDel").addEventListener("click",()=>{store.del("bap_token");$("tokMsg").textContent="Chave apagada deste navegador."});
-$("reload").addEventListener("click",loadAll);
+$("reload").addEventListener("click",run(async b=>{
+  const t0=Date.now()-5000;b.textContent="Atualizando...";
+  try{
+    await gh("/actions/workflows/diario.yml/dispatches",{method:"POST",body:JSON.stringify({ref:"main",inputs:{acao:"status",blog:"",keyword:""}})});
+    $("sub").textContent="Conferindo os sites agora (leva 1 a 2 minutos)...";
+    let done=false;
+    for(let i=0;i<40&&!done;i++){await new Promise(r=>setTimeout(r,6000));
+      const r=await gh("/actions/runs?per_page=5");const mine=(r.workflow_runs||[]).find(x=>new Date(x.created_at)>=t0);
+      done=!!mine&&mine.status==="completed";if(mine&&!done)$("sub").textContent="Conferindo os sites agora... "+(i*6)+"s";}
+    await new Promise(r=>setTimeout(r,4000));
+  }finally{b.textContent="Atualizar dados"}
+  await loadAll();toast("Dados atualizados.");
+}));
 $("repo").value=repo();
 const h=location.hash.slice(1);show(TABS.some(t=>t[0]===h)?h:"inicio");
 loadAll();setInterval(()=>{if(tok()&&!document.hidden)loadRuns()},60000);
