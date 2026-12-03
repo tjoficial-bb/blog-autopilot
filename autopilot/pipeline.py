@@ -249,6 +249,8 @@ def run_one(blog: Blog, keyword: str | None = None, dry_run: bool = False,
     score = None
     revisoes: list[str] = []
     min_words = int(blog.word_count_min)
+    meta = float(blog.get("neuron_target") or blog.min_neuron_score)
+    notas: list[float] = []
     for rnd in range(blog.max_revisions + 1):
         banned = compliance.banned_claims(article["html"] + json.dumps(article["cta_copy"], ensure_ascii=False),
                                           blog.language_code)
@@ -261,9 +263,13 @@ def run_one(blog: Blog, keyword: str | None = None, dry_run: bool = False,
         elif brief and brief.get("source") == "claude":
             score = own_brief.coverage_score(brief, strip_html(article["html"]) + " " + article["seo_title"])
         log(d, f"Rodada {rnd}: nota={score} | palavras={words} | promessas proibidas={len(banned)}")
-        ok_score = score is None or score >= blog.min_neuron_score
+        ok_score = score is None or score >= meta
         ok_len = words >= min_words
-        if (ok_score and ok_len and not banned) or rnd == blog.max_revisions:
+        if score is not None:
+            notas.append(score)
+        # para se ja bateu a meta, se acabaram as rodadas, ou se a nota parou de subir (2 rodadas sem ganho)
+        parou = len(notas) >= 3 and notas[-1] <= notas[-3] and score >= blog.min_neuron_score
+        if (ok_score and ok_len and not banned) or rnd == blog.max_revisions or (parou and ok_len and not banned):
             break
         miss = missing_terms(brief, strip_html(article["html"])) if brief and not ok_score else []
         if brief and not ok_score:
@@ -322,7 +328,7 @@ def run_one(blog: Blog, keyword: str | None = None, dry_run: bool = False,
     else:
         mudancas.append(f"Artigo novo com {report['words']} palavras")
     if score is not None:
-        mudancas.append(f"Nota de SEO (NeuronWriter/analise propria): {score:.0f} (meta {blog.min_neuron_score})")
+        mudancas.append(f"Nota de SEO (NeuronWriter/analise propria): {score:.0f} de 100 (meta 100; minimo aceitavel {blog.min_neuron_score})")
     mudancas.append(f"Titulo SEO: {article['seo_title']}")
     mudancas.append(f"Meta descricao: {article['meta_description']}")
     if product:

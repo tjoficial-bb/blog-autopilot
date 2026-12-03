@@ -91,6 +91,10 @@ def brief_from_query(data: dict[str, Any]) -> dict[str, Any]:
     for t in (terms.get("content_basic") or [])[:60]:
         if isinstance(t, dict):
             content_terms.append({"t": t.get("t"), "uses": t.get("sugg_usage") or t.get("usage_pc")})
+    # termos extras: necessarios para notas acima de ~85 (meta 100)
+    for t in (terms.get("content_extended") or [])[:50]:
+        if isinstance(t, dict):
+            content_terms.append({"t": t.get("t"), "uses": t.get("sugg_usage") or [1, 1]})
     entities = [e.get("t") for e in (terms.get("entities") or [])[:25] if isinstance(e, dict)]
 
     return {
@@ -125,8 +129,24 @@ def _terms(value: Any) -> list[str]:
     return out
 
 
+def underused_terms(brief: dict[str, Any], text: str) -> list[str]:
+    """Termos que aparecem menos vezes do que o NeuronWriter recomenda (o que falta para chegar a 100)."""
+    low = text.lower()
+    out = []
+    for t in brief.get("content_terms") or []:
+        if not isinstance(t, dict) or not t.get("t"):
+            continue
+        uses = t.get("uses")
+        minimo = uses[0] if isinstance(uses, (list, tuple)) and uses else None
+        if isinstance(minimo, (int, float)) and minimo > 1:
+            n = low.count(str(t["t"]).lower())
+            if 0 < n < minimo:
+                out.append(f"{t['t']} (aparece {n}x; usar ~{int(minimo)}x no total)")
+    return out[:30]
+
+
 def missing_terms(brief: dict[str, Any], text: str) -> list[str]:
-    """Termos recomendados (conteudo, H2 e titulo) que ainda nao aparecem no texto."""
+    """Termos recomendados (conteudo, H2 e titulo) que ainda nao aparecem no texto + termos pouco usados."""
     low = text.lower()
     seen, out = set(), []
     for key in ("content_terms", "h2_terms", "h1_terms", "entities"):
@@ -135,4 +155,4 @@ def missing_terms(brief: dict[str, Any], text: str) -> list[str]:
             if k not in seen and k not in low:
                 seen.add(k)
                 out.append(term)
-    return out[:50]
+    return out[:50] + underused_terms(brief, text)

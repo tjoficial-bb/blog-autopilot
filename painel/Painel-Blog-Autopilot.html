@@ -35,7 +35,8 @@ button.b,a.b{display:inline-flex;align-items:center;justify-content:center;min-h
 .b.g{background:transparent;color:var(--ink);border-color:var(--line)}
 button.s{min-height:36px;padding:0 10px;font-size:14px}
 button:disabled{opacity:.5;cursor:wait}
-.b.sent,.b.sent:disabled{background:var(--ok);border-color:var(--ok);color:#fff;opacity:1;cursor:default}
+.b.sent{background:var(--ok);border-color:var(--ok);color:#fff}
+.b.queued,.b.queued:disabled{background:#b45309;border-color:#b45309;color:#fff;opacity:1;cursor:not-allowed}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #7aa0ff;outline-offset:2px}
 input,select,textarea{font:16px Inter;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-height:44px;width:100%}
 label{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
@@ -64,7 +65,7 @@ h2{font-size:clamp(24px,3vw,32px);margin:8px 0 6px}
 <nav id="tabs"></nav>
 <main>
 <section id="s-inicio">
-  <div id="alerts"></div>
+  <div id="alerts"></div><div id="pedidos"></div>
   <h2>Sugestões para hoje</h2><p class="lead">O painel olha a fila, os produtos, as notas e os créditos e sugere o próximo passo. Um clique dispara o trabalho.</p>
   <div class="sug" id="sug"></div>
   <h2 style="margin-top:28px">Rascunhos esperando sua aprovação</h2><p class="lead">Veja a prévia (precisa estar logado no WordPress) e aprove. Artigo novo é publicado; versão melhorada substitui o post antigo no mesmo endereço.</p>
@@ -102,6 +103,8 @@ h2{font-size:clamp(24px,3vw,32px);margin:8px 0 6px}
   <div class="card" id="gSerieBox" style="margin-top:14px;display:none"><h3>Cliques e impressões por dia</h3><div class="fig" style="min-height:220px"><svg id="gSerie"></svg></div><div class="mut"><span style="color:var(--co)">━</span> cliques &nbsp; <span style="color:var(--mut)">┅</span> impressões</div></div>
   <h2 style="margin-top:28px">Oportunidades para subir</h2><div id="gOps"></div>
   <h2 style="margin-top:28px">Palavras em que o blog aparece</h2>
+  <p class="mut">Clique no título de qualquer coluna para ordenar (de novo para inverter). Vale para todas as tabelas do painel.</p>
+  <div class="row" style="margin-bottom:10px"><input id="gQ" placeholder="Filtrar por palavra ou página" style="max-width:320px"><select id="gR" style="max-width:260px"><option value="">Todas as posições</option><option value="1-3">Top 3</option><option value="4-10">Posição 4 a 10 (1ª página)</option><option value="11-20">Posição 11 a 20 (quase lá)</option><option value="21-999">Posição 21 ou pior</option><option value="vol">Com 100+ buscas/mês</option><option value="imp">Com impressões e 0 cliques</option></select><span class="mut" id="gCount"></span></div>
   <div class="scroll"><table class="stack"><thead><tr><th>Palavra-chave</th><th class="n">Posição</th><th class="n">Buscas/mês</th><th class="n">Cliques</th><th class="n">Impressões</th><th class="n">CTR</th><th>Página</th></tr></thead><tbody id="gKw"></tbody></table></div>
   <h2 style="margin-top:28px">Indexação e plugins</h2><div class="grid" id="gIdxBox"></div>
 </section>
@@ -189,20 +192,70 @@ async function acao(acao,blog="",keyword="",msg){
   await gh("/actions/workflows/diario.yml/dispatches",{method:"POST",body:JSON.stringify({ref:"main",inputs:{acao,blog,keyword}})});
   toast(msg||"Comando enviado. Acompanhe em Atividade.");setTimeout(loadRuns,8000);
 }
-const SENT_MS=6*3600e3;
-const sentGet=()=>{try{return JSON.parse(store.get("bap_sent")||"{}")}catch(e){return{}}};
+const SENT_MS=12*3600e3;
+const sentGet=()=>{try{const o=JSON.parse(store.get("bap_sent")||"{}");for(const k in o)if(typeof o[k]==="number")o[k]={t:o[k],label:k};return o}catch(e){return{}}};
+const sentSave=S=>store.set("bap_sent",JSON.stringify(S));
 const hhmm=t=>new Date(t).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"});
-function markSent(root=document){const S=sentGet(),now=Date.now();
-  root.querySelectorAll("[data-key]").forEach(b=>{const t=S[b.dataset.key];if(t&&now-t<SENT_MS&&!b.classList.contains("sent")){b.classList.add("sent");b.disabled=true;b.textContent="✓ Enviado às "+hhmm(t)}})}
-new MutationObserver(()=>{clearTimeout(markSent._t);markSent._t=setTimeout(markSent,50)}).observe(document.body,{childList:true,subtree:true});
-const run=fn=>async e=>{const b=e.currentTarget;if(!tok()){show("config");toast("Primeiro cole a chave do GitHub.");return}
-  const key=b.dataset?.key,S=sentGet();
-  if(key&&S[key]&&Date.now()-S[key]<SENT_MS){toast("Isso já foi enviado às "+hhmm(S[key])+" e está na fila. Acompanhe em Atividade.");return}
-  const label=b.textContent;b.disabled=true;b.textContent="Enviando...";let ok=false;
-  try{await fn(b);ok=true}catch(err){toast("Não deu certo: "+err.message,8000)}
-  if(ok&&b.classList){if(key){S[key]=Date.now();store.set("bap_sent",JSON.stringify(S));markSent()}
-    else{b.classList.add("sent");b.textContent="✓ Enviado";setTimeout(()=>{b.classList.remove("sent");b.textContent=label;b.disabled=false},12000)}}
-  else if(b.classList){b.textContent=label;b.disabled=false}};
+const utc=x=>x?Date.parse(/Z|[+-]\d\d:\d\d$/.test(x)?x:x+"Z"):0;
+const norm=u=>String(u||"").replace(/\/$/,"").toLowerCase();
+function doneCheck(key,e){const[tp,...r]=key.split(":");const t=e.t-120e3;
+  const B=k=>D.blogs[k]||{};
+  if(tp==="w"){const[k,...kw]=r;const w=kw.join(":").toLowerCase();return (B(k).history||[]).some(h=>String(h.keyword||"").toLowerCase()===w)}
+  if(tp==="m"){const u=norm(r.join(":"));return Object.keys(BLOGS).some(k=>(B(k).feito||[]).some(f=>norm(f.url)===u&&/melhoria/.test(f.tipo)&&utc(f.quando)>=t)||(B(k).history||[]).some(h=>h.refreshed_post&&utc(h.created_at)>=t&&norm(h.url)===u))}
+  if(tp==="an"){const u=norm(r.join(":"));return Object.keys(BLOGS).some(k=>Object.keys(B(k).analises||{}).some(x=>norm(x)===u))}
+  if(tp==="ap"){const[k,id]=r;return !(B(k).rascunhos?.itens||[]).some(d=>String(d.id)===id)}
+  if(tp==="seo"){return utc(B(r[0]).seo?.atualizado)>=t}
+  if(tp==="wp"){return utc(B(r[0]).wp_setup?.quando)>=t}
+  if(tp==="mel"){return (B(r[0]).feito||[]).filter(f=>/melhoria/.test(f.tipo)&&utc(f.quando)>=t).length>=(+r[1]||1)}
+  if(tp==="diario"){return (B(r[0]).history||[]).some(h=>!h.refreshed_post&&utc(h.created_at)>=t)}
+  // generico: alguma execucao comecou depois do clique e todas as posteriores terminaram
+  const depois=D.runs.filter(x=>Date.parse(x.created_at)>=t);return depois.length>0&&depois.every(x=>x.status==="completed")}
+function estado(key){const e=sentGet()[key];if(!e||Date.now()-e.t>SENT_MS)return null;return doneCheck(key,e)?{...e,feito:true}:{...e,feito:false}}
+function markSent(root=document){
+  root.querySelectorAll("[data-key]").forEach(b=>{const st=estado(b.dataset.key);
+    if(!b.dataset.orig)b.dataset.orig=b.textContent;
+    b.classList.remove("sent","queued");
+    if(!st){if(b.textContent!==b.dataset.orig&&!b.dataset.busy){b.textContent=b.dataset.orig;b.disabled=false}return}
+    if(st.feito){b.classList.add("sent");b.disabled=false;b.textContent="✓ Feito · fazer de novo"}
+    else{b.classList.add("queued");b.disabled=true;b.textContent="⏳ Na fila desde "+hhmm(st.t)}});
+  renderPedidos()}
+new MutationObserver(()=>{clearTimeout(markSent._t);markSent._t=setTimeout(()=>{markSent();applySorts()},60)}).observe(document.body,{childList:true,subtree:true});
+const SORT={};
+function cellVal(td){const t=(td?.textContent||"").trim();if(!t||t==="–")return null;
+  const d=t.match(/^(\d\d)\/(\d\d)\/(\d{4})/);if(d)return d[3]+d[2]+d[1]+t.slice(10);
+  const iso=t.match(/^\d{4}-\d\d-\d\d/);if(iso)return t;
+  let n=t.replace(/%$/,"");if(/^-?\d{1,3}(\.\d{3})+$/.test(n))n=n.replace(/\./g,"");n=n.replace(",",".");
+  return /^-?\d+(\.\d+)?$/.test(n)?parseFloat(n):t.toLowerCase()}
+function sortTable(tb){const st=SORT[tb.id];if(!st)return;const rows=[...tb.rows];if(rows.length<2)return;
+  const k=r=>cellVal(r.cells[st.col]);const sorted=[...rows].sort((a,b)=>{const x=k(a),y=k(b);if(x===null&&y===null)return 0;if(x===null)return 1;if(y===null)return -1;
+    const c=typeof x==="number"&&typeof y==="number"?x-y:String(x).localeCompare(String(y),"pt-BR");return st.dir==="asc"?c:-c});
+  if(sorted.some((r,i)=>r!==rows[i]))sorted.forEach(r=>tb.appendChild(r))}
+document.addEventListener("click",e=>{const th=e.target.closest("thead th");if(!th)return;const tb=th.closest("table").tBodies[0];if(!tb?.id)return;
+  const col=th.cellIndex,first=cellVal(tb.rows[0]?.cells[col]);const cur=SORT[tb.id];
+  const dir=cur&&cur.col===col?(cur.dir==="asc"?"desc":"asc"):(typeof first==="number"?"desc":"asc");
+  // posicao: menor e melhor -> comeca crescente
+  SORT[tb.id]={col,dir:cur&&cur.col===col?dir:(/posi/i.test(th.textContent)?"asc":dir)};
+  th.closest("thead").querySelectorAll("th").forEach(x=>x.removeAttribute("data-dir"));th.dataset.dir=SORT[tb.id].dir;sortTable(tb);
+  if(tb.id==="qBody"&&Q.length){Q=[...tb.rows].map(r=>Q[+r.querySelector("[data-u]")?.dataset.u]).filter(Boolean);delete SORT.qBody;drawQ();toast("Fila reordenada. Clique em Salvar fila para valer.")}});
+function applySorts(){for(const id in SORT){const tb=$(id);if(tb)sortTable(tb)}}
+function renderPedidos(){const el=$("pedidos");if(!el)return;const S=sentGet();
+  const it=Object.entries(S).filter(([,e])=>Date.now()-e.t<SENT_MS).sort((a,b)=>b[1].t-a[1].t).slice(0,20);
+  const html=it.length?`<h2 style="margin-top:6px">Seus pedidos</h2><div class="card">${it.map(([k,e])=>{const f=doneCheck(k,e);return `<div class="row" style="padding:6px 0;border-bottom:1px solid var(--line)"><span class="tag ${f?"ok":"warn"}">${f?"✓ feito":"⏳ na fila"}</span><span>${esc(e.label||k)}</span><span class="mut">enviado às ${hhmm(e.t)}</span></div>`}).join("")}<div class="row" style="margin-top:8px"><button class="b g s" id="pedLimpar">Limpar os já feitos</button></div></div>`:"";
+  if(el.innerHTML!==html)el.innerHTML=html}
+document.addEventListener("click",e=>{if(e.target.id!=="pedLimpar")return;const S=sentGet();for(const k in S)if(doneCheck(k,S[k]))delete S[k];sentSave(S);renderPedidos()});
+// run(fn, info): info(b) -> {key,label}; botao muda para "Na fila" e nao aceita clique repetido
+const run=(fn,info)=>async e=>{const b=e.currentTarget;if(!tok()){show("config");toast("Primeiro cole a chave do GitHub.");return}
+  const inf=(info&&info(b))||{};const key=inf.key||b.dataset?.key;const label=inf.label||b.dataset?.label||b.closest(".card,tr")?.querySelector("b")?.textContent||b.textContent;
+  const st=key?estado(key):null;
+  if(st&&!st.feito){toast("Já está na fila desde "+hhmm(st.t)+". Não precisa clicar de novo — acompanhe em Início → Seus pedidos.");return}
+  const orig=b.dataset.orig||b.textContent;b.dataset.busy=1;b.disabled=true;b.textContent="Enviando...";let ok=false,res;
+  try{res=await fn(b);ok=res!==false}catch(err){toast("Não deu certo: "+err.message,8000)}
+  delete b.dataset.busy;
+  if(ok&&key){const S=sentGet();S[key]={t:Date.now(),label:String(label).trim().slice(0,140)};sentSave(S);
+    if(b.dataset.key){b.dataset.orig=b.dataset.orig||orig;markSent()}
+    else{b.classList.add("queued");b.textContent="⏳ Na fila — veja em Início";markSent();setTimeout(()=>{b.classList.remove("queued");b.textContent=orig;b.disabled=false},8000)}}
+  else if(ok){b.classList.add("sent");b.textContent="✓ Feito";setTimeout(()=>{b.classList.remove("sent");b.textContent=orig;b.disabled=false},6000)}
+  else{b.textContent=orig;b.disabled=false}};
 function show(id){for(const[k]of TABS){$("s-"+k).classList.toggle("on",k===id);document.querySelector(`nav [data-t=${k}]`).classList.toggle("on",k===id)}location.hash=id;}
 $("tabs").innerHTML=TABS.map(([k,v])=>`<button data-t="${k}">${v}</button>`).join("");
 $("tabs").addEventListener("click",e=>{const t=e.target.dataset.t;if(t)show(t)});
@@ -270,7 +323,11 @@ function renderGoogle(){
    <div class="row">${p.tipo==="sem_trafego"?`<button class="b s" data-gi="1" data-key="i:${k}">Pedir indexação</button>`:""}${p.keyword?(hasAn(k,p.url)?`<button class="b g s" data-ver="${esc(p.url)}">Ver análise técnica</button>`:`<button class="b g s" data-an="${esc(p.url)}" data-kw="${esc(p.keyword)}" data-key="${esc("an:"+p.url)}">Analisar concorrentes</button>`):""}<button class="b s ${p.tipo==="sem_trafego"?"g":""}" data-gm="${i}" data-key="${esc("m:"+p.url)}">Melhorar este post</button></div></div>
    <div class="mut" style="margin-top:6px">${esc(p.acao)} <a href="${esc(p.url)}">${esc(short(p.url))}</a></div>
    ${p.concorrentes?.length?`<details style="margin-top:8px"><summary>Quem está na frente (${p.concorrentes.filter(c=>!c.meu).length} concorrentes)</summary><ol style="margin:8px 0 0;padding-left:22px">${p.concorrentes.map(c=>`<li style="${c.meu?"font-weight:700;color:var(--co)":""}">${esc(c.titulo)} <span class="mut">${esc(c.dominio)}${c.meu?" (você)":""}</span></li>`).join("")}</ol></details>`:""}<div class="anbox"></div></div>`).join("")||'<p class="mut">Nenhuma oportunidade encontrada ainda.</p>';
-  $("gKw").innerHTML=pal.slice(0,150).map(p=>`<tr><td>${esc(p.keyword)}</td><td class="n"><span class="tag ${p.posicao<=3?"ok":p.posicao<=10?"":"warn"}">${esc(p.posicao??"–")}</span></td><td class="n">${num(p.volume)}</td><td class="n">${num(p.cliques)}</td><td class="n">${num(p.impressoes)}</td><td class="n">${p.ctr!=null?esc(p.ctr)+"%":"–"}</td><td><a href="${esc(p.url)}">${esc(short(p.url))}</a></td></tr>`).join("")||'<tr><td colspan="7" class="mut">Nenhuma palavra ainda.</td></tr>';
+  const q=($("gQ").value||"").toLowerCase(),rg=$("gR").value;
+  const palF=pal.filter(p=>(!q||String(p.keyword).toLowerCase().includes(q)||String(p.url).toLowerCase().includes(q))&&
+    (!rg||(rg==="vol"?(p.volume||0)>=100:rg==="imp"?(p.impressoes||0)>0&&!p.cliques:(()=>{const[a,b]=rg.split("-").map(Number);return p.posicao>=a&&p.posicao<=b})())));
+  $("gCount").textContent=palF.length+" de "+pal.length+" palavras";
+  $("gKw").innerHTML=palF.slice(0,300).map(p=>`<tr><td>${esc(p.keyword)}</td><td class="n"><span class="tag ${p.posicao<=3?"ok":p.posicao<=10?"":"warn"}">${esc(p.posicao??"–")}</span></td><td class="n">${num(p.volume)}</td><td class="n">${num(p.cliques)}</td><td class="n">${num(p.impressoes)}</td><td class="n">${p.ctr!=null?esc(p.ctr)+"%":"–"}</td><td><a href="${esc(p.url)}">${esc(short(p.url))}</a></td></tr>`).join("")||'<tr><td colspan="7" class="mut">Nenhuma palavra ainda.</td></tr>';
   const ix=o.indexacao||{},pl=o.plugins||[];const seoPl=pl.filter(p=>/index|seo|rank|yoast|sitemap|cache|speed|autopilot/i.test(p.nome));
   const insp=ix.inspecao||[];const okI=insp.filter(i=>i.veredito==="PASS").length;
   const hp=pl.find(p=>/autopilot/i.test(p.nome));
@@ -288,8 +345,9 @@ function drawSerie(se){const s=$("gSerie"),draw=()=>{const W=s.clientWidth,H=s.c
 $("gOps").addEventListener("click",e=>{const b=e.target.closest("[data-gi],[data-gm]");if(!b)return;const k=$("gBlog").value;
   if(b.dataset.gi)return run(()=>acao("indexar",k,"","Pedindo indexação ao Google e ao Bing."))({currentTarget:b});
   const op=(D.blogs[k].seo.oportunidades||[])[+b.dataset.gm];run(()=>pedido(k+"-melhorar",[{blog:k,atualizar:op.url}],"Melhorando o post. A versão nova chega como rascunho para você aprovar."))({currentTarget:b})});
-$("gUpd").addEventListener("click",run(()=>acao("seo",$("gBlog").value,"","Buscando dados do Google. Em uns 3 minutos clique em Atualizar dados.")));
-$("gIdx").addEventListener("click",run(()=>acao("indexar",$("gBlog").value,"","Pedindo indexação de todos os posts ao Google (sitemap) e ao Bing/ChatGPT (IndexNow).")));
+$("gQ").addEventListener("input",()=>renderGoogle());$("gR").addEventListener("change",()=>renderGoogle());
+$("gUpd").addEventListener("click",run(()=>acao("seo",$("gBlog").value,"","Buscando dados do Google. Em uns 3 minutos clique em Atualizar dados."),()=>({key:"seo:"+$("gBlog").value,label:"Dados do Google: "+BLOGS[$("gBlog").value].nome})));
+$("gIdx").addEventListener("click",run(()=>acao("indexar",$("gBlog").value,"","Pedindo indexação de todos os posts ao Google (sitemap) e ao Bing/ChatGPT (IndexNow)."),()=>({key:"i:"+$("gBlog").value,label:"Pedir indexação: "+BLOGS[$("gBlog").value].nome})));
 
 const DIAS=["seg","ter","qua","qui","sex","sáb","dom"];
 let CFG=null;
@@ -333,7 +391,7 @@ document.addEventListener("change",e=>{if(e.target.matches("[data-jd],[data-jr],
 function renderAjustesCost(){const w=document.querySelectorAll("[data-jd]:checked").length,r=document.querySelectorAll("[data-jr]:checked").length,n=+$("jN").value;const per=w*n*4.3+r*4.3;$("jCusto").textContent=`≈ ${Math.round(per)} artigos por mês neste blog, uns US$ ${(per*0.08).toFixed(2)} de API do Claude.`}
 $("aBlog").innerHTML='<option value="">Todos os blogs</option>'+opts();$("aBlog").addEventListener("change",renderAgenda);
 $("fTipo").addEventListener("change",renderFeito);
-$("aFill").addEventListener("click",run(()=>{const k=$("aBlog").value||"brasmed";return acao("produto-pautas",k,"","Buscando pautas novas no Google/DataForSEO para "+BLOGS[k].nome+". Em uns 5 minutos clique em Atualizar dados.")}));
+$("aFill").addEventListener("click",run(()=>{const k=$("aBlog").value||"brasmed";return acao("produto-pautas",k,"","Buscando pautas novas no Google/DataForSEO para "+BLOGS[k].nome+". Em uns 5 minutos clique em Atualizar dados.")},()=>({key:"pp:"+($("aBlog").value||"brasmed"),label:"Completar a fila: "+BLOGS[$("aBlog").value||"brasmed"].nome})));
 // analise de concorrentes
 async function verAnalise(k,url,box){const idx=D.blogs[k]?.analises||{};const it=idx[url]||Object.entries(idx).find(([u])=>u.replace(/\/$/,"")===url.replace(/\/$/,""))?.[1];if(!it){box.innerHTML="";return}
   box.innerHTML='<p class="mut">Carregando análise...</p>';const a=await readJSON(`data/${k}/${it.arquivo}`);if(!a){box.innerHTML="";return}
@@ -375,17 +433,17 @@ function renderSug(){
   for(const[k,b]of Object.entries(BLOGS)){
     if(k==="brasmed_fr")continue;const q=queue(k),p=prods(k),h=hist(k);
     const seo=D.blogs[k]?.seo;const op=(seo?.oportunidades||[]).find(o=>o.tipo==="quase_topo"||o.tipo==="longe");
-    if(!seo)S.push({t:`Ver o ranking do ${b.nome} no Google`,d:"Posições, palavras, concorrentes e o que fazer para subir.",bt:"Buscar dados",f:()=>acao("seo",k)});
+    if(!seo)S.push({t:`Ver o ranking do ${b.nome} no Google`,d:"Posições, palavras, concorrentes e o que fazer para subir.",bt:"Buscar dados",key:"seo:"+k,f:()=>acao("seo",k)});
     else if(op)S.push({t:`Subir "${op.keyword}" (posição ${op.posicao}) no ${b.nome}`,d:`${op.volume?num(op.volume)+" buscas/mês. ":""}Melhorar o post com o que os concorrentes do topo têm.`,bt:"Melhorar",key:"m:"+op.url,f:()=>pedido(k+"-melhorar",[{blog:k,atualizar:op.url}])});
-    if(!D.blogs[k]?.wp_setup)S.push({t:`Arrumar o WordPress do ${b.nome}`,d:"Cria categorias certas, fecha comentários e pings em todos os posts.",bt:"Arrumar",f:()=>acao("arrumar-wp",k)});
+    if(!D.blogs[k]?.wp_setup)S.push({t:`Arrumar o WordPress do ${b.nome}`,d:"Cria categorias certas, fecha comentários e pings em todos os posts.",bt:"Arrumar",key:"wp:"+k,f:()=>acao("arrumar-wp",k)});
     if(q.length){const top=[...q].sort((a,c)=>(c.volume||0)-(a.volume||0))[0];S.push({t:`Escrever "${top.keyword}" no ${b.nome}`,d:`${num(top.volume)} buscas/mês, dificuldade ${num(top.difficulty)}. Produto: ${pname(k,top.product_id)}.`,bt:"Escrever agora",key:"w:"+k+":"+top.keyword,f:()=>pedido(k+"-painel",[{blog:k,keyword:top.keyword,...(top.product_id?{produto:top.product_id}:{})}])});}
-    else if(p.length)S.push({t:`Gerar pautas para os produtos do ${b.nome}`,d:`${p.length} produtos sem pautas. O sistema busca o que as pessoas pesquisam no Google para cada produto.`,bt:"Gerar pautas",f:()=>acao("produto-pautas",k)});
+    else if(p.length)S.push({t:`Gerar pautas para os produtos do ${b.nome}`,d:`${p.length} produtos sem pautas. O sistema busca o que as pessoas pesquisam no Google para cada produto.`,bt:"Gerar pautas",key:"pp:"+k,f:()=>acao("produto-pautas",k)});
     else S.push({t:`Pesquisar um nicho para o ${b.nome}`,d:"Fila vazia e sem produtos. Vá em Pesquisar nicho e digite um tema.",bt:"Abrir",f:async()=>show("pesquisa")});
     const low=h.filter(x=>x.status==="publish"&&x.neuron_score&&x.neuron_score<70&&!x.refreshed_post);
     if(low.length)S.push({t:`Melhorar "${low[0].h1||low[0].keyword}"`,d:`Nota ${low[0].neuron_score}, abaixo da meta de 70.`,bt:"Melhorar",f:()=>pedido(k+"-melhorar",[{blog:k,atualizar:low[0].url}])});
-    else if(!h.some(x=>x.refreshed_post))S.push({t:`Melhorar 3 posts antigos do ${b.nome}`,d:"Mais conteúdo, CTAs para os produtos e visual novo. A versão nova fica como rascunho para você aprovar.",bt:"Melhorar",f:()=>pedido(k+"-melhorar",[1,2,3].map(()=>({blog:k,atualizar:"proximo"})))});
+    else if(!h.some(x=>x.refreshed_post))S.push({t:`Melhorar 3 posts antigos do ${b.nome}`,d:"Mais conteúdo, CTAs para os produtos e visual novo. A versão nova fica como rascunho para você aprovar.",bt:"Melhorar",key:"mel:"+k+":3",f:()=>pedido(k+"-melhorar",[1,2,3].map(()=>({blog:k,atualizar:"proximo"})))});
     const usados=new Set(h.map(x=>x.product));const sem=p.filter(x=>!usados.has(x.id)&&!q.some(y=>y.product_id===x.id));
-    if(sem.length)S.push({t:`${sem.length} produtos do ${b.nome} ainda sem artigo`,d:"Ex.: "+sem.slice(0,3).map(x=>x.name).join(", ")+". Gere pautas para eles.",bt:"Gerar pautas",f:()=>acao("produto-pautas",k)});
+    if(sem.length)S.push({t:`${sem.length} produtos do ${b.nome} ainda sem artigo`,d:"Ex.: "+sem.slice(0,3).map(x=>x.name).join(", ")+". Gere pautas para eles.",bt:"Gerar pautas",key:"pp:"+k,f:()=>acao("produto-pautas",k)});
   }
   const rodando=D.runs.filter(r=>r.status!=="completed");
   if(rodando.length)alerts.unshift(`<div class="alert" style="border-color:var(--co)"><b>${rodando.length} ${rodando.length>1?"tarefas":"tarefa"} na fila agora:</b> ${[...new Set(rodando.map(r=>r.display_title||"Artigos diarios"))].slice(0,4).map(esc).join(" · ")}. Elas rodam uma por vez e cada execução faz todos os pedidos que estiverem na fila. Não precisa clicar de novo.</div>`);
@@ -410,7 +468,7 @@ $("qSave").addEventListener("click",run(async()=>{const k=$("qBlog").value,p=`da
   const cur=await gh("/contents/"+p+"?ref=main",{soft:true});
   await gh("/contents/"+p,{method:"PUT",body:JSON.stringify({message:"Fila reorganizada pelo painel",content:b64(JSON.stringify(Q,null,2)),branch:"main",...(cur?{sha:cur.sha}:{})})});
   D.blogs[k].queue=[...Q];renderBlogs();toast("Fila salva.")}));
-$("qGen").addEventListener("click",run(()=>acao("produto-pautas",$("qBlog").value,"","Buscando pautas no Google/DataForSEO. Em uns 5 minutos clique em Atualizar dados.")));
+$("qGen").addEventListener("click",run(()=>acao("produto-pautas",$("qBlog").value,"","Buscando pautas no Google/DataForSEO. Em uns 5 minutos clique em Atualizar dados."),()=>({key:"pp:"+$("qBlog").value,label:"Gerar pautas: "+BLOGS[$("qBlog").value].nome})));
 function renderProds(){const k=$("pBlog").value,h=hist(k);
   $("pBody").innerHTML=prods(k).map(p=>`<tr><td><b>${esc(p.name)}</b><div class="mut">${esc((p.topics||[]).slice(0,4).join(", "))}</div></td><td>${esc(p.network)}</td><td class="n">${h.filter(x=>x.product===p.id).length}</td><td><code>${esc(p.hoplink)}</code></td><td><button class="b s" data-p="${esc(p.id)}">Criar artigo</button></td></tr>`).join("")||'<tr><td colspan="5" class="mut">Nenhum produto cadastrado para este blog.</td></tr>';
 }
@@ -424,18 +482,18 @@ function renderRuns(){
     return `<tr><td>${new Date(r.created_at).toLocaleString("pt-BR")}</td><td>${esc(nome[r.event]||r.event)}<div class="mut">${esc(r.display_title||"")}</div></td><td>${st}</td><td><a href="${esc(r.html_url)}">detalhes</a></td></tr>`}).join("")||'<tr><td colspan="4" class="mut">Nada ainda.</td></tr>';
 }
 function renderIdeias(){
-  const out=[];for(const f of D.feitos)for(const r of(f.y?.resultados||[]))if(r.ideias?.length)out.push(`<h3 style="margin:16px 0 6px">${esc(r.nicho)} <span class="mut">(${esc(BLOGS[r.blog]?.nome||r.blog)})</span></h3><div class="scroll"><table class="stack"><thead><tr><th>Ideia</th><th class="n">Buscas/mês</th><th class="n">Dificuldade</th><th></th></tr></thead><tbody>${r.ideias.map(i=>{const kw=typeof i==="string"?i:i.keyword;return `<tr><td>${esc(kw)}</td><td class="n">${num(i.volume)}</td><td class="n">${num(i.difficulty??i.kd)}</td><td><button class="b g s" data-kw="${esc(kw)}" data-bl="${esc(r.blog)}">Escrever</button></td></tr>`}).join("")}</tbody></table></div>`);
+  const out=[];for(const f of D.feitos)for(const r of(f.y?.resultados||[]))if(r.ideias?.length)out.push(`<h3 style="margin:16px 0 6px">${esc(r.nicho)} <span class="mut">(${esc(BLOGS[r.blog]?.nome||r.blog)})</span></h3><div class="scroll"><table class="stack"><thead><tr><th>Ideia</th><th class="n">Buscas/mês</th><th class="n">Dificuldade</th><th></th></tr></thead><tbody id="ideias${out.length}">${r.ideias.map(i=>{const kw=typeof i==="string"?i:i.keyword;return `<tr><td>${esc(kw)}</td><td class="n">${num(i.volume)}</td><td class="n">${num(i.difficulty??i.kd)}</td><td><button class="b g s" data-kw="${esc(kw)}" data-bl="${esc(r.blog)}">Escrever</button></td></tr>`}).join("")}</tbody></table></div>`);
   $("ideias").innerHTML=out.join("")||"Nenhuma pesquisa ainda.";
 }
 $("ideias").addEventListener("click",e=>{const d=e.target.dataset;if(!d?.kw)return;sync(d.bl);$("wKw").value=d.kw;show("escrever")});
 $("wBlog").addEventListener("change",renderProdSel);
-$("wGo").addEventListener("click",run(async()=>{const k=$("wBlog").value,kw=$("wKw").value.trim();if(!kw){toast("Digite a palavra-chave.");return}
-  await pedido(k+"-painel",[{blog:k,keyword:kw,...($("wProd").value?{produto:$("wProd").value}:{}),...($("wPub").checked?{publicar:"sim"}:{})}],"Pedido enviado. O rascunho aparece no WordPress em uns 10 a 15 minutos.");$("wKw").value=""}));
-$("wNext").addEventListener("click",run(()=>acao("diario",$("wBlog").value)));
-$("mGo").addEventListener("click",run(()=>{const k=$("mBlog").value;return pedido(k+"-melhorar",Array.from({length:+$("mN").value},()=>({blog:k,atualizar:"proximo",...($("mPub").checked?{publicar:"sim"}:{})})))}));
-$("mUrlGo").addEventListener("click",run(()=>{const u=$("mUrl").value.trim();if(!/^https?:\/\//.test(u)){toast("Cole o endereço completo do post.");return}return pedido($("mBlog").value+"-melhorar",[{blog:$("mBlog").value,atualizar:u,...($("mPub").checked?{publicar:"sim"}:{})}])}));
-$("mWp").addEventListener("click",run(()=>acao("arrumar-wp",$("mBlog").value,"","Arrumando o WordPress. O relatório aparece em Atividade.")));
-$("nGo").addEventListener("click",run(()=>{const t=$("nTema").value.trim();if(!t){toast("Digite um tema.");return}return pedido($("nBlog").value+"-nicho",[{blog:$("nBlog").value,nicho:t}],"Pesquisando. Em uns 5 minutos clique em Atualizar dados.")}));
+$("wGo").addEventListener("click",run(async()=>{const k=$("wBlog").value,kw=$("wKw").value.trim();if(!kw){toast("Digite a palavra-chave.");return false}
+  await pedido(k+"-painel",[{blog:k,keyword:kw,...($("wProd").value?{produto:$("wProd").value}:{}),...($("wPub").checked?{publicar:"sim"}:{})}],"Pedido enviado. O rascunho aparece no WordPress em uns 10 a 15 minutos.");$("wKw").value=""},()=>({key:"w:"+$("wBlog").value+":"+$("wKw").value.trim().toLowerCase(),label:"Escrever: "+$("wKw").value.trim()})));
+$("wNext").addEventListener("click",run(()=>acao("diario",$("wBlog").value),()=>({key:"diario:"+$("wBlog").value,label:"Escrever o próximo da fila: "+BLOGS[$("wBlog").value].nome})));
+$("mGo").addEventListener("click",run(()=>{const k=$("mBlog").value;return pedido(k+"-melhorar",Array.from({length:+$("mN").value},()=>({blog:k,atualizar:"proximo",...($("mPub").checked?{publicar:"sim"}:{})})))},()=>({key:"mel:"+$("mBlog").value+":"+$("mN").value,label:"Melhorar "+$("mN").value+" posts: "+BLOGS[$("mBlog").value].nome})));
+$("mUrlGo").addEventListener("click",run(()=>{const u=$("mUrl").value.trim();if(!/^https?:\/\//.test(u)){toast("Cole o endereço completo do post.");return false}return pedido($("mBlog").value+"-melhorar",[{blog:$("mBlog").value,atualizar:u,...($("mPub").checked?{publicar:"sim"}:{})}])},()=>({key:"m:"+$("mUrl").value.trim(),label:"Melhorar: "+$("mUrl").value.trim()})));
+$("mWp").addEventListener("click",run(()=>acao("arrumar-wp",$("mBlog").value,"","Arrumando o WordPress. O relatório aparece em Atividade."),()=>({key:"wp:"+$("mBlog").value,label:"Arrumar WordPress: "+BLOGS[$("mBlog").value].nome})));
+$("nGo").addEventListener("click",run(()=>{const t=$("nTema").value.trim();if(!t){toast("Digite um tema.");return false}return pedido($("nBlog").value+"-nicho",[{blog:$("nBlog").value,nicho:t}],"Pesquisando. Em uns 5 minutos clique em Atualizar dados.")},()=>({key:"n:"+$("nBlog").value+":"+$("nTema").value.trim().toLowerCase(),label:"Pesquisar nicho: "+$("nTema").value.trim()})));
 $("tokSave").addEventListener("click",async()=>{const t=$("tok").value.trim();if(t)store.set("bap_token",t);store.set("bap_repo",$("repo").value.trim()||"tjoficial-bb/blog-autopilot");$("tok").value="";
   try{const r=await gh("");$("tokMsg").textContent="Conectado ao repositório "+r.full_name+".";show("inicio");loadAll()}catch(e){$("tokMsg").textContent="A chave não funcionou ("+e.message+"). Confira se deu acesso ao blog-autopilot com Actions e Contents em Read and write."}});
 $("tokDel").addEventListener("click",()=>{store.del("bap_token");$("tokMsg").textContent="Chave apagada deste navegador."});

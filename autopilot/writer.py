@@ -232,8 +232,10 @@ def revise(blog: Blog, article: dict[str, Any], missing: list[str], banned: list
 Mantenha idioma, tom, marcadores <!--CTA:...--> e <!--IMG:...--> e links.
 {length_rule}
 
-Nota atual no NeuronWriter: {score}
-Termos recomendados que faltam (inclua os relevantes de forma natural, sem encher linguiça):
+Nota atual de SEO: {score} de 100. A META É 100: cubra todos os termos e perguntas abaixo.
+Para cada termo, prefira criar frases/parágrafos novos e úteis (exemplo, dado, explicação) em vez de
+enfiar a palavra em frases existentes. Nunca repita a mesma frase nem faça listas de palavras-chave.
+Termos recomendados que faltam ou aparecem pouco:
 {missing}
 
 Trechos com promessas proibidas (reescreva sem prometer cura/garantia):

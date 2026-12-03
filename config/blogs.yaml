@@ -8,10 +8,11 @@ defaults:
   model_premium: claude-sonnet-5-5   # usado so quando o pedido tiver "premium: true"
   posts_per_run: 1                # artigos por execucao (por blog)
   publish_status: draft           # draft = rascunho (recomendado) | publish | future
-  min_neuron_score: 70            # nota minima (NeuronWriter ou cobertura do briefing proprio)
+  min_neuron_score: 70            # nota minima aceitavel (abaixo disso a trava de qualidade segura a publicacao)
+  neuron_target: 100              # meta: o sistema revisa ate chegar o mais perto possivel de 100
   neuron_monthly_limit: 75        # analises do seu plano por mes
   neuron_reserve: 5               # abaixo disso o sistema usa o briefing proprio (Claude)
-  max_revisions: 2                # quantas vezes o Claude complementa o texto para subir a nota
+  max_revisions: 4                # quantas vezes o Claude complementa o texto para subir a nota (para antes se a nota parar de subir)
   word_count_min: 2000            # minimo de palavras por artigo
   word_count_max: 3500
   competitors_mode: top-intent    # top10 | top30 | top-intent
