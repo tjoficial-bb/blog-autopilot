@@ -34,7 +34,13 @@ def _norm(url: str) -> str:
 
 def candidates(blog: Blog) -> list[dict[str, Any]]:
     posts = WordPress(blog, auth=False).all_posts()
-    done = {h.get("refreshed_post") for h in read_json(blog.data_dir / "history.json", [])}
+    hist = read_json(blog.data_dir / "history.json", [])
+    done = {h.get("refreshed_post") for h in hist}
+    # artigos que o proprio sistema escreveu nos ultimos 30 dias ja seguem as regras: nao reescreve
+    from datetime import datetime, timedelta
+    limite = (datetime.now() - timedelta(days=30)).isoformat()
+    done |= {h.get("wp_id") for h in hist if not h.get("refreshed_post") and str(h.get("created_at", "")) >= limite}
+    recentes = {_norm(h.get("url") or "") for h in hist if not h.get("refreshed_post") and str(h.get("created_at", "")) >= limite}
     gsc = gsc_queries(blog)
     by_page: dict[str, dict[str, Any]] = {}
     for r in gsc:
@@ -44,7 +50,8 @@ def candidates(blog: Blog) -> list[dict[str, Any]]:
             d.update(best_query=r["query"], best_imp=r["impressions"], pos=r["position"])
     out = []
     for p in posts:
-        if p["id"] in done:
+        if p["id"] in done or _norm(p["link"]) in recentes or p.get("slug", "") in {
+                h.get("slug") for h in hist if str(h.get("created_at", "")) >= limite}:
             continue
         text = strip_html(p.get("content", {}).get("rendered", ""))
         g = by_page.get(_norm(p["link"]), {})

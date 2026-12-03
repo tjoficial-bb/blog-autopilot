@@ -11,21 +11,33 @@
    PICTURE: os cartões de blog com barras de fila e as sugestões com botão de ação
    COLOUR and TYPE: faixa cobalto, branco, preto, zonas azul-claras; Space Grotesk + Inter
    LAYOUT: faixa de título, abas, grade de painéis alinhados */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0d12,#eef0f6);--mut:light-dark(#5b6272,#9aa3b8);--zone:light-dark(#eef2ff,#141a2e);--line:light-dark(#d9def0,#26304d);--co:#1240e0;--ok:light-dark(#0b7a3b,#4fd08a);--bad:light-dark(#c0262d,#ff7b80);--warn:light-dark(#a35b00,#ffb35c)}
+:root{color-scheme:light dark;--bg:light-dark(#f3f5fb,#0a0d18);--card:light-dark(#ffffff,#121829);--shadow:0 1px 2px rgba(16,24,40,.06),0 4px 14px rgba(16,24,40,.06);--ink:light-dark(#0b0d12,#eef0f6);--mut:light-dark(#5b6272,#9aa3b8);--zone:light-dark(#eef2ff,#141a2e);--line:light-dark(#d9def0,#26304d);--co:#1240e0;--ok:light-dark(#0b7a3b,#4fd08a);--bad:light-dark(#c0262d,#ff7b80);--warn:light-dark(#a35b00,#ffb35c)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.1;margin:0}
-.strip{background:var(--co);color:#fff;padding:18px max(5vw,16px);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.strip{background:linear-gradient(120deg,#0f2fb8,#1240e0 55%,#3b63ff);color:#fff;padding:14px max(3vw,16px);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:20;box-shadow:0 2px 12px rgba(18,64,224,.25)}
+.strip select{width:auto;min-height:40px;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35);font-weight:600}
+.strip select option{color:#0b0d12}
+.chip{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.16);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600}
+.layout{display:grid;grid-template-columns:1fr}
+@media(min-width:960px){.layout{grid-template-columns:220px minmax(0,1fr)}
+  nav{flex-direction:column;align-items:stretch;border-bottom:0!important;border-right:1px solid var(--line);position:sticky!important;top:72px;height:calc(100vh - 72px);overflow:auto;padding:14px 10px!important;background:transparent!important}
+  nav button{border-bottom:0!important;border-left:3px solid transparent;border-radius:8px;text-align:left;min-height:40px!important;padding:8px 12px!important}
+  nav button.on{background:var(--card);border-left-color:var(--co)!important;box-shadow:var(--shadow)}
+  nav .grp{display:block!important}}
+@media(max-width:959px){.strip{position:static}nav{top:0!important}}
+nav .grp{display:none;font-size:11px;font-weight:700;color:var(--mut);letter-spacing:.06em;text-transform:uppercase;margin:14px 12px 4px}
+.blogsel{display:none!important}
 .strip h1{font-size:clamp(24px,3vw,34px)}
 .strip small{opacity:.85}
-nav{display:flex;gap:4px;overflow-x:auto;padding:0 max(5vw,16px);border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+nav{display:flex;gap:4px;overflow-x:auto;padding:0 max(3vw,16px);border-bottom:1px solid var(--line);position:sticky;top:68px;background:var(--bg);z-index:5}
 nav button{flex:none;background:none;border:0;border-bottom:3px solid transparent;color:var(--mut);font:600 15px Inter;padding:14px 12px;min-height:48px;cursor:pointer}
 nav button.on{color:var(--ink);border-color:var(--co)}
-main{padding:24px max(5vw,16px) 60px;max-width:1240px;margin:auto}
+main{padding:24px max(3vw,16px) 60px;max-width:1240px;width:100%;margin:0 auto}
 section{display:none}section.on{display:block}
 .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr))}
-.card{background:var(--zone);border:1px solid var(--line);border-radius:10px;padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--shadow)}
 .card h3{font-size:19px}
 .big{font:700 clamp(28px,4vw,40px)/1 "Space Grotesk",Inter,system-ui,sans-serif;margin:6px 0}
 .mut{color:var(--mut);font-size:14px}
@@ -42,7 +54,7 @@ input,select,textarea{font:16px Inter;color:var(--ink);background:var(--bg);bord
 label{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
 .form{max-width:640px}
 .sug{display:grid;gap:10px}
-.sug .card{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center}
+.sug .card{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;border-left:4px solid var(--co)}
 @media(max-width:600px){.sug .card{grid-template-columns:1fr}}
 .tag{display:inline-block;font-size:13px;padding:2px 8px;border-radius:99px;background:var(--line)}
 .tag.ok{color:var(--ok)}.tag.bad{color:var(--bad)}.tag.warn{color:var(--warn)}
@@ -61,8 +73,8 @@ h2{font-size:clamp(24px,3vw,32px);margin:8px 0 6px}
 </head>
 <body>
 <div class="strip"><div><h1>Painel Blog Autopilot</h1><small id="sub">Escolha o que fazer; o sistema trabalha na nuvem e salva tudo como rascunho.</small></div>
-<div class="row"><button class="b g s" style="color:#fff;border-color:#fff8" id="reload">Atualizar dados</button></div></div>
-<nav id="tabs"></nav>
+<div class="row"><select id="gSel" aria-label="Blog"></select><span class="chip" id="fila">…</span><button class="b g s" style="color:#fff;border-color:#fff8" id="reload">Atualizar dados</button></div></div>
+<div class="layout"><nav id="tabs"></nav>
 <main>
 <section id="s-inicio">
   <div id="alerts"></div><div id="pedidos"></div>
@@ -73,6 +85,17 @@ h2{font-size:clamp(24px,3vw,32px);margin:8px 0 6px}
   <div id="manual"></div>
   <h2 style="margin-top:28px">Seus blogs</h2><div class="grid" id="blogs"></div>
   <h2 style="margin-top:28px">Créditos e custos do mês</h2><div class="grid" id="custos"></div>
+</section>
+<section id="s-bing">
+  <h2>Bing</h2><p class="lead">O Bing alimenta as buscas do ChatGPT e do Copilot. Aqui aparecem cliques, impressões, palavras e o que o Bing já colocou no índice.</p>
+  <div id="bAviso"></div>
+  <div class="row"><button class="b" id="bUpd">Atualizar dados do Bing</button><button class="b g" id="bIdx">Enviar todos os posts ao Bing</button></div>
+  <div class="grid" id="bKpi" style="margin-top:14px"></div>
+  <div class="card" id="bSerieBox" style="margin-top:14px;display:none"><h3>Cliques e impressões no Bing</h3><div class="fig" style="min-height:220px"><svg id="bSerie"></svg></div></div>
+  <h2 style="margin-top:28px">Palavras no Bing</h2>
+  <div class="scroll"><table class="stack"><thead><tr><th>Palavra-chave</th><th class="n">Posição</th><th class="n">Cliques</th><th class="n">Impressões</th><th class="n">CTR</th></tr></thead><tbody id="bKw"></tbody></table></div>
+  <h2 style="margin-top:28px">Páginas no Bing</h2>
+  <div class="scroll"><table class="stack"><thead><tr><th>Página</th><th class="n">Posição</th><th class="n">Cliques</th><th class="n">Impressões</th></tr></thead><tbody id="bPg"></tbody></table></div>
 </section>
 <section id="s-feito">
   <h2>Tudo o que já foi feito</h2><p class="lead">Cada artigo, melhoria, análise e ajuste no site, com o detalhe do que mudou.</p>
@@ -91,6 +114,12 @@ h2{font-size:clamp(24px,3vw,32px);margin:8px 0 6px}
   <label style="font-weight:400;display:flex;gap:10px;align-items:center"><input type="checkbox" id="jPubMel" style="width:22px;min-height:22px"> <span><b>Aplicar melhorias direto</b> (a versão nova substitui a antiga no mesmo endereço)</span></label>
   <label>Dias de artigo novo</label><div class="row" id="jDias"></div>
   <label>Dia de melhorar post antigo</label><div class="row" id="jRef"></div>
+  <label for="jCta">Botão de compra fixo nos posts</label><select id="jCta">
+    <option value="ambos">Automático: barra no celular e botão flutuante no computador (recomendado)</option>
+    <option value="barra">Barra fixa no rodapé (celular e computador)</option>
+    <option value="flutuante">Botão flutuante no canto com a foto do produto</option>
+    <option value="nenhum">Nenhum</option></select>
+  <p class="mut" style="margin:6px 0 0">Aparece depois que a pessoa rola 20% do texto, some quando um quadro de oferta está na tela, pulsa de leve 3 vezes e pode ser fechado. Vale para todos os posts com produto (precisa do plugin 1.6).</p>
   <label for="jN">Artigos novos por dia</label><select id="jN"><option>1</option><option>2</option><option>3</option></select>
   <p class="mut" id="jCusto"></p>
   <div class="row" style="margin-top:12px"><button class="b" id="jSave">Salvar ajustes</button></div></div>
@@ -158,13 +187,13 @@ h2{font-size:clamp(24px,3vw,32px);margin:8px 0 6px}
   <div class="row" style="margin-top:12px"><button class="b" id="tokSave">Salvar e conectar</button><button class="b g" id="tokDel">Esquecer a chave</button></div>
   <p class="mut" id="tokMsg"></p></div>
 </section>
-</main>
+</main></div>
 <div id="toast" role="status"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/js-yaml/4.1.0/js-yaml.min.js"></script>
 <script>
 {
 const BLOGS={brasmed:{nome:"brasmed.de",pais:"Alemanha"},brasmed_fr:{nome:"brasmed.fr",pais:"França"},brasmed_mx:{nome:"brasmed.com.mx",pais:"México"},mywebsite_en:{nome:"mywebsiteofficial.com",pais:"EUA"}};
-const TABS=[["inicio","Início"],["feito","Feito ✓"],["agenda","Programação 30 dias"],["google","Google e ranking"],["escrever","Escrever"],["fila","Fila de pautas"],["produtos","Produtos"],["melhorar","Melhorar posts"],["pesquisa","Pesquisar nicho"],["atividade","Atividade"],["ajustes","Ajustes"],["config","Conexão"]];
+const TABS=[["inicio","Início"],["feito","Feito ✓"],["agenda","Programação 30 dias"],["escrever","Escrever"],["fila","Fila de pautas"],["produtos","Produtos"],["melhorar","Melhorar posts"],["pesquisa","Pesquisar nicho"],["google","Google"],["bing","Bing"],["atividade","Atividade"],["ajustes","Ajustes"],["config","Conexão"]];
 const NEURON_LIMIT=75;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -257,18 +286,19 @@ const run=(fn,info)=>async e=>{const b=e.currentTarget;if(!tok()){show("config")
   else if(ok){b.classList.add("sent");b.textContent="✓ Feito";setTimeout(()=>{b.classList.remove("sent");b.textContent=orig;b.disabled=false},6000)}
   else{b.textContent=orig;b.disabled=false}};
 function show(id){for(const[k]of TABS){$("s-"+k).classList.toggle("on",k===id);document.querySelector(`nav [data-t=${k}]`).classList.toggle("on",k===id)}location.hash=id;}
-$("tabs").innerHTML=TABS.map(([k,v])=>`<button data-t="${k}">${v}</button>`).join("");
+const GRUPOS={inicio:"Visão geral",escrever:"Conteúdo",google:"Google e Bing",atividade:"Sistema"};
+$("tabs").innerHTML=TABS.map(([k,v])=>(GRUPOS[k]?`<span class="grp">${GRUPOS[k]}</span>`:"")+`<button data-t="${k}">${v}</button>`).join("");
 $("tabs").addEventListener("click",e=>{const t=e.target.dataset.t;if(t)show(t)});
 const opts=()=>Object.entries(BLOGS).map(([k,b])=>`<option value="${k}">${b.nome} (${b.pais})</option>`).join("");
 for(const id of["wBlog","qBlog","pBlog","mBlog","nBlog","gBlog","fBlog","jBlog"]){$(id).innerHTML=opts();$(id).value=store.get("bap_blog")||"brasmed";$(id).addEventListener("change",e=>{store.set("bap_blog",e.target.value);sync(e.target.value)})}
-function sync(v){for(const id of["wBlog","qBlog","pBlog","mBlog","nBlog","gBlog","fBlog","jBlog"])$(id).value=v;renderProdSel();renderQueue();renderProds();renderHist();renderGoogle();renderFeito();renderAjustes()}
+function sync(v){for(const id of["wBlog","qBlog","pBlog","mBlog","nBlog","gBlog","fBlog","jBlog","gSel"])$(id).value=v;renderBing();renderAgenda();renderDrafts();renderProdSel();renderQueue();renderProds();renderHist();renderGoogle();renderFeito();renderAjustes()}
 
 async function loadAll(){
   if(!tok()){show("config");$("tokMsg").textContent="Cole a chave para começar.";return}
   $("sub").textContent="Carregando dados do GitHub...";
   try{
     const ks=Object.keys(BLOGS);
-    const files=["queue","history","produtos","wp_setup","buscas_por_produto","rascunhos","seo","status","feito","preferencias","analises"];
+    const files=["queue","history","produtos","wp_setup","buscas_por_produto","rascunhos","seo","status","feito","preferencias","analises","bing"];
     const res=await Promise.all(ks.flatMap(k=>files.map(f=>readJSON(`data/${k}/${f}.json`))));
     ks.forEach((k,i)=>{const o={};files.forEach((f,j)=>o[f]=res[i*files.length+j]);D.blogs[k]=o});
     await loadCfg();D.custos=await readJSON("data/custos.json")||{};D.neuron=await readJSON("data/neuron_usage.json")||{};
@@ -278,7 +308,7 @@ async function loadAll(){
   }catch(err){$("sub").textContent="Erro ao ler o GitHub: "+err.message;if(/401|403/.test(err.message))show("config")}
 }
 async function loadRuns(silent){
-  try{const r=await gh("/actions/runs?per_page=15");D.runs=r.workflow_runs||[];renderRuns();if(!silent)renderSug()}catch(e){}
+  try{const r=await gh("/actions/runs?per_page=15");D.runs=r.workflow_runs||[];renderRuns();renderFila();if(!silent)renderSug()}catch(e){}
 }
 async function loadFeitos(){
   const l=await gh("/contents/pedidos/feitos?ref=main",{soft:true})||[];
@@ -337,7 +367,7 @@ function renderGoogle(){
    ${(ix.sitemaps||[]).map(m=>`<div class="mut">Sitemap ${esc(short(m.url))}: lido em ${esc((m.lido||"–").slice(0,10))}${m.erros?`, ${m.erros} erros`:""}</div>`).join("")}
    ${insp.length?`<div class="mut">${okI} de ${insp.length} posts verificados estão indexados.</div>`:""}</div>`;
 }
-function drawSerie(se){const s=$("gSerie"),draw=()=>{const W=s.clientWidth,H=s.clientHeight,pad=28;const mc=Math.max(1,...se.map(d=>d.cliques)),mi=Math.max(1,...se.map(d=>d.impressoes));
+function drawSerie(se,id="gSerie"){const s=$(id),draw=()=>{const W=s.clientWidth,H=s.clientHeight,pad=28;const mc=Math.max(1,...se.map(d=>d.cliques)),mi=Math.max(1,...se.map(d=>d.impressoes));
   const x=i=>pad+i*(W-2*pad)/Math.max(1,se.length-1),line=(f,m)=>se.map((d,i)=>(i?"L":"M")+x(i).toFixed(1)+","+(H-pad-(f(d)/m)*(H-2*pad)).toFixed(1)).join("");
   s.innerHTML=`<path d="${line(d=>d.impressoes,mi)}" fill="none" stroke="var(--mut)" stroke-dasharray="4 4" stroke-width="1.5"/><path d="${line(d=>d.cliques,mc)}" fill="none" stroke="var(--co)" stroke-width="2.5"/>
   <text x="${pad}" y="${H-6}" font-size="12" fill="var(--mut)">${esc(se[0].data.slice(5))}</text><text x="${W-pad}" y="${H-6}" font-size="12" fill="var(--mut)" text-anchor="end">${esc(se[se.length-1].data.slice(5))}</text>
@@ -376,17 +406,20 @@ function renderAgenda(){const f=$("aBlog").value,it=agendaItems().filter(x=>!f||
    const c=blogCfg(x.k);const pub=x.tipo==="novo"?(c.pubNovo?'<span class="tag ok">vai direto ao ar</span>':'<span class="tag">rascunho</span>'):(c.pubMel?'<span class="tag ok">aplica direto</span>':'<span class="tag">rascunho</span>');
    return h+`<div class="row" style="padding:6px 0;border-bottom:1px solid var(--line)"><span class="tag ${x.tipo==="novo"?"":"warn"}">${x.tipo==="novo"?"novo":"melhoria"}</span><b>${esc(x.txt)}</b><span class="mut">${esc(BLOGS[x.k].nome)}${x.x?.volume?" · "+num(x.x.volume)+" buscas/mês":""}${x.x?.product_id?" · "+esc(pname(x.k,x.x.product_id)):""}</span>${pub}</div>`}).join("")}
 function renderAjustes(){const k=$("jBlog").value,c=blogCfg(k);
-  $("jPubNovo").checked=c.pubNovo;$("jPubMel").checked=c.pubMel;$("jN").value=String(c.n);
+  $("jCta").value=D.blogs[k]?.preferencias?.cta_estilo||"ambos";$("jPubNovo").checked=c.pubNovo;$("jPubMel").checked=c.pubMel;$("jN").value=String(c.n);
   $("jDias").innerHTML=DIAS.map((d,i)=>`<label style="font-weight:400;display:flex;gap:6px;align-items:center;margin:0 10px 0 0"><input type="checkbox" data-jd="${i}" style="width:22px;min-height:22px" ${c.weekdays.includes(i)?"checked":""}>${d}</label>`).join("");
   $("jRef").innerHTML=DIAS.map((d,i)=>`<label style="font-weight:400;display:flex;gap:6px;align-items:center;margin:0 10px 0 0"><input type="checkbox" data-jr="${i}" style="width:22px;min-height:22px" ${c.refresh.includes(i)?"checked":""}>${d}</label>`).join("");
   const per=c.weekdays.length*c.n*4.3+c.refresh.length*4.3;$("jCusto").textContent=`≈ ${Math.round(per)} artigos por mês neste blog, uns US$ ${(per*0.08).toFixed(2)} de API do Claude.`;
 }
 $("jSave").addEventListener("click",run(async()=>{const k=$("jBlog").value,p=`data/${k}/preferencias.json`;
   const prefs={...(D.blogs[k]?.preferencias||{}),publicar_novos_direto:$("jPubNovo").checked,aplicar_melhorias_direto:$("jPubMel").checked,
-    weekdays:[...document.querySelectorAll("[data-jd]:checked")].map(x=>+x.dataset.jd),refresh_weekdays:[...document.querySelectorAll("[data-jr]:checked")].map(x=>+x.dataset.jr),posts_por_dia:+$("jN").value};
+    weekdays:[...document.querySelectorAll("[data-jd]:checked")].map(x=>+x.dataset.jd),refresh_weekdays:[...document.querySelectorAll("[data-jr]:checked")].map(x=>+x.dataset.jr),posts_por_dia:+$("jN").value,cta_estilo:$("jCta").value};
+  const mudouCta=(D.blogs[k]?.preferencias?.cta_estilo||"ambos")!==prefs.cta_estilo;
   const cur=await gh("/contents/"+p+"?ref=main",{soft:true});
   await gh("/contents/"+p,{method:"PUT",body:JSON.stringify({message:"Ajustes pelo painel: "+k,content:b64(JSON.stringify(prefs,null,2)),branch:"main",...(cur?{sha:cur.sha}:{})})});
-  D.blogs[k].preferencias=prefs;renderAjustes();renderAgenda();toast("Ajustes salvos. Valem a partir da próxima execução.")}));
+  D.blogs[k].preferencias=prefs;renderAjustes();renderAgenda();
+  if(mudouCta){await new Promise(r=>setTimeout(r,1500));await acao("config-site",k,"","Ajustes salvos. O botão de compra muda no site em 1 a 2 minutos.")}
+  else toast("Ajustes salvos. Valem a partir da próxima execução.")}));
 document.addEventListener("change",e=>{if(e.target.matches("[data-jd],[data-jr],#jN"))renderAjustesCost()});
 function renderAjustesCost(){const w=document.querySelectorAll("[data-jd]:checked").length,r=document.querySelectorAll("[data-jr]:checked").length,n=+$("jN").value;const per=w*n*4.3+r*4.3;$("jCusto").textContent=`≈ ${Math.round(per)} artigos por mês neste blog, uns US$ ${(per*0.08).toFixed(2)} de API do Claude.`}
 $("aBlog").innerHTML='<option value="">Todos os blogs</option>'+opts();$("aBlog").addEventListener("change",renderAgenda);
@@ -409,7 +442,32 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-an],[data-
   if(b.dataset.apl){const pub=b.parentElement.querySelector("[data-aplpub]")?.checked;const kk=b.closest("[data-blog]")?.dataset.blog||k;
     return run(()=>pedido(kk+"-melhorar",[{blog:kk,atualizar:b.dataset.apl,...(pub?{publicar:"sim"}:{})}],"Reescrevendo o artigo com as correções da análise. "+(pub?"Vai direto ao ar (se passar na trava de qualidade).":"Chega como rascunho para você aprovar.")))({currentTarget:b})}
 });
-function renderAll(){renderFeito();renderAgenda();renderAjustes();renderGoogle();renderDrafts();renderBlogs();renderCustos();renderSug();renderProdSel();renderQueue();renderProds();renderHist();renderRuns();renderIdeias()}
+
+function renderBing(){const k=$("gBlog").value,o=D.blogs[k]?.bing,seo=D.blogs[k]?.seo;
+  const semChave=(seo?.avisos||[]).some(a=>/Bing ainda nao conectado/.test(a));
+  $("bAviso").innerHTML=!o?`<div class="card" style="border-left:4px solid var(--warn);margin-bottom:14px"><b>${semChave?"Falta a chave de API do Bing":"Ainda sem dados do Bing"}</b><ol style="margin:8px 0 0;padding-left:20px">
+   <li>Em <a href="https://www.bing.com/webmasters">bing.com/webmasters</a>, clique na engrenagem (Configurações) → <b>Acesso à API</b> → <b>Chave de API</b> → <b>Gerar</b>.</li>
+   <li>Copie a chave. <b>Não mande no chat.</b></li>
+   <li>No GitHub: <b>Settings → Secrets and variables → Actions → New secret</b>, nome <code>BING_API_KEY</code>, cole a chave.</li>
+   <li>Volte aqui e clique em <b>Atualizar dados do Bing</b>.</li></ol></div>`:"";
+  if(!o){for(const id of["bKpi","bKw","bPg"])$(id).innerHTML="";$("bSerieBox").style.display="none";return}
+  const t=o.totais||{},r=o.rastreamento||{};const ctr=t.impressoes?(100*t.cliques/t.impressoes).toFixed(2):"0";
+  $("bKpi").innerHTML=`<div class="card"><h3>Cliques no Bing</h3><div class="big">${num(t.cliques)}</div><div class="mut">${esc(t.periodo||"")}</div></div>
+  <div class="card"><h3>Impressões</h3><div class="big">${num(t.impressoes)}</div><div class="mut">CTR ${ctr}%</div></div>
+  <div class="card"><h3>No índice do Bing</h3><div class="big">${num(r.paginas_no_indice)}</div><div class="mut">páginas · ${num(r.erros)} erros de rastreio · ${num(r.links_recebidos)} links recebidos</div></div>
+  <div class="card"><h3>Envio de URLs</h3><div class="big">${num(o.cota_envio?.DailyQuota)}</div><div class="mut">endereços por dia que o Bing aceita receber</div></div>`;
+  const se=(o.serie||[]).slice(-60);$("bSerieBox").style.display=se.length?"":"none";if(se.length)drawSerie(se,"bSerie");
+  $("bKw").innerHTML=(o.palavras||[]).map(p=>`<tr><td>${esc(p.keyword)}</td><td class="n">${esc(p.posicao??"–")}</td><td class="n">${num(p.cliques)}</td><td class="n">${num(p.impressoes)}</td><td class="n">${esc(p.ctr)}%</td></tr>`).join("")||'<tr><td colspan="5" class="mut">Nenhuma palavra ainda.</td></tr>';
+  $("bPg").innerHTML=(o.paginas||[]).map(p=>`<tr><td><a href="${esc(p.url)}">${esc(short(p.url))}</a></td><td class="n">${esc(p.posicao??"–")}</td><td class="n">${num(p.cliques)}</td><td class="n">${num(p.impressoes)}</td></tr>`).join("")||'<tr><td colspan="4" class="mut">Nenhuma página ainda.</td></tr>';
+}
+$("bUpd").addEventListener("click",run(()=>acao("seo",$("gBlog").value,"","Buscando dados do Google e do Bing. Em uns 3 minutos clique em Atualizar dados."),()=>({key:"seo:"+$("gBlog").value,label:"Dados do Google e Bing: "+BLOGS[$("gBlog").value].nome})));
+$("bIdx").addEventListener("click",run(()=>acao("indexar",$("gBlog").value,"","Enviando os posts ao Google e ao Bing."),()=>({key:"i:"+$("gBlog").value,label:"Pedir indexação: "+BLOGS[$("gBlog").value].nome})));
+// seletor global de blog
+$("gSel").innerHTML=opts();$("gSel").value=store.get("bap_blog")||"brasmed";
+$("gSel").addEventListener("change",e=>{store.set("bap_blog",e.target.value);sync(e.target.value)});
+for(const id of["wBlog","qBlog","pBlog","mBlog","nBlog","gBlog","fBlog","jBlog"]){$(id).classList.add("blogsel");document.querySelectorAll(`label[for=${id}]`).forEach(l=>l.classList.add("blogsel"))}
+function renderFila(){const n=D.runs.filter(r=>r.status!=="completed").length;$("fila").textContent=n?`⏳ ${n} na fila`:"✓ fila vazia";$("fila").title=n?"Tarefas rodando ou esperando a vez no GitHub":"Nada rodando agora"}
+function renderAll(){renderBing();renderFila();renderFeito();renderAgenda();renderAjustes();renderGoogle();renderDrafts();renderBlogs();renderCustos();renderSug();renderProdSel();renderQueue();renderProds();renderHist();renderRuns();renderIdeias()}
 function renderBlogs(){
   const maxQ=Math.max(1,...Object.keys(BLOGS).map(k=>queue(k).length));
   $("blogs").innerHTML=Object.entries(BLOGS).map(([k,b])=>{const q=queue(k).length,h=hist(k).length,p=prods(k).length,ws=D.blogs[k]?.wp_setup;
