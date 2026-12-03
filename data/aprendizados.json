@@ -1,13 +1,18 @@
 {
-  "atualizado": "2026-12-03T06:10:00",
+  "atualizado": "2026-12-03T11:10:38",
   "regras": [
-    "Resposta direta nas primeiras 3-4 frases (bloco 'resposta rápida'): definição, dado principal e orientação. Nada de introdução genérica.",
-    "Cite 5 a 8 fontes de autoridade com link no texto (sociedades médicas, diretrizes oficiais, órgãos de saúde do país, PubMed). Fontes do próprio país primeiro.",
-    "FAQ com 6 a 8 perguntas reais (das 'pessoas também perguntam'), respostas de 2-4 frases. Marcado com FAQPage.",
-    "Cubra a intenção completa com H2 em forma de pergunta: o que é, sintomas/sinais, causas, quando procurar médico (sinais de alerta), tratamentos/opções, autoteste ou checklist, prevenção.",
-    "Inclua pelo menos uma tabela comparativa útil (ex.: opções de tratamento com indicação, eficácia e custo; ou sintomas x causas).",
-    "Título SEO de 50-60 caracteres com a palavra-chave no começo (pode ter o ano). Meta descrição de 130-155 caracteres com benefício claro.",
-    "Mostre 'Atualizado em' com a data e o autor/redação; use schema MedicalWebPage (about: condição) + FAQPage em temas de saúde.",
-    "Tamanho não é o objetivo: o principal nas primeiras 300 palavras; nada de repetição para encher."
+    "Abra com resposta direta: o primeiro parágrafo visível traz a definição curta (40 a 60 palavras), o dado principal e a orientação, sem introdução genérica; o aviso de afiliados e a data ficam em linha discreta abaixo desse parágrafo.",
+    "Cite 5 a 8 fontes de autoridade com link no texto (sociedades médicas, diretrizes oficiais, órgãos de saúde do país, PubMed), priorizando as do próprio país.",
+    "Ao citar uma afirmação, identifique a fonte e o nível de evidência (forte, fraca ou sem evidência), e evite linguagem absoluta.",
+    "Cubra a intenção completa com H2 em forma de pergunta: o que é, sinais, causas, quando procurar médico, tratamentos, autoteste ou checklist e prevenção.",
+    "Crie H2 extras para subtemas que a intenção de busca indica (ex.: diferenças entre tipos, relação com outras condições), usando exemplos do dia a dia e linkando artigos internos relacionados.",
+    "Inclua pelo menos uma tabela comparativa útil, como opções de tratamento com indicação, eficácia e custo, ou sintomas x causas.",
+    "Organize medidas caseiras ou sem prescrição em lista com o grau de evidência de cada item.",
+    "Título SEO de 50 a 60 caracteres com a palavra-chave no começo; confira no CMS se caracteres como & não aparecem como entidades HTML.",
+    "Meta descrição de 130 a 155 caracteres com benefício claro para o leitor.",
+    "Adicione 3 a 5 imagens explicativas (diagramas, escalas, fluxos) com alt descritivo.",
+    "Inclua bloco de revisão com nome e credencial do revisor, link para a página do autor e data de revisão, além de 'Atualizado em' com data e redação.",
+    "Use schema MedicalWebPage com about apontando para a condição (MedicalCondition quando couber) e FAQPage com 6 a 8 perguntas reais e respostas de 2 a 4 frases; valide no Rich Results Test, com Question e acceptedAnswer aninhados.",
+    "Concentre o essencial nas primeiras 300 palavras e não repita conteúdo só para aumentar o tamanho do texto."
   ]
 }

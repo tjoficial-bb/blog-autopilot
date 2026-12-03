@@ -1,15 +1,23 @@
 {
   "2026-12": {
-    "usd": 2.0647,
-    "chamadas": 104,
+    "usd": 4.8624,
+    "chamadas": 476,
+    "buscas": 114,
     "por_tarefa": {
-      "outros": 0.0068,
-      "pesquisa": 1.1495,
-      "escrita": 0.3062,
-      "revisao": 0.1099,
+      "outros": 0.0294,
+      "pesquisa": 2.4527,
+      "escrita": 1.073,
+      "escrita-retry": 0.1248,
+      "revisao": 0.6216,
+      "canibalizacao": 0.0134,
+      "analise": 0.0058,
+      "aprendizados": 0.0014,
+      "briefing": 0.0508,
       "capas": 0.0002,
-      "escrita-premium": 0.4892,
-      "analise": 0.0029
+      "escrita-premium": 0.4892
+    },
+    "por_dia": {
+      "2026-12-03": 4.8624
     }
   }
 }

@@ -1,0 +1,143 @@
+{
+  "niche_summary": "Blog de salud en español (México) centrado en salud ocular: luteína, fatiga ocular, presbicia, ojo seco, visión borrosa y vitaminas para los ojos. El público son adultos preocupados por la vista, la vista cansada y el uso prolongado de pantallas. Los productos de afiliado configurados cubren otros nichos (salud masculina, diabetes y azúcar, estrés y sueño, pérdida de peso, cabello), por lo que hay un desajuste temático importante entre el contenido publicado y el catálogo de afiliados.",
+  "audience": "Adultos en México y Latinoamérica de 40 años en adelante y usuarios de pantallas que buscan información sobre síntomas, causas y tratamientos de problemas de la vista, con intención informacional y de búsqueda de soluciones.",
+  "topic_clusters": [
+    {
+      "name": "Salud ocular y fatiga visual (ojos cansados, presbicia, ojo seco)",
+      "existing_urls": [
+        "https://brasmed.com.mx/ojos-cansados-sintomas-y-causas-de-la-fatiga-ocular-y-visual/",
+        "https://brasmed.com.mx/ojos-cansados-fatiga-ocular-sintomas-y-causas/",
+        "https://brasmed.com.mx/presbicia-o-vista-cansada-que-es-causas-y-fatiga-ocular/",
+        "https://brasmed.com.mx/presbicia-o-vista-cansada-que-es-sintomas-y-fatiga-ocular/",
+        "https://brasmed.com.mx/ojo-seco-sintomas-y-tratamiento-ojos-secos-al-despertar/"
+      ],
+      "product_id": null,
+      "content_gaps": [
+        "Ojos cansados por pantallas: cómo aliviar la fatiga ocular",
+        "Gotas para ojo seco: cuáles funcionan y cuáles evitar",
+        "Vista cansada a los 40: síntomas y cómo retrasar la presbicia",
+        "Suplementos para la vista cansada: ¿realmente funcionan?",
+        "Ejercicios para los ojos y la regla 20-20-20 frente a la fatiga digital",
+        "Ojo seco y estrés: cómo influyen el sueño y la ansiedad en la vista"
+      ]
+    },
+    {
+      "name": "Visión borrosa y síntomas de alerta",
+      "existing_urls": [
+        "https://brasmed.com.mx/vision-borrosa-repentina-causas-y-tratamiento/"
+      ],
+      "product_id": null,
+      "content_gaps": [
+        "Visión borrosa repentina en un ojo: cuándo acudir al oftalmólogo",
+        "Visión borrosa y diabetes: relación con la glucosa alta",
+        "Visión borrosa al leer: presbicia, astigmatismo o miopía",
+        "Visión borrosa con dolor de cabeza: causas y urgencias"
+      ]
+    },
+    {
+      "name": "Vitaminas, luteína y salud ocular nutricional",
+      "existing_urls": [
+        "https://brasmed.com.mx/luteina-y-zeaxantina-que-es-la-luteina-y-para-que-sirve/",
+        "https://brasmed.com.mx/vitaminas-para-los-ojos-suplemento-para-mejorar-la-vista/"
+      ],
+      "product_id": null,
+      "content_gaps": [
+        "Luteína y zeaxantina: alimentos ricos y dosis diaria",
+        "Suplementos para los ojos: comparativa de ingredientes",
+        "Omega 3 y salud ocular: ¿mejora la sequedad?",
+        "Vitamina A y vista: beneficios, riesgos y dosis",
+        "Mejor suplemento para la vista en México: qué revisar en la etiqueta"
+      ]
+    },
+    {
+      "name": "Diabetes, azúcar y retinopatía (cluster de afinidad sin contenido)",
+      "existing_urls": [],
+      "product_id": "ds-clave-diabetes",
+      "content_gaps": [
+        "Retinopatía diabética: síntomas y prevención",
+        "Control de azúcar y salud de los ojos",
+        "Clave Diabetes opiniones y experiencias",
+        "Diabetes tipo 2 y visión: qué revisar cada año",
+        "Dieta para diabéticos que cuida la vista"
+      ]
+    },
+    {
+      "name": "Estrés, sueño y cansancio (relacionado con fatiga ocular)",
+      "existing_urls": [],
+      "product_id": "np-restilen-mx",
+      "content_gaps": [
+        "Ojos cansados por estrés: causas y soluciones",
+        "Restilen opiniones y experiencias",
+        "Dormir mejor para descansar la vista",
+        "Ansiedad y molestias visuales: qué hacer"
+      ]
+    },
+    {
+      "name": "Salud del cabello y otros nichos del catálogo sin contenido",
+      "existing_urls": [],
+      "product_id": null,
+      "content_gaps": [
+        "Sin contenido propuesto en este blog de salud ocular: el catálogo de cabello, pérdida de peso, café MCT, salud masculina y recetas no encaja con la temática actual"
+      ]
+    }
+  ],
+  "style_notes": "Artículos largos (1600 a 2250 palabras) escritos en español neutro con estructura de encabezados y definiciones. Tono informativo y algo genérico, con frases de introducción repetidas ('En el vasto universo de...', 'En la era digital actual...', 'Explorar el vasto universo...'). Todos empiezan con definiciones largas y listas de subtemas; no hay evidencia visible de imágenes, tablas, CTA ni FAQs en el inventario.",
+  "issues": [
+    "Desajuste de nicho: los 10 productos de afiliado configurados no coinciden con la temática de salud ocular; ninguno de los 8 posts tiene relación clara con el catálogo, por lo que la monetización es prácticamente nula",
+    "Cero enlaces de afiliado en los 8 posts (has_affiliate_link = False en todos)",
+    "Canibalización severa: 5 artículos sobre fatiga ocular y presbicia con títulos casi idénticos ('Ojos cansados', 'Presbicia o vista cansada'); deben consolidarse o diferenciarse por intención",
+    "Fechas de publicación todas el mismo día (2026-09-04) en un rango de menos de 2 horas, lo que sugiere carga masiva sin calendario editorial",
+    "Sin autor, sin fecha de revisión ni firma médica visible en el inventario, lo que afecta E-E-A-T en un tema de salud (YMYL)",
+    "Falta de aviso médico y descargo de responsabilidad visible en los artículos de salud ocular, especialmente en visión borrosa repentina donde se requiere derivar a atención urgente",
+    "Falta de categorías en el inventario; se recomienda crear categorías por tema (salud ocular, vitaminas y suplementos, síntomas de alerta)",
+    "Redacción con frases genéricas y repetitivas al inicio, posible contenido generado con IA sin revisión humana; riesgo de penalización por contenido de baja calidad",
+    "Títulos con mayúsculas inconsistentes y tildes faltantes ('Vision Borrosa', 'Ojos Cansados: Fatiga Ocular') que afectan credibilidad y SEO en español",
+    "Falta de enlazado interno entre artículos relacionados (luteína con vitaminas para los ojos, presbicia con fatiga ocular)",
+    "Ningún artículo tiene meta descripción, imágenes o datos estructurados visibles en el inventario, lo que limita el rendimiento en búsqueda"
+  ],
+  "category_suggestions": [
+    "Salud ocular",
+    "Fatiga visual y pantallas",
+    "Presbicia y vista cansada",
+    "Ojo seco",
+    "Síntomas de alerta visual",
+    "Vitaminas y suplementos para la vista",
+    "Nutrición para los ojos",
+    "Diabetes y salud visual"
+  ],
+  "generated_at": "2026-12-03T11:37:52",
+  "posts": [
+    {
+      "url": "https://brasmed.com.mx/luteina-y-zeaxantina-que-es-la-luteina-y-para-que-sirve/",
+      "title": "Luteína y zeaxantina: ¿qué es la luteína y para qué sirve?"
+    },
+    {
+      "url": "https://brasmed.com.mx/ojos-cansados-sintomas-y-causas-de-la-fatiga-ocular-y-visual/",
+      "title": "Ojos Cansados: Síntomas y Causas de la Fatiga Ocular y Visual"
+    },
+    {
+      "url": "https://brasmed.com.mx/ojos-cansados-fatiga-ocular-sintomas-y-causas/",
+      "title": "Ojos Cansados: Fatiga Ocular, Síntomas y Causas"
+    },
+    {
+      "url": "https://brasmed.com.mx/presbicia-o-vista-cansada-que-es-causas-y-fatiga-ocular/",
+      "title": "Presbicia o vista cansada: qué es, causas y fatiga ocular"
+    },
+    {
+      "url": "https://brasmed.com.mx/ojo-seco-sintomas-y-tratamiento-ojos-secos-al-despertar/",
+      "title": "Ojo seco: síntomas y tratamiento, ojos secos al despertar"
+    },
+    {
+      "url": "https://brasmed.com.mx/vision-borrosa-repentina-causas-y-tratamiento/",
+      "title": "Vision Borrosa Repentina: Causas y Tratamiento"
+    },
+    {
+      "url": "https://brasmed.com.mx/presbicia-o-vista-cansada-que-es-sintomas-y-fatiga-ocular/",
+      "title": "Presbicia o vista cansada: qué es, síntomas y fatiga ocular"
+    },
+    {
+      "url": "https://brasmed.com.mx/vitaminas-para-los-ojos-suplemento-para-mejorar-la-vista/",
+      "title": "Vitaminas para los ojos: ¿Suplemento para mejorar la vista?"
+    }
+  ]
+}
