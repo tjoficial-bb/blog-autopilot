@@ -86,7 +86,7 @@ def inspecionar(blog: Blog, urls: list[str], out: dict) -> None:
     if not svc:
         return
     res = []
-    for u in urls[:40]:
+    for u in urls[:80]:
         try:
             r = svc.urlInspection().index().inspect(body={"inspectionUrl": u, "siteUrl": blog.gsc_property}).execute()
             st = r["inspectionResult"]["indexStatusResult"]
@@ -290,9 +290,10 @@ def run(blog: Blog, inspecionar_urls: bool = True) -> dict:
         out["avisos"].append("Bing ainda nao conectado: crie a chave de API no Bing Webmaster e salve no GitHub como BING_API_KEY.")
     oportunidades(blog, out)
     if gsc_ok and inspecionar_urls:
-        hist = [h["url"] for h in read_json(blog.data_dir / "history.json", []) if h.get("status") == "publish" and h.get("url")]
-        sem = [o["url"] for o in out["oportunidades"] if o["tipo"] == "sem_trafego"]
-        inspecionar(blog, list(dict.fromkeys(hist + sem)), out)
+        # todos os posts publicados (endereco real, nao ?p=), os mais antigos primeiro: sao os que ja deviam estar no Google
+        posts = sorted(out.get("posts") or [], key=lambda p: p.get("data") or "")
+        urls = [p["url"] for p in posts if p.get("url") and "?p=" not in p["url"]]
+        inspecionar(blog, urls, out)
     write_json(blog.data_dir / "seo.json", out)
     return out
 
