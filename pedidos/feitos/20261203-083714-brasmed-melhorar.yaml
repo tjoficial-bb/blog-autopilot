@@ -1,0 +1,12 @@
+artigos:
+- blog: brasmed
+  atualizar: https://brasmed.de/pilates-fur-anfanger-ubungen-und-vorteile/
+resultados:
+- blog: brasmed
+  atualizar: https://brasmed.de/pilates-fur-anfanger-ubungen-und-vorteile/
+  erro: "_pedidos\n    rep = refresh_one(blog, post_url=None if str(alvo).lower()\
+    \ in (\"proximo\", \"auto\") else alvo,\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\
+    \  File \"/home/runner/work/blog-autopilot/blog-autopilot/autopilot/refresh.py\"\
+    , line 74, in refresh_one\n    raise RuntimeError(f\"Post nao encontrado (ou ja\
+    \ atualizado): {post_url}\")\nRuntimeError: Post nao encontrado (ou ja atualizado):\
+    \ https://brasmed.de/pilates-fur-anfanger-ubungen-und-vorteile/\n"
