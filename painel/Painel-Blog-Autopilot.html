@@ -36,6 +36,25 @@ nav button{display:flex;align-items:center;gap:8px}
   nav .grp:first-child{border-top:0;padding-top:0;margin-top:2px}}
 @media(max-width:959px){nav{top:0!important}nav svg{display:none}}
 .blogsel{display:none!important}
+.pvwrap{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap;margin-top:6px}
+.pvlbl{font-size:12px;margin-bottom:4px}
+.pv{position:relative;overflow:hidden;background:#fff;color:#1c1917;border:8px solid #1f2937;border-radius:26px;font:13px/1.45 system-ui,sans-serif}
+.pv.phone{width:230px;height:430px}.pv.desk{min-width:300px;height:300px;border-radius:12px;border-width:6px;border-top-width:22px}
+.pv .art{padding:14px 16px}.pv .art h4{margin:0 0 8px;font:700 16px/1.2 system-ui}.pv.desk .art{max-width:520px;margin:auto}
+.pv .ln{height:8px;background:#e7e5e4;border-radius:4px;margin:7px 0}.pv .ln.s{width:70%}
+.pv .fx{position:absolute;font:600 12px/1.3 system-ui,sans-serif;animation:pvIn .5s ease both}
+@keyframes pvIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.pv .fx .go{background:#e8590c;color:#fff;border-radius:999px;padding:7px 12px;white-space:nowrap;box-shadow:0 3px 0 #b4440a;animation:pvPulse 2.6s ease-in-out 1s 3}
+@keyframes pvPulse{0%,100%{box-shadow:0 3px 0 #b4440a,0 0 0 0 rgba(232,89,12,.45)}50%{box-shadow:0 3px 0 #b4440a,0 0 0 9px rgba(232,89,12,0)}}
+.pv .fx .x{opacity:.55;padding:0 4px}.pv .go{flex:none}
+.pv.phone .bar{font-size:11px;gap:6px;padding:8px}.pv.phone .bar span.t{max-width:48%}.pv.phone .go{padding:6px 10px}
+.pv.phone .pill span.t{max-width:70px}
+.pv .bar{left:0;right:0;bottom:0;display:flex;gap:8px;align-items:center;justify-content:center;background:rgba(28,25,23,.96);color:#fff;padding:9px 10px}
+.pv .bar span.t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:60%}
+.pv .pill{right:10px;bottom:10px;display:flex;gap:7px;align-items:center;background:#fff;border-radius:999px;padding:4px 4px 4px 5px;box-shadow:0 8px 24px rgba(0,0,0,.18);border:1px solid #f1e7df;max-width:calc(100% - 20px)}
+.pv .pill i{width:26px;height:26px;border-radius:50%;background:#fff7ed;border:2px solid #e8590c;flex:none}
+.pv .pill span.t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pv .none{left:0;right:0;bottom:8px;text-align:center;color:#78716c}
 .strip h1{font-size:clamp(24px,3vw,34px)}
 .strip small{opacity:.85}
 nav{display:flex;gap:4px;overflow-x:auto;padding:0 max(3vw,16px);border-bottom:1px solid var(--line);position:sticky;top:68px;background:var(--bg);z-index:5}
@@ -126,7 +145,10 @@ h2{font-size:clamp(24px,3vw,32px);margin:8px 0 6px}
     <option value="barra">Barra fixa no rodapé (celular e computador)</option>
     <option value="flutuante">Botão flutuante no canto com a foto do produto</option>
     <option value="nenhum">Nenhum</option></select>
-  <p class="mut" style="margin:6px 0 0">Aparece depois que a pessoa rola 20% do texto, some quando um quadro de oferta está na tela, pulsa de leve 3 vezes e pode ser fechado. Vale para todos os posts com produto (precisa do plugin 1.6).</p>
+  <p class="mut" style="margin:6px 0 10px">Aparece depois que a pessoa rola 20% do texto, some quando um quadro de oferta está na tela, pulsa de leve 3 vezes e pode ser fechado. Vale para todos os posts com produto.</p>
+  <div class="pvwrap"><div><div class="mut pvlbl">Celular</div><div class="pv phone" id="pvM"></div></div><div style="flex:1"><div class="mut pvlbl">Computador</div><div class="pv desk" id="pvD"></div></div></div>
+  <div class="row" style="margin:12px 0 4px"><button class="b" id="jCtaAll">Aplicar agora em todos os posts deste blog</button><button class="b g" id="jCtaAllBlogs">Aplicar nos 3 blogs</button></div>
+  <p class="mut" style="margin:0 0 6px">Muda na hora em todos os posts (antigos e novos), sem reescrever nada. Leva 1 a 2 minutos.</p>
   <label for="jN">Artigos novos por dia</label><select id="jN"><option>1</option><option>2</option><option>3</option></select>
   <p class="mut" id="jCusto"></p>
   <div class="row" style="margin-top:12px"><button class="b" id="jSave">Salvar ajustes</button></div></div>
@@ -416,7 +438,7 @@ function renderAgenda(){const f=$("aBlog").value,it=agendaItems().filter(x=>!f||
    const c=blogCfg(x.k);const pub=x.tipo==="novo"?(c.pubNovo?'<span class="tag ok">vai direto ao ar</span>':'<span class="tag">rascunho</span>'):(c.pubMel?'<span class="tag ok">aplica direto</span>':'<span class="tag">rascunho</span>');
    return h+`<div class="row" style="padding:6px 0;border-bottom:1px solid var(--line)"><span class="tag ${x.tipo==="novo"?"":"warn"}">${x.tipo==="novo"?"novo":"melhoria"}</span><b>${esc(x.txt)}</b><span class="mut">${esc(BLOGS[x.k].nome)}${x.x?.volume?" · "+num(x.x.volume)+" buscas/mês":""}${x.x?.product_id?" · "+esc(pname(x.k,x.x.product_id)):""}</span>${pub}</div>`}).join("")}
 function renderAjustes(){const k=$("jBlog").value,c=blogCfg(k);
-  $("jCta").value=D.blogs[k]?.preferencias?.cta_estilo||"ambos";$("jPubNovo").checked=c.pubNovo;$("jPubMel").checked=c.pubMel;$("jN").value=String(c.n);
+  $("jCta").value=D.blogs[k]?.preferencias?.cta_estilo||"ambos";ctaPreview();$("jPubNovo").checked=c.pubNovo;$("jPubMel").checked=c.pubMel;$("jN").value=String(c.n);
   $("jDias").innerHTML=DIAS.map((d,i)=>`<label style="font-weight:400;display:flex;gap:6px;align-items:center;margin:0 10px 0 0"><input type="checkbox" data-jd="${i}" style="width:22px;min-height:22px" ${c.weekdays.includes(i)?"checked":""}>${d}</label>`).join("");
   $("jRef").innerHTML=DIAS.map((d,i)=>`<label style="font-weight:400;display:flex;gap:6px;align-items:center;margin:0 10px 0 0"><input type="checkbox" data-jr="${i}" style="width:22px;min-height:22px" ${c.refresh.includes(i)?"checked":""}>${d}</label>`).join("");
   const per=c.weekdays.length*c.n*4.3+c.refresh.length*4.3;$("jCusto").textContent=`≈ ${Math.round(per)} artigos por mês neste blog, uns US$ ${(per*0.08).toFixed(2)} de API do Claude.`;
@@ -477,6 +499,25 @@ $("gSel").innerHTML=opts();$("gSel").value=store.get("bap_blog")||"brasmed";
 $("gSel").addEventListener("change",e=>{store.set("bap_blog",e.target.value);sync(e.target.value)});
 for(const id of["wBlog","qBlog","pBlog","mBlog","nBlog","gBlog","fBlog","jBlog"]){$(id).classList.add("blogsel");document.querySelectorAll(`label[for=${id}]`).forEach(l=>l.classList.add("blogsel"))}
 function renderFila(){const n=D.runs.filter(r=>r.status!=="completed").length;$("fila").textContent=n?`⏳ ${n} na fila`:"✓ fila vazia";$("fila").title=n?"Tarefas rodando ou esperando a vez no GitHub":"Nada rodando agora"}
+
+function ctaPreview(){const e=$("jCta").value,prod=(prods($("jBlog").value)[0]||{}).name||"Produto";
+  const art=`<div class="art"><h4>Tinnitus: Ursachen und was hilft</h4>${'<div class="ln"></div><div class="ln s"></div>'.repeat(9)}</div>`;
+  const bar=`<div class="fx bar"><span class="t">${esc(prod)}: jetzt ansehen</span><span class="go">Mehr erfahren</span><span class="x">×</span></div>`;
+  const pill=`<div class="fx pill"><i></i><span class="t">${esc(prod)}</span><span class="go">Mehr erfahren</span><span class="x">×</span></div>`;
+  const nada=`<div class="fx none">sem botão fixo</div>`;
+  const m=e==="nenhum"?nada:e==="flutuante"?pill:bar, d=e==="nenhum"?nada:e==="barra"?bar:pill;
+  $("pvM").innerHTML=art+m;$("pvD").innerHTML=art+d}
+$("jCta").addEventListener("change",ctaPreview);
+async function aplicarCta(blogs){const estilo=$("jCta").value;
+  for(const k of blogs){const p=`data/${k}/preferencias.json`;const cur=await gh("/contents/"+p+"?ref=main",{soft:true});
+    const prefs={...(D.blogs[k]?.preferencias||{}),cta_estilo:estilo};
+    await gh("/contents/"+p,{method:"PUT",body:JSON.stringify({message:"Botao de compra: "+estilo+" ("+k+")",content:b64(JSON.stringify(prefs,null,2)),branch:"main",...(cur?{sha:cur.sha}:{})})});
+    D.blogs[k].preferencias=prefs}
+  await new Promise(r=>setTimeout(r,1500));
+  await gh("/actions/workflows/diario.yml/dispatches",{method:"POST",body:JSON.stringify({ref:"main",inputs:{acao:"config-site",blog:blogs.length>1?"":blogs[0],keyword:""}})});
+  toast("Aplicando em todos os posts. Em 1 a 2 minutos já aparece no site.")}
+$("jCtaAll").addEventListener("click",run(()=>aplicarCta([$("jBlog").value]),()=>({key:"cta:"+$("jBlog").value+":"+$("jCta").value,label:"Botão de compra '"+$("jCta").selectedOptions[0].text.split(":")[0]+"': "+BLOGS[$("jBlog").value].nome})));
+$("jCtaAllBlogs").addEventListener("click",run(()=>aplicarCta(Object.keys(BLOGS).filter(k=>blogCfg(k).ativo&&k!=="brasmed_fr")),()=>({key:"cta:todos:"+$("jCta").value,label:"Botão de compra nos 3 blogs: "+$("jCta").selectedOptions[0].text.split(":")[0]})));
 function renderAll(){renderBing();renderFila();renderFeito();renderAgenda();renderAjustes();renderGoogle();renderDrafts();renderBlogs();renderCustos();renderSug();renderProdSel();renderQueue();renderProds();renderHist();renderRuns();renderIdeias()}
 function renderBlogs(){
   const maxQ=Math.max(1,...Object.keys(BLOGS).map(k=>queue(k).length));
