@@ -59,3 +59,12 @@ resultados:
   url: https://brasmed.de/?p=765
   palavras: 2657
   nota: 55.0
+- blog: brasmed
+  keyword: vergrößerte prostata
+  produto: np-nuprostate
+  erro: "icar=publicar)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\
+    \  File \"/home/runner/work/blog-autopilot/blog-autopilot/autopilot/pipeline.py\"\
+    , line 259, in run_one\n    raise RuntimeError(f\"'{item['keyword']}' tem a mesma\
+    \ intencao de busca do post {canibal}: \"\nRuntimeError: 'vergrößerte prostata'\
+    \ tem a mesma intencao de busca do post https://brasmed.de/vergroesserte-prostata/:\
+    \ melhore aquele em vez de criar outro (evita canibalizacao no Google)\n"
