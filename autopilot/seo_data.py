@@ -266,6 +266,12 @@ def run(blog: Blog, inspecionar_urls: bool = True) -> dict:
             out["ranking_dataforseo"] = rk
             if gsc_ok:  # junta volume real de busca nas palavras do Search Console
                 vol = {r["keyword"]: r["volume"] for r in rk}
+                faltam = [p["keyword"] for p in out["palavras"] if p["keyword"] not in vol][:300]
+                if faltam:
+                    try:
+                        vol.update(dataforseo.search_volume(faltam, blog.country, blog.language_code))
+                    except Exception as e:  # noqa: BLE001
+                        out["avisos"].append(f"Volume de busca: {str(e)[:120]}")
                 for p in out["palavras"]:
                     p["volume"] = vol.get(p["keyword"])
             else:

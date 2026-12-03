@@ -28,7 +28,7 @@ permissions:
 # que estiver na fila faz TODOS os pedidos pendentes: se o GitHub trocar uma execucao pendente
 # por outra mais nova, nada se perde. Acoes rapidas (status, bing...) rodam fora da fila.
 concurrency:
-  group: ${{ contains(fromJSON('["status","bing","config-site","pedido-rapido","duplicados"]'), inputs.acao) && format('rapido-{0}', github.run_id) || 'autopilot' }}
+  group: ${{ contains(fromJSON('["status","bing","config-site","pedido-rapido","duplicados","seo"]'), inputs.acao) && format('rapido-{0}', github.run_id) || 'autopilot' }}
   cancel-in-progress: false
 
 jobs:
@@ -126,7 +126,7 @@ jobs:
           git commit -m "Artigos $(date -u +%F)" || echo "nada novo"
           for i in 1 2 3 4 5; do git pull --rebase -X theirs && git push && break; sleep 7; done
       - name: Continuar pedidos que sobraram
-        if: ${{ always() && inputs.acao != 'pedido-rapido' && inputs.acao != 'status' && inputs.acao != 'config-site' && inputs.acao != 'bing' && inputs.acao != 'duplicados' }}
+        if: ${{ always() && inputs.acao != 'pedido-rapido' && inputs.acao != 'status' && inputs.acao != 'config-site' && inputs.acao != 'bing' && inputs.acao != 'duplicados' && inputs.acao != 'seo' }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
