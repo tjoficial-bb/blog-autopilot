@@ -172,6 +172,8 @@ h2{font-size:clamp(24px,3vw,32px);margin:8px 0 6px}
   <label>Limite de gasto com a API do Claude (vale para todos os blogs)</label>
   <div class="row"><span>por dia US$</span><input id="oDia" type="number" min="1" step="1" style="max-width:110px"><span>por mês US$</span><input id="oMes" type="number" min="5" step="5" style="max-width:110px"></div>
   <p class="mut" style="margin:6px 0 0">Quando chega no limite, o sistema para e deixa os pedidos na fila para o dia seguinte. Nada se perde.</p>
+  <label for="oMin">Limite de minutos do GitHub por mês</label>
+  <div class="row"><input id="oMin" type="number" min="300" step="100" style="max-width:130px"><span class="mut">Seu plano inclui 3.000. Deixe uma folga (ex.: 2.500) para não pagar excedente.</span></div>
   <div class="row" style="margin-top:12px"><button class="b" id="jSave">Salvar ajustes</button></div></div>
 </section>
 <section id="s-google">
@@ -227,7 +229,7 @@ h2{font-size:clamp(24px,3vw,32px);margin:8px 0 6px}
   <h2 style="margin-top:28px">Ideias encontradas</h2><div id="ideias" class="mut">Nenhuma pesquisa ainda.</div>
 </section>
 <section id="s-atividade">
-  <h2>O que o sistema fez</h2><p class="lead">Últimas execuções na nuvem. Verde deu certo; vermelho falhou (clique para ver o motivo).</p>
+  <div class="row" style="justify-content:space-between"><h2>O que o sistema fez</h2><button class="b g" id="aStatus">Conferir os sites agora (1 minuto do GitHub)</button></div><p class="lead">Últimas execuções na nuvem. Verde deu certo; vermelho falhou (clique para ver o motivo).</p>
   <div class="scroll"><table class="stack"><thead><tr><th>Quando</th><th>Tipo</th><th>Resultado</th><th></th></tr></thead><tbody id="rBody"></tbody></table></div>
 </section>
 <section id="s-config">
@@ -361,7 +363,7 @@ async function loadAll(){
     const files=["queue","history","produtos","wp_setup","buscas_por_produto","rascunhos","seo","status","feito","preferencias","analises","bing"];
     const res=await Promise.all(ks.flatMap(k=>files.map(f=>readJSON(`data/${k}/${f}.json`))));
     ks.forEach((k,i)=>{const o={};files.forEach((f,j)=>o[f]=res[i*files.length+j]);D.blogs[k]=o});
-    await loadCfg();D.custos=await readJSON("data/custos.json")||{};D.orc=await readJSON("data/orcamento.json")||{diario:5,mensal:50};D.alerta=await readJSON("data/alerta.json");D.neuron=await readJSON("data/neuron_usage.json")||{};
+    await loadCfg();D.custos=await readJSON("data/custos.json")||{};D.orc=await readJSON("data/orcamento.json")||{diario:5,mensal:50};D.min=await readJSON("data/minutos.json");D.alerta=await readJSON("data/alerta.json");D.neuron=await readJSON("data/neuron_usage.json")||{};
     await Promise.all([loadRuns(true),loadFeitos()]);
     $("sub").textContent="Dados atualizados às "+new Date().toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"});
     renderAll();
@@ -466,7 +468,7 @@ function renderAgenda(){const f=$("aBlog").value,it=agendaItems().filter(x=>!f||
    const c=blogCfg(x.k);const pub=x.tipo==="novo"?(c.pubNovo?'<span class="tag ok">vai direto ao ar</span>':'<span class="tag">rascunho</span>'):(c.pubMel?'<span class="tag ok">aplica direto</span>':'<span class="tag">rascunho</span>');
    return h+`<div class="row" style="padding:6px 0;border-bottom:1px solid var(--line)"><span class="tag ${x.tipo==="novo"?"":"warn"}">${x.tipo==="novo"?"novo":"melhoria"}</span><b>${esc(x.txt)}</b><span class="mut">${esc(BLOGS[x.k].nome)}${x.x?.volume?" · "+num(x.x.volume)+" buscas/mês":""}${x.x?.product_id?" · "+esc(pname(x.k,x.x.product_id)):""}</span>${pub}</div>`}).join("")}
 function renderAjustes(){const k=$("jBlog").value,c=blogCfg(k);
-  $("jCta").value=D.blogs[k]?.preferencias?.cta_estilo||"ambos";ctaPreview();$("oDia").value=(D.orc||{}).diario??5;$("oMes").value=(D.orc||{}).mensal??50;$("jPubNovo").checked=c.pubNovo;$("jPubMel").checked=c.pubMel;$("jN").value=String(c.n);
+  $("jCta").value=D.blogs[k]?.preferencias?.cta_estilo||"ambos";ctaPreview();$("oDia").value=(D.orc||{}).diario??5;$("oMes").value=(D.orc||{}).mensal??50;$("oMin").value=minLim();$("jPubNovo").checked=c.pubNovo;$("jPubMel").checked=c.pubMel;$("jN").value=String(c.n);
   $("jDias").innerHTML=DIAS.map((d,i)=>`<label style="font-weight:400;display:flex;gap:6px;align-items:center;margin:0 10px 0 0"><input type="checkbox" data-jd="${i}" style="width:22px;min-height:22px" ${c.weekdays.includes(i)?"checked":""}>${d}</label>`).join("");
   $("jRef").innerHTML=DIAS.map((d,i)=>`<label style="font-weight:400;display:flex;gap:6px;align-items:center;margin:0 10px 0 0"><input type="checkbox" data-jr="${i}" style="width:22px;min-height:22px" ${c.refresh.includes(i)?"checked":""}>${d}</label>`).join("");
   const per=c.weekdays.length*c.n*4.3+c.refresh.length*4.3;$("jCusto").textContent=`≈ ${Math.round(per)} artigos por mês neste blog, uns US$ ${(per*0.08).toFixed(2)} de API do Claude.`;
@@ -476,8 +478,9 @@ $("jSave").addEventListener("click",run(async()=>{const k=$("jBlog").value,p=`da
     weekdays:[...document.querySelectorAll("[data-jd]:checked")].map(x=>+x.dataset.jd),refresh_weekdays:[...document.querySelectorAll("[data-jr]:checked")].map(x=>+x.dataset.jr),posts_por_dia:+$("jN").value,cta_estilo:$("jCta").value};
   const mudouCta=(D.blogs[k]?.preferencias?.cta_estilo||"ambos")!==prefs.cta_estilo;
   await putFile(p,JSON.stringify(prefs,null,2),"Ajustes pelo painel: "+k);
-  const orc={diario:Math.max(1,+$("oDia").value||5),mensal:Math.max(5,+$("oMes").value||50)};
-  if(JSON.stringify(orc)!==JSON.stringify({diario:+(D.orc||{}).diario,mensal:+(D.orc||{}).mensal})){await putFile("data/orcamento.json",JSON.stringify(orc,null,2),"Limite de gasto: "+orc.diario+"/dia, "+orc.mensal+"/mes");D.orc=orc}
+  const mm=Math.max(300,+$("oMin").value||2500);
+  const orc={...(D.orc||{}),diario:Math.max(1,+$("oDia").value||5),mensal:Math.max(5,+$("oMes").value||50),minutos_por_mes:{...((D.orc||{}).minutos_por_mes||{}),[month()]:mm}};
+  if(JSON.stringify(orc)!==JSON.stringify(D.orc)){await putFile("data/orcamento.json",JSON.stringify(orc,null,2),"Limite de gasto: "+orc.diario+"/dia, "+orc.mensal+"/mes");D.orc=orc}
   D.blogs[k].preferencias=prefs;renderAjustes();renderAgenda();
   if(mudouCta){await new Promise(r=>setTimeout(r,1500));await acao("config-site",k,"","Ajustes salvos. O botão de compra muda no site em 1 a 2 minutos.")}
   else toast("Ajustes salvos. Valem a partir da próxima execução.")}));
@@ -607,7 +610,7 @@ function renderRelatorio(){const sel=$("rBlog").value;const ks=sel?[sel]:Object.
   const pt=Object.entries(m.por_tarefa||{}).sort((a,b)=>b[1]-a[1]);const mxt=Math.max(.0001,...pt.map(x=>x[1]));
   const pd=Object.entries(m.por_dia||{});const mxd=Math.max(.0001,...pd.map(x=>x[1]));const nw=D.neuron[month()]||0;
   const nomes={pesquisa:"Pesquisa na web",escrita:"Escrita",revisao:"Revisão (nota até 100)","escrita-retry":"Escrita (2ª tentativa)","escrita-premium":"Escrita (modelo caro)",briefing:"Análise própria",canibalizacao:"Checagem de repetição",analise:"Análise de concorrentes",aprendizados:"Aprendizados",outros:"Outros",capas:"Capas"};
-  h+=`<div class="rsec"><h3>Gastos do mês</h3><div class="kpis" style="margin-bottom:12px">${kpi("US$ "+Number(m.usd||0).toFixed(2),"API do Claude")}${kpi(num(m.chamadas),"chamadas à API")}${kpi(num(m.buscas),"buscas na web")}${kpi(num(nArtMes),"artigos e melhorias no mês")}${kpi(nArtMes?"US$ "+((m.usd||0)/nArtMes).toFixed(3):"–","por artigo")}${kpi(`${nw} de ${NEURON_LIMIT}`,"análises NeuronWriter")}${kpi("US$ "+(D.orc?.mensal??50),"limite do mês")}</div>
+  h+=`<div class="rsec"><h3>Gastos do mês</h3><div class="kpis" style="margin-bottom:12px">${kpi("US$ "+Number(m.usd||0).toFixed(2),"API do Claude")}${kpi(num(m.chamadas),"chamadas à API")}${kpi(num(m.buscas),"buscas na web")}${kpi(num(nArtMes),"artigos e melhorias no mês")}${kpi(nArtMes?"US$ "+((m.usd||0)/nArtMes).toFixed(3):"–","por artigo")}${kpi(`${nw} de ${NEURON_LIMIT}`,"análises NeuronWriter")}${kpi("US$ "+(D.orc?.mensal??50),"limite do mês")}${kpi(num(D.min?.usados??0)+" / "+num(minLim()),"minutos do GitHub (estimativa)",(D.min?.usados??0)/minLim()>.85?"bad":"")}</div>
    <div class="cols2"><div class="card funil"><b style="margin-bottom:4px">Por tarefa</b>${pt.map(([t,v])=>`<div class="fr"><span>${esc(nomes[t]||t)}</span><div class="fb"><i style="width:${v/mxt*100}%"></i></div><span>$${v.toFixed(2)}</span></div>`).join("")}</div>
    <div class="card funil"><b style="margin-bottom:4px">Por dia</b>${pd.map(([d,v])=>`<div class="fr"><span>${d.slice(8)}/${d.slice(5,7)}</span><div class="fb"><i style="width:${v/mxd*100}%"></i></div><span>$${v.toFixed(2)}</span></div>`).join("")||'<span class="mut">Sem gastos registrados.</span>'}</div></div></div>`;
   // recomendacoes
@@ -622,6 +625,7 @@ function renderRelatorio(){const sel=$("rBlog").value;const ks=sel?[sel]:Object.
   $("relBody").innerHTML=h;$("rTitulo").textContent="Relatório"+(sel?" · "+BLOGS[sel].nome:" · todos os blogs")}
 $("rBlog").innerHTML='<option value="">Todos os blogs</option>'+opts();$("rBlog").addEventListener("change",renderRelatorio);
 $("rUpd").addEventListener("click",run(()=>acao("seo",$("rBlog").value,"","Buscando dados do Google e do Bing. Em 2 a 5 minutos clique em Atualizar dados."),()=>({key:"seo:"+($("rBlog").value||"todos"),label:"Atualizar dados do Google e Bing"})));
+$("aStatus").addEventListener("click",run(()=>acao("status","","","Conferindo os 3 sites. Em 1 a 2 minutos clique em Atualizar dados."),()=>({key:"status:"+new Date().toISOString().slice(0,13),label:"Conferir os sites"})));
 function renderAll(){renderRelatorio();renderBing();renderFila();renderFeito();renderAgenda();renderAjustes();renderGoogle();renderDrafts();renderBlogs();renderCustos();renderSug();renderProdSel();renderQueue();renderProds();renderHist();renderRuns();renderIdeias()}
 function renderBlogs(){
   const maxQ=Math.max(1,...Object.keys(BLOGS).map(k=>queue(k).length));
@@ -630,6 +634,7 @@ function renderBlogs(){
     <div class="big">${h}</div><div class="mut">artigos feitos pelo sistema</div>
     <div class="bar"><i style="width:${q/maxQ*100}%"></i></div><div class="mut">${D.blogs[k]?.status?.posts_publicados!=null?`${D.blogs[k].status.posts_publicados} posts no ar · `:""}${q} pautas na fila · ${p} produtos · WordPress ${ws?'<span class="tag ok">arrumado</span>':'<span class="tag warn">não arrumado</span>'}</div></div>`}).join("");
 }
+function minLim(){const o=D.orc||{},m=month();return +((o.minutos_por_mes||{})[m]||o.minutos_mes||2500)}
 function renderCustos(){
   const m=D.custos[month()]||{usd:0,chamadas:0,por_tarefa:{}};const used=D.neuron[month()]||0;const left=Math.max(0,NEURON_LIMIT-used);
   const arts=Object.keys(BLOGS).reduce((s,k)=>s+hist(k).filter(h=>(h.created_at||"").startsWith(month())).length,0);
@@ -638,6 +643,7 @@ function renderCustos(){
   const gHoje=(m.por_dia||{})[hojeIso]||0,O=D.orc||{diario:5,mensal:50};
   $("custos").innerHTML=`<div class="card"><h3>Claude (API)</h3><div class="big">US$ ${Number(m.usd||0).toFixed(2)}</div>
    <div class="bar"><i style="width:${Math.min(100,(m.usd||0)/O.mensal*100)}%"></i></div><div class="mut">limite do mês US$ ${O.mensal} · hoje US$ ${gHoje.toFixed(2)} de ${O.diario}${m.buscas?` · ${m.buscas} buscas na web`:""}</div><div class="mut">${num(m.chamadas)} chamadas este mês${arts&&m.usd?` · ~US$ ${(m.usd/arts).toFixed(2)} por artigo`:""}</div><div class="mut" style="margin-top:6px">${tarefas}</div></div>
+  <div class="card"><h3>Minutos do GitHub</h3>${(()=>{const u=D.min?.usados??0,l=minLim();return `<div class="big">${num(u)} <span style="font-size:18px">de ${num(l)}</span></div><div class="bar"><i style="width:${Math.min(100,u/l*100)}%;${u/l>.85?"background:var(--bad)":""}"></i></div><div class="mut">estimativa do mês. Perto do limite, artigos e melhorias param sozinhos.</div>`})()}</div>
   <div class="card"><h3>NeuronWriter</h3><div class="big">${left} <span style="font-size:18px">de ${NEURON_LIMIT}</span></div><div class="bar"><i style="width:${left/NEURON_LIMIT*100}%"></i></div><div class="mut">análises livres este mês. Quando acabam, o sistema usa a análise própria.</div></div>
   <div class="card"><h3>Artigos este mês</h3><div class="big">${arts}</div><div class="mut">todos salvos como rascunho para você aprovar</div></div>`;
 }
@@ -661,6 +667,7 @@ function renderSug(){
     const usados=new Set(h.map(x=>x.product));const sem=p.filter(x=>!usados.has(x.id)&&!q.some(y=>y.product_id===x.id));
     if(sem.length)S.push({t:`${sem.length} produtos do ${b.nome} ainda sem artigo`,d:"Ex.: "+sem.slice(0,3).map(x=>x.name).join(", ")+". Gere pautas para eles.",bt:"Gerar pautas",key:"pp:"+k,f:()=>acao("produto-pautas",k)});
   }
+  if(D.alerta?.tipo==="minutos")alerts.unshift(`<div class="alert"><b>Limite de minutos do GitHub atingido.</b> ${esc(D.alerta.mensagem)}</div>`);
   if(D.alerta?.tipo==="orcamento")alerts.unshift(`<div class="alert" style="border-color:var(--warn)"><b>Limite de gasto atingido.</b> ${esc(D.alerta.mensagem)} Você pode aumentar o limite em Ajustes.</div>`);
   if(D.alerta?.tipo==="sem_credito")alerts.unshift(`<div class="alert"><b>A API do Claude está sem crédito.</b> Nada é escrito até recarregar em <a href="https://console.anthropic.com/settings/billing">console.anthropic.com → Billing</a>. Os pedidos ficam esperando na fila e voltam a rodar sozinhos no próximo dia, ou agora: <button class="b s" id="retomar" data-key="retomar">Já recarreguei, retomar a fila</button></div>`);
   const rodando=D.runs.filter(r=>r.status!=="completed");
@@ -714,19 +721,7 @@ $("nGo").addEventListener("click",run(()=>{const t=$("nTema").value.trim();if(!t
 $("tokSave").addEventListener("click",async()=>{const t=$("tok").value.trim();if(t)store.set("bap_token",t);store.set("bap_repo",$("repo").value.trim()||"tjoficial-bb/blog-autopilot");$("tok").value="";
   try{const r=await gh("");$("tokMsg").textContent="Conectado ao repositório "+r.full_name+".";show("inicio");loadAll()}catch(e){$("tokMsg").textContent="A chave não funcionou ("+e.message+"). Confira se deu acesso ao blog-autopilot com Actions e Contents em Read and write."}});
 $("tokDel").addEventListener("click",()=>{store.del("bap_token");$("tokMsg").textContent="Chave apagada deste navegador."});
-$("reload").addEventListener("click",run(async b=>{
-  const t0=Date.now()-5000;b.textContent="Atualizando...";
-  try{
-    await gh("/actions/workflows/diario.yml/dispatches",{method:"POST",body:JSON.stringify({ref:"main",inputs:{acao:"status",blog:"",keyword:""}})});
-    $("sub").textContent="Conferindo os sites agora (leva 1 a 2 minutos)...";
-    let done=false;
-    for(let i=0;i<40&&!done;i++){await new Promise(r=>setTimeout(r,6000));
-      const r=await gh("/actions/runs?per_page=5");const mine=(r.workflow_runs||[]).find(x=>new Date(x.created_at)>=t0);
-      done=!!mine&&mine.status==="completed";if(mine&&!done)$("sub").textContent="Conferindo os sites agora... "+(i*6)+"s";}
-    await new Promise(r=>setTimeout(r,4000));
-  }finally{b.textContent="Atualizar dados"}
-  await loadAll();toast("Dados atualizados.");
-}));
+$("reload").addEventListener("click",async e=>{const b=e.currentTarget;b.disabled=true;b.textContent="Atualizando...";try{await loadAll();toast("Dados atualizados (sem gastar minutos do GitHub).")}finally{b.disabled=false;b.textContent="Atualizar dados"}});;
 $("repo").value=repo();
 const h=location.hash.slice(1);show(TABS.some(t=>t[0]===h)?h:"inicio");
 loadAll();setInterval(()=>{if(tok()&&!document.hidden)loadRuns()},60000);

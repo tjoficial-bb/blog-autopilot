@@ -220,7 +220,7 @@ def cmd_pedidos(blogs, arquivo: str | None = None) -> None:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description="Blog Autopilot")
-    ap.add_argument("acao", choices=["check", "analisar", "pautas", "escrever", "diario", "pedidos", "atualizar", "nicho", "ofertas", "catalogo", "produto-pautas", "arrumar-wp", "rascunhos", "aprovar", "seo", "indexar", "capas", "config-site", "bing", "duplicados", "confianca", "links-internos"])
+    ap.add_argument("acao", choices=["check", "analisar", "pautas", "escrever", "diario", "pedidos", "atualizar", "nicho", "ofertas", "catalogo", "produto-pautas", "arrumar-wp", "rascunhos", "aprovar", "seo", "indexar", "capas", "config-site", "bing", "duplicados", "confianca", "links-internos", "minutos-registrar", "minutos-ok"])
     ap.add_argument("blog", nargs="?")
     ap.add_argument("--kw", help="palavra-chave especifica (pula a fila)")
     ap.add_argument("--n", type=int, default=30, help="quantas pautas gerar")
@@ -268,6 +268,22 @@ def main() -> None:
                     print(f"[{key}] {st.get('posts_publicados', '?')} posts no ar | plugin helper {st.get('helper_versao') or 'antigo/nao encontrado'}")
             except Exception as e:  # noqa: BLE001
                 print(f"[{key}] ERRO rascunhos: {e}")
+        return
+
+    if args.acao == "minutos-registrar":
+        from autopilot import minutos
+        print("Minutos desta execucao:", minutos.registrar(args.kw or ""), "| no mes:", minutos.usados(), "de", minutos.limite())
+        return
+    if args.acao == "minutos-ok":
+        from autopilot import minutos
+        if not minutos.pode_trabalho_pesado():
+            from autopilot.storage import write_json as _wj
+            _wj(ROOT / "data" / "alerta.json", {"tipo": "minutos", "mensagem":
+                f"Limite de minutos do GitHub do mes atingido ({minutos.usados()} de {minutos.limite()}). "
+                "Artigos e melhorias param ate o mes virar ou ate voce aumentar o limite em Ajustes."})
+            print("LIMITE DE MINUTOS ATINGIDO")
+            sys.exit(1)
+        print("Minutos ok:", minutos.usados(), "de", minutos.limite())
         return
 
     if args.acao in ("confianca", "links-internos"):
