@@ -293,3 +293,69 @@ Inclua volume e dificuldade exatamente como vieram (ou null)."""
         write_json(blog.data_dir / "queue.json", pautas + [q for q in queue if q.get("keyword") not in {x["keyword"] for x in pautas}])
     log(blog.data_dir, f"Buscas por produto: {len(pautas)} pautas ({source})")
     return pautas
+
+
+# ---------------- Nichos vizinhos (expansao do blog) ----------------
+NICHO_SCHEMA = {"type": "object", "properties": {"items": {"type": "array", "items": {"type": "object", "properties": {
+    "keyword": {"type": "string"}, "secondary": {"type": "array", "items": {"type": "string"}},
+    "intent": {"type": "string", "enum": ["informational", "commercial", "transactional", "comparison", "review"]},
+    "article_type": {"type": "string"}, "angle": {"type": "string"}, "why": {"type": "string"},
+    "priority": {"type": "integer"}},
+    "required": ["keyword", "secondary", "intent", "article_type", "angle", "why", "priority"]}}}, "required": ["items"]}
+
+
+def expandir_nicho(blog: Blog, categoria: str, seeds: list[str], n: int = 8, descricao: str = "") -> list[dict[str, Any]]:
+    """Abre um nicho vizinho: pesquisa as buscas reais das sementes e poe n pautas na fila, ja com a categoria nova."""
+    from . import dataforseo
+    vol: list[dict[str, Any]] = []
+    if dataforseo.enabled():
+        try:
+            vol = dataforseo.opportunities(seeds, blog.country, blog.language_code, top=60)
+        except Exception as e:  # noqa: BLE001
+            log(blog.data_dir, f"expandir {categoria}: DataForSEO {e}")
+    queue = read_json(blog.data_dir / "queue.json", [])
+    history = read_json(blog.data_dir / "history.json", [])
+    taken = [q.get("keyword") for q in queue] + [h.get("keyword") for h in history]
+    produtos = [{"id": p.id, "name": p.name, "topics": p.topics[:5]} for p in blog.products]
+    res = llm.structured(
+        f"""Blog {blog.url} (idioma {blog.language_code}, pais {blog.country}) vai abrir a categoria nova "{categoria}".
+{descricao}
+Palavras reais com buscas/mes, dificuldade (0-100) e CPC em US$ (DataForSEO): {vol or 'indisponivel; use as sementes ' + str(seeds)}
+
+Escolha {n} pautas para essa categoria:
+- Comece pelas de dificuldade baixa (<= 25) com bom volume; CPC alto e bonus (AdSense).
+- Misture guias completos ('was ist', 'kosten', 'beantragen', 'tipps'), comparativos e listas.
+- Cada pauta com angulo proprio; nada de variacoes da mesma palavra; nada parecido com: {taken[-150:]}
+- Palavra-chave natural para um nativo de {blog.country}, no idioma do blog.
+- Tema sensivel (saude, seguro, dinheiro): angulo informativo e honesto, nada de promessa.
+- angle e why em portugues.""", NICHO_SCHEMA, model=blog.model, max_tokens=8000, tag="expandir-nicho")
+    info = {v["keyword"].lower(): v for v in vol}
+    itens = []
+    for it in sorted(res["items"], key=lambda x: x["priority"])[:n]:
+        v = info.get(it["keyword"].lower(), {})
+        prod = None
+        for p in produtos:
+            if any(t.lower() in it["keyword"].lower() for t in p["topics"]):
+                prod = p["id"]
+        itens.append({**it, "category": categoria, "product_id": prod, "volume": v.get("volume"),
+                      "difficulty": v.get("difficulty"), "cpc": v.get("cpc"), "origem": "nicho-novo", "added_at": now()})
+    # intercala com a fila atual (1 nova a cada 2 itens) para os nichos andarem juntos
+    nova, i = [], 0
+    for q in queue:
+        nova.append(q)
+        if i < len(itens) and len(nova) % 2 == 0:
+            nova.append(itens[i]); i += 1
+    nova += itens[i:]
+    write_json(blog.data_dir / "queue.json", nova)
+    # categoria nova no WordPress e na lista que o sistema usa para escolher categoria
+    try:
+        from .wordpress import WordPress
+        WordPress(blog).ensure_term("categories", categoria)
+    except Exception as e:  # noqa: BLE001
+        log(blog.data_dir, f"expandir {categoria}: categoria no WP {e}")
+    setup = read_json(blog.data_dir / "wp_setup.json", {})
+    if setup.get("categorias") is not None and not any(c["name"] == categoria for c in setup["categorias"]):
+        setup["categorias"].append({"name": categoria, "slug": "", "description": descricao or categoria})
+        write_json(blog.data_dir / "wp_setup.json", setup)
+    log(blog.data_dir, f"nicho novo '{categoria}': {len(itens)} pautas na fila")
+    return itens

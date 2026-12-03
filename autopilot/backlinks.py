@@ -1,0 +1,257 @@
+"""Backlinks sem risco de punicao do Google.
+
+Comprar links, redes de blogs e spam em comentarios violam as regras do Google e podem derrubar o site inteiro.
+Por isso o sistema faz tudo o que e seguro de forma automatica e deixa so o "enviar" para voce:
+
+1. Monitorar: quem ja linka para o blog (Bing Webmaster, gratis) e quanto isso cresce semana a semana.
+2. Achar oportunidades reais no Google (DataForSEO, centavos): paginas de "links uteis", grupos de autoajuda,
+   blogs que aceitam artigo de convidado, no idioma e no tema do blog.
+3. Abrir cada pagina, ver se ja linka para o blog e achar o e-mail (contato/Impressum).
+4. Escrever o e-mail de contato no idioma certo, sugerindo o artigo do blog que mais combina com a pagina.
+
+Saida: data/<blog>/backlinks.json. O painel guarda o que voce ja enviou em data/<blog>/backlinks_status.json.
+"""
+from __future__ import annotations
+
+import hashlib
+import html as _html
+import re
+from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
+from datetime import date, datetime
+from urllib.parse import urljoin, urlparse
+
+import requests
+
+from . import bing, dataforseo, llm
+from .concorrencia import _gigante
+from .config import Blog
+from .storage import log, read_json, registrar, write_json
+
+UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"}
+
+BUSCAS = {
+    "de": [('"nützliche links"', "recursos"), ('"weiterführende links"', "recursos"), ("selbsthilfegruppe", "autoajuda"),
+           ('"gastbeitrag"', "convidado"), ('"gastartikel"', "convidado")],
+    "en": [('"useful resources"', "recursos"), ('"helpful links"', "recursos"), ("support group", "autoajuda"),
+           ('"write for us"', "convidado"), ('"guest post"', "convidado")],
+    "es": [('"enlaces de interés"', "recursos"), ('"recursos útiles"', "recursos"), ("grupo de apoyo", "autoajuda"),
+           ('"escribe para nosotros"', "convidado"), ('"artículo invitado"', "convidado")],
+    "fr": [('"liens utiles"', "recursos"), ("groupe de soutien", "autoajuda"), ('"article invité"', "convidado")],
+}
+EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
+CONTATO = re.compile(r'href=["\']([^"\']*(?:kontakt|impressum|contact|contacto|about|ueber-uns|uber-uns|aviso-legal)[^"\']*)["\']', re.I)
+RUINS = ("example.", "sentry", "wixpress", "@2x", ".png", ".jpg", "noreply", "no-reply", "datenschutz@", "privacy@")
+
+
+def _dom(u: str) -> str:
+    d = urlparse(u).netloc.lower()
+    return d[4:] if d.startswith("www.") else d
+
+
+# ---------------- 1) monitorar ----------------
+def monitorar(blog: Blog) -> dict:
+    if not bing.enabled():
+        return {"erro": "Bing nao conectado"}
+    site = bing.site_url(blog)
+    lc = bing._get("GetLinkCounts", siteUrl=site, page=0) or {}
+    paginas = sorted([{"url": l.get("Url"), "links": l.get("Count") or 0} for l in (lc.get("Links") or [])],
+                     key=lambda x: -x["links"])
+    links, doms = [], Counter()
+    for p in paginas[:15]:
+        try:
+            det = bing._get("GetUrlLinks", siteUrl=site, link=p["url"], page=0) or {}
+        except Exception as e:  # noqa: BLE001
+            log(blog.data_dir, f"backlinks GetUrlLinks: {e}")
+            continue
+        for d in det.get("Details") or []:
+            de = d.get("Url") or ""
+            if _dom(de) and _dom(de) != _dom(blog.url):
+                links.append({"de": de, "para": p["url"], "ancora": d.get("AnchorText") or ""})
+                doms[_dom(de)] += 1
+    return {"total": sum(p["links"] for p in paginas), "paginas": paginas[:30], "links": links[:200],
+            "dominios": [{"dominio": d, "links": n} for d, n in doms.most_common(50)]}
+
+
+# ---------------- 2) achar oportunidades ----------------
+def _temas(blog: Blog) -> list[str]:
+    temas = []
+    for nc in read_json(blog.data_dir / "nichos.json", []):
+        if nc.get("seeds"):
+            temas.append(nc["seeds"][0])
+    seo = read_json(blog.data_dir / "seo.json", {})
+    kp = sorted((v for v in (seo.get("kw_principal") or {}).values() if v and v.get("kw")), key=lambda v: -(v.get("vol") or 0))
+    for v in kp:
+        if len(temas) >= 9:
+            break
+        if not any(set(v["kw"].split()) & set(t.split()) for t in temas):
+            temas.append(v["kw"])
+    return temas[:9]
+
+
+def _serp(blog: Blog, q: str) -> list[dict]:
+    rows = dataforseo._post("serp/google/organic/live/regular", [{
+        "keyword": q, "location_code": dataforseo.LOCATIONS.get(blog.country.upper(), 2840),
+        "language_code": blog.language_code, "depth": 10}])
+    out = []
+    for it in (rows[0].get("items") or []) if rows else []:
+        if it.get("type") == "organic" and it.get("url"):
+            url = it["url"]
+            if "google." in _dom(url):
+                continue
+            out.append({"url": url, "titulo": it.get("title") or "", "trecho": it.get("description") or ""})
+    return out
+
+
+def _abrir(c: dict, meu: str) -> dict:
+    """Abre a pagina: ja linka para o blog? tem e-mail? onde fica o contato?"""
+    try:
+        r = requests.get(c["url"], headers=UA, timeout=25)
+        h = r.text
+    except requests.RequestException:
+        c["erro"] = "nao abriu"
+        return c
+    low = h.lower()
+    c["ja_linka"] = meu in low
+    c["links_externos"] = len(set(re.findall(r'href=["\']https?://([^/"\']+)', low)))
+    emails = [e for e in EMAIL.findall(_html.unescape(h)) if not any(x in e.lower() for x in RUINS)]
+    contato = None
+    if not emails:
+        m = CONTATO.search(h)
+        if m:
+            contato = urljoin(c["url"], _html.unescape(m.group(1)))
+            try:
+                h2 = requests.get(contato, headers=UA, timeout=20).text
+                emails = [e for e in EMAIL.findall(_html.unescape(h2).replace("[at]", "@").replace("(at)", "@"))
+                          if not any(x in e.lower() for x in RUINS)]
+            except requests.RequestException:
+                pass
+    dom = c["dominio"].split(".")[-2] if "." in c["dominio"] else c["dominio"]
+    emails.sort(key=lambda e: (dom not in e.lower(), len(e)))  # prefere e-mail do proprio dominio
+    c["email"] = emails[0] if emails else None
+    c["contato"] = contato
+    return c
+
+
+EMAIL_SCHEMA = {"type": "object", "properties": {"emails": {"type": "array", "items": {"type": "object", "properties": {
+    "i": {"type": "integer"}, "serve": {"type": "boolean"}, "artigo": {"type": "integer"},
+    "assunto": {"type": "string"}, "corpo": {"type": "string"}, "motivo": {"type": "string"}},
+    "required": ["i", "serve", "artigo", "assunto", "corpo", "motivo"]}}}, "required": ["emails"]}
+
+
+def _escrever(blog: Blog, cands: list[dict], posts: list[dict]) -> None:
+    lista_posts = "\n".join(f"{j}. {p['titulo']}" for j, p in enumerate(posts))
+    nome = urlparse(blog.url).netloc.replace("www.", "")
+    for k in range(0, len(cands), 8):
+        lote = cands[k:k + 8]
+        desc = "\n\n".join(f"[{i}] {c['tipo']} | {c['url']}\nTitulo: {c['titulo']}\nTrecho: {c['trecho'][:300]}"
+                           for i, c in enumerate(lote))
+        try:
+            r = llm.structured(
+                f"""Voce cuida da divulgacao do blog de saude {blog.url} (idioma {blog.language_code}).
+Artigos do blog:
+{lista_posts}
+
+Paginas encontradas no Google que podem linkar para o blog:
+{desc}
+
+Para cada pagina:
+- serve: true so se for um site real e relevante (associacao, grupo de autoajuda, blog do tema, pagina de links uteis,
+  blog que aceita artigo de convidado). false para lojas, concorrentes diretos, sites governamentais, foruns, spam.
+- artigo: numero do artigo do blog que mais ajuda os leitores DESSA pagina.
+- assunto e corpo: e-mail curto (max 120 palavras) no idioma {blog.language_code}, educado, pessoal, citando a pagina deles,
+  explicando em 1 frase por que o artigo ajuda os leitores deles, sem bajulacao, sem prometer nada em troca, sem pressa.
+  Para 'convidado': ofereca escrever um artigo inedito sobre um tema do blog deles. Assine como "Redaktion {nome}" (ou
+  equivalente no idioma: "Editorial {nome}", "Equipo editorial {nome}"). Nunca use nome de pessoa.
+- motivo: em portugues, 1 frase.""", EMAIL_SCHEMA, max_tokens=8000, tag="backlinks-email")
+        except Exception as e:  # noqa: BLE001
+            log(blog.data_dir, f"backlinks e-mails: {e}")
+            continue
+        for e in r.get("emails", []):
+            if 0 <= e["i"] < len(lote):
+                c = lote[e["i"]]
+                c["serve"] = e["serve"]
+                if e["serve"] and 0 <= e["artigo"] < len(posts):
+                    c.update({"artigo": posts[e["artigo"]]["url"], "artigo_titulo": posts[e["artigo"]]["titulo"],
+                              "assunto": e["assunto"], "corpo": e["corpo"].replace("{url}", posts[e["artigo"]]["url"]),
+                              "motivo": e["motivo"]})
+                    if posts[e["artigo"]]["url"] not in c["corpo"]:
+                        c["corpo"] = c["corpo"].rstrip() + "\n\n" + posts[e["artigo"]]["url"]
+
+
+def oportunidades(blog: Blog, antigas: dict[str, dict], status: dict[str, str], max_novas: int = 25) -> list[dict]:
+    meu = _dom(blog.url)
+    bloqueados = {o["dominio"] for o in antigas.values()}  # cada site so uma vez
+    conc = read_json(blog.data_dir / "concorrencia.json", {})
+    bloqueados |= {c["dominio"] for c in conc.get("concorrentes") or []}
+    cands: dict[str, dict] = {}
+    for tema in _temas(blog):
+        for q, tipo in BUSCAS.get(blog.language_code, BUSCAS["en"]):
+            try:
+                for it in _serp(blog, f"{tema} {q}"):
+                    d = _dom(it["url"])
+                    if d == meu or d in bloqueados or d in cands or _gigante(d) or d.endswith((".gov", ".edu")):
+                        continue
+                    cands[d] = {**it, "dominio": d, "tipo": tipo, "tema": tema}
+            except Exception as e:  # noqa: BLE001
+                log(blog.data_dir, f"backlinks serp '{tema} {q}': {e}")
+    lista = list(cands.values())[:80]
+    with ThreadPoolExecutor(10) as ex:
+        lista = list(ex.map(lambda c: _abrir(c, meu), lista))
+    lista = [c for c in lista if not c.get("erro") and not c.get("ja_linka")]
+    lista.sort(key=lambda c: (not c.get("email"), c["tipo"] != "recursos"))
+    lista = lista[:max_novas + 10]
+    seo = read_json(blog.data_dir / "seo.json", {})
+    posts = [{"url": p["url"], "titulo": _html.unescape(p.get("titulo") or "")} for p in seo.get("posts") or []][:120]
+    if posts and lista:
+        _escrever(blog, lista, posts)
+    novas = []
+    for c in lista:
+        if not c.get("serve") or not c.get("corpo"):
+            continue
+        c["id"] = hashlib.md5(c["url"].encode()).hexdigest()[:10]
+        c["achado_em"] = date.today().isoformat()
+        novas.append(c)
+    return novas[:max_novas]
+
+
+def run(blog: Blog) -> dict:
+    anterior = read_json(blog.data_dir / "backlinks.json", {})
+    status = read_json(blog.data_dir / "backlinks_status.json", {})
+    out: dict = {"atualizado": datetime.now().isoformat(timespec="seconds")}
+    try:
+        out["monitor"] = monitorar(blog)
+    except Exception as e:  # noqa: BLE001
+        out["monitor"] = {"erro": str(e)[:200]}
+    hist = anterior.get("historico") or []
+    m = out["monitor"]
+    if "total" in m:
+        hist = [h for h in hist if h["data"] != date.today().isoformat()] + [
+            {"data": date.today().isoformat(), "links": m["total"], "dominios": len(m["dominios"])}]
+    out["historico"] = hist[-52:]
+    antigas = {o["id"]: o for o in anterior.get("oportunidades") or []}
+    # quem recebeu e-mail e agora aparece linkando = conseguiu
+    linkando = {d["dominio"] for d in m.get("dominios") or []}
+    for o in antigas.values():
+        if o["dominio"] in linkando and status.get(o["id"]) in ("enviado", None):
+            status[o["id"]] = "conseguiu"
+    novas = []
+    if dataforseo.enabled():
+        ativas = [o for o in antigas.values() if status.get(o["id"]) not in ("descartado", "conseguiu")]
+        if len([o for o in ativas if status.get(o["id"]) is None]) < 10:  # so busca mais quando a lista esta acabando
+            try:
+                novas = oportunidades(blog, antigas, status)
+            except Exception as e:  # noqa: BLE001
+                log(blog.data_dir, f"backlinks oportunidades: {e}")
+    todas = list(antigas.values()) + novas
+    for o in todas:
+        o["status"] = status.get(o["id"], o.get("status") or "novo")
+    out["oportunidades"] = sorted(todas, key=lambda o: (["novo", "enviado", "conseguiu", "descartado"].index(o["status"])
+                                                        if o["status"] in ("novo", "enviado", "conseguiu", "descartado") else 9,
+                                                        not o.get("email")))[:150]
+    write_json(blog.data_dir / "backlinks.json", out)
+    write_json(blog.data_dir / "backlinks_status.json", status)
+    if novas:
+        registrar(blog.data_dir, "backlinks", f"{len(novas)} sites novos que podem linkar para o blog (e-mail pronto)",
+                  blog.url, [f"{o['dominio']} ({o['tipo']}) -> {o.get('artigo_titulo')}" for o in novas[:15]])
+    return out

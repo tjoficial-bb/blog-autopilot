@@ -222,7 +222,7 @@ def cmd_pedidos(blogs, arquivo: str | None = None) -> None:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description="Blog Autopilot")
-    ap.add_argument("acao", choices=["check", "analisar", "pautas", "escrever", "diario", "pedidos", "atualizar", "nicho", "ofertas", "catalogo", "produto-pautas", "arrumar-wp", "rascunhos", "aprovar", "seo", "indexar", "capas", "config-site", "bing", "duplicados", "confianca", "links-internos", "minutos-registrar", "minutos-ok", "idioma", "concorrencia", "links", "trocar-link", "volumes"])
+    ap.add_argument("acao", choices=["check", "analisar", "pautas", "escrever", "diario", "pedidos", "atualizar", "nicho", "ofertas", "catalogo", "produto-pautas", "arrumar-wp", "rascunhos", "aprovar", "seo", "indexar", "capas", "config-site", "bing", "duplicados", "confianca", "links-internos", "minutos-registrar", "minutos-ok", "idioma", "concorrencia", "links", "trocar-link", "volumes", "expandir", "backlinks"])
     ap.add_argument("blog", nargs="?")
     ap.add_argument("--kw", help="palavra-chave especifica (pula a fila)")
     ap.add_argument("--n", type=int, default=30, help="quantas pautas gerar")
@@ -270,6 +270,47 @@ def main() -> None:
                     print(f"[{key}] {st.get('posts_publicados', '?')} posts no ar | plugin helper {st.get('helper_versao') or 'antigo/nao encontrado'}")
             except Exception as e:  # noqa: BLE001
                 print(f"[{key}] ERRO rascunhos: {e}")
+        return
+
+    if args.acao == "backlinks":
+        from autopilot import backlinks
+        for key, b in blogs.items():
+            if (args.blog and key != args.blog) or not os.getenv(b.get("wp_password_env") or "", ""):
+                continue
+            try:
+                o = backlinks.run(b)
+                m = o.get("monitor") or {}
+                print(f"[{key}] BACKLINKS: {m.get('total', m.get('erro'))} links de {len(m.get('dominios') or [])} sites (Bing)")
+                novas = [x for x in o["oportunidades"] if x["status"] == "novo"]
+                print(f"[{key}] {len(novas)} oportunidades com e-mail pronto:",
+                      *[f"{x['dominio']} | {x['tipo']} | {x.get('email') or 'sem e-mail (formulario)'} | -> {x.get('artigo_titulo')}" for x in novas[:15]], sep="\n  - ")
+            except Exception:  # noqa: BLE001
+                print(f"[{key}] ERRO backlinks: {traceback.format_exc()[-600:]}")
+        return
+
+    if args.acao == "expandir":
+        # abre os nichos vizinhos de data/<blog>/nichos.json: pesquisa, categoria nova e pautas na fila
+        from autopilot.keywords import expandir_nicho
+        from autopilot.storage import read_json as _rj, write_json as _wj, registrar as _reg
+        for key, b in blogs.items():
+            if (args.blog and key != args.blog) or not os.getenv(b.get("wp_password_env") or "", ""):
+                continue
+            arq = b.data_dir / "nichos.json"
+            nichos = _rj(arq, [])
+            feitos_n = []
+            for nc in nichos:
+                if nc.get("feito"):
+                    continue
+                try:
+                    its = expandir_nicho(b, nc["categoria"], nc["seeds"], int(nc.get("n", 8)), nc.get("descricao", ""))
+                    nc["feito"], nc["pautas"] = True, [i["keyword"] for i in its]
+                    feitos_n.append(f"{nc['categoria']}: " + ", ".join(nc["pautas"]))
+                    print(f"[{key}] NICHO {nc['categoria']}:", *[f"{i['keyword']} | {i.get('volume')} buscas | dif {i.get('difficulty')} | cpc {i.get('cpc')}" for i in its], sep="\n  - ")
+                except Exception as e:  # noqa: BLE001
+                    print(f"[{key}] ERRO nicho {nc['categoria']}: {e}")
+                _wj(arq, nichos)
+            if feitos_n:
+                _reg(b.data_dir, "nichos novos", f"{len(feitos_n)} categorias novas com pautas na fila", b.url, feitos_n)
         return
 
     if args.acao == "volumes":
