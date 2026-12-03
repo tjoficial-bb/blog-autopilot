@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Painel Blog Autopilot</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sala de controle calma e objetiva, para um leigo decidir em segundos
+   IDEA: ficha técnica de redação: cada blog é uma linha de produção com fila, saída e custo
+   PICTURE: os cartões de blog com barras de fila e as sugestões com botão de ação
+   COLOUR and TYPE: faixa cobalto, branco, preto, zonas azul-claras; Space Grotesk + Inter
+   LAYOUT: faixa de título, abas, grade de painéis alinhados */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0d12,#eef0f6);--mut:light-dark(#5b6272,#9aa3b8);--zone:light-dark(#eef2ff,#141a2e);--line:light-dark(#d9def0,#26304d);--co:#1240e0;--ok:light-dark(#0b7a3b,#4fd08a);--bad:light-dark(#c0262d,#ff7b80);--warn:light-dark(#a35b00,#ffb35c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.1;margin:0}
+.strip{background:var(--co);color:#fff;padding:18px max(5vw,16px);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.strip h1{font-size:clamp(24px,3vw,34px)}
+.strip small{opacity:.85}
+nav{display:flex;gap:4px;overflow-x:auto;padding:0 max(5vw,16px);border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+nav button{flex:none;background:none;border:0;border-bottom:3px solid transparent;color:var(--mut);font:600 15px Inter;padding:14px 12px;min-height:48px;cursor:pointer}
+nav button.on{color:var(--ink);border-color:var(--co)}
+main{padding:24px max(5vw,16px) 60px;max-width:1240px;margin:auto}
+section{display:none}section.on{display:block}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr))}
+.card{background:var(--zone);border:1px solid var(--line);border-radius:10px;padding:16px}
+.card h3{font-size:19px}
+.big{font:700 clamp(28px,4vw,40px)/1 "Space Grotesk",Inter,system-ui,sans-serif;margin:6px 0}
+.mut{color:var(--mut);font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:var(--co)}
+button.b,a.b{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--co);background:var(--co);color:#fff;font:600 15px Inter;cursor:pointer;text-decoration:none}
+button.g{background:transparent;color:var(--ink);border-color:var(--line)}
+button.s{min-height:36px;padding:0 10px;font-size:14px}
+button:disabled{opacity:.5;cursor:wait}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #7aa0ff;outline-offset:2px}
+input,select,textarea{font:16px Inter;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-height:44px;width:100%}
+label{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
+.form{max-width:640px}
+.sug{display:grid;gap:10px}
+.sug .card{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center}
+@media(max-width:600px){.sug .card{grid-template-columns:1fr}}
+.tag{display:inline-block;font-size:13px;padding:2px 8px;border-radius:99px;background:var(--line)}
+.tag.ok{color:var(--ok)}.tag.bad{color:var(--bad)}.tag.warn{color:var(--warn)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n,th.n{text-align:right;white-space:nowrap}
+h2{font-size:clamp(24px,3vw,32px);margin:8px 0 6px}
+.lead{color:var(--mut);margin:0 0 18px;max-width:70ch}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:10px;max-width:92vw;display:none;z-index:9}
+.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
+.alert{border-left:4px solid var(--bad);background:var(--zone);padding:12px 14px;border-radius:6px;margin-bottom:14px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){.card{transition:transform .15s}.sug .card:hover{transform:translateY(-2px)}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="strip"><div><h1>Painel Blog Autopilot</h1><small id="sub">Escolha o que fazer; o sistema trabalha na nuvem e salva tudo como rascunho.</small></div>
+<div class="row"><button class="b g s" style="color:#fff;border-color:#fff8" id="reload">Atualizar dados</button></div></div>
+<nav id="tabs"></nav>
+<main>
+<section id="s-inicio">
+  <div id="alerts"></div>
+  <h2>Sugestões para hoje</h2><p class="lead">O painel olha a fila, os produtos, as notas e os créditos e sugere o próximo passo. Um clique dispara o trabalho.</p>
+  <div class="sug" id="sug"></div>
+  <h2 style="margin-top:28px">Seus blogs</h2><div class="grid" id="blogs"></div>
+  <h2 style="margin-top:28px">Créditos e custos do mês</h2><div class="grid" id="custos"></div>
+</section>
+<section id="s-escrever">
+  <h2>Escrever um artigo</h2><p class="lead">Escolha o blog, a palavra-chave e (se quiser) o produto. Em uns 10 a 15 minutos o rascunho aparece no WordPress.</p>
+  <div class="form">
+    <label for="wBlog">Blog</label><select id="wBlog"></select>
+    <label for="wKw">Palavra-chave (no idioma do blog)</label><input id="wKw" placeholder="ex.: cholesterin senken">
+    <label for="wProd">Produto para os CTAs</label><select id="wProd"></select>
+    <div class="row" style="margin-top:16px"><button class="b" id="wGo">Escrever agora</button><button class="b g" id="wNext">Escrever o próximo da fila</button></div>
+  </div>
+</section>
+<section id="s-fila">
+  <h2>Fila de pautas</h2><p class="lead">Ordem em que os artigos serão escritos (1 por dia). Suba, desça ou remova e clique em Salvar fila.</p>
+  <div class="row"><select id="qBlog" style="max-width:260px"></select><button class="b" id="qSave">Salvar fila</button><button class="b g" id="qGen">Gerar pautas a partir dos produtos</button></div>
+  <div class="scroll" style="margin-top:14px"><table class="stack"><thead><tr><th>#</th><th>Palavra-chave</th><th class="n">Buscas/mês</th><th class="n">Dificuldade</th><th>Produto</th><th>Ações</th></tr></thead><tbody id="qBody"></tbody></table></div>
+</section>
+<section id="s-produtos">
+  <h2>Produtos de afiliado</h2><p class="lead">Produtos ligados a cada blog e quantos artigos já usam cada um.</p>
+  <div class="row"><select id="pBlog" style="max-width:260px"></select></div>
+  <div class="scroll" style="margin-top:14px"><table class="stack"><thead><tr><th>Produto</th><th>Rede</th><th class="n">Artigos</th><th>Link</th><th></th></tr></thead><tbody id="pBody"></tbody></table></div>
+</section>
+<section id="s-melhorar">
+  <h2>Melhorar posts e arrumar o site</h2><p class="lead">O sistema reescreve posts antigos com mais conteúdo, CTAs e visual novo, e salva a versão nova como rascunho para você aprovar.</p>
+  <div class="form">
+    <label for="mBlog">Blog</label><select id="mBlog"></select>
+    <label for="mN">Quantos posts melhorar (os que mais precisam primeiro)</label><select id="mN"><option>1</option><option selected>3</option><option>5</option><option>8</option></select>
+    <div class="row" style="margin-top:12px"><button class="b" id="mGo">Melhorar posts</button></div>
+    <label for="mUrl">Ou um post específico (cole o endereço)</label><input id="mUrl" placeholder="https://...">
+    <div class="row" style="margin-top:12px"><button class="b g" id="mUrlGo">Melhorar este post</button><button class="b g" id="mWp">Arrumar WordPress (categorias, comentários, pings)</button></div>
+  </div>
+  <h2 style="margin-top:28px">Artigos já feitos</h2>
+  <div class="scroll"><table class="stack"><thead><tr><th>Artigo</th><th class="n">Nota</th><th class="n">Palavras</th><th>Data</th><th></th></tr></thead><tbody id="hBody"></tbody></table></div>
+</section>
+<section id="s-pesquisa">
+  <h2>Pesquisar um nicho</h2><p class="lead">Digite um tema amplo. O sistema busca no Google e no DataForSEO as pesquisas reais e devolve ideias de artigos com volume e dificuldade.</p>
+  <div class="form"><label for="nBlog">Blog</label><select id="nBlog"></select><label for="nTema">Tema</label><input id="nTema" placeholder="ex.: diabetes, prostata, ansiedade">
+  <div class="row" style="margin-top:12px"><button class="b" id="nGo">Pesquisar</button></div></div>
+  <h2 style="margin-top:28px">Ideias encontradas</h2><div id="ideias" class="mut">Nenhuma pesquisa ainda.</div>
+</section>
+<section id="s-atividade">
+  <h2>O que o sistema fez</h2><p class="lead">Últimas execuções na nuvem. Verde deu certo; vermelho falhou (clique para ver o motivo).</p>
+  <div class="scroll"><table class="stack"><thead><tr><th>Quando</th><th>Tipo</th><th>Resultado</th><th></th></tr></thead><tbody id="rBody"></tbody></table></div>
+</section>
+<section id="s-config">
+  <h2>Conectar ao GitHub</h2><p class="lead">Cole aqui a chave que começa com <code>github_pat_</code>. Ela fica guardada só neste navegador, neste computador.</p>
+  <div class="form"><label for="tok">Chave do GitHub</label><input id="tok" type="password" autocomplete="off" placeholder="github_pat_...">
+  <label for="repo">Repositório</label><input id="repo" value="tjoficial-bb/blog-autopilot">
+  <div class="row" style="margin-top:12px"><button class="b" id="tokSave">Salvar e conectar</button><button class="b g" id="tokDel">Esquecer a chave</button></div>
+  <p class="mut" id="tokMsg"></p></div>
+</section>
+</main>
+<div id="toast" role="status"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/js-yaml/4.1.0/js-yaml.min.js"></script>
+<script>
+{
+const BLOGS={brasmed:{nome:"brasmed.de",pais:"Alemanha"},brasmed_fr:{nome:"brasmed.fr",pais:"França"},brasmed_mx:{nome:"brasmed.com.mx",pais:"México"},mywebsite_en:{nome:"mywebsiteofficial.com",pais:"EUA"}};
+const TABS=[["inicio","Início"],["escrever","Escrever"],["fila","Fila de pautas"],["produtos","Produtos"],["melhorar","Melhorar posts"],["pesquisa","Pesquisar nicho"],["atividade","Atividade"],["config","Conexão"]];
+const NEURON_LIMIT=75;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const num=n=>n==null||n===""?"–":Number(n).toLocaleString("pt-BR");
+const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
+let D={blogs:{},runs:[],custos:{},neuron:{},feitos:[]};
+const tok=()=>store.get("bap_token")||"";const repo=()=>store.get("bap_repo")||"tjoficial-bb/blog-autopilot";
+function toast(m,ms=4500){const t=$("toast");t.textContent=m;t.style.display="block";clearTimeout(t._h);t._h=setTimeout(()=>t.style.display="none",ms)}
+async function gh(path,opt={}){
+  const r=await fetch("https://api.github.com/repos/"+repo()+path,{...opt,headers:{Authorization:"Bearer "+tok(),Accept:opt.raw?"application/vnd.github.raw+json":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28",...(opt.body?{"Content-Type":"application/json"}:{})}});
+  if(r.status===404&&opt.soft)return null;
+  if(!r.ok){let m="";try{m=(await r.json()).message}catch(e){}throw new Error(r.status+" "+m)}
+  if(r.status===204)return true;
+  return opt.raw?r.text():r.json();
+}
+const readJSON=async p=>{const t=await gh("/contents/"+p+"?ref=main",{raw:true,soft:true});if(t==null)return null;try{return JSON.parse(t)}catch(e){return null}};
+const b64=s=>btoa(unescape(encodeURIComponent(s)));
+const stamp=()=>{const d=new Date(),p=n=>String(n).padStart(2,"0");return `${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}`};
+async function pedido(nome,itens,msg){
+  const y="artigos:\n"+itens.map(it=>Object.entries(it).map(([k,v],i)=>(i?"  ":"- ")+k+": "+JSON.stringify(String(v))).join("\n")).join("\n")+"\n";
+  await gh(`/contents/pedidos/${stamp()}-${nome}.yaml`,{method:"PUT",body:JSON.stringify({message:"Pedido pelo painel: "+nome,content:b64(y),branch:"main"})});
+  toast(msg||"Pedido enviado. O sistema começa em 1 a 2 minutos; acompanhe em Atividade.");setTimeout(loadRuns,8000);
+}
+async function acao(acao,blog="",keyword="",msg){
+  await gh("/actions/workflows/diario.yml/dispatches",{method:"POST",body:JSON.stringify({ref:"main",inputs:{acao,blog,keyword}})});
+  toast(msg||"Comando enviado. Acompanhe em Atividade.");setTimeout(loadRuns,8000);
+}
+const run=fn=>async e=>{const b=e.currentTarget;if(!tok()){show("config");toast("Primeiro cole a chave do GitHub.");return}b.disabled=true;try{await fn(b)}catch(err){toast("Não deu certo: "+err.message,8000)}finally{b.disabled=false}};
+function show(id){for(const[k]of TABS){$("s-"+k).classList.toggle("on",k===id);document.querySelector(`nav [data-t=${k}]`).classList.toggle("on",k===id)}location.hash=id;}
+$("tabs").innerHTML=TABS.map(([k,v])=>`<button data-t="${k}">${v}</button>`).join("");
+$("tabs").addEventListener("click",e=>{const t=e.target.dataset.t;if(t)show(t)});
+const opts=()=>Object.entries(BLOGS).map(([k,b])=>`<option value="${k}">${b.nome} (${b.pais})</option>`).join("");
+for(const id of["wBlog","qBlog","pBlog","mBlog","nBlog"]){$(id).innerHTML=opts();$(id).value=store.get("bap_blog")||"brasmed";$(id).addEventListener("change",e=>{store.set("bap_blog",e.target.value);sync(e.target.value)})}
+function sync(v){for(const id of["wBlog","qBlog","pBlog","mBlog","nBlog"])$(id).value=v;renderProdSel();renderQueue();renderProds();renderHist()}
+
+async function loadAll(){
+  if(!tok()){show("config");$("tokMsg").textContent="Cole a chave para começar.";return}
+  $("sub").textContent="Carregando dados do GitHub...";
+  try{
+    const ks=Object.keys(BLOGS);
+    const files=["queue","history","produtos","wp_setup","buscas_por_produto"];
+    const res=await Promise.all(ks.flatMap(k=>files.map(f=>readJSON(`data/${k}/${f}.json`))));
+    ks.forEach((k,i)=>{const o={};files.forEach((f,j)=>o[f]=res[i*files.length+j]);D.blogs[k]=o});
+    D.custos=await readJSON("data/custos.json")||{};D.neuron=await readJSON("data/neuron_usage.json")||{};
+    await Promise.all([loadRuns(true),loadFeitos()]);
+    $("sub").textContent="Dados atualizados às "+new Date().toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"});
+    renderAll();
+  }catch(err){$("sub").textContent="Erro ao ler o GitHub: "+err.message;if(/401|403/.test(err.message))show("config")}
+}
+async function loadRuns(silent){
+  try{const r=await gh("/actions/runs?per_page=15");D.runs=r.workflow_runs||[];renderRuns();if(!silent)renderSug()}catch(e){}
+}
+async function loadFeitos(){
+  const l=await gh("/contents/pedidos/feitos?ref=main",{soft:true})||[];
+  const nichos=l.filter(f=>/nicho/.test(f.name)).sort((a,b)=>b.name.localeCompare(a.name)).slice(0,3);
+  D.feitos=[];for(const f of nichos){try{const t=await gh("/contents/"+f.path+"?ref=main",{raw:true});D.feitos.push({name:f.name,y:window.jsyaml?jsyaml.load(t):null})}catch(e){}}
+}
+const month=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")};
+const queue=k=>D.blogs[k]?.queue||[];const hist=k=>D.blogs[k]?.history||[];const prods=k=>D.blogs[k]?.produtos||[];
+const pname=(k,id)=>(prods(k).find(p=>p.id===id)||{}).name||id||"–";
+const lastRun=()=>D.runs[0];
+
+function renderAll(){renderBlogs();renderCustos();renderSug();renderProdSel();renderQueue();renderProds();renderHist();renderRuns();renderIdeias()}
+function renderBlogs(){
+  const maxQ=Math.max(1,...Object.keys(BLOGS).map(k=>queue(k).length));
+  $("blogs").innerHTML=Object.entries(BLOGS).map(([k,b])=>{const q=queue(k).length,h=hist(k).length,p=prods(k).length,ws=D.blogs[k]?.wp_setup;
+    return `<div class="card"><h3>${b.nome}</h3><div class="mut">${b.pais}${k==="brasmed_fr"?" · aguardando senha do WordPress":""}</div>
+    <div class="big">${h}</div><div class="mut">artigos feitos pelo sistema</div>
+    <div class="bar"><i style="width:${q/maxQ*100}%"></i></div><div class="mut">${q} pautas na fila · ${p} produtos · WordPress ${ws?'<span class="tag ok">arrumado</span>':'<span class="tag warn">não arrumado</span>'}</div></div>`}).join("");
+}
+function renderCustos(){
+  const m=D.custos[month()]||{usd:0,chamadas:0,por_tarefa:{}};const used=D.neuron[month()]||0;const left=Math.max(0,NEURON_LIMIT-used);
+  const arts=Object.keys(BLOGS).reduce((s,k)=>s+hist(k).filter(h=>(h.created_at||"").startsWith(month())).length,0);
+  const tarefas=Object.entries(m.por_tarefa||{}).sort((a,b)=>b[1]-a[1]).map(([t,v])=>`${esc(t)} US$ ${v.toFixed(2)}`).join(" · ")||"nenhum gasto registrado ainda";
+  $("custos").innerHTML=`<div class="card"><h3>Claude (API)</h3><div class="big">US$ ${Number(m.usd||0).toFixed(2)}</div><div class="mut">${num(m.chamadas)} chamadas este mês${arts&&m.usd?` · ~US$ ${(m.usd/arts).toFixed(2)} por artigo`:""}</div><div class="mut" style="margin-top:6px">${tarefas}</div></div>
+  <div class="card"><h3>NeuronWriter</h3><div class="big">${left} <span style="font-size:18px">de ${NEURON_LIMIT}</span></div><div class="bar"><i style="width:${left/NEURON_LIMIT*100}%"></i></div><div class="mut">análises livres este mês. Quando acabam, o sistema usa a análise própria.</div></div>
+  <div class="card"><h3>Artigos este mês</h3><div class="big">${arts}</div><div class="mut">todos salvos como rascunho para você aprovar</div></div>`;
+}
+function renderSug(){
+  const S=[],alerts=[];const lr=lastRun();
+  if(lr&&lr.conclusion==="failure")alerts.push(`<div class="alert"><b>A última execução falhou</b> (${new Date(lr.created_at).toLocaleString("pt-BR")}). <a href="${esc(lr.html_url)}">Ver o motivo</a>. Se for falta de crédito, recarregue em console.anthropic.com → Billing.</div>`);
+  const left=NEURON_LIMIT-(D.neuron[month()]||0);
+  if(left<=10)alerts.push(`<div class="alert" style="border-color:var(--warn)">Restam ${left} análises do NeuronWriter este mês. O sistema guarda as últimas para artigos de produto e usa a análise própria nos outros.</div>`);
+  for(const[k,b]of Object.entries(BLOGS)){
+    if(k==="brasmed_fr")continue;const q=queue(k),p=prods(k),h=hist(k);
+    if(!D.blogs[k]?.wp_setup)S.push({t:`Arrumar o WordPress do ${b.nome}`,d:"Cria categorias certas, fecha comentários e pings em todos os posts.",bt:"Arrumar",f:()=>acao("arrumar-wp",k)});
+    if(q.length){const top=[...q].sort((a,c)=>(c.volume||0)-(a.volume||0))[0];S.push({t:`Escrever "${top.keyword}" no ${b.nome}`,d:`${num(top.volume)} buscas/mês, dificuldade ${num(top.difficulty)}. Produto: ${pname(k,top.product_id)}.`,bt:"Escrever agora",f:()=>pedido(k+"-painel",[{blog:k,keyword:top.keyword,...(top.product_id?{produto:top.product_id}:{})}])});}
+    else if(p.length)S.push({t:`Gerar pautas para os produtos do ${b.nome}`,d:`${p.length} produtos sem pautas. O sistema busca o que as pessoas pesquisam no Google para cada produto.`,bt:"Gerar pautas",f:()=>acao("produto-pautas",k)});
+    else S.push({t:`Pesquisar um nicho para o ${b.nome}`,d:"Fila vazia e sem produtos. Vá em Pesquisar nicho e digite um tema.",bt:"Abrir",f:async()=>show("pesquisa")});
+    const low=h.filter(x=>x.status==="publish"&&x.neuron_score&&x.neuron_score<70&&!x.refreshed_post);
+    if(low.length)S.push({t:`Melhorar "${low[0].h1||low[0].keyword}"`,d:`Nota ${low[0].neuron_score}, abaixo da meta de 70.`,bt:"Melhorar",f:()=>pedido(k+"-melhorar",[{blog:k,atualizar:low[0].url}])});
+    else if(!h.some(x=>x.refreshed_post))S.push({t:`Melhorar 3 posts antigos do ${b.nome}`,d:"Mais conteúdo, CTAs para os produtos e visual novo. A versão nova fica como rascunho para você aprovar.",bt:"Melhorar",f:()=>pedido(k+"-melhorar",[1,2,3].map(()=>({blog:k,atualizar:"proximo"})))});
+    const usados=new Set(h.map(x=>x.product));const sem=p.filter(x=>!usados.has(x.id)&&!q.some(y=>y.product_id===x.id));
+    if(sem.length)S.push({t:`${sem.length} produtos do ${b.nome} ainda sem artigo`,d:"Ex.: "+sem.slice(0,3).map(x=>x.name).join(", ")+". Gere pautas para eles.",bt:"Gerar pautas",f:()=>acao("produto-pautas",k)});
+  }
+  $("alerts").innerHTML=alerts.join("");
+  $("sug").innerHTML=S.slice(0,8).map((s,i)=>`<div class="card"><div><b>${esc(s.t)}</b><div class="mut">${esc(s.d)}</div></div><button class="b" data-s="${i}">${esc(s.bt)}</button></div>`).join("")||'<p class="mut">Tudo em dia.</p>';
+  $("sug").querySelectorAll("[data-s]").forEach(b=>b.addEventListener("click",run(()=>S[b.dataset.s].f())));
+}
+function renderProdSel(){const k=$("wBlog").value;$("wProd").innerHTML='<option value="">Escolher automaticamente</option>'+prods(k).map(p=>`<option value="${esc(p.id)}">${esc(p.name)} (${esc(p.network)})</option>`).join("")}
+let Q=[];
+function renderQueue(){const k=$("qBlog").value;Q=[...queue(k)];drawQ()}
+function drawQ(){const k=$("qBlog").value;
+  $("qBody").innerHTML=Q.map((x,i)=>`<tr><td>${i+1}</td><td><b>${esc(x.keyword)}</b><div class="mut">${esc(x.angle||"")}</div></td><td class="n">${num(x.volume)}</td><td class="n">${num(x.difficulty)}</td><td>${esc(pname(k,x.product_id))}</td>
+  <td><div class="row"><button class="b g s" data-u="${i}" aria-label="Subir">↑</button><button class="b g s" data-d="${i}" aria-label="Descer">↓</button><button class="b g s" data-x="${i}">Remover</button><button class="b s" data-w="${i}">Escrever já</button></div></td></tr>`).join("")||'<tr><td colspan="6" class="mut">Fila vazia.</td></tr>';
+}
+$("qBody").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+  if(d.u>0){[Q[d.u-1],Q[d.u]]=[Q[d.u],Q[d.u-1]];drawQ()}
+  else if(d.d!=null&&+d.d<Q.length-1){const i=+d.d;[Q[i+1],Q[i]]=[Q[i],Q[i+1]];drawQ()}
+  else if(d.x!=null){Q.splice(+d.x,1);drawQ();toast("Removido. Clique em Salvar fila para confirmar.")}
+  else if(d.w!=null){const x=Q[+d.w],k=$("qBlog").value;run(()=>pedido(k+"-painel",[{blog:k,keyword:x.keyword,...(x.product_id?{produto:x.product_id}:{})}]))({currentTarget:b})}
+});
+$("qSave").addEventListener("click",run(async()=>{const k=$("qBlog").value,p=`data/${k}/queue.json`;
+  const cur=await gh("/contents/"+p+"?ref=main",{soft:true});
+  await gh("/contents/"+p,{method:"PUT",body:JSON.stringify({message:"Fila reorganizada pelo painel",content:b64(JSON.stringify(Q,null,2)),branch:"main",...(cur?{sha:cur.sha}:{})})});
+  D.blogs[k].queue=[...Q];renderBlogs();toast("Fila salva.")}));
+$("qGen").addEventListener("click",run(()=>acao("produto-pautas",$("qBlog").value,"","Buscando pautas no Google/DataForSEO. Em uns 5 minutos clique em Atualizar dados.")));
+function renderProds(){const k=$("pBlog").value,h=hist(k);
+  $("pBody").innerHTML=prods(k).map(p=>`<tr><td><b>${esc(p.name)}</b><div class="mut">${esc((p.topics||[]).slice(0,4).join(", "))}</div></td><td>${esc(p.network)}</td><td class="n">${h.filter(x=>x.product===p.id).length}</td><td><code>${esc(p.hoplink)}</code></td><td><button class="b s" data-p="${esc(p.id)}">Criar artigo</button></td></tr>`).join("")||'<tr><td colspan="5" class="mut">Nenhum produto cadastrado para este blog.</td></tr>';
+}
+$("pBody").addEventListener("click",e=>{const id=e.target.dataset?.p;if(!id)return;sync($("pBlog").value);renderProdSel();$("wProd").value=id;show("escrever");$("wKw").focus()});
+function renderHist(){const k=$("mBlog").value;
+  $("hBody").innerHTML=[...hist(k)].reverse().map(x=>`<tr><td><b>${esc(x.h1||x.keyword)}</b><div class="mut">${esc(x.keyword)}${x.refreshed_post?" · versão melhorada":""}</div></td><td class="n"><span class="tag ${x.neuron_score>=70?"ok":"warn"}">${num(x.neuron_score)}</span></td><td class="n">${num(x.words)}</td><td>${esc((x.created_at||"").slice(0,10))}</td><td>${x.url?`<a href="${esc(x.url)}">abrir</a>`:""}</td></tr>`).join("")||'<tr><td colspan="5" class="mut">Nenhum artigo ainda.</td></tr>';
+}
+function renderRuns(){
+  const nome={schedule:"Rotina diária",push:"Pedido do painel/chat",workflow_dispatch:"Comando do painel"};
+  $("rBody").innerHTML=D.runs.map(r=>{const st=r.status!=="completed"?'<span class="tag warn">rodando</span>':r.conclusion==="success"?'<span class="tag ok">deu certo</span>':`<span class="tag bad">${esc(r.conclusion)}</span>`;
+    return `<tr><td>${new Date(r.created_at).toLocaleString("pt-BR")}</td><td>${esc(nome[r.event]||r.event)}<div class="mut">${esc(r.display_title||"")}</div></td><td>${st}</td><td><a href="${esc(r.html_url)}">detalhes</a></td></tr>`}).join("")||'<tr><td colspan="4" class="mut">Nada ainda.</td></tr>';
+}
+function renderIdeias(){
+  const out=[];for(const f of D.feitos)for(const r of(f.y?.resultados||[]))if(r.ideias?.length)out.push(`<h3 style="margin:16px 0 6px">${esc(r.nicho)} <span class="mut">(${esc(BLOGS[r.blog]?.nome||r.blog)})</span></h3><div class="scroll"><table class="stack"><thead><tr><th>Ideia</th><th class="n">Buscas/mês</th><th class="n">Dificuldade</th><th></th></tr></thead><tbody>${r.ideias.map(i=>{const kw=typeof i==="string"?i:i.keyword;return `<tr><td>${esc(kw)}</td><td class="n">${num(i.volume)}</td><td class="n">${num(i.difficulty??i.kd)}</td><td><button class="b g s" data-kw="${esc(kw)}" data-bl="${esc(r.blog)}">Escrever</button></td></tr>`}).join("")}</tbody></table></div>`);
+  $("ideias").innerHTML=out.join("")||"Nenhuma pesquisa ainda.";
+}
+$("ideias").addEventListener("click",e=>{const d=e.target.dataset;if(!d?.kw)return;sync(d.bl);$("wKw").value=d.kw;show("escrever")});
+$("wBlog").addEventListener("change",renderProdSel);
+$("wGo").addEventListener("click",run(async()=>{const k=$("wBlog").value,kw=$("wKw").value.trim();if(!kw){toast("Digite a palavra-chave.");return}
+  await pedido(k+"-painel",[{blog:k,keyword:kw,...($("wProd").value?{produto:$("wProd").value}:{})}],"Pedido enviado. O rascunho aparece no WordPress em uns 10 a 15 minutos.");$("wKw").value=""}));
+$("wNext").addEventListener("click",run(()=>acao("diario",$("wBlog").value)));
+$("mGo").addEventListener("click",run(()=>{const k=$("mBlog").value;return pedido(k+"-melhorar",Array.from({length:+$("mN").value},()=>({blog:k,atualizar:"proximo"})))}));
+$("mUrlGo").addEventListener("click",run(()=>{const u=$("mUrl").value.trim();if(!/^https?:\/\//.test(u)){toast("Cole o endereço completo do post.");return}return pedido($("mBlog").value+"-melhorar",[{blog:$("mBlog").value,atualizar:u}])}));
+$("mWp").addEventListener("click",run(()=>acao("arrumar-wp",$("mBlog").value,"","Arrumando o WordPress. O relatório aparece em Atividade.")));
+$("nGo").addEventListener("click",run(()=>{const t=$("nTema").value.trim();if(!t){toast("Digite um tema.");return}return pedido($("nBlog").value+"-nicho",[{blog:$("nBlog").value,nicho:t}],"Pesquisando. Em uns 5 minutos clique em Atualizar dados.")}));
+$("tokSave").addEventListener("click",async()=>{const t=$("tok").value.trim();if(t)store.set("bap_token",t);store.set("bap_repo",$("repo").value.trim()||"tjoficial-bb/blog-autopilot");$("tok").value="";
+  try{const r=await gh("");$("tokMsg").textContent="Conectado ao repositório "+r.full_name+".";show("inicio");loadAll()}catch(e){$("tokMsg").textContent="A chave não funcionou ("+e.message+"). Confira se deu acesso ao blog-autopilot com Actions e Contents em Read and write."}});
+$("tokDel").addEventListener("click",()=>{store.del("bap_token");$("tokMsg").textContent="Chave apagada deste navegador."});
+$("reload").addEventListener("click",loadAll);
+$("repo").value=repo();
+const h=location.hash.slice(1);show(TABS.some(t=>t[0]===h)?h:"inicio");
+loadAll();setInterval(()=>{if(tok()&&!document.hidden)loadRuns()},60000);
+}
+</script>
+</body>
+</html>
