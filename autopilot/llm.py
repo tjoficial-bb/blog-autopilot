@@ -100,4 +100,9 @@ def structured(
                 anthropic.InternalServerError, json.JSONDecodeError) as e:
             last_err = e
             time.sleep(10 * (attempt + 1))
+        except Exception as e:  # noqa: BLE001  conexao cortada no meio do streaming (httpx RemoteProtocolError etc.)
+            if "max_tokens" in str(e) or not any(w in type(e).__name__ for w in ("Protocol", "Connect", "Timeout", "Read")):
+                raise
+            last_err = e
+            time.sleep(10 * (attempt + 1))
     raise RuntimeError(f"Falha ao chamar o Claude: {last_err}")

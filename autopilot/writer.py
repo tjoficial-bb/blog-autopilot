@@ -205,7 +205,15 @@ HTML permitido: h2, h3, p, ul, ol, li, strong, em, a, table, thead, tbody, tr, t
 Sem H1, sem <html>/<body>, sem estilos inline (exceto nos marcadores de CTA, que serão substituídos).
 """
     model = blog.get("model_premium", blog.model) if item.get("premium") else blog.model
-    return llm.structured(prompt, ARTICLE_SCHEMA, system=system, model=model, max_tokens=32000, tag="escrita")
+    try:
+        return llm.structured(prompt, ARTICLE_SCHEMA, system=system, model=model, max_tokens=32000, tag="escrita")
+    except RuntimeError as e:
+        # o modelo economico as vezes "dispara" e repete texto ate o limite: tenta uma vez com o modelo forte
+        premium = blog.get("model_premium")
+        if "max_tokens" not in str(e) or not premium or premium == model:
+            raise
+        return llm.structured(prompt + "\n\nIMPORTANTE: entre 2000 e 3500 palavras no total. Nao repita trechos.",
+                              ARTICLE_SCHEMA, system=system, model=premium, max_tokens=32000, tag="escrita-premium")
 
 
 def revise(blog: Blog, article: dict[str, Any], missing: list[str], banned: list[str],
