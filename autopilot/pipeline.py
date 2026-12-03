@@ -234,6 +234,11 @@ def run_one(blog: Blog, keyword: str | None = None, dry_run: bool = False,
 
     if instrucoes:
         item["instrucoes_extra"] = instrucoes
+    if keyword and not existing and not dry_run:
+        ja = [h for h in read_json(d / "history.json", [])
+              if str(h.get("keyword", "")).strip().lower() == keyword.strip().lower() and not h.get("refreshed_post")]
+        if ja:
+            raise RuntimeError(f"Ja existe artigo para '{keyword}' ({ja[-1].get('url')}): nao escrevo de novo")
     # 3. Pesquisa + escrita
     notes = writer.research(blog, item, product)
     history = read_json(d / "history.json", [])

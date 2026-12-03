@@ -91,9 +91,16 @@ def cmd_pedidos(blogs, arquivo: str | None = None) -> None:
     from autopilot.storage import read_json as _rj
     import time as _t
     inicio = _t.time()
+    import subprocess
     for f in sorted(pasta.glob("*.yaml")):
         if arquivo and f.name != arquivo:
             continue
+        # pega o estado mais novo do repositorio: se outra execucao ja fez este pedido, pula
+        if os.getenv("GITHUB_ACTIONS"):
+            subprocess.run("git add -A data pedidos && git -c user.name=bap -c user.email=bap@x commit -qm 'progresso' ; "
+                           "git pull -q --rebase -X theirs && git push -q", shell=True)
+            if not f.exists():
+                continue
         if _t.time() - inicio > 150 * 60:  # deixa o resto para a proxima execucao (o GitHub corta em 4h)
             print("Tempo da execucao quase no fim: o resto dos pedidos continua na proxima")
             break
