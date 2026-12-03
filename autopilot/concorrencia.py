@@ -51,7 +51,9 @@ def _dom(u: str) -> str:
 
 
 def _gigante(d: str) -> bool:
-    return any(d == g or d.endswith("." + g) for g in GIGANTES) or d.endswith(".gov") or d.endswith(".edu")
+    lojas = ("ubuy.", "desertcart", "amazon.", "ebay.", "walmart.", "aliexpress", "mercadolibre", "mercadolivre")
+    return (any(d == g or d.endswith("." + g) for g in GIGANTES) or d.endswith(".gov") or d.endswith(".edu")
+            or any(x in d for x in lojas))
 
 
 def _loc(blog: Blog) -> dict:
