@@ -309,7 +309,9 @@ def run_one(blog: Blog, keyword: str | None = None, dry_run: bool = False,
     # 4. Revisao: nota NeuronWriter + tamanho minimo + promessas proibidas
     score = None
     revisoes: list[str] = []
-    min_words = int(blog.word_count_min)
+    _pref = preferencias(blog)
+    min_words = int(_pref.get("palavras_minimas") or blog.word_count_min)
+    nota_min = float(_pref.get("nota_minima") or blog.min_neuron_score)
     meta = float(blog.get("neuron_target") or blog.min_neuron_score)
     notas: list[float] = []
     for rnd in range(blog.max_revisions + 1):
@@ -417,10 +419,13 @@ def run_one(blog: Blog, keyword: str | None = None, dry_run: bool = False,
         trava.append("frases de promessa proibidas")
     if report["words"] < min_words:
         trava.append("texto curto")
-    if score is not None and score < blog.min_neuron_score - 8:
+    if score is not None and score < nota_min - 8:
         trava.append(f"nota {score:.0f} baixa")
     if overlap > 0.3:
         trava.append("texto repete outro post")
+    if prefs.get("trava_qualidade") is False and trava:  # desligada no painel: so registra
+        mudancas.append(f"Trava de qualidade desligada; publicado mesmo com: {', '.join(trava)}")
+        trava = []
     if publicar and trava:
         log(d, f"Publicacao direta BLOQUEADA pela trava de qualidade ({', '.join(trava)}): fica como rascunho")
         mudancas.append(f"Ficou como rascunho pela trava de qualidade: {', '.join(trava)}")

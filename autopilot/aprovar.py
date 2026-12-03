@@ -97,3 +97,34 @@ def limpar_titulos(blog: Blog) -> list[str]:
     if feitos:
         registrar(blog.data_dir, "site ajustado", f"{len(feitos)} titulos sem o simbolo 🔄", blog.url, feitos)
     return feitos
+
+
+def aprovar_todos(blog: Blog) -> list[str]:
+    """Aprova tudo de uma vez. Quando ha varias versoes melhoradas do MESMO post, aplica so a melhor
+    (do sistema, maior nota, mais nova) e manda as outras para a lixeira, para nao sobrescrever uma com a outra."""
+    itens = listar(blog)
+    wp = WordPress(blog)
+    grupos: dict = {}
+    novos = []
+    for it in itens:
+        if it.get("substitui"):
+            grupos.setdefault(str(it["substitui"]), []).append(it)
+        else:
+            novos.append(it["id"])
+    aplicar, sobras = [], []
+    for lst in grupos.values():
+        lst.sort(key=lambda x: (x.get("do_sistema"), x.get("nota") or 0, x["id"]), reverse=True)
+        aplicar.append(lst[0]["id"])
+        sobras += [x["id"] for x in lst[1:]]
+    feitos = []
+    for pid in sobras:
+        try:
+            wp.trash(pid)
+            feitos.append(f"Rascunho {pid} era outra versao do mesmo post: foi para a lixeira")
+        except Exception as e:  # noqa: BLE001
+            feitos.append(f"Rascunho {pid}: nao consegui apagar ({e})")
+    if aplicar or novos:
+        feitos += aprovar(blog, aplicar + novos)
+    else:
+        listar(blog)
+    return feitos

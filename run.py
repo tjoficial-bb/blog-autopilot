@@ -252,9 +252,15 @@ def main() -> None:
                 continue
             try:
                 if args.acao == "aprovar":
-                    ids = [int(x) for x in (args.ids or "").replace(" ", "").split(",") if x.isdigit()]
-                    print(f"[{key}] APROVADOS:", *aprovar.aprovar(b, ids), sep="\n  - ")
+                    if (args.ids or "").strip() == "todos":
+                        print(f"[{key}] APROVADOS (todos):", *aprovar.aprovar_todos(b), sep="\n  - ")
+                    else:
+                        ids = [int(x) for x in (args.ids or "").replace(" ", "").split(",") if x.isdigit()]
+                        print(f"[{key}] APROVADOS:", *aprovar.aprovar(b, ids), sep="\n  - ")
                 else:
+                    from autopilot.pipeline import preferencias as _pf
+                    if _pf(b).get("aprovar_auto") and aprovar.listar(b):
+                        print(f"[{key}] APROVACAO AUTOMATICA:", *aprovar.aprovar_todos(b), sep="\n  - ")
                     print(f"[{key}] {len(aprovar.listar(b))} rascunhos esperando aprovacao")
                     for t in aprovar.limpar_titulos(b):
                         print(f"[{key}] {t}")
@@ -276,6 +282,10 @@ def main() -> None:
         from autopilot import backlinks
         for key, b in blogs.items():
             if (args.blog and key != args.blog) or not os.getenv(b.get("wp_password_env") or "", ""):
+                continue
+            from autopilot.pipeline import preferencias as _pf
+            if not args.blog and _pf(b).get("semanal_backlinks") is False:
+                print(f"[{key}] busca semanal de backlinks desligada nos Ajustes")
                 continue
             try:
                 o = backlinks.run(b)
@@ -334,6 +344,10 @@ def main() -> None:
             try:
                 if args.acao == "concorrencia":
                     from autopilot import concorrencia
+                    from autopilot.pipeline import preferencias as _pf
+                    if not args.blog and _pf(b).get("semanal_concorrencia") is False:
+                        print(f"[{key}] busca semanal de concorrentes desligada nos Ajustes")
+                        continue
                     o = concorrencia.run(b)
                     print(f"[{key}] CONCORRENTES:", ", ".join(c["dominio"] for c in o["concorrentes"]) or "nenhum")
                     print(f"[{key}] {len(o['lacunas'])} palavras que eles tem e o blog nao. Top 10:",
@@ -341,7 +355,11 @@ def main() -> None:
                             for g in o["lacunas"][:10]], sep="\n  - ")
                 elif args.acao == "links":
                     from autopilot import saude_links
-                    o = saude_links.run(b, consertar=(args.kw or "") != "so-ver")
+                    from autopilot.pipeline import preferencias as _pf
+                    if not args.blog and _pf(b).get("semanal_links") is False:
+                        print(f"[{key}] verificacao semanal de links desligada nos Ajustes")
+                        continue
+                    o = saude_links.run(b, consertar=(args.kw or "") != "so-ver" and _pf(b).get("consertar_links", True))
                     r = o["resumo"]
                     print(f"[{key}] LINKS: {r['links']} testados | {r['afiliados']} de afiliado | {r['quebrados']} com problema "
                           f"({r['afiliados_quebrados']} de afiliado) | {r['consertados']} consertados | {r['precisam_de_voce']} precisam de voce")

@@ -160,10 +160,21 @@ h2{font-size:clamp(24px,3vw,32px);margin:8px 0 6px}
   <div id="aList" style="margin-top:14px"></div>
 </section>
 <section id="s-ajustes">
-  <h2>Ajustes de cada blog</h2><p class="lead">Escolha se o sistema publica direto ou deixa como rascunho, e em quais dias trabalha. Mesmo publicando direto, a trava de qualidade segura como rascunho o artigo com nota baixa, texto curto ou frase de promessa proibida.</p>
+  <h2>Ajustes de cada blog</h2><p class="lead">Publicação, aprovação automática, qualidade, tarefas semanais, agenda, botão de compra e limites de gasto. Mesmo publicando direto, a trava de qualidade segura como rascunho o artigo com nota baixa, texto curto ou frase de promessa proibida.</p>
   <div class="form"><label for="jBlog">Blog</label><select id="jBlog"></select>
   <label style="font-weight:400;display:flex;gap:10px;align-items:center;margin-top:16px"><input type="checkbox" id="jPubNovo" style="width:22px;min-height:22px"> <span><b>Publicar artigos novos direto</b> (vão para o ar sem passar por rascunho)</span></label>
   <label style="font-weight:400;display:flex;gap:10px;align-items:center"><input type="checkbox" id="jPubMel" style="width:22px;min-height:22px"> <span><b>Aplicar melhorias direto</b> (a versão nova substitui a antiga no mesmo endereço)</span></label>
+  <label style="font-weight:400;display:flex;gap:10px;align-items:center"><input type="checkbox" id="jAuto" style="width:22px;min-height:22px"> <span><b>Aprovar rascunhos sozinho</b> (o que ficar em rascunho é publicado no fim de cada execução; se houver várias versões do mesmo post, fica a melhor)</span></label>
+  <div class="row" style="margin:4px 0 8px"><button class="b g s" id="jAprovTodos">Aprovar todos os rascunhos deste blog agora</button></div>
+  <h3 style="margin:18px 0 4px">Qualidade</h3>
+  <label style="font-weight:400;display:flex;gap:10px;align-items:center"><input type="checkbox" id="jTrava" style="width:22px;min-height:22px"> <span><b>Trava de qualidade</b> (segura como rascunho o artigo com nota baixa, texto curto, promessa proibida ou repetido)</span></label>
+  <div class="row"><span>Nota mínima de SEO</span><input id="jNota" type="number" min="40" max="100" step="5" style="max-width:100px"><span>Palavras mínimas</span><input id="jPal" type="number" min="600" max="5000" step="100" style="max-width:110px"></div>
+  <h3 style="margin:18px 0 4px">Tarefas automáticas de toda segunda-feira</h3>
+  <label style="font-weight:400;display:flex;gap:10px;align-items:center"><input type="checkbox" id="jSemLinks" style="width:22px;min-height:22px"> <span><b>Verificar links e SEO técnico</b></span></label>
+  <label style="font-weight:400;display:flex;gap:10px;align-items:center"><input type="checkbox" id="jConsertar" style="width:22px;min-height:22px"> <span><b>Consertar links sozinho</b> (internos, fontes que sumiram e afiliado com link novo no cadastro)</span></label>
+  <label style="font-weight:400;display:flex;gap:10px;align-items:center"><input type="checkbox" id="jSemConc" style="width:22px;min-height:22px"> <span><b>Buscar palavras dos concorrentes</b> (≈ US$ 0,30 por semana)</span></label>
+  <label style="font-weight:400;display:flex;gap:10px;align-items:center"><input type="checkbox" id="jSemBl" style="width:22px;min-height:22px"> <span><b>Buscar sites para backlink</b> (≈ US$ 0,10 por semana)</span></label>
+  <h3 style="margin:18px 0 4px">Agenda</h3>
   <label>Dias de artigo novo</label><div class="row" id="jDias"></div>
   <label>Dia de melhorar post antigo</label><div class="row" id="jRef"></div>
   <label for="jCta">Botão de compra fixo nos posts</label><select id="jCta">
@@ -504,14 +515,17 @@ function renderAgenda(){const f=$("aBlog").value,it=agendaItems().filter(x=>!f||
    const c=blogCfg(x.k);const pub=x.tipo==="novo"?(c.pubNovo?'<span class="tag ok">vai direto ao ar</span>':'<span class="tag">rascunho</span>'):(c.pubMel?'<span class="tag ok">aplica direto</span>':'<span class="tag">rascunho</span>');
    return h+`<div class="row" style="padding:6px 0;border-bottom:1px solid var(--line)"><span class="tag ${x.tipo==="novo"?"":"warn"}">${x.tipo==="novo"?"novo":"melhoria"}</span><b>${esc(x.txt)}</b><span class="mut">${esc(BLOGS[x.k].nome)}${x.x?.volume?" · "+num(x.x.volume)+" buscas/mês":""}${x.x?.product_id?" · "+esc(pname(x.k,x.x.product_id)):""}</span>${pub}</div>`}).join("")}
 function renderAjustes(){const k=$("jBlog").value,c=blogCfg(k);
-  $("jCta").value=D.blogs[k]?.preferencias?.cta_estilo||"ambos";ctaPreview();$("oDia").value=(D.orc||{}).diario??5;$("oMes").value=(D.orc||{}).mensal??50;$("oMin").value=minLim();$("jPubNovo").checked=c.pubNovo;$("jPubMel").checked=c.pubMel;$("jN").value=String(c.n);
+  $("jCta").value=D.blogs[k]?.preferencias?.cta_estilo||"ambos";ctaPreview();$("oDia").value=(D.orc||{}).diario??5;$("oMes").value=(D.orc||{}).mensal??50;$("oMin").value=minLim();$("jPubNovo").checked=c.pubNovo;$("jPubMel").checked=c.pubMel;
+  {const P=D.blogs[k]?.preferencias||{},on=v=>v!==false;$("jAuto").checked=!!P.aprovar_auto;$("jTrava").checked=on(P.trava_qualidade);$("jNota").value=P.nota_minima||(BLOGS[k]?.nota||70);$("jPal").value=P.palavras_minimas||1500;$("jSemLinks").checked=on(P.semanal_links);$("jConsertar").checked=on(P.consertar_links);$("jSemConc").checked=on(P.semanal_concorrencia);$("jSemBl").checked=on(P.semanal_backlinks)}$("jN").value=String(c.n);
   $("jDias").innerHTML=DIAS.map((d,i)=>`<label style="font-weight:400;display:flex;gap:6px;align-items:center;margin:0 10px 0 0"><input type="checkbox" data-jd="${i}" style="width:22px;min-height:22px" ${c.weekdays.includes(i)?"checked":""}>${d}</label>`).join("");
   $("jRef").innerHTML=DIAS.map((d,i)=>`<label style="font-weight:400;display:flex;gap:6px;align-items:center;margin:0 10px 0 0"><input type="checkbox" data-jr="${i}" style="width:22px;min-height:22px" ${c.refresh.includes(i)?"checked":""}>${d}</label>`).join("");
   const per=c.weekdays.length*c.n*4.3+c.refresh.length*4.3;$("jCusto").textContent=`≈ ${Math.round(per)} artigos por mês neste blog, uns US$ ${(per*0.08).toFixed(2)} de API do Claude.`;
 }
 $("jSave").addEventListener("click",run(async()=>{const k=$("jBlog").value,p=`data/${k}/preferencias.json`;
   const prefs={...(D.blogs[k]?.preferencias||{}),publicar_novos_direto:$("jPubNovo").checked,aplicar_melhorias_direto:$("jPubMel").checked,
-    weekdays:[...document.querySelectorAll("[data-jd]:checked")].map(x=>+x.dataset.jd),refresh_weekdays:[...document.querySelectorAll("[data-jr]:checked")].map(x=>+x.dataset.jr),posts_por_dia:+$("jN").value,cta_estilo:$("jCta").value};
+    weekdays:[...document.querySelectorAll("[data-jd]:checked")].map(x=>+x.dataset.jd),refresh_weekdays:[...document.querySelectorAll("[data-jr]:checked")].map(x=>+x.dataset.jr),posts_por_dia:+$("jN").value,cta_estilo:$("jCta").value,
+    aprovar_auto:$("jAuto").checked,trava_qualidade:$("jTrava").checked,nota_minima:Math.min(100,Math.max(40,+$("jNota").value||70)),palavras_minimas:Math.min(5000,Math.max(600,+$("jPal").value||1500)),
+    semanal_links:$("jSemLinks").checked,consertar_links:$("jConsertar").checked,semanal_concorrencia:$("jSemConc").checked,semanal_backlinks:$("jSemBl").checked};
   const mudouCta=(D.blogs[k]?.preferencias?.cta_estilo||"ambos")!==prefs.cta_estilo;
   await putFile(p,JSON.stringify(prefs,null,2),"Ajustes pelo painel: "+k);
   const mm=Math.max(300,+$("oMin").value||2500);
@@ -521,6 +535,7 @@ $("jSave").addEventListener("click",run(async()=>{const k=$("jBlog").value,p=`da
   if(mudouCta){await new Promise(r=>setTimeout(r,1500));await acao("config-site",k,"","Ajustes salvos. O botão de compra muda no site em 1 a 2 minutos.")}
   else toast("Ajustes salvos. Valem a partir da próxima execução.")}));
 document.addEventListener("change",e=>{if(e.target.matches("[data-jd],[data-jr],#jN"))renderAjustesCost()});
+$("jAprovTodos").addEventListener("click",run(()=>acao("aprovar",$("jBlog").value,"todos","Publicando todos os rascunhos. Leva 1 a 3 minutos."),()=>({key:"apt:"+$("jBlog").value,label:"Aprovar todos: "+BLOGS[$("jBlog").value].nome})));
 function renderAjustesCost(){const w=document.querySelectorAll("[data-jd]:checked").length,r=document.querySelectorAll("[data-jr]:checked").length,n=+$("jN").value;const per=w*n*4.3+r*4.3;$("jCusto").textContent=`≈ ${Math.round(per)} artigos por mês neste blog, uns US$ ${(per*0.08).toFixed(2)} de API do Claude.`}
 $("aBlog").innerHTML='<option value="">Todos os blogs</option>'+opts();$("aBlog").addEventListener("change",renderAgenda);
 $("fTipo").addEventListener("change",renderFeito);
