@@ -130,6 +130,14 @@ h2{font-size:clamp(24px,3vw,32px);margin:8px 0 6px}
   <div class="row"><select id="rBlog" style="max-width:280px"></select><button class="b" id="rUpd">Atualizar dados do Google e Bing</button><span class="mut" id="rData"></span></div>
   <div id="relBody" style="margin-top:14px"></div>
 </section>
+<section id="s-artigos">
+  <h2>Cada artigo, um por um</h2><p class="lead">Palavra principal, buscas por mês, posição no Google e no Bing, se está indexado, cliques, produto, nota e o que fazer. Clique num artigo para ver tudo.</p>
+  <div class="row" style="margin-bottom:10px"><input id="arQ" placeholder="Buscar artigo" style="max-width:280px"><select id="arF" style="max-width:280px">
+    <option value="">Todos os artigos</option><option value="naoidx">Não indexados no Google</option><option value="pg1">Na 1ª página</option><option value="quase">Posição 11 a 20 (quase lá)</option>
+    <option value="semtrafego">Sem impressões</option><option value="semproduto">Sem produto</option><option value="nota">Nota abaixo de 70</option><option value="acao">Com ação recomendada</option></select><span class="mut" id="arN"></span></div>
+  <div class="scroll"><table class="stack"><thead><tr><th>Artigo</th><th>Palavra principal</th><th class="n">Buscas/mês</th><th class="n">Google</th><th class="n">Bing</th><th>Indexado</th><th class="n">Cliques</th><th class="n">Impressões</th><th class="n">Nota</th><th>Ação</th></tr></thead><tbody id="arBody"></tbody></table></div>
+  <div id="arDet"></div>
+</section>
 <section id="s-bing">
   <h2>Bing</h2><p class="lead">O Bing alimenta as buscas do ChatGPT e do Copilot. Aqui aparecem cliques, impressões, palavras e o que o Bing já colocou no índice.</p>
   <div id="bAviso"></div>
@@ -245,7 +253,7 @@ h2{font-size:clamp(24px,3vw,32px);margin:8px 0 6px}
 <script>
 {
 const BLOGS={brasmed:{nome:"brasmed.de",pais:"Alemanha"},brasmed_fr:{nome:"brasmed.fr",pais:"França"},brasmed_mx:{nome:"brasmed.com.mx",pais:"México"},mywebsite_en:{nome:"mywebsiteofficial.com",pais:"EUA"}};
-const TABS=[["inicio","Início"],["relatorio","Relatório"],["feito","Feito"],["agenda","Programação"],["escrever","Escrever"],["fila","Fila de pautas"],["produtos","Produtos"],["melhorar","Melhorar posts"],["pesquisa","Pesquisar nicho"],["google","Google"],["bing","Bing"],["atividade","Atividade"],["ajustes","Ajustes"],["config","Conexão"]];
+const TABS=[["inicio","Início"],["relatorio","Relatório"],["artigos","Artigos"],["feito","Feito"],["agenda","Programação"],["escrever","Escrever"],["fila","Fila de pautas"],["produtos","Produtos"],["melhorar","Melhorar posts"],["pesquisa","Pesquisar nicho"],["google","Google"],["bing","Bing"],["atividade","Atividade"],["ajustes","Ajustes"],["config","Conexão"]];
 const NEURON_LIMIT=75;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -348,12 +356,12 @@ const run=(fn,info)=>async e=>{const b=e.currentTarget;if(!tok()){show("config")
   else{b.textContent=orig;b.disabled=false}};
 function show(id){for(const[k]of TABS){$("s-"+k).classList.toggle("on",k===id);document.querySelector(`nav [data-t=${k}]`).classList.toggle("on",k===id)}location.hash=id;}
 const GRUPOS={inicio:"Visão geral",escrever:"Conteúdo",google:"Desempenho",atividade:"Sistema"};
-const ICON={"relatorio": "<path d=\"M4 20V10M10 20V4M16 20v-7M22 20H2\"/>", "inicio": "<path d=\"M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z\"/>", "feito": "<path d=\"M20 6L9 17l-5-5\"/>", "agenda": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M16 3v4M8 3v4M3 10h18\"/>", "escrever": "<path d=\"M12 20h9\"/><path d=\"M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z\"/>", "fila": "<path d=\"M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01\"/>", "produtos": "<path d=\"M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z\"/><path d=\"M3 6h18M16 10a4 4 0 0 1-8 0\"/>", "melhorar": "<path d=\"M3 17l6-6 4 4 8-8\"/><path d=\"M14 7h7v7\"/>", "pesquisa": "<circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"M21 21l-4.3-4.3\"/>", "google": "<path d=\"M3 3v18h18\"/><path d=\"M7 14l4-4 4 4 5-6\"/>", "bing": "<path d=\"M5 3l4 1.5v12l5-3-2.5-1.2L10 9l9 4v4l-10 5-4-3z\"/>", "atividade": "<path d=\"M22 12h-4l-3 9L9 3l-3 9H2\"/>", "ajustes": "<circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z\"/>", "config": "<path d=\"M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7\"/><path d=\"M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7\"/>"};
+const ICON={"artigos": "<path d=\"M6 3h9l4 4v14H6z\"/><path d=\"M14 3v5h5M9 13h7M9 17h5\"/>", "relatorio": "<path d=\"M4 20V10M10 20V4M16 20v-7M22 20H2\"/>", "inicio": "<path d=\"M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z\"/>", "feito": "<path d=\"M20 6L9 17l-5-5\"/>", "agenda": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M16 3v4M8 3v4M3 10h18\"/>", "escrever": "<path d=\"M12 20h9\"/><path d=\"M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z\"/>", "fila": "<path d=\"M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01\"/>", "produtos": "<path d=\"M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z\"/><path d=\"M3 6h18M16 10a4 4 0 0 1-8 0\"/>", "melhorar": "<path d=\"M3 17l6-6 4 4 8-8\"/><path d=\"M14 7h7v7\"/>", "pesquisa": "<circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"M21 21l-4.3-4.3\"/>", "google": "<path d=\"M3 3v18h18\"/><path d=\"M7 14l4-4 4 4 5-6\"/>", "bing": "<path d=\"M5 3l4 1.5v12l5-3-2.5-1.2L10 9l9 4v4l-10 5-4-3z\"/>", "atividade": "<path d=\"M22 12h-4l-3 9L9 3l-3 9H2\"/>", "ajustes": "<circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z\"/>", "config": "<path d=\"M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7\"/><path d=\"M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7\"/>"};
 $("tabs").innerHTML=TABS.map(([k,v])=>(GRUPOS[k]?`<span class="grp">${GRUPOS[k]}</span>`:"")+`<button data-t="${k}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[k]||""}</svg><span>${v}</span></button>`).join("");
 $("tabs").addEventListener("click",e=>{const t=e.target.closest("[data-t]")?.dataset.t;if(t){show(t);scrollTo({top:0})}});
 const opts=()=>Object.entries(BLOGS).map(([k,b])=>`<option value="${k}">${b.nome} (${b.pais})</option>`).join("");
 for(const id of["wBlog","qBlog","pBlog","mBlog","nBlog","gBlog","fBlog","jBlog"]){$(id).innerHTML=opts();$(id).value=store.get("bap_blog")||"brasmed";$(id).addEventListener("change",e=>{store.set("bap_blog",e.target.value);sync(e.target.value)})}
-function sync(v){for(const id of["wBlog","qBlog","pBlog","mBlog","nBlog","gBlog","fBlog","jBlog","gSel"])$(id).value=v;renderBing();renderAgenda();renderDrafts();renderProdSel();renderQueue();renderProds();renderHist();renderGoogle();renderFeito();renderAjustes()}
+function sync(v){for(const id of["wBlog","qBlog","pBlog","mBlog","nBlog","gBlog","fBlog","jBlog","gSel"])$(id).value=v;renderBing();renderAgenda();renderDrafts();renderArtigos();$("arDet").innerHTML="";renderProdSel();renderQueue();renderProds();renderHist();renderGoogle();renderFeito();renderAjustes()}
 
 async function loadAll(){
   if(!tok()){show("config");$("tokMsg").textContent="Cole a chave para começar.";return}
@@ -626,7 +634,59 @@ function renderRelatorio(){const sel=$("rBlog").value;const ks=sel?[sel]:Object.
 $("rBlog").innerHTML='<option value="">Todos os blogs</option>'+opts();$("rBlog").addEventListener("change",renderRelatorio);
 $("rUpd").addEventListener("click",run(()=>acao("seo",$("rBlog").value,"","Buscando dados do Google e do Bing. Em 2 a 5 minutos clique em Atualizar dados."),()=>({key:"seo:"+($("rBlog").value||"todos"),label:"Atualizar dados do Google e Bing"})));
 $("aStatus").addEventListener("click",run(()=>acao("status","","","Conferindo os 3 sites. Em 1 a 2 minutos clique em Atualizar dados."),()=>({key:"status:"+new Date().toISOString().slice(0,13),label:"Conferir os sites"})));
-function renderAll(){renderRelatorio();renderBing();renderFila();renderFeito();renderAgenda();renderAjustes();renderGoogle();renderDrafts();renderBlogs();renderCustos();renderSug();renderProdSel();renderQueue();renderProds();renderHist();renderRuns();renderIdeias()}
+
+function artigos(k){const B=D.blogs[k]||{},seo=B.seo||{},bing=B.bing||{},hist=B.history||[];
+  const posts=seo.posts||[];const pal=seo.palavras||[];const pag=Object.fromEntries((seo.paginas||[]).map(p=>[norm(p.page),p]));
+  const insp=Object.fromEntries((seo.indexacao?.inspecao||[]).map(i=>[norm(i.url),i]));
+  const bpg=Object.fromEntries((bing.paginas||[]).map(p=>[norm(p.url),p]));
+  const hs={};for(const h of hist){if(h.url)hs[norm(h.url)]=h;if(h.slug)hs["slug:"+h.slug]=h}
+  const an=B.analises||{};const prods=Object.fromEntries((B.produtos||[]).map(p=>[p.id,p.name]));
+  const kwCount={};for(const p of pal)(kwCount[p.keyword]=kwCount[p.keyword]||new Set()).add(norm(p.url));
+  return posts.map(p=>{const u=norm(p.url),slug=u.split("/").filter(Boolean).pop();const h=hs[u]||hs["slug:"+slug]||{};
+    const kws=pal.filter(x=>norm(x.url)===u).sort((a,b)=>(b.impressoes||0)-(a.impressoes||0)||(b.volume||0)-(a.volume||0));
+    const kp=(seo.kw_principal||{})[p.url]||Object.entries(seo.kw_principal||{}).find(([x])=>norm(x)===u)?.[1];
+    const prin=kws.find(x=>kp&&x.keyword.toLowerCase()===kp.kw)||kws.find(x=>h.keyword&&x.keyword.toLowerCase()===String(h.keyword).toLowerCase())||kws[0];
+    const pg=pag[u]||{},i=insp[u],bp=bpg[u];const vol=Math.max(kp?.vol||0,kws.reduce((a,x)=>a+(x.volume||0),0));
+    const st=!i?"não verificado":i.veredito==="PASS"?"sim":/unknown/i.test(i.estado)?"ainda não visto":/Crawled/i.test(i.estado)?"lido, não indexado":/Discovered/i.test(i.estado)?"descoberto, não indexado":"não";
+    const pos=pg.posicao??prin?.posicao??null;const nota=h.neuron_score??null;
+    const acoes=[];
+    if(i&&i.veredito!=="PASS"&&/Crawled/i.test(i.estado))acoes.push(["Melhorar o conteúdo (o Google leu e recusou)","melhorar"]);
+    else if(i&&i.veredito!=="PASS")acoes.push(["Pedir indexação","indexar"]);
+    if(pos&&pos>3&&pos<=20)acoes.push([`Melhorar para subir da posição ${Math.round(pos)} para o top 3`,"melhorar"]);
+    if(nota!=null&&nota<70)acoes.push([`Nota ${Math.round(nota)}: melhorar o texto`,"melhorar"]);
+    if(!h.product&&h.keyword)acoes.push(["Sem produto: incluir CTA de um produto relacionado","melhorar"]);
+    if(prin&&kwCount[prin.keyword]?.size>1)acoes.push([`Outro post disputa "${prin.keyword}": juntar os dois`,"juntar"]);
+    if(pg.impressoes>=100&&!pg.cliques)acoes.push(["Muitas impressões e nenhum clique: título e descrição mais atraentes","melhorar"]);
+    return {url:p.url,titulo:p.titulo,data:p.data,palavras:p.palavras,kw:kp?.kw||prin?.keyword||h.keyword||"",kwVol:kp?.vol,vol,pos,bing:bp?.posicao??null,bingImp:bp?.impressoes??null,idx:st,insp:i,
+      cliques:pg.cliques??null,imp:pg.impressoes??null,ctr:pg.ctr??null,nota,prod:prods[h.product]||h.product||"",kws,an:an[p.url]||Object.entries(an).find(([x])=>norm(x)===u)?.[1],acoes,h}})}
+let AR=[];
+function renderArtigos(){const k=$("gBlog").value;AR=artigos(k);const q=($("arQ").value||"").toLowerCase(),f=$("arF").value;
+  const L=AR.filter(a=>(!q||(a.titulo+" "+a.kw).toLowerCase().includes(q))&&(!f||(f==="naoidx"?a.idx!=="sim":f==="pg1"?a.pos&&a.pos<=10:f==="quase"?a.pos>10&&a.pos<=20:f==="semtrafego"?!a.imp:f==="semproduto"?!a.prod:f==="nota"?a.nota!=null&&a.nota<70:a.acoes.length)));
+  $("arN").textContent=`${L.length} de ${AR.length} artigos · ${BLOGS[k].nome}`;
+  const tag=s=>`<span class="tag ${s==="sim"?"ok":s==="não verificado"?"":"warn"}">${esc(s)}</span>`;
+  $("arBody").innerHTML=L.map((a,i)=>`<tr data-ar="${AR.indexOf(a)}" style="cursor:pointer"><td><b>${esc(a.titulo)}</b><div class="mut">${esc(a.data||"")}${a.prod?" · "+esc(a.prod):""}</div></td><td>${esc(a.kw)}</td><td class="n">${num(a.kwVol??a.vol)}</td><td class="n">${a.pos?Number(a.pos).toFixed(1):"–"}</td><td class="n">${a.bing?Number(a.bing).toFixed(1):"–"}</td><td>${tag(a.idx)}</td><td class="n">${num(a.cliques)}</td><td class="n">${num(a.imp)}</td><td class="n">${a.nota!=null?Math.round(a.nota):"–"}</td><td>${a.acoes.length?`<span class="tag warn">${a.acoes.length}</span>`:'<span class="tag ok">ok</span>'}</td></tr>`).join("")||'<tr><td colspan="10" class="mut">Nenhum artigo. Clique em "Atualizar dados do Google e Bing" no Relatório.</td></tr>';
+}
+function detalheArtigo(a){const k=$("gBlog").value;
+  const linhas=a.kws.slice(0,12).map(x=>`<tr><td>${esc(x.keyword)}</td><td class="n">${num(x.volume)}</td><td class="n">${esc(x.posicao??"–")}</td><td class="n">${num(x.impressoes)}</td><td class="n">${num(x.cliques)}</td></tr>`).join("");
+  const est=a.kws.reduce((s,x)=>s+(x.volume||0)*ctrp(x.posicao||99),0),pot=a.kws.reduce((s,x)=>s+(x.volume||0)*.15,0);
+  $("arDet").innerHTML=`<div class="card" style="margin-top:16px;border-left:4px solid var(--co)">
+   <div class="row" style="justify-content:space-between"><h3 style="font-size:22px">${esc(a.titulo)}</h3><a href="${esc(a.url)}">abrir no site</a></div>
+   <div class="kpis" style="margin:12px 0">${kpi(esc(a.kw||"–"),"palavra principal")}${kpi(num(a.kwVol),"buscas/mês da palavra principal")}${kpi(num(a.vol),"buscas/mês (todas as palavras)")}${kpi(a.pos?Number(a.pos).toFixed(1):"–","posição média no Google")}${kpi(a.bing?Number(a.bing).toFixed(1):"–","posição no Bing")}
+    ${kpi(esc(a.idx),"indexado no Google",a.idx==="sim"?"ok":"warn")}${kpi(num(a.imp),"impressões (28 dias)")}${kpi(num(a.cliques),"cliques")}${kpi(a.ctr!=null?a.ctr+"%":"–","CTR")}
+    ${kpi("~"+num(Math.round(est)),"visitas/mês estimadas")}${kpi("~"+num(Math.round(pot)),"visitas/mês se top 3","ok")}${kpi(a.nota!=null?Math.round(a.nota):"–","nota de SEO")}${kpi(num(a.palavras),"palavras no texto")}</div>
+   <p class="mut">Produto: <b>${esc(a.prod||"nenhum")}</b> · publicado em ${esc(a.data||"–")}${a.insp?.ultimo_rastreio?` · Google leu em ${esc(a.insp.ultimo_rastreio.slice(0,10))}`:""}${a.insp?` · situação no Google: ${esc(a.insp.estado)}`:""}</p>
+   ${a.acoes.length?`<h3 style="margin:14px 0 6px">O que fazer</h3><ol style="margin:0;padding-left:20px">${a.acoes.map(x=>`<li>${esc(x[0])}</li>`).join("")}</ol>`:"<p><span class='tag ok'>Nada urgente neste artigo.</span></p>"}
+   <div class="row" style="margin:14px 0"><button class="b s" data-key="${esc("m:"+a.url)}" data-armel="${esc(a.url)}">Melhorar este artigo</button>${a.kw?`<button class="b g s" data-key="${esc("an:"+a.url)}" data-aran="${esc(a.url)}" data-kw="${esc(a.kw)}">${a.an?"Analisar concorrentes de novo":"Analisar concorrentes"}</button>`:""}<button class="b g s" data-key="i:${k}" data-aridx="1">Pedir indexação</button></div>
+   ${linhas?`<h3 style="margin:14px 0 6px">Palavras em que aparece</h3><div class="scroll"><table><thead><tr><th>Palavra</th><th class="n">Buscas/mês</th><th class="n">Posição</th><th class="n">Impressões</th><th class="n">Cliques</th></tr></thead><tbody>${linhas}</tbody></table></div>`:""}
+   ${a.an?`<h3 style="margin:14px 0 6px">Concorrentes</h3><p class="mut">${esc(a.an.resumo||"")}</p><button class="b g s" data-ver="${esc(a.url)}" data-vk="${k}">Ver análise técnica completa</button><div class="anbox"></div>`:""}
+  </div>`;$("arDet").scrollIntoView({behavior:"smooth"})}
+$("arBody").addEventListener("click",e=>{const tr=e.target.closest("[data-ar]");if(tr)detalheArtigo(AR[+tr.dataset.ar])});
+$("arQ").addEventListener("input",renderArtigos);$("arF").addEventListener("change",renderArtigos);
+$("arDet").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const k=$("gBlog").value;
+  if(b.dataset.armel)return run(()=>pedido(k+"-melhorar",[{blog:k,atualizar:b.dataset.armel}],"Melhorando o artigo. Acompanhe em Início → Seus pedidos."))({currentTarget:b});
+  if(b.dataset.aran)return run(()=>pedido(k+"-analise",[{blog:k,analisar:b.dataset.aran,keyword:b.dataset.kw}],"Analisando os concorrentes. Em alguns minutos clique em Atualizar dados."))({currentTarget:b});
+  if(b.dataset.aridx)return run(()=>acao("indexar",k,"","Pedindo indexação ao Google e ao Bing."))({currentTarget:b});});
+function renderAll(){renderArtigos();renderRelatorio();renderBing();renderFila();renderFeito();renderAgenda();renderAjustes();renderGoogle();renderDrafts();renderBlogs();renderCustos();renderSug();renderProdSel();renderQueue();renderProds();renderHist();renderRuns();renderIdeias()}
 function renderBlogs(){
   const maxQ=Math.max(1,...Object.keys(BLOGS).map(k=>queue(k).length));
   $("blogs").innerHTML=Object.entries(BLOGS).map(([k,b])=>{const q=queue(k).length,h=hist(k).length,p=prods(k).length,ws=D.blogs[k]?.wp_setup;

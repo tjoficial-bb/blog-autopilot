@@ -288,6 +288,30 @@ def run(blog: Blog, inspecionar_urls: bool = True) -> dict:
             out["avisos"].append(f"Bing: {str(e)[:200]}")
     else:
         out["avisos"].append("Bing ainda nao conectado: crie a chave de API no Bing Webmaster e salve no GitHub como BING_API_KEY.")
+    # palavra principal de cada artigo (historico, melhor busca no Google ou o comeco do titulo) + buscas/mes
+    try:
+        import html as _h
+        hist = {}
+        for h in read_json(blog.data_dir / "history.json", []):
+            if h.get("keyword") and not h.get("refreshed_post"):
+                for k in (h.get("url"), h.get("slug")):
+                    if k:
+                        hist[str(k).rstrip("/")] = h["keyword"]
+        melhor = {}
+        for p in sorted(out.get("palavras") or [], key=lambda p: -(p.get("impressoes") or p.get("volume") or 0)):
+            melhor.setdefault(p["url"].rstrip("/"), p["keyword"])
+        principal = {}
+        for p in out.get("posts") or []:
+            u = p["url"].rstrip("/")
+            slug = u.split("/")[-1]
+            kw = hist.get(u) or hist.get(slug) or melhor.get(u) or re.split(r"[:–?|]", _h.unescape(p.get("titulo") or ""))[0].strip()
+            principal[p["url"]] = kw.lower()[:80]
+        vols = {}
+        if dataforseo.enabled() and principal:
+            vols = dataforseo.search_volume(sorted(set(principal.values())), blog.country, blog.language_code)
+        out["kw_principal"] = {u: {"kw": k, "vol": vols.get(k)} for u, k in principal.items()}
+    except Exception as e:  # noqa: BLE001
+        out["avisos"].append(f"Palavra principal: {str(e)[:150]}")
     oportunidades(blog, out)
     if gsc_ok and inspecionar_urls:
         # todos os posts publicados (endereco real, nao ?p=), os mais antigos primeiro: sao os que ja deviam estar no Google
