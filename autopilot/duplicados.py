@@ -1,0 +1,88 @@
+"""Junta posts duplicados: mantem o endereco mais antigo com o melhor conteudo, manda as copias
+para a lixeira e redireciona (301) os enderecos das copias para o post que ficou."""
+from __future__ import annotations
+
+import html
+import re
+import unicodedata
+from typing import Any
+
+from .config import Blog
+from .storage import read_json, registrar, write_json
+from .wordpress import WordPress
+
+STOP = {"und", "die", "der", "das", "was", "wie", "im", "in", "ihr", "and", "the", "y", "el", "la", "de", "que"}
+
+
+def _norm(t: str) -> str:
+    t = html.unescape(t or "").replace("🔄", "").lower()
+    t = unicodedata.normalize("NFKD", t)
+    words = [w for w in re.findall(r"[a-z0-9]+", t) if w not in STOP]
+    return " ".join(words[:6])  # comeco do titulo identifica o tema
+
+
+def plano(blog: Blog) -> list[dict[str, Any]]:
+    wp = WordPress(blog)
+    posts = {p["id"]: p for p in wp.all_posts()}
+    pai = {i: i for i in posts}
+
+    def raiz(i):
+        while pai[i] != i:
+            pai[i] = pai[pai[i]]
+            i = pai[i]
+        return i
+
+    def unir(a, b):
+        if a in pai and b in pai:
+            pai[raiz(a)] = raiz(b)
+    for h in read_json(blog.data_dir / "history.json", []):  # versao melhorada publicada como post novo
+        if h.get("refreshed_post") and h.get("wp_id"):
+            unir(h["wp_id"], h["refreshed_post"])
+    por_titulo: dict[str, int] = {}
+    for i, p in posts.items():
+        k = _norm(p["title"]["rendered"])
+        if k in por_titulo:
+            unir(i, por_titulo[k])
+        else:
+            por_titulo[k] = i
+    grupos: dict[int, list[int]] = {}
+    for i in posts:
+        grupos.setdefault(raiz(i), []).append(i)
+    out = []
+    for ids in grupos.values():
+        if len(ids) < 2:
+            continue
+        ordem = sorted(ids, key=lambda i: posts[i]["date"])
+        manter, melhor = ordem[0], ordem[-1]  # endereco mais antigo, conteudo mais novo
+        out.append({"manter": manter, "manter_url": posts[manter]["link"], "conteudo_de": melhor,
+                    "titulo": html.unescape(posts[melhor]["title"]["rendered"]).replace("🔄", "").strip(),
+                    "remover": [{"id": i, "url": posts[i]["link"]} for i in ordem[1:]]})
+    write_json(blog.data_dir / "duplicados.json", out)
+    return out
+
+
+def aplicar(blog: Blog) -> list[str]:
+    wp = WordPress(blog)
+    feitos = []
+    for g in plano(blog):
+        if g["conteudo_de"] != g["manter"]:
+            d = wp.get_post(g["conteudo_de"])
+            data = {"title": g["titulo"], "content": d["content"]["raw"], "excerpt": d["excerpt"]["raw"],
+                    "categories": d.get("categories") or []}
+            if d.get("featured_media"):
+                data["featured_media"] = d["featured_media"]
+            meta = {k: v for k, v in (d.get("meta") or {}).items() if k.startswith(("rank_math_", "_yoast_")) and v}
+            if meta:
+                data["meta"] = meta
+            wp.update_post(g["manter"], data)
+        redir = {r["url"]: g["manter_url"] for r in g["remover"]}
+        rr = wp.session.post(f"{blog.url}/wp-json/autopilot/v1/redirects", json={"add": redir}, timeout=60)
+        if not rr.ok:
+            feitos.append(f"PULADO (plugin sem redirecionamento, precisa da 1.8): {g['titulo']}")
+            continue
+        for r in g["remover"]:
+            wp.trash(r["id"])
+        feitos.append(f"{g['titulo']}: ficou {g['manter_url']} ; {len(g['remover'])} copia(s) na lixeira com redirecionamento")
+    if feitos:
+        registrar(blog.data_dir, "duplicados juntados", f"{len(feitos)} grupos de posts repetidos", blog.url, feitos)
+    return feitos

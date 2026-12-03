@@ -2,14 +2,14 @@
 /**
  * Plugin Name: Blog Autopilot Helper
  * Description: Blog Autopilot: campos SEO (Rank Math/Yoast/All in One SEO) pela API, barra de CTA no celular, robots.txt liberado para IAs, /llms.txt e aviso IndexNow (Bing/ChatGPT) ao publicar.
- * Version: 1.7
+ * Version: 1.8
  *
  * Instalacao: envie este arquivo para wp-content/mu-plugins/ (crie a pasta se nao existir).
  * Ou compacte em .zip e instale em Plugins > Adicionar novo > Enviar plugin.
  */
 
 if (!defined('ABSPATH')) exit;
-defined('BAP_VERSION') || define('BAP_VERSION', '1.7');
+defined('BAP_VERSION') || define('BAP_VERSION', '1.8');
 
 // 1) Expor os campos SEO na API REST (so para quem pode editar posts)
 add_action('init', function () {
@@ -292,6 +292,30 @@ add_action('rest_api_init', function () {
             copy($file . '.bak', $file);
             if (function_exists('opcache_invalidate')) @opcache_invalidate($file, true);
             return array('ok' => true);
+        },
+    ));
+});
+
+
+// 8) Redirecionamentos 301 (posts duplicados juntados num so): /endereco-antigo -> endereco certo
+add_action('template_redirect', function () {
+    $map = get_option('bap_redirects', array());
+    if (!$map) return;
+    $path = '/' . trim((string) parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH), '/');
+    if (isset($map[$path]) && $map[$path]) { wp_redirect($map[$path], 301); exit; }
+}, 1);
+add_action('rest_api_init', function () {
+    register_rest_route('autopilot/v1', '/redirects', array(
+        'methods' => 'POST',
+        'permission_callback' => function () { return current_user_can('manage_options'); },
+        'callback' => function ($req) {
+            $map = get_option('bap_redirects', array());
+            foreach ((array) $req->get_param('add') as $from => $to) {
+                $from = '/' . trim((string) parse_url($from, PHP_URL_PATH), '/');
+                if ($from !== '/' && wp_http_validate_url($to)) $map[$from] = esc_url_raw($to);
+            }
+            update_option('bap_redirects', $map, false);
+            return array('total' => count($map));
         },
     ));
 });
