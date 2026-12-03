@@ -1,0 +1,69 @@
+artigos:
+- blog: brasmed
+  atualizar: proximo
+- blog: brasmed
+  atualizar: proximo
+- blog: brasmed
+  atualizar: proximo
+- blog: brasmed
+  atualizar: proximo
+- blog: brasmed
+  atualizar: proximo
+- blog: brasmed
+  atualizar: proximo
+- blog: brasmed
+  atualizar: proximo
+- blog: brasmed
+  atualizar: proximo
+resultados:
+- blog: brasmed
+  atualizar: proximo
+  erro: "/writer.py\", line 208, in write_article\n    return llm.structured(prompt,\
+    \ ARTICLE_SCHEMA, system=system, model=model, max_tokens=32000, tag=\"escrita\"\
+    )\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\
+    \  File \"/home/runner/work/blog-autopilot/blog-autopilot/autopilot/llm.py\",\
+    \ line 97, in structured\n    raise RuntimeError(\"Resposta cortada (max_tokens);\
+    \ aumente max_tokens\")\nRuntimeError: Resposta cortada (max_tokens); aumente\
+    \ max_tokens\n"
+- blog: brasmed
+  atualizar: proximo
+  url: https://brasmed.de/?p=135
+  palavras: 2513
+  nota: 74.0
+- blog: brasmed
+  atualizar: proximo
+  url: https://brasmed.de/?p=141
+  palavras: 2508
+  nota: 70.0
+- blog: brasmed
+  atualizar: proximo
+  url: https://brasmed.de/?p=147
+  palavras: 2247
+  nota: 73.0
+- blog: brasmed
+  atualizar: proximo
+  url: https://brasmed.de/?p=158
+  palavras: 2519
+  nota: 68.0
+- blog: brasmed
+  atualizar: proximo
+  erro: "/writer.py\", line 208, in write_article\n    return llm.structured(prompt,\
+    \ ARTICLE_SCHEMA, system=system, model=model, max_tokens=32000, tag=\"escrita\"\
+    )\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\
+    \  File \"/home/runner/work/blog-autopilot/blog-autopilot/autopilot/llm.py\",\
+    \ line 97, in structured\n    raise RuntimeError(\"Resposta cortada (max_tokens);\
+    \ aumente max_tokens\")\nRuntimeError: Resposta cortada (max_tokens); aumente\
+    \ max_tokens\n"
+- blog: brasmed
+  atualizar: proximo
+  erro: "_\n    with map_httpcore_exceptions():\n         ^^^^^^^^^^^^^^^^^^^^^^^^^\n\
+    \  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/contextlib.py\"\
+    , line 158, in __exit__\n    self.gen.throw(value)\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/httpx2/_transports/default.py\"\
+    , line 112, in map_httpcore_exceptions\n    raise mapped_exc(message) from exc\n\
+    httpx2.RemoteProtocolError: peer closed connection without sending complete message\
+    \ body (incomplete chunked read)\n"
+- blog: brasmed
+  atualizar: proximo
+  url: https://brasmed.de/?p=163
+  palavras: 2452
+  nota: 70.0
