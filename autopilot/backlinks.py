@@ -42,7 +42,8 @@ BUSCAS = {
 DIAG: dict = {}
 EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 CONTATO = re.compile(r'href=["\']([^"\']*(?:kontakt|impressum|contact|contacto|about|ueber-uns|uber-uns|aviso-legal)[^"\']*)["\']', re.I)
-RUINS = ("example.", "sentry", "wixpress", "@2x", ".png", ".jpg", "noreply", "no-reply", "datenschutz@", "privacy@")
+RUINS = ("example.", "sentry", "wixpress", "@2x", ".png", ".jpg", ".webp", "noreply", "no-reply", "datenschutz@", "privacy@",
+         "company.com", "domain.com", "email.com", "yourname", "yourdomain", "name@", "user@", "test@", "jane@", "john@")
 
 
 def _dom(u: str) -> str:
@@ -180,7 +181,8 @@ Paginas encontradas no Google que podem linkar para o blog:
 Para cada pagina:
 - serve: true so se for um site real e relevante (associacao, grupo de autoajuda, blog do tema, pagina de links uteis,
   blog que aceita artigo de convidado). false para lojas, concorrentes diretos, sites governamentais, foruns, spam.
-- artigo: numero do artigo do blog que mais ajuda os leitores DESSA pagina.
+- artigo: numero do artigo do blog que mais ajuda os leitores DESSA pagina. So guias informativos; nunca review/pagina
+  de produto. Se nenhum artigo tem o MESMO tema da pagina, serve=false.
 - assunto e corpo: e-mail curto (max 120 palavras) no idioma {blog.language_code}, educado, pessoal, citando a pagina deles,
   explicando em 1 frase por que o artigo ajuda os leitores deles, sem bajulacao, sem prometer nada em troca, sem pressa.
   Para 'convidado': ofereca escrever um artigo inedito sobre um tema do blog deles. Assine como "Redaktion {nome}" (ou
@@ -234,7 +236,11 @@ def oportunidades(blog: Blog, antigas: dict[str, dict], status: dict[str, str], 
     lista.sort(key=lambda c: (not c.get("email"), c["tipo"] != "recursos"))
     lista = lista[:max_novas + 10]
     seo = read_json(blog.data_dir / "seo.json", {})
-    posts = [{"url": p["url"], "titulo": _html.unescape(p.get("titulo") or "")} for p in seo.get("posts") or []][:120]
+    nomes = [str(p.get("name") or "").lower() for p in read_json(blog.data_dir / "produtos.json", []) if p.get("name")]
+    prod_urls = {str(h.get("url") or "").rstrip("/") for h in read_json(blog.data_dir / "history.json", [])
+                 if h.get("article_type") in ("review", "comparativo") or h.get("intent") in ("transactional", "review")}
+    posts = [{"url": p["url"], "titulo": _html.unescape(p.get("titulo") or "")} for p in seo.get("posts") or []
+             if p["url"].rstrip("/") not in prod_urls and not any(n and n in str(p.get("titulo", "")).lower() for n in nomes)][:120]
     if posts and lista:
         _escrever(blog, lista, posts)
     diag["aprovados_ia"] = sum(1 for c in lista if c.get("serve"))
