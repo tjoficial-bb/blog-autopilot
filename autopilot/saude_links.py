@@ -25,6 +25,7 @@ from urllib.parse import urljoin, urlparse
 
 import requests
 
+from . import http
 from .config import Blog
 from .storage import log, read_json, registrar, write_json
 from .wordpress import WordPress
@@ -86,15 +87,11 @@ def _checar(url: str, tipo: str, dominio: str) -> dict:
     res = {"status": None, "final": url, "problema": None, "redireciona": False}
     for tentativa in range(4):
         try:
-            r = requests.get(url, headers=UA, timeout=25, allow_redirects=True, stream=True)
+            r = http.get(url, headers=UA, total=25, max_bytes=250_000)
             if r.status_code == 429 and tentativa < 3:  # limite de acessos: espera e tenta de novo
-                r.close()
                 time.sleep(8 * (tentativa + 1))
                 continue
-            corpo = ""
-            if tipo == "afiliado" or r.status_code >= 400:
-                corpo = r.raw.read(250_000, decode_content=True).decode("utf-8", "ignore").lower()
-            r.close()
+            corpo = r.text.lower() if (tipo == "afiliado" or r.status_code >= 400) else ""
             res["status"], res["final"] = r.status_code, r.url
             res["redireciona"] = r.url.rstrip("/") != url.rstrip("/")
             if r.status_code in (404, 410) or (r.status_code >= 500 and r.status_code not in BLOQUEIO):
@@ -140,7 +137,7 @@ def _auditar(p: dict, dominio: str) -> dict:
     probs = []
     try:
         t0 = time.time()
-        r = requests.get(url, headers=UA, timeout=40)
+        r = http.get(url, headers=UA, total=40, max_bytes=3_000_000)
         seg = round(time.time() - t0, 1)
         h = r.text
     except requests.RequestException as e:

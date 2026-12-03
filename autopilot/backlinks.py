@@ -23,7 +23,7 @@ from urllib.parse import urljoin, urlparse
 
 import requests
 
-from . import bing, dataforseo, llm
+from . import bing, dataforseo, http, llm
 from .concorrencia import _gigante
 from .config import Blog
 from .storage import log, read_json, registrar, write_json
@@ -106,7 +106,7 @@ def _serp(blog: Blog, q: str) -> list[dict]:
 def _abrir(c: dict, meu: str) -> dict:
     """Abre a pagina: ja linka para o blog? tem e-mail? onde fica o contato?"""
     try:
-        r = requests.get(c["url"], headers=UA, timeout=15)
+        r = http.get(c["url"], headers=UA, total=20)
         h = r.text
     except requests.RequestException:
         c["erro"] = "nao abriu"
@@ -121,7 +121,7 @@ def _abrir(c: dict, meu: str) -> dict:
         if m:
             contato = urljoin(c["url"], _html.unescape(m.group(1)))
             try:
-                h2 = requests.get(contato, headers=UA, timeout=15).text
+                h2 = http.get(contato, headers=UA, total=15).text
                 emails = [e for e in EMAIL.findall(_html.unescape(h2).replace("[at]", "@").replace("(at)", "@"))
                           if not any(x in e.lower() for x in RUINS)]
             except requests.RequestException:
