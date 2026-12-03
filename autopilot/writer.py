@@ -204,6 +204,9 @@ REGRAS DE CONFORMIDADE (obrigatórias)
 HTML permitido: h2, h3, p, ul, ol, li, strong, em, a, table, thead, tbody, tr, th, td, blockquote, div, span.
 Sem H1, sem <html>/<body>, sem estilos inline (exceto nos marcadores de CTA, que serão substituídos).
 """
+    if item.get("instrucoes_extra"):
+        prompt += ("\n\nPLANO DE MELHORIA (analise tecnica dos concorrentes que estao na 1a pagina do Google). "
+                   "Aplique TODOS os pontos abaixo no artigo:\n" + str(item["instrucoes_extra"])[:6000])
     model = blog.get("model_premium", blog.model) if item.get("premium") else blog.model
     try:
         return llm.structured(prompt, ARTICLE_SCHEMA, system=system, model=model, max_tokens=32000, tag="escrita")

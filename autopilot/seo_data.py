@@ -292,4 +292,6 @@ def indexar(blog: Blog) -> list[str]:
         feitos.append(f"IndexNow (Bing, ChatGPT Search, Copilot, Yandex): {len(urls)} enderecos enviados")
     else:
         feitos.append("IndexNow nao enviado: instale a versao 1.5 do plugin Blog Autopilot Helper")
+    from .storage import registrar
+    registrar(blog.data_dir, "indexacao pedida", f"{len(urls)} posts avisados ao Google e ao Bing", blog.url, feitos)
     return feitos

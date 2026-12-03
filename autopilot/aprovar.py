@@ -4,7 +4,7 @@ from __future__ import annotations
 from datetime import datetime
 
 from .config import Blog
-from .storage import read_json, write_json
+from .storage import read_json, registrar, write_json
 from .wordpress import WordPress
 
 SEO_KEYS = ("rank_math_title", "rank_math_description", "rank_math_focus_keyword",
@@ -39,7 +39,7 @@ def listar(blog: Blog) -> list[dict]:
     return out
 
 
-def aprovar(blog: Blog, ids: list[int]) -> list[str]:
+def aprovar(blog: Blog, ids: list[int], registrar_feito: bool = True) -> list[str]:
     wp = WordPress(blog)
     hist = _replaces_map(blog)
     feitos = []
@@ -48,7 +48,7 @@ def aprovar(blog: Blog, ids: list[int]) -> list[str]:
         rep = (hist.get(pid) or {}).get("refreshed_post") or (d.get("meta") or {}).get("_bap_replaces")
         if rep:
             # versao melhorada: copia para o post original (mantem o endereco/URL e o historico de SEO)
-            data = {"title": d["title"]["raw"], "content": d["content"]["raw"], "excerpt": d["excerpt"]["raw"],
+            data = {"title": d["title"]["raw"].replace("🔄", "").strip(), "content": d["content"]["raw"], "excerpt": d["excerpt"]["raw"],
                     "categories": d.get("categories") or [], "comment_status": "closed", "ping_status": "closed"}
             if d.get("featured_media"):
                 data["featured_media"] = d["featured_media"]
@@ -58,9 +58,15 @@ def aprovar(blog: Blog, ids: list[int]) -> list[str]:
             orig = wp.update_post(int(rep), data)
             wp.trash(pid)
             feitos.append(f"Post {rep} atualizado com a versao nova ({orig.get('link')}); rascunho {pid} foi para a lixeira")
+            if registrar_feito:
+                registrar(blog.data_dir, "melhoria aprovada e no ar", data["title"], orig.get("link"),
+                          (hist.get(pid) or {}).get("mudancas") or [])
         else:
             post = wp.update_post(pid, {"status": "publish"})
             feitos.append(f"Publicado: {post.get('link')}")
+            if registrar_feito:
+                registrar(blog.data_dir, "artigo aprovado e publicado", (post.get("title") or {}).get("raw") or str(pid),
+                          post.get("link"), (hist.get(pid) or {}).get("mudancas") or [])
     hs = read_json(blog.data_dir / "history.json", [])
     for h in hs:
         if h.get("wp_id") in ids:

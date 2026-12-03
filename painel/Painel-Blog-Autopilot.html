@@ -72,6 +72,27 @@ h2{font-size:clamp(24px,3vw,32px);margin:8px 0 6px}
   <h2 style="margin-top:28px">Seus blogs</h2><div class="grid" id="blogs"></div>
   <h2 style="margin-top:28px">Créditos e custos do mês</h2><div class="grid" id="custos"></div>
 </section>
+<section id="s-feito">
+  <h2>Tudo o que já foi feito</h2><p class="lead">Cada artigo, melhoria, análise e ajuste no site, com o detalhe do que mudou.</p>
+  <div class="row"><select id="fBlog" style="max-width:260px"></select><select id="fTipo" style="max-width:260px"><option value="">Todos os tipos</option></select></div>
+  <div id="fList" style="margin-top:14px"></div>
+</section>
+<section id="s-agenda">
+  <h2>Programação dos próximos 30 dias</h2><p class="lead">O sistema roda todo dia às 07:40 (Brasília). Nos dias marcados escreve artigos novos da fila; no dia de melhoria reescreve um post antigo. Mude a ordem em Fila de pautas e os dias em Ajustes.</p>
+  <div class="row"><select id="aBlog" style="max-width:260px"><option value="">Todos os blogs</option></select><button class="b g" id="aFill">Completar a fila com pautas novas</button></div>
+  <div id="aList" style="margin-top:14px"></div>
+</section>
+<section id="s-ajustes">
+  <h2>Ajustes de cada blog</h2><p class="lead">Escolha se o sistema publica direto ou deixa como rascunho, e em quais dias trabalha. Mesmo publicando direto, a trava de qualidade segura como rascunho o artigo com nota baixa, texto curto ou frase de promessa proibida.</p>
+  <div class="form"><label for="jBlog">Blog</label><select id="jBlog"></select>
+  <label style="font-weight:400;display:flex;gap:10px;align-items:center;margin-top:16px"><input type="checkbox" id="jPubNovo" style="width:22px;min-height:22px"> <span><b>Publicar artigos novos direto</b> (vão para o ar sem passar por rascunho)</span></label>
+  <label style="font-weight:400;display:flex;gap:10px;align-items:center"><input type="checkbox" id="jPubMel" style="width:22px;min-height:22px"> <span><b>Aplicar melhorias direto</b> (a versão nova substitui a antiga no mesmo endereço)</span></label>
+  <label>Dias de artigo novo</label><div class="row" id="jDias"></div>
+  <label>Dia de melhorar post antigo</label><div class="row" id="jRef"></div>
+  <label for="jN">Artigos novos por dia</label><select id="jN"><option>1</option><option>2</option><option>3</option></select>
+  <p class="mut" id="jCusto"></p>
+  <div class="row" style="margin-top:12px"><button class="b" id="jSave">Salvar ajustes</button></div></div>
+</section>
 <section id="s-google">
   <h2>Google e ranking</h2><p class="lead">Quantos posts o blog tem, em que posição aparecem no Google, quem está na frente e o que fazer para passar.</p>
   <div class="row"><select id="gBlog" style="max-width:260px"></select><button class="b" id="gUpd">Atualizar dados do Google</button><button class="b g" id="gIdx">Pedir indexação de tudo</button></div>
@@ -89,6 +110,7 @@ h2{font-size:clamp(24px,3vw,32px);margin:8px 0 6px}
     <label for="wBlog">Blog</label><select id="wBlog"></select>
     <label for="wKw">Palavra-chave (no idioma do blog)</label><input id="wKw" placeholder="ex.: cholesterin senken">
     <label for="wProd">Produto para os CTAs</label><select id="wProd"></select>
+    <label style="font-weight:400;display:flex;gap:10px;align-items:center;margin-top:14px"><input type="checkbox" id="wPub" style="width:22px;min-height:22px"> Publicar direto no site (sem rascunho)</label>
     <div class="row" style="margin-top:16px"><button class="b" id="wGo">Escrever agora</button><button class="b g" id="wNext">Escrever o próximo da fila</button></div>
   </div>
 </section>
@@ -107,6 +129,7 @@ h2{font-size:clamp(24px,3vw,32px);margin:8px 0 6px}
   <div class="form">
     <label for="mBlog">Blog</label><select id="mBlog"></select>
     <label for="mN">Quantos posts melhorar (os que mais precisam primeiro)</label><select id="mN"><option>1</option><option selected>3</option><option>5</option><option>8</option></select>
+    <label style="font-weight:400;display:flex;gap:10px;align-items:center;margin-top:14px"><input type="checkbox" id="mPub" style="width:22px;min-height:22px"> Aplicar direto no site (sem rascunho)</label>
     <div class="row" style="margin-top:12px"><button class="b" id="mGo">Melhorar posts</button></div>
     <label for="mUrl">Ou um post específico (cole o endereço)</label><input id="mUrl" placeholder="https://...">
     <div class="row" style="margin-top:12px"><button class="b g" id="mUrlGo">Melhorar este post</button><button class="b g" id="mWp">Arrumar WordPress (categorias, comentários, pings)</button></div>
@@ -137,7 +160,7 @@ h2{font-size:clamp(24px,3vw,32px);margin:8px 0 6px}
 <script>
 {
 const BLOGS={brasmed:{nome:"brasmed.de",pais:"Alemanha"},brasmed_fr:{nome:"brasmed.fr",pais:"França"},brasmed_mx:{nome:"brasmed.com.mx",pais:"México"},mywebsite_en:{nome:"mywebsiteofficial.com",pais:"EUA"}};
-const TABS=[["inicio","Início"],["google","Google e ranking"],["escrever","Escrever"],["fila","Fila de pautas"],["produtos","Produtos"],["melhorar","Melhorar posts"],["pesquisa","Pesquisar nicho"],["atividade","Atividade"],["config","Conexão"]];
+const TABS=[["inicio","Início"],["feito","Feito ✓"],["agenda","Programação 30 dias"],["google","Google e ranking"],["escrever","Escrever"],["fila","Fila de pautas"],["produtos","Produtos"],["melhorar","Melhorar posts"],["pesquisa","Pesquisar nicho"],["atividade","Atividade"],["ajustes","Ajustes"],["config","Conexão"]];
 const NEURON_LIMIT=75;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -170,18 +193,18 @@ function show(id){for(const[k]of TABS){$("s-"+k).classList.toggle("on",k===id);d
 $("tabs").innerHTML=TABS.map(([k,v])=>`<button data-t="${k}">${v}</button>`).join("");
 $("tabs").addEventListener("click",e=>{const t=e.target.dataset.t;if(t)show(t)});
 const opts=()=>Object.entries(BLOGS).map(([k,b])=>`<option value="${k}">${b.nome} (${b.pais})</option>`).join("");
-for(const id of["wBlog","qBlog","pBlog","mBlog","nBlog","gBlog"]){$(id).innerHTML=opts();$(id).value=store.get("bap_blog")||"brasmed";$(id).addEventListener("change",e=>{store.set("bap_blog",e.target.value);sync(e.target.value)})}
-function sync(v){for(const id of["wBlog","qBlog","pBlog","mBlog","nBlog","gBlog"])$(id).value=v;renderProdSel();renderQueue();renderProds();renderHist();renderGoogle()}
+for(const id of["wBlog","qBlog","pBlog","mBlog","nBlog","gBlog","fBlog","jBlog"]){$(id).innerHTML=opts();$(id).value=store.get("bap_blog")||"brasmed";$(id).addEventListener("change",e=>{store.set("bap_blog",e.target.value);sync(e.target.value)})}
+function sync(v){for(const id of["wBlog","qBlog","pBlog","mBlog","nBlog","gBlog","fBlog","jBlog"])$(id).value=v;renderProdSel();renderQueue();renderProds();renderHist();renderGoogle();renderFeito();renderAjustes()}
 
 async function loadAll(){
   if(!tok()){show("config");$("tokMsg").textContent="Cole a chave para começar.";return}
   $("sub").textContent="Carregando dados do GitHub...";
   try{
     const ks=Object.keys(BLOGS);
-    const files=["queue","history","produtos","wp_setup","buscas_por_produto","rascunhos","seo","status"];
+    const files=["queue","history","produtos","wp_setup","buscas_por_produto","rascunhos","seo","status","feito","preferencias","analises"];
     const res=await Promise.all(ks.flatMap(k=>files.map(f=>readJSON(`data/${k}/${f}.json`))));
     ks.forEach((k,i)=>{const o={};files.forEach((f,j)=>o[f]=res[i*files.length+j]);D.blogs[k]=o});
-    D.custos=await readJSON("data/custos.json")||{};D.neuron=await readJSON("data/neuron_usage.json")||{};
+    await loadCfg();D.custos=await readJSON("data/custos.json")||{};D.neuron=await readJSON("data/neuron_usage.json")||{};
     await Promise.all([loadRuns(true),loadFeitos()]);
     $("sub").textContent="Dados atualizados às "+new Date().toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"});
     renderAll();
@@ -211,6 +234,7 @@ $("dBody").addEventListener("click",e=>{const b=e.target.closest("[data-ap]");if
   if(!b.dataset.ok){b.dataset.ok=1;b.textContent="Confirmar?";setTimeout(()=>{delete b.dataset.ok;b.textContent="Aprovar"},5000);return}
   run(()=>acao("aprovar",b.dataset.bl,b.dataset.ap,"Aprovando. Em 1 a 2 minutos o post está no ar."))({currentTarget:b});b.closest("tr").style.opacity=.4});
 document.addEventListener("change",e=>{const id=e.target.dataset?.m;if(id){e.target.checked?store.set(id,"1"):store.del(id)}});
+const hasAn=(k,u)=>{const i=D.blogs[k]?.analises||{};return !!(i[u]||Object.keys(i).some(x=>x.replace(/\/$/,"")===String(u).replace(/\/$/,"")))};
 const short=u=>{try{const x=new URL(u);return decodeURIComponent(x.pathname).replace(/\/$/,"")||"/"}catch(e){return u||""}};
 function renderGoogle(){
   const k=$("gBlog").value,st=D.blogs[k]?.status;let o=D.blogs[k]?.seo;
@@ -229,9 +253,9 @@ function renderGoogle(){
   const se=o.serie||[];$("gSerieBox").style.display=se.length?"":"none";if(se.length)drawSerie(se);
   const tipo={quase_topo:["Quase no topo","warn"],longe:["Pode subir","warn"],ctr_baixo:["Poucos cliques","bad"],sem_trafego:["Sem aparecer","bad"]};
   $("gOps").innerHTML=(o.oportunidades||[]).map((p,i)=>`<div class="card" style="margin-bottom:10px"><div class="row" style="justify-content:space-between"><div><span class="tag ${tipo[p.tipo][1]}">${tipo[p.tipo][0]}</span> <b>${esc(p.keyword||short(p.url))}</b>${p.posicao?` · posição ${esc(p.posicao)}`:""}${p.volume?` · ${num(p.volume)} buscas/mês`:""}${p.impressoes?` · ${num(p.impressoes)} impressões`:""}</div>
-   <div class="row">${p.tipo==="sem_trafego"?`<button class="b s" data-gi="1">Pedir indexação</button>`:""}<button class="b s ${p.tipo==="sem_trafego"?"g":""}" data-gm="${i}">Melhorar este post</button></div></div>
+   <div class="row">${p.tipo==="sem_trafego"?`<button class="b s" data-gi="1">Pedir indexação</button>`:""}${p.keyword?(hasAn(k,p.url)?`<button class="b g s" data-ver="${esc(p.url)}">Ver análise técnica</button>`:`<button class="b g s" data-an="${esc(p.url)}" data-kw="${esc(p.keyword)}">Analisar concorrentes</button>`):""}<button class="b s ${p.tipo==="sem_trafego"?"g":""}" data-gm="${i}">Melhorar este post</button></div></div>
    <div class="mut" style="margin-top:6px">${esc(p.acao)} <a href="${esc(p.url)}">${esc(short(p.url))}</a></div>
-   ${p.concorrentes?.length?`<details style="margin-top:8px"><summary>Quem está na frente (${p.concorrentes.filter(c=>!c.meu).length} concorrentes)</summary><ol style="margin:8px 0 0;padding-left:22px">${p.concorrentes.map(c=>`<li style="${c.meu?"font-weight:700;color:var(--co)":""}">${esc(c.titulo)} <span class="mut">${esc(c.dominio)}${c.meu?" (você)":""}</span></li>`).join("")}</ol></details>`:""}</div>`).join("")||'<p class="mut">Nenhuma oportunidade encontrada ainda.</p>';
+   ${p.concorrentes?.length?`<details style="margin-top:8px"><summary>Quem está na frente (${p.concorrentes.filter(c=>!c.meu).length} concorrentes)</summary><ol style="margin:8px 0 0;padding-left:22px">${p.concorrentes.map(c=>`<li style="${c.meu?"font-weight:700;color:var(--co)":""}">${esc(c.titulo)} <span class="mut">${esc(c.dominio)}${c.meu?" (você)":""}</span></li>`).join("")}</ol></details>`:""}<div class="anbox"></div></div>`).join("")||'<p class="mut">Nenhuma oportunidade encontrada ainda.</p>';
   $("gKw").innerHTML=pal.slice(0,150).map(p=>`<tr><td>${esc(p.keyword)}</td><td class="n"><span class="tag ${p.posicao<=3?"ok":p.posicao<=10?"":"warn"}">${esc(p.posicao??"–")}</span></td><td class="n">${num(p.volume)}</td><td class="n">${num(p.cliques)}</td><td class="n">${num(p.impressoes)}</td><td class="n">${p.ctr!=null?esc(p.ctr)+"%":"–"}</td><td><a href="${esc(p.url)}">${esc(short(p.url))}</a></td></tr>`).join("")||'<tr><td colspan="7" class="mut">Nenhuma palavra ainda.</td></tr>';
   const ix=o.indexacao||{},pl=o.plugins||[];const seoPl=pl.filter(p=>/index|seo|rank|yoast|sitemap|cache|speed|autopilot/i.test(p.nome));
   const insp=ix.inspecao||[];const okI=insp.filter(i=>i.veredito==="PASS").length;
@@ -247,12 +271,73 @@ function drawSerie(se){const s=$("gSerie"),draw=()=>{const W=s.clientWidth,H=s.c
   s.innerHTML=`<path d="${line(d=>d.impressoes,mi)}" fill="none" stroke="var(--mut)" stroke-dasharray="4 4" stroke-width="1.5"/><path d="${line(d=>d.cliques,mc)}" fill="none" stroke="var(--co)" stroke-width="2.5"/>
   <text x="${pad}" y="${H-6}" font-size="12" fill="var(--mut)">${esc(se[0].data.slice(5))}</text><text x="${W-pad}" y="${H-6}" font-size="12" fill="var(--mut)" text-anchor="end">${esc(se[se.length-1].data.slice(5))}</text>
   <text x="${pad}" y="14" font-size="12" fill="var(--co)">máx. ${mc} cliques/dia</text>`};if(!s._ro){s._ro=new ResizeObserver(draw);s._ro.observe(s)}draw()}
-$("gOps").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const k=$("gBlog").value;
+$("gOps").addEventListener("click",e=>{const b=e.target.closest("[data-gi],[data-gm]");if(!b)return;const k=$("gBlog").value;
   if(b.dataset.gi)return run(()=>acao("indexar",k,"","Pedindo indexação ao Google e ao Bing."))({currentTarget:b});
   const op=(D.blogs[k].seo.oportunidades||[])[+b.dataset.gm];run(()=>pedido(k+"-melhorar",[{blog:k,atualizar:op.url}],"Melhorando o post. A versão nova chega como rascunho para você aprovar."))({currentTarget:b})});
 $("gUpd").addEventListener("click",run(()=>acao("seo",$("gBlog").value,"","Buscando dados do Google. Em uns 3 minutos clique em Atualizar dados.")));
 $("gIdx").addEventListener("click",run(()=>acao("indexar",$("gBlog").value,"","Pedindo indexação de todos os posts ao Google (sitemap) e ao Bing/ChatGPT (IndexNow).")));
-function renderAll(){renderGoogle();renderDrafts();renderBlogs();renderCustos();renderSug();renderProdSel();renderQueue();renderProds();renderHist();renderRuns();renderIdeias()}
+
+const DIAS=["seg","ter","qua","qui","sex","sáb","dom"];
+let CFG=null;
+async function loadCfg(){try{const t=await gh("/contents/config/blogs.yaml?ref=main",{raw:true,soft:true});CFG=t&&window.jsyaml?jsyaml.load(t):null}catch(e){CFG=null}}
+function blogCfg(k){const d=CFG?.defaults||{},b=CFG?.blogs?.[k]||{},p=D.blogs[k]?.preferencias||{};
+  return{weekdays:p.weekdays??b.weekdays??d.weekdays??[0,1,2,3,4,5,6],refresh:p.refresh_weekdays??b.refresh_weekdays??d.refresh_weekdays??[],n:+(p.posts_por_dia??b.posts_per_run??d.posts_per_run??1),pubNovo:!!p.publicar_novos_direto,pubMel:!!p.aplicar_melhorias_direto,ativo:!String(b.wp_user||"").includes("TODO")}}
+function renderFeito(){
+  const k=$("fBlog").value,tp=$("fTipo").value,all=[...(D.blogs[k]?.feito||[])].reverse();
+  const tipos=[...new Set(all.map(x=>x.tipo))];const cur=tp;$("fTipo").innerHTML='<option value="">Todos os tipos</option>'+tipos.map(t=>`<option ${t===cur?"selected":""}>${esc(t)}</option>`).join("");
+  const it=all.filter(x=>!tp||x.tipo===tp);let lastDay="";
+  $("fList").innerHTML=it.map(x=>{const day=(x.quando||"").slice(0,10);const h=day!==lastDay?`<h3 style="margin:18px 0 8px">${esc(new Date(day+"T12:00").toLocaleDateString("pt-BR",{weekday:"long",day:"2-digit",month:"long"}))}</h3>`:"";lastDay=day;
+    return h+`<div class="card" style="margin-bottom:8px"><div class="row" style="align-items:flex-start;flex-wrap:nowrap"><span style="color:var(--ok);font-size:22px;line-height:1">✓</span><div><span class="tag">${esc(x.tipo)}</span> <b>${esc(x.titulo)}</b> <span class="mut">${esc((x.quando||"").slice(11,16))}</span>${x.url?` · <a href="${esc(x.url)}">abrir</a>`:""}
+    ${x.detalhes?.length?`<details style="margin-top:6px"><summary class="mut">O que foi feito (${x.detalhes.length})</summary><ul style="margin:6px 0 0;padding-left:20px">${x.detalhes.map(d=>`<li>${esc(d)}</li>`).join("")}</ul></details>`:""}</div></div></div>`}).join("")||'<p class="mut">Nada registrado ainda para este blog.</p>';
+}
+function agendaItems(){const out=[];const today=new Date();
+  for(const k of Object.keys(BLOGS)){const c=blogCfg(k);if(!c.ativo)continue;const q=[...queue(k)];let qi=0;
+    for(let i=0;i<30;i++){const d=new Date(today);d.setDate(today.getDate()+i);const wd=(d.getDay()+6)%7;
+      if(i===0&&new Date().getHours()>=8)continue;
+      if(c.refresh.includes(wd))out.push({d,k,tipo:"melhoria",txt:"Melhorar o post antigo que mais precisa"});
+      else if(c.weekdays.includes(wd))for(let n=0;n<c.n;n++){const x=q[qi++];out.push({d,k,tipo:"novo",txt:x?x.keyword:"Pauta automática (o sistema escolhe pelas buscas)",x})}}}
+  return out.sort((a,b)=>a.d-b.d)}
+function renderAgenda(){const f=$("aBlog").value,it=agendaItems().filter(x=>!f||x.k===f);let last="";
+  const nNovos=it.filter(x=>x.tipo==="novo").length,nAuto=it.filter(x=>x.tipo==="novo"&&!x.x).length;
+  $("aList").innerHTML=`<div class="grid" style="margin-bottom:14px"><div class="card"><h3>Artigos novos</h3><div class="big">${nNovos}</div><div class="mut">${nAuto?nAuto+" sem pauta na fila (o sistema escolhe sozinho)":"todos com pauta escolhida"}</div></div><div class="card"><h3>Melhorias</h3><div class="big">${it.length-nNovos}</div><div class="mut">posts antigos reescritos</div></div><div class="card"><h3>Custo estimado</h3><div class="big">~US$ ${(it.length*0.08).toFixed(2)}</div><div class="mut">pelo custo médio medido de ~US$ 0,06 a 0,10 por artigo</div></div></div>`+
+  it.map(x=>{const ds=x.d.toLocaleDateString("pt-BR",{weekday:"short",day:"2-digit",month:"2-digit"});const h=ds!==last?`<div style="margin:14px 0 4px;font-weight:700">${esc(ds)}</div>`:"";last=ds;
+   const c=blogCfg(x.k);const pub=x.tipo==="novo"?(c.pubNovo?'<span class="tag ok">vai direto ao ar</span>':'<span class="tag">rascunho</span>'):(c.pubMel?'<span class="tag ok">aplica direto</span>':'<span class="tag">rascunho</span>');
+   return h+`<div class="row" style="padding:6px 0;border-bottom:1px solid var(--line)"><span class="tag ${x.tipo==="novo"?"":"warn"}">${x.tipo==="novo"?"novo":"melhoria"}</span><b>${esc(x.txt)}</b><span class="mut">${esc(BLOGS[x.k].nome)}${x.x?.volume?" · "+num(x.x.volume)+" buscas/mês":""}${x.x?.product_id?" · "+esc(pname(x.k,x.x.product_id)):""}</span>${pub}</div>`}).join("")}
+function renderAjustes(){const k=$("jBlog").value,c=blogCfg(k);
+  $("jPubNovo").checked=c.pubNovo;$("jPubMel").checked=c.pubMel;$("jN").value=String(c.n);
+  $("jDias").innerHTML=DIAS.map((d,i)=>`<label style="font-weight:400;display:flex;gap:6px;align-items:center;margin:0 10px 0 0"><input type="checkbox" data-jd="${i}" style="width:22px;min-height:22px" ${c.weekdays.includes(i)?"checked":""}>${d}</label>`).join("");
+  $("jRef").innerHTML=DIAS.map((d,i)=>`<label style="font-weight:400;display:flex;gap:6px;align-items:center;margin:0 10px 0 0"><input type="checkbox" data-jr="${i}" style="width:22px;min-height:22px" ${c.refresh.includes(i)?"checked":""}>${d}</label>`).join("");
+  const per=c.weekdays.length*c.n*4.3+c.refresh.length*4.3;$("jCusto").textContent=`≈ ${Math.round(per)} artigos por mês neste blog, uns US$ ${(per*0.08).toFixed(2)} de API do Claude.`;
+}
+$("jSave").addEventListener("click",run(async()=>{const k=$("jBlog").value,p=`data/${k}/preferencias.json`;
+  const prefs={...(D.blogs[k]?.preferencias||{}),publicar_novos_direto:$("jPubNovo").checked,aplicar_melhorias_direto:$("jPubMel").checked,
+    weekdays:[...document.querySelectorAll("[data-jd]:checked")].map(x=>+x.dataset.jd),refresh_weekdays:[...document.querySelectorAll("[data-jr]:checked")].map(x=>+x.dataset.jr),posts_por_dia:+$("jN").value};
+  const cur=await gh("/contents/"+p+"?ref=main",{soft:true});
+  await gh("/contents/"+p,{method:"PUT",body:JSON.stringify({message:"Ajustes pelo painel: "+k,content:b64(JSON.stringify(prefs,null,2)),branch:"main",...(cur?{sha:cur.sha}:{})})});
+  D.blogs[k].preferencias=prefs;renderAjustes();renderAgenda();toast("Ajustes salvos. Valem a partir da próxima execução.")}));
+document.addEventListener("change",e=>{if(e.target.matches("[data-jd],[data-jr],#jN"))renderAjustesCost()});
+function renderAjustesCost(){const w=document.querySelectorAll("[data-jd]:checked").length,r=document.querySelectorAll("[data-jr]:checked").length,n=+$("jN").value;const per=w*n*4.3+r*4.3;$("jCusto").textContent=`≈ ${Math.round(per)} artigos por mês neste blog, uns US$ ${(per*0.08).toFixed(2)} de API do Claude.`}
+$("aBlog").innerHTML='<option value="">Todos os blogs</option>'+opts();$("aBlog").addEventListener("change",renderAgenda);
+$("fTipo").addEventListener("change",renderFeito);
+$("aFill").addEventListener("click",run(()=>{const k=$("aBlog").value||"brasmed";return acao("produto-pautas",k,"","Buscando pautas novas no Google/DataForSEO para "+BLOGS[k].nome+". Em uns 5 minutos clique em Atualizar dados.")}));
+// analise de concorrentes
+async function verAnalise(k,url,box){const idx=D.blogs[k]?.analises||{};const it=idx[url]||Object.entries(idx).find(([u])=>u.replace(/\/$/,"")===url.replace(/\/$/,""))?.[1];if(!it){box.innerHTML="";return}
+  box.innerHTML='<p class="mut">Carregando análise...</p>';const a=await readJSON(`data/${k}/${it.arquivo}`);if(!a){box.innerHTML="";return}
+  const m=a.meu||{},c=a.media_concorrentes||{};const rows=[["Palavras","palavras"],["Subtítulos H2","h2"],["Subtítulos H3","h3"],["Imagens","imagens"],["Tabelas","tabelas"],["Listas","listas"],["Links externos (fontes)","links_externos"],["Links internos","links_internos"]];
+  box.innerHTML=`<div class="card" style="background:var(--bg);margin-top:10px"><p><b>Resumo:</b> ${esc(a.resumo)}</p>
+  <div class="scroll"><table><thead><tr><th>Item</th><th class="n">Meu artigo</th><th class="n">Média do top</th></tr></thead><tbody>${rows.map(([l,f])=>`<tr><td>${l}</td><td class="n">${num(m[f])}</td><td class="n">${num(c[f])}</td></tr>`).join("")}
+  <tr><td>FAQ</td><td class="n">${m.faq?"sim":"não"}</td><td class="n">${(a.concorrentes||[]).filter(x=>x.faq).length} de ${(a.concorrentes||[]).length}</td></tr><tr><td>Vídeo</td><td class="n">${m.video?"sim":"não"}</td><td class="n">${(a.concorrentes||[]).filter(x=>x.video).length} de ${(a.concorrentes||[]).length}</td></tr></tbody></table></div>
+  <h3 style="margin:14px 0 6px">O que eles têm e o meu não tem</h3>${(a.pontos||[]).map(p=>`<div style="padding:8px 0;border-bottom:1px solid var(--line)"><span class="tag ${p.impacto==="alto"?"bad":p.impacto==="medio"?"warn":""}">impacto ${esc(p.impacto)}</span> <b>${esc(p.area)}</b><div class="mut"><b>Concorrentes:</b> ${esc(p.concorrentes)}</div><div class="mut"><b>Meu artigo:</b> ${esc(p.meu_artigo)}</div><div><b>Como corrigir:</b> ${esc(p.como_corrigir)}</div></div>`).join("")}
+  <h3 style="margin:14px 0 6px">Concorrentes analisados</h3><ol style="padding-left:20px">${(a.concorrentes||[]).map(x=>`<li>${esc(x.titulo_google||x.titulo_seo)} <span class="mut">${num(x.palavras)} palavras · ${num(x.h2)} H2</span></li>`).join("")}</ol>
+  ${it.aplicada?`<p><span class="tag ok">✓ correções aplicadas em ${esc(String(it.aplicada).slice(0,10))}</span></p>`:`<div class="row"><button class="b s" data-apl="${esc(url)}">Aplicar correções no artigo</button><label style="font-weight:400;display:flex;gap:6px;align-items:center;margin:0"><input type="checkbox" data-aplpub style="width:20px;min-height:20px"> direto no ar</label></div>`}</div>`;
+}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-an],[data-ver],[data-apl]");if(!b)return;const k=$("gBlog").value;
+  if(b.dataset.ver){const box=b.closest(".card").querySelector(".anbox");box.innerHTML?box.innerHTML="":verAnalise(b.dataset.vk||k,b.dataset.ver,box);return}
+  if(b.dataset.an)return run(()=>pedido((b.dataset.vk||k)+"-analise",[{blog:b.dataset.vk||k,analisar:b.dataset.an,keyword:b.dataset.kw||""}],"Analisando os concorrentes. Em uns 3 minutos clique em Atualizar dados e depois em Ver análise."))({currentTarget:b});
+  if(b.dataset.apl){const pub=b.parentElement.querySelector("[data-aplpub]")?.checked;const kk=b.closest("[data-blog]")?.dataset.blog||k;
+    return run(()=>pedido(kk+"-melhorar",[{blog:kk,atualizar:b.dataset.apl,...(pub?{publicar:"sim"}:{})}],"Reescrevendo o artigo com as correções da análise. "+(pub?"Vai direto ao ar (se passar na trava de qualidade).":"Chega como rascunho para você aprovar.")))({currentTarget:b})}
+});
+function renderAll(){renderFeito();renderAgenda();renderAjustes();renderGoogle();renderDrafts();renderBlogs();renderCustos();renderSug();renderProdSel();renderQueue();renderProds();renderHist();renderRuns();renderIdeias()}
 function renderBlogs(){
   const maxQ=Math.max(1,...Object.keys(BLOGS).map(k=>queue(k).length));
   $("blogs").innerHTML=Object.entries(BLOGS).map(([k,b])=>{const q=queue(k).length,h=hist(k).length,p=prods(k).length,ws=D.blogs[k]?.wp_setup;
@@ -329,10 +414,10 @@ function renderIdeias(){
 $("ideias").addEventListener("click",e=>{const d=e.target.dataset;if(!d?.kw)return;sync(d.bl);$("wKw").value=d.kw;show("escrever")});
 $("wBlog").addEventListener("change",renderProdSel);
 $("wGo").addEventListener("click",run(async()=>{const k=$("wBlog").value,kw=$("wKw").value.trim();if(!kw){toast("Digite a palavra-chave.");return}
-  await pedido(k+"-painel",[{blog:k,keyword:kw,...($("wProd").value?{produto:$("wProd").value}:{})}],"Pedido enviado. O rascunho aparece no WordPress em uns 10 a 15 minutos.");$("wKw").value=""}));
+  await pedido(k+"-painel",[{blog:k,keyword:kw,...($("wProd").value?{produto:$("wProd").value}:{}),...($("wPub").checked?{publicar:"sim"}:{})}],"Pedido enviado. O rascunho aparece no WordPress em uns 10 a 15 minutos.");$("wKw").value=""}));
 $("wNext").addEventListener("click",run(()=>acao("diario",$("wBlog").value)));
-$("mGo").addEventListener("click",run(()=>{const k=$("mBlog").value;return pedido(k+"-melhorar",Array.from({length:+$("mN").value},()=>({blog:k,atualizar:"proximo"})))}));
-$("mUrlGo").addEventListener("click",run(()=>{const u=$("mUrl").value.trim();if(!/^https?:\/\//.test(u)){toast("Cole o endereço completo do post.");return}return pedido($("mBlog").value+"-melhorar",[{blog:$("mBlog").value,atualizar:u}])}));
+$("mGo").addEventListener("click",run(()=>{const k=$("mBlog").value;return pedido(k+"-melhorar",Array.from({length:+$("mN").value},()=>({blog:k,atualizar:"proximo",...($("mPub").checked?{publicar:"sim"}:{})})))}));
+$("mUrlGo").addEventListener("click",run(()=>{const u=$("mUrl").value.trim();if(!/^https?:\/\//.test(u)){toast("Cole o endereço completo do post.");return}return pedido($("mBlog").value+"-melhorar",[{blog:$("mBlog").value,atualizar:u,...($("mPub").checked?{publicar:"sim"}:{})}])}));
 $("mWp").addEventListener("click",run(()=>acao("arrumar-wp",$("mBlog").value,"","Arrumando o WordPress. O relatório aparece em Atividade.")));
 $("nGo").addEventListener("click",run(()=>{const t=$("nTema").value.trim();if(!t){toast("Digite um tema.");return}return pedido($("nBlog").value+"-nicho",[{blog:$("nBlog").value,nicho:t}],"Pesquisando. Em uns 5 minutos clique em Atualizar dados.")}));
 $("tokSave").addEventListener("click",async()=>{const t=$("tok").value.trim();if(t)store.set("bap_token",t);store.set("bap_repo",$("repo").value.trim()||"tjoficial-bb/blog-autopilot");$("tok").value="";

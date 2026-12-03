@@ -47,4 +47,6 @@ def run(blog: Blog) -> list[str]:
         except Exception as e:  # noqa: BLE001
             log(blog.data_dir, f"capa {h['wp_id']}: {e}")
             feitos.append(f"post {h['wp_id']}: ERRO {str(e)[:120]}")
+    from .storage import registrar
+    registrar(blog.data_dir, "capas refeitas", f"{len([f for f in feitos if 'ERRO' not in f])} capas no formato novo", blog.url, feitos)
     return feitos

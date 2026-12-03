@@ -162,7 +162,7 @@ def test_pedidos(monkeypatch, tmp_path):
     pasta.mkdir()
     (pasta / "p1.yaml").write_text("artigos:\n  - blog: teste\n    keyword: x review\n    produto: moringa\n")
     calls = []
-    monkeypatch.setattr(pl, "run_one", lambda b, keyword, product_id=None: calls.append((b.key, keyword, product_id))
+    monkeypatch.setattr(pl, "run_one", lambda b, keyword, product_id=None, **k: calls.append((b.key, keyword, product_id))
                         or {"url": "u", "words": 2100, "neuron_score": 75})
     monkeypatch.setattr(runmod, "__file__", str(tmp_path / "run.py"))
     try:

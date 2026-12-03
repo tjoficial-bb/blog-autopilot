@@ -13,7 +13,7 @@ from . import compliance, cta, design, images, keywords, writer
 from .config import Blog
 from .neuron import Neuron, brief_from_query, missing_terms
 from .site_profile import load_profile
-from .storage import log, now, read_json, write_json
+from .storage import log, now, read_json, registrar, write_json
 from .wordpress import WordPress, strip_html
 
 T = {
@@ -172,8 +172,14 @@ def pick_category(blog: Blog, item: dict[str, Any], article: dict[str, Any]) -> 
     return best  # None = categoria padrao do site
 
 
+def preferencias(blog: Blog) -> dict[str, Any]:
+    """Escolhas feitas no painel: publicar direto? aplicar melhorias direto?"""
+    return read_json(blog.data_dir / "preferencias.json", {})
+
+
 def run_one(blog: Blog, keyword: str | None = None, dry_run: bool = False,
-            product_id: str | None = None, existing: dict[str, Any] | None = None) -> dict[str, Any]:
+            product_id: str | None = None, existing: dict[str, Any] | None = None,
+            publicar: bool | None = None, instrucoes: str | None = None) -> dict[str, Any]:
     """existing = post publicado a atualizar: {id, url, slug, title, html}."""
     d = blog.data_dir
     profile = load_profile(blog)
@@ -226,6 +232,8 @@ def run_one(blog: Blog, keyword: str | None = None, dry_run: bool = False,
         except Exception as e:  # noqa: BLE001
             log(d, f"Briefing proprio falhou ({e}); seguindo so com a pesquisa")
 
+    if instrucoes:
+        item["instrucoes_extra"] = instrucoes
     # 3. Pesquisa + escrita
     notes = writer.research(blog, item, product)
     history = read_json(d / "history.json", [])
@@ -239,6 +247,7 @@ def run_one(blog: Blog, keyword: str | None = None, dry_run: bool = False,
 
     # 4. Revisao: nota NeuronWriter + tamanho minimo + promessas proibidas
     score = None
+    revisoes: list[str] = []
     min_words = int(blog.word_count_min)
     for rnd in range(blog.max_revisions + 1):
         banned = compliance.banned_claims(article["html"] + json.dumps(article["cta_copy"], ensure_ascii=False),
@@ -262,6 +271,7 @@ def run_one(blog: Blog, keyword: str | None = None, dry_run: bool = False,
         rev = writer.revise(blog, article, miss, banned, score, min_words=min_words, words=words)
         article.update({k: rev[k] for k in ("html", "seo_title", "meta_description")})
         log(d, f"Revisado: {rev['changes'][:200]}")
+        revisoes.append(rev["changes"][:400])
 
     # 5. Originalidade
     try:
@@ -304,11 +314,56 @@ def run_one(blog: Blog, keyword: str | None = None, dry_run: bool = False,
     (art_dir / f"{article['slug']}.html").write_text(preview_page(article, final_html, cover_url), encoding="utf-8")
     write_json(art_dir / f"{article['slug']}.json", {**report, "article": article})
 
+    # o que mudou (aparece no painel com check)
+    mudancas = []
+    if existing:
+        antes = body_words(existing.get("html") or "")
+        mudancas.append(f"Texto reescrito: {antes} -> {report['words']} palavras")
+    else:
+        mudancas.append(f"Artigo novo com {report['words']} palavras")
+    if score is not None:
+        mudancas.append(f"Nota de SEO (NeuronWriter/analise propria): {score:.0f} (meta {blog.min_neuron_score})")
+    mudancas.append(f"Titulo SEO: {article['seo_title']}")
+    mudancas.append(f"Meta descricao: {article['meta_description']}")
+    if product:
+        mudancas.append(f"CTAs para {product.name}: topo, meio, caixa de produto, final e barra fixa no celular")
+    if cover_id:
+        mudancas.append("Capa nova a prova de corte + imagens no corpo com texto alternativo")
+    if article.get("faq"):
+        mudancas.append(f"FAQ com {len(article['faq'])} perguntas + marcacao FAQ para o Google")
+    if article.get("sources"):
+        mudancas.append(f"{len(article['sources'])} fontes citadas com link")
+    mudancas.append("Marcacao Article (schema) + resposta rapida no inicio (ajuda IAs a citar o post)")
+    if instrucoes:
+        mudancas.append("Plano da analise de concorrentes aplicado")
+    mudancas += [f"Revisao: {r}" for r in revisoes]
+    if banned_final:
+        mudancas.append(f"ATENCAO: frases de promessa ainda presentes: {', '.join(banned_final[:3])}")
+    report["mudancas"] = mudancas
+
+    # publicar direto? (escolha do painel) - com trava de qualidade
+    prefs = preferencias(blog)
+    if publicar is None:
+        publicar = bool(prefs.get("aplicar_melhorias_direto" if existing else "publicar_novos_direto"))
+    trava = []
+    if banned_final:
+        trava.append("frases de promessa proibidas")
+    if report["words"] < min_words:
+        trava.append("texto curto")
+    if score is not None and score < blog.min_neuron_score - 8:
+        trava.append(f"nota {score:.0f} baixa")
+    if overlap > 0.3:
+        trava.append("texto repete outro post")
+    if publicar and trava:
+        log(d, f"Publicacao direta BLOQUEADA pela trava de qualidade ({', '.join(trava)}): fica como rascunho")
+        mudancas.append(f"Ficou como rascunho pela trava de qualidade: {', '.join(trava)}")
+        publicar = False
+
     # 7. WordPress + NeuronWriter
     if wp is not None:
         post = wp.create_post(
             title=("🔄 " + article["h1"]) if existing else article["h1"], content=final_html, slug=article["slug"], excerpt=article["excerpt"],
-            status=blog.publish_status, category=pick_category(blog, item, article),
+            status="publish" if (publicar and not existing) else blog.publish_status, category=pick_category(blog, item, article),
             tags=article.get("tags"), seo_title=article["seo_title"],
             meta_description=article["meta_description"], focus_keyword=item["keyword"],
             featured_media=cover_id, replaces=existing["id"] if existing else None,
@@ -325,6 +380,23 @@ def run_one(blog: Blog, keyword: str | None = None, dry_run: bool = False,
     write_json(d / "history.json", history)
     if not keyword:
         keywords.pop_item(blog, item["keyword"])
+    if wp is not None:
+        if existing and publicar:
+            from . import aprovar
+            aprovar.aprovar(blog, [report["wp_id"]], registrar_feito=False)
+            report["status"] = "publish"
+            registrar(d, "melhoria aplicada", article["h1"], existing["url"], mudancas)
+        elif existing:
+            registrar(d, "melhoria (rascunho)", article["h1"], existing["url"], mudancas)
+        elif report.get("status") == "publish":
+            registrar(d, "artigo publicado", article["h1"], report.get("url"), mudancas)
+            try:
+                from .seo_data import enviar_sitemap
+                enviar_sitemap(blog)
+            except Exception:  # noqa: BLE001
+                pass
+        else:
+            registrar(d, "artigo novo (rascunho)", article["h1"], report.get("url"), mudancas)
     return report
 
 

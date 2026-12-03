@@ -58,7 +58,8 @@ def candidates(blog: Blog) -> list[dict[str, Any]]:
     return sorted(out, key=lambda c: (-c["impressions"], c["words"]))
 
 
-def refresh_one(blog: Blog, post_url: str | None = None, dry_run: bool = False) -> dict[str, Any]:
+def refresh_one(blog: Blog, post_url: str | None = None, dry_run: bool = False,
+                publicar: bool | None = None, usar_analise: bool = True) -> dict[str, Any]:
     cands = candidates(blog)
     if post_url:
         cands = [c for c in cands if _norm(c["url"]) == _norm(post_url)] or cands[:0]
@@ -87,4 +88,12 @@ def refresh_one(blog: Blog, post_url: str | None = None, dry_run: bool = False) 
     keyword = keyword or guess["keyword"]
     product_id = guess.get("product_id")
     log(blog.data_dir, f"Atualizando {c['url']} (keyword: {keyword}, {c['words']} palavras hoje)")
-    return run_one(blog, keyword=keyword, dry_run=dry_run, product_id=product_id, existing=existing)
+    from . import analise
+    plano = analise.instrucoes(blog, c["url"]) if usar_analise else None
+    if plano:
+        log(blog.data_dir, "Usando o plano da analise de concorrentes")
+    rep = run_one(blog, keyword=keyword, dry_run=dry_run, product_id=product_id, existing=existing,
+                  publicar=publicar, instrucoes=plano)
+    if plano:
+        analise.marcar_aplicada(blog, c["url"])
+    return rep

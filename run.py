@@ -101,12 +101,21 @@ def cmd_pedidos(blogs) -> None:
                     res = niche_research(blog, item["nicho"])
                     resultados.append({**item, "ideias": res.get("ideias", [])[:40]})
                     continue
+                pub = item.get("publicar")
+                publicar = None if pub in (None, "") else str(pub).lower() in ("sim", "true", "1", "yes")
+                if item.get("analisar"):
+                    from autopilot import analise
+                    a = analise.analisar(blog, item["analisar"], item.get("keyword") or "", item.get("posicao"))
+                    resultados.append({**item, "pontos": len(a["pontos"]), "resumo": a["resumo"][:300]})
+                    print(f"[{blog.key}] ANALISE OK -> {len(a['pontos'])} pontos")
+                    continue
                 if item.get("atualizar"):
                     from autopilot.refresh import refresh_one
                     alvo = item["atualizar"]
-                    rep = refresh_one(blog, post_url=None if str(alvo).lower() in ("proximo", "auto") else alvo)
+                    rep = refresh_one(blog, post_url=None if str(alvo).lower() in ("proximo", "auto") else alvo,
+                                      publicar=publicar)
                 else:
-                    rep = run_one(blog, keyword=item["keyword"], product_id=item.get("produto"))
+                    rep = run_one(blog, keyword=item["keyword"], product_id=item.get("produto"), publicar=publicar)
                 resultados.append({**item, "url": rep.get("url"), "palavras": rep["words"],
                                    "nota": rep["neuron_score"]})
                 print(f"[{blog.key}] OK -> {rep.get('url')}")
@@ -226,7 +235,11 @@ def main() -> None:
             if "TODO" in str(blog.get("wp_user")):
                 print(f"[{key}] ainda sem usuario do WordPress configurado, pulando")
                 continue
-            if not args.blog and today in (blog.get("refresh_weekdays") or []):
+            from autopilot.pipeline import preferencias
+            prefs = preferencias(blog)
+            dias_novos = prefs.get("weekdays", blog.get("weekdays") or list(range(7)))
+            dias_melhoria = prefs.get("refresh_weekdays", blog.get("refresh_weekdays") or [])
+            if not args.blog and today in dias_melhoria:
                 try:
                     from autopilot.refresh import refresh_one
                     rep = refresh_one(blog)
@@ -235,10 +248,10 @@ def main() -> None:
                     failed = True
                     print(f"[{key}] ERRO na atualizacao:\n{traceback.format_exc()}")
                 continue
-            if not args.blog and today not in (blog.get("weekdays") or range(7)):
+            if not args.blog and today not in dias_novos:
                 print(f"[{key}] hoje nao e dia de artigo, pulando")
                 continue
-            for _ in range(blog.posts_per_run):
+            for _ in range(int(prefs.get("posts_por_dia", blog.posts_per_run))):
                 try:
                     rep = run_one(blog)
                     print(f"[{key}] OK -> {rep.get('url') or rep['slug']} (nota {rep['neuron_score']})")

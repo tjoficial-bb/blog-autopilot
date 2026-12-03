@@ -27,3 +27,11 @@ def log(blog_dir: Path, message: str) -> None:
     print(line)
     with (blog_dir / "log.txt").open("a", encoding="utf-8") as f:
         f.write(line + "\n")
+
+
+def registrar(data_dir: Path, tipo: str, titulo: str, url: str | None = None, detalhes: list[str] | None = None) -> None:
+    """Diario do que foi feito (aparece com check no painel)."""
+    f = data_dir / "feito.json"
+    itens = read_json(f, [])
+    itens.append({"quando": now(), "tipo": tipo, "titulo": titulo, "url": url, "detalhes": detalhes or []})
+    write_json(f, itens[-600:])

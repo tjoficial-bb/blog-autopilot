@@ -127,4 +127,7 @@ def run(blog: Blog, apply: bool = True) -> dict[str, Any]:
     ]
     write_json(blog.data_dir / "wp_setup.json", report)
     log(blog.data_dir, "WordPress arrumado: " + " | ".join(report["feito"]))
+    from .storage import registrar
+    registrar(blog.data_dir, "site arrumado", "WordPress: categorias, comentarios e pings", blog.url,
+              report["feito"] + ["Categorias: " + ", ".join(c["name"] for c in report.get("categorias", []))])
     return report
