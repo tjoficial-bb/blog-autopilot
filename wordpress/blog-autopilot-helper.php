@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Blog Autopilot Helper
  * Description: Blog Autopilot: campos SEO (Rank Math/Yoast) pela API, barra de CTA no celular, robots.txt liberado para IAs, /llms.txt e aviso IndexNow (Bing/ChatGPT) ao publicar.
- * Version: 1.4
+ * Version: 1.5
  *
  * Instalacao: envie este arquivo para wp-content/mu-plugins/ (crie a pasta se nao existir).
  * Ou compacte em .zip e instale em Plugins > Adicionar novo > Enviar plugin.
@@ -30,7 +30,28 @@ add_action('init', function () {
 add_action('rest_api_init', function () {
     register_rest_route('autopilot/v1', '/ping', array(
         'methods' => 'GET', 'permission_callback' => '__return_true',
-        'callback' => function () { return array('ok' => true, 'version' => '1.4'); },
+        'callback' => function () { return array('ok' => true, 'version' => '1.5'); },
+    ));
+});
+
+// 0b) IndexNow em lote (o sistema chama para avisar Bing/ChatGPT/Copilot sobre varios posts)
+add_action('rest_api_init', function () {
+    register_rest_route('autopilot/v1', '/indexnow', array(
+        'methods' => 'POST',
+        'permission_callback' => function () { return current_user_can('publish_posts'); },
+        'callback' => function ($req) {
+            $host = parse_url(home_url(), PHP_URL_HOST);
+            $urls = array_values(array_filter((array) $req->get_param('urls'), function ($u) use ($host) {
+                return is_string($u) && parse_url($u, PHP_URL_HOST) === $host;
+            }));
+            if (!$urls) return new WP_Error('sem_urls', 'Nenhuma URL deste site', array('status' => 400));
+            $r = wp_remote_post('https://api.indexnow.org/indexnow', array(
+                'timeout' => 20, 'headers' => array('Content-Type' => 'application/json; charset=utf-8'),
+                'body' => wp_json_encode(array('host' => $host, 'key' => bap_indexnow_key(),
+                    'keyLocation' => home_url('/' . bap_indexnow_key() . '.txt'), 'urlList' => array_slice($urls, 0, 10000))),
+            ));
+            return array('enviadas' => count($urls), 'status' => is_wp_error($r) ? $r->get_error_message() : wp_remote_retrieve_response_code($r));
+        },
     ));
 });
 

@@ -122,7 +122,7 @@ def cmd_pedidos(blogs) -> None:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description="Blog Autopilot")
-    ap.add_argument("acao", choices=["check", "analisar", "pautas", "escrever", "diario", "pedidos", "atualizar", "nicho", "ofertas", "catalogo", "produto-pautas", "arrumar-wp", "rascunhos", "aprovar"])
+    ap.add_argument("acao", choices=["check", "analisar", "pautas", "escrever", "diario", "pedidos", "atualizar", "nicho", "ofertas", "catalogo", "produto-pautas", "arrumar-wp", "rascunhos", "aprovar", "seo", "indexar"])
     ap.add_argument("blog", nargs="?")
     ap.add_argument("--kw", help="palavra-chave especifica (pula a fila)")
     ap.add_argument("--n", type=int, default=30, help="quantas pautas gerar")
@@ -157,6 +157,23 @@ def main() -> None:
                     print(f"[{key}] {len(aprovar.listar(b))} rascunhos esperando aprovacao")
             except Exception as e:  # noqa: BLE001
                 print(f"[{key}] ERRO rascunhos: {e}")
+        return
+
+    if args.acao in ("seo", "indexar"):
+        from autopilot import seo_data
+        for key, b in blogs.items():
+            if (args.blog and key != args.blog) or "TODO" in str(b.get("wp_user")) or not os.getenv(b.get("wp_password_env") or "", ""):
+                continue
+            try:
+                if args.acao == "indexar":
+                    print(f"[{key}] INDEXACAO:", *seo_data.indexar(b), sep="\n  - ")
+                else:
+                    o = seo_data.run(b)
+                    t = o.get("totais") or {}
+                    print(f"[{key}] {o.get('posts_publicados', '?')} posts | fonte {o['fonte']} | {len(o.get('palavras') or [])} palavras "
+                          f"| cliques {t.get('cliques', '-')} | {len(o.get('oportunidades', []))} oportunidades", *o["avisos"], sep="\n  ! ")
+            except Exception as e:  # noqa: BLE001
+                print(f"[{key}] ERRO seo: {e}")
         return
 
     if args.acao == "arrumar-wp":

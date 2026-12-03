@@ -10,7 +10,7 @@ on:
   workflow_dispatch:            # botao "Run workflow" para rodar na hora
     inputs:
       acao:
-        description: "diario | check | aprovar (keyword = ids) | rascunhos | pautas | atualizar (keyword = URL) | nicho (keyword = tema) | produto-pautas | catalogo"
+        description: "diario | check | seo | indexar | aprovar (keyword = ids) | rascunhos | pautas | atualizar (keyword = URL) | nicho (keyword = tema) | produto-pautas | catalogo"
         required: false
         default: diario
       blog:
@@ -70,6 +70,8 @@ jobs:
           elif [ "${{ inputs.acao }}" = "atualizar" ]; then
             if [ -n "${{ inputs.keyword }}" ]; then python run.py atualizar "${{ inputs.blog }}" --url "${{ inputs.keyword }}";
             else python run.py atualizar "${{ inputs.blog }}"; fi
+          elif [ "${{ inputs.acao }}" = "seo" ] || [ "${{ inputs.acao }}" = "indexar" ]; then
+            python run.py ${{ inputs.acao }} ${{ inputs.blog }}
           elif [ "${{ inputs.acao }}" = "aprovar" ]; then
             python run.py aprovar "${{ inputs.blog }}" --ids "${{ inputs.keyword }}"
           elif [ "${{ inputs.acao }}" = "arrumar-wp" ]; then
@@ -93,6 +95,11 @@ jobs:
           else
             python run.py diario
           fi
+      - name: Dados do Google (toda segunda-feira)
+        if: ${{ github.event_name == 'schedule' && always() }}
+        continue-on-error: true
+        run: |
+          if [ "$(date -u +%u)" = "1" ]; then python run.py seo; fi
       - name: Lista de rascunhos para o painel
         if: always()
         continue-on-error: true

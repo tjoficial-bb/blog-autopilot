@@ -68,4 +68,9 @@ def aprovar(blog: Blog, ids: list[int]) -> list[str]:
             h["aprovado_em"] = datetime.now().isoformat(timespec="seconds")
     write_json(blog.data_dir / "history.json", hs)
     listar(blog)
+    try:  # avisa o Google que ha conteudo novo (Bing/ChatGPT sao avisados pelo plugin ao publicar)
+        from .seo_data import enviar_sitemap
+        feitos += enviar_sitemap(blog)
+    except Exception:  # noqa: BLE001
+        pass
     return feitos

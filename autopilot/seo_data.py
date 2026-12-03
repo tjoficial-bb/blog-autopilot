@@ -1,0 +1,262 @@
+"""Dados de SEO para o painel: Search Console (cliques, impressoes, CTR, posicao, indexacao),
+DataForSEO (posicoes no Google e concorrentes) e WordPress (posts, plugins).
+
+Tudo vai para data/<blog>/seo.json. Custo: Search Console e WordPress sao gratis;
+DataForSEO ~US$ 0,03 por blog (posicoes) + ~US$ 0,002 por palavra analisada (concorrentes).
+"""
+from __future__ import annotations
+
+import os
+from datetime import date, datetime, timedelta
+from typing import Any
+from urllib.parse import urlparse
+
+import requests
+
+from . import dataforseo
+from .config import ROOT, Blog
+from .storage import log, read_json, write_json
+from .wordpress import WordPress
+
+# CTR medio esperado por posicao (estudos de mercado, aproximado)
+CTR_ESPERADO = {1: .28, 2: .15, 3: .10, 4: .07, 5: .05, 6: .04, 7: .03, 8: .025, 9: .02, 10: .018}
+
+
+# ---------------- Search Console ----------------
+def _gsc(write: bool = False):
+    key_path = os.getenv("GSC_SERVICE_ACCOUNT_JSON", "")
+    path = key_path if os.path.isabs(key_path) else str(ROOT / key_path)
+    if not key_path or not os.path.exists(path):
+        return None
+    from google.oauth2 import service_account
+    from googleapiclient.discovery import build
+    scope = "https://www.googleapis.com/auth/webmasters" + ("" if write else ".readonly")
+    creds = service_account.Credentials.from_service_account_file(path, scopes=[scope])
+    return build("searchconsole", "v1", credentials=creds, cache_discovery=False)
+
+
+def _gsc_query(svc, prop: str, dims: list[str], days: int = 28, limit: int = 1000) -> list[dict]:
+    end = date.today() - timedelta(days=2)
+    body = {"startDate": str(end - timedelta(days=days - 1)), "endDate": str(end), "dimensions": dims, "rowLimit": limit}
+    rows = svc.searchanalytics().query(siteUrl=prop, body=body).execute().get("rows", [])
+    return [{**{d: r["keys"][i] for i, d in enumerate(dims)}, "cliques": r["clicks"], "impressoes": r["impressions"],
+             "ctr": round(r["ctr"] * 100, 2), "posicao": round(r["position"], 1)} for r in rows]
+
+
+def search_console(blog: Blog, out: dict) -> bool:
+    svc = _gsc(write=True) or _gsc()
+    prop = blog.get("gsc_property")
+    if not svc or not prop:
+        return False
+    try:
+        dia = _gsc_query(svc, prop, ["date"], days=28)
+        anterior = _gsc_query(svc, prop, ["date"], days=56)
+    except Exception as e:  # noqa: BLE001
+        out["avisos"].append(f"Search Console sem acesso a {prop}: {str(e)[:200]}. Adicione o e-mail da conta de servico como usuario da propriedade.")
+        return False
+    tot = lambda rows: {"cliques": sum(r["cliques"] for r in rows), "impressoes": sum(r["impressoes"] for r in rows)}
+    atual = tot(dia)
+    datas_atuais = {r["date"] for r in dia}
+    prev = tot([r for r in anterior if r["date"] not in datas_atuais])
+    imp = atual["impressoes"] or 1
+    out["totais"] = {**atual, "ctr": round(atual["cliques"] / imp * 100, 2),
+                     "posicao": round(sum(r["posicao"] * r["impressoes"] for r in dia) / imp, 1),
+                     "periodo": "ultimos 28 dias", "anterior": prev}
+    out["serie"] = [{"data": r["date"], "cliques": r["cliques"], "impressoes": r["impressoes"]} for r in dia]
+    out["paginas"] = sorted(_gsc_query(svc, prop, ["page"], limit=500), key=lambda r: -r["impressoes"])[:100]
+    qp = _gsc_query(svc, prop, ["query", "page"], limit=5000)
+    out["palavras"] = [{"keyword": r["query"], "url": r["page"], "posicao": r["posicao"], "cliques": r["cliques"],
+                        "impressoes": r["impressoes"], "ctr": r["ctr"], "volume": None} for r in
+                       sorted(qp, key=lambda r: -r["impressoes"])[:300]]
+    # sitemaps (e reenvio, que avisa o Google para reler)
+    try:
+        sm = svc.sitemaps().list(siteUrl=prop).execute().get("sitemap", [])
+        out["indexacao"]["sitemaps"] = [{"url": s["path"], "enviado": s.get("lastSubmitted"), "lido": s.get("lastDownloaded"),
+                                         "erros": int(s.get("errors", 0)), "avisos": int(s.get("warnings", 0))} for s in sm]
+    except Exception as e:  # noqa: BLE001
+        out["avisos"].append(f"Sitemaps: {str(e)[:150]}")
+    out["fonte"] = "search_console"
+    return True
+
+
+def inspecionar(blog: Blog, urls: list[str], out: dict) -> None:
+    """Pergunta ao Google se cada URL esta indexada (limite gratis: 2000/dia por site)."""
+    svc = _gsc()
+    if not svc:
+        return
+    res = []
+    for u in urls[:40]:
+        try:
+            r = svc.urlInspection().index().inspect(body={"inspectionUrl": u, "siteUrl": blog.gsc_property}).execute()
+            st = r["inspectionResult"]["indexStatusResult"]
+            res.append({"url": u, "veredito": st.get("verdict"), "estado": st.get("coverageState"),
+                        "ultimo_rastreio": st.get("lastCrawlTime")})
+        except Exception as e:  # noqa: BLE001
+            res.append({"url": u, "veredito": "ERRO", "estado": str(e)[:120]})
+    out["indexacao"]["inspecao"] = res
+
+
+def enviar_sitemap(blog: Blog) -> list[str]:
+    svc = _gsc(write=True)
+    feitos = []
+    if not svc:
+        return ["Search Console nao conectado: sitemap nao enviado"]
+    for path in ("/sitemap_index.xml", "/wp-sitemap.xml", "/sitemap.xml"):
+        u = blog.url + path
+        try:
+            if requests.get(u, timeout=30, headers={"User-Agent": "Mozilla/5.0"}).status_code == 200:
+                svc.sitemaps().submit(siteUrl=blog.gsc_property, feedpath=u).execute()
+                feitos.append(f"Sitemap enviado ao Google: {u}")
+                break
+        except Exception as e:  # noqa: BLE001
+            feitos.append(f"Sitemap {u}: {str(e)[:150]}")
+    return feitos
+
+
+# ---------------- DataForSEO (sem Search Console, ou para ver concorrentes) ----------------
+def ranked_keywords(blog: Blog, limit: int = 200) -> list[dict]:
+    dominio = urlparse(blog.url).netloc.replace("www.", "")
+    rows = dataforseo._post("dataforseo_labs/google/ranked_keywords/live", [{
+        "target": dominio, "location_code": dataforseo.LOCATIONS.get(blog.country.upper(), 2840),
+        "language_code": blog.language_code, "limit": limit,
+        "order_by": ["keyword_data.keyword_info.search_volume,desc"]}])
+    out = []
+    for it in (rows[0].get("items") or []) if rows else []:
+        kd = it.get("keyword_data") or {}
+        se = (it.get("ranked_serp_element") or {}).get("serp_item") or {}
+        out.append({"keyword": kd.get("keyword"), "volume": (kd.get("keyword_info") or {}).get("search_volume"),
+                    "posicao": se.get("rank_group"), "url": se.get("url"), "cliques": None, "impressoes": None,
+                    "ctr": None, "trafego_estimado": round(se.get("etv") or 0, 1)})
+    return out
+
+
+def concorrentes(blog: Blog, keyword: str, meu_dominio: str) -> list[dict]:
+    rows = dataforseo._post("serp/google/organic/live/regular", [{
+        "keyword": keyword, "location_code": dataforseo.LOCATIONS.get(blog.country.upper(), 2840),
+        "language_code": blog.language_code, "depth": 10}])
+    out = []
+    for it in (rows[0].get("items") or []) if rows else []:
+        if it.get("type") != "organic":
+            continue
+        dom = (it.get("domain") or "").replace("www.", "")
+        out.append({"posicao": it.get("rank_group"), "dominio": dom, "titulo": it.get("title"),
+                    "url": it.get("url"), "meu": meu_dominio in dom})
+    return out[:10]
+
+
+# ---------------- WordPress ----------------
+def wordpress_info(blog: Blog, out: dict) -> list[dict]:
+    wp = WordPress(blog)
+    posts = wp.all_posts()
+    out["posts_publicados"] = len(posts)
+    out["posts"] = [{"id": p["id"], "url": p["link"], "titulo": p["title"]["rendered"], "data": p["date"][:10],
+                     "palavras": len(str(p["content"]["rendered"]).split())} for p in posts]
+    try:
+        r = wp.session.get(f"{blog.url}/wp-json/wp/v2/plugins", params={"_fields": "plugin,name,status,version"}, timeout=60)
+        if r.ok:
+            out["plugins"] = [{"nome": p["name"], "ativo": p["status"] == "active", "versao": p.get("version")} for p in r.json()]
+    except Exception:  # noqa: BLE001
+        pass
+    try:
+        ns = requests.get(f"{blog.url}/wp-json/", timeout=60, headers={"User-Agent": "Mozilla/5.0"}).json().get("namespaces", [])
+        out["helper_instalado"] = "autopilot/v1" in ns
+    except Exception:  # noqa: BLE001
+        out["helper_instalado"] = None
+    try:
+        out["indexacao"]["robots_bloqueia"] = "Disallow: /\n" in requests.get(f"{blog.url}/robots.txt", timeout=30).text
+        home = requests.get(blog.url, timeout=30, headers={"User-Agent": "Mozilla/5.0"}).text.lower()
+        out["indexacao"]["noindex_no_site"] = 'name="robots" content="noindex' in home or "content='noindex" in home
+    except Exception:  # noqa: BLE001
+        pass
+    return posts
+
+
+# ---------------- Oportunidades ----------------
+def oportunidades(blog: Blog, out: dict, max_concorrentes: int = 5) -> None:
+    ops = []
+    pal = out.get("palavras") or []
+    # 1) quase no topo: posicao 4-20 com buscas/impressoes -> melhorar o post para subir
+    quase = [p for p in pal if p.get("posicao") and 4 <= p["posicao"] <= 20]
+    quase.sort(key=lambda p: -((p.get("impressoes") or 0) + (p.get("volume") or 0)))
+    vistos = set()
+    for p in quase:
+        if p["url"] in vistos:
+            continue
+        vistos.add(p["url"])
+        ops.append({"tipo": "quase_topo", "keyword": p["keyword"], "url": p["url"], "posicao": p["posicao"],
+                    "impressoes": p.get("impressoes"), "volume": p.get("volume"),
+                    "acao": f"Esta em {p['posicao']:.0f}o. Melhorar o post com os termos e perguntas que os concorrentes "
+                            f"do topo cobrem, resposta direta no inicio e FAQ. Subir para o top 3 pode multiplicar os cliques."})
+        if len(vistos) >= 10:
+            break
+    # 2) CTR baixo: aparece bem mas pouca gente clica -> titulo e descricao mais chamativos
+    for p in pal:
+        pos = round(p.get("posicao") or 99)
+        if p.get("ctr") is not None and pos <= 10 and (p.get("impressoes") or 0) >= 100 \
+                and p["ctr"] / 100 < CTR_ESPERADO.get(pos, .02) * 0.5:
+            ops.append({"tipo": "ctr_baixo", "keyword": p["keyword"], "url": p["url"], "posicao": p["posicao"],
+                        "impressoes": p["impressoes"], "ctr": p["ctr"],
+                        "acao": f"CTR de {p['ctr']}% e o esperado na posicao {pos} e ~{CTR_ESPERADO.get(pos, .02)*100:.0f}%. "
+                                "Reescrever titulo SEO e meta descricao com beneficio claro, numero ou ano."})
+    # 3) posts sem nenhuma impressao (Google nao mostra) -> conferir indexacao / melhorar
+    if out.get("fonte") == "search_console":
+        com_imp = {p["page"] for p in out.get("paginas", [])}
+        for p in out.get("posts", []):
+            if p["url"] not in com_imp:
+                ops.append({"tipo": "sem_trafego", "keyword": None, "url": p["url"], "posicao": None,
+                            "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."})
+    # concorrentes das melhores oportunidades
+    if dataforseo.enabled():
+        dom = urlparse(blog.url).netloc.replace("www.", "")
+        for op in [o for o in ops if o["tipo"] == "quase_topo"][:max_concorrentes]:
+            try:
+                op["concorrentes"] = concorrentes(blog, op["keyword"], dom)
+            except Exception as e:  # noqa: BLE001
+                log(blog.data_dir, f"concorrentes '{op['keyword']}': {e}")
+                break
+    out["oportunidades"] = ops[:40]
+
+
+def run(blog: Blog, inspecionar_urls: bool = True) -> dict:
+    out: dict[str, Any] = {"blog": blog.key, "atualizado": datetime.now().isoformat(timespec="seconds"),
+                           "fonte": "nenhuma", "avisos": [], "indexacao": {}}
+    try:
+        wordpress_info(blog, out)
+    except Exception as e:  # noqa: BLE001
+        out["avisos"].append(f"WordPress: {str(e)[:200]}")
+    gsc_ok = search_console(blog, out)
+    if not gsc_ok and not out["avisos"]:
+        out["avisos"].append("Search Console ainda nao conectado: posicoes vindas do DataForSEO (estimativa, sem cliques/CTR).")
+    if dataforseo.enabled():
+        try:
+            rk = ranked_keywords(blog)
+            out["ranking_dataforseo"] = rk
+            if gsc_ok:  # junta volume real de busca nas palavras do Search Console
+                vol = {r["keyword"]: r["volume"] for r in rk}
+                for p in out["palavras"]:
+                    p["volume"] = vol.get(p["keyword"])
+            else:
+                out["palavras"] = rk
+                out["fonte"] = "dataforseo"
+        except Exception as e:  # noqa: BLE001
+            out["avisos"].append(f"DataForSEO: {str(e)[:200]}")
+    oportunidades(blog, out)
+    if gsc_ok and inspecionar_urls:
+        hist = [h["url"] for h in read_json(blog.data_dir / "history.json", []) if h.get("status") == "publish" and h.get("url")]
+        sem = [o["url"] for o in out["oportunidades"] if o["tipo"] == "sem_trafego"]
+        inspecionar(blog, list(dict.fromkeys(hist + sem)), out)
+    write_json(blog.data_dir / "seo.json", out)
+    return out
+
+
+def indexar(blog: Blog) -> list[str]:
+    """Avisa Google (sitemap) e Bing/IndexNow (via plugin helper) sobre todos os posts publicados."""
+    feitos = enviar_sitemap(blog)
+    wp = WordPress(blog)
+    urls = [p["link"] for p in wp.all_posts()]
+    r = wp.session.post(f"{blog.url}/wp-json/autopilot/v1/indexnow", json={"urls": urls}, timeout=60)
+    if r.ok:
+        feitos.append(f"IndexNow (Bing, ChatGPT Search, Copilot, Yandex): {len(urls)} enderecos enviados")
+    else:
+        feitos.append("IndexNow nao enviado: instale a versao 1.5 do plugin Blog Autopilot Helper")
+    return feitos
