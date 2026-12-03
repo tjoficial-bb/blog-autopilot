@@ -176,7 +176,7 @@ def cmd_pedidos(blogs, arquivo: str | None = None) -> None:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description="Blog Autopilot")
-    ap.add_argument("acao", choices=["check", "analisar", "pautas", "escrever", "diario", "pedidos", "atualizar", "nicho", "ofertas", "catalogo", "produto-pautas", "arrumar-wp", "rascunhos", "aprovar", "seo", "indexar", "capas", "config-site"])
+    ap.add_argument("acao", choices=["check", "analisar", "pautas", "escrever", "diario", "pedidos", "atualizar", "nicho", "ofertas", "catalogo", "produto-pautas", "arrumar-wp", "rascunhos", "aprovar", "seo", "indexar", "capas", "config-site", "bing"])
     ap.add_argument("blog", nargs="?")
     ap.add_argument("--kw", help="palavra-chave especifica (pula a fila)")
     ap.add_argument("--n", type=int, default=30, help="quantas pautas gerar")
@@ -222,6 +222,23 @@ def main() -> None:
                     print(f"[{key}] {st.get('posts_publicados', '?')} posts no ar | plugin helper {st.get('helper_versao') or 'antigo/nao encontrado'}")
             except Exception as e:  # noqa: BLE001
                 print(f"[{key}] ERRO rascunhos: {e}")
+        return
+
+    if args.acao == "bing":
+        from autopilot import bing
+        if not bing.enabled():
+            sys.exit("Secret BING_API_KEY nao encontrado no GitHub")
+        print("Sites nesta chave do Bing:", ", ".join(s.get("Url", "") for s in (bing._get("GetUserSites") or [])))
+        for key, b in blogs.items():
+            if args.blog and key != args.blog:
+                continue
+            try:
+                o = bing.run(b)
+                t, r = o["totais"], o.get("rastreamento", {})
+                print(f"[{key}] Bing: {t['cliques']} cliques, {t['impressoes']} impressoes, {len(o['palavras'])} palavras, "
+                      f"{r.get('paginas_no_indice')} paginas no indice")
+            except Exception as e:  # noqa: BLE001
+                print(f"[{key}] Bing ERRO: {e}")
         return
 
     if args.acao == "config-site":

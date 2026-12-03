@@ -50,7 +50,7 @@ jobs:
       GSC_SERVICE_ACCOUNT_JSON: config/gsc-service-account.json
     steps:
       - name: Esperar a vez (uma execucao por vez, sem cancelar pedidos)
-        if: ${{ inputs.acao != 'status' && inputs.acao != 'pedido-rapido' && inputs.acao != 'config-site' }}
+        if: ${{ inputs.acao != 'status' && inputs.acao != 'pedido-rapido' && inputs.acao != 'config-site' && inputs.acao != 'bing' }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -93,7 +93,7 @@ jobs:
           elif [ "${{ inputs.acao }}" = "atualizar" ]; then
             if [ -n "${{ inputs.keyword }}" ]; then python run.py atualizar "${{ inputs.blog }}" --url "${{ inputs.keyword }}";
             else python run.py atualizar "${{ inputs.blog }}"; fi
-          elif [ "${{ inputs.acao }}" = "seo" ] || [ "${{ inputs.acao }}" = "indexar" ] || [ "${{ inputs.acao }}" = "capas" ] || [ "${{ inputs.acao }}" = "config-site" ]; then
+          elif [ "${{ inputs.acao }}" = "seo" ] || [ "${{ inputs.acao }}" = "indexar" ] || [ "${{ inputs.acao }}" = "capas" ] || [ "${{ inputs.acao }}" = "config-site" ] || [ "${{ inputs.acao }}" = "bing" ]; then
             python run.py ${{ inputs.acao }} ${{ inputs.blog }}
           elif [ "${{ inputs.acao }}" = "aprovar" ]; then
             python run.py aprovar "${{ inputs.blog }}" --ids "${{ inputs.keyword }}"
@@ -139,7 +139,7 @@ jobs:
           git commit -m "Artigos $(date -u +%F)" || echo "nada novo"
           for i in 1 2 3 4 5; do git pull --rebase -X theirs && git push && break; sleep 7; done
       - name: Continuar pedidos que sobraram
-        if: ${{ always() && inputs.acao != 'pedido-rapido' && inputs.acao != 'status' && inputs.acao != 'config-site' }}
+        if: ${{ always() && inputs.acao != 'pedido-rapido' && inputs.acao != 'status' && inputs.acao != 'config-site' && inputs.acao != 'bing' }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
