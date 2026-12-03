@@ -424,7 +424,10 @@ def main() -> None:
         for key, b in blogs.items():
             if (args.blog and key != args.blog) or not os.getenv(b.get("wp_password_env") or "", ""):
                 continue
-            if (args.kw or "") == "aplicar":
+            if (args.kw or "").startswith("juntar:"):
+                pares = [tuple(int(x) for x in p.split(">")) for p in args.kw[7:].split(",") if ">" in p]
+                print(f"[{key}] JUNTADOS:", *duplicados.juntar(b, pares), sep="\n  - ")
+            elif (args.kw or "") == "aplicar":
                 print(f"[{key}] JUNTADOS:", *duplicados.aplicar(b), sep="\n  - ")
             else:
                 for g in duplicados.plano(b):

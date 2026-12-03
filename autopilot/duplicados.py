@@ -98,3 +98,24 @@ def aplicar(blog: Blog) -> list[str]:
     if feitos:
         registrar(blog.data_dir, "duplicados juntados", f"{len(feitos)} grupos de posts repetidos", blog.url, feitos)
     return feitos
+
+
+def juntar(blog: Blog, pares: list[tuple[int, int]]) -> list[str]:
+    """Junta posts escolhidos a dedo: (remover, manter). O que sai vai para a lixeira e redireciona (301) para o que fica."""
+    wp = WordPress(blog)
+    feitos = []
+    for rem, man in pares:
+        r, m = wp.get_post(rem), wp.get_post(man)
+        rr = wp.session.post(f"{blog.url}/wp-json/autopilot/v1/redirects", json={"add": {r["link"]: m["link"]}}, timeout=60)
+        if not rr.ok:
+            feitos.append(f"PULADO (redirecionamento falhou {rr.status_code}): {r['link']}")
+            continue
+        wp.trash(rem)
+        feitos.append(f"{html.unescape(m['title']['raw'])}: ficou {m['link']} ; {r['link']} foi para a lixeira e redireciona")
+    try:
+        wp.session.post(f"{blog.url}/wp-json/autopilot/v1/purge", timeout=60)
+    except Exception:  # noqa: BLE001
+        pass
+    if feitos:
+        registrar(blog.data_dir, "duplicados juntados", f"{len(feitos)} posts repetidos juntados", blog.url, feitos)
+    return feitos
