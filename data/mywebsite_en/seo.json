@@ -1,13 +1,154 @@
 {
   "blog": "mywebsite_en",
-  "atualizado": "2026-12-03T02:40:42",
-  "fonte": "dataforseo",
-  "avisos": [
-    "Search Console ainda nao conectado: posicoes vindas do DataForSEO (estimativa, sem cliques/CTR)."
-  ],
+  "atualizado": "2026-12-03T14:54:09",
+  "fonte": "search_console",
+  "avisos": [],
   "indexacao": {
     "robots_bloqueia": false,
-    "noindex_no_site": false
+    "noindex_no_site": false,
+    "sitemaps": [
+      {
+        "url": "https://mywebsiteofficial.com/sitemap.xml",
+        "enviado": "2026-09-02T13:22:55.984Z",
+        "lido": "2026-11-22T18:30:45.822Z",
+        "erros": 0,
+        "avisos": 0
+      }
+    ],
+    "inspecao": [
+      {
+        "url": "https://mywebsiteofficial.com/natural-home-remedies-for-dry-eyes-the-best-remedies/",
+        "veredito": "NEUTRAL",
+        "estado": "Discovered - currently not indexed",
+        "ultimo_rastreio": null
+      },
+      {
+        "url": "https://mywebsiteofficial.com/enlarged-prostate-treatment-bph-benign-prostatic-hyperplasia-options/",
+        "veredito": "NEUTRAL",
+        "estado": "Discovered - currently not indexed",
+        "ultimo_rastreio": null
+      },
+      {
+        "url": "https://mywebsiteofficial.com/alpha-tonic-alpha-supplement-with-ginseng/",
+        "veredito": "PASS",
+        "estado": "Submitted and indexed",
+        "ultimo_rastreio": "2026-11-14T01:25:37Z"
+      },
+      {
+        "url": "https://mywebsiteofficial.com/denticore-review-max-dental-health-capsule-for-gums-teeth-fresh-breath/",
+        "veredito": "PASS",
+        "estado": "Submitted and indexed",
+        "ultimo_rastreio": "2026-11-30T03:07:48Z"
+      },
+      {
+        "url": "https://mywebsiteofficial.com/joint-pain-causes-relief-and-treatment-options/",
+        "veredito": "NEUTRAL",
+        "estado": "Crawled - currently not indexed",
+        "ultimo_rastreio": "2026-11-29T14:49:44Z"
+      },
+      {
+        "url": "https://mywebsiteofficial.com/treatment-for-neuropathy-in-legs-and-feet/",
+        "veredito": "NEUTRAL",
+        "estado": "Crawled - currently not indexed",
+        "ultimo_rastreio": "2026-08-20T13:16:57Z"
+      },
+      {
+        "url": "https://mywebsiteofficial.com/arialief-review/",
+        "veredito": "PASS",
+        "estado": "Submitted and indexed",
+        "ultimo_rastreio": "2026-10-11T08:48:32Z"
+      },
+      {
+        "url": "https://mywebsiteofficial.com/prostadine-colibrim/",
+        "veredito": "PASS",
+        "estado": "Submitted and indexed",
+        "ultimo_rastreio": "2026-11-22T13:40:32Z"
+      },
+      {
+        "url": "https://mywebsiteofficial.com/uti-home-remedy-treating-urinary-tract-infections-at-home/",
+        "veredito": "NEUTRAL",
+        "estado": "Crawled - currently not indexed",
+        "ultimo_rastreio": "2026-08-24T23:50:54Z"
+      },
+      {
+        "url": "https://mywebsiteofficial.com/quietum-plus-review/",
+        "veredito": "PASS",
+        "estado": "Submitted and indexed",
+        "ultimo_rastreio": "2026-12-01T21:53:59Z"
+      },
+      {
+        "url": "https://mywebsiteofficial.com/alphacur-reviews/",
+        "veredito": "PASS",
+        "estado": "Submitted and indexed",
+        "ultimo_rastreio": "2026-10-30T10:58:28Z"
+      },
+      {
+        "url": "https://mywebsiteofficial.com/over-the-counter-medicine-for-respiratory-infection/",
+        "veredito": "PASS",
+        "estado": "Submitted and indexed",
+        "ultimo_rastreio": "2026-11-06T11:03:57Z"
+      },
+      {
+        "url": "https://mywebsiteofficial.com/pawbiotix/",
+        "veredito": "NEUTRAL",
+        "estado": "Crawled - currently not indexed",
+        "ultimo_rastreio": "2026-09-29T19:11:48Z"
+      },
+      {
+        "url": "https://mywebsiteofficial.com/dog-food-for-digestive-issues/",
+        "veredito": "PASS",
+        "estado": "Submitted and indexed",
+        "ultimo_rastreio": "2026-11-20T16:47:51Z"
+      },
+      {
+        "url": "https://mywebsiteofficial.com/glucotonic/",
+        "veredito": "PASS",
+        "estado": "Submitted and indexed",
+        "ultimo_rastreio": "2026-11-20T18:02:52Z"
+      },
+      {
+        "url": "https://mywebsiteofficial.com/leanbiome-reviews/",
+        "veredito": "NEUTRAL",
+        "estado": "URL is unknown to Google",
+        "ultimo_rastreio": null
+      },
+      {
+        "url": "https://mywebsiteofficial.com/prostavive-colibrim-the-natural-solution-for-prostate-care/",
+        "veredito": "PASS",
+        "estado": "Submitted and indexed",
+        "ultimo_rastreio": "2026-11-13T13:44:55Z"
+      },
+      {
+        "url": "https://mywebsiteofficial.com/arialief-for-neuropathy-soothing-pain-relief/",
+        "veredito": "PASS",
+        "estado": "Submitted and indexed",
+        "ultimo_rastreio": "2026-11-30T03:07:49Z"
+      },
+      {
+        "url": "https://mywebsiteofficial.com/silvets-effective-weight-management-with-natural-ingredients/",
+        "veredito": "NEUTRAL",
+        "estado": "Crawled - currently not indexed",
+        "ultimo_rastreio": "2026-08-07T02:43:33Z"
+      },
+      {
+        "url": "https://mywebsiteofficial.com/uticarin-the-natural-solution-for-urinary-tract/",
+        "veredito": "NEUTRAL",
+        "estado": "Crawled - currently not indexed",
+        "ultimo_rastreio": "2026-08-19T16:19:00Z"
+      },
+      {
+        "url": "https://mywebsiteofficial.com/how-to-suppress-appetite/",
+        "veredito": "PASS",
+        "estado": "Submitted and indexed",
+        "ultimo_rastreio": "2026-11-22T12:25:31Z"
+      },
+      {
+        "url": "https://mywebsiteofficial.com/crave-burner-oficial/",
+        "veredito": "PASS",
+        "estado": "Submitted and indexed",
+        "ultimo_rastreio": "2026-10-13T12:49:35Z"
+      }
+    ]
   },
   "posts_publicados": 30,
   "posts": [
@@ -231,17 +372,12 @@
     {
       "nome": "Blog Autopilot Helper",
       "ativo": true,
-      "versao": "1.2"
+      "versao": "1.10"
     },
     {
       "nome": "Icegram Engage Max",
       "ativo": true,
       "versao": "2.1.2"
-    },
-    {
-      "nome": "Instant Indexing",
-      "ativo": true,
-      "versao": "1.1.22"
     },
     {
       "nome": "Kirki",
@@ -259,8 +395,496 @@
       "versao": "3.21.1"
     }
   ],
-  "helper_instalado": false,
+  "helper_instalado": true,
+  "totais": {
+    "cliques": 0,
+    "impressoes": 6,
+    "ctr": 0.0,
+    "posicao": 28.0,
+    "periodo": "ultimos 28 dias",
+    "anterior": {
+      "cliques": 0,
+      "impressoes": 8
+    }
+  },
+  "serie": [
+    {
+      "data": "2026-11-04",
+      "cliques": 0,
+      "impressoes": 0
+    },
+    {
+      "data": "2026-11-05",
+      "cliques": 0,
+      "impressoes": 0
+    },
+    {
+      "data": "2026-11-06",
+      "cliques": 0,
+      "impressoes": 0
+    },
+    {
+      "data": "2026-11-07",
+      "cliques": 0,
+      "impressoes": 0
+    },
+    {
+      "data": "2026-11-08",
+      "cliques": 0,
+      "impressoes": 0
+    },
+    {
+      "data": "2026-11-09",
+      "cliques": 0,
+      "impressoes": 0
+    },
+    {
+      "data": "2026-11-10",
+      "cliques": 0,
+      "impressoes": 1
+    },
+    {
+      "data": "2026-11-11",
+      "cliques": 0,
+      "impressoes": 0
+    },
+    {
+      "data": "2026-11-12",
+      "cliques": 0,
+      "impressoes": 0
+    },
+    {
+      "data": "2026-11-13",
+      "cliques": 0,
+      "impressoes": 0
+    },
+    {
+      "data": "2026-11-14",
+      "cliques": 0,
+      "impressoes": 0
+    },
+    {
+      "data": "2026-11-15",
+      "cliques": 0,
+      "impressoes": 0
+    },
+    {
+      "data": "2026-11-16",
+      "cliques": 0,
+      "impressoes": 0
+    },
+    {
+      "data": "2026-11-17",
+      "cliques": 0,
+      "impressoes": 0
+    },
+    {
+      "data": "2026-11-18",
+      "cliques": 0,
+      "impressoes": 2
+    },
+    {
+      "data": "2026-11-19",
+      "cliques": 0,
+      "impressoes": 0
+    },
+    {
+      "data": "2026-11-20",
+      "cliques": 0,
+      "impressoes": 0
+    },
+    {
+      "data": "2026-11-21",
+      "cliques": 0,
+      "impressoes": 0
+    },
+    {
+      "data": "2026-11-22",
+      "cliques": 0,
+      "impressoes": 0
+    },
+    {
+      "data": "2026-11-23",
+      "cliques": 0,
+      "impressoes": 0
+    },
+    {
+      "data": "2026-11-24",
+      "cliques": 0,
+      "impressoes": 0
+    },
+    {
+      "data": "2026-11-25",
+      "cliques": 0,
+      "impressoes": 0
+    },
+    {
+      "data": "2026-11-26",
+      "cliques": 0,
+      "impressoes": 1
+    },
+    {
+      "data": "2026-11-27",
+      "cliques": 0,
+      "impressoes": 0
+    },
+    {
+      "data": "2026-11-28",
+      "cliques": 0,
+      "impressoes": 1
+    },
+    {
+      "data": "2026-11-29",
+      "cliques": 0,
+      "impressoes": 1
+    },
+    {
+      "data": "2026-11-30",
+      "cliques": 0,
+      "impressoes": 0
+    },
+    {
+      "data": "2026-12-01",
+      "cliques": 0,
+      "impressoes": 0
+    }
+  ],
+  "paginas": [
+    {
+      "page": "https://mywebsiteofficial.com/antidepressant-ssris-and-serotonin-tinnitus-severity-study-opens/",
+      "cliques": 0,
+      "impressoes": 3,
+      "ctr": 0,
+      "posicao": 49.7
+    },
+    {
+      "page": "https://mywebsiteofficial.com/organic-moringa-leaf-powder/",
+      "cliques": 0,
+      "impressoes": 2,
+      "ctr": 0,
+      "posicao": 14.5
+    },
+    {
+      "page": "https://mywebsiteofficial.com/varicose-veins-and-spider-veins/",
+      "cliques": 0,
+      "impressoes": 2,
+      "ctr": 0,
+      "posicao": 3.5
+    },
+    {
+      "page": "https://mywebsiteofficial.com/",
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "posicao": 2
+    },
+    {
+      "page": "https://mywebsiteofficial.com/cellucare-formula-review-side-effects-ingredients-support-capsule/",
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "posicao": 8
+    },
+    {
+      "page": "https://mywebsiteofficial.com/glp-1-agonist-drugs-weight-loss-glucagon-like-peptide-1-ozempic/",
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "posicao": 7
+    },
+    {
+      "page": "https://mywebsiteofficial.com/prostadine-review-optimal-prostate-health-support/",
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "posicao": 1
+    },
+    {
+      "page": "https://mywebsiteofficial.com/tag/glucotonic/",
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "posicao": 3
+    },
+    {
+      "page": "https://mywebsiteofficial.com/tinnitus-understanding-and-treating-the-ring-in-your-ears/",
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "posicao": 10
+    },
+    {
+      "page": "https://mywebsiteofficial.com/toenail-fungus-treatment-nail-fungus-solutions-that-work/",
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "posicao": 4
+    }
+  ],
+  "palavras": [
+    {
+      "keyword": "serotonin tinnitus severity study",
+      "url": "https://mywebsiteofficial.com/antidepressant-ssris-and-serotonin-tinnitus-severity-study-opens/",
+      "posicao": 71.5,
+      "cliques": 0,
+      "impressoes": 2,
+      "ctr": 0,
+      "volume": 0
+    },
+    {
+      "keyword": "details",
+      "url": "https://mywebsiteofficial.com/organic-moringa-leaf-powder/",
+      "posicao": 20,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": 165000
+    },
+    {
+      "keyword": "is this a varicose vein",
+      "url": "https://mywebsiteofficial.com/varicose-veins-and-spider-veins/",
+      "posicao": 2,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": 0
+    },
+    {
+      "keyword": "prostadine reviews and complaints",
+      "url": "https://mywebsiteofficial.com/prostadine-review-optimal-prostate-health-support/",
+      "posicao": 1,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": 20
+    }
+  ],
   "ranking_dataforseo": [],
-  "palavras": [],
-  "oportunidades": []
+  "bing": {
+    "cliques": 0,
+    "impressoes": 0
+  },
+  "oportunidades": [
+    {
+      "tipo": "quase_topo",
+      "keyword": "details",
+      "url": "https://mywebsiteofficial.com/organic-moringa-leaf-powder/",
+      "posicao": 20,
+      "impressoes": 1,
+      "volume": 165000,
+      "acao": "Esta em 20o. Melhorar o post com os termos e perguntas que os concorrentes do topo cobrem, resposta direta no inicio e FAQ. Subir para o top 3 pode multiplicar os cliques.",
+      "concorrentes": [
+        {
+          "posicao": 1,
+          "dominio": "google.com",
+          "titulo": "DETAILSofficial",
+          "url": "https://google.com/goto?url=CAESdgHEIkXXOyqfx7LXnwrm2TNJlc8lhKmSazXknxgxIjMPzQcmCp2mb5BULMktH0qta4JDvw2yPrCw1HGkjgKZmjmzsGGYU-cPFK_pqWPD69eERscMWpBtE3gIvg_1Cf-0JrwWzxmXKwikgjWdrT0DNgldAomPEQc&gsessionid=hf0QE8MZRfQ3cDs3ZIuvUgPUpwp-iQZnHPhapAVbGgtriSG6PWt14A",
+          "meu": false
+        },
+        {
+          "posicao": 2,
+          "dominio": "definitions.net",
+          "titulo": "What does Details mean?",
+          "url": "https://definitions.net",
+          "meu": false
+        },
+        {
+          "posicao": 3,
+          "dominio": "thedetails.com",
+          "titulo": "thedetails.com",
+          "url": "https://thedetails.com",
+          "meu": false
+        },
+        {
+          "posicao": 4,
+          "dominio": "crosswordsolver.com",
+          "titulo": "DETAIL Crossword Clue 315 Answers & Synonyms",
+          "url": "https://crosswordsolver.com",
+          "meu": false
+        },
+        {
+          "posicao": 5,
+          "dominio": "educalingo.com",
+          "titulo": "Definition and synonyms of detail in the English dictionary",
+          "url": "https://educalingo.com",
+          "meu": false
+        },
+        {
+          "posicao": 6,
+          "dominio": "music.apple.com",
+          "titulo": "Details (Lyric Video) - By Billy Currington",
+          "url": "https://music.apple.com",
+          "meu": false
+        },
+        {
+          "posicao": 7,
+          "dominio": "youtube.com",
+          "titulo": "detail , Meaning of detail , Definition of detail , Pronunciation of ...",
+          "url": "https://youtube.com",
+          "meu": false
+        },
+        {
+          "posicao": 8,
+          "dominio": "forum.wordreference.com",
+          "titulo": "\"Detail\" or \"Details",
+          "url": "https://forum.wordreference.com",
+          "meu": false
+        }
+      ]
+    },
+    {
+      "tipo": "sem_trafego",
+      "keyword": null,
+      "url": "https://mywebsiteofficial.com/natural-home-remedies-for-dry-eyes-the-best-remedies/",
+      "posicao": null,
+      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
+    },
+    {
+      "tipo": "sem_trafego",
+      "keyword": null,
+      "url": "https://mywebsiteofficial.com/enlarged-prostate-treatment-bph-benign-prostatic-hyperplasia-options/",
+      "posicao": null,
+      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
+    },
+    {
+      "tipo": "sem_trafego",
+      "keyword": null,
+      "url": "https://mywebsiteofficial.com/alpha-tonic-alpha-supplement-with-ginseng/",
+      "posicao": null,
+      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
+    },
+    {
+      "tipo": "sem_trafego",
+      "keyword": null,
+      "url": "https://mywebsiteofficial.com/denticore-review-max-dental-health-capsule-for-gums-teeth-fresh-breath/",
+      "posicao": null,
+      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
+    },
+    {
+      "tipo": "sem_trafego",
+      "keyword": null,
+      "url": "https://mywebsiteofficial.com/joint-pain-causes-relief-and-treatment-options/",
+      "posicao": null,
+      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
+    },
+    {
+      "tipo": "sem_trafego",
+      "keyword": null,
+      "url": "https://mywebsiteofficial.com/treatment-for-neuropathy-in-legs-and-feet/",
+      "posicao": null,
+      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
+    },
+    {
+      "tipo": "sem_trafego",
+      "keyword": null,
+      "url": "https://mywebsiteofficial.com/arialief-review/",
+      "posicao": null,
+      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
+    },
+    {
+      "tipo": "sem_trafego",
+      "keyword": null,
+      "url": "https://mywebsiteofficial.com/prostadine-colibrim/",
+      "posicao": null,
+      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
+    },
+    {
+      "tipo": "sem_trafego",
+      "keyword": null,
+      "url": "https://mywebsiteofficial.com/uti-home-remedy-treating-urinary-tract-infections-at-home/",
+      "posicao": null,
+      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
+    },
+    {
+      "tipo": "sem_trafego",
+      "keyword": null,
+      "url": "https://mywebsiteofficial.com/quietum-plus-review/",
+      "posicao": null,
+      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
+    },
+    {
+      "tipo": "sem_trafego",
+      "keyword": null,
+      "url": "https://mywebsiteofficial.com/alphacur-reviews/",
+      "posicao": null,
+      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
+    },
+    {
+      "tipo": "sem_trafego",
+      "keyword": null,
+      "url": "https://mywebsiteofficial.com/over-the-counter-medicine-for-respiratory-infection/",
+      "posicao": null,
+      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
+    },
+    {
+      "tipo": "sem_trafego",
+      "keyword": null,
+      "url": "https://mywebsiteofficial.com/pawbiotix/",
+      "posicao": null,
+      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
+    },
+    {
+      "tipo": "sem_trafego",
+      "keyword": null,
+      "url": "https://mywebsiteofficial.com/dog-food-for-digestive-issues/",
+      "posicao": null,
+      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
+    },
+    {
+      "tipo": "sem_trafego",
+      "keyword": null,
+      "url": "https://mywebsiteofficial.com/glucotonic/",
+      "posicao": null,
+      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
+    },
+    {
+      "tipo": "sem_trafego",
+      "keyword": null,
+      "url": "https://mywebsiteofficial.com/leanbiome-reviews/",
+      "posicao": null,
+      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
+    },
+    {
+      "tipo": "sem_trafego",
+      "keyword": null,
+      "url": "https://mywebsiteofficial.com/prostavive-colibrim-the-natural-solution-for-prostate-care/",
+      "posicao": null,
+      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
+    },
+    {
+      "tipo": "sem_trafego",
+      "keyword": null,
+      "url": "https://mywebsiteofficial.com/arialief-for-neuropathy-soothing-pain-relief/",
+      "posicao": null,
+      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
+    },
+    {
+      "tipo": "sem_trafego",
+      "keyword": null,
+      "url": "https://mywebsiteofficial.com/silvets-effective-weight-management-with-natural-ingredients/",
+      "posicao": null,
+      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
+    },
+    {
+      "tipo": "sem_trafego",
+      "keyword": null,
+      "url": "https://mywebsiteofficial.com/uticarin-the-natural-solution-for-urinary-tract/",
+      "posicao": null,
+      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
+    },
+    {
+      "tipo": "sem_trafego",
+      "keyword": null,
+      "url": "https://mywebsiteofficial.com/how-to-suppress-appetite/",
+      "posicao": null,
+      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
+    },
+    {
+      "tipo": "sem_trafego",
+      "keyword": null,
+      "url": "https://mywebsiteofficial.com/crave-burner-oficial/",
+      "posicao": null,
+      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
+    }
+  ]
 }
