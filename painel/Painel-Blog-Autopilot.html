@@ -471,7 +471,7 @@ function renderBing(){const k=$("gBlog").value,o=D.blogs[k]?.bing,seo=D.blogs[k]
   $("bPg").innerHTML=(o.paginas||[]).map(p=>`<tr><td><a href="${esc(p.url)}">${esc(short(p.url))}</a></td><td class="n">${esc(p.posicao??"–")}</td><td class="n">${num(p.cliques)}</td><td class="n">${num(p.impressoes)}</td></tr>`).join("")||'<tr><td colspan="4" class="mut">Nenhuma página ainda.</td></tr>';
 }
 $("bUpd").addEventListener("click",run(()=>acao("bing",$("gBlog").value,"","Buscando dados do Bing. Em 1 a 2 minutos clique em Atualizar dados."),()=>({key:"bing:"+$("gBlog").value,label:"Dados do Bing: "+BLOGS[$("gBlog").value].nome})));
-$("bIdx").addEventListener("click",run(()=>acao("indexar",$("gBlog").value,"","Enviando os posts ao Google e ao Bing."),()=>({key:"i:"+$("gBlog").value,label:"Pedir indexação: "+BLOGS[$("gBlog").value].nome})));
+$("bIdx").addEventListener("click",run(()=>acao("bing",$("gBlog").value,"enviar","Enviando os posts ao Bing. Em 1 a 2 minutos clique em Atualizar dados."),()=>({key:"i:"+$("gBlog").value,label:"Pedir indexação: "+BLOGS[$("gBlog").value].nome})));
 // seletor global de blog
 $("gSel").innerHTML=opts();$("gSel").value=store.get("bap_blog")||"brasmed";
 $("gSel").addEventListener("change",e=>{store.set("bap_blog",e.target.value);sync(e.target.value)});

@@ -244,6 +244,9 @@ def main() -> None:
             if args.blog and key != args.blog:
                 continue
             try:
+                if (args.kw or "") == "enviar":
+                    from autopilot.wordpress import WordPress
+                    print(f"[{key}]", bing.enviar_urls(b, [p["link"] for p in WordPress(b, auth=False).all_posts()]))
                 o = bing.run(b)
                 t, r = o["totais"], o.get("rastreamento", {})
                 print(f"[{key}] Bing: {t['cliques']} cliques, {t['impressoes']} impressoes, {len(o['palavras'])} palavras, "

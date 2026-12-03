@@ -80,7 +80,7 @@ jobs:
             if [ -n "${{ inputs.keyword }}" ]; then python run.py atualizar "${{ inputs.blog }}" --url "${{ inputs.keyword }}";
             else python run.py atualizar "${{ inputs.blog }}"; fi
           elif [ "${{ inputs.acao }}" = "seo" ] || [ "${{ inputs.acao }}" = "indexar" ] || [ "${{ inputs.acao }}" = "capas" ] || [ "${{ inputs.acao }}" = "config-site" ] || [ "${{ inputs.acao }}" = "bing" ]; then
-            python run.py ${{ inputs.acao }} ${{ inputs.blog }}
+            python run.py ${{ inputs.acao }} ${{ inputs.blog }} --kw "${{ inputs.keyword }}"
           elif [ "${{ inputs.acao }}" = "aprovar" ]; then
             python run.py aprovar "${{ inputs.blog }}" --ids "${{ inputs.keyword }}"
           elif [ "${{ inputs.acao }}" = "arrumar-wp" ]; then
