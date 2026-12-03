@@ -8,6 +8,7 @@
 from __future__ import annotations
 
 import io
+import re
 from typing import Any
 
 import requests
@@ -28,10 +29,21 @@ def pixabay_search(query: str, n: int = 3) -> list[dict[str, Any]]:
     try:
         r = requests.get("https://pixabay.com/api/", params={
             "key": key, "q": query[:100], "image_type": "photo", "orientation": "horizontal",
-            "per_page": max(3, n), "safesearch": "true", "min_width": 1200}, timeout=30)
+            "per_page": 20, "safesearch": "true", "min_width": 1200}, timeout=30)
         r.raise_for_status()
+        words = {w for w in re.findall(r"[a-z]+", query.lower()) if len(w) > 2}
+        animais = {"cat", "cats", "kitten", "dog", "dogs", "puppy", "animal", "animals", "pet", "bird", "horse", "wildlife"}
+
+        def score(h: dict) -> float:
+            tags = set(re.findall(r"[a-z]+", h.get("tags", "").lower()))
+            sc = len(words & tags) * 3 + min(h.get("likes", 0), 300) / 300
+            if tags & animais and not words & animais:
+                sc -= 100
+            return sc
+        hits = sorted(r.json().get("hits", []), key=score, reverse=True)
+        hits = [h for h in hits if score(h) > -50] or hits
         return [{"src": {"large": h["largeImageURL"], "large2x": h["largeImageURL"]},
-                 "photographer": h.get("user", ""), "source": "Pixabay"} for h in r.json().get("hits", [])][:n]
+                 "photographer": h.get("user", ""), "source": "Pixabay"} for h in hits][:n]
     except Exception:  # noqa: BLE001
         return []
 
@@ -114,70 +126,74 @@ def _trim_white(img: Image.Image) -> Image.Image:
     return img.crop(bbox) if bbox else img
 
 
+# Zona segura: temas cortam a capa para 4:3 ou quadrado nas listas de posts.
+# Tudo o que importa fica no centro (largura ~640px); nada de texto encostado nas bordas.
+SAFE_W = 640
+
+
 def make_cover(title: str, site: str, photo: bytes | None = None, packshot: bytes | None = None,
                label: str = "") -> bytes:
-    """Capa 1200x675: texto a esquerda; foto do produto (ou foto tematica) a direita."""
+    """Capa 1200x675 a prova de corte: foto tematica, produto centralizado e etiqueta pequena no centro.
+    O titulo NAO vai na imagem (o tema ja mostra o titulo embaixo e o texto era cortado nas listas)."""
     dark, accent, cream = (24, 22, 20), (232, 89, 12), (255, 247, 237)
     bg = Image.new("RGB", (W, H), dark)
-    has_pack = False
+    pack = None
     if packshot:
         try:
             pack = _trim_white(Image.open(io.BytesIO(packshot)))
-            has_pack = pack.width > 50
+            if pack.width < 50:
+                pack = None
         except Exception:  # noqa: BLE001
-            has_pack = False
+            pack = None
+    has_photo = False
     if photo:
         try:
             ph = _fit_cover(Image.open(io.BytesIO(photo)).convert("RGB"))
-            if has_pack:
-                ph = ImageEnhance.Brightness(ph.filter(ImageFilter.GaussianBlur(6))).enhance(0.55)
+            if pack is not None:
+                ph = ImageEnhance.Brightness(ph.filter(ImageFilter.GaussianBlur(10))).enhance(0.5)
             bg.paste(ph)
+            has_photo = True
         except Exception:  # noqa: BLE001
             pass
-    # degrade escuro da esquerda para a direita (garante leitura do titulo)
-    grad = Image.new("L", (W, 1))
-    for x in range(W):
-        t = x / W
-        grad.putpixel((x, 0), int(245 * max(0.0, 1 - t * 1.35)) if photo else 255)
-    overlay = Image.new("RGB", (W, H), dark)
-    bg = Image.composite(overlay, bg, grad.resize((W, H)))
-    d = ImageDraw.Draw(bg)
-    if not photo:  # fundo liso: brilho laranja suave a direita
+    if not has_photo:  # fundo liso com brilho suave no centro
         glow = Image.new("L", (W, H), 0)
-        ImageDraw.Draw(glow).ellipse([700, -120, 1400, 800], fill=120)
-        glow = glow.filter(ImageFilter.GaussianBlur(120))
-        bg = Image.composite(Image.new("RGB", (W, H), (120, 45, 10)), bg, glow)
-        d = ImageDraw.Draw(bg)
-    if has_pack:
+        ImageDraw.Draw(glow).ellipse([300, -100, 900, 700], fill=150)
+        bg = Image.composite(Image.new("RGB", (W, H), (120, 45, 10)), bg, glow.filter(ImageFilter.GaussianBlur(140)))
+    # escurece so a parte de baixo (onde fica a etiqueta)
+    grad = Image.new("L", (1, H))
+    for y in range(H):
+        t = (y - H * 0.55) / (H * 0.45)
+        grad.putpixel((0, y), int(170 * max(0.0, min(1.0, t))))
+    bg = Image.composite(Image.new("RGB", (W, H), dark), bg, grad.resize((W, H)))
+    d = ImageDraw.Draw(bg)
+    if pack is not None:
+        cx, cy, r = W // 2, 300, 225
         circle = Image.new("L", (W, H), 0)
-        ImageDraw.Draw(circle).ellipse([760, 105, 1140, 485], fill=255)
+        ImageDraw.Draw(circle).ellipse([cx - r, cy - r, cx + r, cy + r], fill=255)
         bg = Image.composite(Image.new("RGB", (W, H), cream), bg, circle.filter(ImageFilter.GaussianBlur(2)))
-        pack.thumbnail((330, 400))
+        pack.thumbnail((300, 340))
         sh = _shadow(pack)
-        cx, cy = 950, 330
         bg.paste(sh, (cx - sh.width // 2, cy - sh.height // 2 + 10), sh)
         bg.paste(pack, (cx - pack.width // 2, cy - pack.height // 2), pack)
         d = ImageDraw.Draw(bg)
-    text_w = 620 if has_pack else 900
-    y = 120
+    if not has_photo and pack is None:  # sem nenhuma imagem: titulo curto no centro, dentro da zona segura
+        for size in (56, 50, 44, 38):
+            font = ImageFont.truetype(FONT_BOLD, size)
+            lines = _wrap(title, font, SAFE_W)
+            if len(lines) <= 4:
+                break
+        lh = int(size * 1.2)
+        y = (H - lh * len(lines[:4])) // 2 - 30
+        for line in lines[:4]:
+            d.text(((W - font.getlength(line)) / 2, y), line, font=font, fill=(255, 255, 255))
+            y += lh
     if label:
-        f_lab = ImageFont.truetype(FONT_BOLD, 22)
-        tw = int(f_lab.getlength(label.upper())) + 36
-        d.rounded_rectangle([80, y, 80 + tw, y + 42], radius=21, fill=accent)
-        d.text((98, y + 9), label.upper(), font=f_lab, fill=(255, 255, 255))
-        y += 72
-    for size in (64, 58, 52, 46, 40):
-        font = ImageFont.truetype(FONT_BOLD, size)
-        lines = _wrap(title, font, text_w)
-        if len(lines) <= 5:
-            break
-    lh = int(size * 1.18)
-    for line in lines[:5]:
-        d.text((80, y), line, font=font, fill=(255, 255, 255))
-        y += lh
-    d.rectangle([80, y + 22, 160, y + 28], fill=accent)
-    d.text((80, H - 78), site.replace("https://", "").replace("www.", ""),
-           font=ImageFont.truetype(FONT_BOLD, 26), fill=(253, 186, 116))
+        f_lab = ImageFont.truetype(FONT_BOLD, 24)
+        txt = label.upper()
+        tw = int(f_lab.getlength(txt)) + 44
+        x0, y0 = (W - tw) // 2, H - 92
+        d.rounded_rectangle([x0, y0, x0 + tw, y0 + 46], radius=23, fill=accent)
+        d.text((x0 + 22, y0 + 10), txt, font=f_lab, fill=(255, 255, 255))
     out = io.BytesIO()
     bg.save(out, "JPEG", quality=88, optimize=True, progressive=True)
     return out.getvalue()

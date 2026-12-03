@@ -26,7 +26,7 @@ T = {
     "photo": {"de": "Foto", "fr": "Photo", "en": "Photo", "es": "Foto"},
     "tip": {"de": "Gut zu wissen", "fr": "Bon à savoir", "en": "Good to know", "es": "Dato clave"},
     "label": {"de": "Ratgeber", "fr": "Guide", "en": "Guide", "es": "Guía"},
-    "review": {"de": "Im Test", "fr": "Avis", "en": "Review", "es": "Opinión"},
+    "review": {"de": "Review", "fr": "Avis", "en": "Review", "es": "Opinión"},
 }
 
 
@@ -125,7 +125,7 @@ def add_images(blog: Blog, article: dict[str, Any], art_dir: Path, wp: WordPress
             product.image_url = product_media.wp_image_url(blog, product, wp) or "" if wp else ""
         except Exception as e:  # noqa: BLE001
             log(blog.data_dir, f"Foto do produto indisponivel: {e}")
-    is_review = product is not None and product.name.split()[0].lower() in article["h1"].lower()
+    is_review = product is not None and product.name.lower() in article["h1"].lower()
     cover_bytes = images.make_cover(article["h1"], blog.url,
                                     images.download(cover_photo[0]["src"]["large2x"]) if cover_photo else None,
                                     packshot=packshot, label=tr("review" if is_review else "label", lang))

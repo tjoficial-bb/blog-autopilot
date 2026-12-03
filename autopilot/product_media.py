@@ -110,12 +110,12 @@ def fetch_packshot(product: Product) -> bytes | None:
     return out.getvalue()
 
 
-def get_packshot(blog: Blog, product: Product) -> bytes | None:
+def get_packshot(blog: Blog, product: Product, force: bool = False) -> bytes | None:
     """Packshot com cache em data/<blog>/media/<produto>.png (busca so uma vez)."""
     d = blog.data_dir / "media"
     d.mkdir(exist_ok=True)
     f = d / f"{product.id}.png"
-    if f.exists():
+    if f.exists() and (f.stat().st_size > 0 or not force):
         return f.read_bytes() if f.stat().st_size > 0 else None
     data = fetch_packshot(product)
     f.write_bytes(data or b"")  # arquivo vazio = ja tentou e nao achou
