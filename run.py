@@ -298,7 +298,7 @@ def main() -> None:
                     if o.get("auditoria"):
                         print(f"    auditoria: nota media {round(sum(a['nota'] for a in o['auditoria']) / len(o['auditoria']))}")
                 else:
-                    de, _, para = (args.kw or "").partition(" => ")
+                    de, _, para = (args.kw or "").partition(" =>")
                     from autopilot import saude_links
                     print(f"[{key}] TROCA DE LINK:", *saude_links.trocar_link(b, de, para), sep="\n  - ")
             except Exception as e:  # noqa: BLE001

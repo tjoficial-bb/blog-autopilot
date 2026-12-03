@@ -275,6 +275,9 @@ def run(blog: Blog, consertar: bool = True, auditoria: bool = True) -> dict:
             elif tipos[u] == "interno" and r["problema"].startswith("erro 4"):
                 corrigir[u] = ("tirar", None)
                 item["conserto"] = "link tirado (o texto ficou)"
+            elif tipos[u] == "externo" and r["problema"] in ("erro 404", "erro 410"):
+                corrigir[u] = ("tirar", None)  # fonte que nao existe mais: link morto pesa contra o post
+                item["conserto"] = "link tirado (a página não existe mais; o texto ficou)"
             elif tipos[u] == "afiliado" and r["problema"] != "bloqueia robos":
                 novo = cat.get(_pid(u) or "-")
                 if novo and novo["ok"] and novo["link"].rstrip("/") != u.rstrip("/"):
@@ -339,7 +342,7 @@ def run(blog: Blog, consertar: bool = True, auditoria: bool = True) -> dict:
 def trocar_link(blog: Blog, de: str, para: str) -> list[str]:
     """Troca um link (ex.: hoplink que parou de funcionar) em todos os posts e no catalogo de produtos."""
     de, para = de.strip(), para.strip()
-    if not de or not para.startswith("http"):
+    if not de or (para and not para.startswith("http")):
         raise ValueError("link novo invalido")
     wp = WordPress(blog)
     feitos = []
@@ -347,10 +350,13 @@ def trocar_link(blog: Blog, de: str, para: str) -> list[str]:
         if de.rstrip("/") not in p["content"]["rendered"].replace("&amp;", "&") and de.rstrip("/") not in p["content"]["rendered"]:
             continue
         raw = wp.get_post(p["id"])["content"]["raw"]
-        novo = _trocar(raw, de, para).replace(de, para)
+        if para:
+            novo = _trocar(raw, de, para).replace(de, para)
+        else:  # sem link novo: tira o link e deixa o texto
+            novo = _desfazer_link(_desfazer_link(raw, de), de.replace("&", "&amp;"))
         if novo != raw:
             wp.update_post(p["id"], {"content": novo})
-            feitos.append(f"{_html.unescape(p['title']['rendered'])}: link trocado")
+            feitos.append(f"{_html.unescape(p['title']['rendered'])}: link {'trocado' if para else 'tirado'}")
     produtos = read_json(blog.data_dir / "produtos.json", [])
     mudou = False
     for pr in produtos:
@@ -368,8 +374,8 @@ def trocar_link(blog: Blog, de: str, para: str) -> list[str]:
     rel = read_json(blog.data_dir / "links.json", {})
     for l in rel.get("links") or []:
         if l["url"].rstrip("/") == de.rstrip("/"):
-            l["corrigido"], l["conserto"] = True, f"trocado por {para}"
+            l["corrigido"], l["conserto"] = True, (f"trocado por {para}" if para else "link tirado (o texto ficou)")
     if rel:
         write_json(blog.data_dir / "links.json", rel)
-    registrar(blog.data_dir, "link trocado", f"{de} -> {para}", blog.url, feitos or ["nenhum post usava esse link"])
+    registrar(blog.data_dir, "link trocado" if para else "link tirado", f"{de} -> {para or 'sem link'}", blog.url, feitos or ["nenhum post usava esse link"])
     return feitos or ["nenhum post usava esse link"]
