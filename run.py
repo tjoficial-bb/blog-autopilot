@@ -117,6 +117,17 @@ def cmd_pedidos(blogs, arquivo: str | None = None) -> None:
         resultados = []
         for item in pedido.get("artigos", []):
             blog = blogs.get(item.get("blog"))
+            if item.get("acao"):
+                # comando do painel (seo, indexar, arrumar-wp, produto-pautas, diario, aprovar...) na mesma fila
+                import subprocess as _sp
+                cmd = [sys.executable, str(Path(__file__)), str(item["acao"])] + ([item["blog"]] if item.get("blog") else [])
+                if item["acao"] == "aprovar":
+                    cmd += ["--ids", str(item.get("keyword") or "")]
+                elif item["acao"] == "nicho":
+                    cmd += ["--tema", str(item.get("keyword") or "")]
+                rc = _sp.run(cmd).returncode
+                resultados.append({**item, "ok": rc == 0})
+                continue
             # nao faz o mesmo pedido duas vezes (cliques repetidos no painel)
             chave = (item.get("blog"), str(item.get("keyword") or "").lower().strip(), str(item.get("atualizar") or ""),
                      str(item.get("analisar") or ""), str(item.get("nicho") or ""))

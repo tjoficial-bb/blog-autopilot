@@ -217,7 +217,9 @@ async function pedido(nome,itens,msg){
   await gh(`/contents/pedidos/${stamp()}-${nome}.yaml`,{method:"PUT",body:JSON.stringify({message:"Pedido pelo painel: "+nome,content:b64(y),branch:"main"})});
   toast(msg||"Pedido enviado. O sistema começa em 1 a 2 minutos; acompanhe em Atividade.");setTimeout(loadRuns,8000);
 }
+const RAPIDAS=["status","bing","config-site","pedido-rapido"];
 async function acao(acao,blog="",keyword="",msg){
+  if(!RAPIDAS.includes(acao))return pedido((blog||"todos")+"-"+acao,[{blog,acao,...(keyword?{keyword}:{})}],msg||"Pedido na fila. Acompanhe em Início → Seus pedidos.");
   await gh("/actions/workflows/diario.yml/dispatches",{method:"POST",body:JSON.stringify({ref:"main",inputs:{acao,blog,keyword}})});
   toast(msg||"Comando enviado. Acompanhe em Atividade.");setTimeout(loadRuns,8000);
 }
@@ -460,7 +462,7 @@ function renderBing(){const k=$("gBlog").value,o=D.blogs[k]?.bing,seo=D.blogs[k]
   $("bKw").innerHTML=(o.palavras||[]).map(p=>`<tr><td>${esc(p.keyword)}</td><td class="n">${esc(p.posicao??"–")}</td><td class="n">${num(p.cliques)}</td><td class="n">${num(p.impressoes)}</td><td class="n">${esc(p.ctr)}%</td></tr>`).join("")||'<tr><td colspan="5" class="mut">Nenhuma palavra ainda.</td></tr>';
   $("bPg").innerHTML=(o.paginas||[]).map(p=>`<tr><td><a href="${esc(p.url)}">${esc(short(p.url))}</a></td><td class="n">${esc(p.posicao??"–")}</td><td class="n">${num(p.cliques)}</td><td class="n">${num(p.impressoes)}</td></tr>`).join("")||'<tr><td colspan="4" class="mut">Nenhuma página ainda.</td></tr>';
 }
-$("bUpd").addEventListener("click",run(()=>acao("seo",$("gBlog").value,"","Buscando dados do Google e do Bing. Em uns 3 minutos clique em Atualizar dados."),()=>({key:"seo:"+$("gBlog").value,label:"Dados do Google e Bing: "+BLOGS[$("gBlog").value].nome})));
+$("bUpd").addEventListener("click",run(()=>acao("bing",$("gBlog").value,"","Buscando dados do Bing. Em 1 a 2 minutos clique em Atualizar dados."),()=>({key:"bing:"+$("gBlog").value,label:"Dados do Bing: "+BLOGS[$("gBlog").value].nome})));
 $("bIdx").addEventListener("click",run(()=>acao("indexar",$("gBlog").value,"","Enviando os posts ao Google e ao Bing."),()=>({key:"i:"+$("gBlog").value,label:"Pedir indexação: "+BLOGS[$("gBlog").value].nome})));
 // seletor global de blog
 $("gSel").innerHTML=opts();$("gSel").value=store.get("bap_blog")||"brasmed";

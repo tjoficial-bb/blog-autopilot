@@ -22,10 +22,14 @@ on:
 
 permissions:
   contents: write               # para salvar fila/historico de volta no repositorio
-  actions: write                # para esperar a vez e cancelar execucoes repetidas
+  actions: write                # para agendar a continuacao dos pedidos
 
-# Sem "concurrency": o GitHub cancelaria pedidos que ficam esperando.
-# Em vez disso, cada execucao espera as anteriores terminarem (passo "Esperar a vez").
+# Uma execucao por vez. Tudo o que o painel pede vira arquivo em pedidos/, entao a execucao
+# que estiver na fila faz TODOS os pedidos pendentes: se o GitHub trocar uma execucao pendente
+# por outra mais nova, nada se perde. Acoes rapidas (status, bing...) rodam fora da fila.
+concurrency:
+  group: ${{ contains(fromJSON('["status","bing","config-site","pedido-rapido"]'), inputs.acao) && format('rapido-{0}', github.run_id) || 'autopilot' }}
+  cancel-in-progress: false
 
 jobs:
   escrever:
@@ -49,24 +53,6 @@ jobs:
       GSC_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
       GSC_SERVICE_ACCOUNT_JSON: config/gsc-service-account.json
     steps:
-      - name: Esperar a vez (uma execucao por vez, sem cancelar pedidos)
-        if: ${{ inputs.acao != 'status' && inputs.acao != 'pedido-rapido' && inputs.acao != 'config-site' && inputs.acao != 'bing' }}
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          # pedido repetido: se ja existe execucao MAIS NOVA do mesmo tipo, ela vai processar tudo -> esta se cancela
-          newer=$(gh api "repos/${{ github.repository }}/actions/workflows/diario.yml/runs?event=${{ github.event_name }}&per_page=50" \
-              -q "[.workflow_runs[] | select(.run_number > ${{ github.run_number }} and .status != \"completed\")] | length")
-          if [ "${{ github.event_name }}" = "push" ] && [ "$newer" != "0" ]; then
-            echo "Ha uma execucao mais nova para os pedidos; esta nao e necessaria."; gh run cancel ${{ github.run_id }} -R ${{ github.repository }}; sleep 60
-          fi
-          for i in $(seq 1 660); do
-            n=$(gh api "repos/${{ github.repository }}/actions/workflows/diario.yml/runs?status=in_progress&per_page=100" \
-                -q "[.workflow_runs[] | select(.run_number < ${{ github.run_number }})] | length")
-            [ "$n" = "0" ] && exit 0
-            echo "Esperando $n execucao(oes) anterior(es) terminar..."; sleep 20
-          done
-          echo "Esperou demais: nao roda junto com outra (evita artigo duplicado)"; exit 1
       - uses: actions/checkout@v4
         with:
           ref: main                 # sempre a versao mais nova (o que outra execucao ja fez nao e repetido)
