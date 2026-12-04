@@ -15,12 +15,12 @@ INK = "#1c1917"
 MUTED = "#57534e"
 
 LBL = {
-    "toc": {"de": "Inhaltsverzeichnis", "fr": "Sommaire", "en": "Table of contents", "es": "Índice"},
-    "tip": {"de": "Tipp", "fr": "Astuce", "en": "Tip", "es": "Consejo"},
-    "warn": {"de": "Wichtig", "fr": "Important", "en": "Important", "es": "Importante"},
-    "pros": {"de": "Vorteile", "fr": "Points forts", "en": "Pros", "es": "Ventajas"},
-    "cons": {"de": "Nachteile", "fr": "Points faibles", "en": "Cons", "es": "Desventajas"},
-    "read": {"de": "Min. Lesezeit", "fr": "min de lecture", "en": "min read", "es": "min de lectura"},
+    "toc": {"de": "Inhaltsverzeichnis", "fr": "Sommaire", "en": "Table of contents", "es": "Índice", "pt": "Sumário"},
+    "tip": {"de": "Tipp", "fr": "Astuce", "en": "Tip", "es": "Consejo", "pt": "Dica"},
+    "warn": {"de": "Wichtig", "fr": "Important", "en": "Important", "es": "Importante", "pt": "Importante"},
+    "pros": {"de": "Vorteile", "fr": "Points forts", "en": "Pros", "es": "Ventajas", "pt": "Pontos fortes"},
+    "cons": {"de": "Nachteile", "fr": "Points faibles", "en": "Cons", "es": "Desventajas", "pt": "Pontos fracos"},
+    "read": {"de": "Min. Lesezeit", "fr": "min de lecture", "en": "min read", "es": "min de lectura", "pt": "min de leitura"},
 }
 
 COMPONENT_GUIDE = """

@@ -324,7 +324,7 @@ def landing(lang: str, d: dict) -> str:
 def ctas_meio(html_body: str, lang: str, tema: str, max_ctas: int = 3) -> str:
     """Caixas de contato no meio do artigo (a cada 2 secoes), para quem nao chega ao fim falar com a empresa."""
     tl = TL.get(lang, TL["pt"])
-    frases = [f"Precisa resolver {tema} agora?", "Prefere falar com um profissional?", "Quer um orçamento sem compromisso?"]
+    frases = [f"Precisa de {tema} agora?", "Prefere falar com um profissional?", "Quer um orçamento sem compromisso?"]
     pos = [m.start() for m in re.finditer(r"<h2", html_body)]
     alvos = pos[2::2][:max_ctas]  # antes da 3a, 5a, 7a secao
     for i, p in enumerate(sorted(alvos, reverse=True)):

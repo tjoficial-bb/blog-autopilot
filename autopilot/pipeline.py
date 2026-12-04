@@ -18,20 +18,33 @@ from .wordpress import WordPress, strip_html
 
 T = {
     "faq": {"de": "Häufige Fragen", "fr": "Questions fréquentes", "en": "Frequently Asked Questions",
-            "es": "Preguntas frecuentes"},
-    "note": {"de": "Hinweis", "fr": "Remarque", "en": "Note", "es": "Nota"},
-    "sources": {"de": "Quellen", "fr": "Sources", "en": "Sources", "es": "Fuentes"},
-    "updated": {"de": "Aktualisiert am", "fr": "Mis à jour le", "en": "Updated on", "es": "Actualizado el"},
-    "by": {"de": "von", "fr": "par", "en": "by", "es": "por"},
-    "photo": {"de": "Foto", "fr": "Photo", "en": "Photo", "es": "Foto"},
-    "tip": {"de": "Gut zu wissen", "fr": "Bon à savoir", "en": "Good to know", "es": "Dato clave"},
-    "label": {"de": "Ratgeber", "fr": "Guide", "en": "Guide", "es": "Guía"},
-    "review": {"de": "Review", "fr": "Avis", "en": "Review", "es": "Opinión"},
+            "es": "Preguntas frecuentes", "pt": "Perguntas frequentes"},
+    "note": {"de": "Hinweis", "fr": "Remarque", "en": "Note", "es": "Nota", "pt": "Observação"},
+    "sources": {"de": "Quellen", "fr": "Sources", "en": "Sources", "es": "Fuentes", "pt": "Fontes"},
+    "updated": {"de": "Aktualisiert am", "fr": "Mis à jour le", "en": "Updated on", "es": "Actualizado el", "pt": "Atualizado em"},
+    "by": {"de": "von", "fr": "par", "en": "by", "es": "por", "pt": "por"},
+    "photo": {"de": "Foto", "fr": "Photo", "en": "Photo", "es": "Foto", "pt": "Foto"},
+    "tip": {"de": "Gut zu wissen", "fr": "Bon à savoir", "en": "Good to know", "es": "Dato clave", "pt": "Bom saber"},
+    "label": {"de": "Ratgeber", "fr": "Guide", "en": "Guide", "es": "Guía", "pt": "Guia"},
+    "review": {"de": "Review", "fr": "Avis", "en": "Review", "es": "Opinión", "pt": "Análise"},
 }
 
 
 def tr(key: str, lang: str) -> str:
     return T[key].get(lang, T[key]["en"])
+
+
+FAQ_H2 = re.compile(r"<h2[^>]*>\s*(?:Perguntas frequentes|Häufige Fragen|FAQ|Preguntas frecuentes|Frequently Asked Questions|Questions fréquentes)[^<]*</h2>", re.I)
+
+
+def tira_faq_repetido(html_body: str) -> str:
+    """O FAQ vai num bloco proprio (com schema); se o texto tambem trouxe uma secao de FAQ, tira a repetida."""
+    m = FAQ_H2.search(html_body)
+    if not m:
+        return html_body
+    prox = re.search(r"<h2[\s>]", html_body[m.end():])
+    fim = m.end() + prox.start() if prox else len(html_body)
+    return html_body[:m.start()] + html_body[fim:]
 
 
 def body_words(article_html: str) -> int:
@@ -370,9 +383,11 @@ def run_one(blog: Blog, keyword: str | None = None, dry_run: bool = False,
         log(d, f"Imagens falharam (artigo segue sem): {e}")
 
     tracking_id = f"{blog.key[:4]}{article['slug'][:18]}"
+    if article.get("faq"):
+        article["html"] = tira_faq_repetido(article["html"])
     final_html = assemble(blog, article, product, tracking_id, cover_url)
     layout_usado = None
-    if not existing:  # vitrine: produtos da Amazon, review de produto digital ou contato do site de aluguel
+    if not existing or preferencias(blog).get("tipo_site") == "aluguel":  # vitrine (no site de aluguel tambem ao melhorar)
         from . import vitrine
         final_html, layout_usado = vitrine.aplicar(blog, item, product, final_html)
     banned_final = compliance.banned_claims(final_html, blog.language_code)

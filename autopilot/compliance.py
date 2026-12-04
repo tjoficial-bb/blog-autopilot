@@ -16,6 +16,7 @@ NEGATIONS = {
     "fr": r"\b(ne|pas|aucun\w*|jamais|sans|interdit\w*|méfie\w*|attention|promesse\w*)\b",
     "en": r"\b(not|no|never|neither|without|isn't|doesn't|don't|beware|avoid|claim\w*|promis\w*)\b",
     "es": r"\b(no|ningún|ninguna|nunca|sin|cuidado|evita\w*|prohibid\w*|promet\w*|promesa\w*)\b",
+    "pt": r"\b(não|nao|nenhum\w*|nunca|sem|cuidado|evit\w*|proibid\w*|promet\w*|promessa\w*)\b",
 }
 
 
