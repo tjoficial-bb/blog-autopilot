@@ -1,0 +1,44 @@
+artigos:
+- blog: brasmed
+  keyword: nächtlicher harndrang mann
+  produto: dc-31400
+  publicar: sim
+- blog: brasmed
+  keyword: bluthochdruck natürlich senken
+  produto: dc-31409
+  publicar: sim
+- blog: brasmed
+  keyword: reizblase frau was hilft
+  produto: dc-31055
+  publicar: sim
+resultados:
+- blog: brasmed
+  keyword: nächtlicher harndrang mann
+  produto: dc-31400
+  publicar: sim
+  erro: "ar,\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\
+    \  File \"/home/runner/work/blog-autopilot/blog-autopilot/autopilot/pipeline.py\"\
+    , line 274, in run_one\n    raise RuntimeError(f\"'{item['keyword']}' tem a mesma\
+    \ intencao de busca do post {canibal}: \"\nRuntimeError: 'nächtlicher harndrang\
+    \ mann' tem a mesma intencao de busca do post https://brasmed.de/naechtlicher-harndrang-mann/:\
+    \ melhore aquele em vez de criar outro (evita canibalizacao no Google)\n"
+- blog: brasmed
+  keyword: bluthochdruck natürlich senken
+  produto: dc-31409
+  publicar: sim
+  erro: "      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\
+    \  File \"/home/runner/work/blog-autopilot/blog-autopilot/autopilot/pipeline.py\"\
+    , line 274, in run_one\n    raise RuntimeError(f\"'{item['keyword']}' tem a mesma\
+    \ intencao de busca do post {canibal}: \"\nRuntimeError: 'bluthochdruck natürlich\
+    \ senken' tem a mesma intencao de busca do post https://brasmed.de/bluthochdruck-natuerlich-senken/:\
+    \ melhore aquele em vez de criar outro (evita canibalizacao no Google)\n"
+- blog: brasmed
+  keyword: reizblase frau was hilft
+  produto: dc-31055
+  publicar: sim
+  erro: "ublicar,\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\
+    \  File \"/home/runner/work/blog-autopilot/blog-autopilot/autopilot/pipeline.py\"\
+    , line 274, in run_one\n    raise RuntimeError(f\"'{item['keyword']}' tem a mesma\
+    \ intencao de busca do post {canibal}: \"\nRuntimeError: 'reizblase frau was hilft'\
+    \ tem a mesma intencao de busca do post https://brasmed.de/reizblase-frau-was-hilft/:\
+    \ melhore aquele em vez de criar outro (evita canibalizacao no Google)\n"
