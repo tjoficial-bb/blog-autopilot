@@ -150,7 +150,7 @@ def cmd_pedidos(blogs, arquivo: str | None = None) -> None:
                         cmd += ["--ids", str(item.get("keyword") or "")]
                     elif item["acao"] == "nicho":
                         cmd += ["--tema", str(item.get("keyword") or "")]
-                    elif item["acao"] in ("trocar-link", "links", "concorrencia", "temas-decidir", "adsense-nichos") and item.get("keyword"):
+                    elif item["acao"] in ("trocar-link", "links", "concorrencia", "temas-decidir", "adsense-nichos", "dominios-expirados") and item.get("keyword"):
                         cmd += ["--kw", str(item["keyword"])]
                     rc = _sp.run(cmd).returncode
                     resultados.append({**item, "ok": rc == 0})
@@ -251,7 +251,7 @@ def read_json_safe(p):
 
 def main() -> None:
     ap = argparse.ArgumentParser(description="Blog Autopilot")
-    ap.add_argument("acao", choices=["check", "analisar", "pautas", "escrever", "diario", "pedidos", "atualizar", "nicho", "ofertas", "catalogo", "produto-pautas", "arrumar-wp", "rascunhos", "aprovar", "seo", "indexar", "capas", "config-site", "bing", "duplicados", "confianca", "links-internos", "minutos-registrar", "minutos-ok", "idioma", "concorrencia", "links", "trocar-link", "volumes", "expandir", "backlinks", "consumo", "lead-config", "aluguel-ranking", "aluguel-estrategia", "aluguel-conectar", "aluguel-relatorio", "dominio", "aluguel-landing", "corrigir-textos", "refazer-layout", "remover-trechos", "ga4", "plugin", "home", "indexar-auto", "acoes-auto", "conteudo-auto", "gsc-diario", "plataformas", "logo", "configuracoes", "velocidade", "ofertas-drcash", "temas", "temas-decidir", "velocidade-auto", "adsense-nichos"])
+    ap.add_argument("acao", choices=["check", "analisar", "pautas", "escrever", "diario", "pedidos", "atualizar", "nicho", "ofertas", "catalogo", "produto-pautas", "arrumar-wp", "rascunhos", "aprovar", "seo", "indexar", "capas", "config-site", "bing", "duplicados", "confianca", "links-internos", "minutos-registrar", "minutos-ok", "idioma", "concorrencia", "links", "trocar-link", "volumes", "expandir", "backlinks", "consumo", "lead-config", "aluguel-ranking", "aluguel-estrategia", "aluguel-conectar", "aluguel-relatorio", "dominio", "aluguel-landing", "corrigir-textos", "refazer-layout", "remover-trechos", "ga4", "plugin", "home", "indexar-auto", "acoes-auto", "conteudo-auto", "gsc-diario", "plataformas", "logo", "configuracoes", "velocidade", "ofertas-drcash", "temas", "temas-decidir", "velocidade-auto", "adsense-nichos", "dominios-expirados"])
     ap.add_argument("blog", nargs="?")
     ap.add_argument("--kw", help="palavra-chave especifica (pula a fila)")
     ap.add_argument("--n", type=int, default=30, help="quantas pautas gerar")
@@ -315,6 +315,13 @@ def main() -> None:
         print("Outros secrets (so os nomes):", ", ".join(r["outros"]) or "nenhum")
         for x in plataformas.run()["plataformas"]:
             print(f"plataforma {x['nome']}: {x['estado']} ({x['detalhe']})")
+        return
+
+    if args.acao == "dominios-expirados":
+        # --kw "US|dog training"
+        from autopilot import dominios
+        pais, _, nicho = (args.kw or "US|").partition("|")
+        dominios.pesquisar(pais, nicho.strip())
         return
 
     if args.acao == "adsense-nichos":

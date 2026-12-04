@@ -359,6 +359,11 @@ h2{font-size:clamp(24px,3vw,32px);margin:8px 0 6px}
   <div id="adTop" style="margin-top:12px"></div>
   <div class="scroll" style="margin-top:10px"><table class="stack"><thead><tr><th>Nicho</th><th class="n">Nota</th><th class="n">Palavras fáceis</th><th class="n">Buscas fáceis/mês</th><th class="n">CPC</th><th class="n">Dificuldade média</th><th class="n">Receita/mês (12 meses)</th><th class="n">Valor de venda</th></tr></thead><tbody id="adBody"></tbody></table></div>
   <div id="adDet" style="margin-top:10px"></div>
+  <div class="card" style="margin-top:16px;padding:14px"><h3 style="margin:0 0 6px">Domínios expirados com backlinks</h3>
+  <p class="mut" style="margin:0 0 8px">Sites que a Wikipédia citava sobre o nicho e que saíram do ar: o domínio está livre para registrar e ainda tem os links (Wikipédia e outros sites). O sistema confere no registro oficial se está livre, olha no Arquivo da Internet quantos anos ficou no ar e o que era o site (para fugir de cassino, remédio e spam) e, com a chave grátis do Open PageRank, dá uma nota de autoridade de 0 a 10 (parecida com DA/PA).</p>
+  <div class="row"><input id="dxNicho" placeholder="nicho (ex.: dog training)" style="max-width:260px"><button class="b s" id="dxGo">Procurar domínios</button><span class="mut" id="dxInfo"></span></div>
+  <div id="dxBox" style="margin-top:8px"></div>
+  <p class="mut" style="margin:8px 0 0">Antes de registrar: abra o link do Arquivo e veja se era um site de verdade do tema; registre por um registrador comum (Namecheap, Porkbun, Hostinger) e refaça as páginas antigas mais linkadas (o sistema pode recriar). Para ver os backlinks completos de graça: Ahrefs Backlink Checker e Moz Link Explorer (versões grátis, limitadas).</p></div>
   <div class="card" style="margin-top:16px;padding:14px"><h3 style="margin:0 0 6px">Onde vender um blog depois</h3>
   <div class="mut" style="line-height:1.7"><b>Flippa</b>: o maior marketplace; bom para sites pequenos e médios (até ~US$ 250 mil), qualquer um anuncia.<br>
   <b>Motion Invest</b>: só sites de conteúdo, de US$ 5 mil a 500 mil; também compra o site direto (saída rápida). Comissão de 15% a 20% no marketplace.<br>
@@ -885,6 +890,12 @@ $("adBody")?.addEventListener("click",e=>{const r=e.target.closest("[data-adi]")
   <p class="mut" style="margin:8px 0 0">Gostou do nicho? Peça ao Claude: “monte um blog AdSense no nicho ${esc(n.nicho)}”. Ele sugere o domínio, cria o site com os modelos desta área e enche a fila com essas palavras.</p></div>`});
 $("adGo")?.addEventListener("click",()=>{const p=$("adPais").value,n=$("adNichos").value.split(/[;,]/).map(s=>s.trim()).filter(Boolean).join(";");
   pedido("adsense-"+p,[{acao:"adsense-nichos",keyword:p+"|"+n}],"Pesquisando os nichos. Em 5 a 10 minutos clique em Atualizar dados.")});
+async function renderDx(){const p=$("adPais")?.value;if(!p||!$("dxBox"))return;const d=await readJSON(`data/adsense/dominios-${p}.json`);const B=(d&&d.buscas)||{};
+  $("dxInfo").textContent=d?`atualizado ${quando(d.atualizado)}`:"";
+  $("dxBox").innerHTML=Object.entries(B).map(([n,b])=>`<h4 style="margin:10px 0 4px">${esc(n)} <span class="mut">· ${num(b.citados)} domínios citados · ${num(b.livres)} livres</span></h4><div class="scroll"><table class="stack"><thead><tr><th>Domínio</th><th class="n">Nota</th><th class="n">Páginas da Wikipédia</th><th class="n">Open PageRank</th><th>No ar</th><th>O que era</th></tr></thead><tbody>${(b.dominios||[]).slice(0,30).map(x=>`<tr${x.suspeita_spam?' style="opacity:.5"':""}><td><b>${esc(x.dominio)}</b>${x.suspeita_spam?' <span class="tag warn">suspeita de spam</span>':""}</td><td class="n">${x.nota}</td><td class="n">${x.links_wikipedia}</td><td class="n">${x.open_pagerank??'<span class="mut">sem chave</span>'}</td><td>${x.primeiro_ano?`${x.primeiro_ano}–${x.ultimo_ano} (${x.anos_no_ar} anos)`:'<span class="mut">sem arquivo</span>'}</td><td>${x.wayback?`<a href="${esc(x.wayback)}" target="_blank" rel="noopener">${esc(x.ultimo_titulo||"ver no Arquivo")}</a>`:""}</td></tr>`).join("")||'<tr><td colspan="6" class="mut">Nenhum livre encontrado nesta busca.</td></tr>'}</tbody></table></div>`).join("")||'<p class="mut">Nenhuma busca ainda.</p>'}
+$("dxGo")?.addEventListener("click",()=>{const p=$("adPais").value,n=$("dxNicho").value.trim();if(!n){toast("Digite o nicho.");return}
+  pedido("dominios-"+p,[{acao:"dominios-expirados",keyword:p+"|"+n}],"Procurando domínios. Em 10 a 20 minutos clique em Atualizar dados.")});
+$("adPais")?.addEventListener("change",renderDx);
 function dcBase(n){return n.toLowerCase().replace(/\(.*?\)|low price|full price ?\+?|free|caps(ules)?|gel|cream|jar|spray/g,"").replace(/[^a-z0-9]+/g," ").trim()}
 function dcClassifica(L,k){const ja=new Set(prods(k).map(p=>String(p.id))),bl=D.dcBloq||new Set(),melhor={};
   L.forEach(o=>{const b=dcBase(o.nome),v=+o.valor_por_pedido||0,pg=parseFloat(String(o.pagamento).replace(/[^0-9.]/g,""))||0;o._pg=pg;o._v=v;if(bl.has(o.id)||o.evitar)return;const r=ja.has("dc-"+o.id)?1e9:v,m=melhor[b];if(!m||r>m._r||(r===m._r&&pg>m._pg)){o._r=r;melhor[b]=o}});
@@ -1324,7 +1335,7 @@ $("alCon").addEventListener("click",run(async()=>{let u=$("alUrl").value.trim();
 RAPIDAS.push("aluguel-ranking","aluguel-estrategia","aluguel-conectar","aluguel-relatorio");
 function renderAll(){if(!Object.keys(BLOGS).length){renderConsumo();renderRuns();return}for(const f of [renderAlStatus,loadAluguel,renderAluguel,renderConsumo,renderBl,renderConc,renderSaude,renderArtigos,renderRelatorio,renderBing,renderFila,renderFeito,renderAgenda,renderAjustes,renderGoogle,renderDrafts,renderBlogs,renderCustos,renderSug,renderProdSel,renderQueue,renderProds,renderHist,renderRuns,renderIdeias,renderAuto,renderPlataformas,renderDrcash,renderTemas]){try{f()}catch(e){console.warn(f.name,e)}}}
 const SEL_IDS=["tmBlog","wBlog","qBlog","pBlog","mBlog","nBlog","gBlog","fBlog","jBlog","lvBlog","gSel","rBlog"];
-function aplicarArea(a,rerender=true){AREA=AREAS[a]?a:"info";if(AREA==="ativo")setTimeout(()=>renderAdsense().catch(()=>{}),0);try{localStorage.setItem("bap_area",AREA)}catch(e){}
+function aplicarArea(a,rerender=true){AREA=AREAS[a]?a:"info";if(AREA==="ativo")setTimeout(()=>{renderAdsense().catch(()=>{});renderDx().catch(()=>{})},0);try{localStorage.setItem("bap_area",AREA)}catch(e){}
   BLOGS={};for(const k of Object.keys(TODOS))if(areaDe(k)===AREA&&!(k==="brasmed_fr"&&AREA!=="info"))BLOGS[k]=TODOS[k];
   document.querySelectorAll("#areas [data-area]").forEach(b=>b.classList.toggle("on",b.dataset.area===AREA));
   const vis=TABS.filter(([k])=>!SO_AREA[k]||SO_AREA[k].includes(AREA));const vazio=!Object.keys(BLOGS).length;
