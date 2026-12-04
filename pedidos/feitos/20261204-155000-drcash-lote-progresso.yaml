@@ -9,3 +9,14 @@ resultados:
     \ url: /wp-json/wp/v2/categories?search=Haut+%26+Haare&per_page=100 (Caused by\
     \ NewConnectionError(\"HTTPSConnection(host='brasmed.de', port=443): Failed to\
     \ establish a new connection: [Errno 101] Network is unreachable\"))\n"
+- blog: brasmed
+  keyword: knorpelaufbau gelenke
+  produto: dc-32035
+  publicar: sim
+  erro: "pilot/writer.py\", line 235, in write_article\n    return llm.structured(prompt\
+    \ + \"\\n\\nIMPORTANTE: no maximo 3000 palavras no total. Nao repita trechos,\
+    \ \"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\
+    \  File \"/home/runner/work/blog-autopilot/blog-autopilot/autopilot/llm.py\",\
+    \ line 158, in structured\n    raise RuntimeError(\"Resposta cortada (max_tokens);\
+    \ aumente max_tokens\")\nRuntimeError: Resposta cortada (max_tokens); aumente\
+    \ max_tokens\n"
