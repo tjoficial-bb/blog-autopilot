@@ -33,8 +33,8 @@ PLATAFORMAS: list[dict[str, Any]] = [
      "api": "a API é para produtores (vendas); o mercado de afiliação não tem API",
      "ofertas": "coletadas pelo seu navegador logado", "como": "afilie-se aos produtos no Mercado da Hotmart"},
     {"id": "drcash", "nome": "Dr.Cash", "area": "info", "paises": ["DE", "MX", "US", "FR"], "chaves": [],
-     "api": "API só para enviar pedidos (leads); a vitrine de ofertas fica no painel deles",
-     "ofertas": "coletadas pelo seu navegador logado (filtro por país)", "como": "escolha a oferta, crie o fluxo e use o link gerado",
+     "api": "catálogo público de ofertas (o sistema busca sozinho toda segunda)",
+     "ofertas": "automático (catálogo público por país)", "como": "escolha a oferta, crie o fluxo no painel da Dr.Cash e cole o link no sistema",
      "modelo": "CPA por pedido aprovado (pagamento na entrega / COD); produtos físicos de saúde e beleza"},
     {"id": "terraleads", "nome": "Terra Leads", "area": "info", "paises": ["DE", "MX", "US", "FR"], "chaves": [],
      "api": "API só para enviar pedidos (leads); a vitrine de ofertas fica no painel deles",
@@ -129,7 +129,7 @@ def run() -> dict[str, Any]:
     for p in PLATAFORMAS:
         estado, det = _testar(p["id"])
         u = uso.get(p["id"], {})
-        of = read_json(DATA_DIR / "ofertas" / f"{p['id']}.json", {}) or {}
+        of = read_json(DATA_DIR / "ofertas" / (f"{p['id']}_resumo.json" if p["id"] == "drcash" else f"{p['id']}.json"), {}) or {}
         out.append({**{k: p[k] for k in ("id", "nome", "area", "paises", "chaves", "api", "ofertas", "como")}, "modelo": p.get("modelo", ""),
                     "tenho_conta": p["id"] in minhas or estado == "conectada" or u.get("produtos", 0) > 0,
                     "estado": estado, "detalhe": det, "produtos": u.get("produtos", 0), "sites": sorted(u.get("sites", [])),
