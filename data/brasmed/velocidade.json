@@ -1,21 +1,31 @@
 {
-  "atualizado": "2026-12-04T18:06:35",
+  "atualizado": "2026-12-04T21:27:16",
   "paginas": [
     {
       "url": "https://brasmed.de/",
-      "nota": 98,
+      "nota": 100,
       "lcp": "1.3 s",
-      "cls": "0.069",
+      "cls": "0",
       "tbt": "0 ms",
       "fcp": "1.3 s",
       "dicas": [],
       "auditorias": {
+        "render-blocking-insight": {
+          "titulo": "Render-blocking requests",
+          "valor": "Est savings of 640 ms",
+          "nota": 0,
+          "itens": [
+            "https://brasmed.de/wp-content/cache/min/1/wp-content/themes/expertly/style.css?ver=1796419204",
+            "https://brasmed.de/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.4.1",
+            "https://brasmed.de/wp-includes/js/jquery/jquery.min.js?ver=3.7.1"
+          ]
+        },
         "unused-css-rules": {
           "titulo": "Reduce unused CSS",
           "valor": "Est savings of 17 KiB",
           "nota": 0,
           "itens": [
-            "https://brasmed.de/wp-content/cache/min/1/wp-content/themes/expertly/style.css?ver=1796407490"
+            "https://brasmed.de/wp-content/cache/min/1/wp-content/themes/expertly/style.css?ver=1796419204"
           ]
         },
         "network-dependency-tree-insight": {
@@ -30,98 +40,86 @@
         },
         "cache-insight": {
           "titulo": "Use efficient cache lifetimes",
-          "valor": "Est savings of 6 KiB",
+          "valor": "Est savings of 4 KiB",
           "nota": 0.5,
           "itens": [
             "https://brasmed.de/wp-includes/js/jquery/jquery.min.js?ver=3.7.1",
-            "https://brasmed.de/wp-content/plugins/wp-rocket/assets/js/wpr-beacon.min.js",
             "https://brasmed.de/wp-content/themes/expertly/css/fonts/icons.ttf",
-            "https://brasmed.de/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.4.1"
-          ]
-        },
-        "render-blocking-insight": {
-          "titulo": "Render-blocking requests",
-          "valor": "Est savings of 780 ms",
-          "nota": 0,
-          "itens": [
-            "https://brasmed.de/wp-includes/js/jquery/jquery.min.js?ver=3.7.1",
-            "https://brasmed.de/wp-content/cache/min/1/wp-content/themes/expertly/style.css?ver=1796407490",
-            "https://brasmed.de/wp-content/cache/min/1/wp-content/themes/expertly/js/scripts.js?ver=1796407490",
-            "https://brasmed.de/wp-content/cache/min/1/wp-content/themes/expertly/js/colcade.js?ver=1796407490"
+            "https://brasmed.de/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.4.1",
+            "https://brasmed.de/wp-includes/js/imagesloaded.min.js?ver=5.0.0"
           ]
         }
       }
     },
     {
-      "url": "https://brasmed.de/tur-p-ablauf-risiken-erholung/",
-      "nota": 100,
-      "lcp": "1.2 s",
+      "url": "https://brasmed.de/bluthochdruck-natuerlich-senken/",
+      "nota": 98,
+      "lcp": "1.3 s",
       "cls": "0",
       "tbt": "0 ms",
-      "fcp": "1.2 s",
-      "dicas": [],
+      "fcp": "1.3 s",
+      "dicas": [
+        "Reduce unused CSS"
+      ],
       "auditorias": {
-        "network-dependency-tree-insight": {
-          "titulo": "Network dependency tree",
-          "valor": null,
-          "nota": 0,
+        "cache-insight": {
+          "titulo": "Use efficient cache lifetimes",
+          "valor": "Est savings of 2 KiB",
+          "nota": 0.5,
           "itens": [
-            "",
-            "",
-            ""
+            "https://brasmed.de/wp-content/plugins/wp-rocket/assets/js/wpr-beacon.min.js",
+            "https://brasmed.de/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.4.1",
+            "https://brasmed.de/wp-includes/js/imagesloaded.min.js?ver=5.0.0",
+            "https://brasmed.de/wp-content/plugins/all-in-one-seo-pack-pro/dist/Pro/assets/table-of-contents.95d0dfce.js?ver=4.9.0"
           ]
+        },
+        "speed-index": {
+          "titulo": "Speed Index",
+          "valor": "4.0 s",
+          "nota": 0.81,
+          "itens": []
         },
         "render-blocking-insight": {
           "titulo": "Render-blocking requests",
-          "valor": "Est savings of 700 ms",
+          "valor": "Est savings of 730 ms",
           "nota": 0,
           "itens": [
-            "https://brasmed.de/wp-content/cache/min/1/wp-content/themes/expertly/style.css?ver=1796407490",
             "https://brasmed.de/wp-includes/js/jquery/jquery.min.js?ver=3.7.1",
+            "https://brasmed.de/wp-content/cache/min/1/wp-content/themes/expertly/style.css?ver=1796419204",
             "https://brasmed.de/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.4.1"
           ]
         },
-        "cache-insight": {
-          "titulo": "Use efficient cache lifetimes",
-          "valor": "Est savings of 7 KiB",
+        "unused-css-rules": {
+          "titulo": "Reduce unused CSS",
+          "valor": "Est savings of 17 KiB",
           "nota": 0.5,
           "itens": [
-            "https://brasmed.de/wp-includes/js/jquery/jquery.min.js?ver=3.7.1",
-            "https://secure.gravatar.com/avatar/593af604c312c3a5ad67176bdc1c762c3e2c46726de5679a6662ec5e77efd224?s=40&d=mm&r=g",
-            "https://brasmed.de/wp-content/plugins/wp-rocket/assets/js/wpr-beacon.min.js",
-            "https://brasmed.de/wp-content/themes/expertly/css/fonts/icons.ttf"
+            "https://brasmed.de/wp-content/cache/min/1/wp-content/themes/expertly/style.css?ver=1796419204"
           ]
         },
         "image-delivery-insight": {
           "titulo": "Improve image delivery",
-          "valor": "Est savings of 37 KiB",
+          "valor": "Est savings of 8 KiB",
           "nota": 0.5,
           "itens": [
-            "https://brasmed.de/wp-content/uploads/2026/12/ds-vigorsana-1.png",
-            "https://brasmed.de/wp-content/uploads/2026/12/tur-p-ablauf-risiken-erholung-1.jpg"
+            "https://brasmed.de/wp-content/uploads/2026/12/bluthochdruck-natuerlich-senken-1.jpg"
           ]
         },
-        "forced-reflow-insight": {
-          "titulo": "Forced reflow",
+        "network-dependency-tree-insight": {
+          "titulo": "Network dependency tree",
           "valor": null,
           "nota": 0,
           "itens": [
+            "",
+            "",
             ""
-          ]
-        },
-        "unused-css-rules": {
-          "titulo": "Reduce unused CSS",
-          "valor": "Est savings of 17 KiB",
-          "nota": 0,
-          "itens": [
-            "https://brasmed.de/wp-content/cache/min/1/wp-content/themes/expertly/style.css?ver=1796407490"
           ]
         }
       }
     },
     {
-      "url": "https://brasmed.de/kniearthrose-symptome-behandlung/",
-      "nota": 100,
+      "url": "https://brasmed.de/reizblase-frau-was-hilft/",
+      "nota": 99,
       "lcp": "1.3 s",
       "cls": "0",
       "tbt": "0 ms",
@@ -132,17 +130,17 @@
       "auditorias": {
         "render-blocking-insight": {
           "titulo": "Render-blocking requests",
-          "valor": "Est savings of 740 ms",
+          "valor": "Est savings of 720 ms",
           "nota": 0,
           "itens": [
             "https://brasmed.de/wp-includes/js/jquery/jquery.min.js?ver=3.7.1",
-            "https://brasmed.de/wp-content/cache/min/1/wp-content/themes/expertly/style.css?ver=1796407490",
-            "https://brasmed.de/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.4.1"
+            "https://brasmed.de/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.4.1",
+            "https://brasmed.de/wp-content/cache/min/1/wp-content/themes/expertly/style.css?ver=1796419204"
           ]
         },
         "cache-insight": {
           "titulo": "Use efficient cache lifetimes",
-          "valor": "Est savings of 6 KiB",
+          "valor": "Est savings of 5 KiB",
           "nota": 0.5,
           "itens": [
             "https://brasmed.de/wp-includes/js/jquery/jquery.min.js?ver=3.7.1",
@@ -156,8 +154,22 @@
           "valor": "Est savings of 17 KiB",
           "nota": 0.5,
           "itens": [
-            "https://brasmed.de/wp-content/cache/min/1/wp-content/themes/expertly/style.css?ver=1796407490"
+            "https://brasmed.de/wp-content/cache/min/1/wp-content/themes/expertly/style.css?ver=1796419204"
           ]
+        },
+        "image-delivery-insight": {
+          "titulo": "Improve image delivery",
+          "valor": "Est savings of 13 KiB",
+          "nota": 0.5,
+          "itens": [
+            "https://brasmed.de/wp-content/uploads/2026/12/reizblase-frau-was-hilft-1.jpg"
+          ]
+        },
+        "speed-index": {
+          "titulo": "Speed Index",
+          "valor": "3.4 s",
+          "nota": 0.89,
+          "itens": []
         },
         "network-dependency-tree-insight": {
           "titulo": "Network dependency tree",
@@ -168,16 +180,30 @@
             "",
             ""
           ]
-        },
-        "image-delivery-insight": {
-          "titulo": "Improve image delivery",
-          "valor": "Est savings of 11 KiB",
-          "nota": 0.5,
-          "itens": [
-            "https://brasmed.de/wp-content/uploads/2026/12/kniearthrose-symptome-behandlung-1-2.jpg"
-          ]
         }
       }
     }
-  ]
+  ],
+  "antes": [
+    {
+      "url": "https://brasmed.de/",
+      "nota": 98
+    },
+    {
+      "url": "https://brasmed.de/tur-p-ablauf-risiken-erholung/",
+      "nota": 100
+    },
+    {
+      "url": "https://brasmed.de/kniearthrose-symptome-behandlung/",
+      "nota": 100
+    }
+  ],
+  "correcoes": {
+    "ligadas": {
+      "cache_estatico": true
+    },
+    "motivos": [
+      "arquivos sem cache longo: cache de 1 ano para CSS, JS, fontes e imagens"
+    ]
+  }
 }

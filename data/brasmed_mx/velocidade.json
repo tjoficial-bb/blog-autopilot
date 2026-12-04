@@ -1,33 +1,15 @@
 {
-  "atualizado": "2026-12-04T18:08:02",
+  "atualizado": "2026-12-04T21:28:27",
   "paginas": [
     {
       "url": "https://brasmed.com.mx/",
       "nota": 100,
-      "lcp": "1.4 s",
+      "lcp": "1.5 s",
       "cls": "0",
       "tbt": "0 ms",
-      "fcp": "1.3 s",
+      "fcp": "1.2 s",
       "dicas": [],
       "auditorias": {
-        "render-blocking-insight": {
-          "titulo": "Render-blocking requests",
-          "valor": "Est savings of 770 ms",
-          "nota": 0,
-          "itens": [
-            "https://brasmed.com.mx/wp-content/cache/min/1/wp-content/themes/expertly/style.css?ver=1796407472",
-            "https://brasmed.com.mx/wp-includes/js/jquery/jquery.min.js?ver=3.7.1",
-            "https://brasmed.com.mx/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.4.1"
-          ]
-        },
-        "unused-css-rules": {
-          "titulo": "Reduce unused CSS",
-          "valor": "Est savings of 18 KiB",
-          "nota": 0,
-          "itens": [
-            "https://brasmed.com.mx/wp-content/cache/min/1/wp-content/themes/expertly/style.css?ver=1796407472"
-          ]
-        },
         "network-dependency-tree-insight": {
           "titulo": "Network dependency tree",
           "valor": null,
@@ -40,88 +22,70 @@
         },
         "cache-insight": {
           "titulo": "Use efficient cache lifetimes",
-          "valor": "Est savings of 6 KiB",
+          "valor": "Est savings of 5 KiB",
           "nota": 0.5,
           "itens": [
             "https://brasmed.com.mx/wp-includes/js/jquery/jquery.min.js?ver=3.7.1",
             "https://brasmed.com.mx/wp-content/plugins/wp-rocket/assets/js/wpr-beacon.min.js",
             "https://brasmed.com.mx/wp-content/themes/expertly/css/fonts/icons.ttf",
             "https://brasmed.com.mx/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.4.1"
-          ]
-        }
-      }
-    },
-    {
-      "url": "https://brasmed.com.mx/clave-diabetes-opiniones/",
-      "nota": 100,
-      "lcp": "1.3 s",
-      "cls": "0",
-      "tbt": "0 ms",
-      "fcp": "1.3 s",
-      "dicas": [
-        "Reduce unused CSS"
-      ],
-      "auditorias": {
-        "network-dependency-tree-insight": {
-          "titulo": "Network dependency tree",
-          "valor": null,
-          "nota": 0,
-          "itens": [
-            "",
-            "",
-            ""
-          ]
-        },
-        "cache-insight": {
-          "titulo": "Use efficient cache lifetimes",
-          "valor": "Est savings of 6 KiB",
-          "nota": 0.5,
-          "itens": [
-            "https://brasmed.com.mx/wp-includes/js/jquery/jquery.min.js?ver=3.7.1",
-            "https://brasmed.com.mx/wp-content/plugins/wp-rocket/assets/js/wpr-beacon.min.js",
-            "https://brasmed.com.mx/wp-content/themes/expertly/css/fonts/icons.ttf",
-            "https://brasmed.com.mx/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.4.1"
-          ]
-        },
-        "render-blocking-insight": {
-          "titulo": "Render-blocking requests",
-          "valor": "Est savings of 740 ms",
-          "nota": 0,
-          "itens": [
-            "https://brasmed.com.mx/wp-content/cache/min/1/wp-content/themes/expertly/style.css?ver=1796407472",
-            "https://brasmed.com.mx/wp-includes/js/jquery/jquery.min.js?ver=3.7.1",
-            "https://brasmed.com.mx/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.4.1"
-          ]
-        },
-        "image-delivery-insight": {
-          "titulo": "Improve image delivery",
-          "valor": "Est savings of 12 KiB",
-          "nota": 0.5,
-          "itens": [
-            "https://brasmed.com.mx/wp-content/uploads/2026/12/ds-clave-diabetes.png"
           ]
         },
         "unused-css-rules": {
           "titulo": "Reduce unused CSS",
           "valor": "Est savings of 17 KiB",
-          "nota": 0.5,
+          "nota": 0,
           "itens": [
-            "https://brasmed.com.mx/wp-content/cache/min/1/wp-content/themes/expertly/style.css?ver=1796407472"
+            "https://brasmed.com.mx/wp-content/cache/min/1/wp-content/themes/expertly/style.css?ver=1796419219"
+          ]
+        },
+        "render-blocking-insight": {
+          "titulo": "Render-blocking requests",
+          "valor": "Est savings of 760 ms",
+          "nota": 0,
+          "itens": [
+            "https://brasmed.com.mx/wp-includes/js/jquery/jquery.min.js?ver=3.7.1",
+            "https://brasmed.com.mx/wp-content/cache/min/1/wp-content/themes/expertly/style.css?ver=1796419219",
+            "https://brasmed.com.mx/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.4.1"
           ]
         }
       }
     },
     {
-      "url": "https://brasmed.com.mx/vision-borrosa-con-dolor-de-cabeza-causas-y-urgencias/",
-      "nota": 98,
-      "lcp": "1.3 s",
+      "url": "https://brasmed.com.mx/remedios-para-el-dolor-de-articulaciones/",
+      "nota": 97,
+      "lcp": "1.4 s",
       "cls": "0",
       "tbt": "0 ms",
-      "fcp": "1.3 s",
-      "dicas": [
-        "Reduce unused CSS"
-      ],
+      "fcp": "1.4 s",
+      "dicas": [],
       "auditorias": {
+        "network-dependency-tree-insight": {
+          "titulo": "Network dependency tree",
+          "valor": null,
+          "nota": 0,
+          "itens": [
+            "",
+            "",
+            ""
+          ]
+        },
+        "speed-index": {
+          "titulo": "Speed Index",
+          "valor": "4.2 s",
+          "nota": 0.77,
+          "itens": []
+        },
+        "render-blocking-insight": {
+          "titulo": "Render-blocking requests",
+          "valor": "Est savings of 370 ms",
+          "nota": 0,
+          "itens": [
+            "https://brasmed.com.mx/wp-includes/js/jquery/jquery.min.js?ver=3.7.1",
+            "https://brasmed.com.mx/wp-content/cache/min/1/wp-content/themes/expertly/style.css?ver=1796419219",
+            "https://brasmed.com.mx/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.4.1"
+          ]
+        },
         "forced-reflow-insight": {
           "titulo": "Forced reflow",
           "valor": null,
@@ -131,6 +95,90 @@
             ""
           ]
         },
+        "cache-insight": {
+          "titulo": "Use efficient cache lifetimes",
+          "valor": "Est savings of 4 KiB",
+          "nota": 0.5,
+          "itens": [
+            "https://brasmed.com.mx/wp-includes/js/jquery/jquery.min.js?ver=3.7.1",
+            "https://brasmed.com.mx/wp-content/plugins/wp-rocket/assets/js/wpr-beacon.min.js",
+            "https://brasmed.com.mx/wp-content/themes/expertly/css/fonts/icons.ttf",
+            "https://brasmed.com.mx/wp-includes/js/imagesloaded.min.js?ver=5.0.0"
+          ]
+        },
+        "image-delivery-insight": {
+          "titulo": "Improve image delivery",
+          "valor": "Est savings of 11 KiB",
+          "nota": 0.5,
+          "itens": [
+            "https://brasmed.com.mx/wp-content/uploads/2026/12/remedios-para-el-dolor-de-articulaciones-1.jpg"
+          ]
+        },
+        "unused-css-rules": {
+          "titulo": "Reduce unused CSS",
+          "valor": "Est savings of 17 KiB",
+          "nota": 0,
+          "itens": [
+            "https://brasmed.com.mx/wp-content/cache/min/1/wp-content/themes/expertly/style.css?ver=1796419219"
+          ]
+        },
+        "lcp-breakdown-insight": {
+          "titulo": "LCP breakdown",
+          "valor": null,
+          "nota": 0,
+          "itens": [
+            "",
+            ""
+          ]
+        }
+      }
+    },
+    {
+      "url": "https://brasmed.com.mx/hemorroides-externas-tratamiento/",
+      "nota": 99,
+      "lcp": "1.4 s",
+      "cls": "0",
+      "tbt": "0 ms",
+      "fcp": "1.4 s",
+      "dicas": [],
+      "auditorias": {
+        "cache-insight": {
+          "titulo": "Use efficient cache lifetimes",
+          "valor": "Est savings of 5 KiB",
+          "nota": 0.5,
+          "itens": [
+            "https://brasmed.com.mx/wp-includes/js/jquery/jquery.min.js?ver=3.7.1",
+            "https://brasmed.com.mx/wp-content/plugins/wp-rocket/assets/js/wpr-beacon.min.js",
+            "https://brasmed.com.mx/wp-content/themes/expertly/css/fonts/icons.ttf",
+            "https://brasmed.com.mx/wp-includes/js/imagesloaded.min.js?ver=5.0.0"
+          ]
+        },
+        "image-delivery-insight": {
+          "titulo": "Improve image delivery",
+          "valor": "Est savings of 79 KiB",
+          "nota": 0.5,
+          "itens": [
+            "https://brasmed.com.mx/wp-content/uploads/2026/12/hemorroides-externas-tratamiento-1.jpg"
+          ]
+        },
+        "unused-css-rules": {
+          "titulo": "Reduce unused CSS",
+          "valor": "Est savings of 17 KiB",
+          "nota": 0,
+          "itens": [
+            "https://brasmed.com.mx/wp-content/cache/min/1/wp-content/themes/expertly/style.css?ver=1796419219"
+          ]
+        },
+        "render-blocking-insight": {
+          "titulo": "Render-blocking requests",
+          "valor": "Est savings of 360 ms",
+          "nota": 0,
+          "itens": [
+            "https://brasmed.com.mx/wp-includes/js/jquery/jquery.min.js?ver=3.7.1",
+            "https://brasmed.com.mx/wp-content/cache/min/1/wp-content/themes/expertly/style.css?ver=1796419219",
+            "https://brasmed.com.mx/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.4.1"
+          ]
+        },
         "network-dependency-tree-insight": {
           "titulo": "Network dependency tree",
           "valor": null,
@@ -141,42 +189,38 @@
             ""
           ]
         },
-        "render-blocking-insight": {
-          "titulo": "Render-blocking requests",
-          "valor": "Est savings of 530 ms",
+        "forced-reflow-insight": {
+          "titulo": "Forced reflow",
+          "valor": null,
           "nota": 0,
           "itens": [
-            "https://brasmed.com.mx/wp-includes/js/jquery/jquery.min.js?ver=3.7.1",
-            "https://brasmed.com.mx/wp-content/cache/min/1/wp-content/themes/expertly/style.css?ver=1796407472",
-            "https://brasmed.com.mx/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.4.1"
-          ]
-        },
-        "speed-index": {
-          "titulo": "Speed Index",
-          "valor": "3.9 s",
-          "nota": 0.83,
-          "itens": []
-        },
-        "unused-css-rules": {
-          "titulo": "Reduce unused CSS",
-          "valor": "Est savings of 17 KiB",
-          "nota": 0.5,
-          "itens": [
-            "https://brasmed.com.mx/wp-content/cache/min/1/wp-content/themes/expertly/style.css?ver=1796407472"
-          ]
-        },
-        "cache-insight": {
-          "titulo": "Use efficient cache lifetimes",
-          "valor": "Est savings of 6 KiB",
-          "nota": 0.5,
-          "itens": [
-            "https://brasmed.com.mx/wp-includes/js/jquery/jquery.min.js?ver=3.7.1",
-            "https://brasmed.com.mx/wp-content/plugins/wp-rocket/assets/js/wpr-beacon.min.js",
-            "https://brasmed.com.mx/wp-content/themes/expertly/css/fonts/icons.ttf",
-            "https://brasmed.com.mx/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.4.1"
+            "",
+            ""
           ]
         }
       }
     }
-  ]
+  ],
+  "antes": [
+    {
+      "url": "https://brasmed.com.mx/",
+      "nota": 100
+    },
+    {
+      "url": "https://brasmed.com.mx/clave-diabetes-opiniones/",
+      "nota": 100
+    },
+    {
+      "url": "https://brasmed.com.mx/vision-borrosa-con-dolor-de-cabeza-causas-y-urgencias/",
+      "nota": 98
+    }
+  ],
+  "correcoes": {
+    "ligadas": {
+      "cache_estatico": true
+    },
+    "motivos": [
+      "arquivos sem cache longo: cache de 1 ano para CSS, JS, fontes e imagens"
+    ]
+  }
 }
