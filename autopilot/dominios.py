@@ -24,7 +24,7 @@ from .config import DATA_DIR, _segredo
 from .storage import read_json, write_json
 
 WIKI = {"US": "en", "GB": "en", "DE": "de", "FR": "fr", "ES": "es", "MX": "es", "BR": "pt"}
-UA = {"User-Agent": "blog-autopilot/1.0 (pesquisa de dominios)"}
+UA = {"User-Agent": "blog-autopilot/1.0 (https://github.com/tjoficial-bb; pesquisa de dominios)", "Accept": "application/json"}
 GRANDES = re.compile(r"(wikipedia|wikimedia|wikidata|google|youtube|facebook|twitter|x\.com|instagram|amazon|archive\.org|"
                      r"doi\.org|jstor|ncbi|nih\.gov|bbc|nytimes|cnn|reddit|pinterest|linkedin|github|apple|microsoft|\.gov|\.edu)", re.I)
 SPAM = re.compile(r"casino|poker|\bbet(s|ting)?\b|viagra|cialis|pharma|\bloans?\b|payday|porn|xxx|\bsex|escort|replica|crypto|"
@@ -43,20 +43,32 @@ def _registravel(host: str) -> str:
     return ".".join(partes[-n:])
 
 
+def _json(url: str, params: dict) -> dict:
+    """Wikipedia limita pedidos seguidos: tenta de novo com pausa e nunca derruba a busca."""
+    for t in range(4):
+        try:
+            r = requests.get(url, params=params, headers=UA, timeout=30)
+            if r.status_code == 200 and r.text.strip().startswith("{"):
+                return r.json()
+        except Exception:  # noqa: BLE001
+            pass
+        time.sleep(3 * (t + 1))
+    return {}
+
+
 def _wiki_dominios(nicho: str, lang: str, artigos: int = 120) -> dict[str, int]:
     """dominio -> quantos artigos da Wikipedia linkavam para ele."""
     api = f"https://{lang}.wikipedia.org/w/api.php"
     titulos = []
     for off in range(0, artigos, 50):
-        r = requests.get(api, params={"action": "query", "list": "search", "srsearch": nicho, "srlimit": 50, "sroffset": off,
-                                      "format": "json"}, headers=UA, timeout=30).json()
+        r = _json(api, {"action": "query", "list": "search", "srsearch": nicho, "srlimit": 50, "sroffset": off, "format": "json"})
         titulos += [x["title"] for x in r.get("query", {}).get("search", [])]
     cont: dict[str, set] = {}
     for i in range(0, len(titulos), 10):
         lote = "|".join(titulos[i:i + 10])
         params = {"action": "query", "prop": "extlinks", "titles": lote, "ellimit": "max", "format": "json"}
         while True:
-            d = requests.get(api, params=params, headers=UA, timeout=30).json()
+            d = _json(api, params)
             for pg in (d.get("query", {}).get("pages") or {}).values():
                 for el in pg.get("extlinks", []):
                     url = el.get("*") or el.get("url") or ""
@@ -67,7 +79,7 @@ def _wiki_dominios(nicho: str, lang: str, artigos: int = 120) -> dict[str, int]:
             if "continue" not in d:
                 break
             params.update(d["continue"])
-        time.sleep(0.3)
+        time.sleep(1.0)
     return {k: len(v) for k, v in cont.items()}
 
 
