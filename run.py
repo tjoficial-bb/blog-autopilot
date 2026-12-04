@@ -272,6 +272,9 @@ def main() -> None:
                 novo = novo.replace(" · Photo: ", " · " + _T["photo"].get(lang, "Photo") + ": ")
             novo = _re.sub(r"Precisa resolver ([^<?]+?) agora\?", r"Precisa de \1 agora?", novo)
             novo = _re.sub(r'<a\s[^>]*href=["\'][^"\']*(?:hello-world|ola-mundo|[?&]p=1)["\'/][^>]*>(.*?)</a>', r"\1", novo, flags=_re.S)
+            for _tag in ("p", "li"):  # bloco "leia tambem" que apontava para o post de exemplo
+                novo = _re.sub(r"<%s[^>]*>(?:(?!</%s>).)*?(?:Hello world!|Olá, mundo!)(?:(?!</%s>).)*</%s>" % (_tag, _tag, _tag, _tag), "", novo, flags=_re.S)
+            novo = novo.replace("Hello world!", "").replace("Olá, mundo!", "")
             if novo.count(">" + _T["faq"].get(lang, "FAQ")) > 1:
                 novo = tira_faq_repetido(novo)
             if novo != raw:
