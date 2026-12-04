@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Blog Autopilot Helper
  * Description: Blog Autopilot: campos SEO (Rank Math/Yoast/All in One SEO) pela API, barra de CTA no celular, robots.txt liberado para IAs, /llms.txt e aviso IndexNow (Bing/ChatGPT) ao publicar.
- * Version: 1.29
+ * Version: 1.30
  *
  * Instalacao: envie este arquivo para wp-content/mu-plugins/ (crie a pasta se nao existir).
  * Ou compacte em .zip e instale em Plugins > Adicionar novo > Enviar plugin.
@@ -19,7 +19,7 @@ if (defined('BAP_CARREGADO') || function_exists('bap_indexnow_key')) {
     return;
 }
 define('BAP_CARREGADO', __FILE__);
-defined('BAP_VERSION') || define('BAP_VERSION', '1.29');
+defined('BAP_VERSION') || define('BAP_VERSION', '1.30');
 // Seguranca: se este arquivo causar um erro fatal, volta sozinho para a copia anterior (.bak) no proximo acesso
 register_shutdown_function(function () {
     $e = error_get_last();
@@ -710,11 +710,15 @@ add_filter('the_content', function ($c) {
     return preg_replace_callback('/<img\b[^>]*>/i', function ($m) use (&$n) {
         $tag = $m[0];
         $n++;
-        if (!preg_match('/\swidth=/i', $tag) && preg_match('/\ssrc=["\']([^"\']+)["\']/i', $tag, $u) && strpos($u[1], '/wp-content/uploads/') !== false) {
+        if (!preg_match('/\sheight=/i', $tag) && preg_match('/\ssrc=["\']([^"\']+)["\']/i', $tag, $u) && strpos($u[1], '/wp-content/uploads/') !== false) {
             $id = attachment_url_to_postid(preg_replace('/-\d+x\d+(?=\.\w+$)/', '', $u[1]));
             $meta = $id ? wp_get_attachment_metadata($id) : null;
             if ($meta && !empty($meta['width']) && !empty($meta['height'])) {
-                $tag = preg_replace('/<img\b/i', '<img width="' . (int) $meta['width'] . '" height="' . (int) $meta['height'] . '"', $tag, 1);
+                if (preg_match('/\swidth=["\']?(\d+)/i', $tag, $w)) {  // ja tem largura: calcula a altura na mesma proporcao
+                    $tag = preg_replace('/<img\b/i', '<img height="' . (int) round($w[1] * $meta['height'] / $meta['width']) . '"', $tag, 1);
+                } else {
+                    $tag = preg_replace('/<img\b/i', '<img width="' . (int) $meta['width'] . '" height="' . (int) $meta['height'] . '"', $tag, 1);
+                }
             }
         }
         if ($n === 1 && strpos($tag, 'fetchpriority') === false) {
@@ -726,6 +730,14 @@ add_filter('the_content', function ($c) {
         return $tag;
     }, $c);
 }, 30);
+add_action('wp_head', function () {  // foto do topo do post: o navegador baixa primeiro (e a maior parte do "LCP")
+    if (!is_singular() || !has_post_thumbnail()) return;
+    $id = get_post_thumbnail_id();
+    $src = wp_get_attachment_image_src($id, 'large');
+    if (!$src) return;
+    $set = wp_get_attachment_image_srcset($id, 'large');
+    echo '<link rel="preload" as="image" href="' . esc_url($src[0]) . '"' . ($set ? ' imagesrcset="' . esc_attr($set) . '" imagesizes="(max-width: 700px) 100vw, 700px"' : '') . ' fetchpriority="high">';
+}, 1);
 add_action('wp_head', function () {
     if (function_exists('wp_is_block_theme') && wp_is_block_theme() && get_stylesheet() === 'twentytwentyfive') {
         echo '<link rel="preload" href="' . esc_url(get_theme_file_uri('assets/fonts/manrope/Manrope-VariableFont_wght.woff2')) . '" as="font" type="font/woff2" crossorigin>';
