@@ -1,17 +1,238 @@
 {
-  "atualizado": "2026-12-04T17:36:26",
+  "atualizado": "2026-12-04T17:55:22",
   "paginas": [
     {
       "url": "https://desentupebh.com.br/",
-      "erro": "limite gratuito do Google PageSpeed atingido; cadastre a chave PAGESPEED_API_KEY"
+      "nota": 100,
+      "lcp": "1.2 s",
+      "cls": "0",
+      "tbt": "0 ms",
+      "fcp": "0.9 s",
+      "dicas": [],
+      "auditorias": {
+        "font-display-insight": {
+          "titulo": "Font display",
+          "valor": "Est savings of 420 ms",
+          "nota": 0,
+          "itens": [
+            "https://desentupebh.com.br/wp-content/themes/twentytwentyfive/assets/fonts/manrope/Manrope-VariableFont_wght.woff2"
+          ]
+        },
+        "network-dependency-tree-insight": {
+          "titulo": "Network dependency tree",
+          "valor": null,
+          "nota": 0,
+          "itens": [
+            "",
+            "",
+            ""
+          ]
+        },
+        "cache-insight": {
+          "titulo": "Use efficient cache lifetimes",
+          "valor": "Est savings of 7 KiB",
+          "nota": 0,
+          "itens": [
+            "https://desentupebh.com.br/wp-content/themes/twentytwentyfive/assets/fonts/manrope/Manrope-VariableFont_wght.woff2",
+            "https://desentupebh.com.br/wp-includes/js/dist/script-modules/interactivity/index.min.js?ver=6a43cba92ed701f32cd9",
+            "https://desentupebh.com.br/wp-includes/js/dist/script-modules/block-library/navigation/view.min.js?ver=1bf28ded04f9f188bdcb"
+          ]
+        }
+      }
     },
     {
       "url": "https://desentupebh.com.br/desentupidora-pampulha-bh/",
-      "erro": "limite gratuito do Google PageSpeed atingido; cadastre a chave PAGESPEED_API_KEY"
+      "nota": 89,
+      "lcp": "3.2 s",
+      "cls": "0.023",
+      "tbt": "230 ms",
+      "fcp": "1.1 s",
+      "dicas": [],
+      "auditorias": {
+        "cache-insight": {
+          "titulo": "Use efficient cache lifetimes",
+          "valor": "Est savings of 7 KiB",
+          "nota": 0.5,
+          "itens": [
+            "https://desentupebh.com.br/wp-content/themes/twentytwentyfive/assets/fonts/manrope/Manrope-VariableFont_wght.woff2",
+            "https://desentupebh.com.br/wp-includes/js/dist/script-modules/interactivity/index.min.js?ver=6a43cba92ed701f32cd9",
+            "https://desentupebh.com.br/wp-content/plugins/google-site-kit/dist/assets/js/googlesitekit-events-provider-content-events-90bacb156ab34fa090db.js",
+            "https://desentupebh.com.br/wp-includes/js/dist/script-modules/block-library/navigation/view.min.js?ver=1bf28ded04f9f188bdcb"
+          ]
+        },
+        "total-blocking-time": {
+          "titulo": "Total Blocking Time",
+          "valor": "230 ms",
+          "nota": 0.87,
+          "itens": []
+        },
+        "network-dependency-tree-insight": {
+          "titulo": "Network dependency tree",
+          "valor": null,
+          "nota": 0,
+          "itens": [
+            "",
+            "",
+            ""
+          ]
+        },
+        "unsized-images": {
+          "titulo": "Image elements do not have explicit `width` and `height`",
+          "valor": null,
+          "nota": 0.5,
+          "itens": [
+            "https://desentupebh.com.br/wp-content/uploads/2026/12/desentupidora-pampulha-bh-1.jpg",
+            "<img decoding=\"async\" src=\"\" alt=\"Caminhão de hidrojateamento limpando tubulação de esgoto\" loading=\"lazy\" width=\"1200\" style=\"width:100%;height:auto;border-rad",
+            "<img decoding=\"async\" src=\"\" alt=\"Caixa de gordura sendo inspecionada antes da limpeza\" loading=\"lazy\" width=\"1200\" style=\"width:100%;height:auto;border-radius:"
+          ]
+        },
+        "forced-reflow-insight": {
+          "titulo": "Forced reflow",
+          "valor": null,
+          "nota": 0,
+          "itens": [
+            ""
+          ]
+        },
+        "max-potential-fid": {
+          "titulo": "Max Potential First Input Delay",
+          "valor": "190 ms",
+          "nota": 0.71,
+          "itens": []
+        },
+        "largest-contentful-paint": {
+          "titulo": "Largest Contentful Paint",
+          "valor": "3.2 s",
+          "nota": 0.71,
+          "itens": []
+        },
+        "font-display-insight": {
+          "titulo": "Font display",
+          "valor": "Est savings of 190 ms",
+          "nota": 0,
+          "itens": [
+            "https://desentupebh.com.br/wp-content/themes/twentytwentyfive/assets/fonts/manrope/Manrope-VariableFont_wght.woff2"
+          ]
+        },
+        "image-delivery-insight": {
+          "titulo": "Improve image delivery",
+          "valor": "Est savings of 30 KiB",
+          "nota": 0,
+          "itens": [
+            "https://desentupebh.com.br/wp-content/uploads/2026/12/desentupebh-logo_site.png",
+            "https://desentupebh.com.br/wp-content/uploads/2026/12/desentupidora-pampulha-bh-1.jpg"
+          ]
+        },
+        "unused-javascript": {
+          "titulo": "Reduce unused JavaScript",
+          "valor": "Est savings of 200 KiB",
+          "nota": 0,
+          "itens": [
+            "https://www.googletagmanager.com/gtag/js?id=G-F4XR8YYHSF",
+            "https://www.googletagmanager.com/gtag/js?id=G-F4XR8YYHSF"
+          ]
+        }
+      }
     },
     {
       "url": "https://desentupebh.com.br/desentupidora-em-venda-nova/",
-      "erro": "limite gratuito do Google PageSpeed atingido; cadastre a chave PAGESPEED_API_KEY"
+      "nota": 79,
+      "lcp": "4.1 s",
+      "cls": "0.023",
+      "tbt": "320 ms",
+      "fcp": "1.2 s",
+      "dicas": [],
+      "auditorias": {
+        "unsized-images": {
+          "titulo": "Image elements do not have explicit `width` and `height`",
+          "valor": null,
+          "nota": 0.5,
+          "itens": [
+            "https://desentupebh.com.br/wp-content/uploads/2026/12/desentupidora-em-venda-nova-1.jpg",
+            "<img decoding=\"async\" src=\"\" alt=\"Máquina elétrica com sonda rotativa usada em desentupimento de esgoto\" loading=\"lazy\" width=\"1200\" style=\"width:100%;height:au",
+            "<img decoding=\"async\" src=\"\" alt=\"Caminhão de hidrojato em serviço de limpeza de rede de esgoto\" loading=\"lazy\" width=\"1200\" style=\"width:100%;height:auto;borde"
+          ]
+        },
+        "image-delivery-insight": {
+          "titulo": "Improve image delivery",
+          "valor": "Est savings of 30 KiB",
+          "nota": 0.5,
+          "itens": [
+            "https://desentupebh.com.br/wp-content/uploads/2026/12/desentupebh-logo_site.png",
+            "https://desentupebh.com.br/wp-content/uploads/2026/12/desentupidora-em-venda-nova-1.jpg"
+          ]
+        },
+        "unused-javascript": {
+          "titulo": "Reduce unused JavaScript",
+          "valor": "Est savings of 200 KiB",
+          "nota": 0,
+          "itens": [
+            "https://www.googletagmanager.com/gtag/js?id=G-F4XR8YYHSF",
+            "https://www.googletagmanager.com/gtag/js?id=G-F4XR8YYHSF"
+          ]
+        },
+        "interactive": {
+          "titulo": "Time to Interactive",
+          "valor": "4.1 s",
+          "nota": 0.87,
+          "itens": []
+        },
+        "cache-insight": {
+          "titulo": "Use efficient cache lifetimes",
+          "valor": "Est savings of 7 KiB",
+          "nota": 0.5,
+          "itens": [
+            "https://desentupebh.com.br/wp-content/themes/twentytwentyfive/assets/fonts/manrope/Manrope-VariableFont_wght.woff2",
+            "https://desentupebh.com.br/wp-includes/js/dist/script-modules/interactivity/index.min.js?ver=6a43cba92ed701f32cd9",
+            "https://desentupebh.com.br/wp-content/plugins/google-site-kit/dist/assets/js/googlesitekit-events-provider-content-events-90bacb156ab34fa090db.js",
+            "https://desentupebh.com.br/wp-includes/js/dist/script-modules/block-library/navigation/view.min.js?ver=1bf28ded04f9f188bdcb"
+          ]
+        },
+        "font-display-insight": {
+          "titulo": "Font display",
+          "valor": "Est savings of 70 ms",
+          "nota": 0,
+          "itens": [
+            "https://desentupebh.com.br/wp-content/themes/twentytwentyfive/assets/fonts/manrope/Manrope-VariableFont_wght.woff2"
+          ]
+        },
+        "network-dependency-tree-insight": {
+          "titulo": "Network dependency tree",
+          "valor": null,
+          "nota": 0,
+          "itens": [
+            "",
+            "",
+            ""
+          ]
+        },
+        "total-blocking-time": {
+          "titulo": "Total Blocking Time",
+          "valor": "320 ms",
+          "nota": 0.76,
+          "itens": []
+        },
+        "forced-reflow-insight": {
+          "titulo": "Forced reflow",
+          "valor": null,
+          "nota": 0,
+          "itens": [
+            ""
+          ]
+        },
+        "max-potential-fid": {
+          "titulo": "Max Potential First Input Delay",
+          "valor": "190 ms",
+          "nota": 0.7,
+          "itens": []
+        },
+        "largest-contentful-paint": {
+          "titulo": "Largest Contentful Paint",
+          "valor": "4.1 s",
+          "nota": 0.47,
+          "itens": []
+        }
+      }
     }
   ]
 }

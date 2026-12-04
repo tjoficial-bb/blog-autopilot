@@ -1,17 +1,203 @@
 {
-  "atualizado": "2026-12-04T17:36:24",
+  "atualizado": "2026-12-04T17:54:08",
   "paginas": [
     {
       "url": "https://mywebsiteofficial.com/",
-      "erro": "limite gratuito do Google PageSpeed atingido; cadastre a chave PAGESPEED_API_KEY"
+      "nota": 100,
+      "lcp": "1.4 s",
+      "cls": "0.006",
+      "tbt": "0 ms",
+      "fcp": "1.1 s",
+      "dicas": [],
+      "auditorias": {
+        "network-dependency-tree-insight": {
+          "titulo": "Network dependency tree",
+          "valor": null,
+          "nota": 0,
+          "itens": [
+            "",
+            "",
+            ""
+          ]
+        },
+        "unused-css-rules": {
+          "titulo": "Reduce unused CSS",
+          "valor": "Est savings of 34 KiB",
+          "nota": 0,
+          "itens": [
+            "https://mywebsiteofficial.com/wp-content/cache/min/1/wp-content/themes/expertly/style.css?ver=1796405543",
+            "a:hover, .entry-content a, .must-log-in a, .meta-category a, blockquote:before, .navbar-nav li.curr…"
+          ]
+        },
+        "lcp-discovery-insight": {
+          "titulo": "LCP request discovery",
+          "valor": null,
+          "nota": 0,
+          "itens": [
+            "",
+            ""
+          ]
+        },
+        "render-blocking-insight": {
+          "titulo": "Render-blocking requests",
+          "valor": "Est savings of 120 ms",
+          "nota": 0,
+          "itens": [
+            "https://mywebsiteofficial.com/wp-content/cache/min/1/wp-content/themes/expertly/style.css?ver=1796405543"
+          ]
+        },
+        "cache-insight": {
+          "titulo": "Use efficient cache lifetimes",
+          "valor": "Est savings of 1 KiB",
+          "nota": 0.5,
+          "itens": [
+            "https://mywebsiteofficial.com/wp-content/themes/expertly/css/fonts/icons.ttf",
+            "https://mywebsiteofficial.com/wp-content/plugins/wp-rocket/assets/js/lazyload/17.8.3/lazyload.min.js"
+          ]
+        }
+      }
     },
     {
       "url": "https://mywebsiteofficial.com/insomnia-sleep-disorder-guide/",
-      "erro": "limite gratuito do Google PageSpeed atingido; cadastre a chave PAGESPEED_API_KEY"
+      "nota": 97,
+      "lcp": "1.3 s",
+      "cls": "0.106",
+      "tbt": "0 ms",
+      "fcp": "1.3 s",
+      "dicas": [
+        "Reduce unused CSS",
+        "Minify CSS"
+      ],
+      "auditorias": {
+        "unused-css-rules": {
+          "titulo": "Reduce unused CSS",
+          "valor": "Est savings of 36 KiB",
+          "nota": 0.5,
+          "itens": [
+            "a:hover, .entry-content a, .must-log-in a, .meta-category a, blockquote:before, .navbar-nav li.curr…",
+            "https://mywebsiteofficial.com/wp-content/cache/min/1/wp-content/themes/expertly/style.css?ver=1796405543"
+          ]
+        },
+        "unminified-css": {
+          "titulo": "Minify CSS",
+          "valor": "Est savings of 2 KiB",
+          "nota": 0.5,
+          "itens": [
+            "a:hover, .entry-content a, .must-log-in a, .meta-category a, blockquote:before, .navbar-nav li.curr…"
+          ]
+        },
+        "render-blocking-insight": {
+          "titulo": "Render-blocking requests",
+          "valor": "Est savings of 10 ms",
+          "nota": 0.5,
+          "itens": [
+            "https://mywebsiteofficial.com/wp-content/cache/min/1/wp-content/themes/expertly/style.css?ver=1796405543"
+          ]
+        },
+        "cache-insight": {
+          "titulo": "Use efficient cache lifetimes",
+          "valor": "Est savings of 2 KiB",
+          "nota": 0.5,
+          "itens": [
+            "https://mywebsiteofficial.com/wp-content/plugins/wp-rocket/assets/js/wpr-beacon.min.js",
+            "https://mywebsiteofficial.com/wp-content/themes/expertly/css/fonts/icons.ttf",
+            "https://mywebsiteofficial.com/wp-content/plugins/wp-rocket/assets/js/lazyload/17.8.3/lazyload.min.js"
+          ]
+        },
+        "layout-shifts": {
+          "titulo": "Avoid large layout shifts",
+          "valor": "2 layout shifts found",
+          "nota": 0,
+          "itens": [
+            "<p>",
+            "<div class=\"bap-summary\">"
+          ]
+        },
+        "cls-culprits-insight": {
+          "titulo": "Layout shift culprits",
+          "valor": null,
+          "nota": 0,
+          "itens": [
+            ""
+          ]
+        },
+        "network-dependency-tree-insight": {
+          "titulo": "Network dependency tree",
+          "valor": null,
+          "nota": 0,
+          "itens": [
+            "",
+            "",
+            ""
+          ]
+        },
+        "cumulative-layout-shift": {
+          "titulo": "Cumulative Layout Shift",
+          "valor": "0.106",
+          "nota": 0.88,
+          "itens": [
+            ""
+          ]
+        }
+      }
     },
     {
       "url": "https://mywebsiteofficial.com/natural-home-remedies-for-dry-eyes-the-best-remedies/",
-      "erro": "limite gratuito do Google PageSpeed atingido; cadastre a chave PAGESPEED_API_KEY"
+      "nota": 100,
+      "lcp": "1.2 s",
+      "cls": "0.04",
+      "tbt": "0 ms",
+      "fcp": "1.2 s",
+      "dicas": [
+        "Minify CSS"
+      ],
+      "auditorias": {
+        "cache-insight": {
+          "titulo": "Use efficient cache lifetimes",
+          "valor": "Est savings of 2 KiB",
+          "nota": 0.5,
+          "itens": [
+            "https://mywebsiteofficial.com/wp-content/plugins/wp-rocket/assets/js/wpr-beacon.min.js",
+            "https://mywebsiteofficial.com/wp-content/themes/expertly/css/fonts/icons.ttf",
+            "https://mywebsiteofficial.com/wp-content/plugins/wp-rocket/assets/js/lazyload/17.8.3/lazyload.min.js"
+          ]
+        },
+        "unused-css-rules": {
+          "titulo": "Reduce unused CSS",
+          "valor": "Est savings of 36 KiB",
+          "nota": 0,
+          "itens": [
+            "a:hover, .entry-content a, .must-log-in a, .meta-category a, blockquote:before, .navbar-nav li.curr…",
+            "https://mywebsiteofficial.com/wp-content/cache/min/1/wp-content/themes/expertly/style.css?ver=1796405543"
+          ]
+        },
+        "network-dependency-tree-insight": {
+          "titulo": "Network dependency tree",
+          "valor": null,
+          "nota": 0,
+          "itens": [
+            "",
+            "",
+            ""
+          ]
+        },
+        "render-blocking-insight": {
+          "titulo": "Render-blocking requests",
+          "valor": "Est savings of 110 ms",
+          "nota": 0,
+          "itens": [
+            "https://mywebsiteofficial.com/wp-content/cache/min/1/wp-content/themes/expertly/style.css?ver=1796405543"
+          ]
+        },
+        "unminified-css": {
+          "titulo": "Minify CSS",
+          "valor": "Est savings of 2 KiB",
+          "nota": 0.5,
+          "itens": [
+            "a:hover, .entry-content a, .must-log-in a, .meta-category a, blockquote:before, .navbar-nav li.curr…"
+          ]
+        }
+      }
     }
   ]
 }

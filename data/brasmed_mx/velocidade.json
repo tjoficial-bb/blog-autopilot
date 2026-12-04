@@ -1,17 +1,222 @@
 {
-  "atualizado": "2026-12-04T17:36:25",
+  "atualizado": "2026-12-04T17:54:46",
   "paginas": [
     {
       "url": "https://brasmed.com.mx/",
-      "erro": "limite gratuito do Google PageSpeed atingido; cadastre a chave PAGESPEED_API_KEY"
+      "nota": 98,
+      "lcp": "1.5 s",
+      "cls": "0",
+      "tbt": "0 ms",
+      "fcp": "1.3 s",
+      "dicas": [],
+      "auditorias": {
+        "render-blocking-insight": {
+          "titulo": "Render-blocking requests",
+          "valor": "Est savings of 480 ms",
+          "nota": 0,
+          "itens": [
+            "https://brasmed.com.mx/wp-content/cache/min/1/wp-content/themes/expertly/style.css?ver=1796405566",
+            "https://brasmed.com.mx/wp-includes/js/jquery/jquery.min.js?ver=3.7.1",
+            "https://brasmed.com.mx/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.4.1"
+          ]
+        },
+        "cache-insight": {
+          "titulo": "Use efficient cache lifetimes",
+          "valor": "Est savings of 6 KiB",
+          "nota": 0.5,
+          "itens": [
+            "https://brasmed.com.mx/wp-includes/js/jquery/jquery.min.js?ver=3.7.1",
+            "https://brasmed.com.mx/wp-content/plugins/wp-rocket/assets/js/wpr-beacon.min.js",
+            "https://brasmed.com.mx/wp-content/themes/expertly/css/fonts/icons.ttf",
+            "https://brasmed.com.mx/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.4.1"
+          ]
+        },
+        "unused-css-rules": {
+          "titulo": "Reduce unused CSS",
+          "valor": "Est savings of 18 KiB",
+          "nota": 0,
+          "itens": [
+            "https://brasmed.com.mx/wp-content/cache/min/1/wp-content/themes/expertly/style.css?ver=1796405566"
+          ]
+        },
+        "speed-index": {
+          "titulo": "Speed Index",
+          "valor": "4.0 s",
+          "nota": 0.81,
+          "itens": []
+        },
+        "network-dependency-tree-insight": {
+          "titulo": "Network dependency tree",
+          "valor": null,
+          "nota": 0,
+          "itens": [
+            "",
+            "",
+            ""
+          ]
+        }
+      }
     },
     {
       "url": "https://brasmed.com.mx/clave-diabetes-opiniones/",
-      "erro": "limite gratuito do Google PageSpeed atingido; cadastre a chave PAGESPEED_API_KEY"
+      "nota": 98,
+      "lcp": "1.5 s",
+      "cls": "0",
+      "tbt": "0 ms",
+      "fcp": "1.5 s",
+      "dicas": [],
+      "auditorias": {
+        "speed-index": {
+          "titulo": "Speed Index",
+          "valor": "3.8 s",
+          "nota": 0.84,
+          "itens": []
+        },
+        "image-delivery-insight": {
+          "titulo": "Improve image delivery",
+          "valor": "Est savings of 12 KiB",
+          "nota": 0.5,
+          "itens": [
+            "https://brasmed.com.mx/wp-content/uploads/2026/12/ds-clave-diabetes.png"
+          ]
+        },
+        "forced-reflow-insight": {
+          "titulo": "Forced reflow",
+          "valor": null,
+          "nota": 0,
+          "itens": [
+            "",
+            ""
+          ]
+        },
+        "unsized-images": {
+          "titulo": "Image elements do not have explicit `width` and `height`",
+          "valor": null,
+          "nota": 0.5,
+          "itens": [
+            "https://brasmed.com.mx/wp-content/uploads/2026/12/ds-clave-diabetes.png",
+            "https://brasmed.com.mx/wp-content/uploads/2026/12/ds-clave-diabetes.png",
+            "https://brasmed.com.mx/wp-content/uploads/2026/12/ds-clave-diabetes.png",
+            "<img decoding=\"async\" src=\"\" alt=\"Medidor de glucosa con una muestra de sangre de un dedo\" loading=\"lazy\" width=\"1200\" style=\"width:100%;height:auto;border-radi"
+          ]
+        },
+        "unused-css-rules": {
+          "titulo": "Reduce unused CSS",
+          "valor": "Est savings of 17 KiB",
+          "nota": 0,
+          "itens": [
+            "https://brasmed.com.mx/wp-content/cache/min/1/wp-content/themes/expertly/style.css?ver=1796405566"
+          ]
+        },
+        "network-dependency-tree-insight": {
+          "titulo": "Network dependency tree",
+          "valor": null,
+          "nota": 0,
+          "itens": [
+            "",
+            "",
+            ""
+          ]
+        },
+        "render-blocking-insight": {
+          "titulo": "Render-blocking requests",
+          "valor": "Est savings of 910 ms",
+          "nota": 0,
+          "itens": [
+            "https://brasmed.com.mx/wp-content/cache/min/1/wp-content/themes/expertly/js/colcade.js?ver=1796405566",
+            "https://brasmed.com.mx/wp-content/cache/min/1/wp-content/themes/expertly/style.css?ver=1796405566",
+            "https://brasmed.com.mx/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.4.1",
+            "https://brasmed.com.mx/wp-content/cache/min/1/wp-content/themes/expertly/js/scripts.js?ver=1796405566"
+          ]
+        },
+        "cache-insight": {
+          "titulo": "Use efficient cache lifetimes",
+          "valor": "Est savings of 6 KiB",
+          "nota": 0.5,
+          "itens": [
+            "https://brasmed.com.mx/wp-includes/js/jquery/jquery.min.js?ver=3.7.1",
+            "https://brasmed.com.mx/wp-content/plugins/wp-rocket/assets/js/wpr-beacon.min.js",
+            "https://brasmed.com.mx/wp-content/themes/expertly/css/fonts/icons.ttf",
+            "https://brasmed.com.mx/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.4.1"
+          ]
+        }
+      }
     },
     {
       "url": "https://brasmed.com.mx/vision-borrosa-con-dolor-de-cabeza-causas-y-urgencias/",
-      "erro": "limite gratuito do Google PageSpeed atingido; cadastre a chave PAGESPEED_API_KEY"
+      "nota": 98,
+      "lcp": "1.4 s",
+      "cls": "0",
+      "tbt": "0 ms",
+      "fcp": "1.4 s",
+      "dicas": [],
+      "auditorias": {
+        "render-blocking-insight": {
+          "titulo": "Render-blocking requests",
+          "valor": "Est savings of 960 ms",
+          "nota": 0,
+          "itens": [
+            "https://brasmed.com.mx/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.4.1",
+            "https://brasmed.com.mx/wp-content/cache/min/1/wp-content/themes/expertly/js/scripts.js?ver=1796405566",
+            "https://brasmed.com.mx/wp-includes/js/jquery/jquery.min.js?ver=3.7.1",
+            "https://brasmed.com.mx/wp-content/cache/min/1/wp-content/themes/expertly/js/colcade.js?ver=1796405566"
+          ]
+        },
+        "forced-reflow-insight": {
+          "titulo": "Forced reflow",
+          "valor": null,
+          "nota": 0,
+          "itens": [
+            "",
+            ""
+          ]
+        },
+        "cache-insight": {
+          "titulo": "Use efficient cache lifetimes",
+          "valor": "Est savings of 6 KiB",
+          "nota": 0.5,
+          "itens": [
+            "https://brasmed.com.mx/wp-includes/js/jquery/jquery.min.js?ver=3.7.1",
+            "https://brasmed.com.mx/wp-content/plugins/wp-rocket/assets/js/wpr-beacon.min.js",
+            "https://brasmed.com.mx/wp-content/themes/expertly/css/fonts/icons.ttf",
+            "https://brasmed.com.mx/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.4.1"
+          ]
+        },
+        "unused-css-rules": {
+          "titulo": "Reduce unused CSS",
+          "valor": "Est savings of 17 KiB",
+          "nota": 0,
+          "itens": [
+            "https://brasmed.com.mx/wp-content/cache/min/1/wp-content/themes/expertly/style.css?ver=1796405566"
+          ]
+        },
+        "network-dependency-tree-insight": {
+          "titulo": "Network dependency tree",
+          "valor": null,
+          "nota": 0,
+          "itens": [
+            "",
+            "",
+            ""
+          ]
+        },
+        "speed-index": {
+          "titulo": "Speed Index",
+          "valor": "3.9 s",
+          "nota": 0.83,
+          "itens": []
+        },
+        "unsized-images": {
+          "titulo": "Image elements do not have explicit `width` and `height`",
+          "valor": null,
+          "nota": 0.5,
+          "itens": [
+            "https://brasmed.com.mx/wp-content/uploads/2026/12/vision-borrosa-con-dolor-de-cabeza-causas-y-urgencias-1.jpg",
+            "<img decoding=\"async\" src=\"\" alt=\"Medición de la presión intraocular con equipo oftalmológico\" loading=\"lazy\" width=\"1200\" style=\"width:100%;height:auto;border-",
+            "<img decoding=\"async\" src=\"\" alt=\"Entrada de urgencias de un hospital\" loading=\"lazy\" width=\"1200\" style=\"width:100%;height:auto;border-radius:12px;\">"
+          ]
+        }
+      }
     }
   ]
 }
