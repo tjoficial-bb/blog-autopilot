@@ -101,3 +101,38 @@ def aplicar(blog: Blog, item: dict, product: Any, final_html: str) -> tuple[str,
     except Exception as e:  # noqa: BLE001
         log(blog.data_dir, f"Layout {modelo}: nao aplicado ({e})")
         return final_html, None
+
+
+def refazer_layout(blog: Blog, post_url: str) -> str:
+    """Troca so o layout de um post ja publicado (sem reescrever o texto): tira as caixas antigas e poe as do modelo atual."""
+    from bs4 import BeautifulSoup
+    from .wordpress import WordPress
+    wp = WordPress(blog)
+    alvo = None
+    for p in wp.all_posts():
+        if p["link"].rstrip("/") == post_url.rstrip("/"):
+            alvo = p
+            break
+    if not alvo:
+        raise RuntimeError(f"Post nao encontrado: {post_url}")
+    raw = wp.get_post(alvo["id"])["content"]["raw"]
+    sopa = BeautifulSoup(raw, "html.parser")
+    tirados = 0
+    for div in sopa.find_all("div"):
+        if div.decomposed or div.attrs is None:  # ja saiu junto com o bloco de fora
+            continue
+        cls = " ".join(div.get("class") or [])
+        if ("bap-lx" in cls or "bap-sv-" in cls) and not div.find_parent(lambda t: t.name == "div" and "bap-lx" in " ".join(t.get("class") or [])):
+            div.decompose()
+            tirados += 1
+    limpo = str(sopa)
+    item = {"keyword": alvo["title"]["rendered"], "intent": "transactional", "layout": None}
+    novo, modelo = aplicar(blog, item, None, limpo)
+    if not modelo:
+        raise RuntimeError("Este site nao esta marcado como site de aluguel (Ajustes > Tipo deste site)")
+    wp.update_post(alvo["id"], {"content": novo})
+    try:
+        wp.session.post(f"{blog.url}/wp-json/autopilot/v1/purge", timeout=60)
+    except Exception:  # noqa: BLE001
+        pass
+    return f"{tirados} blocos antigos trocados pelo modelo '{modelo}'"
