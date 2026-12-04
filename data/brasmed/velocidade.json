@@ -1,13 +1,13 @@
 {
-  "atualizado": "2026-12-04T17:53:33",
+  "atualizado": "2026-12-04T18:06:35",
   "paginas": [
     {
       "url": "https://brasmed.de/",
       "nota": 98,
-      "lcp": "1.2 s",
+      "lcp": "1.3 s",
       "cls": "0.069",
       "tbt": "0 ms",
-      "fcp": "1.2 s",
+      "fcp": "1.3 s",
       "dicas": [],
       "auditorias": {
         "unused-css-rules": {
@@ -15,7 +15,7 @@
           "valor": "Est savings of 17 KiB",
           "nota": 0,
           "itens": [
-            "https://brasmed.de/wp-content/cache/min/1/wp-content/themes/expertly/style.css?ver=1796405554"
+            "https://brasmed.de/wp-content/cache/min/1/wp-content/themes/expertly/style.css?ver=1796407490"
           ]
         },
         "network-dependency-tree-insight": {
@@ -26,17 +26,6 @@
             "",
             "",
             ""
-          ]
-        },
-        "render-blocking-insight": {
-          "titulo": "Render-blocking requests",
-          "valor": "Est savings of 910 ms",
-          "nota": 0,
-          "itens": [
-            "https://brasmed.de/wp-content/cache/min/1/wp-content/themes/expertly/js/scripts.js?ver=1796405554",
-            "https://brasmed.de/wp-includes/js/jquery/jquery.min.js?ver=3.7.1",
-            "https://brasmed.de/wp-content/cache/min/1/wp-content/themes/expertly/style.css?ver=1796405554",
-            "https://brasmed.de/wp-includes/js/imagesloaded.min.js?ver=5.0.0"
           ]
         },
         "cache-insight": {
@@ -50,51 +39,46 @@
             "https://brasmed.de/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.4.1"
           ]
         },
-        "speed-index": {
-          "titulo": "Speed Index",
-          "valor": "3.6 s",
-          "nota": 0.87,
-          "itens": []
+        "render-blocking-insight": {
+          "titulo": "Render-blocking requests",
+          "valor": "Est savings of 780 ms",
+          "nota": 0,
+          "itens": [
+            "https://brasmed.de/wp-includes/js/jquery/jquery.min.js?ver=3.7.1",
+            "https://brasmed.de/wp-content/cache/min/1/wp-content/themes/expertly/style.css?ver=1796407490",
+            "https://brasmed.de/wp-content/cache/min/1/wp-content/themes/expertly/js/scripts.js?ver=1796407490",
+            "https://brasmed.de/wp-content/cache/min/1/wp-content/themes/expertly/js/colcade.js?ver=1796407490"
+          ]
         }
       }
     },
     {
       "url": "https://brasmed.de/tur-p-ablauf-risiken-erholung/",
       "nota": 100,
-      "lcp": "1.3 s",
+      "lcp": "1.2 s",
       "cls": "0",
       "tbt": "0 ms",
-      "fcp": "1.3 s",
-      "dicas": [
-        "Reduce unused CSS"
-      ],
+      "fcp": "1.2 s",
+      "dicas": [],
       "auditorias": {
-        "image-delivery-insight": {
-          "titulo": "Improve image delivery",
-          "valor": "Est savings of 37 KiB",
-          "nota": 0.5,
-          "itens": [
-            "https://brasmed.de/wp-content/uploads/2026/12/ds-vigorsana-1.png",
-            "https://brasmed.de/wp-content/uploads/2026/12/tur-p-ablauf-risiken-erholung-1.jpg"
-          ]
-        },
-        "unsized-images": {
-          "titulo": "Image elements do not have explicit `width` and `height`",
+        "network-dependency-tree-insight": {
+          "titulo": "Network dependency tree",
           "valor": null,
-          "nota": 0.5,
+          "nota": 0,
           "itens": [
-            "https://brasmed.de/wp-content/uploads/2026/12/ds-vigorsana-1.png",
-            "https://brasmed.de/wp-content/uploads/2026/12/ds-vigorsana-1.png",
-            "https://brasmed.de/wp-content/uploads/2026/12/ds-vigorsana-1.png",
-            "https://brasmed.de/wp-content/uploads/2026/12/tur-p-ablauf-risiken-erholung-1.jpg"
+            "",
+            "",
+            ""
           ]
         },
-        "unused-css-rules": {
-          "titulo": "Reduce unused CSS",
-          "valor": "Est savings of 17 KiB",
-          "nota": 0.5,
+        "render-blocking-insight": {
+          "titulo": "Render-blocking requests",
+          "valor": "Est savings of 700 ms",
+          "nota": 0,
           "itens": [
-            "https://brasmed.de/wp-content/cache/min/1/wp-content/themes/expertly/style.css?ver=1796405554"
+            "https://brasmed.de/wp-content/cache/min/1/wp-content/themes/expertly/style.css?ver=1796407490",
+            "https://brasmed.de/wp-includes/js/jquery/jquery.min.js?ver=3.7.1",
+            "https://brasmed.de/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.4.1"
           ]
         },
         "cache-insight": {
@@ -108,14 +92,13 @@
             "https://brasmed.de/wp-content/themes/expertly/css/fonts/icons.ttf"
           ]
         },
-        "network-dependency-tree-insight": {
-          "titulo": "Network dependency tree",
-          "valor": null,
-          "nota": 0,
+        "image-delivery-insight": {
+          "titulo": "Improve image delivery",
+          "valor": "Est savings of 37 KiB",
+          "nota": 0.5,
           "itens": [
-            "",
-            "",
-            ""
+            "https://brasmed.de/wp-content/uploads/2026/12/ds-vigorsana-1.png",
+            "https://brasmed.de/wp-content/uploads/2026/12/tur-p-ablauf-risiken-erholung-1.jpg"
           ]
         },
         "forced-reflow-insight": {
@@ -126,21 +109,19 @@
             ""
           ]
         },
-        "render-blocking-insight": {
-          "titulo": "Render-blocking requests",
-          "valor": "Est savings of 730 ms",
+        "unused-css-rules": {
+          "titulo": "Reduce unused CSS",
+          "valor": "Est savings of 17 KiB",
           "nota": 0,
           "itens": [
-            "https://brasmed.de/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.4.1",
-            "https://brasmed.de/wp-includes/js/jquery/jquery.min.js?ver=3.7.1",
-            "https://brasmed.de/wp-content/cache/min/1/wp-content/themes/expertly/style.css?ver=1796405554"
+            "https://brasmed.de/wp-content/cache/min/1/wp-content/themes/expertly/style.css?ver=1796407490"
           ]
         }
       }
     },
     {
       "url": "https://brasmed.de/kniearthrose-symptome-behandlung/",
-      "nota": 99,
+      "nota": 100,
       "lcp": "1.3 s",
       "cls": "0",
       "tbt": "0 ms",
@@ -149,32 +130,14 @@
         "Reduce unused CSS"
       ],
       "auditorias": {
-        "network-dependency-tree-insight": {
-          "titulo": "Network dependency tree",
-          "valor": null,
+        "render-blocking-insight": {
+          "titulo": "Render-blocking requests",
+          "valor": "Est savings of 740 ms",
           "nota": 0,
           "itens": [
-            "",
-            "",
-            ""
-          ]
-        },
-        "unsized-images": {
-          "titulo": "Image elements do not have explicit `width` and `height`",
-          "valor": null,
-          "nota": 0.5,
-          "itens": [
-            "https://brasmed.de/wp-content/uploads/2026/12/kniearthrose-symptome-behandlung-1-2.jpg",
-            "<img decoding=\"async\" src=\"\" alt=\"Ärztin betrachtet ein Röntgenbild des Knies zur Beurteilung des Gelenkspal…\" loading=\"lazy\" width=\"1200\" style=\"width:100%;hei",
-            "<img decoding=\"async\" src=\"\" alt=\"Ältere Frau macht zu Hause eine sanfte Übung für ihr Knie\" loading=\"lazy\" width=\"1200\" style=\"width:100%;height:auto;border-ra"
-          ]
-        },
-        "unused-css-rules": {
-          "titulo": "Reduce unused CSS",
-          "valor": "Est savings of 17 KiB",
-          "nota": 0.5,
-          "itens": [
-            "https://brasmed.de/wp-content/cache/min/1/wp-content/themes/expertly/style.css?ver=1796405554"
+            "https://brasmed.de/wp-includes/js/jquery/jquery.min.js?ver=3.7.1",
+            "https://brasmed.de/wp-content/cache/min/1/wp-content/themes/expertly/style.css?ver=1796407490",
+            "https://brasmed.de/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.4.1"
           ]
         },
         "cache-insight": {
@@ -188,23 +151,30 @@
             "https://brasmed.de/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.4.1"
           ]
         },
+        "unused-css-rules": {
+          "titulo": "Reduce unused CSS",
+          "valor": "Est savings of 17 KiB",
+          "nota": 0.5,
+          "itens": [
+            "https://brasmed.de/wp-content/cache/min/1/wp-content/themes/expertly/style.css?ver=1796407490"
+          ]
+        },
+        "network-dependency-tree-insight": {
+          "titulo": "Network dependency tree",
+          "valor": null,
+          "nota": 0,
+          "itens": [
+            "",
+            "",
+            ""
+          ]
+        },
         "image-delivery-insight": {
           "titulo": "Improve image delivery",
           "valor": "Est savings of 11 KiB",
           "nota": 0.5,
           "itens": [
             "https://brasmed.de/wp-content/uploads/2026/12/kniearthrose-symptome-behandlung-1-2.jpg"
-          ]
-        },
-        "render-blocking-insight": {
-          "titulo": "Render-blocking requests",
-          "valor": "Est savings of 740 ms",
-          "nota": 0,
-          "itens": [
-            "https://brasmed.de/wp-content/cache/min/1/wp-content/themes/expertly/js/scripts.js?ver=1796405554",
-            "https://brasmed.de/wp-includes/js/jquery/jquery.min.js?ver=3.7.1",
-            "https://brasmed.de/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.4.1",
-            "https://brasmed.de/wp-content/cache/min/1/wp-content/themes/expertly/js/colcade.js?ver=1796405554"
           ]
         }
       }
