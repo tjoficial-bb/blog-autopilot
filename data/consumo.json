@@ -1,26 +1,26 @@
 {
-  "atualizado": "2026-12-03T21:43:20-03:00",
+  "atualizado": "2026-12-04T04:34:47-03:00",
   "claude": {
-    "mes": 6.7348,
-    "hoje": 0.0034,
-    "chamadas_mes": 766,
-    "buscas_web_mes": 188,
+    "mes": 7.0618,
+    "hoje": 0.3304,
+    "chamadas_mes": 798,
+    "buscas_web_mes": 204,
     "por_tarefa": {
-      "pesquisa": 3.1951,
-      "escrita": 1.4904,
-      "revisao": 0.8914,
+      "pesquisa": 3.2948,
+      "escrita": 1.5545,
+      "revisao": 0.9172,
       "escrita-premium": 0.4892,
-      "briefing": 0.2537,
-      "escrita-retry": 0.1827,
-      "backlinks-email": 0.067,
-      "outros": 0.0617
+      "briefing": 0.3556,
+      "escrita-retry": 0.2073,
+      "outros": 0.0711,
+      "backlinks-email": 0.067
     },
     "por_dia": {
       "2026-12-02": 1.9454,
       "2026-12-03": 4.786,
-      "2026-12-04": 0.0034
+      "2026-12-04": 0.3304
     },
-    "total_registrado": 6.7348,
+    "total_registrado": 7.0618,
     "limites": {
       "diario": 5,
       "mensal": 50,
@@ -42,7 +42,7 @@
     "limite": 75
   },
   "github": {
-    "usados": 2938,
+    "usados": 2942,
     "limite_sistema": 5500,
     "incluidos": 3000,
     "excedente_min": 0,
@@ -61,7 +61,8 @@
       "duplicados": 4,
       "consumo": 2,
       "aluguel-estrategia": 2,
-      "aluguel-relatorio": 4
+      "aluguel-relatorio": 4,
+      "dominio": 4
     }
   },
   "gratis": [
