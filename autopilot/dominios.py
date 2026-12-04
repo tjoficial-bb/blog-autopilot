@@ -43,12 +43,14 @@ def _registravel(host: str) -> str:
     return ".".join(partes[-n:])
 
 
-def _wiki_dominios(nicho: str, lang: str, artigos: int = 40) -> dict[str, int]:
+def _wiki_dominios(nicho: str, lang: str, artigos: int = 120) -> dict[str, int]:
     """dominio -> quantos artigos da Wikipedia linkavam para ele."""
     api = f"https://{lang}.wikipedia.org/w/api.php"
-    r = requests.get(api, params={"action": "query", "list": "search", "srsearch": nicho, "srlimit": artigos, "format": "json"},
-                     headers=UA, timeout=30).json()
-    titulos = [x["title"] for x in r.get("query", {}).get("search", [])]
+    titulos = []
+    for off in range(0, artigos, 50):
+        r = requests.get(api, params={"action": "query", "list": "search", "srsearch": nicho, "srlimit": 50, "sroffset": off,
+                                      "format": "json"}, headers=UA, timeout=30).json()
+        titulos += [x["title"] for x in r.get("query", {}).get("search", [])]
     cont: dict[str, set] = {}
     for i in range(0, len(titulos), 10):
         lote = "|".join(titulos[i:i + 10])
@@ -69,9 +71,17 @@ def _wiki_dominios(nicho: str, lang: str, artigos: int = 40) -> dict[str, int]:
     return {k: len(v) for k, v in cont.items()}
 
 
+RDAP = {"com": "https://rdap.verisign.com/com/v1/domain/", "net": "https://rdap.verisign.com/net/v1/domain/",
+        "org": "https://rdap.publicinterestregistry.org/rdap/domain/"}
+
+
 def _livre(dom: str) -> bool | None:
+    """So .com/.net/.org: o registro oficial responde 404 quando esta livre (outros paises nao tem consulta confiavel)."""
+    partes = dom.split(".")
+    if len(partes) != 2 or partes[1] not in RDAP:
+        return None
     try:
-        r = requests.get(f"https://rdap.org/domain/{dom}", headers=UA, timeout=20, allow_redirects=True)
+        r = requests.get(RDAP[partes[1]] + dom, headers=UA, timeout=20)
         return True if r.status_code == 404 else False if r.status_code == 200 else None
     except Exception:  # noqa: BLE001
         return None
@@ -112,12 +122,13 @@ def _opr(doms: list[str]) -> dict[str, float]:
     return out
 
 
-def pesquisar(pais: str, nicho: str, maximo: int = 400) -> dict[str, Any]:
+def pesquisar(pais: str, nicho: str, maximo: int = 1500) -> dict[str, Any]:
     pais = (pais or "US").upper()
     lang = WIKI.get(pais, "en")
     cands = _wiki_dominios(nicho, lang)
     print(f"[{pais}] {nicho}: {len(cands)} dominios citados na Wikipedia ({lang})")
-    ordem = sorted(cands.items(), key=lambda x: -x[1])[:maximo]
+    ordem = sorted(((d, n) for d, n in cands.items() if d.split(".")[-1] in RDAP and d.count(".") == 1),
+                   key=lambda x: -x[1])[:maximo]
     livres = []
     for dom, n in ordem:
         if _livre(dom):
@@ -137,7 +148,7 @@ def pesquisar(pais: str, nicho: str, maximo: int = 400) -> dict[str, Any]:
     arq = DATA_DIR / "adsense" / f"dominios-{pais}.json"
     d = read_json(arq, {"pais": pais, "buscas": {}})
     d.setdefault("buscas", {})[nicho] = {"atualizado": datetime.now().isoformat(timespec="seconds"), "citados": len(cands),
-                                         "livres": len(livres), "dominios": sorted(achados, key=lambda x: -x["nota"])}
+                                         "livres": len(livres), "testados": len(ordem), "dominios": sorted(achados, key=lambda x: -x["nota"])}
     d["atualizado"] = datetime.now().isoformat(timespec="seconds")
     write_json(arq, d)
     return d
