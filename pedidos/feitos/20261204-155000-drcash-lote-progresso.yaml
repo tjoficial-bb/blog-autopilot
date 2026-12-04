@@ -1,0 +1,11 @@
+resultados:
+- blog: brasmed
+  keyword: gelenkschmerzen hausmittel
+  produto: dc-32543
+  publicar: sim
+  erro: "^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/requests/adapters.py\"\
+    , line 729, in send\n    raise ConnectionError(e, request=request)\nrequests.exceptions.ConnectionError:\
+    \ HTTPSConnectionPool(host='brasmed.de', port=443): Max retries exceeded with\
+    \ url: /wp-json/wp/v2/categories?search=Haut+%26+Haare&per_page=100 (Caused by\
+    \ NewConnectionError(\"HTTPSConnection(host='brasmed.de', port=443): Failed to\
+    \ establish a new connection: [Errno 101] Network is unreachable\"))\n"
