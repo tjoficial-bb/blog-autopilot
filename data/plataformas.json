@@ -1,0 +1,217 @@
+{
+  "atualizado": "2026-12-04T17:22:36",
+  "plataformas": [
+    {
+      "id": "digistore24",
+      "nome": "Digistore24",
+      "area": "info",
+      "paises": [
+        "DE",
+        "MX",
+        "US",
+        "FR"
+      ],
+      "chaves": [
+        "DIGISTORE24_API_KEY"
+      ],
+      "api": "vendas, links e checagem da conta (a busca no marketplace não tem API para afiliado)",
+      "ofertas": "coletadas pelo seu navegador logado",
+      "como": "Digistore24 › Configurações › Acesso à conta › Chaves de API › Nova chave (permissão: somente leitura)",
+      "estado": "conectada",
+      "detalhe": "conta mourabh",
+      "produtos": 27,
+      "sites": [
+        "brasmed",
+        "brasmed_fr",
+        "brasmed_mx",
+        "mywebsite_en"
+      ],
+      "artigos": 9,
+      "links_quebrados": 0,
+      "ofertas_coletadas": 0,
+      "ofertas_em": "2026-12-03T00:30:47"
+    },
+    {
+      "id": "clickbank",
+      "nome": "ClickBank",
+      "area": "info",
+      "paises": [
+        "US"
+      ],
+      "chaves": [
+        "CLICKBANK_API_KEY"
+      ],
+      "api": "vendas e cliques por produto (Analytics); o marketplace não tem API",
+      "ofertas": "coletadas pelo seu navegador logado",
+      "como": "ClickBank › Settings › API Management › Create API key (só Analytics, leitura)",
+      "estado": "sem_chave",
+      "detalhe": "falta o secret CLICKBANK_API_KEY",
+      "produtos": 0,
+      "sites": [],
+      "artigos": 0,
+      "links_quebrados": 0,
+      "ofertas_coletadas": 0,
+      "ofertas_em": null
+    },
+    {
+      "id": "nutriprofits",
+      "nome": "NutriProfits",
+      "area": "info",
+      "paises": [
+        "DE",
+        "MX",
+        "US",
+        "FR"
+      ],
+      "chaves": [],
+      "api": "sem API pública",
+      "ofertas": "coletadas pelo seu navegador logado",
+      "como": "nada a cadastrar: os links já funcionam",
+      "estado": "sem_api",
+      "detalhe": "sem API pública",
+      "produtos": 29,
+      "sites": [
+        "brasmed",
+        "brasmed_fr",
+        "brasmed_mx",
+        "mywebsite_en"
+      ],
+      "artigos": 11,
+      "links_quebrados": 1,
+      "ofertas_coletadas": 0,
+      "ofertas_em": null
+    },
+    {
+      "id": "buygoods",
+      "nome": "BuyGoods",
+      "area": "info",
+      "paises": [
+        "US"
+      ],
+      "chaves": [],
+      "api": "só postback de vendas (sem API de ofertas)",
+      "ofertas": "coletadas pelo seu navegador logado",
+      "como": "crie a conta de afiliado; o sistema monta os links com o seu ID",
+      "estado": "sem_api",
+      "detalhe": "só postback de vendas (sem API de ofertas)",
+      "produtos": 0,
+      "sites": [],
+      "artigos": 0,
+      "links_quebrados": 0,
+      "ofertas_coletadas": 0,
+      "ofertas_em": null
+    },
+    {
+      "id": "maxweb",
+      "nome": "MaxWeb",
+      "area": "info",
+      "paises": [
+        "US"
+      ],
+      "chaves": [],
+      "api": "só postback de vendas (sem API de ofertas)",
+      "ofertas": "coletadas pelo seu navegador logado",
+      "como": "crie a conta e peça aprovação nas ofertas; o sistema usa os links aprovados",
+      "estado": "sem_api",
+      "detalhe": "só postback de vendas (sem API de ofertas)",
+      "produtos": 0,
+      "sites": [],
+      "artigos": 0,
+      "links_quebrados": 0,
+      "ofertas_coletadas": 0,
+      "ofertas_em": null
+    },
+    {
+      "id": "hotmart",
+      "nome": "Hotmart",
+      "area": "info",
+      "paises": [
+        "MX",
+        "BR"
+      ],
+      "chaves": [],
+      "api": "a API é para produtores (vendas); o mercado de afiliação não tem API",
+      "ofertas": "coletadas pelo seu navegador logado",
+      "como": "afilie-se aos produtos no Mercado da Hotmart",
+      "estado": "sem_api",
+      "detalhe": "a API é para produtores (vendas); o mercado de afiliação não tem API",
+      "produtos": 0,
+      "sites": [],
+      "artigos": 0,
+      "links_quebrados": 0,
+      "ofertas_coletadas": 0,
+      "ofertas_em": null
+    },
+    {
+      "id": "awin",
+      "nome": "Awin",
+      "area": "marketplace",
+      "paises": [
+        "DE",
+        "US",
+        "FR"
+      ],
+      "chaves": [
+        "AWIN_API_TOKEN",
+        "AWIN_PUBLISHER_ID"
+      ],
+      "api": "programas aprovados e feeds de produtos (escolha automática de produto e link)",
+      "ofertas": "automático pela API",
+      "como": "Awin › Toolbox › API Credentials (token) e o número de publisher",
+      "estado": "sem_chave",
+      "detalhe": "falta o secret AWIN_API_TOKEN, AWIN_PUBLISHER_ID",
+      "produtos": 0,
+      "sites": [],
+      "artigos": 0,
+      "links_quebrados": 0,
+      "ofertas_coletadas": 0,
+      "ofertas_em": null
+    },
+    {
+      "id": "amazon",
+      "nome": "Amazon Afiliados",
+      "area": "marketplace",
+      "paises": [
+        "DE",
+        "MX",
+        "US",
+        "FR"
+      ],
+      "chaves": [],
+      "api": "Creators API só depois de 10 vendas em 30 dias",
+      "ofertas": "busca na web com a sua tag",
+      "como": "cadastre a tag de cada país em Ajustes › Área e modelos",
+      "estado": "sem_api",
+      "detalhe": "Creators API só depois de 10 vendas em 30 dias",
+      "produtos": 0,
+      "sites": [],
+      "artigos": 0,
+      "links_quebrados": 0,
+      "ofertas_coletadas": 0,
+      "ofertas_em": null
+    },
+    {
+      "id": "impact",
+      "nome": "Impact",
+      "area": "marketplace",
+      "paises": [
+        "US"
+      ],
+      "chaves": [
+        "IMPACT_ACCOUNT_SID",
+        "IMPACT_AUTH_TOKEN"
+      ],
+      "api": "catálogos de produtos das marcas aprovadas",
+      "ofertas": "automático pela API",
+      "como": "Impact › Settings › API (Account SID e Auth Token, só leitura)",
+      "estado": "sem_chave",
+      "detalhe": "falta o secret IMPACT_ACCOUNT_SID, IMPACT_AUTH_TOKEN",
+      "produtos": 0,
+      "sites": [],
+      "artigos": 0,
+      "links_quebrados": 0,
+      "ofertas_coletadas": 0,
+      "ofertas_em": null
+    }
+  ]
+}
