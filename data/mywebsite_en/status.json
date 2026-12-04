@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-04T15:19:30",
+  "atualizado": "2026-12-04T15:21:56",
   "indexacao": {
     "robots_bloqueia": false,
     "noindex_no_site": false
@@ -14,7 +14,7 @@
     {
       "nome": "Blog Autopilot Helper",
       "ativo": true,
-      "versao": "1.24"
+      "versao": "1.25"
     },
     {
       "nome": "Kirki",
@@ -30,8 +30,13 @@
       "nome": "WP Rocket",
       "ativo": true,
       "versao": "3.21.1"
+    },
+    {
+      "nome": "WP Rocket | Mitigate CVE-2026-125812",
+      "ativo": true,
+      "versao": ""
     }
   ],
   "helper_instalado": true,
-  "helper_versao": "1.24"
+  "helper_versao": "1.25"
 }
