@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-04T15:41:39",
+  "atualizado": "2026-12-04T17:09:55",
   "indexacao": {
     "robots_bloqueia": false,
     "noindex_no_site": false
@@ -25,6 +25,11 @@
       "nome": "WP Rocket",
       "ativo": true,
       "versao": "3.21.1"
+    },
+    {
+      "nome": "WP Rocket | Mitigate CVE-2026-125812",
+      "ativo": true,
+      "versao": ""
     }
   ],
   "helper_instalado": true,
