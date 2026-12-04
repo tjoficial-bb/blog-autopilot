@@ -25,6 +25,7 @@ h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.1;margin:0}
 .chip{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.16);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600}
 .layout{display:grid;grid-template-columns:1fr}
 .areas{display:flex;gap:4px;background:rgba(255,255,255,.14);border-radius:12px;padding:4px}.areas button{background:transparent;border:0;color:#fff;font-weight:700;border-radius:9px;padding:8px 14px;min-height:38px;cursor:pointer;opacity:.85}.areas button.on{background:#fff;color:#1240e0;opacity:1}.areas small{display:block;font-weight:500;font-size:11px;opacity:.8}.areas button.on small{color:#475569}
+@media(max-width:700px){#s-aluguel .row,#s-alsites .row,#s-alcontatos .row{gap:8px}#s-aluguel .row>.b,#s-alsites .row>.b,#s-alcontatos .row>.b,#s-alsites .row>a.b,#s-alcontatos .row>a.b,#s-aluguel .row>a.b{flex:1 1 100%;width:100%;justify-content:center;text-align:center;white-space:normal}#s-aluguel .row>input,#s-alcontatos .row>input,#s-aluguel .row>select,#s-alcontatos .row>select{flex:1 1 100%;max-width:none!important}#s-alsites .card .row>*{flex:1 1 100%}}
 .vazio{border:2px dashed var(--line);border-radius:14px;padding:22px;margin:0 0 18px}
 .abas{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 18px;position:sticky;top:0;z-index:5;background:var(--bg,#f6f7fb);padding:8px 0;border-bottom:1px solid var(--line)}.abas button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;min-height:40px;font-weight:700;cursor:pointer;color:inherit}.abas button.on{background:#1240e0;border-color:#1240e0;color:#fff}[data-aba]>h2:first-child,[data-aba]>h3:first-child{margin-top:4px!important}
 nav .grp{display:none}
@@ -374,6 +375,11 @@ h2{font-size:clamp(24px,3vw,32px);margin:8px 0 6px}
   <div class="row"><div style="flex:1;min-width:200px"><label for="lvWa">WhatsApp (com DDI e DDD)</label><input id="lvWa" inputmode="tel" placeholder="ex.: 55 31 99999-0000"></div><div style="flex:1;min-width:200px"><label for="lvTel">Telefone para ligar (opcional)</label><input id="lvTel" inputmode="tel"></div></div>
   <label for="lvMail">E-mail que recebe os pedidos de orçamento</label><input id="lvMail" type="email">
   <label for="lvMsg">Mensagem que já vem escrita no WhatsApp</label><input id="lvMsg" placeholder="Olá! Vi o site e gostaria de um orçamento.">
+  <h3 style="margin:18px 0 4px">Logomarca no topo do site</h3>
+  <p class="mut" style="margin:0 0 8px">A logomarca do site fica no ar enquanto não houver inquilino. Quando alugar, envie a logomarca da empresa (PNG, JPG ou WEBP, de preferência com fundo transparente) e o topo do site muda na hora. Ao fim do contrato, volte para a do site.</p>
+  <div class="row" style="gap:14px;align-items:stretch"><div class="card" style="flex:1;min-width:220px;padding:12px"><div class="mut">Logomarca do site</div><img id="lgSite" alt="" style="max-width:100%;max-height:70px;margin-top:6px"></div><div class="card" style="flex:1;min-width:220px;padding:12px"><div class="mut">Logomarca do inquilino</div><img id="lgInq" alt="" style="max-width:100%;max-height:70px;margin-top:6px"><div class="mut" id="lgInqVazio">nenhuma enviada</div></div></div>
+  <div class="row" style="margin-top:8px"><input type="file" id="lgFile" accept="image/png,image/jpeg,image/webp" style="flex:1;min-width:200px"><button class="b s" type="button" id="lgEnviar">Enviar e pôr no site</button><button class="b g s" type="button" id="lgSiteBt">Voltar para a do site</button></div>
+  <p class="mut" id="lgAtual" style="margin:6px 0 0"></p>
   <div class="row" style="margin-top:12px"><button class="b" id="lvSave">Salvar e aplicar no site</button></div></div>
   <div class="card" data-aba="Relatório de valor" style="margin-top:0"><div class="row" style="justify-content:space-between"><h3>Relatório de valor do site</h3><div class="row"><button class="b s" id="rvUpd">Atualizar relatório</button><button class="b g s" id="rvAbrir">Abrir relatório para o inquilino</button></div></div>
    <p class="mut">Visitas (contador próprio do plugin, sem cookie), Google (Search Console), contatos e quanto esses cliques custariam no Google Ads. Atualiza sozinho toda segunda-feira.</p>
@@ -796,6 +802,22 @@ function renderPlataformas(){const P=D.plataformas,L=P?.plataformas||[];$("plDat
   $("plSug").innerHTML=sug.map(card).join("")||'<p class="mut">Nenhuma sugestão nova para os países dos seus sites.</p>';abas($("s-plataformas"))}
 $("plUpd").addEventListener("click",run(()=>acao("plataformas","","","Conferindo as plataformas. Em 1 a 2 minutos clique em Atualizar dados."),()=>({key:"plat:"+Math.floor(Date.now()/6e5),label:"Conferir plataformas"})));
 RAPIDAS.push("plataformas");
+
+// ---- logomarca do site / do inquilino ----
+async function lgPrev(){const k=$("lvBlog").value;if(!k||!tok())return;const P=D.blogs[k]?.preferencias||{};
+  const img=async(path,el)=>{const f=await gh(`/contents/${path}?ref=main`,{soft:true});if(f&&f.content){$(el).src=`data:image/${/\.jpe?g$/.test(path)?"jpeg":/\.webp$/.test(path)?"webp":"png"};base64,`+f.content.replace(/\n/g,"");$(el).style.display="";return true}$(el).style.display="none";return false};
+  await img(`data/${k}/logo_site.png`,"lgSite");let tem=false;for(const ext of["png","jpg","jpeg","webp"])if(await img(`data/${k}/logo_inquilino.${ext}`,"lgInq")){tem=true;break}
+  $("lgInqVazio").style.display=tem?"none":"";$("lgAtual").textContent=P.logo_atual?`No ar agora: logomarca ${P.logo_atual==="inquilino"?"do inquilino":"do site"}.`:""}
+$("lgEnviar").addEventListener("click",run(async()=>{const k=$("lvBlog").value,f=$("lgFile").files[0];if(!f){toast("Escolha o arquivo da logomarca.");return false}
+  if(f.size>2e6){toast("Arquivo grande demais (máx. 2 MB).");return false}const ext=(f.name.split(".").pop()||"png").toLowerCase().replace("jpeg","jpg");
+  const b64=await new Promise((ok,err)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(",")[1]);r.onerror=err;r.readAsDataURL(f)});
+  for(const e of["png","jpg","webp"]){if(e===ext)continue;const cur=await gh(`/contents/data/${k}/logo_inquilino.${e}?ref=main`,{soft:true});if(cur&&cur.sha)await gh(`/contents/data/${k}/logo_inquilino.${e}`,{method:"DELETE",body:JSON.stringify({message:"Troca da logo do inquilino",sha:cur.sha,branch:"main"})})}
+  const path=`data/${k}/logo_inquilino.${ext}`,cur=await gh(`/contents/${path}?ref=main`,{soft:true});
+  await gh(`/contents/${path}`,{method:"PUT",body:JSON.stringify({message:"Logo do inquilino: "+k,content:b64,branch:"main",...(cur&&cur.sha?{sha:cur.sha}:{})})});
+  await new Promise(r=>setTimeout(r,2500));await acao("logo",k,"inquilino","Logomarca enviada. Em 1 a 2 minutos ela aparece no topo do site.");lgPrev()},()=>({key:"logo:"+$("lvBlog").value+":"+Date.now(),label:"Logomarca do inquilino"})));
+$("lgSiteBt").addEventListener("click",run(()=>acao("logo",$("lvBlog").value,"site","Voltando para a logomarca do site. Em 1 a 2 minutos está no ar."),()=>({key:"logosite:"+$("lvBlog").value+":"+Math.floor(Date.now()/6e4),label:"Logomarca do site"})));
+$("lvBlog").addEventListener("change",lgPrev);
+RAPIDAS.push("logo");
 function renderFila(){const n=D.runs.filter(r=>r.status!=="completed").length;$("fila").textContent=n?`⏳ ${n} na fila`:"✓ fila vazia";$("fila").title=n?"Tarefas rodando ou esperando a vez no GitHub":"Nada rodando agora"}
 
 function ctaPreview(){const e=$("jCta").value,prod=(prods($("jBlog").value)[0]||{}).name||"Produto";
@@ -1103,7 +1125,7 @@ document.querySelectorAll("[data-pvw]").forEach(b=>b.addEventListener("click",()
 $("pvFechar").addEventListener("click",()=>{$("pvModal").style.display="none";$("pvFrame").src="about:blank"});
 $("pvUsar").addEventListener("click",()=>{const id=$("pvSel").value,s=$(pvAlvo);if(s&&[...s.options].some(o=>o.value===id)){s.value=id;toast(pvAlvo==="wLay"?"Modelo escolhido para este artigo.":"Modelo escolhido. Clique em Salvar ajustes.")}else toast("Este modelo é de outro tipo de artigo.");$("pvModal").style.display="none"});
 function lvOpcoes(){const ks=Object.keys(D.extra||{}).filter(k=>BLOGS[k]);if(!ks.length)return;const v=$("lvBlog").value;const html=ks.map(k=>`<option value="${k}">${BLOGS[k].nome}</option>`).join("");if($("lvBlog").innerHTML!==html){$("lvBlog").innerHTML=html;$("lvBlog").value=ks.includes(v)?v:ks[0]}}
-function renderAluguel(){lvOpcoes();renderValor();const k=$("lvBlog").value,P=D.blogs[k]?.preferencias||{},L=P.lead||{},S=D.blogs[k]?.leads||{};
+function renderAluguel(){lvOpcoes();try{lgPrev()}catch(e){}renderValor();const k=$("lvBlog").value,P=D.blogs[k]?.preferencias||{},L=P.lead||{},S=D.blogs[k]?.leads||{};
   $("lvAtivo").checked=!!L.ativo;$("lvFlut").checked=L.flutuante!==false;$("lvBarra").checked=L.barra!==false;$("lvModo").checked=L.modo_servico!==false;$("lvEmp").value=L.empresa||"";$("lvServ").value=L.servico||"";$("lvCid").value=L.cidade||"";$("lvWa").value=L.whatsapp||"";$("lvTel").value=L.telefone||"";$("lvMail").value=L.email||"";$("lvMsg").value=L.mensagem||"";
   const st=S.stats||{},meses=Object.keys(st).sort().reverse(),m0=st[meses[0]]||{},tot=x=>(x.form||0)+(x.whatsapp||0)+(x.telefone||0);
   $("lvKpi").innerHTML=kpi(num(tot(m0)),"contatos este mês")+kpi(num(m0.whatsapp||0),"cliques no WhatsApp")+kpi(num(m0.telefone||0),"cliques para ligar")+kpi(num(m0.form||0),"pedidos pelo formulário")+kpi(num(meses.reduce((a,m)=>a+tot(st[m]),0)),"contatos no total");

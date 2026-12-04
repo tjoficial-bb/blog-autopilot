@@ -18,6 +18,8 @@ import requests
 
 from . import dataforseo, llm
 from .config import DATA_DIR
+from pathlib import Path
+
 from .storage import read_json, write_json
 
 UF = {"AC": "Acre", "AL": "Alagoas", "AP": "Amapa", "AM": "Amazonas", "BA": "Bahia", "CE": "Ceara", "DF": "Federal District",
@@ -348,7 +350,7 @@ def preparar_site(blog) -> list[str]:
     nav = "".join(f'<!-- wp:navigation-link {{"label":"{t}","url":"{u}","kind":"custom"}} /-->' for t, u in links)
     header = ('<!-- wp:group {"align":"full","style":{"spacing":{"padding":{"top":"14px","bottom":"14px","left":"20px","right":"20px"}}},'
               '"layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between"}} --><div class="wp-block-group alignfull" '
-              'style="padding-top:14px;padding-right:20px;padding-bottom:14px;padding-left:20px"><!-- wp:site-title {"level":0} /-->'
+              'style="padding-top:14px;padding-right:20px;padding-bottom:14px;padding-left:20px"><!-- wp:group {"layout":{"type":"flex","flexWrap":"nowrap"}} --><div class="wp-block-group"><!-- wp:site-logo {"width":200,"shouldSyncIcon":false} /--><!-- wp:site-title {"level":0} /--></div><!-- /wp:group -->'
               '<!-- wp:navigation {"overlayMenu":"mobile","layout":{"type":"flex","justifyContent":"right"}} -->' + nav +
               '<!-- /wp:navigation --></div><!-- /wp:group -->')
     rodape_links = " · ".join(f'<a href="{u}">{t}</a>' for t, u in links if t != "Início")
@@ -365,6 +367,62 @@ def preparar_site(blog) -> list[str]:
             feitos.append(f"{tp['slug']} do tema: {'ok' if u.ok else u.status_code}")
     if not any("do tema" in f for f in feitos):
         feitos.append("tema classico: menu e rodape ficam como estao (ajuste em Aparencia > Menus se quiser)")
+    try:
+        wp.session.post(f"{blog.url}/wp-json/autopilot/v1/purge", timeout=60)
+    except Exception:  # noqa: BLE001
+        pass
+    return feitos
+
+
+
+def aplicar_logo(blog, qual: str = "") -> list[str]:
+    """Poe a logomarca no topo do site. qual: 'inquilino' (a enviada no painel), 'site' (a nossa) ou vazio
+    (a do inquilino se existir, senao a nossa; se nao houver nenhuma, cria a nossa)."""
+    import mimetypes
+    pasta = blog.data_dir
+    inq = next((f for f in sorted(pasta.glob("logo_inquilino.*")) if f.suffix.lower() in (".png", ".jpg", ".jpeg", ".webp")), None)
+    nossa = pasta / "logo_site.png"
+    if qual == "inquilino" and not inq:
+        return ["Nenhuma logomarca do inquilino enviada ainda (envie no painel)"]
+    usar = inq if (qual == "inquilino" or (not qual and inq)) else nossa
+    feitos = []
+    if usar == nossa and not nossa.exists():
+        from .logo import gerar
+        p = read_json(pasta / "preferencias.json", {})
+        lead = p.get("lead") or {}
+        marca = p.get("marca") or (blog.get("site_name") or blog.url.split("//")[-1].split(".")[0]).replace("-", " ").title()
+        gerar(marca, f"{lead.get('servico') or 'servicos'} em {lead.get('cidade') or ''}".strip(), nossa)
+        feitos.append(f"logomarca criada: {marca}")
+    from .wordpress import WordPress
+    wp = WordPress(blog)
+    base = f"{blog.url}/wp-json/wp/v2"
+
+    def sobe(f: Path) -> int:
+        tipo = mimetypes.guess_type(f.name)[0] or "image/png"
+        r = wp.session.post(f"{base}/media", data=f.read_bytes(), timeout=120,
+                            headers={"Content-Disposition": f'attachment; filename="{blog.key}-{f.name}"', "Content-Type": tipo})
+        r.raise_for_status()
+        return r.json()["id"]
+
+    mid = sobe(usar)
+    dados = {"site_logo": mid}
+    icone = nossa.with_name("logo_site-icone.png")
+    if usar == nossa and icone.exists():
+        dados["site_icon"] = sobe(icone)
+    r = wp.session.post(f"{base}/settings", json=dados, timeout=60)
+    feitos.append(("logomarca do inquilino" if usar == inq else "logomarca do site") + (" no topo do site" if r.ok else f": erro {r.status_code} {r.text[:120]}"))
+    # garante o bloco de logo no topo (temas de blocos)
+    r = wp.session.get(f"{base}/template-parts", params={"context": "edit", "per_page": 100, "_fields": "id,slug,content"}, timeout=60)
+    for tp in (r.json() if r.ok and isinstance(r.json(), list) else []):
+        raw = ((tp.get("content") or {}).get("raw") or "") if isinstance(tp.get("content"), dict) else ""
+        if tp.get("slug") == "header" and raw and "wp:site-logo" not in raw and '<!-- wp:site-title {"level":0} /-->' in raw:
+            novo = raw.replace('<!-- wp:site-title {"level":0} /-->', '<!-- wp:group {"layout":{"type":"flex","flexWrap":"nowrap"}} --><div class="wp-block-group">'
+                               '<!-- wp:site-logo {"width":200,"shouldSyncIcon":false} /--><!-- wp:site-title {"level":0} /--></div><!-- /wp:group -->', 1)
+            u = wp.session.post(f"{base}/template-parts/{tp['id']}", json={"content": novo}, timeout=60)
+            feitos.append(f"topo do tema com espaço para a logo: {'ok' if u.ok else u.status_code}")
+    p = read_json(pasta / "preferencias.json", {})
+    p["logo_atual"] = "inquilino" if usar == inq else "site"
+    write_json(pasta / "preferencias.json", p)
     try:
         wp.session.post(f"{blog.url}/wp-json/autopilot/v1/purge", timeout=60)
     except Exception:  # noqa: BLE001

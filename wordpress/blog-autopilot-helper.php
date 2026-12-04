@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Blog Autopilot Helper
  * Description: Blog Autopilot: campos SEO (Rank Math/Yoast/All in One SEO) pela API, barra de CTA no celular, robots.txt liberado para IAs, /llms.txt e aviso IndexNow (Bing/ChatGPT) ao publicar.
- * Version: 1.27
+ * Version: 1.28
  *
  * Instalacao: envie este arquivo para wp-content/mu-plugins/ (crie a pasta se nao existir).
  * Ou compacte em .zip e instale em Plugins > Adicionar novo > Enviar plugin.
@@ -19,7 +19,7 @@ if (defined('BAP_CARREGADO') || function_exists('bap_indexnow_key')) {
     return;
 }
 define('BAP_CARREGADO', __FILE__);
-defined('BAP_VERSION') || define('BAP_VERSION', '1.27');
+defined('BAP_VERSION') || define('BAP_VERSION', '1.28');
 // Seguranca: se este arquivo causar um erro fatal, volta sozinho para a copia anterior (.bak) no proximo acesso
 register_shutdown_function(function () {
     $e = error_get_last();
@@ -305,6 +305,13 @@ add_action('wp_head', function () {
     echo '<style>.author,.byline,.post-author,.entry-author,.meta-author,.author-name,.author-box,.about-author,'
        . '.post-meta .avatar,.entry-meta .avatar,.meta-item.author,[class*="author-avatar"],[class*="post-author"],'
        . 'a[href*="/author/"]{display:none!important}</style>';
+}, 99);
+add_action('wp_head', function () { // logo no topo: com logo, o nome em texto some; topo sem espaco vazio nos sites de aluguel
+    echo '<style id="bap-logo">header .wp-block-site-logo img{max-height:64px;width:auto!important;height:auto}header .wp-block-group:has(>.wp-block-site-logo img)>.wp-block-site-title{display:none}'
+       . '@media(max-width:700px){header .wp-block-site-logo img{max-height:44px}}'
+       . 'body.bap-modo-servico main.wp-block-group,body.bap-landing-page main.wp-block-group{margin-top:0!important}'
+       . 'body.bap-modo-servico main>.wp-block-group:first-child{padding-top:20px!important}'
+       . '@media(max-width:700px){body.bap-modo-servico main>.wp-block-group:first-child{padding-top:12px!important}}</style>';
 }, 99);
 add_action('wp_head', function () { // temas de blocos: some a linha "Escrito por  em ..." que ficava sem o nome
     echo '<style>.wp-block-group:has(>.wp-block-post-author-name),.wp-block-group:has(>.wp-block-post-author),p:has(+.wp-block-post-author-name){display:none!important}</style>';
