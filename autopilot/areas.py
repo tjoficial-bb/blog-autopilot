@@ -38,7 +38,7 @@ AREAS: dict[str, dict[str, Any]] = {
             "- CTA curto e direto para ver o produto na loja ('Ver na Amazon', 'Ver preco atual')."),
     },
     "ativo": {
-        "nome": "Blogs AdSense e venda", "plataformas": "Google AdSense; venda em Flippa, Motion Invest, Empire Flippers",
+        "nome": "Blogs AdSense e venda", "plataformas": "Google AdSense + ClickBank; venda em Flippa, Motion Invest, Empire Flippers",
         "familia": "digital",
         "pref_artigo": "layout_digital",
         "modelos": {"home": ["portal"], "artigo": ["bridge"], "pagina": []},
@@ -47,7 +47,9 @@ AREAS: dict[str, dict[str, Any]] = {
             "- Responda a busca logo no primeiro paragrafo e depois aprofunde: passo a passo, exemplos, tabela, erros comuns, FAQ.\n"
             "- Texto perene (nao envelhece), original e util: experiencia pratica, numeros, comparacoes; nada que a IA do Google "
             "responda em uma linha.\n"
-            "- Sem produto de afiliado e sem CTA de venda: o objetivo e o leitor ler mais (links internos para artigos do mesmo tema).\n"
+            "- O foco e o conteudo (o leitor ler mais, links internos). Se houver produto (ClickBank) do mesmo tema, entra como "
+            "recurso extra: uma caixa discreta no meio e outra no fim ('Quer ir alem? ...'), dizendo com honestidade o que o "
+            "produto entrega e para quem e. Sem promessa exagerada e sem tirar o leitor do artigo no comeco.\n"
             "- Paragrafos curtos e varios H2 (os anuncios entram entre as secoes)."),
     },
     "aluguel": {

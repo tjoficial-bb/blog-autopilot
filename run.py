@@ -321,7 +321,10 @@ def main() -> None:
         # --kw "DE|nicho;nicho" (sem nichos = o Claude sugere 15 para o pais)
         from autopilot import adsense
         pais, _, lista = (args.kw or "US|").partition("|")
-        adsense.pesquisar(pais, [n.strip() for n in lista.split(";") if n.strip()])
+        if lista.strip() == "clickbank":
+            adsense.com_clickbank(pais)
+        else:
+            adsense.pesquisar(pais, [n.strip() for n in lista.split(";") if n.strip()])
         return
 
     if args.acao == "velocidade-auto":

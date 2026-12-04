@@ -93,4 +93,54 @@ def pesquisar(pais: str, nichos: list[str] | None = None) -> dict[str, Any]:
     res = {"pais": pais, "idioma": idioma, "atualizado": datetime.now().isoformat(timespec="seconds"),
            "nichos": sorted(por_nome.values(), key=lambda x: -x.get("nota", 0))}
     write_json(arq, res)
+    if pais in ("US", "GB"):
+        try:
+            com_clickbank(pais)
+        except Exception as e:  # noqa: BLE001
+            print(f"[{pais}] ClickBank: {e}")
+        res = read_json(arq, res)
     return res
+
+
+# --- ClickBank no mesmo blog: o trafego do AdSense tambem vende infoproduto do nicho ---
+CB_SCHEMA = {"type": "object", "properties": {"produtos": {"type": "array", "items": {"type": "object", "properties": {
+    "nome": {"type": "string"},
+    "vendor": {"type": "string", "description": "o ID do vendedor no ClickBank (aparece no hoplink como vendor=...); vazio se nao souber"},
+    "o_que_e": {"type": "string", "description": "em portugues, 1 frase: o que o produto entrega"},
+    "gravity": {"type": "number", "description": "gravity no marketplace do ClickBank, 0 se nao souber"},
+    "comissao": {"type": "string", "description": "ex.: 'US$ 40 por venda' ou '75%'; vazio se nao souber"},
+    "pagina": {"type": "string", "description": "URL da pagina de vendas, vazio se nao souber"},
+    "risco": {"type": "string", "description": "em portugues: promessa exagerada, tema sensivel etc.; vazio se ok"}},
+    "required": ["nome", "vendor", "o_que_e", "gravity", "comissao", "pagina", "risco"]}}}, "required": ["produtos"]}
+
+
+def clickbank_para(nicho: str, pais: str = "US") -> list[dict[str, Any]]:
+    """Procura na web produtos do ClickBank que combinam com o nicho (sem API: o ClickBank nao tem busca publica)."""
+    notas = ""
+    try:
+        llm.checar_orcamento()
+        resp = llm.client().messages.create(
+            model="claude-haiku-5-5", max_tokens=4000,
+            tools=[{"type": "web_search_20250305", "name": "web_search", "max_uses": 2}],
+            messages=[{"role": "user", "content": f"Find ClickBank marketplace products (digital products, courses, guides) that fit the niche "
+                       f"'{nicho}' for an English blog in {pais}. For each: product name, vendor ID (the 'vendor=' in hoplinks), gravity, "
+                       "average commission, sales page URL. Prefer high gravity and products that are useful, not miracle claims."}])
+        llm.record(resp, "claude-haiku-5-5", "adsense-clickbank")
+        notas = "\n".join(b.text for b in resp.content if getattr(b, "type", "") == "text")
+    except Exception as e:  # noqa: BLE001
+        return [{"nome": "", "erro": str(e)[:150]}]
+    r = llm.structured("Organize os produtos do ClickBank destas notas (so os que aparecem nelas, nao invente):\n\n" + notas,
+                       CB_SCHEMA, max_tokens=3000, tag="adsense-clickbank")
+    return [p for p in r.get("produtos", []) if p.get("nome")][:6]
+
+
+def com_clickbank(pais: str, qtd: int = 6) -> None:
+    """Acrescenta produtos do ClickBank aos melhores nichos ja pesquisados (so paises de lingua inglesa)."""
+    arq = DATA_DIR / "adsense" / f"nichos-{pais.upper()}.json"
+    d = read_json(arq, {})
+    for n in sorted(d.get("nichos", []), key=lambda x: -(x.get("receita_mes") or 0))[:qtd]:
+        if n.get("clickbank"):
+            continue
+        n["clickbank"] = clickbank_para(n["nicho"], pais)
+        print(f"[{pais}] {n['nicho']}: ClickBank ->", ", ".join(f"{p['nome']} ({p.get('vendor') or '?'})" for p in n["clickbank"]))
+    write_json(arq, d)
