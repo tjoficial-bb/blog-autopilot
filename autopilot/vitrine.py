@@ -1,6 +1,7 @@
 """Monta e insere o modelo de layout certo em cada artigo novo (produto fisico, produto digital ou site de aluguel)."""
 from __future__ import annotations
 
+import re
 from typing import Any
 
 from . import layouts, llm
@@ -173,7 +174,7 @@ def remover_trechos(blog: Blog, alvo: str, trechos: list[str]) -> list[str]:
                 if el.decomposed or el.attrs is None:
                     continue
                 txt = " ".join(el.get_text(" ").split())
-                if (curto and txt.strip(" ,;") == tr) or (not curto and tr in txt and el.name in ("p", "li")):
+                if (curto and re.sub(r"^[^\w]+|[^\w]+$", "", txt) == tr) or (not curto and tr in txt and el.name in ("p", "li")):
                     el.decompose()
                     n += 1
         if n:
