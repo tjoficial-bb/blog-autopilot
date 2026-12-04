@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Blog Autopilot Helper
  * Description: Blog Autopilot: campos SEO (Rank Math/Yoast/All in One SEO) pela API, barra de CTA no celular, robots.txt liberado para IAs, /llms.txt e aviso IndexNow (Bing/ChatGPT) ao publicar.
- * Version: 1.25
+ * Version: 1.26
  *
  * Instalacao: envie este arquivo para wp-content/mu-plugins/ (crie a pasta se nao existir).
  * Ou compacte em .zip e instale em Plugins > Adicionar novo > Enviar plugin.
@@ -19,7 +19,7 @@ if (defined('BAP_CARREGADO') || function_exists('bap_indexnow_key')) {
     return;
 }
 define('BAP_CARREGADO', __FILE__);
-defined('BAP_VERSION') || define('BAP_VERSION', '1.25');
+defined('BAP_VERSION') || define('BAP_VERSION', '1.26');
 // Seguranca: se este arquivo causar um erro fatal, volta sozinho para a copia anterior (.bak) no proximo acesso
 register_shutdown_function(function () {
     $e = error_get_last();
@@ -653,7 +653,7 @@ add_action('update_option_bap_cta_estilo', 'bap_limpar_cache');
 
 
 // 9b) Cache curto para paginas: o navegador sempre pergunta de novo e o CDN guarda so 10 minutos
-//     (antes a hospedagem guardava a pagina por 7 dias e visitantes viam a versao antiga)
+//     (antes a hospedagem guardava a pagina por 7 dias e visitantes viam a versao antiga). O CDN nao guarda HTML.
 add_action('template_redirect', function () {
     if (is_admin() || is_user_logged_in() || is_preview() || (defined('REST_REQUEST') && REST_REQUEST)) return;
     $ttl = (int) apply_filters('bap_cdn_ttl', 600);
@@ -664,7 +664,7 @@ add_action('template_redirect', function () {
         foreach (headers_list() as $h) { if (stripos($h, 'cache-control:') === 0 && preg_match('/no-store|no-cache|private/i', $h)) $tem = true; }
         if ($tem) return; // paginas que ja pedem "nao guardar" ficam como estao
         header_remove('Cache-Control');
-        header('Cache-Control: public, max-age=0, s-maxage=' . $ttl);
+        header('Cache-Control: no-cache, max-age=0'); // CDN nao guarda a pagina (o cache do servidor LiteSpeed continua acelerando)
     });
 }, 0);
 // toda alteracao de post/pagina feita pelo sistema limpa o cache do site e do CDN
