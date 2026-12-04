@@ -363,13 +363,25 @@ def main() -> None:
     if args.acao == "volumes":
         # buscas/mes e CPC (quanto o anunciante paga por clique) de uma lista de palavras: "a; b; c"
         from autopilot import dataforseo
-        b = blogs[args.blog]
-        kws = [k.strip() for k in (args.kw or "").split(";") if k.strip()]
+        texto = args.kw or ""
+        pais, lang = None, None
+        if texto.startswith("@"):  # "@BR:pt;palavra;palavra" = pais/idioma sem precisar de blog
+            cab, _, texto = texto.partition(";")
+            pais, _, lang = cab[1:].partition(":")
+        if not pais:
+            b = blogs[args.blog]
+            pais, lang = b.country, b.language_code
+        kws = [k.strip() for k in texto.split(";") if k.strip()]
+        loc = dataforseo.LOCATIONS.get(pais.upper(), 2840)
         rows = dataforseo._post("keywords_data/google_ads/search_volume/live", [{
-            "keywords": [dataforseo._limpa_kw(k) for k in kws][:1000],
-            "location_code": dataforseo.LOCATIONS.get(b.country.upper(), 2840), "language_code": b.language_code}])
+            "keywords": [dataforseo._limpa_kw(k) for k in kws][:1000], "location_code": loc, "language_code": lang}])
+        try:
+            kd = dataforseo.difficulty([r.get("keyword") for r in rows if r.get("keyword")], pais, lang)
+        except Exception as e:  # noqa: BLE001
+            print("dificuldade indisponivel:", e)
+            kd = {}
         for r in sorted(rows, key=lambda r: -(r.get("search_volume") or 0)):
-            print(f"VOL [{args.blog}] {r.get('keyword')} | {r.get('search_volume')} | cpc {r.get('cpc')} | {r.get('competition')}")
+            print(f"VOL [{pais}] {r.get('keyword')} | {r.get('search_volume')} | cpc {r.get('cpc')} | {r.get('competition')} | dif {kd.get(r.get('keyword'))}")
         return
 
     if args.acao in ("concorrencia", "links", "trocar-link"):
