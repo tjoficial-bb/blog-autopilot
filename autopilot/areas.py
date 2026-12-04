@@ -1,8 +1,9 @@
-"""As 3 areas de negocio do sistema. Cada site pertence a UMA area, e cada area tem os seus modelos
+"""As 4 areas de negocio do sistema. Cada site pertence a UMA area, e cada area tem os seus modelos
 de pagina principal (home), de artigo e de pagina, e o seu jeito de escrever.
 
 - info:        afiliado de infoprodutos (ClickBank, Digistore24, MaxWeb, Hotmart...)
 - marketplace: afiliado de produtos fisicos em marketplaces (Amazon, Shein, Mercado Livre...)
+- ativo:       blogs de conteudo com AdSense, para vender depois
 - aluguel:     sites de geracao de contatos para alugar a uma empresa local (rank & rent)
 """
 from __future__ import annotations
@@ -36,6 +37,19 @@ AREAS: dict[str, dict[str, Any]] = {
             "- Tabela comparativa de especificacoes. Sem preco exato e sem estrelas da loja (mudam todo dia).\n"
             "- CTA curto e direto para ver o produto na loja ('Ver na Amazon', 'Ver preco atual')."),
     },
+    "ativo": {
+        "nome": "Blogs AdSense e venda", "plataformas": "Google AdSense; venda em Flippa, Motion Invest, Empire Flippers",
+        "familia": "digital",
+        "pref_artigo": "layout_digital",
+        "modelos": {"home": ["portal"], "artigo": ["bridge"], "pagina": []},
+        "estilo": (
+            "AREA: BLOG DE CONTEUDO MONETIZADO COM ADSENSE (ativo para vender depois).\n"
+            "- Responda a busca logo no primeiro paragrafo e depois aprofunde: passo a passo, exemplos, tabela, erros comuns, FAQ.\n"
+            "- Texto perene (nao envelhece), original e util: experiencia pratica, numeros, comparacoes; nada que a IA do Google "
+            "responda em uma linha.\n"
+            "- Sem produto de afiliado e sem CTA de venda: o objetivo e o leitor ler mais (links internos para artigos do mesmo tema).\n"
+            "- Paragrafos curtos e varios H2 (os anuncios entram entre as secoes)."),
+    },
     "aluguel": {
         "nome": "Aluguel de sites", "plataformas": "geracao de contatos para empresas locais",
         "familia": "local",
@@ -56,6 +70,8 @@ def area_de(prefs: dict) -> str:
         return "aluguel"
     if t == "marketplace":
         return "marketplace"
+    if t == "ativo":
+        return "ativo"
     return "info"
 
 
