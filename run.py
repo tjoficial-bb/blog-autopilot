@@ -302,6 +302,7 @@ def main() -> None:
         for p in r["nomes_parecidos"]:
             print(f"?? o secret {p['tem']} parece ser o {p['esperado']} com outro nome")
         print("Senhas de WordPress:", ", ".join(r["senhas_wordpress"]))
+        print("Outros secrets (so os nomes):", ", ".join(r["outros"]) or "nenhum")
         for x in plataformas.run()["plataformas"]:
             print(f"plataforma {x['nome']}: {x['estado']} ({x['detalhe']})")
         return

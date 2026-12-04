@@ -61,6 +61,7 @@ def run() -> dict[str, Any]:
             if e not in seg and (base[:6] == eb[:6] or eb[:-6] in base):
                 parecidos.append({"tem": n, "esperado": e})
     sites = sorted(n for n in seg if n.startswith("WP_PASS") or n in ("BRASMED_DE", "BRASMED_FR", "BRASMED_MX", "MYWEBSITEOFFICIAL_US"))
-    res = {"atualizado": now(), "itens": out, "nomes_parecidos": parecidos, "senhas_wordpress": sites}
+    outros = sorted(n for n in seg if n not in esperados and n not in sites and n != "github_token")
+    res = {"atualizado": now(), "itens": out, "nomes_parecidos": parecidos, "senhas_wordpress": sites, "outros": outros}
     write_json(DATA_DIR / "configuracoes.json", res)
     return res
