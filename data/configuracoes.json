@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-04T17:37:46",
+  "atualizado": "2026-12-04T17:51:34",
   "itens": [
     {
       "nome": "ANTHROPIC_API_KEY",
@@ -54,8 +54,8 @@
       "grupo": "Pesquisa",
       "para": "velocidade dos sites no celular (sem limite baixo)",
       "onde": "Google Cloud › APIs › PageSpeed Insights API › Credenciais",
-      "configurado": false,
-      "teste": null
+      "configurado": true,
+      "teste": "funcionando"
     },
     {
       "nome": "PEXELS_API_KEY",
@@ -94,7 +94,7 @@
       "grupo": "Afiliados",
       "para": "programas aprovados, produtos e links da Awin",
       "onde": "Awin › menu do usuário (canto superior direito) › API Credentials",
-      "configurado": false,
+      "configurado": true,
       "teste": null
     },
     {
@@ -102,7 +102,7 @@
       "grupo": "Afiliados",
       "para": "número da sua conta de publisher na Awin",
       "onde": "Awin › número que aparece ao lado do nome da conta (e no endereço da página)",
-      "configurado": false,
+      "configurado": true,
       "teste": null
     },
     {
