@@ -251,7 +251,7 @@ def read_json_safe(p):
 
 def main() -> None:
     ap = argparse.ArgumentParser(description="Blog Autopilot")
-    ap.add_argument("acao", choices=["check", "analisar", "pautas", "escrever", "diario", "pedidos", "atualizar", "nicho", "ofertas", "catalogo", "produto-pautas", "arrumar-wp", "rascunhos", "aprovar", "seo", "indexar", "capas", "config-site", "bing", "duplicados", "confianca", "links-internos", "minutos-registrar", "minutos-ok", "idioma", "concorrencia", "links", "trocar-link", "volumes", "expandir", "backlinks", "consumo", "lead-config", "aluguel-ranking", "aluguel-estrategia", "aluguel-conectar", "aluguel-relatorio", "dominio", "aluguel-landing", "corrigir-textos", "refazer-layout", "remover-trechos", "ga4", "plugin", "home", "indexar-auto", "acoes-auto", "conteudo-auto", "gsc-diario", "plataformas", "logo"])
+    ap.add_argument("acao", choices=["check", "analisar", "pautas", "escrever", "diario", "pedidos", "atualizar", "nicho", "ofertas", "catalogo", "produto-pautas", "arrumar-wp", "rascunhos", "aprovar", "seo", "indexar", "capas", "config-site", "bing", "duplicados", "confianca", "links-internos", "minutos-registrar", "minutos-ok", "idioma", "concorrencia", "links", "trocar-link", "volumes", "expandir", "backlinks", "consumo", "lead-config", "aluguel-ranking", "aluguel-estrategia", "aluguel-conectar", "aluguel-relatorio", "dominio", "aluguel-landing", "corrigir-textos", "refazer-layout", "remover-trechos", "ga4", "plugin", "home", "indexar-auto", "acoes-auto", "conteudo-auto", "gsc-diario", "plataformas", "logo", "configuracoes", "velocidade"])
     ap.add_argument("blog", nargs="?")
     ap.add_argument("--kw", help="palavra-chave especifica (pula a fila)")
     ap.add_argument("--n", type=int, default=30, help="quantas pautas gerar")
@@ -292,6 +292,37 @@ def main() -> None:
         alvo, _, resto = (args.kw or "").partition("||")
         tr = [t for t in resto.split(";;") if t.strip()]
         print(f"[{args.blog}] REMOVER:", *vitrine.remover_trechos(blogs[args.blog], alvo.strip() or "todos", tr), sep="\n  - ")
+        return
+
+    if args.acao == "configuracoes":
+        from autopilot import configuracoes, plataformas
+        r = configuracoes.run()
+        for i in r["itens"]:
+            print(f"{'OK ' if i['configurado'] else '-- '} {i['nome']:28} {i['grupo']:10} {i['teste'] or ''}")
+        for p in r["nomes_parecidos"]:
+            print(f"?? o secret {p['tem']} parece ser o {p['esperado']} com outro nome")
+        print("Senhas de WordPress:", ", ".join(r["senhas_wordpress"]))
+        for x in plataformas.run()["plataformas"]:
+            print(f"plataforma {x['nome']}: {x['estado']} ({x['detalhe']})")
+        return
+
+    if args.acao == "velocidade":
+        from autopilot import saude_links
+        from autopilot.wordpress import WordPress
+        from autopilot.storage import write_json as _wj
+        for key, b in blogs.items():
+            if (args.blog and key != args.blog) or key == "brasmed_fr":
+                continue
+            try:
+                posts = WordPress(b, auth=False).session.get(f"{b.url}/wp-json/wp/v2/posts", params={"per_page": 2, "_fields": "link"}, timeout=60).json()
+            except Exception:  # noqa: BLE001
+                posts = []
+            res = [saude_links.velocidade(u) for u in [b.url + "/"] + [p["link"] for p in posts if isinstance(p, dict)]]
+            _wj(b.data_dir / "velocidade.json", {"atualizado": __import__("datetime").datetime.now().isoformat(timespec="seconds"), "paginas": res})
+            for v in res:
+                print(f"[{key}] {v['url']}: nota {v.get('nota', v.get('erro'))} LCP {v.get('lcp')} CLS {v.get('cls')} TBT {v.get('tbt')}")
+                for k2, a in (v.get("auditorias") or {}).items():
+                    print(f"     - {k2}: {a['titulo']} {a.get('valor') or ''} | {'; '.join(a['itens'][:2])}")
         return
 
     if args.acao == "logo":

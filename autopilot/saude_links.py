@@ -195,8 +195,10 @@ def _auditar(p: dict, dominio: str) -> dict:
 def velocidade(url: str) -> dict:
     """Google PageSpeed Insights (celular). Gratis; com PAGESPEED_API_KEY tem mais cota."""
     params = {"url": url, "strategy": "mobile", "category": "performance"}
-    if os.getenv("PAGESPEED_API_KEY"):
-        params["key"] = os.getenv("PAGESPEED_API_KEY")
+    from .config import _segredo
+    chave = os.getenv("PAGESPEED_API_KEY", "").strip() or _segredo("PAGESPEED_API_KEY")
+    if chave:
+        params["key"] = chave
     try:
         r = requests.get("https://www.googleapis.com/pagespeedonline/v5/runPagespeed", params=params, timeout=120)
         if r.status_code == 429:
@@ -210,7 +212,12 @@ def velocidade(url: str) -> dict:
                 "lcp": val("largest-contentful-paint"), "cls": val("cumulative-layout-shift"),
                 "tbt": val("total-blocking-time"), "fcp": val("first-contentful-paint"),
                 "dicas": [(a.get(k) or {}).get("title") for k, v in a.items()
-                          if (v or {}).get("details", {}).get("type") == "opportunity" and (v.get("score") or 1) < 0.9][:5]}
+                          if (v or {}).get("details", {}).get("type") == "opportunity" and (v.get("score") or 1) < 0.9][:5],
+                "auditorias": {k: {"titulo": v.get("title"), "valor": v.get("displayValue"), "nota": v.get("score"),
+                                   "itens": [str(i.get("url") or i.get("node", {}).get("snippet") or "")[:160]
+                                             for i in ((v.get("details") or {}).get("items") or [])[:4]]}
+                               for k, v in a.items() if isinstance(v, dict) and v.get("score") is not None and v.get("score") < 0.9
+                               and v.get("scoreDisplayMode") in ("numeric", "binary", "metricSavings")}}
     except Exception as e:  # noqa: BLE001
         return {"url": url, "erro": str(e)[:120]}
 
