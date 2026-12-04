@@ -64,12 +64,33 @@ def run(blog: Blog) -> dict:
     ult = serie[-28:]
     out["totais"] = {"cliques": sum(x["cliques"] for x in ult), "impressoes": sum(x["impressoes"] for x in ult),
                      "periodo": "ultimos 28 dias com dados"}
-    q = _get("GetQueryStats", siteUrl=site) or []
+    q_raw = _get("GetQueryStats", siteUrl=site) or []
+    _aq: dict[str, dict] = {}
+    for x in q_raw:  # soma as semanas de cada busca
+        a = _aq.setdefault(x.get("Query"), {"Query": x.get("Query"), "Clicks": 0, "Impressions": 0, "_pp": 0.0})
+        a["Clicks"] += x.get("Clicks", 0)
+        a["Impressions"] += x.get("Impressions", 0)
+        a["_pp"] += (x.get("AvgImpressionPosition") or 0) * x.get("Impressions", 0)
+    q = [{**a, "AvgImpressionPosition": (a["_pp"] / a["Impressions"]) if a["Impressions"] else None} for a in _aq.values()]
     out["palavras"] = sorted(({"keyword": x.get("Query"), "cliques": x.get("Clicks", 0), "impressoes": x.get("Impressions", 0),
                                "posicao": round(x.get("AvgImpressionPosition") or 0, 1) or None,
                                "ctr": round(100 * x.get("Clicks", 0) / x["Impressions"], 2) if x.get("Impressions") else 0}
                               for x in q), key=lambda x: -x["impressoes"])[:300]
+    # dia a dia (o Bing manda por semana) para o relatorio filtrar por periodo
+    out["palavras_dia"] = [{"data": _date(x.get("Date")), "keyword": x.get("Query"), "cliques": x.get("Clicks", 0),
+                            "impressoes": x.get("Impressions", 0), "posicao": x.get("AvgImpressionPosition")} for x in q_raw][:4000]
     p = _get("GetPageStats", siteUrl=site) or []
+    out["paginas_dia"] = [{"data": _date(x.get("Date")), "url": x.get("Query"), "cliques": x.get("Clicks", 0),
+                           "impressoes": x.get("Impressions", 0), "posicao": x.get("AvgImpressionPosition")} for x in p][:4000]
+    # a lista de paginas juntava a mesma pagina varias vezes (uma por semana): soma por endereco
+    _ag: dict[str, dict] = {}
+    for x in p:
+        a = _ag.setdefault(x.get("Query"), {"url": x.get("Query"), "cliques": 0, "impressoes": 0, "_pp": 0.0})
+        a["cliques"] += x.get("Clicks", 0)
+        a["impressoes"] += x.get("Impressions", 0)
+        a["_pp"] += (x.get("AvgImpressionPosition") or 0) * x.get("Impressions", 0)
+    p = [{"Query": a["url"], "Clicks": a["cliques"], "Impressions": a["impressoes"],
+          "AvgImpressionPosition": (a["_pp"] / a["impressoes"]) if a["impressoes"] else None} for a in _ag.values()]
     out["paginas"] = sorted(({"url": x.get("Query"), "cliques": x.get("Clicks", 0), "impressoes": x.get("Impressions", 0),
                               "posicao": round(x.get("AvgImpressionPosition") or 0, 1) or None} for x in p),
                             key=lambda x: -x["impressoes"])[:200]

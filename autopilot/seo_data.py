@@ -260,6 +260,11 @@ def run(blog: Blog, inspecionar_urls: bool = True) -> dict:
     except Exception as e:  # noqa: BLE001
         out["avisos"].append(f"WordPress: {str(e)[:200]}")
     gsc_ok = search_console(blog, out)
+    if gsc_ok:
+        try:
+            gsc_diario(blog)
+        except Exception as e:  # noqa: BLE001
+            log(blog.data_dir, f"gsc diario: {e}")
     if not gsc_ok and not out["avisos"]:
         out["avisos"].append("Search Console ainda nao conectado: posicoes vindas do DataForSEO (estimativa, sem cliques/CTR).")
     if dataforseo.enabled():
@@ -347,3 +352,33 @@ def indexar(blog: Blog) -> list[str]:
     from .storage import registrar
     registrar(blog.data_dir, "indexacao pedida", f"{len(urls)} posts avisados ao Google e ao Bing", blog.url, feitos)
     return feitos
+
+
+def gsc_diario(blog: Blog, dias: int = 90) -> dict | None:
+    """Dados do Search Console dia a dia (total, por pagina e por busca) para o relatorio filtrar por periodo
+    (24 horas, 7, 28 dias, 3 meses ou datas escolhidas). Inclui os dias mais recentes (dados ainda frescos do Google)."""
+    svc = _gsc(write=True) or _gsc()
+    prop = blog.get("gsc_property")
+    if not svc or not prop:
+        return None
+    fim = date.today()
+    ini = fim - timedelta(days=dias - 1)
+
+    def q(dims, limite=25000):
+        body = {"startDate": str(ini), "endDate": str(fim), "dimensions": dims, "rowLimit": limite, "dataState": "all"}
+        return svc.searchanalytics().query(siteUrl=prop, body=body).execute().get("rows", [])
+
+    datas, pags, cons = [], [], []
+    idx = lambda lista, v: lista.index(v) if v in lista else (lista.append(v) or len(lista) - 1)
+    total = [[r["keys"][0], r["clicks"], r["impressions"], round(r["position"] * r["impressions"], 1)] for r in q(["date"])]
+    for d, *_ in total:
+        idx(datas, d)
+    pag = [[idx(datas, r["keys"][0]), idx(pags, r["keys"][1]), r["clicks"], r["impressions"], round(r["position"] * r["impressions"], 1)]
+           for r in q(["date", "page"])]
+    con = [[idx(datas, r["keys"][0]), idx(cons, r["keys"][1]), r["clicks"], r["impressions"], round(r["position"] * r["impressions"], 1)]
+           for r in q(["date", "query"]) if r["impressions"] > 0]
+    out = {"atualizado": datetime.now().isoformat(timespec="seconds"), "de": str(ini), "ate": str(fim),
+           "ultimo_dia": max((t[0] for t in total), default=None), "datas": datas, "paginas": pags, "consultas": cons,
+           "total": total, "pag": pag, "q": con}
+    write_json(blog.data_dir / "gsc_diario.json", out)
+    return out

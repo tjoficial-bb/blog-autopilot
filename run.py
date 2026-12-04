@@ -251,7 +251,7 @@ def read_json_safe(p):
 
 def main() -> None:
     ap = argparse.ArgumentParser(description="Blog Autopilot")
-    ap.add_argument("acao", choices=["check", "analisar", "pautas", "escrever", "diario", "pedidos", "atualizar", "nicho", "ofertas", "catalogo", "produto-pautas", "arrumar-wp", "rascunhos", "aprovar", "seo", "indexar", "capas", "config-site", "bing", "duplicados", "confianca", "links-internos", "minutos-registrar", "minutos-ok", "idioma", "concorrencia", "links", "trocar-link", "volumes", "expandir", "backlinks", "consumo", "lead-config", "aluguel-ranking", "aluguel-estrategia", "aluguel-conectar", "aluguel-relatorio", "dominio", "aluguel-landing", "corrigir-textos", "refazer-layout", "remover-trechos", "ga4", "plugin", "home", "indexar-auto", "acoes-auto", "conteudo-auto"])
+    ap.add_argument("acao", choices=["check", "analisar", "pautas", "escrever", "diario", "pedidos", "atualizar", "nicho", "ofertas", "catalogo", "produto-pautas", "arrumar-wp", "rascunhos", "aprovar", "seo", "indexar", "capas", "config-site", "bing", "duplicados", "confianca", "links-internos", "minutos-registrar", "minutos-ok", "idioma", "concorrencia", "links", "trocar-link", "volumes", "expandir", "backlinks", "consumo", "lead-config", "aluguel-ranking", "aluguel-estrategia", "aluguel-conectar", "aluguel-relatorio", "dominio", "aluguel-landing", "corrigir-textos", "refazer-layout", "remover-trechos", "ga4", "plugin", "home", "indexar-auto", "acoes-auto", "conteudo-auto", "gsc-diario"])
     ap.add_argument("blog", nargs="?")
     ap.add_argument("--kw", help="palavra-chave especifica (pula a fila)")
     ap.add_argument("--n", type=int, default=30, help="quantas pautas gerar")
@@ -292,6 +292,25 @@ def main() -> None:
         alvo, _, resto = (args.kw or "").partition("||")
         tr = [t for t in resto.split(";;") if t.strip()]
         print(f"[{args.blog}] REMOVER:", *vitrine.remover_trechos(blogs[args.blog], alvo.strip() or "todos", tr), sep="\n  - ")
+        return
+
+    if args.acao == "gsc-diario":
+        from autopilot import seo_data, bing
+        from autopilot.storage import write_json as _wj
+        for key, b in blogs.items():
+            if args.blog and key != args.blog:
+                continue
+            try:
+                g = seo_data.gsc_diario(b)
+                print(f"[{key}] Google dia a dia: {len(g['datas']) if g else 0} dias, {len(g['pag']) if g else 0} linhas de paginas")
+            except Exception as e:  # noqa: BLE001
+                print(f"[{key}] Google: {str(e)[:200]}")
+            if bing.enabled():
+                try:
+                    bing.run(b)
+                    print(f"[{key}] Bing atualizado")
+                except Exception as e:  # noqa: BLE001
+                    print(f"[{key}] Bing: {str(e)[:200]}")
         return
 
     if args.acao in ("indexar-auto", "acoes-auto", "conteudo-auto"):
@@ -880,6 +899,12 @@ def main() -> None:
             prefs = preferencias(blog)
             dias_novos = prefs.get("weekdays", blog.get("weekdays") or list(range(7)))
             dias_melhoria = prefs.get("refresh_weekdays", blog.get("refresh_weekdays") or [])
+            if not args.blog:  # dados do Google dia a dia (gratis) para o relatorio por periodo
+                try:
+                    from autopilot import seo_data
+                    seo_data.gsc_diario(blog)
+                except Exception as e:  # noqa: BLE001
+                    print(f"[{key}] gsc diario: {str(e)[:200]}")
             if not args.blog:  # automacoes nos dias escolhidos no Piloto automatico
                 try:
                     from autopilot import automacao
