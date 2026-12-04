@@ -258,6 +258,14 @@ h2{font-size:clamp(24px,3vw,32px);margin:8px 0 6px}
   <h2>Plataformas de afiliado</h2><p class="lead">Onde o sistema busca produtos, links e vendas. Conectada = a chave de API está nos Secrets do GitHub e respondeu. O sistema nunca usa senha: só chaves de API (somente leitura, que você revoga quando quiser).</p>
   <div class="row"><button class="b" id="plUpd">Conferir plataformas agora</button><span class="mut" id="plData"></span></div>
   <div class="kpis" id="plKpi" style="margin-top:14px"></div>
+  <div class="card" style="margin-top:14px;padding:14px"><h3 style="margin:0 0 6px">Varredura no navegador (Claude no seu Chrome) <span class="tag">desligada</span></h3>
+  <p class="mut" style="margin:0 0 8px">O Claude abre as plataformas onde você já está logado no Chrome, cria links das ofertas novas (Dr.Cash e outras), confere links mortos e manda escrever os artigos. Só roda com o computador ligado e o Chrome aberto. Cada rodada gasta do seu limite semanal do Claude.</p>
+  <div class="mut" style="line-height:1.7"><b>Para ligar, mudar os dias ou o horário:</b> no app do Claude, abra <b>Tarefas agendadas</b> → <b>“Varredura diária das plataformas de afiliado”</b> → edite a programação (ex.: só segunda, ou segunda e quinta, no horário em que o computador costuma estar ligado) e ative. Ali também dá para <b>rodar agora</b> uma vez.<br>
+  <b>Para gastar menos:</b> 1 vez por semana já basta para achar ofertas novas; nas configurações da tarefa, troque o modelo para o <b>Sonnet</b> (mais barato que o Opus e suficiente para esse trabalho).</div>
+  <div class="row" style="margin-top:8px;gap:6px"><span class="mut">Monte a programação e copie o pedido para o Claude, se preferir que ele ajuste:</span>
+  <select id="vrDias" style="width:auto"><option value="1">1x por semana (segunda)</option><option value="1,4">2x por semana (segunda e quinta)</option><option value="1,3,5">3x por semana (seg, qua, sex)</option><option value="*">todo dia</option></select>
+  <select id="vrHora" style="width:auto"></select><button class="b s" id="vrCp">Copiar pedido</button></div></div>
+
   <div data-abas="plat"></div>
   <div data-aba="Cadastradas"><div class="grid" id="plOn"></div></div>
   <div data-aba="Para cadastrar"><p class="mut">Plataformas que combinam com os seus sites e ainda não estão ligadas. Cada uma traz mais produtos, mais palavras e mais artigos.</p><div class="grid" id="plSug"></div></div>
@@ -846,6 +854,8 @@ $("tmBlog")?.addEventListener("change",renderTemas);
 $("tmSug")?.addEventListener("click",()=>{const k=$("tmBlog").value;if(k)acao("temas",k,"","Pedido na fila: em alguns minutos as sugestões aparecem aqui.")});
 document.addEventListener("click",e=>{const b=e.target.closest("[data-tm]");if(!b)return;const k=$("tmBlog").value;
   acao("temas-decidir",k,b.dataset.tm+"|"+b.dataset.cat,b.dataset.tm==="ativo"?"Tema ativado: o sistema pesquisa as buscas e põe as pautas na fila.":"Tema recusado.");b.closest("tr").style.opacity=.4});
+(()=>{const s=$("vrHora");if(!s)return;for(let i=8;i<=22;i++)s.insertAdjacentHTML("beforeend",`<option value="${i}" ${i===15?"selected":""}>${i}h</option>`);
+ $("vrCp").addEventListener("click",async()=>{const d=$("vrDias").selectedOptions[0].textContent,t=`Ative a tarefa agendada "Varredura diária das plataformas de afiliado" para rodar ${d}, às ${$("vrHora").value}h (horário de Brasília).`;try{await navigator.clipboard.writeText(t);toast("Pedido copiado: cole na conversa com o Claude.")}catch(e){toast(t)}})})();
 function dcBase(n){return n.toLowerCase().replace(/\(.*?\)|low price|full price ?\+?|free|caps(ules)?|gel|cream|jar|spray/g,"").replace(/[^a-z0-9]+/g," ").trim()}
 function dcClassifica(L,k){const ja=new Set(prods(k).map(p=>String(p.id))),bl=D.dcBloq||new Set(),melhor={};
   L.forEach(o=>{const b=dcBase(o.nome),v=+o.valor_por_pedido||0,pg=parseFloat(String(o.pagamento).replace(/[^0-9.]/g,""))||0;o._pg=pg;o._v=v;if(bl.has(o.id)||o.evitar)return;const r=ja.has("dc-"+o.id)?1e9:v,m=melhor[b];if(!m||r>m._r||(r===m._r&&pg>m._pg)){o._r=r;melhor[b]=o}});

@@ -62,6 +62,17 @@ Anote: titulos, H2 que todos cobrem, termos e expressoes que se repetem, entidad
 (substancias, orgaos, estudos, instituicoes), tamanho aproximado dos textos e o que falta neles.
 Responda com um resumo detalhado em texto (vou estruturar depois)."""
     notes = ""
+    from datetime import datetime as _dt
+    from .storage import read_json as _rj, write_json as _wj
+    import hashlib, re as _re
+    _ch = _re.sub(r"[^a-z0-9]+", "-", keyword.lower()).strip("-")[:60] or "x"
+    _arq = blog.data_dir / "pesquisas" / f"serp-{_ch}-{hashlib.md5(_ch.encode()).hexdigest()[:6]}.json"
+    _c = _rj(_arq, {})
+    try:
+        if _c.get("briefing") and (_dt.now() - _dt.fromisoformat(_c["data"])).days < 120:
+            return _c["briefing"]
+    except Exception:  # noqa: BLE001
+        pass
     try:
         llm.checar_orcamento()
         resp = llm.client().messages.create(
@@ -76,6 +87,8 @@ Responda com um resumo detalhado em texto (vou estruturar depois)."""
         f"Monte o briefing de SEO para \"{keyword}\" ({blog.language_code}-{blog.country}) a partir destas notas "
         f"da SERP. Termos SEMPRE no idioma do blog.\n\n{notes}", BRIEF_SCHEMA, model=blog.model, max_tokens=8000)
     structured["source"] = "claude"
+    if "busca indisponivel" not in notes:
+        _wj(_arq, {"data": _dt.now().isoformat(timespec="seconds"), "keyword": keyword, "briefing": structured})
     return structured
 
 

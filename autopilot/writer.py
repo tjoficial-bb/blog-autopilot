@@ -86,6 +86,18 @@ Traga em notas curtas (em portugues), cada uma com a URL da fonte:
 {fontes}
 4. Duvidas reais das pessoas sobre o tema.
 Prefira fontes do proprio pais ({blog.country}). Nao invente nada."""
+    # economia: a mesma pesquisa serve por 120 dias (melhorias e artigos parecidos nao pagam a busca de novo)
+    import hashlib
+    from datetime import datetime as _dt
+    from .storage import read_json as _rj, write_json as _wj
+    _ch = re.sub(r"[^a-z0-9]+", "-", str(item.get("keyword", "")).lower()).strip("-")[:60] or "x"
+    _arq = blog.data_dir / "pesquisas" / f"{_ch}-{hashlib.md5(_ch.encode()).hexdigest()[:6]}.json"
+    _c = _rj(_arq, {})
+    try:
+        if _c.get("notas") and (_dt.now() - _dt.fromisoformat(_c["data"])).days < 120:
+            return _c["notas"]
+    except Exception:  # noqa: BLE001
+        pass
     try:
         llm.checar_orcamento()
         resp = llm.client().messages.create(
@@ -96,7 +108,10 @@ Prefira fontes do proprio pais ({blog.country}). Nao invente nada."""
             messages=[{"role": "user", "content": prompt}],
         )
         llm.record(resp, blog.model, "pesquisa")
-        return "\n".join(b.text for b in resp.content if getattr(b, "type", "") == "text")
+        notas = "\n".join(b.text for b in resp.content if getattr(b, "type", "") == "text")
+        if len(notas) > 300:
+            _wj(_arq, {"data": _dt.now().isoformat(timespec="seconds"), "keyword": item.get("keyword"), "notas": notas})
+        return notas
     except Exception as e:  # noqa: BLE001 - busca e opcional
         print(f"  (pesquisa web indisponivel: {e})")
         return ""
