@@ -267,8 +267,11 @@ def main() -> None:
                 for chave in ("faq", "sources"):
                     novo = novo.replace(">" + _T[chave]["en"], ">" + _T[chave].get(lang, _T[chave]["en"]))
                 novo = novo.replace(_T["updated"]["en"] + " ", _T["updated"].get(lang, "") + " ")
+                from autopilot.design import LBL as _LBL
+                novo = novo.replace("📑 Contents<", "📑 " + _LBL["toc"].get(lang, "Contents") + "<")
+                novo = novo.replace(" · Photo: ", " · " + _T["photo"].get(lang, "Photo") + ": ")
             novo = _re.sub(r"Precisa resolver ([^<?]+?) agora\?", r"Precisa de \1 agora?", novo)
-            novo = _re.sub(r'<a\s[^>]*href="[^"]*/(?:hello-world|ola-mundo)/?"[^>]*>(.*?)</a>', r"\1", novo, flags=_re.S)
+            novo = _re.sub(r'<a\s[^>]*href=["\'][^"\']*(?:hello-world|ola-mundo|[?&]p=1)["\'/][^>]*>(.*?)</a>', r"\1", novo, flags=_re.S)
             if novo.count(">" + _T["faq"].get(lang, "FAQ")) > 1:
                 novo = tira_faq_repetido(novo)
             if novo != raw:
