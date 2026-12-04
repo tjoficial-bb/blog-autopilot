@@ -27,7 +27,7 @@ WIKI = {"US": "en", "GB": "en", "DE": "de", "FR": "fr", "ES": "es", "MX": "es", 
 UA = {"User-Agent": "blog-autopilot/1.0 (pesquisa de dominios)"}
 GRANDES = re.compile(r"(wikipedia|wikimedia|wikidata|google|youtube|facebook|twitter|x\.com|instagram|amazon|archive\.org|"
                      r"doi\.org|jstor|ncbi|nih\.gov|bbc|nytimes|cnn|reddit|pinterest|linkedin|github|apple|microsoft|\.gov|\.edu)", re.I)
-SPAM = re.compile(r"casino|poker|\bbet|betting|viagra|cialis|pharma|\bloans?\b|payday|porn|xxx|\bsex|escort|replica|crypto|"
+SPAM = re.compile(r"casino|poker|\bbet(s|ting)?\b|viagra|cialis|pharma|\bloans?\b|payday|porn|xxx|\bsex|escort|replica|crypto|"
                   r"bitcoin|\bslots?\b|essay|dating|\bhack|\bapk\b|torrent|seo service|backlink|\bcbd\b|vape", re.I)
 SUFIXOS2 = {"co.uk", "org.uk", "com.au", "com.mx", "com.br", "co.nz"}
 
