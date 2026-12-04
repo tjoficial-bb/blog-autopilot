@@ -124,7 +124,7 @@ h2{font-size:clamp(24px,3vw,32px);margin:8px 0 6px}
 <main>
 <section id="s-inicio">
 <div class="vazio" id="areaVazia" style="display:none"></div>
-  <div id="alerts"></div><div id="pedidos"></div>
+  <div id="alerts"></div><div id="novidades"></div><div id="pedidos"></div>
   <h2>Sugestões para hoje</h2><p class="lead">O painel olha a fila, os produtos, as notas e os créditos e sugere o próximo passo. Um clique dispara o trabalho.</p>
   <div class="sug" id="sug"></div>
   <h2 style="margin-top:28px">Rascunhos esperando sua aprovação</h2><p class="lead">Veja a prévia (precisa estar logado no WordPress) e aprove. Artigo novo é publicado; versão melhorada substitui o post antigo no mesmo endereço.</p>
@@ -585,7 +585,7 @@ async function loadAll(){
     for(const[k,v]of Object.entries(extra))if(!TODOS[k]){TODOS[k]={nome:String(v.url||k).replace(/^https?:\/\//,"").replace(/\/$/,""),pais:"Brasil",aluguel:true};novo=true}
     if(novo)for(const id of["wBlog","qBlog","pBlog","mBlog","nBlog","gBlog","fBlog","jBlog","lvBlog","gSel","rBlog"]){const el=$(id);if(!el)continue;const v=el.value;el.innerHTML=(id==="rBlog"?'<option value="">Todos os blogs</option>':"")+opts();if(v)el.value=v}
     const ks=Object.keys(TODOS);
-    const files=["queue","history","produtos","wp_setup","buscas_por_produto","rascunhos","seo","status","feito","preferencias","analises","bing","concorrencia","links","backlinks","backlinks_status","leads","relatorio_valor","conexao","ga4","acoes","indexacao_auto","pendencias","gsc_diario","velocidade","temas","nichos"];
+    const files=["queue","history","produtos","wp_setup","buscas_por_produto","rascunhos","seo","status","feito","preferencias","analises","bing","concorrencia","links","backlinks","backlinks_status","leads","relatorio_valor","conexao","ga4","acoes","indexacao_auto","pendencias","gsc_diario","velocidade","temas","nichos","novidades"];
     const res=await Promise.all(ks.flatMap(k=>files.map(f=>readJSON(`data/${k}/${f}.json`))));
     ks.forEach((k,i)=>{const o={};files.forEach((f,j)=>o[f]=res[i*files.length+j]);D.blogs[k]=o});
     await loadCfg();D.custos=await readJSON("data/custos.json")||{};D.plataformas=await readJSON("data/plataformas.json");D.drcash=await readJSON("data/ofertas/drcash.json");D.dcBloq=new Set(((await readJSON("data/ofertas/drcash_bloqueadas.json"))||{}).bloqueadas||[]);D.orc=await readJSON("data/orcamento.json")||{diario:5,mensal:50};D.min=await readJSON("data/minutos.json");D.alerta=await readJSON("data/alerta.json");D.neuron=await readJSON("data/neuron_usage.json")||{};D.consumo=await readJSON("data/consumo.json");D.gscEmail=(await readJSON("data/gsc_email.json")||{}).email;D.saldos=await readJSON("data/saldos.json")||{};
@@ -896,6 +896,8 @@ async function renderDx(){const p=$("adPais")?.value;if(!p||!$("dxBox"))return;c
 $("dxGo")?.addEventListener("click",()=>{const p=$("adPais").value,n=$("dxNicho").value.trim();if(!n){toast("Digite o nicho.");return}
   pedido("dominios-"+p,[{acao:"dominios-expirados",keyword:p+"|"+n}],"Procurando domínios. Em 10 a 20 minutos clique em Atualizar dados.")});
 $("adPais")?.addEventListener("change",renderDx);
+function renderNovidades(){const el=$("novidades");if(!el)return;const L=Object.keys(BLOGS).map(k=>({k,n:D.blogs[k]?.novidades})).filter(x=>x.n&&(x.n.historico||[]).length);
+  el.innerHTML=L.length?`<div class="card" style="padding:14px;margin-bottom:14px"><h3 style="margin:0 0 6px">Novidades no Google e no Bing</h3>${L.map(({k,n})=>{const h=n.historico.slice(0,3);return `<div style="margin:6px 0"><b>${esc(BLOGS[k].nome||k)}</b>${h.map(x=>`<div class="mut">${esc(quando(x.data))}</div><ul style="margin:2px 0 6px;padding-left:20px">${x.itens.map(i=>`<li>${esc(i)}</li>`).join("")}</ul>`).join("")}</div>`}).join("")}</div>`:""}
 function dcBase(n){return n.toLowerCase().replace(/\(.*?\)|low price|full price ?\+?|free|caps(ules)?|gel|cream|jar|spray/g,"").replace(/[^a-z0-9]+/g," ").trim()}
 function dcClassifica(L,k){const ja=new Set(prods(k).map(p=>String(p.id))),bl=D.dcBloq||new Set(),melhor={};
   L.forEach(o=>{const b=dcBase(o.nome),v=+o.valor_por_pedido||0,pg=parseFloat(String(o.pagamento).replace(/[^0-9.]/g,""))||0;o._pg=pg;o._v=v;if(bl.has(o.id)||o.evitar)return;const r=ja.has("dc-"+o.id)?1e9:v,m=melhor[b];if(!m||r>m._r||(r===m._r&&pg>m._pg)){o._r=r;melhor[b]=o}});
@@ -1333,7 +1335,7 @@ $("alCon").addEventListener("click",run(async()=>{let u=$("alUrl").value.trim();
   await putFile("data/sites_extra.json",JSON.stringify(ex,null,2),"Site de aluguel conectado pelo painel: "+u);D.extra=ex;alAddSite(k,u);if(D.blogs[k])delete D.blogs[k].conexao;renderAlStatus();await new Promise(r=>setTimeout(r,1500));
   await acao("aluguel-conectar","",k,"Conectando o site. Em 1 a 2 minutos veja o resultado em Atividade; depois clique em Atualizar dados.")},()=>({key:"alc:"+$("alUrl").value,label:"Conectar site: "+$("alUrl").value})));
 RAPIDAS.push("aluguel-ranking","aluguel-estrategia","aluguel-conectar","aluguel-relatorio");
-function renderAll(){if(!Object.keys(BLOGS).length){renderConsumo();renderRuns();return}for(const f of [renderAlStatus,loadAluguel,renderAluguel,renderConsumo,renderBl,renderConc,renderSaude,renderArtigos,renderRelatorio,renderBing,renderFila,renderFeito,renderAgenda,renderAjustes,renderGoogle,renderDrafts,renderBlogs,renderCustos,renderSug,renderProdSel,renderQueue,renderProds,renderHist,renderRuns,renderIdeias,renderAuto,renderPlataformas,renderDrcash,renderTemas]){try{f()}catch(e){console.warn(f.name,e)}}}
+function renderAll(){if(!Object.keys(BLOGS).length){renderConsumo();renderRuns();return}for(const f of [renderAlStatus,loadAluguel,renderAluguel,renderConsumo,renderBl,renderConc,renderSaude,renderArtigos,renderRelatorio,renderBing,renderFila,renderFeito,renderAgenda,renderAjustes,renderGoogle,renderDrafts,renderBlogs,renderCustos,renderSug,renderProdSel,renderQueue,renderProds,renderHist,renderRuns,renderIdeias,renderAuto,renderPlataformas,renderDrcash,renderTemas,renderNovidades]){try{f()}catch(e){console.warn(f.name,e)}}}
 const SEL_IDS=["tmBlog","wBlog","qBlog","pBlog","mBlog","nBlog","gBlog","fBlog","jBlog","lvBlog","gSel","rBlog"];
 function aplicarArea(a,rerender=true){AREA=AREAS[a]?a:"info";if(AREA==="ativo")setTimeout(()=>{renderAdsense().catch(()=>{});renderDx().catch(()=>{})},0);try{localStorage.setItem("bap_area",AREA)}catch(e){}
   BLOGS={};for(const k of Object.keys(TODOS))if(areaDe(k)===AREA&&!(k==="brasmed_fr"&&AREA!=="info"))BLOGS[k]=TODOS[k];
