@@ -1,0 +1,132 @@
+{
+  "atualizado": "2026-12-04T17:36:30",
+  "itens": [
+    {
+      "nome": "ANTHROPIC_API_KEY",
+      "grupo": "Essencial",
+      "para": "escrever e melhorar os artigos (Claude)",
+      "onde": "console.anthropic.com › API Keys",
+      "configurado": true,
+      "teste": null
+    },
+    {
+      "nome": "GSC_SERVICE_ACCOUNT_JSON",
+      "grupo": "Essencial",
+      "para": "Search Console, Google Analytics e indexação",
+      "onde": "Google Cloud › conta de serviço › chave JSON",
+      "configurado": true,
+      "teste": null
+    },
+    {
+      "nome": "DATAFORSEO_LOGIN",
+      "grupo": "Pesquisa",
+      "para": "volume de busca, concorrentes, posições",
+      "onde": "app.dataforseo.com › API Access",
+      "configurado": true,
+      "teste": null
+    },
+    {
+      "nome": "DATAFORSEO_PASSWORD",
+      "grupo": "Pesquisa",
+      "para": "par do login do DataForSEO",
+      "onde": "app.dataforseo.com › API Access",
+      "configurado": true,
+      "teste": null
+    },
+    {
+      "nome": "NEURONWRITER_API_KEY",
+      "grupo": "Pesquisa",
+      "para": "nota de SEO dos artigos",
+      "onde": "NeuronWriter › Profile › API",
+      "configurado": true,
+      "teste": null
+    },
+    {
+      "nome": "BING_API_KEY",
+      "grupo": "Pesquisa",
+      "para": "dados do Bing e envio de URLs",
+      "onde": "Bing Webmaster › Settings › API Access",
+      "configurado": true,
+      "teste": null
+    },
+    {
+      "nome": "PAGESPEED_API_KEY",
+      "grupo": "Pesquisa",
+      "para": "velocidade dos sites no celular (sem limite baixo)",
+      "onde": "Google Cloud › APIs › PageSpeed Insights API › Credenciais",
+      "configurado": false,
+      "teste": null
+    },
+    {
+      "nome": "PEXELS_API_KEY",
+      "grupo": "Imagens",
+      "para": "fotos dos artigos",
+      "onde": "pexels.com/api",
+      "configurado": false,
+      "teste": null
+    },
+    {
+      "nome": "PIXABAY_API_KEY",
+      "grupo": "Imagens",
+      "para": "fotos dos artigos (reserva)",
+      "onde": "pixabay.com/api/docs",
+      "configurado": true,
+      "teste": null
+    },
+    {
+      "nome": "DIGISTORE24_API_KEY",
+      "grupo": "Afiliados",
+      "para": "conta e links do Digistore24",
+      "onde": "Digistore24 › Configurações › Acesso à conta › Chaves de API",
+      "configurado": true,
+      "teste": null
+    },
+    {
+      "nome": "CLICKBANK_API_KEY",
+      "grupo": "Afiliados",
+      "para": "vendas e cliques por produto do ClickBank",
+      "onde": "ClickBank › Settings › API Management",
+      "configurado": false,
+      "teste": null
+    },
+    {
+      "nome": "AWIN_API_TOKEN",
+      "grupo": "Afiliados",
+      "para": "programas aprovados, produtos e links da Awin",
+      "onde": "Awin › menu do usuário (canto superior direito) › API Credentials",
+      "configurado": false,
+      "teste": null
+    },
+    {
+      "nome": "AWIN_PUBLISHER_ID",
+      "grupo": "Afiliados",
+      "para": "número da sua conta de publisher na Awin",
+      "onde": "Awin › número que aparece ao lado do nome da conta (e no endereço da página)",
+      "configurado": false,
+      "teste": null
+    },
+    {
+      "nome": "ANTHROPIC_ADMIN_KEY",
+      "grupo": "Opcional",
+      "para": "relatório oficial de gasto do Claude",
+      "onde": "console.anthropic.com › Admin keys",
+      "configurado": false,
+      "teste": null
+    },
+    {
+      "nome": "COPYSCAPE_USER",
+      "grupo": "Opcional",
+      "para": "checagem de plágio",
+      "onde": "copyscape.com › Premium API",
+      "configurado": false,
+      "teste": null
+    }
+  ],
+  "nomes_parecidos": [],
+  "senhas_wordpress": [
+    "BRASMED_DE",
+    "BRASMED_MX",
+    "MYWEBSITEOFFICIAL_US",
+    "WP_PASS_DESENTUPEBH"
+  ]
+}
