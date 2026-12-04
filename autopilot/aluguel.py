@@ -176,3 +176,64 @@ def pautas_do_site(estrat: dict) -> list[dict]:
                          "why": f"{tipo} do site de aluguel", "volume": v.get("volume"), "cpc": v.get("cpc"), "layout": "servico" if tipo != "artigo" else None,
                          "added_at": datetime.now().isoformat(timespec="seconds"), "origem": "aluguel"})
     return fila
+
+
+def verificar_dominio(d: str) -> dict:
+    """Historico de um dominio antes de comprar: registro atual, se ja existiu (Wayback), paginas no Google,
+    posicoes antigas (DataForSEO Labs) e sinais de problema."""
+    d = d.lower().strip().replace("https://", "").replace("http://", "").strip("/")
+    out: dict = {"dominio": d, "verificado": datetime.now().isoformat(timespec="seconds")}
+    try:  # registro atual (Registro.br)
+        r = requests.get(f"https://rdap.registro.br/domain/{d}", timeout=20, headers={"Accept": "application/rdap+json"})
+        if r.status_code == 404:
+            out["registro"] = "livre (nao registrado hoje)"
+        elif r.ok:
+            j = r.json()
+            out["registro"] = "registrado"
+            out["eventos"] = {e.get("eventAction"): e.get("eventDate") for e in j.get("events") or []}
+            out["status"] = j.get("status")
+        else:
+            out["registro"] = f"consulta respondeu {r.status_code}"
+    except requests.RequestException as e:
+        out["registro"] = f"erro: {e}"
+    try:  # ja existiu um site nesse endereco? (Internet Archive)
+        r = requests.get("https://web.archive.org/cdx/search/cdx", timeout=40,
+                         params={"url": d, "matchType": "domain", "output": "json", "fl": "timestamp,original,statuscode", "limit": 2000, "collapse": "urlkey"})
+        rows = r.json()[1:] if r.ok and r.text.strip().startswith("[") else []
+        out["arquivo_capturas"] = len(rows)
+        if rows:
+            ts = sorted(x[0] for x in rows)
+            out["arquivo_primeira"], out["arquivo_ultima"] = ts[0][:8], ts[-1][:8]
+            out["arquivo_exemplos"] = [x[1] for x in rows[:15]]
+    except Exception as e:  # noqa: BLE001
+        out["arquivo_erro"] = str(e)[:120]
+    if dataforseo.enabled():
+        try:  # paginas no indice do Google
+            rows = dataforseo._post("serp/google/organic/live/regular", [{"keyword": f"site:{d}", "location_code": 2076, "language_code": "pt", "depth": 10}])
+            its = [i for i in (rows[0].get("items") or []) if i.get("type") == "organic"] if rows else []
+            out["google_indexadas"] = (rows[0].get("se_results_count") if rows else 0) if its else 0
+            out["google_exemplos"] = [i.get("url") for i in its[:5]]
+        except Exception as e:  # noqa: BLE001
+            out["google_erro"] = str(e)[:120]
+        try:  # ja ranqueou para alguma coisa? (historico de posicoes)
+            rows = dataforseo._post("dataforseo_labs/google/historical_rank_overview/live", [{"target": d, "location_code": 2076, "language_code": "pt"}])
+            its = (rows[0].get("items") or []) if rows else []
+            hist = []
+            for it in its:
+                org = (it.get("metrics") or {}).get("organic") or {}
+                if org.get("count"):
+                    hist.append({"mes": f"{it.get('year')}-{int(it.get('month') or 0):02d}", "palavras": org.get("count"), "trafego": round(org.get("etv") or 0)})
+            out["historico_posicoes"] = hist
+        except Exception as e:  # noqa: BLE001
+            out["historico_erro"] = str(e)[:120]
+    sinais = []
+    if out.get("arquivo_capturas"):
+        sinais.append(f"ja existiu site neste endereco ({out.get('arquivo_primeira')} a {out.get('arquivo_ultima')}): olhe as paginas antigas no web.archive.org")
+    ex = " ".join(out.get("arquivo_exemplos") or []).lower()
+    if any(w in ex for w in ("casino", "cassino", "bet", "viagra", "porn", "loan", "replica", "pharma")):
+        sinais.append("o historico tem paginas de spam (casino/remedios/adulto): evite este dominio")
+    if out.get("registro", "").startswith("livre") and not out.get("arquivo_capturas") and not out.get("historico_posicoes"):
+        sinais.append("dominio novo: sem historico, sem autoridade e sem penalidade")
+    out["conclusao"] = sinais
+    write_json(DATA_DIR / "aluguel" / "dominios" / f"{slug(d)}.json", out)
+    return out
