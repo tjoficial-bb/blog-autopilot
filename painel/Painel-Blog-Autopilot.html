@@ -404,6 +404,7 @@ h2{font-size:clamp(24px,3vw,32px);margin:8px 0 6px}
 {
 const TODOS={brasmed:{nome:"brasmed.de",pais:"Alemanha"},brasmed_fr:{nome:"brasmed.fr",pais:"França"},brasmed_mx:{nome:"brasmed.com.mx",pais:"México"},mywebsite_en:{nome:"mywebsiteofficial.com",pais:"EUA"}};
 let BLOGS={...TODOS};
+const LOTE={};
 const AREAS={info:{nome:"Infoprodutos",art:["review","bridge"],pag:["bridge"],home:["portal"],pref:"layout_digital"},marketplace:{nome:"Marketplaces",art:["loja","revista","ranking","comparador"],pag:[],home:["vitrine"],pref:"layout_fisico"},aluguel:{nome:"Aluguel de sites",art:["servico","orcamento"],pag:["servico","orcamento"],home:["landing"],pref:"layout_local"}};
 const areaDe=k=>{const t=D.blogs?.[k]?.preferencias?.tipo_site;return (t==="aluguel"||(!t&&TODOS[k]?.aluguel))?"aluguel":t==="marketplace"?"marketplace":"info"};
 let AREA=(()=>{try{return localStorage.getItem("bap_area")||"info"}catch(e){return "info"}})();
@@ -757,7 +758,6 @@ agrupar($("s-backlinks"),"h2","Resumo",{fixosIni:3,nomes:{"Sites para contatar":
 for(const id of["s-ajustes","s-google","s-saude","s-backlinks","s-auto","s-alcontatos"])abas($(id));
 
 // ---- escrever em massa: caixinhas nas tabelas + uma barra com "Escrever selecionados" ----
-const LOTE={};
 const loteBar=(id,label="Escrever selecionados")=>`<div class="row lote" data-lotebar="${id}" style="background:#eef2ff;border:1px solid #c7d2fe;border-radius:12px;padding:8px 12px;margin:10px 0"><label style="font-weight:600;display:flex;gap:8px;align-items:center;margin:0"><input type="checkbox" data-loteall="${id}" style="width:20px;min-height:20px"> Selecionar todos</label><span class="mut" data-lotecount="${id}">nenhum selecionado</span><label style="font-weight:400;display:flex;gap:8px;align-items:center;margin:0"><input type="checkbox" data-lotepub="${id}" style="width:20px;min-height:20px" checked> Publicar direto</label><button class="b s" type="button" data-lotego="${id}">${label}</button></div>`;
 const loteChk=(id,v)=>`<input type="checkbox" data-lote="${id}" value="${v}" style="width:20px;min-height:20px" aria-label="Selecionar">`;
 const loteSel=id=>[...document.querySelectorAll(`[data-lote="${id}"]:checked`)].map(x=>x.value);
