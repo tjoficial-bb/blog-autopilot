@@ -221,9 +221,17 @@ def cmd_pedidos(blogs, arquivo: str | None = None) -> None:
     sys.exit(1 if failed else 0)
 
 
+def read_json_safe(p):
+    try:
+        import json as _j
+        return _j.loads(open(p, encoding="utf-8").read())
+    except Exception:  # noqa: BLE001
+        return {}
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description="Blog Autopilot")
-    ap.add_argument("acao", choices=["check", "analisar", "pautas", "escrever", "diario", "pedidos", "atualizar", "nicho", "ofertas", "catalogo", "produto-pautas", "arrumar-wp", "rascunhos", "aprovar", "seo", "indexar", "capas", "config-site", "bing", "duplicados", "confianca", "links-internos", "minutos-registrar", "minutos-ok", "idioma", "concorrencia", "links", "trocar-link", "volumes", "expandir", "backlinks", "consumo", "lead-config", "aluguel-ranking", "aluguel-estrategia", "aluguel-conectar", "aluguel-relatorio", "dominio", "aluguel-landing", "corrigir-textos", "refazer-layout", "remover-trechos", "ga4", "plugin", "home"])
+    ap.add_argument("acao", choices=["check", "analisar", "pautas", "escrever", "diario", "pedidos", "atualizar", "nicho", "ofertas", "catalogo", "produto-pautas", "arrumar-wp", "rascunhos", "aprovar", "seo", "indexar", "capas", "config-site", "bing", "duplicados", "confianca", "links-internos", "minutos-registrar", "minutos-ok", "idioma", "concorrencia", "links", "trocar-link", "volumes", "expandir", "backlinks", "consumo", "lead-config", "aluguel-ranking", "aluguel-estrategia", "aluguel-conectar", "aluguel-relatorio", "dominio", "aluguel-landing", "corrigir-textos", "refazer-layout", "remover-trechos", "ga4", "plugin", "home", "indexar-auto", "acoes-auto", "conteudo-auto"])
     ap.add_argument("blog", nargs="?")
     ap.add_argument("--kw", help="palavra-chave especifica (pula a fila)")
     ap.add_argument("--n", type=int, default=30, help="quantas pautas gerar")
@@ -264,6 +272,19 @@ def main() -> None:
         alvo, _, resto = (args.kw or "").partition("||")
         tr = [t for t in resto.split(";;") if t.strip()]
         print(f"[{args.blog}] REMOVER:", *vitrine.remover_trechos(blogs[args.blog], alvo.strip() or "todos", tr), sep="\n  - ")
+        return
+
+    if args.acao in ("indexar-auto", "acoes-auto", "conteudo-auto"):
+        from autopilot import automacao
+        for key, b in blogs.items():
+            if (args.blog and key != args.blog) or "TODO" in str(b.get("wp_user")) or not os.getenv(b.get("wp_password_env") or "", ""):
+                continue
+            if args.acao == "indexar-auto":
+                print(f"[{key}] INDEXACAO:", *automacao.indexar_pendentes(b, forcar_links=bool(args.blog)), sep="\n  - ")
+            elif args.acao == "acoes-auto":
+                print(f"[{key}] ACOES:", *automacao.aplicar_acoes(b), sep="\n  - ")
+            else:
+                print(f"[{key}] CONTEUDO:", *automacao.encher_fila(b), sep="\n  - ")
         return
 
     if args.acao == "home":
@@ -837,7 +858,18 @@ def main() -> None:
             prefs = preferencias(blog)
             dias_novos = prefs.get("weekdays", blog.get("weekdays") or list(range(7)))
             dias_melhoria = prefs.get("refresh_weekdays", blog.get("refresh_weekdays") or [])
-            if not args.blog and today in dias_melhoria:
+            if not args.blog:  # automacoes do dia: indexacao dos posts fora do Google e 1 melhoria pela lista de acoes
+                from autopilot import automacao
+                try:
+                    if prefs.get("indexacao_auto") is not False:
+                        print(f"[{key}] INDEXACAO:", *automacao.indexar_pendentes(blog), sep="\n  - ")
+                except Exception:  # noqa: BLE001
+                    print(f"[{key}] erro na indexacao automatica:\n{traceback.format_exc()}")
+                try:
+                    print(f"[{key}] ACOES:", *automacao.aplicar_acoes(blog), sep="\n  - ")
+                except Exception:  # noqa: BLE001
+                    print(f"[{key}] erro nas acoes automaticas:\n{traceback.format_exc()}")
+            if not args.blog and today in dias_melhoria and datetime.now().strftime("%Y-%m-%d") not in (read_json_safe(blog.data_dir / "acoes.json").get("feitas") or {}).values():
                 try:
                     from autopilot.refresh import refresh_one
                     rep = refresh_one(blog)

@@ -25,7 +25,7 @@ def run(blog: Blog, max_links: int = 5) -> list[str]:
         return ["Nenhum post indexado pelo Google ainda (rode 'Atualizar dados do Google')"]
     lista = [{"i": i, "t": html.unescape(p["title"]["rendered"])} for i, p in enumerate(posts)]
     res = llm.structured(
-        "Posts de um blog de saude:\n" + "\n".join(f"{x['i']}. {x['t']}" for x in lista) +
+        "Posts de um site:\n" + "\n".join(f"{x['i']}. {x['t']}" for x in lista) +
         "\n\nPara cada post de ORIGEM abaixo, escolha ate " + str(max_links) + " outros posts da lista sobre temas "
         "relacionados (que um leitor desse post gostaria de ler). Nunca o proprio post.\nORIGENS: " +
         ", ".join(str(posts.index(o)) for o in origens), SCHEMA, max_tokens=2000, tag="links-internos")
@@ -45,7 +45,7 @@ def run(blog: Blog, max_links: int = 5) -> list[str]:
                  "".join(f'<li><a href="{d["link"]}">{html.escape(html.unescape(d["title"]["rendered"]))}</a></li>' for d in dest) +
                  "</ul></div>")
         # antes do FAQ/fontes se houver, senao no fim
-        m = re.search(r'<(?:h2|div)[^>]*>(?:\s*)(?:Häufige Fragen|FAQ|Quellen|Preguntas frecuentes|Sources)', raw)
+        m = re.search(r'<(?:h2|div)[^>]*>(?:\s*)(?:Häufige Fragen|FAQ|Quellen|Preguntas frecuentes|Sources|Perguntas frequentes|Fontes|Fuentes)', raw)
         novo = raw[:m.start()] + bloco + raw[m.start():] if m else raw + bloco
         wp.update_post(o["id"], {"content": novo})
         feitos.append(f"{html.unescape(o['title']['rendered'])}: {len(dest)} links para posts relacionados")
