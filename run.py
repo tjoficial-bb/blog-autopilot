@@ -314,13 +314,37 @@ def main() -> None:
         b = blogs.get(kw)
         if not b:
             sys.exit(f"Site {kw} nao encontrado em data/sites_extra.json")
+        from datetime import datetime as _dt
+
+        def _status(ok: bool, etapa: str, msg: str, **extra) -> None:  # o painel mostra isto no passo 3
+            _wj(b.data_dir / "conexao.json", {"ok": ok, "etapa": etapa, "mensagem": msg, "quando": _dt.now().isoformat(timespec="seconds"), **extra})
+            print(f"[{kw}] {etapa}: {msg}")
+        senha_nome = b.get("wp_password_env") or ""
+        if not (os.getenv(senha_nome) or ""):
+            import json as _js
+            try:
+                nomes = sorted(k for k in (_js.loads(os.getenv("ALL_SECRETS") or "{}") or {}) if k.startswith("WP_"))
+            except Exception:  # noqa: BLE001
+                nomes = []
+            parecidos = [n for n in nomes if kw.upper().replace("_", "") in n.replace("_", "")]
+            _status(False, "senha", f"Nao encontrei o secret {senha_nome} no GitHub." +
+                    (f" Achei {', '.join(parecidos)}: o nome precisa ser exatamente {senha_nome}." if parecidos else
+                     " Crie em Settings > Secrets and variables > Actions > New repository secret, com a senha de aplicativo do WordPress."),
+                    secrets_wp=nomes)
+            return
         try:
             wp = WordPress(b)
             me = wp.session.get(f"{b.url}/wp-json/wp/v2/users/me", timeout=60)
-            if not me.ok:
-                sys.exit(f"[{kw}] O WordPress recusou o acesso ({me.status_code}). Confira o usuario e o secret {b.get('wp_password_env')} no GitHub.")
-        except RuntimeError as e:
-            sys.exit(f"[{kw}] {e}")
+        except Exception as e:  # noqa: BLE001
+            _status(False, "site", f"Nao consegui abrir {b.url}: {str(e)[:200]}. O dominio ja aponta para a hospedagem e o WordPress esta instalado?")
+            return
+        if me.status_code in (401, 403):
+            _status(False, "login", f"O WordPress recusou o usuario/senha ({me.status_code}). Confira o usuario '{b.get('wp_user')}' e se o secret "
+                    f"{senha_nome} tem a SENHA DE APLICATIVO (Usuarios > Perfil > Senhas de aplicativo), nao a senha normal.")
+            return
+        if not me.ok:
+            _status(False, "site", f"O site respondeu {me.status_code} em /wp-json. Confira se o WordPress esta instalado e com links permanentes ativos.")
+            return
         print(f"[{kw}] acesso ao WordPress OK")
         est = _rj(aluguel.DATA_DIR / "aluguel" / str(b.get("estrategia") or ""), {}) if b.get("estrategia") else {}
         cats = []
@@ -366,6 +390,12 @@ def main() -> None:
             print(f"[{kw}] pagina principal (landing): {lp['url']}")
         except Exception as e:  # noqa: BLE001
             print(f"[{kw}] pagina principal: nao criada agora ({e}); use o botao no painel depois")
+        if ping.ok:
+            _status(True, "conectado", "Site conectado: categorias criadas, fila pronta, pagina principal criada e publicacao diaria ligada.",
+                    plugin=ping.json().get("version"))
+        else:
+            _status(True, "plugin", "Acesso ao WordPress OK e fila pronta, mas o plugin Blog Autopilot Helper nao esta instalado/ativo. "
+                    "Envie o .zip (botao 'Baixar o plugin') em Plugins > Adicionar plugin > Enviar plugin, ative e clique em Conectar de novo.")
         from autopilot.storage import registrar as _reg
         _reg(b.data_dir, "site conectado", f"Site de aluguel {b.url} ligado ao sistema", b.url,
              [f"{len(cats)} categorias", f"nicho: {lead.get('servico')} em {lead.get('cidade')}"])

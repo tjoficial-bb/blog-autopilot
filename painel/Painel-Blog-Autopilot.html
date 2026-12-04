@@ -320,7 +320,8 @@ h2{font-size:clamp(24px,3vw,32px);margin:8px 0 6px}
    <div class="row" style="margin:8px 0"><button class="b g s" id="alZip">Baixar o plugin (.zip)</button></div>
    <div class="row"><div style="flex:1;min-width:220px"><label for="alUrl">Endereço do site</label><input id="alUrl" placeholder="https://desentupidorabh.com.br"></div><div style="flex:1;min-width:220px"><label for="alUser">Usuário do WordPress</label><input id="alUser" placeholder="e-mail ou usuário"></div></div>
    <p class="mut" id="alSecret" style="margin:8px 0"></p>
-   <div class="row"><button class="b" id="alCon">Conectar site</button></div></div>
+   <div class="row"><button class="b" id="alCon">Conectar site</button></div>
+   <div id="alStatus" style="margin-top:12px"></div></div>
   <div class="card" style="margin-top:14px"><h3>Página principal (landing page)</h3><p class="mut">Quem busca "desentupidora BH" cai numa página de vendas, não num blog: chamada forte, WhatsApp, telefone e formulário logo no topo, serviços, bairros e dúvidas. Os artigos continuam no site para trazer tráfego, cada um com o contato no topo e no fim e a barra fixa no celular. Não redirecionamos artigo para a home: o Google trata isso como redirecionamento enganoso e os artigos perdem a posição.</p>
    <div class="row"><button class="b s" id="lpCriar">Criar / atualizar a página principal</button><button class="b g s" id="lpVer">Ver o modelo</button></div></div>
   <h3 style="margin:22px 0 6px">4. Contato do inquilino e relatório</h3><p class="lead">Para sites feitos para alugar a uma empresa local (ex.: vidraçaria em Belo Horizonte). Os botões de WhatsApp e telefone e o formulário de orçamento de todos os artigos usam o contato daqui: trocou o inquilino, troca em todos os posts na hora. O sistema conta os contatos de cada mês, que é o que você mostra para cobrar o aluguel.</p>
@@ -485,7 +486,7 @@ async function loadAll(){
     for(const[k,v]of Object.entries(extra))if(!BLOGS[k]){BLOGS[k]={nome:String(v.url||k).replace(/^https?:\/\//,"").replace(/\/$/,""),pais:"Brasil",aluguel:true};novo=true}
     if(novo)for(const id of["wBlog","qBlog","pBlog","mBlog","nBlog","gBlog","fBlog","jBlog","lvBlog","gSel","rBlog"]){const el=$(id);if(!el)continue;const v=el.value;el.innerHTML=(id==="rBlog"?'<option value="">Todos os blogs</option>':"")+opts();if(v)el.value=v}
     const ks=Object.keys(BLOGS);
-    const files=["queue","history","produtos","wp_setup","buscas_por_produto","rascunhos","seo","status","feito","preferencias","analises","bing","concorrencia","links","backlinks","backlinks_status","leads","relatorio_valor"];
+    const files=["queue","history","produtos","wp_setup","buscas_por_produto","rascunhos","seo","status","feito","preferencias","analises","bing","concorrencia","links","backlinks","backlinks_status","leads","relatorio_valor","conexao"];
     const res=await Promise.all(ks.flatMap(k=>files.map(f=>readJSON(`data/${k}/${f}.json`))));
     ks.forEach((k,i)=>{const o={};files.forEach((f,j)=>o[f]=res[i*files.length+j]);D.blogs[k]=o});
     await loadCfg();D.custos=await readJSON("data/custos.json")||{};D.orc=await readJSON("data/orcamento.json")||{diario:5,mensal:50};D.min=await readJSON("data/minutos.json");D.alerta=await readJSON("data/alerta.json");D.neuron=await readJSON("data/neuron_usage.json")||{};D.consumo=await readJSON("data/consumo.json");D.gscEmail=(await readJSON("data/gsc_email.json")||{}).email;D.saldos=await readJSON("data/saldos.json")||{};
@@ -968,6 +969,18 @@ function renderAlEst(){const E=AL.est;if(!E){$("alEstBody").innerHTML='<p class=
    <details style="margin-top:8px"><summary>Buscas reais na cidade (${(E.ideias||[]).length})</summary><div class="scroll"><table class="stack"><thead><tr><th>Busca</th><th class="n">Buscas/mês</th><th class="n">CPC</th></tr></thead><tbody>${(E.ideias||[]).slice(0,80).map(i=>`<tr><td>${esc(i.keyword)}</td><td class="n">${num(i.volume)}</td><td class="n">US$ ${Number(i.cpc||0).toFixed(2)}</td></tr>`).join("")}</tbody></table></div></details>
    <p class="mut" style="margin-top:6px">Bairros: ${esc((E.bairros||[]).join(", "))}</p>`;
   const livre=(E.dominios||[]).find(d=>d.livre);if(livre&&!$("alUrl").value)$("alUrl").placeholder="https://"+livre.dominio;alSecretTxt()}
+function alAddSite(k,u){if(!BLOGS[k]){BLOGS[k]={nome:u.replace(/^https?:\/\//,"").replace(/\/$/,""),pais:"Brasil",aluguel:true};
+  for(const id of["wBlog","qBlog","pBlog","mBlog","nBlog","gBlog","fBlog","jBlog","lvBlog","gSel"]){const el=$(id);if(!el)continue;const v=el.value;el.innerHTML=opts();if(v)el.value=v}
+  const r=$("rBlog");if(r){const v=r.value;r.innerHTML='<option value="">Todos os blogs</option>'+opts();r.value=v}}
+  D.blogs[k]=D.blogs[k]||{};$("lvBlog").value=k;renderAluguel()}
+function renderAlStatus(){const ks=Object.keys(D.extra||{});if(!ks.length){$("alStatus").innerHTML="";return}
+  $("alStatus").innerHTML=ks.map(k=>{const c=D.blogs[k]?.conexao,u=(D.extra[k]||{}).url||k;
+    const cls=!c?"":c.ok&&c.etapa==="conectado"?"ok":c.ok?"warn":"bad";const txt=!c?"Conexão pedida. O resultado aparece aqui em 1 a 2 minutos (clique em Atualizar dados).":c.mensagem;
+    return `<div class="card" style="margin:8px 0;border-left:4px solid var(--${cls||"line"})"><div class="row" style="justify-content:space-between"><b>${esc(u)}</b><span class="tag ${cls}">${!c?"aguardando":c.ok&&c.etapa==="conectado"?"conectado":c.ok?"falta o plugin":"não conectou"}</span></div>
+     <p style="margin:6px 0">${esc(txt)}</p>${c?.secrets_wp?.length?`<p class="mut">Secrets de WordPress que existem hoje: ${esc(c.secrets_wp.join(", "))}</p>`:""}${c?`<p class="mut">Verificado em ${quando(c.quando)}</p>`:""}
+     <div class="row">${!(c&&c.ok&&c.etapa==="conectado")?`<button class="b s" data-alre="${esc(k)}" data-key="${esc("alre:"+k+":"+(c?.quando||""))}">Conectar de novo</button>`:""}<button class="b g s" data-alsel="${esc(k)}">Configurar contato deste site</button></div></div>`}).join("");markSent()}
+$("alStatus").addEventListener("click",e=>{const r=e.target.closest("[data-alre]");if(r)return run(()=>acao("aluguel-conectar","",r.dataset.alre,"Tentando conectar de novo. Em 1 a 2 minutos clique em Atualizar dados."))({currentTarget:r});
+  const s2=e.target.closest("[data-alsel]");if(s2){$("lvBlog").value=s2.dataset.alsel;renderAluguel();$("lvBlog").scrollIntoView({behavior:"smooth",block:"center"})}});
 function alKey(){const u=($("alUrl").value||$("alUrl").placeholder).replace(/^https?:\/\//,"").replace(/^www\./,"").split("/")[0];return alSlug(u.split(".")[0]).replace(/-/g,"_").slice(0,30)}
 function alSecretTxt(){const k=alKey();$("alSecret").innerHTML=k?`Nome do secret no GitHub: <code>WP_PASS_${esc(k.toUpperCase())}</code> · <a href="https://github.com/${esc(repo())}/settings/secrets/actions/new" target="_blank" rel="noopener">abrir a página de secrets</a>`:""}
 $("alUrl").addEventListener("input",alSecretTxt);$("alCid").addEventListener("change",loadAluguel);$("alEst").addEventListener("change",loadAluguel);
@@ -983,10 +996,10 @@ $("alCon").addEventListener("click",run(async()=>{let u=$("alUrl").value.trim();
     use_neuronwriter:false,research:true,gsc_property:"sc-domain:"+u.replace(/^https?:\/\//,"").replace(/^www\./,""),word_count_min:1200,word_count_max:2200,weekdays:[0,1,2,3,4,5,6],refresh_weekdays:[],
     author_name:"Equipe "+(E.nome_marca||u.replace(/^https?:\/\//,"")),author_persona:`Equipe especializada em ${E.nicho||"serviços"} em ${(E.cidade||"").split(",")[0]}, que explica de forma simples como resolver cada problema e quando chamar um profissional.`,
     tone:"você, português do Brasil, direto, prático e confiável",affiliate_disclosure:"",medical_disclaimer:"",products:[]};
-  await putFile("data/sites_extra.json",JSON.stringify(ex,null,2),"Site de aluguel conectado pelo painel: "+u);await new Promise(r=>setTimeout(r,1500));
+  await putFile("data/sites_extra.json",JSON.stringify(ex,null,2),"Site de aluguel conectado pelo painel: "+u);D.extra=ex;alAddSite(k,u);if(D.blogs[k])delete D.blogs[k].conexao;renderAlStatus();await new Promise(r=>setTimeout(r,1500));
   await acao("aluguel-conectar","",k,"Conectando o site. Em 1 a 2 minutos veja o resultado em Atividade; depois clique em Atualizar dados.")},()=>({key:"alc:"+$("alUrl").value,label:"Conectar site: "+$("alUrl").value})));
 RAPIDAS.push("aluguel-ranking","aluguel-estrategia","aluguel-conectar","aluguel-relatorio");
-function renderAll(){loadAluguel();renderAluguel();renderConsumo();renderBl();renderConc();renderSaude();renderArtigos();renderRelatorio();renderBing();renderFila();renderFeito();renderAgenda();renderAjustes();renderGoogle();renderDrafts();renderBlogs();renderCustos();renderSug();renderProdSel();renderQueue();renderProds();renderHist();renderRuns();renderIdeias()}
+function renderAll(){renderAlStatus();loadAluguel();renderAluguel();renderConsumo();renderBl();renderConc();renderSaude();renderArtigos();renderRelatorio();renderBing();renderFila();renderFeito();renderAgenda();renderAjustes();renderGoogle();renderDrafts();renderBlogs();renderCustos();renderSug();renderProdSel();renderQueue();renderProds();renderHist();renderRuns();renderIdeias()}
 function renderBlogs(){
   const maxQ=Math.max(1,...Object.keys(BLOGS).map(k=>queue(k).length));
   $("blogs").innerHTML=Object.entries(BLOGS).map(([k,b])=>{const q=queue(k).length,h=hist(k).length,p=prods(k).length,ws=D.blogs[k]?.wp_setup;
