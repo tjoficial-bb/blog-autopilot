@@ -223,7 +223,7 @@ def cmd_pedidos(blogs, arquivo: str | None = None) -> None:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description="Blog Autopilot")
-    ap.add_argument("acao", choices=["check", "analisar", "pautas", "escrever", "diario", "pedidos", "atualizar", "nicho", "ofertas", "catalogo", "produto-pautas", "arrumar-wp", "rascunhos", "aprovar", "seo", "indexar", "capas", "config-site", "bing", "duplicados", "confianca", "links-internos", "minutos-registrar", "minutos-ok", "idioma", "concorrencia", "links", "trocar-link", "volumes", "expandir", "backlinks", "consumo", "lead-config"])
+    ap.add_argument("acao", choices=["check", "analisar", "pautas", "escrever", "diario", "pedidos", "atualizar", "nicho", "ofertas", "catalogo", "produto-pautas", "arrumar-wp", "rascunhos", "aprovar", "seo", "indexar", "capas", "config-site", "bing", "duplicados", "confianca", "links-internos", "minutos-registrar", "minutos-ok", "idioma", "concorrencia", "links", "trocar-link", "volumes", "expandir", "backlinks", "consumo", "lead-config", "aluguel-ranking", "aluguel-estrategia", "aluguel-conectar"])
     ap.add_argument("blog", nargs="?")
     ap.add_argument("--kw", help="palavra-chave especifica (pula a fila)")
     ap.add_argument("--n", type=int, default=30, help="quantas pautas gerar")
@@ -244,6 +244,71 @@ def main() -> None:
         print(f"Digistore24: {len(offers)} ofertas salvas em data/ofertas/digistore24.json")
         for o in offers[:15]:
             print(f"  {o['product_id']}  {o['name']}  lang={o['language']}  comissao={o['commission']}")
+        return
+
+    if args.acao in ("aluguel-ranking", "aluguel-estrategia", "aluguel-conectar"):
+        from autopilot import aluguel
+        kw = args.kw or ""
+        if args.acao == "aluguel-ranking":  # "Belo Horizonte, MG|desentupidora;chaveiro"
+            cidade, _, nichos = kw.partition("|")
+            r = aluguel.ranking(cidade, nichos.split(";"))
+            for n in r["nichos"]:
+                print(f"NICHO {n['nicho']} | {n['buscas']} buscas | cpc ate {n['cpc_max']} | valor {n['valor_cliques_usd']} | dif {n['dificuldade']}")
+            return
+        if args.acao == "aluguel-estrategia":  # "desentupidora|Belo Horizonte, MG"
+            nicho, _, cidade = kw.partition("|")
+            r = aluguel.estrategia(nicho, cidade)
+            print(f"ESTRATEGIA {nicho} em {r['cidade']}: {r['buscas_mes']} buscas/mes na cidade, cliques valem US$ {r['valor_cliques_usd']}/mes")
+            print("  dominios livres:", ", ".join(d["dominio"] for d in r["dominios"] if d["livre"]))
+            print("  servicos:", ", ".join(x["keyword"] for x in r["servicos"]))
+            if r.get("erro_ideias"):
+                print("  aviso ideias:", r["erro_ideias"])
+            return
+        # aluguel-conectar: liga o site novo (cadastrado pelo painel em data/sites_extra.json)
+        from autopilot.storage import read_json as _rj, write_json as _wj
+        from autopilot.wordpress import WordPress
+        b = blogs.get(kw)
+        if not b:
+            sys.exit(f"Site {kw} nao encontrado em data/sites_extra.json")
+        try:
+            wp = WordPress(b)
+            me = wp.session.get(f"{b.url}/wp-json/wp/v2/users/me", timeout=60)
+            if not me.ok:
+                sys.exit(f"[{kw}] O WordPress recusou o acesso ({me.status_code}). Confira o usuario e o secret {b.get('wp_password_env')} no GitHub.")
+        except RuntimeError as e:
+            sys.exit(f"[{kw}] {e}")
+        print(f"[{kw}] acesso ao WordPress OK")
+        est = _rj(aluguel.DATA_DIR / "aluguel" / str(b.get("estrategia") or ""), {}) if b.get("estrategia") else {}
+        cats = []
+        for c, desc in (("Serviços", "Serviços oferecidos"), ("Regiões atendidas", "Atendimento por bairro e região"), ("Dicas", "Dicas e respostas para dúvidas comuns")):
+            try:
+                wp.ensure_term("categories", c)
+                cats.append({"name": c, "slug": "", "description": desc})
+            except Exception as e:  # noqa: BLE001
+                print(f"[{kw}] categoria {c}: {e}")
+        _wj(b.data_dir / "wp_setup.json", {"blog": kw, "categorias": cats})
+        pref = _rj(b.data_dir / "preferencias.json", {})
+        pref.update({"tipo_site": "aluguel", "layout_local": pref.get("layout_local", "auto"), "publicar_novos_direto": True,
+                     "aplicar_melhorias_direto": True, "aprovar_auto": True, "weekdays": pref.get("weekdays", [0, 1, 2, 3, 4, 5, 6]),
+                     "refresh_weekdays": [], "posts_por_dia": pref.get("posts_por_dia", 1), "palavras_minimas": 1200})
+        lead = pref.get("lead") or {}
+        lead.setdefault("servico", est.get("nicho") or b.get("niche") or "")
+        lead.setdefault("cidade", (est.get("cidade") or "").split(",")[0])
+        lead.setdefault("empresa", est.get("nome_marca") or "")
+        pref["lead"] = lead
+        _wj(b.data_dir / "preferencias.json", pref)
+        if est and not _rj(b.data_dir / "queue.json", []):
+            fila = aluguel.pautas_do_site(est)
+            _wj(b.data_dir / "queue.json", fila)
+            print(f"[{kw}] {len(fila)} pautas na fila (servicos, regioes e artigos)")
+        ping = wp.session.get(f"{b.url}/wp-json/autopilot/v1/ping", timeout=30)
+        print(f"[{kw}] plugin Blog Autopilot Helper:", ping.json().get("version") if ping.ok else "NAO INSTALADO - envie o .zip em Plugins > Adicionar plugin")
+        if ping.ok and lead.get("whatsapp"):
+            r = wp.session.post(f"{b.url}/wp-json/autopilot/v1/lead-config", json=lead, timeout=60)
+            print(f"[{kw}] contato aplicado:", r.ok)
+        from autopilot.storage import registrar as _reg
+        _reg(b.data_dir, "site conectado", f"Site de aluguel {b.url} ligado ao sistema", b.url,
+             [f"{len(cats)} categorias", f"nicho: {lead.get('servico')} em {lead.get('cidade')}"])
         return
 
     if args.acao == "lead-config":

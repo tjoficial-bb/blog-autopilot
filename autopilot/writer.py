@@ -10,7 +10,7 @@ from .cta import CTA_COPY_SCHEMA
 from .design import COMPONENT_GUIDE
 
 LANG_NAMES = {"de": "alemão (Alemanha)", "fr": "francês (França)", "en": "inglês",
-              "es": "espanhol (México)"}
+              "es": "espanhol (México)", "pt": "português (Brasil)"}
 
 ARTICLE_SCHEMA = {
     "type": "object",
@@ -69,15 +69,21 @@ def research(blog: Blog, item: dict[str, Any], product: Product | None) -> str:
     """Pesquisa na web com a ferramenta de busca do Claude. Devolve notas com fontes."""
     if not blog.get("research", True):
         return ""
+    if blog.get("tipo") == "local":
+        fontes = """1. Fatos e numeros confiaveis do setor (normas tecnicas, Procon/defesa do consumidor, associacoes do setor, fabricantes).
+2. Faixas de preco e o que muda o preco (sem inventar valores exatos).
+3. Cuidados de seguranca e quando chamar um profissional."""
+    else:
+        fontes = """1. Fatos e numeros confiaveis (orgaos de saude, estudos, associacoes medicas, orgaos de consumidor).
+2. O que a ciencia diz e NAO diz (limites das evidencias).
+3. Riscos, contraindicacoes e interacoes relevantes."""
     prompt = f"""Pesquise para um artigo de blog sobre "{item['keyword']}"
 (publico: {blog.country}, idioma {blog.language_code}).
 Angulo: {item.get('angle')}
 Produto relacionado: {product.name if product else 'nenhum'}
 
 Traga em notas curtas (em portugues), cada uma com a URL da fonte:
-1. Fatos e numeros confiaveis (orgaos de saude, estudos, associacoes medicas, orgaos de consumidor).
-2. O que a ciencia diz e NAO diz (limites das evidencias).
-3. Riscos, contraindicacoes e interacoes relevantes.
+{fontes}
 4. Duvidas reais das pessoas sobre o tema.
 Prefira fontes do proprio pais ({blog.country}). Nao invente nada."""
     try:

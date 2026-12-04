@@ -75,7 +75,7 @@ class Blog:
     @property
     def wp_password(self) -> str:
         env = self.raw.get("wp_password_env", "")
-        value = os.getenv(env, "").strip()
+        value = os.getenv(env, "").strip() or _segredo(env)
         if not value:
             raise RuntimeError(f"Defina {env} no arquivo .env (senha de aplicativo do WordPress)")
         # aceita "brasmed.de: abcd efgh ..." -> pega so a senha (6 blocos de 4 caracteres)
@@ -95,7 +95,13 @@ def load_blogs(path: Path | None = None) -> dict[str, Blog]:
     cfg = yaml.safe_load(path.read_text(encoding="utf-8"))
     defaults = cfg.get("defaults", {})
     blogs = {}
-    for key, raw in (cfg.get("blogs") or {}).items():
+    extra = DATA_DIR / "sites_extra.json"  # sites criados pelo painel (ex.: sites de aluguel)
+    todos = dict(cfg.get("blogs") or {})
+    if extra.exists():
+        import json
+        for k, v in (json.loads(extra.read_text(encoding="utf-8")) or {}).items():
+            todos.setdefault(k, v)
+    for key, raw in todos.items():
         merged = {**defaults, **raw}
         merged["url"] = merged["url"].rstrip("/")
         blogs[key] = Blog(key=key, raw=merged)
@@ -106,8 +112,17 @@ def load_compliance() -> dict[str, list[str]]:
     return yaml.safe_load((CONFIG_DIR / "compliance.yaml").read_text(encoding="utf-8"))
 
 
+def _segredo(nome: str) -> str:
+    """Secret do GitHub pelo nome, mesmo os criados depois (sites novos do painel), sem mexer no workflow."""
+    import json
+    try:
+        return str((json.loads(os.getenv("ALL_SECRETS") or "{}") or {}).get(nome) or "").strip()
+    except Exception:  # noqa: BLE001
+        return ""
+
+
 def env(name: str, required: bool = True) -> str:
-    value = os.getenv(name, "")
+    value = os.getenv(name, "") or _segredo(name)
     if required and not value:
         raise RuntimeError(f"Defina {name} no arquivo .env")
     return value

@@ -1,0 +1,178 @@
+"""Aluguel de sites (rank & rent): escolher o nicho, montar a estrategia e preparar o site novo.
+
+1. ranking(cidade, nichos): buscas, CPC e dificuldade de cada nicho na cidade -> valor dos cliques por mes.
+2. estrategia(nicho, cidade): todas as buscas reais do nicho NA CIDADE (DataForSEO com a localizacao da cidade),
+   bairros/regioes, estrutura do site (paginas de servico, de regiao e artigos), dominios .com.br livres
+   (consulta oficial do Registro.br) e o valor estimado para negociar o aluguel.
+
+Saida: data/aluguel/nichos-<cidade>.json e data/aluguel/<nicho>-<cidade>.json (o painel le os dois).
+"""
+from __future__ import annotations
+
+import re
+import unicodedata
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime
+
+import requests
+
+from . import dataforseo, llm
+from .config import DATA_DIR
+from .storage import read_json, write_json
+
+UF = {"AC": "Acre", "AL": "Alagoas", "AP": "Amapa", "AM": "Amazonas", "BA": "Bahia", "CE": "Ceara", "DF": "Federal District",
+      "ES": "Espirito Santo", "GO": "Goias", "MA": "Maranhao", "MT": "Mato Grosso", "MS": "Mato Grosso do Sul",
+      "MG": "Minas Gerais", "PA": "Para", "PB": "Paraiba", "PR": "Parana", "PE": "Pernambuco", "PI": "Piaui",
+      "RJ": "Rio de Janeiro", "RN": "Rio Grande do Norte", "RS": "Rio Grande do Sul", "RO": "Rondonia", "RR": "Roraima",
+      "SC": "Santa Catarina", "SP": "Sao Paulo", "SE": "Sergipe", "TO": "Tocantins"}
+SIGLA_CIDADE = {"belo horizonte": "bh", "sao paulo": "sp", "rio de janeiro": "rj", "porto alegre": "poa", "brasilia": "df",
+                "salvador": "ssa", "curitiba": "cwb", "fortaleza": "fortaleza", "recife": "recife", "goiania": "goiania"}
+
+
+def slug(t: str) -> str:
+    t = unicodedata.normalize("NFKD", t.lower())
+    t = "".join(c for c in t if not unicodedata.combining(c))
+    return re.sub(r"[^a-z0-9]+", "-", t).strip("-")
+
+
+def _cidade(cidade: str) -> tuple[str, str, str | None]:
+    """'Belo Horizonte, MG' -> ('Belo Horizonte', 'MG', 'bh')"""
+    nome, _, uf = cidade.partition(",")
+    nome, uf = nome.strip(), uf.strip().upper()[:2]
+    return nome, uf, SIGLA_CIDADE.get(slug(nome).replace("-", " "))
+
+
+def _local(nome: str, uf: str) -> dict:
+    """Localizacao da cidade no Google Ads (buscas feitas por quem esta na cidade). Sem UF valida: Brasil inteiro."""
+    if uf in UF:
+        sem_acento = unicodedata.normalize("NFKD", nome)
+        sem_acento = "".join(c for c in sem_acento if not unicodedata.combining(c))
+        return {"location_name": f"{sem_acento},State of {UF[uf]},Brazil", "language_code": "pt"}
+    return {"location_code": 2076, "language_code": "pt"}
+
+
+def _volumes(kws: list[str], loc: dict) -> dict[str, dict]:
+    rows = dataforseo._post("keywords_data/google_ads/search_volume/live", [{"keywords": kws[:1000], **loc}])
+    return {r["keyword"]: {"volume": r.get("search_volume") or 0, "cpc": r.get("cpc") or 0, "concorrencia_ads": r.get("competition")}
+            for r in rows if r.get("keyword")}
+
+
+def ranking(cidade: str, nichos: list[str]) -> dict:
+    nome, uf, sigla = _cidade(cidade)
+    kws = {}
+    for n in nichos:
+        n = n.strip().lower()
+        if not n:
+            continue
+        kws[n] = [f"{n} {nome.lower()}"] + ([f"{n} {sigla}"] if sigla else [])
+    todos = [dataforseo._limpa_kw(k) for v in kws.values() for k in v]
+    vol = _volumes(todos, {"location_code": 2076, "language_code": "pt"})  # "X belo horizonte" no Brasil todo
+    try:
+        kd = dataforseo.difficulty(todos, "BR", "pt")
+    except Exception:  # noqa: BLE001
+        kd = {}
+    out = []
+    for n, ks in kws.items():
+        linhas = [{"keyword": k, **vol.get(dataforseo._limpa_kw(k), {"volume": 0, "cpc": 0}), "kd": kd.get(dataforseo._limpa_kw(k))} for k in ks]
+        buscas = sum(x["volume"] for x in linhas)
+        valor = round(sum(x["volume"] * (x["cpc"] or 0) for x in linhas))
+        difs = [x["kd"] for x in linhas if x["kd"] is not None]
+        out.append({"nicho": n, "buscas": buscas, "cpc_max": max((x["cpc"] or 0) for x in linhas), "valor_cliques_usd": valor,
+                    "dificuldade": max(difs) if difs else None, "palavras": linhas})
+    out.sort(key=lambda x: -x["valor_cliques_usd"])
+    res = {"cidade": f"{nome}, {uf}" if uf else nome, "atualizado": datetime.now().isoformat(timespec="seconds"), "nichos": out}
+    write_json(DATA_DIR / "aluguel" / f"nichos-{slug(nome)}.json", res)
+    return res
+
+
+# ---------------- estrategia ----------------
+PLANO = {"type": "object", "properties": {
+    "bairros": {"type": "array", "items": {"type": "string"}},
+    "servicos": {"type": "array", "items": {"type": "object", "properties": {"titulo": {"type": "string"}, "keyword": {"type": "string"},
+                                                                         "descricao": {"type": "string"}}, "required": ["titulo", "keyword", "descricao"]}},
+    "regioes": {"type": "array", "items": {"type": "object", "properties": {"titulo": {"type": "string"}, "keyword": {"type": "string"}},
+                                           "required": ["titulo", "keyword"]}},
+    "artigos": {"type": "array", "items": {"type": "object", "properties": {"titulo": {"type": "string"}, "keyword": {"type": "string"},
+                                                                         "intencao": {"type": "string"}}, "required": ["titulo", "keyword", "intencao"]}},
+    "dominios": {"type": "array", "items": {"type": "string"}},
+    "nome_marca": {"type": "string"},
+    "argumento_venda": {"type": "string"},
+    "perfil_inquilino": {"type": "string"}},
+    "required": ["bairros", "servicos", "regioes", "artigos", "dominios", "nome_marca", "argumento_venda", "perfil_inquilino"]}
+
+
+def dominio_livre(d: str) -> bool | None:
+    """Consulta oficial do Registro.br (RDAP): 404 = livre, 200 = ja registrado."""
+    try:
+        r = requests.get(f"https://rdap.registro.br/domain/{d}", timeout=20, headers={"Accept": "application/rdap+json"})
+        if r.status_code == 404:
+            return True
+        if r.status_code == 200:
+            return False
+    except requests.RequestException:
+        pass
+    return None
+
+
+def estrategia(nicho: str, cidade: str) -> dict:
+    nome, uf, sigla = _cidade(cidade)
+    loc = _local(nome, uf)
+    n = nicho.strip().lower()
+    sementes = [n, f"{n} 24 horas", f"{n} preço", f"{n} perto de mim", f"{n} {nome.lower()}"] + ([f"{n} {sigla}"] if sigla else [])
+    ideias = []
+    try:  # buscas feitas por pessoas NA cidade
+        rows = dataforseo._post("keywords_data/google_ads/keywords_for_keywords/live", [{"keywords": [dataforseo._limpa_kw(s) for s in sementes], **loc,
+                                                                                         "sort_by": "search_volume"}])
+        ideias = [{"keyword": r["keyword"], "volume": r.get("search_volume") or 0, "cpc": r.get("cpc") or 0}
+                  for r in rows if r.get("keyword") and (r.get("search_volume") or 0) >= 10]
+    except Exception as e:  # noqa: BLE001
+        ideias = []
+        erro_ideias = str(e)[:200]
+    else:
+        erro_ideias = None
+    ideias.sort(key=lambda x: -x["volume"])
+    ideias = ideias[:150]
+    valor = round(sum(i["volume"] * i["cpc"] for i in ideias))
+    buscas = sum(i["volume"] for i in ideias)
+    plano = llm.structured(
+        f"Vou criar um site de geracao de contatos (rank & rent) para o nicho '{nicho}' em {nome} {uf} e depois alugar para uma empresa local.\n"
+        f"Buscas reais feitas na cidade (DataForSEO, volume/mes e CPC em US$): {ideias[:80]}\n\n"
+        "Monte em portugues do Brasil:\n"
+        "- bairros: 20 bairros ou regioes REAIS dessa cidade, os mais populosos/relevantes.\n"
+        "- servicos: 5 a 8 paginas de servico (titulo + palavra-chave das buscas acima + 1 frase).\n"
+        "- regioes: 6 a 10 paginas por regiao/bairro (ex.: '<nicho> no <bairro>'), so regioes que fazem sentido.\n"
+        "- artigos: 15 artigos de blog que tragam trafego e levem ao contato (duvidas, precos, como resolver, quando chamar profissional).\n"
+        "- dominios: 15 dominios .com.br curtos, faceis de falar, com o servico e a cidade (sem marca de terceiros, sem acento).\n"
+        "- nome_marca: nome neutro para o site enquanto nao alugar.\n"
+        "- argumento_venda: 2 frases para oferecer o site a uma empresa do nicho.\n"
+        "- perfil_inquilino: que tipo de empresa procurar e onde achar (ex.: Google Maps, quem anuncia no Google).",
+        PLANO, max_tokens=6000, tag="aluguel-estrategia")
+    doms = [d.lower().strip() for d in plano.get("dominios") or [] if re.fullmatch(r"[a-z0-9-]+\.com\.br", d.lower().strip())]
+    with ThreadPoolExecutor(8) as ex:
+        livres = dict(zip(doms, ex.map(dominio_livre, doms)))
+    res = {"nicho": nicho, "cidade": f"{nome}, {uf}" if uf else nome, "atualizado": datetime.now().isoformat(timespec="seconds"),
+           "buscas_mes": buscas, "valor_cliques_usd": valor, "ideias": ideias, "erro_ideias": erro_ideias,
+           "dominios": [{"dominio": d, "livre": livres.get(d)} for d in doms], **{k: v for k, v in plano.items() if k != "dominios"}}
+    write_json(DATA_DIR / "aluguel" / f"{slug(nicho)}-{slug(nome)}.json", res)
+    idx = read_json(DATA_DIR / "aluguel" / "estrategias.json", [])
+    idx = [x for x in idx if x.get("arquivo") != f"{slug(nicho)}-{slug(nome)}.json"]
+    idx.insert(0, {"arquivo": f"{slug(nicho)}-{slug(nome)}.json", "nicho": nicho, "cidade": res["cidade"], "buscas_mes": buscas,
+                   "valor_cliques_usd": valor, "atualizado": res["atualizado"]})
+    write_json(DATA_DIR / "aluguel" / "estrategias.json", idx)
+    return res
+
+
+def pautas_do_site(estrat: dict) -> list[dict]:
+    """Transforma a estrategia na fila do site novo: servicos primeiro, depois regioes, depois artigos."""
+    vol = {i["keyword"].lower(): i for i in estrat.get("ideias") or []}
+    fila = []
+    for tipo, lista, cat in (("servico", estrat.get("servicos") or [], "Serviços"), ("regiao", estrat.get("regioes") or [], "Regiões atendidas"),
+                             ("artigo", estrat.get("artigos") or [], "Dicas")):
+        for x in lista:
+            v = vol.get(str(x["keyword"]).lower(), {})
+            fila.append({"keyword": x["keyword"], "secondary": [], "intent": "transactional" if tipo != "artigo" else x.get("intencao", "informational"),
+                         "article_type": {"servico": "pagina de servico", "regiao": "pagina de regiao", "artigo": "guia"}[tipo],
+                         "angle": x.get("descricao") or x["titulo"], "product_id": None, "category": cat, "priority": 1 if tipo == "servico" else 2,
+                         "why": f"{tipo} do site de aluguel", "volume": v.get("volume"), "cpc": v.get("cpc"), "layout": "servico" if tipo != "artigo" else None,
+                         "added_at": datetime.now().isoformat(timespec="seconds"), "origem": "aluguel"})
+    return fila

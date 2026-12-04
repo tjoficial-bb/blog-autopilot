@@ -303,7 +303,25 @@ h2{font-size:clamp(24px,3vw,32px);margin:8px 0 6px}
   <div class="card" style="margin-top:14px"><h3>Serviços gratuitos ligados</h3><div id="cnGratis"></div></div>
 </section>
 <section id="s-aluguel">
-  <h2>Aluguel de sites</h2><p class="lead">Para sites feitos para alugar a uma empresa local (ex.: vidraçaria em Belo Horizonte). Os botões de WhatsApp e telefone e o formulário de orçamento de todos os artigos usam o contato daqui: trocou o inquilino, troca em todos os posts na hora. O sistema conta os contatos de cada mês, que é o que você mostra para cobrar o aluguel.</p>
+  <h2>Aluguel de sites</h2>
+  <div class="row" style="gap:6px;margin:4px 0 16px"><span class="tag">1. Escolher o nicho</span><span class="tag">2. Montar a estratégia</span><span class="tag">3. Criar e conectar o site</span><span class="tag">4. Contato do inquilino e relatório</span></div>
+  <div class="card"><h3>1. Escolher o nicho</h3><p class="mut">Buscas por mês, quanto as empresas pagam por clique no Google Ads (em dólar) e dificuldade de SEO. "Valor dos cliques" = buscas × CPC: é o quanto custaria comprar esse tráfego, o melhor argumento para cobrar o aluguel.</p>
+   <div class="row"><input id="alCid" placeholder="Cidade, UF (ex.: Belo Horizonte, MG)" style="max-width:280px" value="Belo Horizonte, MG"><button class="b s" id="alRank">Pesquisar nichos nesta cidade</button><span class="mut" id="alRankData"></span></div>
+   <textarea id="alNichos" rows="2" style="width:100%;margin-top:8px;font:inherit" placeholder="nichos separados por vírgula">desentupidora, chaveiro, guincho, conserto de geladeira, limpeza de sofá, dedetizadora, eletricista, encanador, vidraçaria, marmoraria, serralheria, gesseiro, energia solar, instalação de ar condicionado, caçamba de entulho, marido de aluguel</textarea>
+   <div class="scroll" style="margin-top:10px"><table class="stack"><thead><tr><th>Nicho</th><th class="n">Buscas/mês</th><th class="n">CPC máx.</th><th class="n">Valor dos cliques/mês</th><th class="n">Dificuldade</th><th></th></tr></thead><tbody id="alRankBody"></tbody></table></div></div>
+  <div class="card" style="margin-top:14px"><h3>2. Estratégia do site</h3><div class="row"><select id="alEst" style="max-width:420px"></select><span class="mut" id="alEstData"></span></div><div id="alEstBody" style="margin-top:10px"></div></div>
+  <div class="card" style="margin-top:14px"><h3>3. Criar e conectar o site</h3>
+   <ol style="padding-left:20px;margin:6px 0">
+    <li>Registre um dos domínios livres da estratégia no <a href="https://registro.br" target="_blank" rel="noopener">registro.br</a>.</li>
+    <li>Na sua hospedagem, aponte o domínio e instale o WordPress.</li>
+    <li>No WordPress: Plugins → Adicionar plugin → Enviar plugin, com o arquivo do botão abaixo. Ative.</li>
+    <li>No WordPress: Usuários → Perfil → <b>Senhas de aplicativo</b>. Crie uma e salve no GitHub em Settings → Secrets → Actions com o nome mostrado abaixo (não cole a senha aqui).</li>
+    <li>Preencha abaixo e clique em Conectar: o sistema cria as categorias, enche a fila com as páginas de serviço, de região e os artigos, e começa a publicar.</li></ol>
+   <div class="row" style="margin:8px 0"><button class="b g s" id="alZip">Baixar o plugin (.zip)</button></div>
+   <div class="row"><div style="flex:1;min-width:220px"><label for="alUrl">Endereço do site</label><input id="alUrl" placeholder="https://desentupidorabh.com.br"></div><div style="flex:1;min-width:220px"><label for="alUser">Usuário do WordPress</label><input id="alUser" placeholder="e-mail ou usuário"></div></div>
+   <p class="mut" id="alSecret" style="margin:8px 0"></p>
+   <div class="row"><button class="b" id="alCon">Conectar site</button></div></div>
+  <h3 style="margin:22px 0 6px">4. Contato do inquilino e relatório</h3><p class="lead">Para sites feitos para alugar a uma empresa local (ex.: vidraçaria em Belo Horizonte). Os botões de WhatsApp e telefone e o formulário de orçamento de todos os artigos usam o contato daqui: trocou o inquilino, troca em todos os posts na hora. O sistema conta os contatos de cada mês, que é o que você mostra para cobrar o aluguel.</p>
   <div class="form"><label for="lvBlog">Site</label><select id="lvBlog"></select>
   <label {CB}><input type="checkbox" id="lvAtivo" style="width:22px;min-height:22px"> <span><b>Mostrar os botões de contato</b> (desligado = botões escondidos; o formulário continua chegando no e-mail)</span></label>
   <label {CB}><input type="checkbox" id="lvFlut" style="width:22px;min-height:22px"> <span><b>Botão flutuante do WhatsApp</b> em todas as páginas</span></label>
@@ -452,6 +470,9 @@ async function loadAll(){
   if(!tok()){show("config");$("tokMsg").textContent="Cole a chave para começar.";return}
   $("sub").textContent="Carregando dados do GitHub...";
   try{
+    const extra=await readJSON("data/sites_extra.json")||{};D.extra=extra;let novo=false;
+    for(const[k,v]of Object.entries(extra))if(!BLOGS[k]){BLOGS[k]={nome:String(v.url||k).replace(/^https?:\/\//,"").replace(/\/$/,""),pais:"Brasil",aluguel:true};novo=true}
+    if(novo)for(const id of["wBlog","qBlog","pBlog","mBlog","nBlog","gBlog","fBlog","jBlog","lvBlog","gSel","rBlog"]){const el=$(id);if(!el)continue;const v=el.value;el.innerHTML=(id==="rBlog"?'<option value="">Todos os blogs</option>':"")+opts();if(v)el.value=v}
     const ks=Object.keys(BLOGS);
     const files=["queue","history","produtos","wp_setup","buscas_por_produto","rascunhos","seo","status","feito","preferencias","analises","bing","concorrencia","links","backlinks","backlinks_status","leads"];
     const res=await Promise.all(ks.flatMap(k=>files.map(f=>readJSON(`data/${k}/${f}.json`))));
@@ -893,7 +914,43 @@ $("lvSave").addEventListener("click",run(async()=>{const k=$("lvBlog").value,p=`
   await new Promise(r=>setTimeout(r,1500));await acao("lead-config",k,"","Salvo. O contato muda em todos os posts em 1 a 2 minutos.")},()=>({key:"lv:"+$("lvBlog").value+":"+Date.now(),label:"Contato do site: "+BLOGS[$("lvBlog").value].nome})));
 $("lvCopy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("lvRel").value);toast("Relatório copiado.")}catch(e){toast("Selecione o texto e copie.")}});
 RAPIDAS.push("lead-config");
-function renderAll(){renderAluguel();renderConsumo();renderBl();renderConc();renderSaude();renderArtigos();renderRelatorio();renderBing();renderFila();renderFeito();renderAgenda();renderAjustes();renderGoogle();renderDrafts();renderBlogs();renderCustos();renderSug();renderProdSel();renderQueue();renderProds();renderHist();renderRuns();renderIdeias()}
+let AL={rank:null,ests:[],est:null};
+const alSlug=t=>t.normalize("NFKD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+async function loadAluguel(){try{const cid=$("alCid").value.split(",")[0].trim();AL.rank=await readJSON(`data/aluguel/nichos-${alSlug(cid)}.json`);AL.ests=await readJSON("data/aluguel/estrategias.json")||[];
+  const sel=$("alEst").value;$("alEst").innerHTML=AL.ests.length?AL.ests.map(e=>`<option value="${esc(e.arquivo)}">${esc(e.nicho)} · ${esc(e.cidade)}</option>`).join(""):'<option value="">Nenhuma estratégia ainda</option>';if(sel)$("alEst").value=sel;
+  const f=$("alEst").value;AL.est=f?await readJSON("data/aluguel/"+f):null;renderAlRank();renderAlEst()}catch(e){}}
+function renderAlRank(){const R=AL.rank;$("alRankData").textContent=R?"Pesquisado em "+quando(R.atualizado):"";
+  $("alRankBody").innerHTML=(R?.nichos||[]).map(n=>`<tr><td><b>${esc(n.nicho)}</b></td><td class="n">${num(n.buscas)}</td><td class="n">US$ ${Number(n.cpc_max||0).toFixed(2)}</td><td class="n"><b>US$ ${num(n.valor_cliques_usd)}</b></td><td class="n"><span class="tag ${n.dificuldade==null?"":n.dificuldade<=15?"ok":n.dificuldade<=35?"warn":"bad"}">${n.dificuldade??"–"}</span></td><td><button class="b g s" data-alest="${esc(n.nicho)}" data-key="${esc("ale:"+n.nicho+":"+R.cidade)}">Montar estratégia</button></td></tr>`).join("")||'<tr><td colspan="6" class="mut">Escolha a cidade e clique em Pesquisar nichos.</td></tr>';markSent()}
+function renderAlEst(){const E=AL.est;if(!E){$("alEstBody").innerHTML='<p class="mut">Clique em "Montar estratégia" em um nicho acima. Leva uns 2 minutos.</p>';$("alEstData").textContent="";alSecretTxt();return}
+  $("alEstData").textContent="Montada em "+quando(E.atualizado);const L=xs=>`<ul style="margin:4px 0;padding-left:18px">${(xs||[]).map(x=>`<li>${typeof x==="string"?esc(x):`<b>${esc(x.titulo)}</b> <span class="mut">· ${esc(x.keyword)}</span>`}</li>`).join("")}</ul>`;
+  $("alEstBody").innerHTML=`<div class="kpis">${kpi(num(E.buscas_mes),"buscas por mês na cidade (todas as variações)")}${kpi("US$ "+num(E.valor_cliques_usd),"valor dos cliques por mês")}${kpi(num((E.servicos||[]).length+(E.regioes||[]).length+(E.artigos||[]).length),"páginas planejadas")}${kpi(num((E.dominios||[]).filter(d=>d.livre).length),"domínios livres")}</div>
+   ${E.erro_ideias?`<p class="mut">Aviso: ${esc(E.erro_ideias)}</p>`:""}
+   <p style="margin-top:10px"><b>Para oferecer à empresa:</b> ${esc(E.argumento_venda)}</p><p><b>Quem procurar:</b> ${esc(E.perfil_inquilino)}</p>
+   <p class="mut">Referência para o aluguel: muita gente começa cobrando uma fração pequena do valor dos cliques (por exemplo 10% a 20%) e sobe conforme os contatos chegam. O relatório de contatos do passo 4 é o que sustenta o preço.</p>
+   <h4 style="margin:12px 0 4px">Domínios .com.br</h4><div class="row" style="gap:6px">${(E.dominios||[]).map(d=>`<span class="tag ${d.livre?"ok":d.livre===false?"bad":""}">${esc(d.dominio)} ${d.livre?"· livre":d.livre===false?"· ocupado":"· não verificado"}</span>`).join("")}</div>
+   <div class="grid" style="margin-top:10px"><div><h4 style="margin:6px 0">Páginas de serviço</h4>${L(E.servicos)}</div><div><h4 style="margin:6px 0">Páginas por região</h4>${L(E.regioes)}</div><div><h4 style="margin:6px 0">Artigos</h4>${L(E.artigos)}</div></div>
+   <details style="margin-top:8px"><summary>Buscas reais na cidade (${(E.ideias||[]).length})</summary><div class="scroll"><table class="stack"><thead><tr><th>Busca</th><th class="n">Buscas/mês</th><th class="n">CPC</th></tr></thead><tbody>${(E.ideias||[]).slice(0,80).map(i=>`<tr><td>${esc(i.keyword)}</td><td class="n">${num(i.volume)}</td><td class="n">US$ ${Number(i.cpc||0).toFixed(2)}</td></tr>`).join("")}</tbody></table></div></details>
+   <p class="mut" style="margin-top:6px">Bairros: ${esc((E.bairros||[]).join(", "))}</p>`;
+  const livre=(E.dominios||[]).find(d=>d.livre);if(livre&&!$("alUrl").value)$("alUrl").placeholder="https://"+livre.dominio;alSecretTxt()}
+function alKey(){const u=($("alUrl").value||$("alUrl").placeholder).replace(/^https?:\/\//,"").replace(/^www\./,"").split("/")[0];return alSlug(u.split(".")[0]).replace(/-/g,"_").slice(0,30)}
+function alSecretTxt(){const k=alKey();$("alSecret").innerHTML=k?`Nome do secret no GitHub: <code>WP_PASS_${esc(k.toUpperCase())}</code> · <a href="https://github.com/${esc(repo())}/settings/secrets/actions/new" target="_blank" rel="noopener">abrir a página de secrets</a>`:""}
+$("alUrl").addEventListener("input",alSecretTxt);$("alCid").addEventListener("change",loadAluguel);$("alEst").addEventListener("change",loadAluguel);
+$("alRank").addEventListener("click",run(()=>{const c=$("alCid").value.trim(),n=$("alNichos").value.split(/[,;\n]/).map(x=>x.trim()).filter(Boolean);if(!/,\s*[A-Za-z]{2}$/.test(c)){toast("Escreva a cidade com a UF, ex.: Belo Horizonte, MG");return false}
+  return acao("aluguel-ranking","",c+"|"+n.join(";"),"Pesquisando os nichos. Em 1 a 2 minutos clique em Atualizar dados.")},()=>({key:"alr:"+$("alCid").value,label:"Pesquisar nichos: "+$("alCid").value})));
+$("alRankBody").addEventListener("click",e=>{const b=e.target.closest("[data-alest]");if(!b)return;const c=AL.rank?.cidade||$("alCid").value;run(()=>acao("aluguel-estrategia","",b.dataset.alest+"|"+c,"Montando a estratégia. Em uns 2 minutos clique em Atualizar dados."))({currentTarget:b})});
+$("alZip").addEventListener("click",async()=>{try{if(!window.JSZip){await new Promise((ok,err)=>{const sc=document.createElement("script");sc.src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js";sc.onload=ok;sc.onerror=err;document.head.appendChild(sc)})}
+  const php=await gh("/contents/wordpress/blog-autopilot-helper.php?ref=main",{raw:true});const z=new JSZip();z.folder("blog-autopilot-helper").file("blog-autopilot-helper.php",php);const blob=await z.generateAsync({type:"blob"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="blog-autopilot-helper.zip";document.body.appendChild(a);a.click();a.remove();toast("Plugin baixado.")}catch(e){toast("Não deu para baixar: "+e.message)}});
+$("alCon").addEventListener("click",run(async()=>{let u=$("alUrl").value.trim();if(!/^https?:\/\//.test(u)){toast("Escreva o endereço completo, com https://");return false}u=u.replace(/\/$/,"");const user=$("alUser").value.trim();if(!user){toast("Informe o usuário do WordPress.");return false}
+  const k=alKey(),E=AL.est||{};const ex=await readJSON("data/sites_extra.json")||{};
+  ex[k]={url:u,language_code:"pt",country:"BR",tipo:"local",niche:E.nicho||"",estrategia:$("alEst").value||null,wp_user:user,wp_password_env:"WP_PASS_"+k.toUpperCase(),wp_category:null,
+    use_neuronwriter:false,research:true,word_count_min:1200,word_count_max:2200,weekdays:[0,1,2,3,4,5,6],refresh_weekdays:[],
+    author_name:"Equipe "+(E.nome_marca||u.replace(/^https?:\/\//,"")),author_persona:`Equipe especializada em ${E.nicho||"serviços"} em ${(E.cidade||"").split(",")[0]}, que explica de forma simples como resolver cada problema e quando chamar um profissional.`,
+    tone:"você, português do Brasil, direto, prático e confiável",affiliate_disclosure:"",medical_disclaimer:"",products:[]};
+  await putFile("data/sites_extra.json",JSON.stringify(ex,null,2),"Site de aluguel conectado pelo painel: "+u);await new Promise(r=>setTimeout(r,1500));
+  await acao("aluguel-conectar","",k,"Conectando o site. Em 1 a 2 minutos veja o resultado em Atividade; depois clique em Atualizar dados.")},()=>({key:"alc:"+$("alUrl").value,label:"Conectar site: "+$("alUrl").value})));
+RAPIDAS.push("aluguel-ranking","aluguel-estrategia","aluguel-conectar");
+function renderAll(){loadAluguel();renderAluguel();renderConsumo();renderBl();renderConc();renderSaude();renderArtigos();renderRelatorio();renderBing();renderFila();renderFeito();renderAgenda();renderAjustes();renderGoogle();renderDrafts();renderBlogs();renderCustos();renderSug();renderProdSel();renderQueue();renderProds();renderHist();renderRuns();renderIdeias()}
 function renderBlogs(){
   const maxQ=Math.max(1,...Object.keys(BLOGS).map(k=>queue(k).length));
   $("blogs").innerHTML=Object.entries(BLOGS).map(([k,b])=>{const q=queue(k).length,h=hist(k).length,p=prods(k).length,ws=D.blogs[k]?.wp_setup;
