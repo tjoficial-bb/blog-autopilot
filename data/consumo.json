@@ -1,9 +1,9 @@
 {
-  "atualizado": "2026-12-04T04:34:47-03:00",
+  "atualizado": "2026-12-04T09:26:18-03:00",
   "claude": {
-    "mes": 7.0618,
-    "hoje": 0.3304,
-    "chamadas_mes": 798,
+    "mes": 7.0641,
+    "hoje": 0.3327,
+    "chamadas_mes": 799,
     "buscas_web_mes": 204,
     "por_tarefa": {
       "pesquisa": 3.2948,
@@ -18,9 +18,9 @@
     "por_dia": {
       "2026-12-02": 1.9454,
       "2026-12-03": 4.786,
-      "2026-12-04": 0.3304
+      "2026-12-04": 0.3327
     },
-    "total_registrado": 7.0618,
+    "total_registrado": 7.0641,
     "limites": {
       "diario": 5,
       "mensal": 50,
@@ -32,17 +32,17 @@
   },
   "dataforseo": {
     "conectado": true,
-    "saldo": 48.97,
+    "saldo": 48.88,
     "depositado_total": 56.0,
-    "gasto_hoje": 0.6288,
-    "gasto_mes": 0.7404
+    "gasto_hoje": 0.7188,
+    "gasto_mes": 0.8304
   },
   "neuronwriter": {
     "usados": 38,
     "limite": 75
   },
   "github": {
-    "usados": 2942,
+    "usados": 2964,
     "limite_sistema": 5500,
     "incluidos": 3000,
     "excedente_min": 0,
@@ -62,7 +62,8 @@
       "consumo": 2,
       "aluguel-estrategia": 2,
       "aluguel-relatorio": 4,
-      "dominio": 4
+      "dominio": 4,
+      "schedule": 22
     }
   },
   "gratis": [
