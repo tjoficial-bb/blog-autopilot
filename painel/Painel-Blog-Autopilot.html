@@ -299,7 +299,10 @@ h2{font-size:clamp(24px,3vw,32px);margin:8px 0 6px}
   <div class="scroll"><table class="stack"><thead><tr><th>Artigo</th><th class="n">Nota</th><th class="n">Palavras</th><th>Data</th><th></th></tr></thead><tbody id="hBody"></tbody></table></div>
 </section>
 <section id="s-pesquisa">
-  <h2>Pesquisar um nicho</h2><p class="lead">Digite um tema amplo. O sistema busca no Google e no DataForSEO as pesquisas reais e devolve ideias de artigos com volume e dificuldade.</p>
+  <h2>Temas do site: núcleo e vizinhos</h2><p class="lead">O site cresce para temas que o mesmo leitor também procura, sem perder a identidade. Ex.: num site de saúde entram sono, pele, alimentação e cuidados com idosos, mas não finanças ou cripto. O sistema sugere os temas com o volume de buscas e os produtos que vendem em cada um. Você ativa; ele cria a categoria e põe as pautas na fila.</p>
+  <div class="row"><select id="tmBlog" style="max-width:260px"></select><button class="b s" id="tmSug">Sugerir temas vizinhos</button><span class="mut" id="tmInfo"></span></div>
+  <div id="tmBox" style="margin-top:10px"></div>
+  <h2 style="margin-top:28px">Pesquisar um nicho</h2><p class="lead">Digite um tema amplo. O sistema busca no Google e no DataForSEO as pesquisas reais e devolve ideias de artigos com volume e dificuldade.</p>
   <div class="form"><label for="nBlog">Blog</label><select id="nBlog"></select><label for="nTema">Tema</label><input id="nTema" placeholder="ex.: diabetes, prostata, ansiedade">
   <div class="row" style="margin-top:12px"><button class="b" id="nGo">Pesquisar</button></div></div>
   <h2 style="margin-top:28px">Ideias encontradas</h2><div id="ideias" class="mut">Nenhuma pesquisa ainda.</div>
@@ -554,7 +557,7 @@ async function loadAll(){
     for(const[k,v]of Object.entries(extra))if(!TODOS[k]){TODOS[k]={nome:String(v.url||k).replace(/^https?:\/\//,"").replace(/\/$/,""),pais:"Brasil",aluguel:true};novo=true}
     if(novo)for(const id of["wBlog","qBlog","pBlog","mBlog","nBlog","gBlog","fBlog","jBlog","lvBlog","gSel","rBlog"]){const el=$(id);if(!el)continue;const v=el.value;el.innerHTML=(id==="rBlog"?'<option value="">Todos os blogs</option>':"")+opts();if(v)el.value=v}
     const ks=Object.keys(TODOS);
-    const files=["queue","history","produtos","wp_setup","buscas_por_produto","rascunhos","seo","status","feito","preferencias","analises","bing","concorrencia","links","backlinks","backlinks_status","leads","relatorio_valor","conexao","ga4","acoes","indexacao_auto","pendencias","gsc_diario","velocidade"];
+    const files=["queue","history","produtos","wp_setup","buscas_por_produto","rascunhos","seo","status","feito","preferencias","analises","bing","concorrencia","links","backlinks","backlinks_status","leads","relatorio_valor","conexao","ga4","acoes","indexacao_auto","pendencias","gsc_diario","velocidade","temas","nichos"];
     const res=await Promise.all(ks.flatMap(k=>files.map(f=>readJSON(`data/${k}/${f}.json`))));
     ks.forEach((k,i)=>{const o={};files.forEach((f,j)=>o[f]=res[i*files.length+j]);D.blogs[k]=o});
     await loadCfg();D.custos=await readJSON("data/custos.json")||{};D.plataformas=await readJSON("data/plataformas.json");D.drcash=await readJSON("data/ofertas/drcash.json");D.dcBloq=new Set(((await readJSON("data/ofertas/drcash_bloqueadas.json"))||{}).bloqueadas||[]);D.orc=await readJSON("data/orcamento.json")||{diario:5,mensal:50};D.min=await readJSON("data/minutos.json");D.alerta=await readJSON("data/alerta.json");D.neuron=await readJSON("data/neuron_usage.json")||{};D.consumo=await readJSON("data/consumo.json");D.gscEmail=(await readJSON("data/gsc_email.json")||{}).email;D.saldos=await readJSON("data/saldos.json")||{};
@@ -828,6 +831,19 @@ RAPIDAS.push("logo");
 
 // ---- ofertas da Dr.Cash por pais do site ----
 const GEO=k=>{const p=BLOGS[k]?.pais;return p==="Alemanha"?"DE":p==="México"?"MX":p==="França"?"FR":p==="Brasil"?"BR":"US"};
+function renderTemas(){const k=$("tmBlog")?.value;if(!k||!D.blogs[k])return;const T=D.blogs[k].temas||{},N=D.blogs[k].nichos||[],P=T.propostas||[];
+  $("tmInfo").textContent=T.atualizado?"sugestões de "+quando(T.atualizado):"Ainda sem sugestões: clique no botão.";
+  const dist=d=>d==1?'<span class="tag ok">colado</span>':'<span class="tag">vizinho</span>';
+  const st={proposta:"",ativo:'<span class="tag ok">ativo</span>',recusado:'<span class="mut">recusado</span>'};
+  const props=P.filter(x=>x.status==="proposta").sort((a,b)=>(a.distancia-b.distancia)||((b.buscas||0)-(a.buscas||0)));
+  $("tmBox").innerHTML=`${T.nucleo?`<p><b>Núcleo:</b> ${esc(T.nucleo)}</p>`:""}<p class="mut"><b>Nunca entra:</b> ${esc((T.proibidos||["finanças e investimentos","cripto e apostas","política","conteúdo adulto","temas sem relação com o leitor"]).join(" · "))}</p>
+  <h3>Temas ativos (${N.length})</h3><div class="row" style="flex-wrap:wrap;gap:6px">${N.map(n=>`<span class="tag ${n.feito?"ok":""}" title="${esc(n.descricao||"")}">${esc(n.categoria)} · ${n.feito?(n.pautas||[]).length+" pautas":"pesquisando"}</span>`).join("")||'<span class="mut">nenhum</span>'}</div>
+  <h3 style="margin-top:14px">Sugestões para aprovar (${props.length})</h3>${props.length?`<div class="scroll"><table class="stack"><thead><tr><th>Tema</th><th>Distância</th><th class="n">Buscas/mês</th><th>Por que combina</th><th>O que vender</th><th></th></tr></thead><tbody>${props.map(x=>`<tr><td><b>${esc(x.categoria)}</b><div class="mut">${esc(x.seeds.slice(0,4).join(" · "))}</div></td><td>${dist(x.distancia)}</td><td class="n">${x.buscas==null?"?":num(x.buscas)}</td><td>${esc(x.por_que)}</td><td class="mut">${esc(x.produtos)}</td><td><div class="row"><button class="b s" data-tm="ativo" data-cat="${esc(x.categoria)}">Ativar</button><button class="b s ghost" data-tm="recusado" data-cat="${esc(x.categoria)}">Recusar</button></div></td></tr>`).join("")}</tbody></table></div>`:'<p class="mut">Nenhuma sugestão pendente.</p>'}
+  ${P.some(x=>x.status!=="proposta")?`<details style="margin-top:8px"><summary class="mut">Já decididos</summary>${P.filter(x=>x.status!=="proposta").map(x=>`<div>${esc(x.categoria)} ${st[x.status]||""}</div>`).join("")}</details>`:""}`}
+$("tmBlog")?.addEventListener("change",renderTemas);
+$("tmSug")?.addEventListener("click",()=>{const k=$("tmBlog").value;if(k)acao("temas",k,"","Pedido na fila: em alguns minutos as sugestões aparecem aqui.")});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-tm]");if(!b)return;const k=$("tmBlog").value;
+  acao("temas-decidir",k,b.dataset.tm+"|"+b.dataset.cat,b.dataset.tm==="ativo"?"Tema ativado: o sistema pesquisa as buscas e põe as pautas na fila.":"Tema recusado.");b.closest("tr").style.opacity=.4});
 function dcBase(n){return n.toLowerCase().replace(/\(.*?\)|low price|full price ?\+?|free|caps(ules)?|gel|cream|jar|spray/g,"").replace(/[^a-z0-9]+/g," ").trim()}
 function dcClassifica(L,k){const ja=new Set(prods(k).map(p=>String(p.id))),bl=D.dcBloq||new Set(),melhor={};
   L.forEach(o=>{const b=dcBase(o.nome),v=+o.valor_por_pedido||0,pg=parseFloat(String(o.pagamento).replace(/[^0-9.]/g,""))||0;o._pg=pg;o._v=v;if(bl.has(o.id)||o.evitar)return;const r=ja.has("dc-"+o.id)?1e9:v,m=melhor[b];if(!m||r>m._r||(r===m._r&&pg>m._pg)){o._r=r;melhor[b]=o}});
@@ -1265,8 +1281,8 @@ $("alCon").addEventListener("click",run(async()=>{let u=$("alUrl").value.trim();
   await putFile("data/sites_extra.json",JSON.stringify(ex,null,2),"Site de aluguel conectado pelo painel: "+u);D.extra=ex;alAddSite(k,u);if(D.blogs[k])delete D.blogs[k].conexao;renderAlStatus();await new Promise(r=>setTimeout(r,1500));
   await acao("aluguel-conectar","",k,"Conectando o site. Em 1 a 2 minutos veja o resultado em Atividade; depois clique em Atualizar dados.")},()=>({key:"alc:"+$("alUrl").value,label:"Conectar site: "+$("alUrl").value})));
 RAPIDAS.push("aluguel-ranking","aluguel-estrategia","aluguel-conectar","aluguel-relatorio");
-function renderAll(){if(!Object.keys(BLOGS).length){renderConsumo();renderRuns();return}for(const f of [renderAlStatus,loadAluguel,renderAluguel,renderConsumo,renderBl,renderConc,renderSaude,renderArtigos,renderRelatorio,renderBing,renderFila,renderFeito,renderAgenda,renderAjustes,renderGoogle,renderDrafts,renderBlogs,renderCustos,renderSug,renderProdSel,renderQueue,renderProds,renderHist,renderRuns,renderIdeias,renderAuto,renderPlataformas,renderDrcash]){try{f()}catch(e){console.warn(f.name,e)}}}
-const SEL_IDS=["wBlog","qBlog","pBlog","mBlog","nBlog","gBlog","fBlog","jBlog","lvBlog","gSel","rBlog"];
+function renderAll(){if(!Object.keys(BLOGS).length){renderConsumo();renderRuns();return}for(const f of [renderAlStatus,loadAluguel,renderAluguel,renderConsumo,renderBl,renderConc,renderSaude,renderArtigos,renderRelatorio,renderBing,renderFila,renderFeito,renderAgenda,renderAjustes,renderGoogle,renderDrafts,renderBlogs,renderCustos,renderSug,renderProdSel,renderQueue,renderProds,renderHist,renderRuns,renderIdeias,renderAuto,renderPlataformas,renderDrcash,renderTemas]){try{f()}catch(e){console.warn(f.name,e)}}}
+const SEL_IDS=["tmBlog","wBlog","qBlog","pBlog","mBlog","nBlog","gBlog","fBlog","jBlog","lvBlog","gSel","rBlog"];
 function aplicarArea(a,rerender=true){AREA=AREAS[a]?a:"info";try{localStorage.setItem("bap_area",AREA)}catch(e){}
   BLOGS={};for(const k of Object.keys(TODOS))if(areaDe(k)===AREA&&!(k==="brasmed_fr"&&AREA!=="info"))BLOGS[k]=TODOS[k];
   document.querySelectorAll("#areas [data-area]").forEach(b=>b.classList.toggle("on",b.dataset.area===AREA));

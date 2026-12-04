@@ -145,6 +145,14 @@ FILTRO = {"type": "object", "properties": {"manter": {"type": "array", "items": 
           "required": ["manter"], "additionalProperties": False}
 
 
+def _temas_txt(blog: Blog) -> str:
+    try:
+        from .temas import texto_para_filtro
+        return texto_para_filtro(blog)
+    except Exception:  # noqa: BLE001
+        return ""
+
+
 def _filtrar_nicho(blog: Blog, cands: list[dict], seo: dict) -> list[dict]:
     """Haiku tira palavras de marca, navegacao, fora do nicho ou que um blog de saude nao deve atacar."""
     if not cands:
@@ -155,9 +163,10 @@ def _filtrar_nicho(blog: Blog, cands: list[dict], seo: dict) -> list[dict]:
     try:
         r = llm.structured(
             f"Blog de saude em {blog.language_code} ({blog.url}). Temas atuais: {', '.join(t for t in temas if t)}.\n"
-            f"Produtos de afiliado: {', '.join(p for p in prods if p)}.\n\n"
+            f"Produtos de afiliado: {', '.join(p for p in prods if p)}.\n"
+            f"{_temas_txt(blog)}\n\n"
             "Palavras-chave em que concorrentes ranqueiam. Devolva em 'manter' os numeros das que dariam um bom ARTIGO "
-            "informativo ou comparativo NESTE blog (mesmo nicho ou nicho vizinho de saude). Tire: nomes de marcas/lojas/"
+            "informativo ou comparativo NESTE blog (mesmo nicho ou um dos temas vizinhos aceitos; nunca um tema proibido). Tire: nomes de marcas/lojas/"
             "sites, buscas de navegacao (login, telefone, endereco), medicamentos com receita para compra, temas sem "
             "relacao com o blog, e palavras repetidas com sentido igual (fique com a de mais busca).\n\n" + lista,
             FILTRO, max_tokens=12000, tag="concorrencia-filtro")

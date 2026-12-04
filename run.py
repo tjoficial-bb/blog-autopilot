@@ -150,7 +150,7 @@ def cmd_pedidos(blogs, arquivo: str | None = None) -> None:
                         cmd += ["--ids", str(item.get("keyword") or "")]
                     elif item["acao"] == "nicho":
                         cmd += ["--tema", str(item.get("keyword") or "")]
-                    elif item["acao"] in ("trocar-link", "links", "concorrencia") and item.get("keyword"):
+                    elif item["acao"] in ("trocar-link", "links", "concorrencia", "temas-decidir") and item.get("keyword"):
                         cmd += ["--kw", str(item["keyword"])]
                     rc = _sp.run(cmd).returncode
                     resultados.append({**item, "ok": rc == 0})
@@ -251,7 +251,7 @@ def read_json_safe(p):
 
 def main() -> None:
     ap = argparse.ArgumentParser(description="Blog Autopilot")
-    ap.add_argument("acao", choices=["check", "analisar", "pautas", "escrever", "diario", "pedidos", "atualizar", "nicho", "ofertas", "catalogo", "produto-pautas", "arrumar-wp", "rascunhos", "aprovar", "seo", "indexar", "capas", "config-site", "bing", "duplicados", "confianca", "links-internos", "minutos-registrar", "minutos-ok", "idioma", "concorrencia", "links", "trocar-link", "volumes", "expandir", "backlinks", "consumo", "lead-config", "aluguel-ranking", "aluguel-estrategia", "aluguel-conectar", "aluguel-relatorio", "dominio", "aluguel-landing", "corrigir-textos", "refazer-layout", "remover-trechos", "ga4", "plugin", "home", "indexar-auto", "acoes-auto", "conteudo-auto", "gsc-diario", "plataformas", "logo", "configuracoes", "velocidade", "ofertas-drcash"])
+    ap.add_argument("acao", choices=["check", "analisar", "pautas", "escrever", "diario", "pedidos", "atualizar", "nicho", "ofertas", "catalogo", "produto-pautas", "arrumar-wp", "rascunhos", "aprovar", "seo", "indexar", "capas", "config-site", "bing", "duplicados", "confianca", "links-internos", "minutos-registrar", "minutos-ok", "idioma", "concorrencia", "links", "trocar-link", "volumes", "expandir", "backlinks", "consumo", "lead-config", "aluguel-ranking", "aluguel-estrategia", "aluguel-conectar", "aluguel-relatorio", "dominio", "aluguel-landing", "corrigir-textos", "refazer-layout", "remover-trechos", "ga4", "plugin", "home", "indexar-auto", "acoes-auto", "conteudo-auto", "gsc-diario", "plataformas", "logo", "configuracoes", "velocidade", "ofertas-drcash", "temas", "temas-decidir"])
     ap.add_argument("blog", nargs="?")
     ap.add_argument("--kw", help="palavra-chave especifica (pula a fila)")
     ap.add_argument("--n", type=int, default=30, help="quantas pautas gerar")
@@ -700,6 +700,33 @@ def main() -> None:
                       *[f"{x['dominio']} | {x['tipo']} | {x.get('email') or 'sem e-mail (formulario)'} | -> {x.get('artigo_titulo')}" for x in novas[:15]], sep="\n  - ")
             except Exception:  # noqa: BLE001
                 print(f"[{key}] ERRO backlinks: {traceback.format_exc()[-600:]}")
+        return
+
+    if args.acao in ("temas", "temas-decidir"):
+        # temas vizinhos do site: sugerir (temas) ou ativar/recusar (temas-decidir, kw "ativo|Categoria;Categoria")
+        from autopilot import temas as _tm
+        for key, b in blogs.items():
+            if args.blog and key != args.blog:
+                continue
+            try:
+                if args.acao == "temas":
+                    fora = _tm.limpar_fila(b)
+                    if fora:
+                        print(f"[{key}] saíram da fila (fora do tema):", *fora, sep="\n  - ")
+                    r = _tm.propor(b)
+                    print(f"[{key}] núcleo: {r['nucleo']}")
+                    for t in r["propostas"]:
+                        if t["status"] == "proposta":
+                            print(f"  - {t['categoria']} | dist {t['distancia']} | {t.get('buscas')} buscas | {t['produtos']}")
+                else:
+                    status, _, cats = (args.kw or "").partition("|")
+                    feitos = _tm.decidir(b, cats.split(";"), "ativo" if status == "ativo" else "recusado")
+                    print(f"[{key}] {status}: {feitos}")
+                    if status == "ativo" and feitos and os.getenv(b.get("wp_password_env") or "", ""):
+                        import subprocess as _sp
+                        _sp.run([sys.executable, __file__, "expandir", key])
+            except Exception:  # noqa: BLE001
+                print(f"[{key}] ERRO temas: {traceback.format_exc()[-600:]}")
         return
 
     if args.acao == "expandir":
