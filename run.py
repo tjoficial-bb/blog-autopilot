@@ -223,7 +223,7 @@ def cmd_pedidos(blogs, arquivo: str | None = None) -> None:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description="Blog Autopilot")
-    ap.add_argument("acao", choices=["check", "analisar", "pautas", "escrever", "diario", "pedidos", "atualizar", "nicho", "ofertas", "catalogo", "produto-pautas", "arrumar-wp", "rascunhos", "aprovar", "seo", "indexar", "capas", "config-site", "bing", "duplicados", "confianca", "links-internos", "minutos-registrar", "minutos-ok", "idioma", "concorrencia", "links", "trocar-link", "volumes", "expandir", "backlinks", "consumo", "lead-config", "aluguel-ranking", "aluguel-estrategia", "aluguel-conectar"])
+    ap.add_argument("acao", choices=["check", "analisar", "pautas", "escrever", "diario", "pedidos", "atualizar", "nicho", "ofertas", "catalogo", "produto-pautas", "arrumar-wp", "rascunhos", "aprovar", "seo", "indexar", "capas", "config-site", "bing", "duplicados", "confianca", "links-internos", "minutos-registrar", "minutos-ok", "idioma", "concorrencia", "links", "trocar-link", "volumes", "expandir", "backlinks", "consumo", "lead-config", "aluguel-ranking", "aluguel-estrategia", "aluguel-conectar", "aluguel-relatorio"])
     ap.add_argument("blog", nargs="?")
     ap.add_argument("--kw", help="palavra-chave especifica (pula a fila)")
     ap.add_argument("--n", type=int, default=30, help="quantas pautas gerar")
@@ -235,6 +235,11 @@ def main() -> None:
     args = ap.parse_args()
 
     blogs = load_blogs()
+    from autopilot.config import _segredo
+    for _b in blogs.values():  # senhas de sites novos (criados pelo painel) vindas do conjunto de secrets
+        _n = _b.get("wp_password_env") or ""
+        if _n and not os.getenv(_n) and _segredo(_n):
+            os.environ[_n] = _segredo(_n)
     if args.acao == "check":
         return cmd_check(blogs)
 
@@ -244,6 +249,21 @@ def main() -> None:
         print(f"Digistore24: {len(offers)} ofertas salvas em data/ofertas/digistore24.json")
         for o in offers[:15]:
             print(f"  {o['product_id']}  {o['name']}  lang={o['language']}  comissao={o['commission']}")
+        return
+
+    if args.acao == "aluguel-relatorio":
+        from autopilot import relatorio_aluguel
+        from autopilot.pipeline import preferencias as _pf
+        for key, b in blogs.items():
+            if (args.blog and key != args.blog) or (not args.blog and _pf(b).get("tipo_site") != "aluguel"):
+                continue
+            if not os.getenv(b.get("wp_password_env") or "", "") and not __import__("autopilot.config", fromlist=["_segredo"])._segredo(b.get("wp_password_env") or ""):
+                continue
+            try:
+                o = relatorio_aluguel.run(b)
+                print(f"[{key}] RELATORIO: {o['visitas_30d']} visitas/30d | {o['contatos_mes']['total']} contatos no mes | cliques valem US$ {o['valor_anuncios_usd']}")
+            except Exception:  # noqa: BLE001
+                print(f"[{key}] ERRO relatorio: {traceback.format_exc()[-500:]}")
         return
 
     if args.acao in ("aluguel-ranking", "aluguel-estrategia", "aluguel-conectar"):
@@ -293,7 +313,8 @@ def main() -> None:
                      "refresh_weekdays": [], "posts_por_dia": pref.get("posts_por_dia", 1), "palavras_minimas": 1200})
         lead = pref.get("lead") or {}
         lead.setdefault("servico", est.get("nicho") or b.get("niche") or "")
-        lead.setdefault("cidade", (est.get("cidade") or "").split(",")[0])
+        lead.setdefault("cidade", (est.get("cidade") or "").split(",")[0].strip())
+        lead.setdefault("uf", ((est.get("cidade") or "").split(",") + [""])[1].strip())
         lead.setdefault("empresa", est.get("nome_marca") or "")
         pref["lead"] = lead
         _wj(b.data_dir / "preferencias.json", pref)
@@ -306,6 +327,14 @@ def main() -> None:
         if ping.ok and lead.get("whatsapp"):
             r = wp.session.post(f"{b.url}/wp-json/autopilot/v1/lead-config", json=lead, timeout=60)
             print(f"[{kw}] contato aplicado:", r.ok)
+        try:  # e-mail da conta de servico do Search Console, para o painel mostrar
+            import json as _js
+            ce = _js.loads(open(os.getenv("GSC_SERVICE_ACCOUNT_JSON") or "config/gsc-service-account.json").read()).get("client_email")
+            if ce:
+                _wj(aluguel.DATA_DIR / "gsc_email.json", {"email": ce})
+                print(f"[{kw}] Search Console: adicione {ce} como usuario (Completo) da propriedade {b.get('gsc_property')}")
+        except Exception:  # noqa: BLE001
+            pass
         from autopilot.storage import registrar as _reg
         _reg(b.data_dir, "site conectado", f"Site de aluguel {b.url} ligado ao sistema", b.url,
              [f"{len(cats)} categorias", f"nicho: {lead.get('servico')} em {lead.get('cidade')}"])

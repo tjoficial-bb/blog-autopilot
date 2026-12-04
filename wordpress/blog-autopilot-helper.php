@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Blog Autopilot Helper
  * Description: Blog Autopilot: campos SEO (Rank Math/Yoast/All in One SEO) pela API, barra de CTA no celular, robots.txt liberado para IAs, /llms.txt e aviso IndexNow (Bing/ChatGPT) ao publicar.
- * Version: 1.15
+ * Version: 1.16
  *
  * Instalacao: envie este arquivo para wp-content/mu-plugins/ (crie a pasta se nao existir).
  * Ou compacte em .zip e instale em Plugins > Adicionar novo > Enviar plugin.
@@ -19,7 +19,7 @@ if (defined('BAP_CARREGADO') || function_exists('bap_indexnow_key')) {
     return;
 }
 define('BAP_CARREGADO', __FILE__);
-defined('BAP_VERSION') || define('BAP_VERSION', '1.15');
+defined('BAP_VERSION') || define('BAP_VERSION', '1.16');
 // Seguranca: se este arquivo causar um erro fatal, volta sozinho para a copia anterior (.bak) no proximo acesso
 register_shutdown_function(function () {
     $e = error_get_last();
@@ -400,6 +400,45 @@ add_action('rest_api_init', function () {
         },
     ));
 });
+// 6d) Contador de visitas proprio (sem cookie, sem dado pessoal): mostra ao inquilino quanto o site recebe
+if (!function_exists('bap_visita_registrar')) {
+function bap_visita_registrar($r) {
+    $ua = isset($_SERVER['HTTP_USER_AGENT']) ? strtolower((string) $_SERVER['HTTP_USER_AGENT']) : '';
+    if ($ua === '' || preg_match('/bot|crawl|spider|slurp|preview|headless|lighthouse|pingdom|uptime|monitor|curl|wget|python|facebookexternalhit/', $ua)) return array('ok' => true);
+    $path = substr((string) parse_url(esc_url_raw((string) $r->get_param('p')), PHP_URL_PATH), 0, 160);
+    $ref = (string) $r->get_param('r');
+    $fonte = preg_match('~google\.~', $ref) ? 'google' : (preg_match('~bing\.|duckduckgo|yahoo~', $ref) ? 'outras_buscas' : (preg_match('~facebook|instagram|whatsapp|t\.co|linkedin~', $ref) ? 'redes' : ($ref ? 'outros_sites' : 'direto')));
+    $v = get_option('bap_visitas', array());
+    if (!is_array($v)) $v = array();
+    $d = gmdate('Y-m-d'); $m = gmdate('Y-m');
+    if (!isset($v['dias'])) $v['dias'] = array();
+    $v['dias'][$d] = (isset($v['dias'][$d]) ? (int) $v['dias'][$d] : 0) + 1;
+    $v['dias'] = array_slice($v['dias'], -120, null, true);
+    if (!isset($v['fontes'][$m])) $v['fontes'][$m] = array();
+    $v['fontes'][$m][$fonte] = (isset($v['fontes'][$m][$fonte]) ? (int) $v['fontes'][$m][$fonte] : 0) + 1;
+    $v['fontes'] = array_slice($v['fontes'], -13, null, true);
+    if ($path) {
+        if (!isset($v['paginas'][$m])) $v['paginas'][$m] = array();
+        $v['paginas'][$m][$path] = (isset($v['paginas'][$m][$path]) ? (int) $v['paginas'][$m][$path] : 0) + 1;
+        if (count($v['paginas'][$m]) > 300) { arsort($v['paginas'][$m]); $v['paginas'][$m] = array_slice($v['paginas'][$m], 0, 200, true); }
+        $v['paginas'] = array_slice($v['paginas'], -13, null, true);
+    }
+    update_option('bap_visitas', $v, false);
+    return array('ok' => true);
+}
+}
+add_action('rest_api_init', function () {
+    register_rest_route('autopilot/v1', '/visita', array('methods' => 'POST', 'permission_callback' => '__return_true', 'callback' => 'bap_visita_registrar'));
+    register_rest_route('autopilot/v1', '/visitas', array('methods' => 'GET', 'permission_callback' => function () { return current_user_can('manage_options'); },
+        'callback' => function () { return get_option('bap_visitas', array()); }));
+});
+add_action('wp_footer', function () {
+    if (is_admin() || is_user_logged_in() || is_preview()) return;
+    echo '<script id="bap-visita">(function(){try{if(navigator.webdriver)return;var u=' . wp_json_encode(esc_url_raw(rest_url('autopilot/v1/visita'))) . ';'
+       . 'var d=JSON.stringify({p:location.pathname,r:document.referrer||""});'
+       . 'if(!(navigator.sendBeacon&&navigator.sendBeacon(u,new Blob([d],{type:"application/json"}))))fetch(u,{method:"POST",headers:{"Content-Type":"application/json"},body:d,keepalive:true})}catch(e){}})();</script>';
+}, 40);
+
 add_action('wp_footer', function () {
     if (is_admin()) return;
     $c = bap_lead_cfg();

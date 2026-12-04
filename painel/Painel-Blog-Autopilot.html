@@ -331,6 +331,13 @@ h2{font-size:clamp(24px,3vw,32px);margin:8px 0 6px}
   <label for="lvMail">E-mail que recebe os pedidos de orçamento</label><input id="lvMail" type="email">
   <label for="lvMsg">Mensagem que já vem escrita no WhatsApp</label><input id="lvMsg" placeholder="Olá! Vi o site e gostaria de um orçamento.">
   <div class="row" style="margin-top:12px"><button class="b" id="lvSave">Salvar e aplicar no site</button></div></div>
+  <div class="card" style="margin-top:18px"><div class="row" style="justify-content:space-between"><h3>Relatório de valor do site</h3><div class="row"><button class="b s" id="rvUpd">Atualizar relatório</button><button class="b g s" id="rvAbrir">Abrir relatório para o inquilino</button></div></div>
+   <p class="mut">Visitas (contador próprio do plugin, sem cookie), Google (Search Console), contatos e quanto esses cliques custariam no Google Ads. Atualiza sozinho toda segunda-feira.</p>
+   <div class="kpis" id="rvKpi"></div><div id="rvBody"></div>
+   <p class="mut" id="rvGsc" style="margin-top:8px"></p></div>
+  <div class="card" style="margin-top:14px"><h3>Perfil da Empresa no Google (Google Meu Negócio)</h3>
+   <p class="mut">O Google não permite perfil para site de geração de contatos: o perfil precisa ser da empresa real que atende o cliente. O jeito certo de usar os dois juntos: o inquilino coloca o endereço deste site no perfil dele e publica os posts abaixo (prontos toda semana, cada um levando para um artigo do site). Assim o mapa e o site trabalham juntos para o mesmo número de WhatsApp.</p>
+   <div id="rvPosts"></div></div>
   <h2 style="margin-top:28px">Contatos gerados</h2><div class="kpis" id="lvKpi"></div>
   <div class="grid" id="lvMes" style="margin-top:14px"></div>
   <div class="card" style="margin-top:14px"><h3>Relatório para o inquilino</h3><textarea id="lvRel" rows="7" readonly style="width:100%;font:inherit"></textarea><div class="row" style="margin-top:8px"><button class="b g s" id="lvCopy">Copiar relatório</button></div></div>
@@ -474,10 +481,10 @@ async function loadAll(){
     for(const[k,v]of Object.entries(extra))if(!BLOGS[k]){BLOGS[k]={nome:String(v.url||k).replace(/^https?:\/\//,"").replace(/\/$/,""),pais:"Brasil",aluguel:true};novo=true}
     if(novo)for(const id of["wBlog","qBlog","pBlog","mBlog","nBlog","gBlog","fBlog","jBlog","lvBlog","gSel","rBlog"]){const el=$(id);if(!el)continue;const v=el.value;el.innerHTML=(id==="rBlog"?'<option value="">Todos os blogs</option>':"")+opts();if(v)el.value=v}
     const ks=Object.keys(BLOGS);
-    const files=["queue","history","produtos","wp_setup","buscas_por_produto","rascunhos","seo","status","feito","preferencias","analises","bing","concorrencia","links","backlinks","backlinks_status","leads"];
+    const files=["queue","history","produtos","wp_setup","buscas_por_produto","rascunhos","seo","status","feito","preferencias","analises","bing","concorrencia","links","backlinks","backlinks_status","leads","relatorio_valor"];
     const res=await Promise.all(ks.flatMap(k=>files.map(f=>readJSON(`data/${k}/${f}.json`))));
     ks.forEach((k,i)=>{const o={};files.forEach((f,j)=>o[f]=res[i*files.length+j]);D.blogs[k]=o});
-    await loadCfg();D.custos=await readJSON("data/custos.json")||{};D.orc=await readJSON("data/orcamento.json")||{diario:5,mensal:50};D.min=await readJSON("data/minutos.json");D.alerta=await readJSON("data/alerta.json");D.neuron=await readJSON("data/neuron_usage.json")||{};D.consumo=await readJSON("data/consumo.json");D.saldos=await readJSON("data/saldos.json")||{};
+    await loadCfg();D.custos=await readJSON("data/custos.json")||{};D.orc=await readJSON("data/orcamento.json")||{diario:5,mensal:50};D.min=await readJSON("data/minutos.json");D.alerta=await readJSON("data/alerta.json");D.neuron=await readJSON("data/neuron_usage.json")||{};D.consumo=await readJSON("data/consumo.json");D.gscEmail=(await readJSON("data/gsc_email.json")||{}).email;D.saldos=await readJSON("data/saldos.json")||{};
     await Promise.all([loadRuns(true),loadFeitos()]);
     $("sub").textContent="Dados atualizados às "+new Date().toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"});
     renderAll();
@@ -900,13 +907,35 @@ $("pvSel").addEventListener("change",()=>abrirPrevia($("pvSel").value,pvAlvo));
 document.querySelectorAll("[data-pvw]").forEach(b=>b.addEventListener("click",()=>{$("pvFrame").style.width=b.dataset.pvw==="100%"?"100%":b.dataset.pvw+"px"}));
 $("pvFechar").addEventListener("click",()=>{$("pvModal").style.display="none";$("pvFrame").src="about:blank"});
 $("pvUsar").addEventListener("click",()=>{const id=$("pvSel").value,s=$(pvAlvo);if(s&&[...s.options].some(o=>o.value===id)){s.value=id;toast(pvAlvo==="wLay"?"Modelo escolhido para este artigo.":"Modelo escolhido. Clique em Salvar ajustes.")}else toast("Este modelo é de outro tipo de artigo.");$("pvModal").style.display="none"});
-function renderAluguel(){const k=$("lvBlog").value,P=D.blogs[k]?.preferencias||{},L=P.lead||{},S=D.blogs[k]?.leads||{};
+function renderAluguel(){renderValor();const k=$("lvBlog").value,P=D.blogs[k]?.preferencias||{},L=P.lead||{},S=D.blogs[k]?.leads||{};
   $("lvAtivo").checked=!!L.ativo;$("lvFlut").checked=L.flutuante!==false;$("lvEmp").value=L.empresa||"";$("lvServ").value=L.servico||"";$("lvCid").value=L.cidade||"";$("lvWa").value=L.whatsapp||"";$("lvTel").value=L.telefone||"";$("lvMail").value=L.email||"";$("lvMsg").value=L.mensagem||"";
   const st=S.stats||{},meses=Object.keys(st).sort().reverse(),m0=st[meses[0]]||{},tot=x=>(x.form||0)+(x.whatsapp||0)+(x.telefone||0);
   $("lvKpi").innerHTML=kpi(num(tot(m0)),"contatos este mês")+kpi(num(m0.whatsapp||0),"cliques no WhatsApp")+kpi(num(m0.telefone||0),"cliques para ligar")+kpi(num(m0.form||0),"pedidos pelo formulário")+kpi(num(meses.reduce((a,m)=>a+tot(st[m]),0)),"contatos no total");
   $("lvMes").innerHTML=meses.length?meses.slice(0,6).map(m=>`<div class="card"><h3>${esc(m)}</h3><div class="big">${num(tot(st[m]))}</div><div class="mut">WhatsApp ${num(st[m].whatsapp||0)} · ligações ${num(st[m].telefone||0)} · formulário ${num(st[m].form||0)}</div>${st[m].paginas?`<div class="mut" style="margin-top:6px">Páginas que mais geram contato:<br>${Object.entries(st[m].paginas).slice(0,3).map(([u,n])=>esc(u.replace(/^https?:\/\/[^/]+/,""))+" ("+n+")").join("<br>")}</div>`:""}</div>`).join(""):'<p class="mut">Ainda sem contatos registrados (precisa do plugin 1.15 e dos botões ligados).</p>';
   $("lvRel").value=meses.length?`Relatório de contatos – ${BLOGS[k]?.nome||k}\n${meses.slice(0,3).map(m=>`${m}: ${tot(st[m])} contatos (WhatsApp ${st[m].whatsapp||0}, ligações ${st[m].telefone||0}, formulário ${st[m].form||0})`).join("\n")}\n\nOs contatos chegam direto no seu WhatsApp e e-mail.`:"Sem dados ainda."}
 $("lvBlog").addEventListener("change",renderAluguel);
+const usd=v=>v==null?"–":"US$ "+Number(v).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2});
+function renderValor(){const k=$("lvBlog").value,R=D.blogs[k]?.relatorio_valor;
+  if(!R){$("rvKpi").innerHTML="";$("rvBody").innerHTML='<p class="mut">Ainda sem relatório deste site. Clique em Atualizar relatório (precisa do plugin 1.16).</p>';$("rvPosts").innerHTML="";return}
+  const g=R.google||{},c=R.contatos_mes||{};
+  $("rvKpi").innerHTML=kpi(num(R.visitas_30d),"visitas em 30 dias")+kpi(num(g.cliques),"cliques vindos do Google")+kpi(g.posicao!=null?Number(g.posicao).toFixed(1):"–","posição média no Google")+kpi(num(c.total),"contatos no mês")+kpi(usd(R.valor_anuncios_usd),"esses cliques custariam no Google Ads","ok")+kpi(R.custo_por_contato_usd!=null?usd(R.custo_por_contato_usd):"–","custo por contato equivalente");
+  const mx=Math.max(1,...(R.visitas_dia||[]).map(d=>d.visitas));
+  $("rvBody").innerHTML=`${(R.visitas_dia||[]).length?`<div style="display:flex;align-items:flex-end;gap:2px;height:80px;margin:10px 0">${R.visitas_dia.map(d=>`<div title="${esc(d.data)}: ${d.visitas}" style="flex:1;background:var(--co);opacity:.8;height:${Math.max(3,d.visitas/mx*100)}%"></div>`).join("")}</div><div class="mut">visitas por dia</div>`:""}
+   ${Object.keys(R.fontes_mes||{}).length?`<p class="mut">De onde vieram este mês: ${Object.entries(R.fontes_mes).map(([f,n])=>esc(f.replace("_"," "))+" "+n).join(" · ")}</p>`:""}
+   ${(R.buscas||[]).length?`<div class="scroll"><table class="stack"><thead><tr><th>Busca no Google</th><th class="n">Cliques</th><th class="n">Posição</th><th class="n">CPC</th><th class="n">Valor</th></tr></thead><tbody>${R.buscas.slice(0,12).map(b=>`<tr><td>${esc(b.busca)}</td><td class="n">${num(b.cliques)}</td><td class="n">${b.posicao!=null?Number(b.posicao).toFixed(1):"–"}</td><td class="n">${usd(b.cpc)}</td><td class="n">${usd(b.valor)}</td></tr>`).join("")}</tbody></table></div>`:""}`;
+  $("rvPosts").innerHTML=(R.posts_perfil_google||[]).map((p,i)=>`<div class="card" style="margin:8px 0"><b>${esc(p.titulo)}</b><p style="white-space:pre-wrap;margin:6px 0">${esc(p.texto)}</p><p class="mut">Botão: ${esc(p.botao)} · Link: <a href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.link)}</a></p><button class="b g s" data-rvp="${i}">Copiar post</button></div>`).join("")||'<p class="mut">Os posts aparecem junto com o relatório.</p>';
+  $("rvGsc").innerHTML=D.gscEmail?`Para os dados do Google aparecerem num site novo: no Search Console, adicione <code>${esc(D.gscEmail)}</code> como usuário "Completo" da propriedade do site.`:""}
+$("rvUpd").addEventListener("click",run(()=>acao("aluguel-relatorio",$("lvBlog").value,"","Gerando o relatório. Em 1 a 2 minutos clique em Atualizar dados."),()=>({key:"rv:"+$("lvBlog").value+":"+Math.floor(Date.now()/6e5),label:"Relatório de valor: "+BLOGS[$("lvBlog").value].nome})));
+$("rvPosts").addEventListener("click",async e=>{const b=e.target.closest("[data-rvp]");if(!b)return;const p=(D.blogs[$("lvBlog").value]?.relatorio_valor?.posts_perfil_google||[])[+b.dataset.rvp];try{await navigator.clipboard.writeText(p.titulo+"\n\n"+p.texto+"\n\n"+p.link);toast("Post copiado.")}catch(err){toast("Selecione o texto e copie.")}});
+$("rvAbrir").addEventListener("click",()=>{const k=$("lvBlog").value,R=D.blogs[k]?.relatorio_valor,L=D.blogs[k]?.preferencias?.lead||{};if(!R){toast("Gere o relatório primeiro.");return}
+  const g=R.google||{},c=R.contatos_mes||{},hoje=new Date().toLocaleDateString("pt-BR");const w=window.open("","_blank");if(!w){toast("Libere pop-ups para abrir o relatório.");return}
+  const linhas=(R.buscas||[]).slice(0,10).map(b=>`<tr><td>${esc(b.busca)}</td><td>${num(b.cliques)}</td><td>${b.posicao!=null?Number(b.posicao).toFixed(1):"–"}</td><td>${usd(b.valor)}</td></tr>`).join("");
+  w.document.write(`<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Relatório ${esc(BLOGS[k].nome)}</title><style>body{font:16px/1.5 system-ui,sans-serif;color:#111;max-width:820px;margin:30px auto;padding:0 20px}h1{font-size:26px;margin:0}.k{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}.k div{border:1px solid #ddd;border-radius:10px;padding:12px}.k b{display:block;font-size:26px}table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid #eee;padding:8px;text-align:left}.m{color:#555;font-size:14px}@media print{button{display:none}}</style></head><body>
+   <button onclick="print()" style="float:right;padding:8px 14px">Imprimir / salvar PDF</button><h1>Relatório de resultados</h1><p class="m">${esc(BLOGS[k].nome)} · ${esc(L.servico||"")} em ${esc(L.cidade||"")} · gerado em ${hoje}</p>
+   <div class="k"><div><b>${num(R.visitas_30d)}</b>visitas nos últimos 30 dias</div><div><b>${num(c.total)}</b>contatos este mês (WhatsApp ${num(c.whatsapp)}, ligações ${num(c.telefone)}, formulário ${num(c.formulario)})</div><div><b>${usd(R.valor_anuncios_usd)}</b>quanto esses cliques custariam no Google Ads</div>
+   <div><b>${num(g.cliques)}</b>cliques vindos do Google</div><div><b>${num(g.impressoes)}</b>vezes que o site apareceu no Google</div><div><b>${R.custo_por_contato_usd!=null?usd(R.custo_por_contato_usd):"–"}</b>custo por contato equivalente em anúncios</div></div>
+   ${linhas?`<h2>Buscas que mais trouxeram clientes</h2><table><tr><th>Busca</th><th>Cliques</th><th>Posição</th><th>Valor em anúncios</th></tr>${linhas}</table>`:""}
+   <p class="m" style="margin-top:20px">Valores de anúncio estimados com o custo por clique do Google Ads para cada busca (fonte: DataForSEO). Visitas medidas pelo próprio site, sem cookies. Dados do Google: Search Console, últimos 28 dias.</p></body></html>`);w.document.close()});
 $("lvSave").addEventListener("click",run(async()=>{const k=$("lvBlog").value,p=`data/${k}/preferencias.json`;const atual=await readJSON(p)||{};
   const lead={ativo:$("lvAtivo").checked,flutuante:$("lvFlut").checked,empresa:$("lvEmp").value.trim(),servico:$("lvServ").value.trim(),cidade:$("lvCid").value.trim(),whatsapp:$("lvWa").value.trim(),telefone:$("lvTel").value.trim(),email:$("lvMail").value.trim(),mensagem:$("lvMsg").value.trim()};
   if(lead.ativo&&!lead.whatsapp.replace(/\D/g,"")){toast("Para ligar os botões, informe o WhatsApp.");return false}
@@ -944,12 +973,12 @@ $("alZip").addEventListener("click",async()=>{try{if(!window.JSZip){await new Pr
 $("alCon").addEventListener("click",run(async()=>{let u=$("alUrl").value.trim();if(!/^https?:\/\//.test(u)){toast("Escreva o endereço completo, com https://");return false}u=u.replace(/\/$/,"");const user=$("alUser").value.trim();if(!user){toast("Informe o usuário do WordPress.");return false}
   const k=alKey(),E=AL.est||{};const ex=await readJSON("data/sites_extra.json")||{};
   ex[k]={url:u,language_code:"pt",country:"BR",tipo:"local",niche:E.nicho||"",estrategia:$("alEst").value||null,wp_user:user,wp_password_env:"WP_PASS_"+k.toUpperCase(),wp_category:null,
-    use_neuronwriter:false,research:true,word_count_min:1200,word_count_max:2200,weekdays:[0,1,2,3,4,5,6],refresh_weekdays:[],
+    use_neuronwriter:false,research:true,gsc_property:"sc-domain:"+u.replace(/^https?:\/\//,"").replace(/^www\./,""),word_count_min:1200,word_count_max:2200,weekdays:[0,1,2,3,4,5,6],refresh_weekdays:[],
     author_name:"Equipe "+(E.nome_marca||u.replace(/^https?:\/\//,"")),author_persona:`Equipe especializada em ${E.nicho||"serviços"} em ${(E.cidade||"").split(",")[0]}, que explica de forma simples como resolver cada problema e quando chamar um profissional.`,
     tone:"você, português do Brasil, direto, prático e confiável",affiliate_disclosure:"",medical_disclaimer:"",products:[]};
   await putFile("data/sites_extra.json",JSON.stringify(ex,null,2),"Site de aluguel conectado pelo painel: "+u);await new Promise(r=>setTimeout(r,1500));
   await acao("aluguel-conectar","",k,"Conectando o site. Em 1 a 2 minutos veja o resultado em Atividade; depois clique em Atualizar dados.")},()=>({key:"alc:"+$("alUrl").value,label:"Conectar site: "+$("alUrl").value})));
-RAPIDAS.push("aluguel-ranking","aluguel-estrategia","aluguel-conectar");
+RAPIDAS.push("aluguel-ranking","aluguel-estrategia","aluguel-conectar","aluguel-relatorio");
 function renderAll(){loadAluguel();renderAluguel();renderConsumo();renderBl();renderConc();renderSaude();renderArtigos();renderRelatorio();renderBing();renderFila();renderFeito();renderAgenda();renderAjustes();renderGoogle();renderDrafts();renderBlogs();renderCustos();renderSug();renderProdSel();renderQueue();renderProds();renderHist();renderRuns();renderIdeias()}
 function renderBlogs(){
   const maxQ=Math.max(1,...Object.keys(BLOGS).map(k=>queue(k).length));
