@@ -713,11 +713,15 @@ def main() -> None:
                     fora = _tm.limpar_fila(b)
                     if fora:
                         print(f"[{key}] saíram da fila (fora do tema):", *fora, sep="\n  - ")
-                    r = _tm.propor(b)
-                    print(f"[{key}] núcleo: {r['nucleo']}")
-                    for t in r["propostas"]:
-                        if t["status"] == "proposta":
-                            print(f"  - {t['categoria']} | dist {t['distancia']} | {t.get('buscas')} buscas | {t['produtos']}")
+                    from autopilot import automacao as _au
+                    p = _au._prefs(b)
+                    if _au.ligada(p, "temas") and os.getenv(b.get("wp_password_env") or "", ""):
+                        print(f"[{key}]", *_au.temas_auto(b, int(p.get("temas_por_semana") or 2)), sep="\n  - ")
+                    else:
+                        r = _tm.propor(b)
+                        print(f"[{key}] núcleo: {r['nucleo']}")
+                    for t in _tm.read_json(b.data_dir / "temas.json", {}).get("propostas", []):
+                        print(f"  - {t['categoria']} | {t['status']}{' (automático)' if t.get('automatico') else ''} | dist {t.get('distancia')} | {t.get('buscas')} buscas")
                 else:
                     status, _, cats = (args.kw or "").partition("|")
                     feitos = _tm.decidir(b, cats.split(";"), "ativo" if status == "ativo" else "recusado")

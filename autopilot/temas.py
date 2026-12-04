@@ -111,7 +111,7 @@ def propor(blog, n: int = 12) -> dict[str, Any]:
     return res
 
 
-def decidir(blog, categorias: list[str], status: str) -> list[str]:
+def decidir(blog, categorias: list[str], status: str, automatico: bool = False) -> list[str]:
     """Ativa (vai para nichos.json -> expandir poe pautas na fila) ou recusa temas sugeridos."""
     arq = blog.data_dir / "temas.json"
     t = read_json(arq, {})
@@ -122,9 +122,18 @@ def decidir(blog, categorias: list[str], status: str) -> list[str]:
         if p["categoria"].lower() not in alvo:
             continue
         p["status"] = status
+        p["automatico"] = automatico
+        p["decidido"] = datetime.now().isoformat(timespec="seconds")
         feitos.append(p["categoria"])
         if status == "ativo" and not any(n.get("categoria", "").lower() == p["categoria"].lower() for n in nichos):
             nichos.append({"categoria": p["categoria"], "descricao": p.get("descricao", ""), "seeds": p["seeds"], "n": 8, "feito": False})
+    if status == "recusado" and feitos:
+        # retirar: some a categoria dos temas ativos e as pautas dela que ainda nao foram escritas saem da fila
+        alvo_n = {f.lower() for f in feitos}
+        pautas = {k.lower() for n in nichos if n.get("categoria", "").lower() in alvo_n for k in n.get("pautas", [])}
+        nichos = [n for n in nichos if n.get("categoria", "").lower() not in alvo_n]
+        q = read_json(blog.data_dir / "queue.json", [])
+        write_json(blog.data_dir / "queue.json", [x for x in q if str(x.get("keyword", "")).lower() not in pautas])
     write_json(arq, t)
     write_json(blog.data_dir / "nichos.json", nichos)
     return feitos

@@ -34,6 +34,7 @@ TAREFAS = {
     "melhorar": ("acoes_auto", None, TODOS_OS_DIAS),
     "indexar": ("indexacao_auto", None, TODOS_OS_DIAS),
     "links": ("semanal_links", None, [0]),
+    "temas": ("temas_auto", None, [0]),
 }
 
 
@@ -265,8 +266,44 @@ def rodar_agenda(blog: Blog, hoje: int) -> list[str]:
             out.append(f"links: {r['links']} testados, {r['quebrados']} com problema, {r['consertados']} consertados, {r['precisam_de_voce']} precisam de você")
         except Exception as e:  # noqa: BLE001
             out.append(f"links: erro {str(e)[:150]}")
+    if hoje_e_dia(p, "temas", hoje) and p.get("tipo_site") != "aluguel":
+        try:
+            out += ["temas: " + m for m in temas_auto(blog, int(p.get("temas_por_semana") or 2))]
+        except Exception as e:  # noqa: BLE001
+            out.append(f"temas: erro {str(e)[:150]}")
     if hoje_e_dia(p, "melhorar", hoje):
         out += ["melhoria: " + m for m in aplicar_acoes(blog)]
     else:
         aplicar_acoes(blog, max_por_dia=0, forcar=True)  # so atualiza a lista
     return out
+
+
+def temas_auto(blog: Blog, por_semana: int = 2) -> list[str]:
+    """Aprova sozinho os melhores temas vizinhos (colados no nucleo primeiro, depois os de mais busca),
+    marca como 'aprovado automatico' e ja abre as pautas. Se nao houver sugestao pendente, pede novas."""
+    from . import temas
+    from .keywords import expandir_nicho
+    t = read_json(blog.data_dir / "temas.json", {})
+    pend = [x for x in t.get("propostas", []) if x.get("status") == "proposta"]
+    msgs = []
+    if not pend:
+        t = temas.propor(blog)
+        pend = [x for x in t.get("propostas", []) if x.get("status") == "proposta"]
+        msgs.append(f"{len(pend)} temas novos sugeridos")
+    pend.sort(key=lambda x: (x.get("distancia", 2), -(x.get("buscas") or 0)))
+    escolhidos = [x["categoria"] for x in pend[:max(0, por_semana)]]
+    if not escolhidos:
+        return msgs or ["nenhum tema novo"]
+    temas.decidir(blog, escolhidos, "ativo", automatico=True)
+    nichos = read_json(blog.data_dir / "nichos.json", [])
+    for nc in nichos:
+        if nc.get("feito") or nc.get("categoria") not in escolhidos:
+            continue
+        try:
+            its = expandir_nicho(blog, nc["categoria"], nc["seeds"], int(nc.get("n", 8)), nc.get("descricao", ""))
+            nc["feito"], nc["pautas"] = True, [i["keyword"] for i in its]
+        except Exception as e:  # noqa: BLE001
+            log(blog.data_dir, f"temas_auto {nc['categoria']}: {e}")
+    write_json(blog.data_dir / "nichos.json", nichos)
+    registrar(blog.data_dir, "tema aprovado automático", f"{len(escolhidos)} temas vizinhos ativados com pautas na fila", blog.url, escolhidos)
+    return msgs + [f"aprovado automático: {', '.join(escolhidos)}"]
