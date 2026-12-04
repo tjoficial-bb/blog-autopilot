@@ -142,6 +142,7 @@ def remover_trechos(blog: Blog, alvo: str, trechos: list[str]) -> list[str]:
     """Tira de posts/paginas publicados o paragrafo, item de lista ou etiqueta que contem cada trecho.
     alvo = url do post ou 'todos' (todos os posts e paginas). Para etiquetas curtas (ex.: bairro), so tira se o texto for igual."""
     from bs4 import BeautifulSoup
+    from .wordpress import WordPress
     wp = WordPress(blog)
     trechos = [" ".join(t.split()) for t in trechos if t.strip()]
     itens = []
