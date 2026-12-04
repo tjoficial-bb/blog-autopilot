@@ -1,1 +1,11 @@
-resultados: []
+resultados:
+- blog: brasmed
+  keyword: blutzucker nach dem essen
+  produto: dc-30940
+  publicar: sim
+  erro: "     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\
+    \  File \"/home/runner/work/blog-autopilot/blog-autopilot/autopilot/pipeline.py\"\
+    , line 274, in run_one\n    raise RuntimeError(f\"'{item['keyword']}' tem a mesma\
+    \ intencao de busca do post {canibal}: \"\nRuntimeError: 'blutzucker nach dem\
+    \ essen' tem a mesma intencao de busca do post https://brasmed.de/blutzucker-nach-dem-essen-normalwerte/:\
+    \ melhore aquele em vez de criar outro (evita canibalizacao no Google)\n"
