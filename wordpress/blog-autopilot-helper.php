@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Blog Autopilot Helper
  * Description: Blog Autopilot: campos SEO (Rank Math/Yoast/All in One SEO) pela API, barra de CTA no celular, robots.txt liberado para IAs, /llms.txt e aviso IndexNow (Bing/ChatGPT) ao publicar.
- * Version: 1.28
+ * Version: 1.29
  *
  * Instalacao: envie este arquivo para wp-content/mu-plugins/ (crie a pasta se nao existir).
  * Ou compacte em .zip e instale em Plugins > Adicionar novo > Enviar plugin.
@@ -19,7 +19,7 @@ if (defined('BAP_CARREGADO') || function_exists('bap_indexnow_key')) {
     return;
 }
 define('BAP_CARREGADO', __FILE__);
-defined('BAP_VERSION') || define('BAP_VERSION', '1.28');
+defined('BAP_VERSION') || define('BAP_VERSION', '1.29');
 // Seguranca: se este arquivo causar um erro fatal, volta sozinho para a copia anterior (.bak) no proximo acesso
 register_shutdown_function(function () {
     $e = error_get_last();
@@ -683,8 +683,11 @@ add_action('wp_head', function () {
     if (is_admin() || is_user_logged_in() || is_preview()) return;
     $id = (string) get_option('bap_ga4', '');
     if (!preg_match('/^G-[A-Z0-9]{4,16}$/', $id)) return;
-    echo '<script async src="https://www.googletagmanager.com/gtag/js?id=' . esc_attr($id) . '"></script>'
-       . '<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config",' . wp_json_encode($id) . ');</script>';
+    // o script do Google (≈200 KB) so carrega depois que a pagina abriu ou no primeiro toque: nao atrasa o site
+    echo '<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config",' . wp_json_encode($id) . ');'
+       . '(function(){var f=0;function c(){if(f)return;f=1;var s=document.createElement("script");s.async=1;s.src="https://www.googletagmanager.com/gtag/js?id=' . esc_js($id) . '";document.head.appendChild(s)}'
+       . '["scroll","pointerdown","keydown","touchstart"].forEach(function(e){addEventListener(e,c,{once:true,passive:true})});'
+       . 'addEventListener("load",function(){setTimeout(c,2500)})})();</script>';
 }, 1);
 add_action('rest_api_init', function () {
     register_rest_route('autopilot/v1', '/ga4', array(
@@ -697,6 +700,41 @@ add_action('rest_api_init', function () {
             return array('ok' => true, 'ga4' => $id);
         },
     ));
+});
+
+// 9d) Velocidade: imagens do texto com largura e altura (sem pulo de layout), a primeira sem espera,
+//     e a fonte do tema de blocos pre-carregada
+add_filter('the_content', function ($c) {
+    if (is_admin() || !is_singular() || strpos($c, '<img') === false) return $c;
+    $n = 0;
+    return preg_replace_callback('/<img\b[^>]*>/i', function ($m) use (&$n) {
+        $tag = $m[0];
+        $n++;
+        if (!preg_match('/\swidth=/i', $tag) && preg_match('/\ssrc=["\']([^"\']+)["\']/i', $tag, $u) && strpos($u[1], '/wp-content/uploads/') !== false) {
+            $id = attachment_url_to_postid(preg_replace('/-\d+x\d+(?=\.\w+$)/', '', $u[1]));
+            $meta = $id ? wp_get_attachment_metadata($id) : null;
+            if ($meta && !empty($meta['width']) && !empty($meta['height'])) {
+                $tag = preg_replace('/<img\b/i', '<img width="' . (int) $meta['width'] . '" height="' . (int) $meta['height'] . '"', $tag, 1);
+            }
+        }
+        if ($n === 1 && strpos($tag, 'fetchpriority') === false) {
+            $tag = preg_replace('/\sloading=["\']lazy["\']/i', '', $tag);
+            $tag = preg_replace('/<img\b/i', '<img fetchpriority="high"', $tag, 1);
+        } elseif (stripos($tag, 'loading=') === false) {
+            $tag = preg_replace('/<img\b/i', '<img loading="lazy"', $tag, 1);
+        }
+        return $tag;
+    }, $c);
+}, 30);
+add_action('wp_head', function () {
+    if (function_exists('wp_is_block_theme') && wp_is_block_theme() && get_stylesheet() === 'twentytwentyfive') {
+        echo '<link rel="preload" href="' . esc_url(get_theme_file_uri('assets/fonts/manrope/Manrope-VariableFont_wght.woff2')) . '" as="font" type="font/woff2" crossorigin>';
+    }
+}, 2);
+// emojis do WordPress: script que nenhum site usa
+add_action('init', function () {
+    remove_action('wp_head', 'print_emoji_detection_script', 7);
+    remove_action('wp_print_styles', 'print_emoji_styles');
 });
 
 // 10) Textos do tema no idioma do site (o tema so vem em ingles): "View Post" -> "Weiterlesen" etc.
