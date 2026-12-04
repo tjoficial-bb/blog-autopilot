@@ -321,6 +321,19 @@ def landing(lang: str, d: dict) -> str:
               f'<a class="bap-lx-btn" href="#orcamento">{_e(tl["orc"])}</a></div></section></div>')
 
 
+def ctas_meio(html_body: str, lang: str, tema: str, max_ctas: int = 3) -> str:
+    """Caixas de contato no meio do artigo (a cada 2 secoes), para quem nao chega ao fim falar com a empresa."""
+    tl = TL.get(lang, TL["pt"])
+    frases = [f"Precisa resolver {tema} agora?", "Prefere falar com um profissional?", "Quer um orçamento sem compromisso?"]
+    pos = [m.start() for m in re.finditer(r"<h2", html_body)]
+    alvos = pos[2::2][:max_ctas]  # antes da 3a, 5a, 7a secao
+    for i, p in enumerate(sorted(alvos, reverse=True)):
+        caixa = (f'<div class="bap-lx bap-lx-local bap-lx-cta-meio"><p class="bap-lx-h">{_e(frases[(len(alvos) - 1 - i) % len(frases)])}</p>'
+                 f'<div class="bap-lx-row">{_wa(tl["whats"])}{_tel(tl["ligar"])}<a class="bap-lx-btn" href="#orcamento">{_e(tl["orc"])}</a></div></div>')
+        html_body = html_body[:p] + caixa + html_body[p:]
+    return html_body
+
+
 RENDER: dict[str, Callable] = {"loja": _loja, "revista": _revista, "ranking": _ranking, "comparador": _comparador,
                                "review": _review, "bridge": _bridge, "servico": _servico, "orcamento": _orcamento}
 
@@ -414,6 +427,7 @@ CSS = """
 .bap-lead-form{display:grid;gap:8px}.bap-lead-form input,.bap-lead-form textarea{width:100%;font:inherit;font-size:16px;padding:12px;border:1px solid #cbd5e1;border-radius:8px;color:#111;background:#fff}
 .bap-hp{position:absolute!important;left:-9999px!important}.bap-lead-ok{background:#dcfce7;color:#14532d;border-radius:8px;padding:10px}
 .bap-lx-orc .bap-lx-cols{align-items:start}
+.bap-lx-cta-meio{padding:16px 18px}.bap-lx-cta-meio .bap-lx-h{margin:0 0 4px!important}
 .bap-landing{padding:0;border:0;border-radius:0;background:transparent;margin:0}
 .bap-landing h1{font-size:clamp(30px,5vw,48px)!important;line-height:1.08!important;margin:.2em 0 .3em!important;color:#fff!important}
 .bap-landing h2{font-size:clamp(24px,3.4vw,34px)!important;line-height:1.15!important;margin:0 0 18px!important}

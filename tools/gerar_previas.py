@@ -59,7 +59,12 @@ for mid, m in L.MODELOS.items():
     art = (f"<p>{INTRO[fam]}</p><h2>O que observar antes de escolher</h2><p>Este é o texto normal do artigo, escrito pelo sistema "
            "com a palavra-chave, as dúvidas das pessoas e as fontes. O layout entra antes e depois dele.</p>"
            "<h2>Perguntas frequentes</h2><p><b>Exemplo de pergunta?</b> Exemplo de resposta curta e útil.</p>")
-    body = L.inserir(art, partes)
+    if fam == "local":
+        art = (f"<p>{INTRO[fam]}</p>" + "".join(f"<h2>Seção {i} do artigo</h2><p>Texto do artigo sobre o tema, com dicas e respostas para as dúvidas mais comuns.</p>" for i in range(1, 6))
+               + "<h2>Perguntas frequentes</h2><p><b>Exemplo de pergunta?</b> Exemplo de resposta curta e útil.</p>")
+        body = L.ctas_meio(L.inserir(art, partes), "pt", "o entupimento")
+    else:
+        body = L.inserir(art, partes)
     page = f"""<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Modelo {m['nome']}</title><style>body{{margin:0;background:#f4f4f5;font:17px/1.7 Georgia,serif;color:#1d1d1f}}
 .note{{font:14px/1.5 system-ui,sans-serif;background:#1f2937;color:#fff;padding:10px 16px}}main{{max-width:760px;margin:0 auto;background:#fff;padding:26px 20px 40px}}

@@ -339,6 +339,8 @@ def main() -> None:
         lead.setdefault("servico", est.get("nicho") or b.get("niche") or "")
         lead.setdefault("cidade", (est.get("cidade") or "").split(",")[0].strip())
         lead.setdefault("uf", ((est.get("cidade") or "").split(",") + [""])[1].strip())
+        lead.setdefault("barra", True)
+        lead.setdefault("modo_servico", True)
         lead.setdefault("empresa", est.get("nome_marca") or "")
         pref["lead"] = lead
         _wj(b.data_dir / "preferencias.json", pref)

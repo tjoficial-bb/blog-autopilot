@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Blog Autopilot Helper
  * Description: Blog Autopilot: campos SEO (Rank Math/Yoast/All in One SEO) pela API, barra de CTA no celular, robots.txt liberado para IAs, /llms.txt e aviso IndexNow (Bing/ChatGPT) ao publicar.
- * Version: 1.17
+ * Version: 1.18
  *
  * Instalacao: envie este arquivo para wp-content/mu-plugins/ (crie a pasta se nao existir).
  * Ou compacte em .zip e instale em Plugins > Adicionar novo > Enviar plugin.
@@ -19,7 +19,7 @@ if (defined('BAP_CARREGADO') || function_exists('bap_indexnow_key')) {
     return;
 }
 define('BAP_CARREGADO', __FILE__);
-defined('BAP_VERSION') || define('BAP_VERSION', '1.17');
+defined('BAP_VERSION') || define('BAP_VERSION', '1.18');
 // Seguranca: se este arquivo causar um erro fatal, volta sozinho para a copia anterior (.bak) no proximo acesso
 register_shutdown_function(function () {
     $e = error_get_last();
@@ -322,8 +322,19 @@ CSS
 // 6b2) Pagina principal (landing): sem cara de blog (sem titulo do tema, data, barra lateral, comentarios) e largura total
 add_filter('body_class', function ($c) {
     if (is_singular()) { $p = get_post(); if ($p && strpos((string) $p->post_content, 'bap-landing') !== false) $c[] = 'bap-landing-page'; }
+    if (is_single() && function_exists('bap_lead_cfg')) { $l = bap_lead_cfg(); if (!empty($l['modo_servico'])) $c[] = 'bap-modo-servico'; }
     return $c;
 });
+// 6b3) Site de aluguel: artigos com cara de pagina de servico (titulo fica; somem barra lateral, data, autor, comentarios, relacionados do tema)
+add_action('wp_head', function () {
+    if (!is_single() || !function_exists('bap_lead_cfg')) return;
+    $l = bap_lead_cfg();
+    if (empty($l['modo_servico'])) return;
+    echo '<style id="bap-modo-servico">body.bap-modo-servico .entry-meta,body.bap-modo-servico .post-meta,body.bap-modo-servico #secondary,body.bap-modo-servico .sidebar,body.bap-modo-servico aside.widget-area,'
+       . 'body.bap-modo-servico .comments-area,body.bap-modo-servico #comments,body.bap-modo-servico .post-navigation,body.bap-modo-servico .related-posts,body.bap-modo-servico .author-box{display:none!important}'
+       . 'body.bap-modo-servico #primary,body.bap-modo-servico .content-area,body.bap-modo-servico .site-main,body.bap-modo-servico article{width:100%!important;max-width:920px!important;float:none!important;margin-left:auto!important;margin-right:auto!important}'
+       . '</style>';
+}, 60);
 add_action('wp_head', function () {
     if (!is_singular()) return;
     $p = get_post();
@@ -393,7 +404,7 @@ add_action('rest_api_init', function () {
             foreach (array('empresa', 'whatsapp', 'telefone', 'email', 'mensagem') as $k) {
                 if (isset($p[$k])) $c[$k] = $k === 'email' ? sanitize_email($p[$k]) : sanitize_text_field($p[$k]);
             }
-            foreach (array('ativo', 'flutuante', 'barra') as $k) {
+            foreach (array('ativo', 'flutuante', 'barra', 'modo_servico') as $k) {
                 if (isset($p[$k])) $c[$k] = (bool) $p[$k];
             }
             update_option('bap_lead', $c, false);

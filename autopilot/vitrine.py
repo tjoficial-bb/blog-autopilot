@@ -92,7 +92,11 @@ def aplicar(blog: Blog, item: dict, product: Any, final_html: str) -> tuple[str,
             link = lambda pr: "#bap-wa"  # noqa: E731
         partes = layouts.render(modelo, blog.language_code, dados, link)
         log(blog.data_dir, f"Layout '{modelo}' ({fam}) aplicado no artigo")
-        return layouts.inserir(final_html, partes), modelo
+        novo = layouts.inserir(final_html, partes)
+        if fam == "local":  # artigo de site de aluguel com cara de landing: contato no topo, no meio e no fim
+            tema = (p.get("lead") or {}).get("servico") or item["keyword"]
+            novo = layouts.ctas_meio(novo, blog.language_code, tema)
+        return novo, modelo
     except Exception as e:  # noqa: BLE001
         log(blog.data_dir, f"Layout {modelo}: nao aplicado ({e})")
         return final_html, None
