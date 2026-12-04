@@ -223,7 +223,7 @@ def cmd_pedidos(blogs, arquivo: str | None = None) -> None:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description="Blog Autopilot")
-    ap.add_argument("acao", choices=["check", "analisar", "pautas", "escrever", "diario", "pedidos", "atualizar", "nicho", "ofertas", "catalogo", "produto-pautas", "arrumar-wp", "rascunhos", "aprovar", "seo", "indexar", "capas", "config-site", "bing", "duplicados", "confianca", "links-internos", "minutos-registrar", "minutos-ok", "idioma", "concorrencia", "links", "trocar-link", "volumes", "expandir", "backlinks", "consumo", "lead-config", "aluguel-ranking", "aluguel-estrategia", "aluguel-conectar", "aluguel-relatorio", "dominio", "aluguel-landing"])
+    ap.add_argument("acao", choices=["check", "analisar", "pautas", "escrever", "diario", "pedidos", "atualizar", "nicho", "ofertas", "catalogo", "produto-pautas", "arrumar-wp", "rascunhos", "aprovar", "seo", "indexar", "capas", "config-site", "bing", "duplicados", "confianca", "links-internos", "minutos-registrar", "minutos-ok", "idioma", "concorrencia", "links", "trocar-link", "volumes", "expandir", "backlinks", "consumo", "lead-config", "aluguel-ranking", "aluguel-estrategia", "aluguel-conectar", "aluguel-relatorio", "dominio", "aluguel-landing", "corrigir-textos"])
     ap.add_argument("blog", nargs="?")
     ap.add_argument("--kw", help="palavra-chave especifica (pula a fila)")
     ap.add_argument("--n", type=int, default=30, help="quantas pautas gerar")
@@ -249,6 +249,37 @@ def main() -> None:
         print(f"Digistore24: {len(offers)} ofertas salvas em data/ofertas/digistore24.json")
         for o in offers[:15]:
             print(f"  {o['product_id']}  {o['name']}  lang={o['language']}  comissao={o['commission']}")
+        return
+
+    if args.acao == "corrigir-textos":
+        # conserta textos fixos em posts ja publicados (rotulos em ingles, FAQ repetido, link para post de exemplo)
+        import re as _re
+        from autopilot.pipeline import T as _T, tira_faq_repetido
+        from autopilot.wordpress import WordPress
+        b = blogs[args.blog]
+        lang = b.language_code
+        wp = WordPress(b)
+        n = 0
+        for p in wp.all_posts():
+            raw = wp.get_post(p["id"])["content"]["raw"]
+            novo = raw
+            if lang != "en":
+                for chave in ("faq", "sources"):
+                    novo = novo.replace(">" + _T[chave]["en"], ">" + _T[chave].get(lang, _T[chave]["en"]))
+                novo = novo.replace(_T["updated"]["en"] + " ", _T["updated"].get(lang, "") + " ")
+            novo = _re.sub(r"Precisa resolver ([^<?]+?) agora\?", r"Precisa de \1 agora?", novo)
+            novo = _re.sub(r'<a\s[^>]*href="[^"]*/(?:hello-world|ola-mundo)/?"[^>]*>(.*?)</a>', r"\1", novo, flags=_re.S)
+            if novo.count(">" + _T["faq"].get(lang, "FAQ")) > 1:
+                novo = tira_faq_repetido(novo)
+            if novo != raw:
+                wp.update_post(p["id"], {"content": novo})
+                n += 1
+                print(f"[{args.blog}] corrigido: {p['link']}")
+        try:
+            wp.session.post(f"{b.url}/wp-json/autopilot/v1/purge", timeout=60)
+        except Exception:  # noqa: BLE001
+            pass
+        print(f"[{args.blog}] {n} posts corrigidos")
         return
 
     if args.acao == "aluguel-landing":
