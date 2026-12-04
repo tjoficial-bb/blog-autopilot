@@ -1,9 +1,9 @@
 {
-  "atualizado": "2026-12-03T21:34:06-03:00",
+  "atualizado": "2026-12-03T21:37:56-03:00",
   "claude": {
-    "mes": 6.7338,
-    "hoje": 0.0024,
-    "chamadas_mes": 765,
+    "mes": 6.7348,
+    "hoje": 0.0034,
+    "chamadas_mes": 766,
     "buscas_web_mes": 188,
     "por_tarefa": {
       "pesquisa": 3.1951,
@@ -18,9 +18,9 @@
     "por_dia": {
       "2026-12-02": 1.9454,
       "2026-12-03": 4.786,
-      "2026-12-04": 0.0024
+      "2026-12-04": 0.0034
     },
-    "total_registrado": 6.7338,
+    "total_registrado": 6.7348,
     "limites": {
       "diario": 5,
       "mensal": 50,
@@ -42,7 +42,7 @@
     "limite": 75
   },
   "github": {
-    "usados": 2934,
+    "usados": 2936,
     "limite_sistema": 5500,
     "incluidos": 3000,
     "excedente_min": 0,
@@ -60,7 +60,8 @@
       "aprovar": 3,
       "duplicados": 4,
       "consumo": 2,
-      "aluguel-estrategia": 2
+      "aluguel-estrategia": 2,
+      "aluguel-relatorio": 2
     }
   },
   "gratis": [
