@@ -54,16 +54,18 @@ TL = {  # textos dos modelos locais
     "pt": dict(whats="Chamar no WhatsApp", ligar="Ligar agora", orc="Pedir orçamento grátis", servicos="Serviços", bairros="Atendemos em",
                passos="Como funciona", porque="Por que escolher", nome="Seu nome", tel="WhatsApp ou telefone", msg="O que você precisa?",
                enviar="Enviar pedido de orçamento", ok="Recebemos seu pedido! Respondemos em breve.", resposta="Resposta rápida, sem compromisso",
-               etapa="Passo"),
+               etapa="Passo", fazemos="O que fazemos", ou_form="ou peça orçamento pelo formulário ↓", local="Atendimento em",
+               garantias=["Orçamento sem compromisso", "Resposta rápida pelo WhatsApp", "Atendimento em toda a cidade"],
+               fale="Fale agora com um especialista", fale_sub="Conte o problema pelo WhatsApp ou deixe seu contato que retornamos."),
     "de": dict(whats="Per WhatsApp schreiben", ligar="Jetzt anrufen", orc="Kostenloses Angebot anfordern", servicos="Leistungen", bairros="Einsatzgebiet",
                passos="So funktioniert's", porque="Warum wir", nome="Ihr Name", tel="Telefon", msg="Worum geht es?", enviar="Anfrage senden",
-               ok="Danke! Wir melden uns in Kürze.", resposta="Schnelle Antwort, unverbindlich", etapa="Schritt"),
+               ok="Danke! Wir melden uns in Kürze.", resposta="Schnelle Antwort, unverbindlich", etapa="Schritt", fazemos="Unsere Leistungen", ou_form="oder Angebot per Formular anfordern ↓", local="Im Einsatz in", garantias=["Unverbindliches Angebot", "Schnelle Antwort per WhatsApp", "Im ganzen Stadtgebiet"], fale="Jetzt mit einem Fachmann sprechen", fale_sub="Schildern Sie das Problem per WhatsApp oder hinterlassen Sie Ihre Nummer."),
     "en": dict(whats="Message us on WhatsApp", ligar="Call now", orc="Get a free quote", servicos="Services", bairros="Areas we serve",
                passos="How it works", porque="Why choose us", nome="Your name", tel="Phone", msg="What do you need?", enviar="Request my quote",
-               ok="Thanks! We'll get back to you shortly.", resposta="Fast reply, no obligation", etapa="Step"),
+               ok="Thanks! We'll get back to you shortly.", resposta="Fast reply, no obligation", etapa="Step", fazemos="What we do", ou_form="or request a quote with the form ↓", local="Serving", garantias=["Free, no-obligation quote", "Fast reply on WhatsApp", "We cover the whole city"], fale="Talk to a specialist now", fale_sub="Describe the problem on WhatsApp or leave your number and we will call you back."),
     "es": dict(whats="Escríbenos por WhatsApp", ligar="Llamar ahora", orc="Pide tu cotización gratis", servicos="Servicios", bairros="Zonas que atendemos",
                passos="Cómo funciona", porque="Por qué elegirnos", nome="Tu nombre", tel="WhatsApp o teléfono", msg="¿Qué necesitas?",
-               enviar="Enviar solicitud", ok="¡Recibimos tu solicitud! Te respondemos pronto.", resposta="Respuesta rápida, sin compromiso", etapa="Paso"),
+               enviar="Enviar solicitud", ok="¡Recibimos tu solicitud! Te respondemos pronto.", resposta="Respuesta rápida, sin compromiso", etapa="Paso", fazemos="Lo que hacemos", ou_form="o pide tu cotización con el formulario ↓", local="Atendemos en", garantias=["Cotización sin compromiso", "Respuesta rápida por WhatsApp", "Atendemos toda la ciudad"], fale="Habla ahora con un especialista", fale_sub="Cuéntanos el problema por WhatsApp o deja tu número y te llamamos."),
 }
 
 MODELOS: dict[str, dict[str, Any]] = {
@@ -272,19 +274,28 @@ def _form(tl: dict) -> str:
 
 def _servico(lang, d, link):
     tl = TL.get(lang, TL["pt"])
-    topo = (f'<div class="bap-lx bap-lx-local"><p class="bap-lx-h">{_e(d.get("chamada") or tl["orc"])}</p><p class="bap-lx-mut">{_e(tl["resposta"])}</p>'
-            f'<div class="bap-lx-row">{_wa(tl["whats"])}{_tel(tl["ligar"])}</div></div>')
-    sv = d.get("servicos") or []
+    cidade = d.get("cidade") or ""
+    gar = "".join(f"<li>{_e(x)}</li>" for x in tl["garantias"])
+    topo = (f'<div class="bap-lx bap-sv-hero"><div class="bap-sv-txt">'
+            + (f'<p class="bap-sv-kicker">📍 {_e(tl["local"])} {_e(cidade)}</p>' if cidade else "")
+            + f'<p class="bap-sv-title">{_e(d.get("chamada") or tl["orc"])}</p><ul class="bap-sv-check">{gar}</ul></div>'
+            f'<div class="bap-sv-act">{_wa("💬 " + tl["whats"], "bap-sv-big")}{_tel("📞 " + tl["ligar"])}'
+            f'<a class="bap-sv-link" href="#orcamento">{_e(tl["ou_form"])}</a></div></div>')
     corpo = ""
+    sv = d.get("servicos") or []
     if sv:
-        corpo += (f'<div class="bap-lx"><p class="bap-lx-h">{_e(tl["servicos"])}</p><div class="bap-lx-grid">' +
-                  "".join(f'<div class="bap-lx-pick"><p class="bap-lx-name">{_e(s.get("titulo"))}</p><p>{_e(s.get("texto"))}</p></div>' for s in sv) + "</div></div>")
+        corpo += (f'<div class="bap-lx bap-sv-sec"><p class="bap-sv-h">{_e(tl["fazemos"])}</p><div class="bap-sv-grid">' +
+                  "".join(f'<div class="bap-sv-card"><span class="bap-sv-ic">✓</span><p class="bap-sv-ct">{_e(s.get("titulo"))}</p><p>{_e(s.get("texto"))}</p></div>' for s in sv) +
+                  "</div></div>")
     if d.get("passos"):
-        corpo += (f'<div class="bap-lx"><p class="bap-lx-h">{_e(tl["passos"])}</p><ol class="bap-lx-steps">' +
-                  "".join(f"<li>{_e(x)}</li>" for x in d["passos"]) + "</ol></div>")
+        corpo += (f'<div class="bap-lx bap-sv-sec bap-sv-alt"><p class="bap-sv-h">{_e(tl["passos"])}</p><ol class="bap-sv-steps">' +
+                  "".join(f"<li><span>{i + 1}</span><p>{_e(x)}</p></li>" for i, x in enumerate(d["passos"][:3])) + "</ol></div>")
     if d.get("bairros"):
-        corpo += f'<div class="bap-lx"><p class="bap-lx-h">{_e(tl["bairros"])}</p><p class="bap-lx-tags">' + "".join(f"<span>{_e(b)}</span>" for b in d["bairros"]) + "</p></div>"
-    corpo += f'<div class="bap-lx bap-lx-local" id="orcamento"><p class="bap-lx-h">{_e(tl["orc"])}</p>{_form(tl)}<div class="bap-lx-row">{_wa(tl["whats"])}</div></div>'
+        corpo += (f'<div class="bap-lx bap-sv-sec"><p class="bap-sv-h">{_e(tl["bairros"])}</p><p class="bap-sv-chips">' +
+                  "".join(f"<span>📍 {_e(b)}</span>" for b in d["bairros"]) + "</p></div>")
+    corpo += (f'<div class="bap-lx bap-sv-final" id="orcamento"><div class="bap-sv-fl"><p class="bap-sv-title">{_e(tl["fale"])}</p>'
+              f'<p>{_e(tl["fale_sub"])}</p><ul class="bap-sv-check">{gar}</ul>{_wa("💬 " + tl["whats"], "bap-sv-big")}</div>'
+              f'<div class="bap-sv-fr"><p class="bap-sv-h">{_e(tl["orc"])}</p>{_form(tl)}</div></div>')
     return {"topo": topo, "corpo": corpo}
 
 
@@ -328,8 +339,8 @@ def ctas_meio(html_body: str, lang: str, tema: str, max_ctas: int = 3) -> str:
     pos = [m.start() for m in re.finditer(r"<h2", html_body)]
     alvos = pos[2::2][:max_ctas]  # antes da 3a, 5a, 7a secao
     for i, p in enumerate(sorted(alvos, reverse=True)):
-        caixa = (f'<div class="bap-lx bap-lx-local bap-lx-cta-meio"><p class="bap-lx-h">{_e(frases[(len(alvos) - 1 - i) % len(frases)])}</p>'
-                 f'<div class="bap-lx-row">{_wa(tl["whats"])}{_tel(tl["ligar"])}<a class="bap-lx-btn" href="#orcamento">{_e(tl["orc"])}</a></div></div>')
+        caixa = (f'<div class="bap-lx bap-sv-banner"><span class="bap-sv-bi">💬</span><div class="bap-sv-bt"><p class="bap-sv-bh">{_e(frases[(len(alvos) - 1 - i) % len(frases)])}</p>'
+                 f'<p class="bap-sv-bs">{_e(tl["resposta"])}</p></div><div class="bap-sv-ba">{_wa(tl["whats"])}<a class="bap-lx-btn bap-sv-ghost" href="#orcamento">{_e(tl["orc"])}</a></div></div>')
         html_body = html_body[:p] + caixa + html_body[p:]
     return html_body
 
@@ -427,7 +438,36 @@ CSS = """
 .bap-lead-form{display:grid;gap:8px}.bap-lead-form input,.bap-lead-form textarea{width:100%;font:inherit;font-size:16px;padding:12px;border:1px solid #cbd5e1;border-radius:8px;color:#111;background:#fff}
 .bap-hp{position:absolute!important;left:-9999px!important}.bap-lead-ok{background:#dcfce7;color:#14532d;border-radius:8px;padding:10px}
 .bap-lx-orc .bap-lx-cols{align-items:start}
-.bap-lx-cta-meio{padding:16px 18px}.bap-lx-cta-meio .bap-lx-h{margin:0 0 4px!important}
+.bap-lx-cta-meio{padding:16px 18px}
+.bap-sv-hero{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:22px;align-items:center;background:linear-gradient(135deg,#0b3b5c 0%,#0f5e8c 60%,#1277b0 100%);color:#fff;border:0;border-radius:18px;padding:clamp(20px,3.5vw,34px);box-shadow:0 14px 34px rgba(11,59,92,.28)}
+.bap-sv-kicker{display:inline-block;background:rgba(255,255,255,.15);border-radius:99px;padding:4px 12px;font-weight:700;font-size:.85em;margin:0 0 8px!important}
+.bap-sv-title{font-size:clamp(21px,2.6vw,28px);font-weight:800;line-height:1.2;margin:0 0 10px!important}
+.bap-sv-check{list-style:none;padding:0!important;margin:6px 0 0!important;display:grid;gap:5px}
+.bap-sv-check li{padding-left:26px;position:relative}.bap-sv-check li::before{content:"✓";position:absolute;left:0;top:0;width:19px;height:19px;border-radius:50%;background:#22c55e;color:#fff;font-size:.75em;font-weight:900;display:grid;place-items:center}
+.bap-sv-act{display:flex;flex-direction:column;gap:10px}
+.bap-sv-act .bap-lx-btn{margin:0;width:100%}.bap-sv-big{font-size:1.08em!important;padding:15px 18px!important;box-shadow:0 8px 20px rgba(37,211,102,.35)!important}
+.bap-sv-link{color:#cfe8fb!important;text-align:center;font-size:.9em}
+.bap-sv-sec{border:0;padding:clamp(18px,3vw,28px);background:#fff}.bap-sv-alt{background:#f1f6fb;border-radius:18px}
+.bap-sv-h{font-size:clamp(20px,2.4vw,26px);font-weight:800;margin:0 0 14px!important;color:#0b3b5c}
+.bap-sv-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.bap-sv-card{position:relative;background:#fff;border:1px solid #dbe7f1;border-radius:14px;padding:18px 16px 14px 56px;box-shadow:0 2px 8px rgba(15,94,140,.06);transition:transform .15s,box-shadow .15s}
+.bap-sv-card:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(15,94,140,.14)}
+.bap-sv-ic{position:absolute;left:16px;top:18px;width:28px;height:28px;border-radius:9px;background:#e0f2fe;color:#0f5e8c;font-weight:900;display:grid;place-items:center}
+.bap-sv-ct{font-weight:800;margin:0 0 4px!important;color:#0b3b5c}
+.bap-sv-steps{list-style:none;padding:0!important;margin:0!important;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+.bap-sv-steps li{background:#fff;border-radius:14px;padding:16px;display:flex;gap:12px;align-items:flex-start;box-shadow:0 2px 8px rgba(15,94,140,.06)}
+.bap-sv-steps li span{flex:none;width:34px;height:34px;border-radius:50%;background:#f59e0b;color:#111;font-weight:900;display:grid;place-items:center}
+.bap-sv-steps li p{margin:4px 0 0!important}
+.bap-sv-chips span{display:inline-block;background:#eef5fb;border:1px solid #dbe7f1;border-radius:99px;padding:5px 12px;margin:4px;font-size:.9em}
+.bap-sv-final{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;padding:0;border:0;border-radius:18px;overflow:hidden;box-shadow:0 14px 34px rgba(11,59,92,.22)}
+.bap-sv-fl{background:linear-gradient(135deg,#0b3b5c,#0f5e8c);color:#fff;padding:clamp(20px,3vw,30px)}.bap-sv-fl .bap-lx-btn{margin-top:16px}
+.bap-sv-fr{background:#fff;padding:clamp(20px,3vw,30px)}
+.bap-sv-banner{display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:#fff8e1;border:1px solid #fde68a;border-left:6px solid #f59e0b;border-radius:14px;padding:16px 18px}
+.bap-sv-bi{flex:none;width:46px;height:46px;border-radius:50%;background:#25d366;display:grid;place-items:center;font-size:1.3em}
+.bap-sv-bt{flex:1;min-width:180px}.bap-sv-bh{font-weight:800;font-size:1.08em;margin:0!important;color:#7c2d12}.bap-sv-bs{margin:2px 0 0!important;color:#78350f;font-size:.92em}
+.bap-sv-ba{display:flex;gap:8px;flex-wrap:wrap}.bap-sv-ba .bap-lx-btn{margin:0}
+.bap-sv-ghost{background:#fff;border-color:#f59e0b}
+@media(max-width:700px){.bap-sv-hero,.bap-sv-final{grid-template-columns:1fr}.bap-sv-ba{width:100%}.bap-sv-ba .bap-lx-btn{flex:1}}.bap-lx-cta-meio .bap-lx-h{margin:0 0 4px!important}
 .bap-landing{padding:0;border:0;border-radius:0;background:transparent;margin:0}
 .bap-landing h1{font-size:clamp(30px,5vw,48px)!important;line-height:1.08!important;margin:.2em 0 .3em!important;color:#fff!important}
 .bap-landing h2{font-size:clamp(24px,3.4vw,34px)!important;line-height:1.15!important;margin:0 0 18px!important}

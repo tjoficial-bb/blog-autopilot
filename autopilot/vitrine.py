@@ -89,6 +89,7 @@ def aplicar(blog: Blog, item: dict, product: Any, final_html: str) -> tuple[str,
             link = lambda pr: href  # noqa: E731
         else:
             dados = _dados_local(blog, item)
+            dados["cidade"] = (p.get("lead") or {}).get("cidade") or ""
             link = lambda pr: "#bap-wa"  # noqa: E731
         partes = layouts.render(modelo, blog.language_code, dados, link)
         log(blog.data_dir, f"Layout '{modelo}' ({fam}) aplicado no artigo")

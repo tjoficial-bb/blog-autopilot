@@ -35,7 +35,7 @@ DIG = {"produto": {"nome": "Programa Sono Profundo (exemplo)", "oque_e": "Progra
                    "nao_para_quem": ["tem apneia ou insônia grave sem acompanhamento", "procura solução de uma noite"],
                    "garantia": "7 dias para pedir o dinheiro de volta", "pros": ["bem organizado", "aulas curtas", "garantia"],
                    "contras": ["exige disciplina diária", "só em formato digital"], "veredito": "Bom ponto de partida para quem quer melhorar o sono com hábitos; não substitui o médico em casos graves."}}
-LOC = {"chamada": "Precisa de box, espelho ou vidro temperado em BH?", "servicos": [
+LOC = {"cidade": "Belo Horizonte", "chamada": "Precisa de box, espelho ou vidro temperado em BH?", "servicos": [
     {"titulo": "Box para banheiro", "texto": "Box de vidro temperado sob medida, instalado em poucos dias."},
     {"titulo": "Espelhos", "texto": "Espelhos para banheiro, sala e academia, com ou sem moldura."},
     {"titulo": "Janelas e portas", "texto": "Vidro temperado e laminado para janelas, portas e sacadas."},
