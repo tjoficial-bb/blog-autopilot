@@ -49,21 +49,23 @@ def run(blog: Blog) -> dict:
     try:
         r = wp.session.get(f"{blog.url}/wp-json/autopilot/v1/visitas", timeout=60)
         vis = r.json() if r.ok else {}
+        vis = vis if isinstance(vis, dict) else {}  # PHP devolve [] quando ainda nao ha visitas
         write_json(blog.data_dir / "visitas.json", vis)
     except Exception as e:  # noqa: BLE001
         log(blog.data_dir, f"relatorio: visitas {e}")
     try:
         r = wp.session.get(f"{blog.url}/wp-json/autopilot/v1/lead-stats", timeout=60)
         leads = r.json() if r.ok else {}
+        leads = leads if isinstance(leads, dict) else {}
         write_json(blog.data_dir / "leads.json", leads)
     except Exception as e:  # noqa: BLE001
         log(blog.data_dir, f"relatorio: contatos {e}")
     seo = read_json(blog.data_dir / "seo.json", {})
     hoje = date.today()
-    dias = vis.get("dias") or {}
+    dias = vis.get("dias") if isinstance(vis.get("dias"), dict) else {}
     ult30 = {d: n for d, n in dias.items() if d >= (hoje - timedelta(days=30)).isoformat()}
     mes = hoje.strftime("%Y-%m")
-    st = (leads.get("stats") or {})
+    st = leads.get("stats") if isinstance(leads.get("stats"), dict) else {}
     m = st.get(mes) or {}
     contatos = {"whatsapp": int(m.get("whatsapp") or 0), "telefone": int(m.get("telefone") or 0), "formulario": int(m.get("form") or 0)}
     contatos["total"] = sum(contatos.values())
@@ -84,7 +86,8 @@ def run(blog: Blog) -> dict:
     tot = seo.get("totais") or {}
     out = {"atualizado": datetime.now().isoformat(timespec="seconds"), "site": blog.url, "periodo": "ultimos 28-30 dias",
            "visitas_30d": sum(ult30.values()), "visitas_dia": [{"data": d, "visitas": n} for d, n in sorted(ult30.items())],
-           "fontes_mes": (vis.get("fontes") or {}).get(mes) or {}, "paginas_mes": dict(list(((vis.get("paginas") or {}).get(mes) or {}).items())[:15]),
+           "fontes_mes": (vis.get("fontes") if isinstance(vis.get("fontes"), dict) else {}).get(mes) or {},
+           "paginas_mes": dict(list(((vis.get("paginas") if isinstance(vis.get("paginas"), dict) else {}).get(mes) or {}).items())[:15]),
            "google": {"cliques": tot.get("cliques"), "impressoes": tot.get("impressoes"), "posicao": tot.get("posicao"), "ctr": tot.get("ctr")},
            "contatos_mes": contatos, "contatos_por_mes": {k: (v.get("form", 0) + v.get("whatsapp", 0) + v.get("telefone", 0)) for k, v in st.items()},
            "buscas": top[:25], "valor_anuncios_usd": valor,
