@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Blog Autopilot Helper
  * Description: Blog Autopilot: campos SEO (Rank Math/Yoast/All in One SEO) pela API, barra de CTA no celular, robots.txt liberado para IAs, /llms.txt e aviso IndexNow (Bing/ChatGPT) ao publicar.
- * Version: 1.24
+ * Version: 1.25
  *
  * Instalacao: envie este arquivo para wp-content/mu-plugins/ (crie a pasta se nao existir).
  * Ou compacte em .zip e instale em Plugins > Adicionar novo > Enviar plugin.
@@ -19,7 +19,7 @@ if (defined('BAP_CARREGADO') || function_exists('bap_indexnow_key')) {
     return;
 }
 define('BAP_CARREGADO', __FILE__);
-defined('BAP_VERSION') || define('BAP_VERSION', '1.24');
+defined('BAP_VERSION') || define('BAP_VERSION', '1.25');
 // Seguranca: se este arquivo causar um erro fatal, volta sozinho para a copia anterior (.bak) no proximo acesso
 register_shutdown_function(function () {
     $e = error_get_last();
@@ -396,7 +396,7 @@ add_action('wp_head', function () {
        . '.bap-topo-t{flex:1 1 100%}.bap-topo p{margin:0!important}.bap-topo-h{font-weight:800;font-size:1.15em;line-height:1.25}.bap-topo-s{color:#cfe8fb;font-size:.9em;margin-top:4px!important}'
        . '.bap-topo-b{display:flex;gap:8px;flex-wrap:wrap}.bap-topo-b a{display:inline-block;text-decoration:none!important;font-weight:800;border-radius:10px;padding:12px 18px;font-size:.98em;text-align:center}'
        . '.bap-topo-wa{background:#25d366;color:#fff!important;box-shadow:0 6px 16px rgba(37,211,102,.35)}.bap-topo-tel{background:#fff;color:#0b3b5c!important}'
-       . '@media(max-width:700px){.bap-topo{padding:14px;gap:10px;border-radius:12px}.bap-topo-b{width:100%}.bap-topo-b a{flex:1;padding:12px 8px}'
+       . '@media(max-width:700px){.bap-topo{padding:14px;gap:10px;border-radius:12px}.bap-topo-b{width:100%}.bap-topo-b a{flex:1;padding:12px 6px;white-space:nowrap;font-size:.92em}'
        . 'body.bap-modo-servico .wp-block-post-featured-image img{max-height:190px;object-fit:cover}}'
        . '.bap-barra-d{position:fixed;left:0;right:0;margin:0 auto;width:max-content;bottom:18px;transform:translateY(150%);z-index:99997;display:flex;align-items:center;gap:14px;background:#0b3b5c;color:#fff;border-radius:16px;padding:10px 12px 10px 20px;box-shadow:0 14px 34px rgba(0,0,0,.28);transition:transform .35s;max-width:calc(100% - 40px);font:15px/1.3 system-ui,sans-serif}'
        . '.bap-barra-d.on{transform:translateY(0)}.bap-barra-d span{white-space:nowrap}.bap-barra-d b{font-weight:800}.bap-barra-d a{text-decoration:none!important;font-weight:800;border-radius:10px;padding:11px 16px;white-space:nowrap}'
