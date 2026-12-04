@@ -237,3 +237,67 @@ def verificar_dominio(d: str) -> dict:
     out["conclusao"] = sinais
     write_json(DATA_DIR / "aluguel" / "dominios" / f"{slug(d)}.json", out)
     return out
+
+
+LANDING = {"type": "object", "properties": {
+    "kicker": {"type": "string"}, "titulo": {"type": "string"}, "subtitulo": {"type": "string"},
+    "garantias": {"type": "array", "items": {"type": "string"}},
+    "servicos": {"type": "array", "items": {"type": "object", "properties": {"titulo": {"type": "string"}, "texto": {"type": "string"},
+                                                                         "post": {"type": "integer"}}, "required": ["titulo", "texto", "post"]}},
+    "passos": {"type": "array", "items": {"type": "string"}}, "bairros": {"type": "array", "items": {"type": "string"}},
+    "faq": {"type": "array", "items": {"type": "object", "properties": {"pergunta": {"type": "string"}, "resposta": {"type": "string"}},
+                                       "required": ["pergunta", "resposta"]}},
+    "chamada_final": {"type": "string"}, "seo_titulo": {"type": "string"}, "seo_descricao": {"type": "string"}},
+    "required": ["kicker", "titulo", "subtitulo", "garantias", "servicos", "passos", "bairros", "faq", "chamada_final", "seo_titulo", "seo_descricao"]}
+
+
+def criar_landing(blog) -> dict:
+    """Cria (ou atualiza) a pagina principal do site de aluguel no estilo landing page e a coloca como pagina inicial."""
+    from . import layouts
+    from .pipeline import preferencias
+    from .wordpress import WordPress
+    import html as _h
+    pref = preferencias(blog)
+    lead = pref.get("lead") or {}
+    est = read_json(DATA_DIR / "aluguel" / str(blog.get("estrategia") or "x"), {}) if blog.get("estrategia") else {}
+    wp = WordPress(blog)
+    posts = wp.session.get(f"{blog.url}/wp-json/wp/v2/posts", params={"per_page": 100, "_fields": "id,link,title"}, timeout=60)
+    lista = [{"id": p["id"], "titulo": _h.unescape(p["title"]["rendered"]), "url": p["link"]} for p in (posts.json() if posts.ok else [])]
+    servico, cidade = lead.get("servico") or est.get("nicho") or blog.get("niche") or "", lead.get("cidade") or (est.get("cidade") or "").split(",")[0]
+    d = llm.structured(
+        f"Pagina principal (landing page) de um site de {servico} em {cidade}. Palavra principal: '{servico} em {cidade}' "
+        f"e variacoes ({', '.join(i['keyword'] for i in (est.get('ideias') or [])[:15])}).\n"
+        f"Paginas ja publicadas no site (id, titulo): {[(p['id'], p['titulo']) for p in lista][:60]}\n"
+        f"Bairros: {est.get('bairros') or ''}\n\n"
+        "Escreva em portugues do Brasil, direto e confiavel:\n"
+        "- kicker curto; titulo com a palavra principal (ex.: 'Desentupidora em BH: pia, vaso, ralo e esgoto'); subtitulo chamando para o WhatsApp.\n"
+        "- garantias: 3 frases VERDADEIRAS sem prometer o que depende da empresa (nada de '24 horas', 'X anos', 'garantia de N dias', "
+        "preco ou avaliacoes; use 'Orçamento sem compromisso', 'Atendimento em toda a cidade', 'Resposta rápida pelo WhatsApp').\n"
+        "- servicos: 4 a 6; em 'post' coloque o id da pagina publicada que fala desse servico, ou 0.\n"
+        "- passos: 3. bairros: 12 a 20 reais. faq: 6 perguntas reais com respostas curtas e honestas (preco: 'depende..., peça o orçamento').\n"
+        "- chamada_final curta. seo_titulo (ate 60 caracteres) e seo_descricao (ate 155) com a palavra principal.",
+        LANDING, max_tokens=5000, tag="aluguel-landing")
+    links = {p["id"]: p["url"] for p in lista}
+    for s in d.get("servicos") or []:
+        s["link"] = links.get(int(s.get("post") or 0))
+    conteudo = "<!-- wp:html -->" + layouts.landing("pt", d) + "<!-- /wp:html -->"
+    corpo = {"title": d["titulo"], "content": conteudo, "status": "publish",
+             "meta": {"rank_math_title": d["seo_titulo"], "rank_math_description": d["seo_descricao"],
+                      "rank_math_focus_keyword": f"{servico} {cidade}".strip()}}
+    pid = pref.get("landing_page_id")
+    if pid:
+        r = wp.session.post(f"{blog.url}/wp-json/wp/v2/pages/{pid}", json=corpo, timeout=90)
+        if r.status_code == 404:
+            pid = None
+    if not pid:
+        r = wp.session.post(f"{blog.url}/wp-json/wp/v2/pages", json={**corpo, "slug": "inicio"}, timeout=90)
+    r.raise_for_status()
+    pid = r.json()["id"]
+    s = wp.session.post(f"{blog.url}/wp-json/wp/v2/settings", json={"show_on_front": "page", "page_on_front": pid}, timeout=60)
+    pref["landing_page_id"] = pid
+    write_json(blog.data_dir / "preferencias.json", pref)
+    try:
+        wp.session.post(f"{blog.url}/wp-json/autopilot/v1/purge", timeout=60)
+    except Exception:  # noqa: BLE001
+        pass
+    return {"id": pid, "url": r.json().get("link"), "pagina_inicial": s.ok, "titulo": d["titulo"]}

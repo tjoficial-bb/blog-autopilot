@@ -53,6 +53,8 @@ JS = """<script>document.querySelectorAll('a[href="#bap-wa"],a[href="#bap-tel"]'
 document.querySelectorAll('.bap-lead-form').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();f.querySelector('.bap-lead-ok').hidden=false}));</script>"""
 for mid, m in L.MODELOS.items():
     fam = m["familia"]
+    if fam == "pagina":
+        continue
     partes = L.render(mid, "pt", DADOS[fam], lambda p: "#exemplo")
     art = (f"<p>{INTRO[fam]}</p><h2>O que observar antes de escolher</h2><p>Este é o texto normal do artigo, escrito pelo sistema "
            "com a palavra-chave, as dúvidas das pessoas e as fontes. O layout entra antes e depois dele.</p>"
@@ -65,5 +67,22 @@ h1{{font-size:1.8em;line-height:1.2}}h2{{font-size:1.35em;margin-top:1.5em}}.bap
 {L.CSS}</style></head><body><div class="note"><b>{m['nome']}</b> · {m['descricao']} Produtos, nomes e notas são fictícios.</div>
 <main><h1>{TITULO[fam]}</h1>{body}</main>{JS}</body></html>"""
     (OUT / f"{mid}.html").write_text(page, encoding="utf-8")
+LAND = {"kicker": "Atendimento em toda BH", "titulo": "Desentupidora em BH: pia, vaso, ralo e esgoto", "subtitulo": "Fale agora pelo WhatsApp e receba o orçamento sem compromisso.",
+        "garantias": ["Orçamento sem compromisso", "Atendimento em todas as regiões de BH", "Resposta rápida pelo WhatsApp"],
+        "servicos": [{"titulo": "Desentupimento de pia", "texto": "Pia de cozinha e banheiro, sem quebrar nada.", "link": "#"},
+                     {"titulo": "Vaso sanitário", "texto": "Vaso entupido resolvido com equipamento adequado.", "link": "#"},
+                     {"titulo": "Esgoto e caixa de gordura", "texto": "Limpeza e desobstrução da rede de esgoto.", "link": "#"},
+                     {"titulo": "Ralos", "texto": "Ralo de banheiro, área de serviço e quintal.", "link": "#"}],
+        "passos": ["Chame no WhatsApp e conte o problema", "Receba o orçamento", "Agende o atendimento"],
+        "bairros": ["Savassi", "Pampulha", "Barreiro", "Venda Nova", "Buritis", "Castelo", "Sion", "Cidade Nova"],
+        "faq": [{"pergunta": "Quanto custa desentupir uma pia?", "resposta": "Depende do tipo de entupimento; peça o orçamento pelo WhatsApp."},
+                {"pergunta": "Vocês atendem no fim de semana?", "resposta": "Consulte a disponibilidade pelo WhatsApp."}],
+        "chamada_final": "Entupiu? Fale com a gente agora."}
+BARRA = """<div class="bap-barra" style="display:flex"><a class="bap-b-wa" href="#bap-wa">WhatsApp</a><a href="#bap-tel">Ligar</a><a class="bap-b-orc" href="#orcamento">Orçamento</a></div>"""
+(OUT / "landing.html").write_text(f"""<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Modelo Página principal</title><style>body{{margin:0;font:17px/1.6 system-ui,sans-serif;color:#111;padding-bottom:60px}}main{{max-width:1180px;margin:0 auto;padding:16px}}
+.note{{font:14px/1.5 system-ui,sans-serif;background:#1f2937;color:#fff;padding:10px 16px}}{L.CSS}@media(min-width:821px){{.bap-barra{{display:none!important}}}}</style></head><body>
+<div class="note"><b>Página principal (landing)</b> · {L.MODELOS['landing']['descricao']} No celular aparece a barra fixa de contato embaixo. Textos de exemplo.</div>
+<main>{L.landing('pt', LAND)}</main>{BARRA}{JS}</body></html>""", encoding="utf-8")
 (OUT / "modelos.json").write_text(json.dumps(L.MODELOS, ensure_ascii=False, indent=1), encoding="utf-8")
 print("previas:", ", ".join(L.MODELOS))

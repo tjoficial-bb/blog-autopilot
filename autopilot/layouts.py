@@ -81,6 +81,8 @@ MODELOS: dict[str, dict[str, Any]] = {
                "descricao": "Curta e direta: problema, o que o produto propõe, 3 benefícios, garantia e botão. Para Digistore24/ClickBank/Hotmart."},
     "servico": {"familia": "local", "nome": "Serviço local", "inspiracao": "sites de rank & rent de serviços",
                 "descricao": "Faixa com WhatsApp e telefone no topo, serviços, bairros atendidos, como funciona e formulário de orçamento."},
+    "landing": {"familia": "pagina", "nome": "Página principal (landing)", "inspiracao": "landing pages de serviços locais que mais convertem",
+                "descricao": "Página inteira de vendas para a home do site de aluguel: chamada forte, WhatsApp e telefone, serviços, como funciona, bairros, dúvidas e formulário."},
     "orcamento": {"familia": "local", "nome": "Orçamento rápido", "inspiracao": "landing pages de geração de contatos",
                   "descricao": "Formulário de orçamento em destaque logo no começo, 3 passos e botão de WhatsApp fixo. Para pegar o máximo de contatos."},
 }
@@ -296,6 +298,29 @@ def _orcamento(lang, d, link):
     return {"topo": topo, "corpo": corpo}
 
 
+def landing(lang: str, d: dict) -> str:
+    """Pagina principal inteira (home do site de aluguel). d: titulo, subtitulo, garantias[], servicos[], passos[], bairros[], faq[], chamada_final."""
+    tl = TL.get(lang, TL["pt"])
+    gar = "".join(f"<li>{_e(x)}</li>" for x in (d.get("garantias") or [])[:4])
+    sv = "".join(f'<div class="bap-lp-card"><h3>{_e(x.get("titulo"))}</h3><p>{_e(x.get("texto"))}</p>'
+                 + (f'<a href="{_e(x.get("link"))}">{_e(d.get("saiba_mais") or "Saiba mais")} →</a>' if x.get("link") else "") + "</div>"
+                 for x in d.get("servicos") or [])
+    passos = "".join(f"<li>{_e(x)}</li>" for x in d.get("passos") or [])
+    bairros = "".join(f"<span>{_e(b)}</span>" for b in d.get("bairros") or [])
+    faq = "".join(f'<details><summary>{_e(q.get("pergunta"))}</summary><p>{_e(q.get("resposta"))}</p></details>' for q in d.get("faq") or [])
+    return (f'<div class="bap-lx bap-landing">'
+            f'<section class="bap-lp-hero"><div class="bap-lp-hero-txt"><p class="bap-lp-kicker">{_e(d.get("kicker"))}</p><h1>{_e(d.get("titulo"))}</h1>'
+            f'<p class="bap-lp-sub">{_e(d.get("subtitulo"))}</p><div class="bap-lx-row">{_wa(tl["whats"], "bap-lp-big")}{_tel(tl["ligar"])}</div>'
+            f'<ul class="bap-lp-gar">{gar}</ul></div>'
+            f'<div class="bap-lp-hero-form" id="orcamento"><p class="bap-lx-h">{_e(tl["orc"])}</p><p class="bap-lx-mut">{_e(tl["resposta"])}</p>{_form(tl)}</div></section>'
+            + (f'<section class="bap-lp-sec"><h2>{_e(tl["servicos"])}</h2><div class="bap-lp-grid">{sv}</div></section>' if sv else "")
+            + (f'<section class="bap-lp-sec bap-lp-alt"><h2>{_e(tl["passos"])}</h2><ol class="bap-lx-steps bap-lp-steps">{passos}</ol></section>' if passos else "")
+            + (f'<section class="bap-lp-sec"><h2>{_e(tl["bairros"])}</h2><p class="bap-lx-tags">{bairros}</p></section>' if bairros else "")
+            + (f'<section class="bap-lp-sec bap-lp-alt"><h2>{_e(d.get("faq_titulo") or "Dúvidas frequentes")}</h2><div class="bap-lp-faq">{faq}</div></section>' if faq else "")
+            + f'<section class="bap-lp-final"><h2>{_e(d.get("chamada_final"))}</h2><div class="bap-lx-row">{_wa(tl["whats"], "bap-lp-big")}{_tel(tl["ligar"])}'
+              f'<a class="bap-lx-btn" href="#orcamento">{_e(tl["orc"])}</a></div></section></div>')
+
+
 RENDER: dict[str, Callable] = {"loja": _loja, "revista": _revista, "ranking": _ranking, "comparador": _comparador,
                                "review": _review, "bridge": _bridge, "servico": _servico, "orcamento": _orcamento}
 
@@ -389,5 +414,30 @@ CSS = """
 .bap-lead-form{display:grid;gap:8px}.bap-lead-form input,.bap-lead-form textarea{width:100%;font:inherit;font-size:16px;padding:12px;border:1px solid #cbd5e1;border-radius:8px;color:#111;background:#fff}
 .bap-hp{position:absolute!important;left:-9999px!important}.bap-lead-ok{background:#dcfce7;color:#14532d;border-radius:8px;padding:10px}
 .bap-lx-orc .bap-lx-cols{align-items:start}
+.bap-landing{padding:0;border:0;border-radius:0;background:transparent;margin:0}
+.bap-landing h1{font-size:clamp(30px,5vw,48px)!important;line-height:1.08!important;margin:.2em 0 .3em!important;color:#fff!important}
+.bap-landing h2{font-size:clamp(24px,3.4vw,34px)!important;line-height:1.15!important;margin:0 0 18px!important}
+.bap-lp-hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:center;background:linear-gradient(135deg,#0b3b5c,#0f5e8c);color:#fff;border-radius:18px;padding:clamp(22px,4vw,48px)}
+.bap-lp-kicker{display:inline-block;background:rgba(255,255,255,.14);border-radius:99px;padding:4px 12px;font-weight:700;font-size:.85em;margin:0}
+.bap-lp-sub{font-size:1.15em;color:#dbeafe}
+.bap-lp-big{font-size:1.08em;padding:14px 24px}
+.bap-lp-gar{list-style:none;padding:0!important;margin:16px 0 0!important;display:grid;gap:6px}
+.bap-lp-gar li{padding-left:26px;position:relative}.bap-lp-gar li::before{content:"✓";position:absolute;left:0;color:#4ade80;font-weight:900}
+.bap-lp-hero-form{background:#fff;color:#111;border-radius:14px;padding:20px;box-shadow:0 18px 40px rgba(0,0,0,.25)}
+.bap-lp-hero-form .bap-lx-mut{color:#475569}
+.bap-lp-sec{padding:clamp(26px,4vw,48px) 4px}.bap-lp-alt{background:#f1f5f9;border-radius:18px;padding:clamp(22px,4vw,44px)}
+.bap-lp-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.bap-lp-card{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:18px}.bap-lp-card h3{margin:0 0 6px!important;font-size:1.15em!important}
+.bap-lp-card a{font-weight:700;color:#0f5e8c}
+.bap-lp-steps li{font-size:1.05em}
+.bap-lp-faq details{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:12px 16px;margin:8px 0}
+.bap-lp-faq summary{font-weight:700;cursor:pointer}
+.bap-lp-final{text-align:center;background:#0b3b5c;color:#fff;border-radius:18px;padding:clamp(24px,4vw,48px);margin:10px 0 30px}
+.bap-lp-final h2{color:#fff!important}.bap-lp-final .bap-lx-row{justify-content:center}
+@media(max-width:760px){.bap-lp-hero{grid-template-columns:1fr}}
+.bap-barra{position:fixed;left:0;right:0;bottom:0;z-index:99998;display:none;gap:0;background:#0b3b5c;box-shadow:0 -4px 16px rgba(0,0,0,.2);padding-bottom:env(safe-area-inset-bottom)}
+.bap-barra a{flex:1;text-align:center;color:#fff!important;text-decoration:none!important;font:700 15px/1.2 system-ui,sans-serif;padding:14px 6px}
+.bap-barra a.bap-b-wa{background:#25d366}.bap-barra a.bap-b-orc{background:#f59e0b;color:#111!important}
+@media(max-width:820px){.bap-barra{display:flex}body.bap-tem-barra{padding-bottom:58px}}
 @media(max-width:600px){.bap-lx{padding:14px;border-radius:10px}.bap-lx-pc,.bap-lx-cols{grid-template-columns:1fr}.bap-lx-big{max-width:none}.bap-lx-dhead{flex-direction:column}}
 """

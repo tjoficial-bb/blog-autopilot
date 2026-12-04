@@ -223,7 +223,7 @@ def cmd_pedidos(blogs, arquivo: str | None = None) -> None:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description="Blog Autopilot")
-    ap.add_argument("acao", choices=["check", "analisar", "pautas", "escrever", "diario", "pedidos", "atualizar", "nicho", "ofertas", "catalogo", "produto-pautas", "arrumar-wp", "rascunhos", "aprovar", "seo", "indexar", "capas", "config-site", "bing", "duplicados", "confianca", "links-internos", "minutos-registrar", "minutos-ok", "idioma", "concorrencia", "links", "trocar-link", "volumes", "expandir", "backlinks", "consumo", "lead-config", "aluguel-ranking", "aluguel-estrategia", "aluguel-conectar", "aluguel-relatorio", "dominio"])
+    ap.add_argument("acao", choices=["check", "analisar", "pautas", "escrever", "diario", "pedidos", "atualizar", "nicho", "ofertas", "catalogo", "produto-pautas", "arrumar-wp", "rascunhos", "aprovar", "seo", "indexar", "capas", "config-site", "bing", "duplicados", "confianca", "links-internos", "minutos-registrar", "minutos-ok", "idioma", "concorrencia", "links", "trocar-link", "volumes", "expandir", "backlinks", "consumo", "lead-config", "aluguel-ranking", "aluguel-estrategia", "aluguel-conectar", "aluguel-relatorio", "dominio", "aluguel-landing"])
     ap.add_argument("blog", nargs="?")
     ap.add_argument("--kw", help="palavra-chave especifica (pula a fila)")
     ap.add_argument("--n", type=int, default=30, help="quantas pautas gerar")
@@ -251,6 +251,15 @@ def main() -> None:
             print(f"  {o['product_id']}  {o['name']}  lang={o['language']}  comissao={o['commission']}")
         return
 
+    if args.acao == "aluguel-landing":
+        from autopilot import aluguel
+        for key, b in blogs.items():
+            if key != (args.blog or args.kw):
+                continue
+            o = aluguel.criar_landing(b)
+            print(f"[{key}] LANDING: {o['url']} | pagina inicial: {'sim' if o['pagina_inicial'] else 'nao (ajuste em Configuracoes > Leitura)'}")
+        return
+
     if args.acao == "dominio":
         from autopilot import aluguel
         import json as _js
@@ -269,6 +278,13 @@ def main() -> None:
                 continue
             try:
                 o = relatorio_aluguel.run(b)
+                if _pf(b).get("landing_page_id") and (o.get("posts_publicados") or 0) != _pf(b).get("landing_posts"):
+                    from autopilot import aluguel as _al
+                    from autopilot.storage import read_json as _rj3, write_json as _wj3
+                    _al.criar_landing(b)  # novos servicos publicados: a home passa a linkar para eles
+                    _p = _rj3(b.data_dir / "preferencias.json", {})
+                    _p["landing_posts"] = o.get("posts_publicados")
+                    _wj3(b.data_dir / "preferencias.json", _p)
                 print(f"[{key}] RELATORIO: {o['visitas_30d']} visitas/30d | {o['contatos_mes']['total']} contatos no mes | cliques valem US$ {o['valor_anuncios_usd']}")
             except Exception:  # noqa: BLE001
                 print(f"[{key}] ERRO relatorio: {traceback.format_exc()[-500:]}")
@@ -343,6 +359,11 @@ def main() -> None:
                 print(f"[{kw}] Search Console: adicione {ce} como usuario (Completo) da propriedade {b.get('gsc_property')}")
         except Exception:  # noqa: BLE001
             pass
+        try:
+            lp = aluguel.criar_landing(b)
+            print(f"[{kw}] pagina principal (landing): {lp['url']}")
+        except Exception as e:  # noqa: BLE001
+            print(f"[{kw}] pagina principal: nao criada agora ({e}); use o botao no painel depois")
         from autopilot.storage import registrar as _reg
         _reg(b.data_dir, "site conectado", f"Site de aluguel {b.url} ligado ao sistema", b.url,
              [f"{len(cats)} categorias", f"nicho: {lead.get('servico')} em {lead.get('cidade')}"])
