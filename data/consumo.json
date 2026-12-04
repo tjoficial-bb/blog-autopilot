@@ -1,26 +1,26 @@
 {
-  "atualizado": "2026-12-04T10:01:20-03:00",
+  "atualizado": "2026-12-04T10:02:47-03:00",
   "claude": {
-    "mes": 7.0701,
-    "hoje": 0.3387,
-    "chamadas_mes": 804,
-    "buscas_web_mes": 204,
+    "mes": 7.1457,
+    "hoje": 0.4143,
+    "chamadas_mes": 811,
+    "buscas_web_mes": 208,
     "por_tarefa": {
-      "pesquisa": 3.2948,
-      "escrita": 1.5545,
-      "revisao": 0.9172,
+      "pesquisa": 3.3195,
+      "escrita": 1.5701,
+      "revisao": 0.9247,
       "escrita-premium": 0.4892,
-      "briefing": 0.3556,
+      "briefing": 0.3813,
       "escrita-retry": 0.2073,
-      "outros": 0.0711,
+      "outros": 0.075,
       "backlinks-email": 0.067
     },
     "por_dia": {
       "2026-12-02": 1.9454,
       "2026-12-03": 4.786,
-      "2026-12-04": 0.3387
+      "2026-12-04": 0.4143
     },
-    "total_registrado": 7.0701,
+    "total_registrado": 7.1457,
     "limites": {
       "diario": 5,
       "mensal": 50,
@@ -42,7 +42,7 @@
     "limite": 75
   },
   "github": {
-    "usados": 2986,
+    "usados": 2984,
     "limite_sistema": 5500,
     "incluidos": 3000,
     "excedente_min": 0,
@@ -65,7 +65,7 @@
       "dominio": 4,
       "schedule": 22,
       "aluguel-conectar": 8,
-      "aluguel-landing": 4,
+      "aluguel-landing": 2,
       "lead-config": 2
     }
   },
