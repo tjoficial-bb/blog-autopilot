@@ -32,7 +32,7 @@ def _norm(url: str) -> str:
     return url.split("#")[0].split("?")[0].rstrip("/").lower()
 
 
-def candidates(blog: Blog) -> list[dict[str, Any]]:
+def candidates(blog: Blog, ignorar_recentes: bool = False) -> list[dict[str, Any]]:
     posts = WordPress(blog, auth=False).all_posts()
     hist = read_json(blog.data_dir / "history.json", [])
     done = {h.get("refreshed_post") for h in hist}
@@ -50,8 +50,8 @@ def candidates(blog: Blog) -> list[dict[str, Any]]:
             d.update(best_query=r["query"], best_imp=r["impressions"], pos=r["position"])
     out = []
     for p in posts:
-        if p["id"] in done or _norm(p["link"]) in recentes or p.get("slug", "") in {
-                h.get("slug") for h in hist if str(h.get("created_at", "")) >= limite}:
+        if not ignorar_recentes and (p["id"] in done or _norm(p["link"]) in recentes or p.get("slug", "") in {
+                h.get("slug") for h in hist if str(h.get("created_at", "")) >= limite}):
             continue
         text = strip_html(p.get("content", {}).get("rendered", ""))
         g = by_page.get(_norm(p["link"]), {})
@@ -67,7 +67,7 @@ def candidates(blog: Blog) -> list[dict[str, Any]]:
 
 def refresh_one(blog: Blog, post_url: str | None = None, dry_run: bool = False,
                 publicar: bool | None = None, usar_analise: bool = True) -> dict[str, Any]:
-    cands = candidates(blog)
+    cands = candidates(blog, ignorar_recentes=bool(post_url))  # pedido a mao: vale mesmo para post recente
     if post_url:
         cands = [c for c in cands if _norm(c["url"]) == _norm(post_url)] or cands[:0]
         if not cands:
