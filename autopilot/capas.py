@@ -10,11 +10,11 @@ QUERY_SCHEMA = {"type": "object", "properties": {"queries": {"type": "array", "i
                 "required": ["queries"], "additionalProperties": False}
 
 
-def photo_queries(titles: list[str]) -> list[str]:
+def photo_queries(titles: list[str], tema: str = "saude") -> list[str]:
     """Uma busca de foto em ingles por titulo (Haiku, custo quase zero)."""
     res = llm.structured(
-        "Para cada titulo de artigo de saude abaixo, escreva UMA busca curta em ingles (2 a 4 palavras) para achar "
-        "uma foto de banco de imagens bonita e relacionada ao tema: pessoas, alimentos, plantas ou objetos concretos. "
+        f"Para cada titulo de artigo (tema do site: {tema}) abaixo, escreva UMA busca curta em ingles (2 a 4 palavras) para achar "
+        "uma foto de banco de imagens bonita e que mostre exatamente o assunto do titulo: pessoas trabalhando, objetos concretos, o lugar certo da casa. "
         "Nunca animais. Nada de texto, diagramas ou remedios de farmacia. Mesma ordem dos titulos.\n\n"
         + "\n".join(f"{i+1}. {t}" for i, t in enumerate(titles)),
         QUERY_SCHEMA, max_tokens=1000, tag="capas")
@@ -22,15 +22,18 @@ def photo_queries(titles: list[str]) -> list[str]:
     return [q[i] if i < len(q) else titles[i] for i in range(len(titles))]
 
 
-def run(blog: Blog) -> list[str]:
+def run(blog: Blog, so: str = "") -> list[str]:
     from .pipeline import tr
     from . import product_media
     wp = WordPress(blog)
     hist = [h for h in read_json(blog.data_dir / "history.json", []) if h.get("wp_id")]
+    if so:  # so alguns posts: slugs ou urls separados por ;
+        alvo = {x.strip().rstrip("/").split("/")[-1] for x in so.split(";") if x.strip()}
+        hist = [h for h in hist if (h.get("slug") or "") in alvo]
     if not hist:
         return ["Nenhum post do sistema"]
     prods = {p.id: p for p in blog.products}
-    queries = photo_queries([h.get("h1") or h["keyword"] for h in hist])
+    queries = photo_queries([h.get("h1") or h["keyword"] for h in hist], blog.get("niche") or ("servico local" if blog.get("tipo") == "local" else "saude"))
     feitos = []
     for h, q in zip(hist, queries):
         try:

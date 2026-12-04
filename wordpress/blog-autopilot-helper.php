@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Blog Autopilot Helper
  * Description: Blog Autopilot: campos SEO (Rank Math/Yoast/All in One SEO) pela API, barra de CTA no celular, robots.txt liberado para IAs, /llms.txt e aviso IndexNow (Bing/ChatGPT) ao publicar.
- * Version: 1.20
+ * Version: 1.21
  *
  * Instalacao: envie este arquivo para wp-content/mu-plugins/ (crie a pasta se nao existir).
  * Ou compacte em .zip e instale em Plugins > Adicionar novo > Enviar plugin.
@@ -19,7 +19,7 @@ if (defined('BAP_CARREGADO') || function_exists('bap_indexnow_key')) {
     return;
 }
 define('BAP_CARREGADO', __FILE__);
-defined('BAP_VERSION') || define('BAP_VERSION', '1.20');
+defined('BAP_VERSION') || define('BAP_VERSION', '1.21');
 // Seguranca: se este arquivo causar um erro fatal, volta sozinho para a copia anterior (.bak) no proximo acesso
 register_shutdown_function(function () {
     $e = error_get_last();
@@ -306,6 +306,9 @@ add_action('wp_head', function () {
        . '.post-meta .avatar,.entry-meta .avatar,.meta-item.author,[class*="author-avatar"],[class*="post-author"],'
        . 'a[href*="/author/"]{display:none!important}</style>';
 }, 99);
+add_action('wp_head', function () { // temas de blocos: some a linha "Escrito por  em ..." que ficava sem o nome
+    echo '<style>.wp-block-group:has(>.wp-block-post-author-name),.wp-block-group:has(>.wp-block-post-author),p:has(+.wp-block-post-author-name){display:none!important}</style>';
+}, 99);
 add_filter('wp_sitemaps_add_provider', function ($p, $name) { return $name === 'users' ? false : $p; }, 10, 2);
 
 // 6b) Modelos de layout dentro dos artigos (vitrine Amazon, review de infoproduto, servico local)
@@ -359,12 +362,14 @@ add_action('wp_head', function () {
        . 'body.bap-modo-servico .entry-content,body.bap-modo-servico .wp-block-post-content{font-size:17px;line-height:1.6}'
        . 'body.bap-modo-servico .wp-block-post-featured-image{margin-left:-14px!important;margin-right:-14px!important}'
        . 'body.bap-modo-servico .wp-block-post-featured-image img{border-radius:0}'
+       . 'body.bap-landing-page .entry-content,body.bap-landing-page .wp-block-post-content{margin-left:0!important;margin-right:0!important;padding-left:0!important;padding-right:0!important;width:auto!important}'
+       . 'body.bap-landing-page .bap-landing{padding:0!important}'
        . 'body.bap-landing-page .bap-landing h2{font-size:24px!important;font-weight:800!important}'
        . 'body.bap-landing-page .bap-landing h1{font-size:29px!important}'
        . 'body.bap-landing-page main,body.bap-landing-page .wp-site-blocks>main{margin-top:0!important;padding-top:8px!important}'
        . '.wp-block-table,.entry-content table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}'
        . '}'
-       . '@media(min-width:701px){body.bap-landing-page .bap-landing h2{font-weight:800!important}}'
+       . 'body.bap-landing-page .bap-landing h1,body.bap-landing-page .bap-landing h2,.bap-sv-title{font-weight:800!important;letter-spacing:-.01em}'
        . '</style>';
 }, 61);
 

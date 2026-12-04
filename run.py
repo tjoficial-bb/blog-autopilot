@@ -768,7 +768,7 @@ def main() -> None:
         for key, b in blogs.items():
             if (args.blog and key != args.blog) or not os.getenv(b.get("wp_password_env") or "", ""):
                 continue
-            print(f"[{key}] CAPAS:", *capas.run(b), sep="\n  - ")
+            print(f"[{key}] CAPAS:", *capas.run(b, args.kw or ""), sep="\n  - ")
         return
 
     if args.acao in ("seo", "indexar"):
