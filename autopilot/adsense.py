@@ -3,7 +3,7 @@
 pesquisar(pais, idioma, nichos): para cada nicho, puxa as buscas reais (DataForSEO) e calcula:
   - palavras faceis (dificuldade <= 25 e >= 100 buscas/mes) e o volume delas
   - CPC medio ponderado (quanto o anunciante paga: indica o RPM do AdSense)
-  - trafego possivel em ~12 meses (25% do volume das faceis: posicoes 1 a 5 em parte delas)
+  - trafego possivel em ~12 meses (10% do volume das 150 faceis de mais busca, cada uma limitada a 30 mil)
   - receita AdSense estimada por mes e valor de venda estimado (2,3x a 4,7x o lucro anual: Flippa 1o sem/2026)
 Saida: data/adsense/nichos-<PAIS>.json (o painel le).
 Tudo e ESTIMATIVA para comparar nichos entre si, nao promessa de ganho.
@@ -24,7 +24,7 @@ IDIOMA = {"US": "en", "GB": "en", "DE": "de", "FR": "fr", "ES": "es", "MX": "es"
 MULT_MEDIO, MULT_TOP = 2.32, 4.68  # Flippa H1/2026: sites de conteudo, x lucro anual
 
 SUGERIR = {"type": "object", "properties": {"nichos": {"type": "array", "items": {"type": "object", "properties": {
-    "nicho": {"type": "string", "description": "semente curta no idioma do pais (1 a 3 palavras), ex.: 'zimmerpflanzen'"},
+    "nicho": {"type": "string", "description": "semente de 1 ou 2 palavras no idioma do pais, o termo amplo do nicho (ex.: 'zimmerpflanzen', 'hundeerziehung'); nada de frases"},
     "por_que": {"type": "string", "description": "em portugues, 1 frase"}}, "required": ["nicho", "por_que"]}}},
     "required": ["nichos"]}
 
@@ -50,7 +50,10 @@ def _avaliar(nicho: str, pais: str, idioma: str) -> dict[str, Any]:
     pesos = [(i.get("cpc") or 0, i["volume"]) for i in ideas if i.get("cpc")]
     cpc = round(sum(c * v for c, v in pesos) / max(1, sum(v for _, v in pesos)), 2) if pesos else 0.0
     rpm = round(RPM_BASE.get(pais, 5.0) * min(max((cpc or CPC_REF.get(pais, 0.5)) / CPC_REF.get(pais, 0.5), 0.5), 2.5), 2)
-    trafego = int(vol_faceis * 0.25)
+    # realista para um blog novo em ~12 meses: ate 150 palavras faceis (as de mais busca), cada uma limitada a
+    # 30 mil buscas, com ~10% dos cliques (posicao media entre 3 e 8)
+    top = sorted((min(i["volume"], 30000) for i in faceis), reverse=True)[:150]
+    trafego = int(sum(top) * 0.10)
     receita = round(trafego / 1000 * rpm, 2)
     kd_med = round(sum((i.get("difficulty") or 50) for i in ideas[:50]) / max(1, len(ideas[:50])))
     # nota 0-100: receita possivel (log) e facilidade
@@ -80,6 +83,9 @@ def pesquisar(pais: str, nichos: list[str] | None = None) -> dict[str, Any]:
             r["por_que"] = motivos.get(n, por_nome.get(n.lower(), {}).get("por_que", ""))
             r["atualizado"] = datetime.now().isoformat(timespec="seconds")
             por_nome[n.lower()] = r
+            if not r["palavras"]:
+                print(f"[{pais}] {n}: sem dados (semente longa demais?)")
+                continue
             print(f"[{pais}] {n}: nota {r['nota']} | {r['faceis']} faceis ({r['buscas_faceis']} buscas) | CPC {r['cpc']} | "
                   f"~US$ {r['receita_mes']}/mes | venda US$ {r['valor_venda'][0]}-{r['valor_venda'][1]}")
         except Exception as e:  # noqa: BLE001
