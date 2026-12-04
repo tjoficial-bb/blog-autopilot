@@ -896,8 +896,33 @@ async function renderDx(){const p=$("adPais")?.value;if(!p||!$("dxBox"))return;c
 $("dxGo")?.addEventListener("click",()=>{const p=$("adPais").value,n=$("dxNicho").value.trim();if(!n){toast("Digite o nicho.");return}
   pedido("dominios-"+p,[{acao:"dominios-expirados",keyword:p+"|"+n}],"Procurando domínios. Em 10 a 20 minutos clique em Atualizar dados.")});
 $("adPais")?.addEventListener("change",renderDx);
-function renderNovidades(){const el=$("novidades");if(!el)return;const L=Object.keys(BLOGS).map(k=>({k,n:D.blogs[k]?.novidades})).filter(x=>x.n&&(x.n.historico||[]).length);
-  el.innerHTML=L.length?`<div class="card" style="padding:14px;margin-bottom:14px"><h3 style="margin:0 0 6px">Novidades no Google e no Bing</h3>${L.map(({k,n})=>{const h=n.historico.slice(0,3);return `<div style="margin:6px 0"><b>${esc(BLOGS[k].nome||k)}</b>${h.map(x=>`<div class="mut">${esc(quando(x.data))}</div><ul style="margin:2px 0 6px;padding-left:20px">${x.itens.map(i=>`<li>${esc(i)}</li>`).join("")}</ul>`).join("")}</div>`}).join("")}</div>`:""}
+function novResumo(k){const B=D.blogs[k]||{},G=B.gsc_diario,Bi=B.bing,I=B.indexacao_auto,r={k};
+  if(G&&(G.total||[]).length){const ds=G.datas||[],fim=G.total.reduce((m,t)=>t[0]>m?t[0]:m,""),f=new Date(fim+"T12:00:00"),iso=n=>new Date(f-n*864e5).toISOString().slice(0,10);
+    const a0=iso(6),b1=iso(7),b0=iso(13),win=(x,de,ate)=>x>=de&&x<=ate;const S=(de,ate)=>G.total.filter(t=>win(t[0],de,ate)).reduce((s,t)=>(s.c+=t[1],s.i+=t[2],s.p+=t[3],s),{c:0,i:0,p:0});
+    const A=S(a0,fim),P=S(b0,b1);r.g={ate:fim,c:A.c,i:A.i,pos:A.i?A.p/A.i:null,c0:P.c,i0:P.i,pos0:P.i?P.p/P.i:null};
+    const agrega=(L,nomes)=>{const m={};for(const[di,xi,c,i,pi]of L||[]){const d=ds[di];if(!d)continue;const o=m[xi]||(m[xi]={n:nomes[xi],c:0,i:0,c0:0,i0:0,p:0,antes:0});if(win(d,a0,fim)){o.c+=c;o.i+=i;o.p+=pi}else if(win(d,b0,b1)){o.c0+=c;o.i0+=i}else if(d<b0)o.antes+=i}return Object.values(m)};
+    const P2=agrega(G.pag,G.paginas||[]),Q=agrega(G.q,G.consultas||[]);
+    r.altas=P2.filter(x=>x.i>x.i0).sort((a,b)=>(b.i-b.i0)-(a.i-a.i0)).slice(0,4);
+    r.quedas=P2.filter(x=>x.i0>=5&&x.i<x.i0*0.6).sort((a,b)=>(b.i0-b.i)-(a.i0-a.i)).slice(0,3);
+    r.buscasNovas=Q.filter(x=>x.i>0&&!x.i0&&!x.antes).sort((a,b)=>b.i-a.i).slice(0,6);
+    r.topBuscas=Q.filter(x=>x.i>0).sort((a,b)=>b.c-a.c||b.i-a.i).slice(0,5)}
+  if(Bi&&(Bi.serie||[]).length){const s=Bi.serie,u=s.slice(-7),v=s.slice(-14,-7),sm=(L,f)=>L.reduce((t,x)=>t+(x[f]||0),0);r.b={c:sm(u,"cliques"),i:sm(u,"impressoes"),c0:sm(v,"cliques"),i0:sm(v,"impressoes")}}
+  if(I&&I.pendentes)r.fora=I.pendentes.length;r.hist=(B.novidades?.historico||[]).slice(0,4);return r}
+function renderNovidades(){const el=$("novidades");if(!el)return;const ks=Object.keys(BLOGS);if(!ks.length){el.innerHTML="";return}
+  const dl=(a,b,inv)=>{if(b==null||a==null)return"";const d=a-b;if(!d)return'<span class="mut">=</span>';const bom=inv?d<0:d>0;const pc=b?` ${d>0?"+":""}${Math.round(d/b*100)}%`:"";return `<span style="color:${bom?"var(--ok,#1a7f37)":"var(--bad,#c0392b)"}">${d>0?"▲":"▼"} ${d>0?"+":""}${Number.isInteger(d)?d:d.toFixed(1)}${pc}</span>`};
+  const tile=(t,v,dv,sub)=>`<div class="kpi"><div class="mut">${t}</div><b>${v}</b> ${dv||""}${sub?`<div class="mut" style="font-size:12px">${sub}</div>`:""}</div>`;
+  const curta=u=>esc(String(u).replace(/^https?:\/\/[^/]+/,"")||"/");
+  el.innerHTML=`<h2>Novidades no Google e no Bing</h2><p class="lead">Últimos 7 dias com dados, comparados com os 7 dias anteriores. O Google entrega os números com 2 a 3 dias de atraso. Atualiza toda manhã.</p>`+ks.map(k=>{const r=novResumo(k),g=r.g,b=r.b;
+    return `<div class="card" style="padding:14px;margin-bottom:12px"><h3 style="margin:0 0 8px">${esc(BLOGS[k].nome||k)}${g?` <span class="mut" style="font-weight:400">· até ${g.ate.split("-").reverse().slice(0,2).join("/")}</span>`:""}</h3>
+    <div class="kpis">${g?tile("Cliques Google",num(g.c),dl(g.c,g.c0))+tile("Impressões Google",num(g.i),dl(g.i,g.i0))+tile("Posição média",g.pos?g.pos.toFixed(1):"–",g.pos&&g.pos0?dl(+g.pos.toFixed(1),+g.pos0.toFixed(1),true):"","menor é melhor"):tile("Google","sem dados","")}
+    ${b?tile("Cliques Bing",num(b.c),dl(b.c,b.c0))+tile("Impressões Bing",num(b.i),dl(b.i,b.i0)):""}${r.fora!=null?tile("Fora do Google",num(r.fora),"","páginas esperando indexação"):""}</div>
+    <div class="grid2" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:10px">
+     ${(r.altas||[]).length?`<div><b>Páginas em alta</b><ul style="margin:4px 0;padding-left:18px">${r.altas.map(x=>`<li><a href="${esc(x.n)}" target="_blank" rel="noopener">${curta(x.n)}</a> <span class="mut">${num(x.i0)} → ${num(x.i)} impressões${x.c?` · ${x.c} cliques`:""}</span></li>`).join("")}</ul></div>`:""}
+     ${(r.quedas||[]).length?`<div><b>Páginas em queda</b><ul style="margin:4px 0;padding-left:18px">${r.quedas.map(x=>`<li><a href="${esc(x.n)}" target="_blank" rel="noopener">${curta(x.n)}</a> <span class="mut">${num(x.i0)} → ${num(x.i)} impressões</span></li>`).join("")}</ul></div>`:""}
+     ${(r.buscasNovas||[]).length?`<div><b>Buscas novas</b> <span class="mut">(apareceram agora)</span><ul style="margin:4px 0;padding-left:18px">${r.buscasNovas.map(x=>`<li>${esc(x.n)} <span class="mut">${num(x.i)} impr.${x.i?` · pos. ${(x.p/x.i).toFixed(0)}`:""}</span></li>`).join("")}</ul></div>`:""}
+     ${(r.topBuscas||[]).length?`<div><b>Principais buscas</b><ul style="margin:4px 0;padding-left:18px">${r.topBuscas.map(x=>`<li>${esc(x.n)} <span class="mut">${x.c} cliques · ${num(x.i)} impr. · pos. ${(x.p/x.i).toFixed(0)}</span></li>`).join("")}</ul></div>`:""}
+     ${r.hist.length?`<div><b>Mudanças registradas</b>${r.hist.map(x=>`<div class="mut" style="margin-top:4px">${esc(quando(x.data))}</div><ul style="margin:2px 0;padding-left:18px">${x.itens.map(i=>`<li>${esc(i)}</li>`).join("")}</ul>`).join("")}</div>`:""}
+    </div></div>`}).join("")}
 function dcBase(n){return n.toLowerCase().replace(/\(.*?\)|low price|full price ?\+?|free|caps(ules)?|gel|cream|jar|spray/g,"").replace(/[^a-z0-9]+/g," ").trim()}
 function dcClassifica(L,k){const ja=new Set(prods(k).map(p=>String(p.id))),bl=D.dcBloq||new Set(),melhor={};
   L.forEach(o=>{const b=dcBase(o.nome),v=+o.valor_por_pedido||0,pg=parseFloat(String(o.pagamento).replace(/[^0-9.]/g,""))||0;o._pg=pg;o._v=v;if(bl.has(o.id)||o.evitar)return;const r=ja.has("dc-"+o.id)?1e9:v,m=melhor[b];if(!m||r>m._r||(r===m._r&&pg>m._pg)){o._r=r;melhor[b]=o}});
