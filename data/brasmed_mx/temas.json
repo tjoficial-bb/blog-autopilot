@@ -1,22 +1,231 @@
 {
- "nucleo": "",
- "proibidos": [
-  "financas, investimentos, previdencia, emprestimos, cartao de credito, ganhar dinheiro",
-  "criptomoedas e apostas",
-  "politica e religiao",
-  "conteudo adulto e potencia sexual",
-  "armas, drogas e medicamentos com receita para compra",
-  "assuntos sem relacao com o publico do site (carros, tecnologia, games, viagens)"
- ],
- "propostas": [
-  {
-   "categoria": "Dinero y Retiro",
-   "descricao": "",
-   "distancia": 3,
-   "por_que": "finanças: longe demais de um site de saúde",
-   "seeds": [],
-   "produtos": "",
-   "status": "recusado"
-  }
- ]
+  "nucleo": "Saúde ocular para adultos 40+ e usuários de telas no México: sintomas, causas e cuidados com a visão.",
+  "proibidos": [
+    "financas, investimentos, previdencia, emprestimos, cartao de credito, ganhar dinheiro",
+    "criptomoedas e apostas",
+    "politica e religiao",
+    "conteudo adulto e potencia sexual",
+    "armas, drogas e medicamentos com receita para compra",
+    "assuntos sem relacao com o publico do site (carros, tecnologia, games, viagens)"
+  ],
+  "atualizado": "2026-12-04T21:23:55",
+  "propostas": [
+    {
+      "categoria": "Dinero y Retiro",
+      "descricao": "",
+      "distancia": 3,
+      "por_que": "finanças: longe demais de um site de saúde",
+      "seeds": [],
+      "produtos": "",
+      "status": "recusado"
+    },
+    {
+      "categoria": "Fatiga Visual y Pantallas",
+      "descricao": "Cómo aliviar el cansancio, la sequedad y el dolor de ojos por el uso prolongado de computadora y celular.",
+      "distancia": 1,
+      "por_que": "É o mesmo leitor com olho cansado por telas; a dor é a mesma e a busca por alívio e prevenção é constante.",
+      "seeds": [
+        "cómo aliviar la fatiga visual",
+        "ojos cansados por computadora qué hacer",
+        "regla 20-20-20 para los ojos",
+        "dolor de cabeza por pantallas",
+        "gotas para ojos cansados"
+      ],
+      "produtos": "Suplementos para a visão (categoria Eyesight) na Dr.Cash, com pagamento na entrega; também filtros e acessórios de proteção ocular, se houver programa de afiliados.",
+      "buscas": 1040,
+      "status": "ativo",
+      "sugerido": "2026-12-04T21:23:55",
+      "automatico": true,
+      "decidido": "2026-12-04T21:23:55"
+    },
+    {
+      "categoria": "Vitaminas para la Vista",
+      "descricao": "Luteína, zeaxantina, omega 3 y otros nutrientes que apoyan la salud de los ojos.",
+      "distancia": 1,
+      "por_que": "O leitor que busca luteína e vitaminas para os olhos já está em modo de compra de suplementos.",
+      "seeds": [
+        "para qué sirve la luteína",
+        "mejores vitaminas para la vista",
+        "alimentos buenos para los ojos",
+        "omega 3 para ojos secos",
+        "vitamina A y salud ocular"
+      ],
+      "produtos": "Suplementos oculares (Eyesight) na Dr.Cash; suplementos de luteína e omega 3 em lojas e redes de afiliados de saúde.",
+      "buscas": 2100,
+      "status": "ativo",
+      "sugerido": "2026-12-04T21:23:55",
+      "automatico": true,
+      "decidido": "2026-12-04T21:23:55"
+    },
+    {
+      "categoria": "Diabetes y Glucosa",
+      "descricao": "Cómo controlar el azúcar en sangre y proteger la salud, incluida la vista, en personas con diabetes o prediabetes.",
+      "distancia": 2,
+      "por_que": "A retinopatia diabética liga diretamente a glicemia à visão; o leitor 40+ preocupado com os olhos também se preocupa com o açúcar.",
+      "seeds": [
+        "síntomas de la diabetes",
+        "cómo bajar la glucosa de forma natural",
+        "retinopatía diabética síntomas",
+        "alimentos para controlar el azúcar",
+        "prediabetes qué hacer"
+      ],
+      "produtos": "Clave Diabetes e NuviaLab Sugar Control (já configurados) e a categoria Diabetes da Dr.Cash.",
+      "buscas": 15240,
+      "status": "proposta",
+      "sugerido": "2026-12-04T21:23:55"
+    },
+    {
+      "categoria": "Presión Arterial",
+      "descricao": "Información sobre hipertensión, sus síntomas y hábitos para mantener la presión bajo control.",
+      "distancia": 2,
+      "por_que": "A hipertensão afeta os vasos da retina e é uma preocupação comum na mesma faixa etária de 40+.",
+      "seeds": [
+        "síntomas de la presión alta",
+        "cómo bajar la presión arterial naturalmente",
+        "alimentos para la hipertensión",
+        "presión alta y problemas de la vista",
+        "remedios caseros para la presión alta"
+      ],
+      "produtos": "Categoria Hypertension da Dr.Cash (produto físico com pagamento na entrega).",
+      "buscas": 78000,
+      "status": "proposta",
+      "sugerido": "2026-12-04T21:23:55"
+    },
+    {
+      "categoria": "Articulaciones y Dolor",
+      "descricao": "Cuidado de rodillas, espalda y articulaciones para adultos que quieren moverse sin dolor.",
+      "distancia": 2,
+      "por_que": "Dores articulares são queixa muito frequente em quem passa dos 40 anos, o mesmo público do blog.",
+      "seeds": [
+        "dolor de rodillas causas",
+        "cómo aliviar el dolor de articulaciones",
+        "artrosis síntomas y tratamiento",
+        "suplementos para las articulaciones",
+        "ejercicios para dolor de espalda en casa"
+      ],
+      "produtos": "Artex (já configurado) e a categoria Joints da Dr.Cash.",
+      "buscas": 2330,
+      "status": "proposta",
+      "sugerido": "2026-12-04T21:23:55"
+    },
+    {
+      "categoria": "Circulación y Várices",
+      "descricao": "Causas de las várices, piernas cansadas e hinchadas y hábitos para mejorar la circulación.",
+      "distancia": 2,
+      "por_que": "Leitores 40+ que passam muitas horas sentados diante da tela também sofrem com pernas cansadas e má circulação.",
+      "seeds": [
+        "cómo eliminar las várices naturalmente",
+        "piernas hinchadas causas",
+        "mala circulación síntomas",
+        "cremas para várices",
+        "ejercicios para la circulación en las piernas"
+      ],
+      "produtos": "Bionica (já configurado) e a categoria Varicose da Dr.Cash.",
+      "buscas": 2390,
+      "status": "proposta",
+      "sugerido": "2026-12-04T21:23:55"
+    },
+    {
+      "categoria": "Control de Peso",
+      "descricao": "Hábitos, alimentación y apoyos para bajar de peso de forma saludable.",
+      "distancia": 2,
+      "por_que": "Sobrepeso e sedentarismo andam junto com o uso prolongado de telas; é um tema de alta busca para o mesmo público.",
+      "seeds": [
+        "cómo bajar de peso después de los 40",
+        "dieta para bajar de peso rápido",
+        "cómo acelerar el metabolismo",
+        "té para quemar grasa funciona",
+        "bajar de peso sin hacer ejercicio"
+      ],
+      "produtos": "Fat Burn Active, Cappuccino MCT e Piperinox (já configurados) e a categoria Diet - Weight Loss da Dr.Cash.",
+      "buscas": 4060,
+      "status": "proposta",
+      "sugerido": "2026-12-04T21:23:55"
+    },
+    {
+      "categoria": "Cabello y Piel",
+      "descricao": "Caída del cabello, cuidado de la piel y señales de envejecimiento en adultos.",
+      "distancia": 2,
+      "por_que": "Preocupação com o envelhecimento e a aparência é comum no público 40+ que já cuida da vista.",
+      "seeds": [
+        "por qué se cae el cabello",
+        "cómo detener la caída del cabello",
+        "vitaminas para el cabello",
+        "cómo prevenir las arrugas",
+        "cremas antiedad que funcionan"
+      ],
+      "produtos": "Locerin (feminino) e Folisin (masculino), já configurados; categorias Hair e Anti-aging cosmetics da Dr.Cash.",
+      "buscas": 19450,
+      "status": "proposta",
+      "sugerido": "2026-12-04T21:23:55"
+    },
+    {
+      "categoria": "Salud Auditiva",
+      "descricao": "Pérdida de audición, zumbidos y cuidado de los oídos con la edad.",
+      "distancia": 2,
+      "por_que": "Visão e audição são os sentidos que mais se deterioram com a idade; o mesmo leitor tem as duas preocupações.",
+      "seeds": [
+        "pérdida de audición síntomas",
+        "zumbido en los oídos causas",
+        "cómo limpiar los oídos de forma segura",
+        "audífonos para personas mayores",
+        "por qué escucho pitidos en el oído"
+      ],
+      "produtos": "Categoria Hearing disease da Dr.Cash; aparelhos auditivos e produtos de cuidado dos ouvidos, se houver programa de afiliados.",
+      "buscas": 70,
+      "status": "proposta",
+      "sugerido": "2026-12-04T21:23:55"
+    },
+    {
+      "categoria": "Digestión y Estómago",
+      "descricao": "Gastritis, reflujo, hemorroides y hábitos para una mejor salud digestiva.",
+      "distancia": 2,
+      "por_que": "Problemas digestivos e hemorroidas são queixas frequentes em adultos 40+ e geram muita busca por soluções.",
+      "seeds": [
+        "síntomas de la gastritis",
+        "cómo curar la gastritis naturalmente",
+        "hemorroides remedios caseros",
+        "alimentos para el reflujo",
+        "qué comer con colitis"
+      ],
+      "produtos": "Relifix (já configurado) e as categorias Gastritis e Haemorrhoids da Dr.Cash.",
+      "buscas": 7860,
+      "status": "proposta",
+      "sugerido": "2026-12-04T21:23:55"
+    },
+    {
+      "categoria": "Hígado y Desintoxicación",
+      "descricao": "Salud del hígado, hígado graso y hábitos para depurar el organismo.",
+      "distancia": 2,
+      "por_que": "Está ligado à alimentação e ao controle de peso e açúcar, temas que o leitor 40+ já procura.",
+      "seeds": [
+        "síntomas del hígado graso",
+        "cómo desintoxicar el hígado",
+        "alimentos buenos para el hígado",
+        "té para limpiar el hígado",
+        "dieta para hígado graso"
+      ],
+      "produtos": "Categorias Liver e Detox da Dr.Cash (produto físico com pagamento na entrega).",
+      "buscas": 18380,
+      "status": "proposta",
+      "sugerido": "2026-12-04T21:23:55"
+    },
+    {
+      "categoria": "Neuropatía y Cuidado de los Pies",
+      "descricao": "Hormigueo, adormecimiento y dolor en manos y pies, y cómo cuidarlos.",
+      "distancia": 2,
+      "por_que": "A neuropatia é complicação comum de diabetes e idade; atinge o mesmo público e complementa o tema glicemia e visão.",
+      "seeds": [
+        "hormigueo en los pies causas",
+        "neuropatía diabética síntomas",
+        "cómo aliviar el dolor de nervios en los pies",
+        "vitaminas para la neuropatía",
+        "adormecimiento de manos y pies"
+      ],
+      "produtos": "Categoria Neuropathy da Dr.Cash; cuidados para os pés ligados a Clave Diabetes e NuviaLab Sugar Control.",
+      "buscas": 4990,
+      "status": "proposta",
+      "sugerido": "2026-12-04T21:23:55"
+    }
+  ]
 }
