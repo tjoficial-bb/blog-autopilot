@@ -9,11 +9,12 @@ def test_constantes_criadas_antes_de_usar():
     linhas = js.splitlines()
     decl = {}
     for i, l in enumerate(linhas):
-        for m in re.finditer(r"(?:^|;)\s*(?:const|let)\s+([A-Za-z_$][\w$]*)\s*=", l):
+        m = re.match(r"(?:const|let)\s+([A-Za-z_$][\w$]*)\s*=", l)  # so as do nivel de cima (sem recuo)
+        if m:
             decl.setdefault(m.group(1), i)
     erros = []
     for i, l in enumerate(linhas):
-        m = re.match(r"\s*([A-Za-z_$][\w$]*)\s*(?:\.|\[)", l)  # uso no nivel de cima (comeco da linha)
+        m = re.match(r"([A-Za-z_$][\w$]*)\s*(?:\.|\[)", l)  # uso no nivel de cima (comeco da linha)
         if m and m.group(1) in decl and i < decl[m.group(1)]:
             erros.append(f"linha {i + 1}: {m.group(1)} usado antes da linha {decl[m.group(1)] + 1}")
     assert not erros, erros
