@@ -228,6 +228,59 @@ def _trocar(raw: str, de: str, para: str) -> str:
     return raw
 
 
+def _pref_parecido(blog: Blog) -> bool:
+    from .pipeline import preferencias
+    return preferencias(blog).get("trocar_afiliado_parecido") is not False
+
+
+def _substituto_fonte(blog: Blog, url: str, texto: str, dominio: str) -> str | None:
+    """Fonte que saiu do ar: procura na web a pagina nova (mesmo conteudo) ou outra fonte confiavel do mesmo assunto."""
+    from . import llm
+    try:
+        llm.checar_orcamento()
+        resp = llm.client().messages.create(
+            model=blog.model, max_tokens=1500,
+            tools=[{"type": blog.get("web_search_tool", "web_search_20250305"), "name": "web_search", "max_uses": 3}],
+            messages=[{"role": "user", "content": (
+                f"Este link de fonte num artigo nao funciona mais: {url}\nTexto do link: \"{texto}\"\n"
+                "Ache o endereco NOVO da mesma pagina (se o site mudou) ou, se nao existir mais, a melhor pagina equivalente "
+                "de uma fonte confiavel (governo, universidade, revista cientifica, organizacao de saude ou orgao oficial) sobre "
+                "exatamente o mesmo assunto, no mesmo idioma se possivel. Responda SO com a URL completa na ultima linha, "
+                "ou NENHUMA se nao achar.")}])
+        llm.record(resp, blog.model, "links-fonte")
+        txt = "\n".join(b.text for b in resp.content if getattr(b, "type", "") == "text").strip()
+        m = re.findall(r"https?://[^\s<>\"')\]]+", txt.splitlines()[-1] if txt else "")
+        if not m:
+            return None
+        novo = m[-1].rstrip(".,;")
+        if novo.rstrip("/") == url.rstrip("/"):
+            return None
+        r = checar(novo, "externo", dominio)
+        return novo if not r.get("problema") or r["problema"] == "bloqueia robos" else None
+    except Exception as e:  # noqa: BLE001
+        log(blog.data_dir, f"links: substituto de {url}: {e}")
+        return None
+
+
+def _produto_parecido(blog: Blog, texto: str, posts_titulos: list[str], produtos: list[dict], cat: dict) -> dict | None:
+    """Oferta de afiliado encerrada sem link novo: escolhe outro produto do blog que combine com o post (ou nenhum)."""
+    from . import llm
+    ok = [p for p in produtos if p.get("hoplink") and cat.get(_pid(p["hoplink"]) or "-", {}).get("ok", True)]
+    if not ok:
+        return None
+    try:
+        r = llm.structured(
+            f"Um link de afiliado parou de funcionar (oferta encerrada). Texto do link: \"{texto}\". Posts onde aparece: {posts_titulos[:5]}.\n"
+            f"Produtos que ainda funcionam: {[{'i': i, 'nome': p.get('name'), 'temas': p.get('topics', [])[:4]} for i, p in enumerate(ok)]}\n"
+            "Escolha o produto que resolve o MESMO problema do leitor. Se nenhum combinar de verdade, devolva -1.",
+            {"type": "object", "properties": {"i": {"type": "integer"}}, "required": ["i"]}, model=blog.model, max_tokens=300, tag="links-produto")
+        i = r.get("i", -1)
+        return ok[i] if 0 <= i < len(ok) else None
+    except Exception as e:  # noqa: BLE001
+        log(blog.data_dir, f"links: produto parecido: {e}")
+        return None
+
+
 def run(blog: Blog, consertar: bool = True, auditoria: bool = True) -> dict:
     wp = WordPress(blog)
     dominio = urlparse(blog.url).netloc.replace("www.", "")
@@ -262,6 +315,7 @@ def run(blog: Blog, consertar: bool = True, auditoria: bool = True) -> dict:
         if h and _pid(h):
             cat[_pid(h)] = {"id": pr.get("id"), "nome": pr.get("name"), "link": h, "ok": not res.get(h, {}).get("problema")}
     links, corrigir = [], {}
+    n_busca = [0]
     for u, r in res.items():
         item = {"url": u, "tipo": tipos[u], "texto": textos.get(u, ""), "status": r["status"], "final": r["final"],
                 "problema": r.get("problema"), "posts": onde[u], "no_catalogo": any(pr.get("hoplink") == u for pr in produtos)}
@@ -272,16 +326,31 @@ def run(blog: Blog, consertar: bool = True, auditoria: bool = True) -> dict:
             elif tipos[u] == "interno" and r["problema"].startswith("erro 4"):
                 corrigir[u] = ("tirar", None)
                 item["conserto"] = "link tirado (o texto ficou)"
-            elif tipos[u] == "externo" and r["problema"] in ("erro 404", "erro 410"):
-                corrigir[u] = ("tirar", None)  # fonte que nao existe mais: link morto pesa contra o post
-                item["conserto"] = "link tirado (a página não existe mais; o texto ficou)"
+            elif tipos[u] == "externo" and r["problema"] == "redireciona" and r["status"] == 200 and r["final"].startswith("http"):
+                corrigir[u] = ("trocar", r["final"])  # fonte que mudou de endereco: aponta direto para o novo
+                item["conserto"] = f"trocado pelo endereço novo: {r['final']}"
+            elif tipos[u] == "externo" and r["problema"] in ("erro 404", "erro 410", "site fora do ar"):
+                sub = _substituto_fonte(blog, u, textos.get(u, ""), dominio) if consertar and n_busca[0] < 15 else None
+                n_busca[0] += 1
+                if sub:
+                    corrigir[u] = ("trocar", sub)
+                    item["conserto"] = f"fonte trocada por {sub}"
+                else:
+                    corrigir[u] = ("tirar", None)  # fonte que nao existe mais: link morto pesa contra o post
+                    item["conserto"] = "link tirado (a página não existe mais; o texto ficou)"
             elif tipos[u] == "afiliado" and r["problema"] != "bloqueia robos":
                 novo = cat.get(_pid(u) or "-")
                 if novo and novo["ok"] and novo["link"].rstrip("/") != u.rstrip("/"):
                     corrigir[u] = ("trocar", novo["link"])
                     item["conserto"] = f"trocado pelo link atual de {novo['nome']}"
                 else:
-                    item["conserto"] = None  # precisa do link novo (painel)
+                    par = _produto_parecido(blog, textos.get(u, ""), [x.get("titulo", "") for x in onde[u]], produtos, cat) \
+                        if consertar and _pref_parecido(blog) else None
+                    if par:
+                        corrigir[u] = ("trocar", par["hoplink"])
+                        item["conserto"] = f"oferta encerrada: trocado pelo produto parecido {par.get('name')}"
+                    else:
+                        item["conserto"] = None  # precisa do link novo (painel)
         links.append(item)
     feitos = []
     if consertar and corrigir:

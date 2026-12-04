@@ -126,7 +126,7 @@ jobs:
         if: ${{ github.event_name == 'schedule' && always() }}
         continue-on-error: true
         run: |
-          if [ "$(date -u +%u)" = "1" ]; then python run.py seo; timeout 30m python run.py links || true; timeout 20m python run.py concorrencia || true; timeout 30m python run.py backlinks || true; python run.py aluguel-relatorio || true; timeout 20m python run.py conteudo-auto || true; fi
+          if [ "$(date -u +%u)" = "1" ]; then python run.py seo; timeout 20m python run.py concorrencia || true; timeout 30m python run.py backlinks || true; python run.py aluguel-relatorio || true; fi
       - name: Lista de rascunhos e situacao dos sites para o painel
         if: always()
         continue-on-error: true

@@ -86,6 +86,24 @@ def cmd_check(blogs) -> None:
             print(f"✘ WordPress {key}:", e)
 
 
+def _palavra_do_produto(blog, pid: str) -> str:
+    """Artigo em massa por produto: usa a pauta da fila desse produto; se nao houver, a melhor busca ja mapeada; se nao, o tema."""
+    from autopilot.storage import read_json as _rj, write_json as _wj
+    fila = _rj(blog.data_dir / "queue.json", [])
+    for i, q in enumerate(fila):
+        if q.get("product_id") == pid and q.get("keyword"):
+            _wj(blog.data_dir / "queue.json", fila[:i] + fila[i + 1:])
+            return q["keyword"]
+    feitas = {str(h.get("keyword") or "").lower() for h in _rj(blog.data_dir / "history.json", [])}
+    for q in (_rj(blog.data_dir / "buscas_por_produto.json", {}) or {}).get("pautas", []):
+        if q.get("product_id") == pid and str(q.get("keyword") or "").lower() not in feitas:
+            return q["keyword"]
+    for p in blog.products:
+        if p.id == pid:
+            return (p.topics or [p.name])[0]
+    raise RuntimeError(f"produto {pid} nao encontrado")
+
+
 def cmd_pedidos(blogs, arquivo: str | None = None) -> None:
     """Processa pedidos/*.yaml (criados pelo Claude no chat): escreve agora e move para pedidos/feitos/."""
     from pathlib import Path
@@ -139,7 +157,7 @@ def cmd_pedidos(blogs, arquivo: str | None = None) -> None:
                     continue
                 # nao faz o mesmo pedido duas vezes (cliques repetidos no painel)
                 chave = (item.get("blog"), str(item.get("keyword") or "").lower().strip(), str(item.get("atualizar") or ""),
-                         str(item.get("analisar") or ""), str(item.get("nicho") or ""))
+                         str(item.get("analisar") or ""), str(item.get("nicho") or ""), str(item.get("produto") or "") if not item.get("keyword") else "")
                 if chave in vistos and str(item.get("atualizar")).lower() not in ("proximo", "auto"):
                     resultados.append({**item, "pulado": "pedido repetido"})
                     continue
@@ -180,6 +198,8 @@ def cmd_pedidos(blogs, arquivo: str | None = None) -> None:
                         rep = refresh_one(blog, post_url=None if str(alvo).lower() in ("proximo", "auto") else alvo,
                                           publicar=publicar)
                     else:
+                        if not item.get("keyword") and item.get("produto"):
+                            item["keyword"] = _palavra_do_produto(blog, item["produto"])
                         rep = run_one(blog, keyword=item["keyword"], product_id=item.get("produto"), publicar=publicar,
                                       layout=item.get("layout") or None)
                     resultados.append({**item, "url": rep.get("url"), "palavras": rep["words"],
@@ -282,9 +302,11 @@ def main() -> None:
             if args.acao == "indexar-auto":
                 print(f"[{key}] INDEXACAO:", *automacao.indexar_pendentes(b, forcar_links=bool(args.blog)), sep="\n  - ")
             elif args.acao == "acoes-auto":
-                print(f"[{key}] ACOES:", *automacao.aplicar_acoes(b), sep="\n  - ")
+                qtd = int(args.kw) if (args.kw or "").isdigit() else 1
+                print(f"[{key}] ACOES:", *automacao.aplicar_acoes(b, max_por_dia=max(1, min(15, qtd)), forcar=True), sep="\n  - ")
             else:
-                print(f"[{key}] CONTEUDO:", *automacao.encher_fila(b), sep="\n  - ")
+                o = (args.kw or "").strip()
+                print(f"[{key}] CONTEUDO:", *automacao.encher_fila(b, palavras=o in ("", "palavras"), produtos=o in ("", "produtos")), sep="\n  - ")
         return
 
     if args.acao == "home":
@@ -858,17 +880,12 @@ def main() -> None:
             prefs = preferencias(blog)
             dias_novos = prefs.get("weekdays", blog.get("weekdays") or list(range(7)))
             dias_melhoria = prefs.get("refresh_weekdays", blog.get("refresh_weekdays") or [])
-            if not args.blog:  # automacoes do dia: indexacao dos posts fora do Google e 1 melhoria pela lista de acoes
-                from autopilot import automacao
+            if not args.blog:  # automacoes nos dias escolhidos no Piloto automatico
                 try:
-                    if prefs.get("indexacao_auto") is not False:
-                        print(f"[{key}] INDEXACAO:", *automacao.indexar_pendentes(blog), sep="\n  - ")
+                    from autopilot import automacao
+                    print(f"[{key}] PILOTO AUTOMATICO:", *(automacao.rodar_agenda(blog, today) or ["nada agendado para hoje"]), sep="\n  - ")
                 except Exception:  # noqa: BLE001
-                    print(f"[{key}] erro na indexacao automatica:\n{traceback.format_exc()}")
-                try:
-                    print(f"[{key}] ACOES:", *automacao.aplicar_acoes(blog), sep="\n  - ")
-                except Exception:  # noqa: BLE001
-                    print(f"[{key}] erro nas acoes automaticas:\n{traceback.format_exc()}")
+                    print(f"[{key}] erro no piloto automatico:\n{traceback.format_exc()}")
             if not args.blog and today in dias_melhoria and datetime.now().strftime("%Y-%m-%d") not in (read_json_safe(blog.data_dir / "acoes.json").get("feitas") or {}).values():
                 try:
                     from autopilot.refresh import refresh_one

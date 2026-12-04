@@ -26,6 +26,33 @@ def _on(p: dict, k: str) -> bool:
     return p.get(k) is not False
 
 
+TODOS_OS_DIAS = list(range(7))
+# tarefa -> (chave liga/desliga, chave antiga de fallback, dias padrao)
+TAREFAS = {
+    "palavras": ("palavras_auto", "conteudo_auto", [0]),
+    "produtos": ("produtos_auto", "conteudo_auto", [0]),
+    "melhorar": ("acoes_auto", None, TODOS_OS_DIAS),
+    "indexar": ("indexacao_auto", None, TODOS_OS_DIAS),
+    "links": ("semanal_links", None, [0]),
+}
+
+
+def ligada(p: dict, tarefa: str) -> bool:
+    k, antiga, _ = TAREFAS[tarefa]
+    if k in p:
+        return p[k] is not False
+    return p.get(antiga) is not False if antiga else True
+
+
+def dias(p: dict, tarefa: str) -> list[int]:
+    d = p.get(f"{tarefa}_dias")
+    return [int(x) for x in d] if isinstance(d, list) else TAREFAS[tarefa][2]
+
+
+def hoje_e_dia(p: dict, tarefa: str, hoje: int) -> bool:
+    return ligada(p, tarefa) and hoje in dias(p, tarefa)
+
+
 def _n(u: str) -> str:
     return (u or "").split("#")[0].split("?")[0].rstrip("/").lower()
 
@@ -123,7 +150,7 @@ def calcular_acoes(blog: Blog) -> list[dict[str, Any]]:
     return sorted(out, key=lambda x: -x["peso"])
 
 
-def aplicar_acoes(blog: Blog, max_por_dia: int = 1) -> list[str]:
+def aplicar_acoes(blog: Blog, max_por_dia: int = 1, forcar: bool = False) -> list[str]:
     from .refresh import refresh_one
     p = _prefs(blog)
     est_path = blog.data_dir / "acoes.json"
@@ -136,8 +163,9 @@ def aplicar_acoes(blog: Blog, max_por_dia: int = 1) -> list[str]:
     fila = [a for a in acoes if (feitas.get(a["url"]) or "") < rec]
     msgs = []
     n_hoje = sum(1 for d in feitas.values() if d == hoje)
-    if _on(p, "acoes_auto"):
-        for a in fila[: max(0, int(p.get("melhorias_por_dia", max_por_dia)) - n_hoje)]:
+    if forcar or ligada(p, "melhorar"):
+        qtd = max(1, min(15, int(p.get("melhorias_por_dia", max_por_dia))))
+        for a in fila[: (max_por_dia if forcar else max(0, qtd - n_hoje))]:
             try:
                 rep = refresh_one(blog, a["url"])
                 feitas[a["url"]] = hoje
@@ -149,7 +177,7 @@ def aplicar_acoes(blog: Blog, max_por_dia: int = 1) -> list[str]:
                 log(blog.data_dir, f"acoes auto {a['url']}: {e}")
     est.update({"atualizado": datetime.now().isoformat(timespec="seconds"), "fila": fila[:50], "feitas": feitas, "ultimo": msgs})
     write_json(est_path, est)
-    return msgs or [f"{len(fila)} artigos com ação na fila (1 por dia)" if _on(p, "acoes_auto") else "ações automáticas desligadas"]
+    return msgs or [f"{len(fila)} artigos com ação na fila" if ligada(p, "melhorar") else "ações automáticas desligadas"]
 
 
 # ---------------- conteudo ----------------
@@ -188,32 +216,57 @@ def pendencias(blog: Blog) -> dict[str, Any]:
     return {"produtos_sem_artigo": prods, "palavras_sem_artigo": uniq[:60]}
 
 
-def encher_fila(blog: Blog, max_palavras: int = 8) -> list[str]:
+def encher_fila(blog: Blog, max_palavras: int | None = None, palavras: bool = True, produtos: bool = True) -> list[str]:
+    """Poe na fila as palavras e/ou os produtos sem artigo (chamado pelo agendamento do Piloto automatico ou pelo botao)."""
     p = _prefs(blog)
     pend = pendencias(blog)
     msgs = []
-    if not _on(p, "conteudo_auto"):
-        write_json(blog.data_dir / "pendencias.json", {**pend, "atualizado": datetime.now().isoformat(timespec="seconds")})
-        return ["conteúdo automático desligado"]
     from .areas import area
-    if pend["produtos_sem_artigo"] and area(blog) != "aluguel":
+    if produtos and pend["produtos_sem_artigo"] and area(blog) != "aluguel":
         try:
             from .keywords import product_keywords
-            novas = product_keywords(blog, per_product=1)
-            msgs.append(f"{len(novas)} pautas de produtos sem artigo entraram na frente da fila")
+            novas_p = product_keywords(blog, per_product=1)
+            msgs.append(f"{len(novas_p)} pautas de produtos sem artigo entraram na frente da fila")
         except Exception as e:  # noqa: BLE001
             msgs.append(f"produtos: {str(e)[:120]}")
-    fila = read_json(blog.data_dir / "queue.json", [])
-    agora = datetime.now().isoformat(timespec="seconds")
     novas = []
-    for w in pend["palavras_sem_artigo"][:max_palavras]:
-        novas.append({"keyword": w["keyword"], "secondary": [], "intent": "informational", "article_type": "guia",
-                      "angle": "cobrir a busca melhor que os concorrentes", "priority": 2, "added_at": agora,
-                      "origem": "palavra sem artigo (" + w["fonte"] + ")", **({"product_id": w["produto"]} if w.get("produto") else {})})
-    if novas:
-        write_json(blog.data_dir / "queue.json", fila + novas)
-        msgs.append(f"{len(novas)} palavras sem artigo entraram na fila")
-    write_json(blog.data_dir / "pendencias.json", {**pendencias(blog), "atualizado": agora, "ultimo": msgs})
+    if palavras:
+        qtd = max_palavras if max_palavras is not None else max(1, min(30, int(p.get("palavras_qtd", 8))))
+        fila = read_json(blog.data_dir / "queue.json", [])
+        agora = datetime.now().isoformat(timespec="seconds")
+        for w in pendencias(blog)["palavras_sem_artigo"][:qtd]:
+            novas.append({"keyword": w["keyword"], "secondary": [], "intent": "informational", "article_type": "guia",
+                          "angle": "cobrir a busca melhor que os concorrentes", "priority": 2, "added_at": agora,
+                          "origem": "palavra sem artigo (" + w["fonte"] + ")", **({"product_id": w["produto"]} if w.get("produto") else {})})
+        if novas:
+            write_json(blog.data_dir / "queue.json", fila + novas)
+            msgs.append(f"{len(novas)} palavras sem artigo entraram na fila")
+    write_json(blog.data_dir / "pendencias.json", {**pendencias(blog), "atualizado": datetime.now().isoformat(timespec="seconds"), "ultimo": msgs})
     if msgs:
         registrar(blog.data_dir, "fila automática", "; ".join(msgs), blog.url, [n["keyword"] for n in novas])
     return msgs or ["nada novo para a fila"]
+
+
+def rodar_agenda(blog: Blog, hoje: int) -> list[str]:
+    """Chamado pelo diario: roda cada automacao nos dias escolhidos no Piloto automatico."""
+    p = _prefs(blog)
+    out = []
+    if hoje_e_dia(p, "indexar", hoje):
+        out += ["indexação: " + m for m in indexar_pendentes(blog)]
+    if hoje_e_dia(p, "palavras", hoje) or hoje_e_dia(p, "produtos", hoje):
+        out += ["fila: " + m for m in encher_fila(blog, palavras=hoje_e_dia(p, "palavras", hoje), produtos=hoje_e_dia(p, "produtos", hoje))]
+    else:  # mantem a lista do painel em dia
+        write_json(blog.data_dir / "pendencias.json", {**pendencias(blog), "atualizado": datetime.now().isoformat(timespec="seconds")})
+    if hoje_e_dia(p, "links", hoje):
+        try:
+            from . import saude_links
+            o = saude_links.run(blog, consertar=p.get("consertar_links", True))
+            r = o["resumo"]
+            out.append(f"links: {r['links']} testados, {r['quebrados']} com problema, {r['consertados']} consertados, {r['precisam_de_voce']} precisam de você")
+        except Exception as e:  # noqa: BLE001
+            out.append(f"links: erro {str(e)[:150]}")
+    if hoje_e_dia(p, "melhorar", hoje):
+        out += ["melhoria: " + m for m in aplicar_acoes(blog)]
+    else:
+        aplicar_acoes(blog, max_por_dia=0, forcar=True)  # so atualiza a lista
+    return out
