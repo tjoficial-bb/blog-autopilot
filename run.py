@@ -395,6 +395,11 @@ def main() -> None:
                     print(f"[{key}] Bing atualizado")
                 except Exception as e:  # noqa: BLE001
                     print(f"[{key}] Bing: {str(e)[:200]}")
+            try:
+                from autopilot import novidades
+                print(f"[{key}] NOVIDADES:", *(novidades.calcular(b) or ["nada novo"]), sep="\n  - ")
+            except Exception as e:  # noqa: BLE001
+                print(f"[{key}] novidades: {str(e)[:200]}")
         return
 
     if args.acao in ("indexar-auto", "acoes-auto", "conteudo-auto"):
@@ -1020,12 +1025,23 @@ def main() -> None:
                     seo_data.gsc_diario(blog)
                 except Exception as e:  # noqa: BLE001
                     print(f"[{key}] gsc diario: {str(e)[:200]}")
+                try:
+                    from autopilot import bing as _bg
+                    if _bg.enabled():
+                        _bg.run(blog)
+                except Exception as e:  # noqa: BLE001
+                    print(f"[{key}] bing diario: {str(e)[:200]}")
             if not args.blog:  # automacoes nos dias escolhidos no Piloto automatico
                 try:
                     from autopilot import automacao
                     print(f"[{key}] PILOTO AUTOMATICO:", *(automacao.rodar_agenda(blog, today) or ["nada agendado para hoje"]), sep="\n  - ")
                 except Exception:  # noqa: BLE001
                     print(f"[{key}] erro no piloto automatico:\n{traceback.format_exc()}")
+                try:
+                    from autopilot import novidades
+                    print(f"[{key}] NOVIDADES:", *(novidades.calcular(blog) or ["nada novo"]), sep="\n  - ")
+                except Exception as e:  # noqa: BLE001
+                    print(f"[{key}] novidades: {str(e)[:200]}")
             if not args.blog and today in dias_melhoria and datetime.now().strftime("%Y-%m-%d") not in (read_json_safe(blog.data_dir / "acoes.json").get("feitas") or {}).values():
                 try:
                     from autopilot.refresh import refresh_one
