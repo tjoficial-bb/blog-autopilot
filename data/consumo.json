@@ -1,26 +1,26 @@
 {
-  "atualizado": "2026-12-04T11:22:31-03:00",
+  "atualizado": "2026-12-04T11:28:44-03:00",
   "claude": {
-    "mes": 7.7354,
-    "hoje": 1.0041,
-    "chamadas_mes": 878,
-    "buscas_web_mes": 236,
+    "mes": 7.8852,
+    "hoje": 1.1538,
+    "chamadas_mes": 895,
+    "buscas_web_mes": 244,
     "por_tarefa": {
-      "pesquisa": 3.497,
-      "escrita": 1.6837,
-      "revisao": 0.9812,
-      "briefing": 0.5607,
+      "pesquisa": 3.5476,
+      "escrita": 1.7112,
+      "revisao": 0.9962,
+      "briefing": 0.6112,
       "escrita-premium": 0.4892,
       "escrita-retry": 0.2467,
-      "outros": 0.0905,
+      "outros": 0.0951,
       "backlinks-email": 0.067
     },
     "por_dia": {
       "2026-12-02": 1.9454,
       "2026-12-03": 4.786,
-      "2026-12-04": 1.0041
+      "2026-12-04": 1.1538
     },
-    "total_registrado": 7.7354,
+    "total_registrado": 7.8852,
     "limites": {
       "diario": 5,
       "mensal": 50,
@@ -42,11 +42,11 @@
     "limite": 75
   },
   "github": {
-    "usados": 3062,
+    "usados": 3057,
     "limite_sistema": 5500,
     "incluidos": 3000,
-    "excedente_min": 62,
-    "excedente_usd": 0.37,
+    "excedente_min": 57,
+    "excedente_usd": 0.34,
     "por_acao": {
       "antes do controle": 2750,
       "status": 25,
@@ -70,8 +70,7 @@
       "diario": 39,
       "atualizar": 9,
       "corrigir-textos": 9,
-      "refazer-layout": 2,
-      "remover-trechos": 5
+      "refazer-layout": 2
     }
   },
   "gratis": [
