@@ -61,6 +61,11 @@ def atualizar(blog: Blog) -> str:
         return f"plugin ja na versao {atual}"
     if not atual or _v(atual) < (1, 7):
         return f"plugin {atual or 'antigo'}: instale a 1.7 uma vez (depois atualiza sozinho)"
+    import re as _re
+    _cod = ARQ.read_text(encoding="utf-8")
+    _cte = _re.search(r"define\('BAP_VERSION', '([\d.]+)'\)", _cod)
+    if _cte and _cte.group(1) != nova:
+        return f"plugin com versao trocada pela metade (cabecalho {nova}, constante {_cte.group(1)}): nao enviei"
     erro = testar_local()
     if erro:
         return erro
