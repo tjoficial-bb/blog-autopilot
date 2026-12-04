@@ -323,6 +323,8 @@ def main() -> None:
         pais, _, lista = (args.kw or "US|").partition("|")
         if lista.strip() == "clickbank":
             adsense.com_clickbank(pais)
+        elif lista.strip() == "extras":
+            adsense.extras(pais)
         else:
             adsense.pesquisar(pais, [n.strip() for n in lista.split(";") if n.strip()])
         return

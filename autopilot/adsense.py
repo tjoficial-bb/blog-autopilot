@@ -98,6 +98,10 @@ def pesquisar(pais: str, nichos: list[str] | None = None) -> dict[str, Any]:
             com_clickbank(pais)
         except Exception as e:  # noqa: BLE001
             print(f"[{pais}] ClickBank: {e}")
+    try:
+        extras(pais)
+    except Exception as e:  # noqa: BLE001
+        print(f"[{pais}] extras: {e}")
         res = read_json(arq, res)
     return res
 
@@ -143,4 +147,54 @@ def com_clickbank(pais: str, qtd: int = 6) -> None:
             continue
         n["clickbank"] = clickbank_para(n["nicho"], pais)
         print(f"[{pais}] {n['nicho']}: ClickBank ->", ", ".join(f"{p['nome']} ({p.get('vendor') or '?'})" for p in n["clickbank"]))
+    write_json(arq, d)
+
+
+# --- Extras para decidir: nomes de dominio livres, perenidade, risco e por onde comecar ---
+EXTRA_SCHEMA = {"type": "object", "properties": {
+    "perene": {"type": "integer", "description": "1 a 5: quanto o tema continua buscado por anos (5 = sempre)"},
+    "sazonal": {"type": "string", "description": "em portugues: meses de pico, ou 'o ano todo'"},
+    "concorrencia_marcas": {"type": "string", "description": "em portugues, 1 frase: sites grandes/marcas no topo do Google?"},
+    "trafego_extra": {"type": "string", "description": "em portugues: outras fontes de trafego boas (Pinterest, YouTube...)"},
+    "primeiros_artigos": {"type": "array", "items": {"type": "string"}, "description": "5 titulos em ingles/idioma do pais para comecar"},
+    "dominios": {"type": "array", "items": {"type": "string"}, "description": "12 nomes de marca .com curtos (2 palavras no maximo, sem hifen, sem a palavra-chave exata), so o nome sem .com"},
+}, "required": ["perene", "sazonal", "concorrencia_marcas", "trafego_extra", "primeiros_artigos", "dominios"]}
+
+
+def _livre(dominio: str) -> bool | None:
+    """RDAP oficial do .com: 404 = livre. None se nao deu para saber."""
+    import requests
+    try:
+        r = requests.get(f"https://rdap.verisign.com/com/v1/domain/{dominio}", timeout=20)
+        return True if r.status_code == 404 else False if r.status_code == 200 else None
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def extras(pais: str, qtd: int = 8) -> None:
+    arq = DATA_DIR / "adsense" / f"nichos-{pais.upper()}.json"
+    d = read_json(arq, {})
+    nichos = sorted(d.get("nichos", []), key=lambda x: -(x.get("receita_mes") or 0))[:qtd]
+    for n in nichos:
+        if n.get("extras"):
+            continue
+        r = llm.structured(
+            f"Nicho de blog AdSense '{n['nicho']}' no pais {pais}. Busca: {n['buscas_faceis']} buscas/mes faceis, CPC US$ {n['cpc']}. "
+            f"Exemplos de buscas: {', '.join(x['keyword'] for x in n.get('exemplos', [])[:8])}.\n"
+            "Avalie e sugira nomes de marca para o dominio (memoraveis, que um comprador do site valorize; nada de nomes de marcas existentes).",
+            EXTRA_SCHEMA, max_tokens=2500, tag="adsense-extras")
+        livres = []
+        for nome in r.get("dominios", [])[:12]:
+            nome = "".join(ch for ch in nome.lower() if ch.isalnum())
+            if nome and len(livres) < 6 and _livre(nome + ".com"):
+                livres.append(nome + ".com")
+        r["dominios_livres"] = livres
+        r.pop("dominios", None)
+        n["extras"] = r
+        print(f"[{pais}] {n['nicho']}: perene {r['perene']}/5 | {r['sazonal']} | livres: {', '.join(livres) or 'nenhum'}")
+    # por onde comecar: receita estimada + ClickBank + perenidade - concorrencia
+    for n in d.get("nichos", []):
+        e = n.get("extras") or {}
+        cb = len([p for p in n.get("clickbank", []) if p.get("vendor")])
+        n["prioridade"] = round((n.get("receita_mes") or 0) ** 0.5 * (0.6 + 0.1 * (e.get("perene") or 3)) + cb * 8, 1)
     write_json(arq, d)
