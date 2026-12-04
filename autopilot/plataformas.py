@@ -32,6 +32,26 @@ PLATAFORMAS: list[dict[str, Any]] = [
     {"id": "hotmart", "nome": "Hotmart", "area": "info", "paises": ["MX", "BR"], "chaves": [],
      "api": "a API é para produtores (vendas); o mercado de afiliação não tem API",
      "ofertas": "coletadas pelo seu navegador logado", "como": "afilie-se aos produtos no Mercado da Hotmart"},
+    {"id": "drcash", "nome": "Dr.Cash", "area": "info", "paises": ["DE", "MX", "US", "FR"], "chaves": [],
+     "api": "API só para enviar pedidos (leads); a vitrine de ofertas fica no painel deles",
+     "ofertas": "coletadas pelo seu navegador logado (filtro por país)", "como": "escolha a oferta, crie o fluxo e use o link gerado",
+     "modelo": "CPA por pedido aprovado (pagamento na entrega / COD); produtos físicos de saúde e beleza"},
+    {"id": "terraleads", "nome": "Terra Leads", "area": "info", "paises": ["DE", "MX", "US", "FR"], "chaves": [],
+     "api": "API só para enviar pedidos (leads); a vitrine de ofertas fica no painel deles",
+     "ofertas": "coletadas pelo seu navegador logado (filtro por país)", "como": "escolha a oferta, crie o fluxo e use o link gerado",
+     "modelo": "CPA por pedido aprovado (COD); produtos físicos de saúde, beleza e dieta"},
+    {"id": "warriorplus", "nome": "WarriorPlus", "area": "info", "paises": ["US"], "chaves": [],
+     "api": "sem API de ofertas para afiliado", "ofertas": "coletadas pelo seu navegador logado",
+     "como": "peça aprovação na oferta e use o link de afiliado", "modelo": "infoprodutos (mais marketing digital e software)"},
+    {"id": "paykickstart", "nome": "PayKickstart", "area": "info", "paises": ["US"], "chaves": [],
+     "api": "é a plataforma de pagamento do vendedor; cada produto tem o próprio programa", "ofertas": "por produto (link do vendedor)",
+     "como": "use o link do programa de cada produto", "modelo": "infoprodutos e software"},
+    {"id": "adcell", "nome": "ADCELL", "area": "marketplace", "paises": ["DE"], "chaves": [],
+     "api": "API de programas e links (depois da conta aprovada)", "ofertas": "programas alemães de saúde, farmácia e suplementos",
+     "como": "crie a conta em adcell.de e candidate-se aos programas de saúde", "modelo": "% por venda em lojas alemãs"},
+    {"id": "mercadolibre", "nome": "Mercado Libre Afiliados", "area": "marketplace", "paises": ["MX"], "chaves": [],
+     "api": "links gerados no painel de afiliados", "ofertas": "qualquer produto do Mercado Libre México",
+     "como": "entre em mercadolibre.com.mx/l/afiliados com sua conta e cadastre o site", "modelo": "% por venda (varia por categoria)"},
     {"id": "awin", "nome": "Awin", "area": "marketplace", "paises": ["DE", "US", "FR"], "chaves": ["AWIN_API_TOKEN", "AWIN_PUBLISHER_ID"],
      "api": "programas aprovados e feeds de produtos (escolha automática de produto e link)",
      "ofertas": "automático pela API", "como": "Awin › Toolbox › API Credentials (token) e o número de publisher"},
@@ -83,6 +103,11 @@ def _testar(pid: str) -> tuple[str, str]:
     return "sem_api", ""
 
 
+def contas() -> set[str]:
+    """Plataformas em que o dono ja tem conta (data/minhas_plataformas.json, editado pelo painel ou pelo Claude)."""
+    return set((read_json(DATA_DIR / "minhas_plataformas.json", {}) or {}).get("contas") or [])
+
+
 def run() -> dict[str, Any]:
     from .config import load_blogs
     blogs = load_blogs()
@@ -100,11 +125,13 @@ def run() -> dict[str, Any]:
             if any(l.get("url") == hl and l.get("problema") and l.get("problema") != "bloqueia robos" for l in links):
                 u["quebrados"] += 1
     out = []
+    minhas = contas()
     for p in PLATAFORMAS:
         estado, det = _testar(p["id"])
         u = uso.get(p["id"], {})
         of = read_json(DATA_DIR / "ofertas" / f"{p['id']}.json", {}) or {}
-        out.append({**{k: p[k] for k in ("id", "nome", "area", "paises", "chaves", "api", "ofertas", "como")},
+        out.append({**{k: p[k] for k in ("id", "nome", "area", "paises", "chaves", "api", "ofertas", "como")}, "modelo": p.get("modelo", ""),
+                    "tenho_conta": p["id"] in minhas or estado == "conectada" or u.get("produtos", 0) > 0,
                     "estado": estado, "detalhe": det, "produtos": u.get("produtos", 0), "sites": sorted(u.get("sites", [])),
                     "artigos": u.get("artigos", 0), "links_quebrados": u.get("quebrados", 0),
                     "ofertas_coletadas": len(of.get("ofertas") or []), "ofertas_em": of.get("atualizado")})
