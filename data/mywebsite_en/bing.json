@@ -1,12 +1,7 @@
 {
-  "atualizado": "2026-12-03T19:57:55",
+  "atualizado": "2026-12-04T17:17:28",
   "site": "https://mywebsiteofficial.com/",
   "serie": [
-    {
-      "data": "2026-09-03",
-      "cliques": 0,
-      "impressoes": 0
-    },
     {
       "data": "2026-09-04",
       "cliques": 0,
@@ -451,6 +446,11 @@
       "data": "2026-12-01",
       "cliques": 0,
       "impressoes": 0
+    },
+    {
+      "data": "2026-12-02",
+      "cliques": 0,
+      "impressoes": 0
     }
   ],
   "totais": {
@@ -463,79 +463,147 @@
       "keyword": "quietum plus reviews 2026",
       "cliques": 0,
       "impressoes": 2,
-      "posicao": 11,
+      "posicao": 11.0,
+      "ctr": 0.0
+    },
+    {
+      "keyword": "glucotonic official website",
+      "cliques": 0,
+      "impressoes": 2,
+      "posicao": 9.0,
       "ctr": 0.0
     },
     {
       "keyword": "pawbiotix",
       "cliques": 0,
       "impressoes": 1,
-      "posicao": 7,
+      "posicao": 7.0,
       "ctr": 0.0
     },
     {
       "keyword": "sumatratonic official website 555 supp",
       "cliques": 0,
       "impressoes": 1,
-      "posicao": 5,
-      "ctr": 0.0
-    },
-    {
-      "keyword": "glucotonic official website",
-      "cliques": 0,
-      "impressoes": 1,
-      "posicao": 10,
-      "ctr": 0.0
-    },
-    {
-      "keyword": "glucotonic official website",
-      "cliques": 0,
-      "impressoes": 1,
-      "posicao": 8,
+      "posicao": 5.0,
       "ctr": 0.0
     },
     {
       "keyword": "glucotonic official",
       "cliques": 0,
       "impressoes": 1,
-      "posicao": 9,
+      "posicao": 9.0,
       "ctr": 0.0
     }
   ],
-  "paginas": [
+  "palavras_dia": [
     {
+      "data": "2026-01-02",
+      "keyword": "quietum plus reviews 2026",
+      "cliques": 0,
+      "impressoes": 2,
+      "posicao": 11
+    },
+    {
+      "data": "2026-07-17",
+      "keyword": "pawbiotix",
+      "cliques": 0,
+      "impressoes": 1,
+      "posicao": 7
+    },
+    {
+      "data": "2026-09-04",
+      "keyword": "sumatratonic official website 555 supp",
+      "cliques": 0,
+      "impressoes": 1,
+      "posicao": 5
+    },
+    {
+      "data": "2026-09-25",
+      "keyword": "glucotonic official website",
+      "cliques": 0,
+      "impressoes": 1,
+      "posicao": 10
+    },
+    {
+      "data": "2026-10-09",
+      "keyword": "glucotonic official",
+      "cliques": 0,
+      "impressoes": 1,
+      "posicao": 9
+    },
+    {
+      "data": "2026-10-09",
+      "keyword": "glucotonic official website",
+      "cliques": 0,
+      "impressoes": 1,
+      "posicao": 8
+    }
+  ],
+  "paginas_dia": [
+    {
+      "data": "2026-01-02",
       "url": "https://mywebsiteofficial.com/quietum-plus-review/",
       "cliques": 0,
       "impressoes": 2,
       "posicao": 11
     },
     {
-      "url": "https://mywebsiteofficial.com/glucotonic/",
-      "cliques": 0,
-      "impressoes": 2,
-      "posicao": 8
-    },
-    {
+      "data": "2026-07-17",
       "url": "https://mywebsiteofficial.com/dog-food-for-digestive-issues/",
       "cliques": 0,
       "impressoes": 1,
       "posicao": 7
     },
     {
+      "data": "2026-09-04",
       "url": "https://sumatratonic.mywebsiteofficial.com/",
       "cliques": 0,
       "impressoes": 1,
       "posicao": 5
     },
     {
+      "data": "2026-09-25",
       "url": "https://mywebsiteofficial.com/glucotonic/",
       "cliques": 0,
       "impressoes": 1,
       "posicao": 10
+    },
+    {
+      "data": "2026-10-09",
+      "url": "https://mywebsiteofficial.com/glucotonic/",
+      "cliques": 0,
+      "impressoes": 2,
+      "posicao": 8
+    }
+  ],
+  "paginas": [
+    {
+      "url": "https://mywebsiteofficial.com/glucotonic/",
+      "cliques": 0,
+      "impressoes": 3,
+      "posicao": 8.7
+    },
+    {
+      "url": "https://mywebsiteofficial.com/quietum-plus-review/",
+      "cliques": 0,
+      "impressoes": 2,
+      "posicao": 11.0
+    },
+    {
+      "url": "https://mywebsiteofficial.com/dog-food-for-digestive-issues/",
+      "cliques": 0,
+      "impressoes": 1,
+      "posicao": 7.0
+    },
+    {
+      "url": "https://sumatratonic.mywebsiteofficial.com/",
+      "cliques": 0,
+      "impressoes": 1,
+      "posicao": 5.0
     }
   ],
   "rastreamento": {
-    "data": "2026-12-02",
+    "data": "2026-12-03",
     "paginas_no_indice": 70,
     "rastreadas": 2,
     "erros": 0,
@@ -544,7 +612,7 @@
   },
   "cota_envio": {
     "__type": "UrlSubmissionQuota:#Microsoft.Bing.Webmaster.Api",
-    "DailyQuota": 70,
-    "MonthlyQuota": 2870
+    "DailyQuota": 91,
+    "MonthlyQuota": 2791
   }
 }

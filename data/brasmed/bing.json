@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-03T19:50:40",
+  "atualizado": "2026-12-04T17:17:18",
   "site": "https://brasmed.de/",
   "serie": [
     {
@@ -253,43 +253,83 @@
       "keyword": "verlustangst symptome",
       "cliques": 0,
       "impressoes": 3,
-      "posicao": 9,
+      "posicao": 9.0,
       "ctr": 0.0
     },
     {
       "keyword": "wie äußert sich verlustangst",
       "cliques": 0,
       "impressoes": 1,
-      "posicao": 8,
+      "posicao": 8.0,
       "ctr": 0.0
     },
     {
       "keyword": "definition von verlustangst",
       "cliques": 0,
       "impressoes": 1,
-      "posicao": 10,
+      "posicao": 10.0,
       "ctr": 0.0
     },
     {
       "keyword": "furcht vor verlust",
       "cliques": 0,
       "impressoes": 1,
-      "posicao": 4,
+      "posicao": 4.0,
       "ctr": 0.0
     }
   ],
-  "paginas": [
+  "palavras_dia": [
     {
+      "data": "2026-09-11",
+      "keyword": "verlustangst symptome",
+      "cliques": 0,
+      "impressoes": 3,
+      "posicao": 9
+    },
+    {
+      "data": "2026-09-11",
+      "keyword": "wie äußert sich verlustangst",
+      "cliques": 0,
+      "impressoes": 1,
+      "posicao": 8
+    },
+    {
+      "data": "2026-09-25",
+      "keyword": "definition von verlustangst",
+      "cliques": 0,
+      "impressoes": 1,
+      "posicao": 10
+    },
+    {
+      "data": "2026-09-25",
+      "keyword": "furcht vor verlust",
+      "cliques": 0,
+      "impressoes": 1,
+      "posicao": 4
+    }
+  ],
+  "paginas_dia": [
+    {
+      "data": "2026-09-11",
       "url": "https://brasmed.de/verlustangst-symptome-erkennen-und-ueberwinden/",
       "cliques": 0,
       "impressoes": 4,
       "posicao": 9
     },
     {
+      "data": "2026-09-25",
       "url": "https://brasmed.de/verlustangst-symptome-erkennen-und-ueberwinden/",
       "cliques": 0,
       "impressoes": 2,
       "posicao": 7
+    }
+  ],
+  "paginas": [
+    {
+      "url": "https://brasmed.de/verlustangst-symptome-erkennen-und-ueberwinden/",
+      "cliques": 0,
+      "impressoes": 6,
+      "posicao": 8.3
     }
   ],
   "rastreamento": {
@@ -302,7 +342,7 @@
   },
   "cota_envio": {
     "__type": "UrlSubmissionQuota:#Microsoft.Bing.Webmaster.Api",
-    "DailyQuota": 0,
-    "MonthlyQuota": 2800
+    "DailyQuota": 44,
+    "MonthlyQuota": 2744
   }
 }
