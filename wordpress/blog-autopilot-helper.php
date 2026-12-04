@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Blog Autopilot Helper
  * Description: Blog Autopilot: campos SEO (Rank Math/Yoast/All in One SEO) pela API, barra de CTA no celular, robots.txt liberado para IAs, /llms.txt e aviso IndexNow (Bing/ChatGPT) ao publicar.
- * Version: 1.30
+ * Version: 1.31
  *
  * Instalacao: envie este arquivo para wp-content/mu-plugins/ (crie a pasta se nao existir).
  * Ou compacte em .zip e instale em Plugins > Adicionar novo > Enviar plugin.
@@ -19,7 +19,7 @@ if (defined('BAP_CARREGADO') || function_exists('bap_indexnow_key')) {
     return;
 }
 define('BAP_CARREGADO', __FILE__);
-defined('BAP_VERSION') || define('BAP_VERSION', '1.30');
+defined('BAP_VERSION') || define('BAP_VERSION', '1.31');
 // Seguranca: se este arquivo causar um erro fatal, volta sozinho para a copia anterior (.bak) no proximo acesso
 register_shutdown_function(function () {
     $e = error_get_last();
@@ -826,3 +826,50 @@ add_action('wp_footer', function () {
     </script>
     <?php
 }, 5);
+// 9e) Velocidade automatica: o sistema liga estas correcoes conforme o que o PageSpeed apontar
+function bap_vel($k) { $o = get_option('bap_vel', array()); return is_array($o) && !empty($o[$k]); }
+function bap_vel_htaccess($on) {
+    $f = ABSPATH . '.htaccess';
+    if (!function_exists('insert_with_markers')) require_once ABSPATH . 'wp-admin/includes/misc.php';
+    if (!file_exists($f) || !is_writable($f)) return 'sem permissao no .htaccess';
+    $l = $on ? array(
+        '<IfModule mod_expires.c>', 'ExpiresActive On',
+        'ExpiresByType text/css "access plus 1 year"', 'ExpiresByType application/javascript "access plus 1 year"',
+        'ExpiresByType text/javascript "access plus 1 year"', 'ExpiresByType image/webp "access plus 1 year"',
+        'ExpiresByType image/avif "access plus 1 year"', 'ExpiresByType image/jpeg "access plus 1 year"',
+        'ExpiresByType image/png "access plus 1 year"', 'ExpiresByType image/gif "access plus 1 year"',
+        'ExpiresByType image/svg+xml "access plus 1 year"', 'ExpiresByType image/x-icon "access plus 1 year"',
+        'ExpiresByType font/woff2 "access plus 1 year"', 'ExpiresByType font/woff "access plus 1 year"',
+        'ExpiresByType font/ttf "access plus 1 year"', 'ExpiresByType application/font-woff2 "access plus 1 year"',
+        '</IfModule>', '<IfModule mod_headers.c>',
+        '<FilesMatch "\.(css|js|woff2?|ttf|otf|eot|svg|webp|avif|jpe?g|png|gif|ico)$">',
+        'Header set Cache-Control "public, max-age=31536000"', '</FilesMatch>', '</IfModule>') : array();
+    return insert_with_markers($f, 'BAP-Cache', $l) ? 'ok' : 'falhou';
+}
+add_action('rest_api_init', function () {
+    register_rest_route('autopilot/v1', '/velocidade', array(
+        'methods' => 'POST', 'permission_callback' => function () { return current_user_can('manage_options'); },
+        'callback' => function ($r) {
+            $o = get_option('bap_vel', array());
+            if (!is_array($o)) $o = array();
+            foreach (array('cache_estatico', 'defer_js', 'sem_gravatar') as $k) {
+                $v = $r->get_param($k);
+                if ($v !== null) $o[$k] = (bool) $v;
+            }
+            update_option('bap_vel', $o, false);
+            $ht = bap_vel_htaccess(!empty($o['cache_estatico']));
+            if (function_exists('bap_limpar_cache')) bap_limpar_cache();
+            return array('ok' => true, 'vel' => $o, 'htaccess' => $ht);
+        },
+    ));
+});
+// scripts do tema/plugins com defer (menos o jQuery, de que scripts no meio da pagina dependem)
+add_filter('script_loader_tag', function ($tag, $h, $src) {
+    if (is_admin() || !bap_vel('defer_js') || in_array($h, array('jquery', 'jquery-core', 'jquery-migrate'), true)) return $tag;
+    if (strpos($tag, ' defer') !== false || strpos($tag, ' async') !== false || strpos($tag, 'type="module"') !== false) return $tag;
+    $ws = wp_scripts();
+    if (!empty($ws->get_data($h, 'after'))) return $tag; // tem codigo logo depois que usa o script: nao adia
+    return preg_replace('/<script\s/i', '<script defer ', $tag, 1);
+}, 10, 3);
+// sem avatares do Gravatar no site (pedido externo que atrasa e nao aparece autor)
+add_filter('pre_option_show_avatars', function ($v) { return (!is_admin() && bap_vel('sem_gravatar')) ? '0' : $v; });

@@ -35,6 +35,7 @@ TAREFAS = {
     "indexar": ("indexacao_auto", None, TODOS_OS_DIAS),
     "links": ("semanal_links", None, [0]),
     "temas": ("temas_auto", None, [0]),
+    "velocidade": ("velocidade_auto", None, [0]),
 }
 
 
@@ -271,6 +272,11 @@ def rodar_agenda(blog: Blog, hoje: int) -> list[str]:
             out += ["temas: " + m for m in temas_auto(blog, int(p.get("temas_por_semana") or 2))]
         except Exception as e:  # noqa: BLE001
             out.append(f"temas: erro {str(e)[:150]}")
+    if hoje_e_dia(p, "velocidade", hoje):
+        try:
+            out += ["velocidade: " + m for m in velocidade_auto(blog)]
+        except Exception as e:  # noqa: BLE001
+            out.append(f"velocidade: erro {str(e)[:150]}")
     if hoje_e_dia(p, "melhorar", hoje):
         out += ["melhoria: " + m for m in aplicar_acoes(blog)]
     else:
@@ -307,3 +313,59 @@ def temas_auto(blog: Blog, por_semana: int = 2) -> list[str]:
     write_json(blog.data_dir / "nichos.json", nichos)
     registrar(blog.data_dir, "tema aprovado automático", f"{len(escolhidos)} temas vizinhos ativados com pautas na fila", blog.url, escolhidos)
     return msgs + [f"aprovado automático: {', '.join(escolhidos)}"]
+
+
+def velocidade_auto(blog: Blog) -> list[str]:
+    """Mede no PageSpeed (inicio + 2 posts), liga no plugin as correcoes que resolvem o que ele apontou,
+    confere se o site continua abrindo (senao desfaz) e grava o antes/depois em velocidade.json."""
+    from . import saude_links
+    from .wordpress import WordPress
+    wp = WordPress(blog)
+    try:
+        posts = wp.session.get(f"{blog.url}/wp-json/wp/v2/posts", params={"per_page": 2, "_fields": "link"}, timeout=60).json()
+    except Exception:  # noqa: BLE001
+        posts = []
+    res = [saude_links.velocidade(u) for u in [blog.url + "/"] + [p["link"] for p in posts if isinstance(p, dict)]]
+    ant = read_json(blog.data_dir / "velocidade.json", {})
+    aud = {}
+    for v in res:
+        for k, a in (v.get("auditorias") or {}).items():
+            aud.setdefault(k, []).extend(a.get("itens") or [])
+    flags, motivos = {}, []
+    if "cache-insight" in aud or "uses-long-cache-ttl" in aud:
+        flags["cache_estatico"] = True
+        motivos.append("arquivos sem cache longo: cache de 1 ano para CSS, JS, fontes e imagens")
+    js = [u for u in aud.get("render-blocking-insight", []) + aud.get("render-blocking-resources", []) if ".js" in u and "jquery" not in u]
+    if js:
+        flags["defer_js"] = True
+        motivos.append(f"{len(set(js))} scripts travando a abertura: carregam depois (defer)")
+    if any("gravatar.com" in u for us in aud.values() for u in us):
+        flags["sem_gravatar"] = True
+        motivos.append("avatar do Gravatar atrasando: removido")
+    aplicado = (ant.get("correcoes") or {}).get("ligadas", {})
+    novos = {k: v for k, v in flags.items() if not aplicado.get(k)}
+    msgs = [f"{v['url'].replace(blog.url, '') or '/'}: nota {v.get('nota', v.get('erro'))}" for v in res]
+    if novos:
+        r = wp.session.post(f"{blog.url}/wp-json/autopilot/v1/velocidade", json=novos, timeout=60)
+        ok = r.ok
+        if ok:  # o site continua abrindo?
+            try:
+                h = wp.session.get(blog.url + "/?z=vel", timeout=60)
+                ok = h.status_code == 200 and "</html>" in h.text.lower()
+            except Exception:  # noqa: BLE001
+                ok = False
+            if not ok:
+                wp.session.post(f"{blog.url}/wp-json/autopilot/v1/velocidade", json={k: False for k in novos}, timeout=60)
+                msgs.append("correção desfeita: o site não abriu bem depois dela")
+        if ok:
+            aplicado = {**aplicado, **novos}
+            msgs.append("corrigido automaticamente: " + "; ".join(motivos))
+            registrar(blog.data_dir, "velocidade automática", "Correções de velocidade aplicadas pelo PageSpeed", blog.url, motivos)
+        elif not r.ok:
+            msgs.append(f"plugin sem a rota de velocidade ({r.status_code}): atualize o plugin")
+    else:
+        msgs.append("nada novo para corrigir" + (" (correções já ligadas: " + ", ".join(aplicado) + ")" if aplicado else ""))
+    write_json(blog.data_dir / "velocidade.json", {"atualizado": datetime.now().isoformat(timespec="seconds"), "paginas": res,
+                                                   "antes": [{"url": p.get("url"), "nota": p.get("nota")} for p in ant.get("paginas", [])],
+                                                   "correcoes": {"ligadas": aplicado, "motivos": motivos if novos else (ant.get("correcoes") or {}).get("motivos", [])}})
+    return msgs
