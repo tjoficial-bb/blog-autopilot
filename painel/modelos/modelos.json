@@ -3,54 +3,88 @@
   "familia": "fisico",
   "nome": "Loja",
   "inspiracao": "vitrines de comparação de preço",
-  "descricao": "3 destaques com selo logo no começo, tabela comparativa e um cartão completo por produto. Bom para 'beste X' com muitos produtos."
+  "descricao": "3 destaques com selo logo no começo, tabela comparativa e um cartão completo por produto. Bom para 'beste X' com muitos produtos.",
+  "area": "marketplace",
+  "tipo": "artigo"
  },
  "revista": {
   "familia": "fisico",
   "nome": "Revista (vencedor + alternativas)",
   "inspiracao": "Wirecutter e Stiftung Warentest",
-  "descricao": "Um vencedor em destaque com veredito, depois 'também é ótimo' e como testamos. Passa confiança; bom para temas de saúde."
+  "descricao": "Um vencedor em destaque com veredito, depois 'também é ótimo' e como testamos. Passa confiança; bom para temas de saúde.",
+  "area": "marketplace",
+  "tipo": "artigo"
  },
  "ranking": {
   "familia": "fisico",
   "nome": "Ranking com notas",
   "inspiracao": "RTINGS (notas por critério)",
-  "descricao": "Lista numerada 1, 2, 3 com barras de nota por critério (precisão, uso, custo-benefício). Bom para 'Test' e 'Top 5'."
+  "descricao": "Lista numerada 1, 2, 3 com barras de nota por critério (precisão, uso, custo-benefício). Bom para 'Test' e 'Top 5'.",
+  "area": "marketplace",
+  "tipo": "artigo"
  },
  "comparador": {
   "familia": "fisico",
   "nome": "Comparador lado a lado",
   "inspiracao": "comparadores de ficha técnica",
-  "descricao": "Tabela grande com ✓/✗ por recurso e cartões curtos. Bom para 'X vs Y' e produtos técnicos."
+  "descricao": "Tabela grande com ✓/✗ por recurso e cartões curtos. Bom para 'X vs Y' e produtos técnicos.",
+  "area": "marketplace",
+  "tipo": "artigo"
  },
  "review": {
   "familia": "digital",
   "nome": "Review de infoproduto",
   "inspiracao": "reviews honestas de cursos e programas",
-  "descricao": "Caixa de resumo com nota, o que você recebe, para quem é e para quem não é, garantia, prós/contras e veredito."
+  "descricao": "Caixa de resumo com nota, o que você recebe, para quem é e para quem não é, garantia, prós/contras e veredito.",
+  "area": "info",
+  "tipo": "artigo"
  },
  "bridge": {
   "familia": "digital",
   "nome": "Página ponte (pré-venda)",
   "inspiracao": "bridge pages de afiliados de marketplace",
-  "descricao": "Curta e direta: problema, o que o produto propõe, 3 benefícios, garantia e botão. Para Digistore24/ClickBank/Hotmart."
+  "descricao": "Curta e direta: problema, o que o produto propõe, 3 benefícios, garantia e botão. Para Digistore24/ClickBank/Hotmart.",
+  "area": "info",
+  "tipo": "artigo"
  },
  "servico": {
   "familia": "local",
   "nome": "Serviço local",
   "inspiracao": "sites de rank & rent de serviços",
-  "descricao": "Faixa com WhatsApp e telefone no topo, serviços, bairros atendidos, como funciona e formulário de orçamento."
+  "descricao": "Faixa com WhatsApp e telefone no topo, serviços, bairros atendidos, como funciona e formulário de orçamento.",
+  "area": "aluguel",
+  "tipo": "artigo"
  },
  "landing": {
   "familia": "pagina",
   "nome": "Página principal (landing)",
   "inspiracao": "landing pages de serviços locais que mais convertem",
-  "descricao": "Página inteira de vendas para a home do site de aluguel: chamada forte, WhatsApp e telefone, serviços, como funciona, bairros, dúvidas e formulário."
+  "descricao": "Página inteira de vendas para a home do site de aluguel: chamada forte, WhatsApp e telefone, serviços, como funciona, bairros, dúvidas e formulário.",
+  "area": "aluguel",
+  "tipo": "home"
+ },
+ "portal": {
+  "familia": "pagina",
+  "nome": "Portal de conteúdo (home)",
+  "inspiracao": "Healthline, Verywell e portais de reviews",
+  "descricao": "Home de site de infoprodutos: chamada de autoridade, artigo em destaque, guias recentes, temas e como trabalhamos. Passa confiança antes do clique no produto.",
+  "area": "info",
+  "tipo": "home"
+ },
+ "vitrine": {
+  "familia": "pagina",
+  "nome": "Vitrine de guias de compra (home)",
+  "inspiracao": "Wirecutter, Tom's Guide e comparadores",
+  "descricao": "Home de site de marketplace: categorias em destaque, guias 'os melhores' em cartões de loja, comparativos e como escolhemos os produtos.",
+  "area": "marketplace",
+  "tipo": "home"
  },
  "orcamento": {
   "familia": "local",
   "nome": "Orçamento rápido",
   "inspiracao": "landing pages de geração de contatos",
-  "descricao": "Formulário de orçamento em destaque logo no começo, 3 passos e botão de WhatsApp fixo. Para pegar o máximo de contatos."
+  "descricao": "Formulário de orçamento em destaque logo no começo, 3 passos e botão de WhatsApp fixo. Para pegar o máximo de contatos.",
+  "area": "aluguel",
+  "tipo": "artigo"
  }
 }

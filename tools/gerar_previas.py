@@ -89,5 +89,24 @@ BARRA = """<div class="bap-barra" style="display:flex"><a class="bap-b-wa" href=
 .note{{font:14px/1.5 system-ui,sans-serif;background:#1f2937;color:#fff;padding:10px 16px}}{L.CSS}@media(min-width:821px){{.bap-barra{{display:none!important}}}}</style></head><body>
 <div class="note"><b>Página principal (landing)</b> · {L.MODELOS['landing']['descricao']} No celular aparece a barra fixa de contato embaixo. Textos de exemplo.</div>
 <main>{L.landing('pt', LAND)}</main>{BARRA}{JS}</body></html>""", encoding="utf-8")
+POSTS = {"portal": [("Tinnitus: Ursachen und was wirklich hilft", "Gesundheit"), ("Schlafstörungen: 9 Tipps aus der Forschung", "Schlaf"),
+                    ("Blutzucker natürlich senken: was belegt ist", "Ernährung"), ("Gelenkschmerzen am Morgen: Ursachen", "Gelenke"),
+                    ("Abnehmen ab 50: realistischer Plan", "Ernährung"), ("Hörverlust früh erkennen", "Gesundheit"), ("Stress und Blutdruck", "Herz")],
+         "vitrine": [("Die 5 besten Blutdruckmessgeräte im Test", "Gesundheit"), ("Beste Massagepistole: 4 Modelle verglichen", "Fitness"),
+                     ("Luftreiniger für Allergiker: Testsieger", "Haushalt"), ("Beste Fitnessuhr unter 100 €", "Fitness"),
+                     ("Elektrische Zahnbürste: Oral-B vs Philips", "Pflege"), ("Bestes Kopfkissen bei Nackenschmerzen", "Schlaf"), ("Waage mit Körperfett", "Gesundheit")]}
+for hid in ("portal", "vitrine"):
+    hd = {"kicker": "Unabhängig & geprüft" if hid == "portal" else "Kaufberatung", "titulo": "Gesundheit verständlich erklärt" if hid == "portal" else "Die besten Produkte – getestet und verglichen",
+          "subtitulo": "Ratgeber und ehrliche Bewertungen, mit Quellen belegt." if hid == "portal" else "Wir vergleichen Daten, Nutzung und Garantie, damit Sie schneller das Richtige finden.",
+          "selos": ["Unabhängig", "Quellen zitiert", "Regelmäßig aktualisiert"],
+          "passos": ["Wir lesen Studien und Erfahrungen", "Wir vergleichen die Optionen", "Wir empfehlen nur, was überzeugt"],
+          "posts": [{"titulo": t, "resumo": "Kurze Zusammenfassung des Artikels mit den wichtigsten Punkten für den Leser.", "link": "#", "img": "", "categoria": c} for t, c in POSTS[hid]],
+          "temas": [{"nome": c, "link": "#"} for c in sorted({c for _, c in POSTS[hid]})]}
+    m = L.MODELOS[hid]
+    (OUT / f"{hid}.html").write_text(f"""<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Modelo {m['nome']}</title><style>body{{margin:0;font:17px/1.6 system-ui,sans-serif;color:#111}}main{{max-width:1180px;margin:0 auto;padding:16px}}
+.note{{font:14px/1.5 system-ui,sans-serif;background:#1f2937;color:#fff;padding:10px 16px}}{L.CSS}.bap-lx.bap-hm{{border:0;padding:0;margin:0}}.bap-hm-noimg{{background:linear-gradient(135deg,#cbd5e1,#e2e8f0)}}</style></head><body>
+<div class="note"><b>{m['nome']}</b> · {m['descricao']} Textos e artigos de exemplo (no site, entram os posts reais com as fotos).</div>
+<main>{L.home(hid, 'de', hd)}</main></body></html>""", encoding="utf-8")
 (OUT / "modelos.json").write_text(json.dumps(L.MODELOS, ensure_ascii=False, indent=1), encoding="utf-8")
 print("previas:", ", ".join(L.MODELOS))

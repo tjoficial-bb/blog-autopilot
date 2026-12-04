@@ -85,9 +85,20 @@ MODELOS: dict[str, dict[str, Any]] = {
                 "descricao": "Faixa com WhatsApp e telefone no topo, serviços, bairros atendidos, como funciona e formulário de orçamento."},
     "landing": {"familia": "pagina", "nome": "Página principal (landing)", "inspiracao": "landing pages de serviços locais que mais convertem",
                 "descricao": "Página inteira de vendas para a home do site de aluguel: chamada forte, WhatsApp e telefone, serviços, como funciona, bairros, dúvidas e formulário."},
+    "portal": {"familia": "pagina", "nome": "Portal de conteúdo (home)", "inspiracao": "Healthline, Verywell e portais de reviews",
+               "descricao": "Home de site de infoprodutos: chamada de autoridade, artigo em destaque, guias recentes, temas e como trabalhamos. Passa confiança antes do clique no produto."},
+    "vitrine": {"familia": "pagina", "nome": "Vitrine de guias de compra (home)", "inspiracao": "Wirecutter, Tom's Guide e comparadores",
+                "descricao": "Home de site de marketplace: categorias em destaque, guias 'os melhores' em cartões de loja, comparativos e como escolhemos os produtos."},
     "orcamento": {"familia": "local", "nome": "Orçamento rápido", "inspiracao": "landing pages de geração de contatos",
                   "descricao": "Formulário de orçamento em destaque logo no começo, 3 passos e botão de WhatsApp fixo. Para pegar o máximo de contatos."},
 }
+
+
+AREA_DO_MODELO = {"loja": "marketplace", "revista": "marketplace", "ranking": "marketplace", "comparador": "marketplace", "vitrine": "marketplace",
+                  "review": "info", "bridge": "info", "portal": "info", "servico": "aluguel", "orcamento": "aluguel", "landing": "aluguel"}
+for _k, _m in MODELOS.items():
+    _m["area"] = AREA_DO_MODELO.get(_k, "")
+    _m["tipo"] = "home" if _k in ("portal", "vitrine", "landing") else "artigo"
 
 
 def _e(s: Any) -> str:
@@ -380,6 +391,86 @@ def inserir(html_body: str, partes: dict[str, str]) -> str:
     return html_body[:pos_topo] + partes.get("topo", "") + html_body[pos_topo:pos_corpo] + partes.get("corpo", "") + html_body[pos_corpo:]
 
 
+TH = {  # textos fixos das homes de infoproduto e marketplace
+    "pt": dict(destaque="Em destaque", recentes="Guias e artigos recentes", temas="Temas", como="Como trabalhamos", ler="Ler o artigo",
+               guias="Guias de compra", ver="Ver os melhores", escolher="Como escolhemos", aviso="Podemos receber comissão quando você compra pelos nossos links, sem custo extra para você."),
+    "de": dict(destaque="Im Fokus", recentes="Neueste Ratgeber", temas="Themen", como="So arbeiten wir", ler="Artikel lesen",
+               guias="Kaufberatung", ver="Zu den Testsiegern", escolher="So wählen wir aus", aviso="Wir erhalten ggf. eine Provision, wenn Sie über unsere Links kaufen – ohne Mehrkosten für Sie."),
+    "en": dict(destaque="Featured", recentes="Latest guides", temas="Topics", como="How we work", ler="Read the article",
+               guias="Buying guides", ver="See the best picks", escolher="How we choose", aviso="We may earn a commission when you buy through our links, at no extra cost to you."),
+    "es": dict(destaque="Destacado", recentes="Guías recientes", temas="Temas", como="Cómo trabajamos", ler="Leer el artículo",
+               guias="Guías de compra", ver="Ver los mejores", escolher="Cómo elegimos", aviso="Podemos recibir una comisión si compras a través de nuestros enlaces, sin costo extra para ti."),
+    "fr": dict(destaque="À la une", recentes="Derniers guides", temas="Thèmes", como="Notre méthode", ler="Lire l'article",
+               guias="Guides d'achat", ver="Voir les meilleurs", escolher="Comment nous choisissons", aviso="Nous pouvons percevoir une commission si vous achetez via nos liens, sans frais supplémentaires."),
+}
+
+
+def _card(p: dict, cls: str, botao: str) -> str:
+    img = f'<img src="{_e(p.get("img"))}" alt="{_e(p.get("titulo"))}" loading="lazy">' if p.get("img") else '<div class="bap-hm-noimg"></div>'
+    tag = f'<span class="bap-hm-tag">{_e(p.get("categoria"))}</span>' if p.get("categoria") else ""
+    return (f'<a class="{cls}" href="{_e(p.get("link"))}"><div class="bap-hm-img">{img}{tag}</div><div class="bap-hm-ct">'
+            f'<h3>{_e(p.get("titulo"))}</h3><p>{_e(p.get("resumo"))}</p><span class="bap-hm-go">{_e(botao)} →</span></div></a>')
+
+
+def home(modelo: str, lang: str, d: dict) -> str:
+    """Home de infoproduto ('portal') ou de marketplace ('vitrine').
+    d: kicker, titulo, subtitulo, selos[], posts[{titulo,resumo,link,img,categoria}], temas[{nome,link}], passos[]"""
+    th = TH.get(lang, TH["en"])
+    posts = d.get("posts") or []
+    temas = "".join(f'<a href="{_e(t.get("link"))}">{_e(t.get("nome"))}</a>' for t in (d.get("temas") or [])[:12])
+    selos = "".join(f"<li>{_e(x)}</li>" for x in (d.get("selos") or [])[:4])
+    passos = "".join(f"<li><span>{i}</span><p>{_e(x)}</p></li>" for i, x in enumerate((d.get("passos") or [])[:3], 1))
+    sec_passos = (f'<section class="bap-hm-sec"><h2>{_e(th["escolher"])}</h2><ol class="bap-hm-passos">{passos}</ol></section>' if passos else "")
+    if modelo == "vitrine":
+        cards = "".join(_card(p, "bap-hm-card bap-hm-shop", th["ver"]) for p in posts[:12])
+        return (f'<div class="bap-lx bap-landing bap-hm bap-hm-vitrine">'
+                f'<section class="bap-hm-hero"><p class="bap-hm-kicker">{_e(d.get("kicker"))}</p><h1>{_e(d.get("titulo"))}</h1>'
+                f'<p class="bap-hm-sub">{_e(d.get("subtitulo"))}</p>{f"<div class=bap-hm-chips>{temas}</div>" if temas else ""}'
+                f'{f"<ul class=bap-hm-selos>{selos}</ul>" if selos else ""}</section>'
+                f'<section class="bap-hm-sec"><h2>{_e(th["guias"])}</h2><div class="bap-hm-grid">{cards}</div></section>'
+                + sec_passos
+                + f'<p class="bap-hm-aviso">{_e(th["aviso"])}</p></div>')
+    dest = posts[0] if posts else None
+    lado = "".join(_card(p, "bap-hm-card bap-hm-mini", th["ler"]) for p in posts[1:3])
+    resto = "".join(_card(p, "bap-hm-card", th["ler"]) for p in posts[3:12])
+    return (f'<div class="bap-lx bap-landing bap-hm bap-hm-portal">'
+            f'<section class="bap-hm-hero"><p class="bap-hm-kicker">{_e(d.get("kicker"))}</p><h1>{_e(d.get("titulo"))}</h1>'
+            f'<p class="bap-hm-sub">{_e(d.get("subtitulo"))}</p>{f"<ul class=bap-hm-selos>{selos}</ul>" if selos else ""}</section>'
+            + (f'<section class="bap-hm-sec"><h2>{_e(th["destaque"])}</h2><div class="bap-hm-dest">{_card(dest, "bap-hm-card bap-hm-big", th["ler"])}'
+               f'<div class="bap-hm-lado">{lado}</div></div></section>' if dest else "")
+            + (f'<section class="bap-hm-sec"><h2>{_e(th["recentes"])}</h2><div class="bap-hm-grid">{resto}</div></section>' if resto else "")
+            + (f'<section class="bap-hm-sec"><h2>{_e(th["temas"])}</h2><div class="bap-hm-chips bap-hm-chips2">{temas}</div></section>' if temas else "")
+            + sec_passos.replace('class="bap-hm-sec"', 'class="bap-hm-sec bap-hm-alt"').replace(_e(th["escolher"]), _e(th["como"]))
+            + f'<p class="bap-hm-aviso">{_e(th["aviso"])}</p></div>')
+
+
+HOME_CSS = """.bap-hm{font-family:inherit}.bap-hm h2{font-size:clamp(22px,3vw,30px)!important;font-weight:800!important;margin:0 0 16px!important}
+.bap-hm-hero{border-radius:18px;padding:clamp(24px,5vw,56px);margin:0 0 10px}.bap-hm-kicker{display:inline-block;border-radius:99px;padding:4px 12px;font-weight:700;font-size:.85em;margin:0 0 8px!important}
+.bap-hm h1{font-size:clamp(28px,4.6vw,46px)!important;line-height:1.1!important;font-weight:800!important;margin:.1em 0 .3em!important}.bap-hm-sub{font-size:1.12em;max-width:760px}
+.bap-hm-selos{list-style:none;padding:0!important;margin:14px 0 0!important;display:flex;flex-wrap:wrap;gap:8px 18px}.bap-hm-selos li::before{content:"✓ ";font-weight:900}
+.bap-hm-sec{padding:clamp(22px,4vw,40px) 0}.bap-hm-alt{background:#f6f7f9;border-radius:18px;padding:clamp(20px,4vw,36px)}
+.bap-hm-grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.bap-hm-card{display:flex;flex-direction:column;background:#fff;border:1px solid #e5e7eb;border-radius:14px;overflow:hidden;text-decoration:none!important;color:inherit!important;transition:transform .15s,box-shadow .15s}
+.bap-hm-card:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(0,0,0,.1)}.bap-hm-img{position:relative;aspect-ratio:16/9;background:#eef2f7;overflow:hidden}
+.bap-hm-img img{width:100%;height:100%;object-fit:cover;display:block}.bap-hm-noimg{width:100%;height:100%}
+.bap-hm-tag{position:absolute;left:10px;top:10px;background:rgba(17,24,39,.85);color:#fff;font-size:.72em;font-weight:700;border-radius:6px;padding:3px 8px;text-transform:uppercase;letter-spacing:.03em}
+.bap-hm-ct{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}.bap-hm-ct h3{font-size:1.08em!important;line-height:1.3!important;margin:0!important;font-weight:800!important}
+.bap-hm-ct p{margin:0!important;color:#4b5563;font-size:.93em;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.bap-hm-go{margin-top:auto;font-weight:800;font-size:.92em}
+.bap-hm-dest{display:grid;gap:18px;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}.bap-hm-big h3{font-size:1.45em!important}.bap-hm-lado{display:grid;gap:18px}
+.bap-hm-mini .bap-hm-img{aspect-ratio:21/9}.bap-hm-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.bap-hm-chips a{border-radius:99px;padding:7px 14px;font-weight:700;font-size:.9em;text-decoration:none!important}
+.bap-hm-passos{list-style:none;padding:0!important;margin:0!important;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.bap-hm-passos li{display:flex;gap:12px;align-items:flex-start;background:#fff;border-radius:14px;padding:16px;border:1px solid #e5e7eb}.bap-hm-passos span{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:900}
+.bap-hm-passos p{margin:4px 0 0!important}.bap-hm-aviso{font-size:.82em;color:#6b7280;text-align:center;margin:10px 0 30px!important}
+.bap-hm-portal .bap-hm-hero{background:linear-gradient(135deg,#0f3d2e,#14532d 55%,#166534);color:#fff}.bap-hm-portal .bap-hm-kicker{background:rgba(255,255,255,.15)}
+.bap-hm-portal .bap-hm-sub{color:#dcfce7}.bap-hm-portal .bap-hm-go{color:#15803d}.bap-hm-portal .bap-hm-selos li::before{color:#86efac}
+.bap-hm-portal .bap-hm-chips2 a{background:#ecfdf5;color:#065f46!important;border:1px solid #a7f3d0}.bap-hm-portal .bap-hm-passos span{background:#16a34a;color:#fff}
+.bap-hm-vitrine .bap-hm-hero{background:linear-gradient(135deg,#131921,#232f3e);color:#fff}.bap-hm-vitrine .bap-hm-kicker{background:#febd69;color:#131921}
+.bap-hm-vitrine .bap-hm-sub{color:#e5e7eb}.bap-hm-vitrine .bap-hm-chips a{background:#fff;color:#131921!important}.bap-hm-vitrine .bap-hm-selos li::before{color:#febd69}
+.bap-hm-vitrine .bap-hm-shop .bap-hm-go{display:block;text-align:center;background:#ffd814;border:1px solid #fcd200;border-radius:99px;padding:9px;color:#0f1111}
+.bap-hm-vitrine .bap-hm-tag{background:#c45500}.bap-hm-vitrine .bap-hm-passos span{background:#febd69;color:#131921}
+@media(max-width:760px){.bap-hm-dest{grid-template-columns:1fr}.bap-hm-hero{padding:24px 18px;border-radius:14px}.bap-hm h1{font-size:28px!important}.bap-hm-grid{grid-template-columns:1fr}}"""
+
+
 CSS = """
 .bap-lx{all:revert;box-sizing:border-box;font-family:inherit;border:1px solid #e3e6e6;border-radius:12px;background:#fff;padding:18px 20px;margin:26px 0;color:#0f1111;line-height:1.5}
 .bap-lx *{box-sizing:border-box}.bap-lx p{margin:.4em 0}.bap-lx ul,.bap-lx ol{margin:.3em 0;padding-left:20px}
@@ -495,3 +586,5 @@ CSS = """
 @media(max-width:820px){.bap-barra{display:flex}body.bap-tem-barra{padding-bottom:58px}}
 @media(max-width:600px){.bap-lx{padding:14px;border-radius:10px}.bap-lx-pc,.bap-lx-cols{grid-template-columns:1fr}.bap-lx-big{max-width:none}.bap-lx-dhead{flex-direction:column}}
 """
+CSS += HOME_CSS
+

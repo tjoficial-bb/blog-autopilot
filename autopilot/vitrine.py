@@ -37,11 +37,14 @@ def _prefs(blog: Blog) -> dict:
 
 def familia_do_artigo(blog: Blog, item: dict, product: Any) -> str | None:
     p = _prefs(blog)
-    if p.get("tipo_site") == "aluguel":
+    from .areas import area_de
+    ar = area_de(p)
+    if ar == "aluguel":
         return "local"
     from . import amazon
-    if amazon.ativo(blog) and amazon.eh_artigo_de_compra(item["keyword"], item.get("intent", "")):
-        return "fisico"
+    if ar == "marketplace":  # site de marketplace: artigo de compra sempre no modelo de loja/guia
+        return "fisico" if (amazon.ativo(blog) or item.get("layout") in ("loja", "revista", "ranking", "comparador")) and \
+            (amazon.eh_artigo_de_compra(item["keyword"], item.get("intent", "")) or item.get("layout")) else None
     rede = str(_attr(product, "network") or "").lower() if product else ""
     if product and rede in DIGITAIS and p.get("layout_digital", "auto") != "nenhum" and \
             (item.get("intent") in ("review", "commercial", "transactional") or item.get("layout") in ("review", "bridge")):
@@ -74,7 +77,9 @@ def aplicar(blog: Blog, item: dict, product: Any, final_html: str) -> tuple[str,
     if not fam:
         return final_html, None
     p = _prefs(blog)
-    pref = item.get("layout") or p.get({"fisico": "layout_fisico", "digital": "layout_digital", "local": "layout_local"}[fam])
+    eh_pagina = str(item.get("article_type") or "").startswith("pagina")  # paginas de servico/regiao e paginas ponte
+    pref = item.get("layout") or (p.get("layout_pagina") if eh_pagina and p.get("layout_pagina") else None) \
+        or p.get({"fisico": "layout_fisico", "digital": "layout_digital", "local": "layout_local"}[fam])
     pref = None if pref in (None, "", "auto") else pref
     modelo = layouts.escolher(fam, item["keyword"], pref)
     try:

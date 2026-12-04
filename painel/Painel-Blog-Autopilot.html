@@ -24,6 +24,8 @@ h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.1;margin:0}
 .strip select option{color:#0b0d12}
 .chip{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.16);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600}
 .layout{display:grid;grid-template-columns:1fr}
+.areas{display:flex;gap:4px;background:rgba(255,255,255,.14);border-radius:12px;padding:4px}.areas button{background:transparent;border:0;color:#fff;font-weight:700;border-radius:9px;padding:8px 14px;min-height:38px;cursor:pointer;opacity:.85}.areas button.on{background:#fff;color:#1240e0;opacity:1}.areas small{display:block;font-weight:500;font-size:11px;opacity:.8}.areas button.on small{color:#475569}
+.vazio{border:2px dashed var(--line);border-radius:14px;padding:22px;margin:0 0 18px}
 nav .grp{display:none}
 nav svg{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 nav button{display:flex;align-items:center;gap:8px}
@@ -114,10 +116,12 @@ h2{font-size:clamp(24px,3vw,32px);margin:8px 0 6px}
 </head>
 <body>
 <div class="strip"><div><h1>Painel Blog Autopilot</h1><small id="sub">Escolha o que fazer; o sistema trabalha na nuvem e salva tudo como rascunho.</small></div>
+<div class="areas" id="areas" role="tablist" aria-label="Área"><button data-area="info">Infoprodutos<small>ClickBank · Digistore · MaxWeb</small></button><button data-area="marketplace">Marketplaces<small>Amazon · Shein · Mercado Livre</small></button><button data-area="aluguel">Aluguel de sites<small>contatos para empresas locais</small></button></div>
 <div class="row"><select id="gSel" aria-label="Blog"></select><span class="chip" id="fila">…</span><button class="b g s" style="color:#fff;border-color:#fff8" id="reload">Atualizar dados</button></div></div>
 <div class="layout"><nav id="tabs"></nav>
 <main>
 <section id="s-inicio">
+<div class="vazio" id="areaVazia" style="display:none"></div>
   <div id="alerts"></div><div id="pedidos"></div>
   <h2>Sugestões para hoje</h2><p class="lead">O painel olha a fila, os produtos, as notas e os créditos e sugere o próximo passo. Um clique dispara o trabalho.</p>
   <div class="sug" id="sug"></div>
@@ -176,28 +180,28 @@ h2{font-size:clamp(24px,3vw,32px);margin:8px 0 6px}
   <label style="font-weight:400;display:flex;gap:10px;align-items:center"><input type="checkbox" id="jConsertar" style="width:22px;min-height:22px"> <span><b>Consertar links sozinho</b> (internos, fontes que sumiram e afiliado com link novo no cadastro)</span></label>
   <label style="font-weight:400;display:flex;gap:10px;align-items:center"><input type="checkbox" id="jSemConc" style="width:22px;min-height:22px"> <span><b>Buscar palavras dos concorrentes</b> (≈ US$ 0,30 por semana)</span></label>
   <label style="font-weight:400;display:flex;gap:10px;align-items:center"><input type="checkbox" id="jSemBl" style="width:22px;min-height:22px"> <span><b>Buscar sites para backlink</b> (≈ US$ 0,10 por semana)</span></label>
-  <h3 style="margin:18px 0 4px">Modelos de layout</h3>
-  <p class="mut" style="margin:0 0 6px">Quando o sistema escreve sozinho, usa o modelo escolhido aqui. "Automático" escolhe pela palavra-chave (ex.: "X vs Y" vira comparador; "Test"/"Top" vira ranking). No Escrever dá para escolher outro modelo por artigo.</p>
-  <label for="jTipo">Tipo deste site</label><select id="jTipo" style="max-width:360px"><option value="afiliado">Blog de afiliado (produtos e AdSense)</option><option value="aluguel">Site para alugar (geração de contatos para uma empresa)</option></select>
-  <div class="row" style="margin-top:8px"><span style="min-width:170px">Produtos físicos (Amazon)</span><select id="jLayF" style="max-width:260px"></select><button class="b g s" type="button" data-prev="jLayF">Ver prévia</button></div>
-  <div class="row"><span style="min-width:170px">Produtos digitais</span><select id="jLayD" style="max-width:260px"></select><button class="b g s" type="button" data-prev="jLayD">Ver prévia</button></div>
-  <div class="row"><span style="min-width:170px">Site de aluguel (local)</span><select id="jLayL" style="max-width:260px"></select><button class="b g s" type="button" data-prev="jLayL">Ver prévia</button></div>
-  <div class="row" style="margin-top:6px"><button class="b g s" type="button" id="jGaleria">Ver todos os modelos</button></div>
-  <h3 style="margin:18px 0 4px">Amazon</h3>
+  <h3 style="margin:18px 0 4px">Área e modelos deste site</h3>
+  <label for="jTipo">Área deste site</label><select id="jTipo" style="max-width:420px"><option value="info">Infoprodutos (ClickBank, Digistore24, MaxWeb, Hotmart)</option><option value="marketplace">Marketplaces (Amazon, Shein, Mercado Livre)</option><option value="aluguel">Aluguel de sites (contatos para uma empresa local)</option></select>
+  <p class="mut" style="margin:4px 0 8px" id="jAreaTxt"></p>
+  <div class="row" style="margin-top:8px"><span style="min-width:150px"><b>Página principal</b></span><select id="jLayH" style="max-width:280px"></select><button class="b g s" type="button" data-prev2="jLayH">Ver prévia</button><button class="b s" type="button" id="jHomeAplicar">Publicar esta home no site</button></div>
+  <div class="row"><span style="min-width:150px"><b>Artigos</b></span><select id="jLayA" style="max-width:280px"></select><button class="b g s" type="button" data-prev2="jLayA">Ver prévia</button></div>
+  <div class="row" id="jLayPRow"><span style="min-width:150px"><b>Páginas</b></span><select id="jLayP" style="max-width:280px"></select><button class="b g s" type="button" data-prev2="jLayP">Ver prévia</button></div>
+  <p class="mut" style="margin:4px 0 0">"Automático" escolhe pela palavra-chave (ex.: "X vs Y" vira comparador). No Escrever dá para escolher outro modelo por artigo. A página principal só muda quando você clica em Publicar.</p>
+  <div id="jAmzSec"><h3 style="margin:18px 0 4px">Amazon</h3>
   <div class="row"><span>Tag de afiliado da Amazon deste país</span><input id="jAmz" placeholder="ex.: brasmed-21" style="max-width:200px"></div>
   <label style="font-weight:400;display:flex;gap:10px;align-items:center"><input type="checkbox" id="jAmzBox" style="width:22px;min-height:22px"> <span><b>Vitrine de produtos da Amazon</b> nos artigos de compra ("Test", "beste", "best", "mejores"...): destaques, tabela comparativa e um cartão por produto</span></label>
-  <p class="mut" style="margin:4px 0 0">Sem preço e sem estrelas da Amazon (regra da Amazon até a API liberar, depois de 10 vendas em 30 dias). A nota é da redação e o aviso de afiliado entra sozinho.</p>
+  <p class="mut" style="margin:4px 0 0">Sem preço e sem estrelas da Amazon (regra da Amazon até a API liberar, depois de 10 vendas em 30 dias). A nota é da redação e o aviso de afiliado entra sozinho.</p></div>
   <h3 style="margin:18px 0 4px">Agenda</h3>
   <label>Dias de artigo novo</label><div class="row" id="jDias"></div>
   <label>Dia de melhorar post antigo</label><div class="row" id="jRef"></div>
-  <label for="jCta">Botão de compra fixo nos posts</label><select id="jCta">
+  <div id="jCtaSec"><label for="jCta">Botão de compra fixo nos posts</label><select id="jCta">
     <option value="ambos">Automático: barra no celular e botão flutuante no computador (recomendado)</option>
     <option value="barra">Barra fixa no rodapé (celular e computador)</option>
     <option value="flutuante">Botão flutuante no canto com a foto do produto</option>
     <option value="nenhum">Nenhum</option></select>
   <p class="mut" style="margin:6px 0 10px">Aparece depois que a pessoa rola 20% do texto, some quando um quadro de oferta está na tela, pulsa de leve 3 vezes e pode ser fechado. Vale para todos os posts com produto.</p>
   <div class="pvwrap"><div><div class="mut pvlbl">Celular</div><div class="pv phone" id="pvM"></div></div><div style="flex:1"><div class="mut pvlbl">Computador</div><div class="pv desk" id="pvD"></div></div></div>
-  <div class="row" style="margin:12px 0 4px"><button class="b" id="jCtaAll">Aplicar agora em todos os posts deste blog</button><button class="b g" id="jCtaAllBlogs">Aplicar nos 3 blogs</button></div>
+  <div class="row" style="margin:12px 0 4px"><button class="b" id="jCtaAll">Aplicar agora em todos os posts deste blog</button><button class="b g" id="jCtaAllBlogs">Aplicar em todos os sites desta área</button></div></div>
   <p class="mut" style="margin:0 0 6px">Muda na hora em todos os posts (antigos e novos), sem reescrever nada. Leva 1 a 2 minutos.</p>
   <label for="jN">Artigos novos por dia</label><select id="jN"><option>1</option><option>2</option><option>3</option></select>
   <p class="mut" id="jCusto"></p>
@@ -385,7 +389,12 @@ h2{font-size:clamp(24px,3vw,32px);margin:8px 0 6px}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/js-yaml/4.1.0/js-yaml.min.js"></script>
 <script>
 {
-const BLOGS={brasmed:{nome:"brasmed.de",pais:"Alemanha"},brasmed_fr:{nome:"brasmed.fr",pais:"França"},brasmed_mx:{nome:"brasmed.com.mx",pais:"México"},mywebsite_en:{nome:"mywebsiteofficial.com",pais:"EUA"}};
+const TODOS={brasmed:{nome:"brasmed.de",pais:"Alemanha"},brasmed_fr:{nome:"brasmed.fr",pais:"França"},brasmed_mx:{nome:"brasmed.com.mx",pais:"México"},mywebsite_en:{nome:"mywebsiteofficial.com",pais:"EUA"}};
+let BLOGS={...TODOS};
+const AREAS={info:{nome:"Infoprodutos",art:["review","bridge"],pag:["bridge"],home:["portal"],pref:"layout_digital"},marketplace:{nome:"Marketplaces",art:["loja","revista","ranking","comparador"],pag:[],home:["vitrine"],pref:"layout_fisico"},aluguel:{nome:"Aluguel de sites",art:["servico","orcamento"],pag:["servico","orcamento"],home:["landing"],pref:"layout_local"}};
+const areaDe=k=>{const t=D.blogs?.[k]?.preferencias?.tipo_site;return (t==="aluguel"||(!t&&TODOS[k]?.aluguel))?"aluguel":t==="marketplace"?"marketplace":"info"};
+let AREA=(()=>{try{return localStorage.getItem("bap_area")||"info"}catch(e){return "info"}})();
+const SO_AREA={produtos:["info"],aluguel:["aluguel"],alsites:["aluguel"],alcontatos:["aluguel"]};
 const TABS=[["inicio","Início"],["relatorio","Relatório"],["artigos","Artigos"],["feito","Feito"],["agenda","Programação"],["escrever","Escrever"],["fila","Fila de pautas"],["produtos","Produtos"],["melhorar","Melhorar posts"],["pesquisa","Pesquisar nicho"],["concorrentes","Concorrentes"],["google","Google"],["bing","Bing"],["saude","Links e SEO"],["backlinks","Backlinks"],["consumo","Consumo"],["aluguel","Nichos e estratégia"],["alsites","Sites de aluguel"],["alcontatos","Contatos e relatório"],["atividade","Atividade"],["ajustes","Ajustes"],["config","Conexão"]];
 const NEURON_LIMIT=75;
 const $=id=>document.getElementById(id);
@@ -494,23 +503,23 @@ $("tabs").innerHTML=TABS.map(([k,v])=>(GRUPOS[k]?`<span class="grp">${GRUPOS[k]}
 $("tabs").addEventListener("click",e=>{const t=e.target.closest("[data-t]")?.dataset.t;if(t){show(t);scrollTo({top:0})}});
 const opts=()=>Object.entries(BLOGS).map(([k,b])=>`<option value="${k}">${b.nome} (${b.pais})</option>`).join("");
 for(const id of["wBlog","qBlog","pBlog","mBlog","nBlog","gBlog","fBlog","jBlog","lvBlog"]){$(id).innerHTML=opts();$(id).value=store.get("bap_blog")||"brasmed";$(id).addEventListener("change",e=>{store.set("bap_blog",e.target.value);sync(e.target.value)})}
-function sync(v){for(const id of["wBlog","qBlog","pBlog","mBlog","nBlog","gBlog","fBlog","jBlog","gSel","lvBlog"])$(id).value=v;renderAluguel();renderBing();renderAgenda();renderDrafts();renderArtigos();$("arDet").innerHTML="";renderProdSel();renderQueue();renderProds();renderHist();renderGoogle();renderFeito();renderAjustes();renderConc();renderSaude();renderBl()}
+function sync(v){try{wLayOpts()}catch(e){}for(const id of["wBlog","qBlog","pBlog","mBlog","nBlog","gBlog","fBlog","jBlog","gSel","lvBlog"])$(id).value=v;renderAluguel();renderBing();renderAgenda();renderDrafts();renderArtigos();$("arDet").innerHTML="";renderProdSel();renderQueue();renderProds();renderHist();renderGoogle();renderFeito();renderAjustes();renderConc();renderSaude();renderBl()}
 
 async function loadAll(){
   if(!tok()){show("config");$("tokMsg").textContent="Cole a chave para começar.";return}
   $("sub").textContent="Carregando dados do GitHub...";
   try{
     const extra=await readJSON("data/sites_extra.json")||{};D.extra=extra;let novo=false;
-    for(const[k,v]of Object.entries(extra))if(!BLOGS[k]){BLOGS[k]={nome:String(v.url||k).replace(/^https?:\/\//,"").replace(/\/$/,""),pais:"Brasil",aluguel:true};novo=true}
+    for(const[k,v]of Object.entries(extra))if(!TODOS[k]){TODOS[k]={nome:String(v.url||k).replace(/^https?:\/\//,"").replace(/\/$/,""),pais:"Brasil",aluguel:true};novo=true}
     if(novo)for(const id of["wBlog","qBlog","pBlog","mBlog","nBlog","gBlog","fBlog","jBlog","lvBlog","gSel","rBlog"]){const el=$(id);if(!el)continue;const v=el.value;el.innerHTML=(id==="rBlog"?'<option value="">Todos os blogs</option>':"")+opts();if(v)el.value=v}
-    const ks=Object.keys(BLOGS);
+    const ks=Object.keys(TODOS);
     const files=["queue","history","produtos","wp_setup","buscas_por_produto","rascunhos","seo","status","feito","preferencias","analises","bing","concorrencia","links","backlinks","backlinks_status","leads","relatorio_valor","conexao","ga4"];
     const res=await Promise.all(ks.flatMap(k=>files.map(f=>readJSON(`data/${k}/${f}.json`))));
     ks.forEach((k,i)=>{const o={};files.forEach((f,j)=>o[f]=res[i*files.length+j]);D.blogs[k]=o});
     await loadCfg();D.custos=await readJSON("data/custos.json")||{};D.orc=await readJSON("data/orcamento.json")||{diario:5,mensal:50};D.min=await readJSON("data/minutos.json");D.alerta=await readJSON("data/alerta.json");D.neuron=await readJSON("data/neuron_usage.json")||{};D.consumo=await readJSON("data/consumo.json");D.gscEmail=(await readJSON("data/gsc_email.json")||{}).email;D.saldos=await readJSON("data/saldos.json")||{};
     await Promise.all([loadRuns(true),loadFeitos()]);
     $("sub").textContent="Dados atualizados às "+new Date().toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"});
-    renderAll();
+    aplicarArea(AREA,false);renderAll();
   }catch(err){$("sub").textContent="Erro ao ler o GitHub: "+err.message;if(/401|403/.test(err.message))show("config")}
 }
 async function loadRuns(silent){
@@ -613,7 +622,7 @@ function renderAgenda(){const f=$("aBlog").value,it=agendaItems().filter(x=>!f||
    return h+`<div class="row" style="padding:6px 0;border-bottom:1px solid var(--line)"><span class="tag ${x.tipo==="novo"?"":"warn"}">${x.tipo==="novo"?"novo":"melhoria"}</span><b>${esc(x.txt)}</b><span class="mut">${esc(BLOGS[x.k].nome)}${x.x?.volume?" · "+num(x.x.volume)+" buscas/mês":""}${x.x?.product_id?" · "+esc(pname(x.k,x.x.product_id)):""}</span>${pub}</div>`}).join("")}
 function renderAjustes(){const k=$("jBlog").value,c=blogCfg(k);
   $("jCta").value=D.blogs[k]?.preferencias?.cta_estilo||"ambos";ctaPreview();$("oDia").value=(D.orc||{}).diario??5;$("oMes").value=(D.orc||{}).mensal??50;$("oMin").value=minLim();$("jPubNovo").checked=c.pubNovo;$("jPubMel").checked=c.pubMel;
-  {const P=D.blogs[k]?.preferencias||{},on=v=>v!==false;$("jAuto").checked=!!P.aprovar_auto;$("jTrava").checked=on(P.trava_qualidade);$("jNota").value=P.nota_minima||(BLOGS[k]?.nota||70);$("jPal").value=P.palavras_minimas||1500;$("jSemLinks").checked=on(P.semanal_links);$("jConsertar").checked=on(P.consertar_links);$("jSemConc").checked=on(P.semanal_concorrencia);$("jSemBl").checked=on(P.semanal_backlinks);$("jAmz").value=P.amazon_tag||"";$("jAmzBox").checked=on(P.amazon_boxes);$("jTipo").value=P.tipo_site||"afiliado";$("jLayF").value=P.layout_fisico||"auto";$("jLayD").value=P.layout_digital||"auto";$("jLayL").value=P.layout_local||"auto"}$("jN").value=String(c.n);
+  {const P=D.blogs[k]?.preferencias||{},on=v=>v!==false;$("jAuto").checked=!!P.aprovar_auto;$("jTrava").checked=on(P.trava_qualidade);$("jNota").value=P.nota_minima||(BLOGS[k]?.nota||70);$("jPal").value=P.palavras_minimas||1500;$("jSemLinks").checked=on(P.semanal_links);$("jConsertar").checked=on(P.consertar_links);$("jSemConc").checked=on(P.semanal_concorrencia);$("jSemBl").checked=on(P.semanal_backlinks);$("jAmz").value=P.amazon_tag||"";$("jAmzBox").checked=on(P.amazon_boxes);$("jTipo").value=areaDe(k);modelosAjustes(k)}$("jN").value=String(c.n);
   $("jDias").innerHTML=DIAS.map((d,i)=>`<label style="font-weight:400;display:flex;gap:6px;align-items:center;margin:0 10px 0 0"><input type="checkbox" data-jd="${i}" style="width:22px;min-height:22px" ${c.weekdays.includes(i)?"checked":""}>${d}</label>`).join("");
   $("jRef").innerHTML=DIAS.map((d,i)=>`<label style="font-weight:400;display:flex;gap:6px;align-items:center;margin:0 10px 0 0"><input type="checkbox" data-jr="${i}" style="width:22px;min-height:22px" ${c.refresh.includes(i)?"checked":""}>${d}</label>`).join("");
   const per=c.weekdays.length*c.n*4.3+c.refresh.length*4.3;$("jCusto").textContent=`≈ ${Math.round(per)} artigos por mês neste blog, uns US$ ${(per*0.08).toFixed(2)} de API do Claude.`;
@@ -622,13 +631,13 @@ $("jSave").addEventListener("click",run(async()=>{const k=$("jBlog").value,p=`da
   const prefs={...(D.blogs[k]?.preferencias||{}),publicar_novos_direto:$("jPubNovo").checked,aplicar_melhorias_direto:$("jPubMel").checked,
     weekdays:[...document.querySelectorAll("[data-jd]:checked")].map(x=>+x.dataset.jd),refresh_weekdays:[...document.querySelectorAll("[data-jr]:checked")].map(x=>+x.dataset.jr),posts_por_dia:+$("jN").value,cta_estilo:$("jCta").value,
     aprovar_auto:$("jAuto").checked,trava_qualidade:$("jTrava").checked,nota_minima:Math.min(100,Math.max(40,+$("jNota").value||70)),palavras_minimas:Math.min(5000,Math.max(600,+$("jPal").value||1500)),
-    semanal_links:$("jSemLinks").checked,consertar_links:$("jConsertar").checked,semanal_concorrencia:$("jSemConc").checked,semanal_backlinks:$("jSemBl").checked,amazon_tag:$("jAmz").value.trim(),amazon_boxes:$("jAmzBox").checked,tipo_site:$("jTipo").value,layout_fisico:$("jLayF").value,layout_digital:$("jLayD").value,layout_local:$("jLayL").value};
+    semanal_links:$("jSemLinks").checked,consertar_links:$("jConsertar").checked,semanal_concorrencia:$("jSemConc").checked,semanal_backlinks:$("jSemBl").checked,amazon_tag:$("jAmz").value.trim(),amazon_boxes:$("jAmzBox").checked,tipo_site:$("jTipo").value,[AREAS[$("jTipo").value].pref]:$("jLayA").value,layout_pagina:$("jLayP").value,layout_home:$("jLayH").value};
   const mudouCta=(D.blogs[k]?.preferencias?.cta_estilo||"ambos")!==prefs.cta_estilo;
   await putFile(p,JSON.stringify(prefs,null,2),"Ajustes pelo painel: "+k);
   const mm=Math.max(300,+$("oMin").value||2500);
   const orc={...(D.orc||{}),diario:Math.max(1,+$("oDia").value||5),mensal:Math.max(5,+$("oMes").value||50),minutos_por_mes:{...((D.orc||{}).minutos_por_mes||{}),[month()]:mm}};
   if(JSON.stringify(orc)!==JSON.stringify(D.orc)){await putFile("data/orcamento.json",JSON.stringify(orc,null,2),"Limite de gasto: "+orc.diario+"/dia, "+orc.mensal+"/mes");D.orc=orc}
-  D.blogs[k].preferencias=prefs;renderAjustes();renderAgenda();
+  const mudouArea=areaDe(k)!==AREA;D.blogs[k].preferencias=prefs;if(mudouArea){toast("Site movido para "+AREAS[areaDe(k)].nome+".");aplicarArea(areaDe(k))}else{renderAjustes();renderAgenda()}
   if(mudouCta){await new Promise(r=>setTimeout(r,1500));await acao("config-site",k,"","Ajustes salvos. O botão de compra muda no site em 1 a 2 minutos.")}
   else toast("Ajustes salvos. Valem a partir da próxima execução.")}));
 document.addEventListener("change",e=>{if(e.target.matches("[data-jd],[data-jr],#jN"))renderAjustesCost()});
@@ -916,16 +925,31 @@ setInterval(async()=>{if(!tok()||!$("s-consumo").classList.contains("on"))return
 const MODELOS={loja:["fisico","Loja","3 destaques com selo, tabela comparativa e um cartão por produto."],revista:["fisico","Revista (vencedor + alternativas)","Um vencedor com veredito, 'também é ótimo' e como testamos. Inspirado em Wirecutter e Stiftung Warentest."],
  ranking:["fisico","Ranking com notas","Lista 1, 2, 3 com barras de nota por critério. Inspirado em RTINGS."],comparador:["fisico","Comparador lado a lado","Tabela com ✓/✗ por recurso e cartões curtos. Para 'X vs Y'."],
  review:["digital","Review de infoproduto","Resumo com nota, o que recebe, para quem é e não é, garantia, prós/contras e veredito."],bridge:["digital","Página ponte (pré-venda)","Problema, solução, 3 benefícios, garantia e botão. Para Digistore24, ClickBank, Hotmart."],
- landing:["pagina","Página principal (landing)","Home do site de aluguel: chamada forte, WhatsApp e telefone, formulário no topo, serviços, como funciona, bairros, dúvidas. No celular, barra fixa de contato."],servico:["local","Serviço local","WhatsApp e telefone no topo, serviços, bairros, como funciona e formulário."],orcamento:["local","Orçamento rápido","Formulário de orçamento logo no começo, 3 passos e WhatsApp."]};
+ landing:["pagina","Página principal (landing)","Home do site de aluguel: chamada forte, WhatsApp e telefone, formulário no topo, serviços, como funciona, bairros, dúvidas. No celular, barra fixa de contato."],servico:["local","Serviço local","WhatsApp e telefone no topo, serviços, bairros, como funciona e formulário."],orcamento:["local","Orçamento rápido","Formulário de orçamento logo no começo, 3 passos e WhatsApp."],
+ portal:["pagina","Portal de conteúdo (home)","Home de infoprodutos: chamada de autoridade, artigo em destaque, guias recentes, temas e como trabalhamos. Inspirado em Healthline e Verywell."],vitrine:["pagina","Vitrine de guias de compra (home)","Home de marketplace: categorias, guias 'os melhores' em cartões de loja e como escolhemos. Inspirado em Wirecutter e Tom's Guide."]};
+const AREA_MOD={loja:"marketplace",revista:"marketplace",ranking:"marketplace",comparador:"marketplace",vitrine:"marketplace",review:"info",bridge:"info",portal:"info",servico:"aluguel",orcamento:"aluguel",landing:"aluguel"};
 const FAM={fisico:"Produtos físicos",digital:"Produtos digitais",local:"Site de aluguel",pagina:"Site de aluguel"};
 const optsLay=(fam,auto=true)=>(auto?'<option value="auto">Automático (pela palavra-chave)</option>':"")+Object.entries(MODELOS).filter(([k,m])=>fam==="*"||(fam?m[0]===fam:m[0]!=="pagina")).map(([k,m])=>`<option value="${k}">${fam?"":FAM[m[0]]+": "}${m[1]}</option>`).join("")+(fam==="digital"?'<option value="nenhum">Nenhum (só os CTAs de sempre)</option>':"");
-$("jLayF").innerHTML=optsLay("fisico");$("jLayD").innerHTML=optsLay("digital");$("jLayL").innerHTML=optsLay("local");$("wLay").innerHTML=optsLay("");$("pvSel").innerHTML=optsLay("*",false);
+const optsIds=(ids,auto=true,extra="")=>(auto?'<option value="auto">Automático (pela palavra-chave)</option>':"")+ids.filter(i=>MODELOS[i]).map(i=>`<option value="${i}">${MODELOS[i][1]}</option>`).join("")+extra;
+const modelosDaArea=a=>[...new Set([...AREAS[a].home,...AREAS[a].art,...AREAS[a].pag])];
+function modelosAjustes(k){const a=$("jTipo").value||areaDe(k),A=AREAS[a],P=D.blogs[k]?.preferencias||{};
+  $("jLayH").innerHTML=optsIds(A.home,false);$("jLayH").value=P.layout_home&&A.home.includes(P.layout_home)?P.layout_home:A.home[0];
+  $("jLayA").innerHTML=optsIds(A.art,true,a==="info"?'<option value="nenhum">Nenhum (só os CTAs de sempre)</option>':"");$("jLayA").value=P[A.pref]&&[...$("jLayA").options].some(o=>o.value===P[A.pref])?P[A.pref]:"auto";
+  $("jLayP").innerHTML=optsIds(A.pag,false);$("jLayPRow").style.display=A.pag.length?"":"none";if(A.pag.length)$("jLayP").value=A.pag.includes(P.layout_pagina)?P.layout_pagina:A.pag[0];
+  $("jAreaTxt").textContent={info:"Artigos que educam e levam ao site oficial do infoproduto: review honesta, página ponte, CTAs para a oferta.",marketplace:"Artigos no estilo dos maiores guias de compra (Wirecutter, RTINGS): escolhas rápidas no topo, como escolhemos, tabela de especificações e botão para a loja.",aluguel:"Páginas e artigos que geram contato para a empresa que aluga o site: WhatsApp, ligação e formulário de orçamento."}[a];
+  $("jAmzSec").style.display=a==="marketplace"?"":"none";$("jCtaSec").style.display=a==="aluguel"?"none":""}
+$("jTipo").addEventListener("change",()=>modelosAjustes($("jBlog").value));
+function wLayOpts(){const k=$("wBlog").value,a=areaDe(k),A=AREAS[a];$("wLay").innerHTML=optsIds([...new Set([...A.art,...A.pag])],true,a==="info"?'<option value="nenhum">Nenhum (só os CTAs de sempre)</option>':"")}
+$("wBlog").addEventListener("change",wLayOpts);
+$("pvSel").innerHTML=optsIds(Object.keys(MODELOS),false);
 let pvAlvo=null;
-function abrirPrevia(id,alvo){if(!MODELOS[id])id="loja";pvAlvo=alvo||null;$("pvSel").value=id;$("pvTitulo").textContent=FAM[MODELOS[id][0]]+" · "+MODELOS[id][1];$("pvDesc").textContent=MODELOS[id][2]+" Produtos e notas da prévia são fictícios.";
+function abrirPrevia(id,alvo){if(!MODELOS[id])id=AREAS[AREA].art[0];pvAlvo=alvo||null;const ar=AREA_MOD[id]||AREA;$("pvSel").innerHTML=optsIds(modelosDaArea(ar),false);$("pvSel").value=id;$("pvTitulo").textContent=AREAS[ar].nome+" · "+MODELOS[id][1];$("pvDesc").textContent=MODELOS[id][2]+" Produtos e notas da prévia são fictícios.";
   $("pvFrame").src="modelos/"+id+".html";$("pvUsar").style.display=alvo?"":"none";$("pvModal").style.display="block"}
+document.addEventListener("click",e=>{const b2=e.target.closest("[data-prev2]");if(b2){const v=$(b2.dataset.prev2).value;const a=$("jTipo").value||AREA;abrirPrevia(MODELOS[v]?v:(b2.dataset.prev2==="jLayH"?AREAS[a].home[0]:AREAS[a].art[0]),b2.dataset.prev2);return}});
 document.addEventListener("click",e=>{const b=e.target.closest("[data-prev]");if(b){const sel=$(b.dataset.prev);const fam=b.dataset.prev==="jLayF"?"fisico":b.dataset.prev==="jLayD"?"digital":"local";const v=sel.value;abrirPrevia(MODELOS[v]?v:Object.keys(MODELOS).find(k=>MODELOS[k][0]===fam),b.dataset.prev)}});
 $("wLayVer").addEventListener("click",()=>{const v=$("wLay").value;abrirPrevia(MODELOS[v]?v:"loja","wLay")});
-$("jGaleria").addEventListener("click",()=>abrirPrevia("loja",null));
+$("jHomeAplicar").addEventListener("click",run(()=>{const k=$("jBlog").value;if(areaDe(k)!==$("jTipo").value){toast("Salve a área do site primeiro (Salvar ajustes).");return false}return acao("home",k,$("jLayH").value,"Montando a página principal com os seus posts. Em 2 a 3 minutos ela está no ar.")},()=>({key:"home:"+$("jBlog").value+":"+$("jLayH").value,label:"Página principal: "+BLOGS[$("jBlog").value].nome})));
+RAPIDAS.push("home");
 $("pvSel").addEventListener("change",()=>abrirPrevia($("pvSel").value,pvAlvo));
 document.querySelectorAll("[data-pvw]").forEach(b=>b.addEventListener("click",()=>{$("pvFrame").style.width=b.dataset.pvw==="100%"?"100%":b.dataset.pvw+"px"}));
 $("pvFechar").addEventListener("click",()=>{$("pvModal").style.display="none";$("pvFrame").src="about:blank"});
@@ -997,7 +1021,7 @@ function renderAlEst(){const E=AL.est;if(!E){$("alEstBody").innerHTML='<p class=
    <details style="margin-top:8px"><summary>Buscas reais na cidade (${(E.ideias||[]).length})</summary><div class="scroll"><table class="stack"><thead><tr><th>Busca</th><th class="n">Buscas/mês</th><th class="n">CPC</th></tr></thead><tbody>${(E.ideias||[]).slice(0,80).map(i=>`<tr><td>${esc(i.keyword)}</td><td class="n">${num(i.volume)}</td><td class="n">US$ ${Number(i.cpc||0).toFixed(2)}</td></tr>`).join("")}</tbody></table></div></details>
    <p class="mut" style="margin-top:6px">Bairros: ${esc((E.bairros||[]).join(", "))}</p>`;
   const livre=(E.dominios||[]).find(d=>d.livre);if(livre&&!$("alUrl").value)$("alUrl").placeholder="https://"+livre.dominio;alSecretTxt()}
-function alAddSite(k,u){if(!BLOGS[k]){BLOGS[k]={nome:u.replace(/^https?:\/\//,"").replace(/\/$/,""),pais:"Brasil",aluguel:true};
+function alAddSite(k,u){if(!TODOS[k]){TODOS[k]={nome:u.replace(/^https?:\/\//,"").replace(/\/$/,""),pais:"Brasil",aluguel:true};
   for(const id of["wBlog","qBlog","pBlog","mBlog","nBlog","gBlog","fBlog","jBlog","lvBlog","gSel"]){const el=$(id);if(!el)continue;const v=el.value;el.innerHTML=opts();if(v)el.value=v}
   const r=$("rBlog");if(r){const v=r.value;r.innerHTML='<option value="">Todos os blogs</option>'+opts();r.value=v}}
   D.blogs[k]=D.blogs[k]||{};$("lvBlog").value=k;renderAluguel()}
@@ -1030,7 +1054,23 @@ $("alCon").addEventListener("click",run(async()=>{let u=$("alUrl").value.trim();
   await putFile("data/sites_extra.json",JSON.stringify(ex,null,2),"Site de aluguel conectado pelo painel: "+u);D.extra=ex;alAddSite(k,u);if(D.blogs[k])delete D.blogs[k].conexao;renderAlStatus();await new Promise(r=>setTimeout(r,1500));
   await acao("aluguel-conectar","",k,"Conectando o site. Em 1 a 2 minutos veja o resultado em Atividade; depois clique em Atualizar dados.")},()=>({key:"alc:"+$("alUrl").value,label:"Conectar site: "+$("alUrl").value})));
 RAPIDAS.push("aluguel-ranking","aluguel-estrategia","aluguel-conectar","aluguel-relatorio");
-function renderAll(){renderAlStatus();loadAluguel();renderAluguel();renderConsumo();renderBl();renderConc();renderSaude();renderArtigos();renderRelatorio();renderBing();renderFila();renderFeito();renderAgenda();renderAjustes();renderGoogle();renderDrafts();renderBlogs();renderCustos();renderSug();renderProdSel();renderQueue();renderProds();renderHist();renderRuns();renderIdeias()}
+function renderAll(){if(!Object.keys(BLOGS).length){renderConsumo();renderRuns();return}for(const f of [renderAlStatus,loadAluguel,renderAluguel,renderConsumo,renderBl,renderConc,renderSaude,renderArtigos,renderRelatorio,renderBing,renderFila,renderFeito,renderAgenda,renderAjustes,renderGoogle,renderDrafts,renderBlogs,renderCustos,renderSug,renderProdSel,renderQueue,renderProds,renderHist,renderRuns,renderIdeias]){try{f()}catch(e){console.warn(f.name,e)}}}
+const SEL_IDS=["wBlog","qBlog","pBlog","mBlog","nBlog","gBlog","fBlog","jBlog","lvBlog","gSel","rBlog"];
+function aplicarArea(a,rerender=true){AREA=AREAS[a]?a:"info";try{localStorage.setItem("bap_area",AREA)}catch(e){}
+  BLOGS={};for(const k of Object.keys(TODOS))if(areaDe(k)===AREA&&!(k==="brasmed_fr"&&AREA!=="info"))BLOGS[k]=TODOS[k];
+  document.querySelectorAll("#areas [data-area]").forEach(b=>b.classList.toggle("on",b.dataset.area===AREA));
+  const vis=TABS.filter(([k])=>!SO_AREA[k]||SO_AREA[k].includes(AREA));const vazio=!Object.keys(BLOGS).length;
+  const visF=vazio?vis.filter(([k])=>["inicio","consumo","atividade","ajustes","config"].includes(k)):vis;
+  for(const[k]of TABS){const b=document.querySelector(`nav [data-t=${k}]`);if(b)b.style.display=visF.some(([x])=>x===k)?"":"none"}
+  document.querySelectorAll("nav .grp").forEach(g=>{let n=g.nextElementSibling,on=false;while(n&&!n.classList.contains("grp")){if(n.style.display!=="none")on=true;n=n.nextElementSibling}g.style.display=on?"":"none"});
+  $("areaVazia").style.display=vazio?"":"none";
+  $("areaVazia").innerHTML=vazio?`<h3>Nenhum site em ${AREAS[AREA].nome} ainda</h3><p class="mut">Para colocar um site aqui: escolha a área onde ele está hoje, abra <b>Ajustes</b> e troque <b>Área deste site</b> para ${AREAS[AREA].nome}.${AREA==="aluguel"?" Ou conecte um site novo em Aluguel de sites.":""}</p>`:"";
+  const atual=store.get("bap_blog");const pri=BLOGS[atual]?atual:Object.keys(BLOGS)[0]||"";
+  for(const id of SEL_IDS){const el=$(id);if(!el)continue;el.innerHTML=(id==="rBlog"?'<option value="">Todos os sites desta área</option>':"")+opts();if(pri&&id!=="rBlog")el.value=pri}
+  try{wLayOpts()}catch(e){}
+  const cur=(location.hash||"").slice(1);if(!visF.some(([x])=>x===cur))show("inicio");
+  if(rerender&&D.blogs&&Object.keys(D.blogs).length)renderAll()}
+document.getElementById("areas").addEventListener("click",e=>{const b=e.target.closest("[data-area]");if(b)aplicarArea(b.dataset.area)});
 function renderBlogs(){
   const maxQ=Math.max(1,...Object.keys(BLOGS).map(k=>queue(k).length));
   $("blogs").innerHTML=Object.entries(BLOGS).map(([k,b])=>{const q=queue(k).length,h=hist(k).length,p=prods(k).length,ws=D.blogs[k]?.wp_setup;

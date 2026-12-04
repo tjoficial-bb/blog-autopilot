@@ -144,8 +144,15 @@ TÍTULO ATUAL: {existing['title']}
 CONTEÚDO ATUAL (HTML):
 {existing['html'][:60000]}
 """
+    from .areas import AREAS, area as _area
+    try:
+        area_block = AREAS[_area(blog)]["estilo"]
+    except Exception:  # noqa: BLE001
+        area_block = ""
     prompt = f"""Escreva o artigo completo.
 {refresh_block}
+{area_block}
+
 PALAVRA-CHAVE PRINCIPAL: {item['keyword']}
 Secundárias: {item.get('secondary')}
 Intenção de busca: {item.get('intent')} | Tipo: {item.get('article_type')}
