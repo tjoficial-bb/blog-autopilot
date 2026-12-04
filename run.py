@@ -296,8 +296,21 @@ def main() -> None:
             for _tag in ("p", "li"):  # bloco "leia tambem" que apontava para o post de exemplo
                 novo = _re.sub(r"<%s[^>]*>(?:(?!</%s>).)*?(?:Hello world!|Olá, mundo!)(?:(?!</%s>).)*</%s>" % (_tag, _tag, _tag, _tag), "", novo, flags=_re.S)
             novo = novo.replace("Hello world!", "").replace("Olá, mundo!", "")
-            if novo.count(">" + _T["faq"].get(lang, "FAQ")) > 1:
+            from autopilot.pipeline import FAQ_H2 as _FQ, _faq_html
+            if len(_FQ.findall(novo)) > 1:  # conta so titulos de secao (o link do sumario nao conta)
                 novo = tira_faq_repetido(novo)
+            if not _FQ.search(novo):  # FAQ sumiu (correcao antiga): volta a partir do artigo salvo
+                from autopilot.storage import read_json as _rjf
+                _slug_p = p["link"].rstrip("/").split("/")[-1]
+                _faq = ((_rjf(b.data_dir / "articles" / f"{_slug_p}.json", {}) or {}).get("article") or {}).get("faq") or []
+                if _faq:
+                    _bloco = _faq_html(_faq, lang)
+                    _conc = _re.search(r'<h2[^>]*>\s*(?:Conclus|Fazit|Conclusion|Fontes|Quellen|Sources|Fuentes)', novo)
+                    novo = novo[:_conc.start()] + _bloco + novo[_conc.start():] if _conc else novo + _bloco
+            _mf = _FQ.search(novo)  # titulo do FAQ sem ancora: o link do sumario nao funcionava
+            if _mf and "id=" not in _mf.group(0):
+                _tx = _re.sub(r"<[^>]+>", "", _mf.group(0))
+                novo = novo[:_mf.start()] + _mf.group(0).replace("<h2", f'<h2 id="{_sl(_tx)}"', 1) + novo[_mf.end():]
             # sumario: ancoras antigas cortadas no meio da palavra -> refaz pelo titulo da secao
             from autopilot.design import _slug as _sl
             for _m in list(_re.finditer(r'<h2 id="([a-z0-9-]{60})"([^>]*)>(.*?)</h2>', novo, flags=_re.S)):

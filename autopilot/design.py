@@ -163,4 +163,4 @@ def faq_html(faq: list[dict[str, str]], title: str) -> str:
         f'font-weight:700;font-size:17px;color:{INK};">{h.escape(f["q"])}</summary>'
         f'<p style="margin:10px 0 0;color:{MUTED};">{h.escape(f["a"])}</p></details>'
         for f in faq)
-    return f'<h2 style="margin-top:44px;">{h.escape(title)}</h2><div class="bap-faq">{items}</div>'
+    return f'<h2 id="{_slug(title)}" style="margin-top:44px;">{h.escape(title)}</h2><div class="bap-faq">{items}</div>'
