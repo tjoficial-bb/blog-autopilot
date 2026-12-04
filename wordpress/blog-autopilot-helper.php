@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Blog Autopilot Helper
  * Description: Blog Autopilot: campos SEO (Rank Math/Yoast/All in One SEO) pela API, barra de CTA no celular, robots.txt liberado para IAs, /llms.txt e aviso IndexNow (Bing/ChatGPT) ao publicar.
- * Version: 1.22
+ * Version: 1.23
  *
  * Instalacao: envie este arquivo para wp-content/mu-plugins/ (crie a pasta se nao existir).
  * Ou compacte em .zip e instale em Plugins > Adicionar novo > Enviar plugin.
@@ -19,7 +19,7 @@ if (defined('BAP_CARREGADO') || function_exists('bap_indexnow_key')) {
     return;
 }
 define('BAP_CARREGADO', __FILE__);
-defined('BAP_VERSION') || define('BAP_VERSION', '1.22');
+defined('BAP_VERSION') || define('BAP_VERSION', '1.23');
 // Seguranca: se este arquivo causar um erro fatal, volta sozinho para a copia anterior (.bak) no proximo acesso
 register_shutdown_function(function () {
     $e = error_get_last();
@@ -374,6 +374,51 @@ add_action('wp_head', function () {
        . '</style>';
 }, 61);
 
+// 6c2) Site de aluguel: faixa de contato logo no inicio de todo artigo e barra fixa tambem no computador
+add_filter('the_content', function ($c) {
+    if (!is_single() || !in_the_loop() || !is_main_query() || !function_exists('bap_lead_cfg')) return $c;
+    $l = bap_lead_cfg();
+    if (empty($l['modo_servico']) || empty($l['ativo']) || empty($l['whatsapp'])) return $c;
+    $serv = trim((string) (isset($l['servico']) ? $l['servico'] : ''));
+    $cid = trim((string) (isset($l['cidade']) ? $l['cidade'] : ''));
+    $tit = $serv ? ucfirst($serv) . ($cid ? ' em ' . $cid : '') : 'Atendimento rápido';
+    $topo = '<div class="bap-topo"><div class="bap-topo-t"><p class="bap-topo-h">' . esc_html($tit) . '</p>'
+          . '<p class="bap-topo-s">✓ Orçamento sem compromisso · ✓ Resposta rápida pelo WhatsApp</p></div>'
+          . '<div class="bap-topo-b"><a class="bap-topo-wa" href="#bap-wa">💬 Chamar no WhatsApp</a><a class="bap-topo-tel" href="#bap-tel">📞 Ligar</a></div></div>';
+    return $topo . $c;
+}, 5);
+add_action('wp_head', function () {
+    if (!function_exists('bap_lead_cfg')) return;
+    $l = bap_lead_cfg();
+    if (empty($l['modo_servico']) || empty($l['ativo'])) return;
+    echo '<style id="bap-topo">'
+       . '.bap-topo{display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:linear-gradient(135deg,#0b3b5c,#0f5e8c);color:#fff;border-radius:14px;padding:16px 18px;margin:0 0 22px;box-shadow:0 10px 24px rgba(11,59,92,.25)}'
+       . '.bap-topo-t{flex:1;min-width:200px}.bap-topo p{margin:0!important}.bap-topo-h{font-weight:800;font-size:1.15em;line-height:1.25}.bap-topo-s{color:#cfe8fb;font-size:.9em;margin-top:4px!important}'
+       . '.bap-topo-b{display:flex;gap:8px;flex-wrap:wrap}.bap-topo-b a{display:inline-block;text-decoration:none!important;font-weight:800;border-radius:10px;padding:12px 18px;font-size:.98em;text-align:center}'
+       . '.bap-topo-wa{background:#25d366;color:#fff!important;box-shadow:0 6px 16px rgba(37,211,102,.35)}.bap-topo-tel{background:#fff;color:#0b3b5c!important}'
+       . '@media(max-width:700px){.bap-topo{padding:14px;gap:10px;border-radius:12px}.bap-topo-b{width:100%}.bap-topo-b a{flex:1;padding:12px 8px}'
+       . 'body.bap-modo-servico .wp-block-post-featured-image img{max-height:190px;object-fit:cover}}'
+       . '.bap-barra-d{position:fixed;left:50%;bottom:18px;transform:translate(-50%,140%);z-index:99997;display:flex;align-items:center;gap:14px;background:#0b3b5c;color:#fff;border-radius:16px;padding:10px 12px 10px 20px;box-shadow:0 14px 34px rgba(0,0,0,.28);transition:transform .35s;max-width:calc(100% - 40px);font:15px/1.3 system-ui,sans-serif}'
+       . '.bap-barra-d.on{transform:translate(-50%,0)}.bap-barra-d b{font-weight:800}.bap-barra-d a{text-decoration:none!important;font-weight:800;border-radius:10px;padding:11px 16px;white-space:nowrap}'
+       . '.bap-barra-d .w{background:#25d366;color:#fff!important}.bap-barra-d .t{background:#fff;color:#0b3b5c!important}.bap-barra-d .o{background:#f59e0b;color:#111!important}'
+       . '.bap-barra-d .x{background:none;border:0;color:#cfe8fb;font-size:20px;cursor:pointer;padding:0 4px}@media(max-width:820px){.bap-barra-d{display:none}}'
+       . '</style>';
+}, 62);
+add_action('wp_footer', function () {
+    if (is_admin() || !function_exists('bap_lead_cfg')) return;
+    $l = bap_lead_cfg();
+    if (empty($l['modo_servico']) || empty($l['ativo']) || empty($l['whatsapp']) || empty($l['barra'])) return;
+    $serv = trim((string) (isset($l['servico']) ? $l['servico'] : ''));
+    $cid = trim((string) (isset($l['cidade']) ? $l['cidade'] : ''));
+    $txt = $serv ? 'Precisa de ' . $serv . ($cid ? ' em ' . $cid : '') . '?' : 'Precisa de ajuda agora?';
+    echo '<div class="bap-barra-d" id="bap-barra-d"><span><b>' . esc_html($txt) . '</b> Resposta rápida, sem compromisso.</span>'
+       . '<a class="w" href="#bap-wa">💬 WhatsApp</a><a class="t" href="#bap-tel">📞 Ligar</a><a class="o" href="' . esc_url(home_url('/#orcamento')) . '">Orçamento grátis</a>'
+       . '<button class="x" type="button" aria-label="Fechar">×</button></div>'
+       . '<script>(function(){var b=document.getElementById("bap-barra-d");if(!b)return;if(document.getElementById("orcamento"))b.querySelector(".o").href="#orcamento";'
+       . 'var f=false;b.querySelector(".x").onclick=function(){f=true;b.classList.remove("on")};'
+       . 'function v(){if(!f)b.classList.toggle("on",window.scrollY>350)}window.addEventListener("scroll",v,{passive:true});v();})();</script>';
+}, 20);
+
 // 6c) Aluguel de sites: o contato de quem alugou (WhatsApp, telefone, e-mail) entra em todos os botoes e formularios
 if (!function_exists('bap_lead_cfg')) {
 function bap_lead_cfg() { $c = get_option('bap_lead'); return is_array($c) ? $c : array(); }
@@ -429,7 +474,7 @@ add_action('rest_api_init', function () {
         'callback' => function ($r) {
             $p = $r->get_json_params();
             $c = bap_lead_cfg();
-            foreach (array('empresa', 'whatsapp', 'telefone', 'email', 'mensagem') as $k) {
+            foreach (array('empresa', 'whatsapp', 'telefone', 'email', 'mensagem', 'servico', 'cidade') as $k) {
                 if (isset($p[$k])) $c[$k] = $k === 'email' ? sanitize_email($p[$k]) : sanitize_text_field($p[$k]);
             }
             foreach (array('ativo', 'flutuante', 'barra', 'modo_servico') as $k) {
