@@ -113,7 +113,36 @@
           "obediencenest.com"
         ]
       },
-      "prioridade": 66.2
+      "prioridade": 66.2,
+      "clickbank": [
+        {
+          "nome": "Brain Training for Dogs",
+          "vendor": "brainydogs",
+          "o_que_e": "Curso de treinamento canino baseado em reforço positivo, criado por uma treinadora certificada CPDT-KA.",
+          "gravity": 18.69,
+          "comissao": "75%; snapshot CBSnooper: média de US$ 45,14 por venda; blog ClickBank: EPC US$ 1,19 e APV US$ 29,88",
+          "pagina": "braintraining4dogs.com (caminho exato da página de vendas não confirmado)",
+          "risco": "O gancho de que 'deixa seu cachorro mais inteligente' é promessa exagerada e deve ser evitado. O texto 'highest quality on ClickBank' é marketing do vendor. Gravity varia muito entre fontes (18,69 em CBSnooper; 163 em lista de 2020), então verifique ao vivo."
+        },
+        {
+          "nome": "Secrets to Dog Training",
+          "vendor": "sitstay",
+          "o_que_e": "Ebook de 250 páginas sobre treinamento de obediência tradicional, com audiobook e programa em vídeo como bônus. Antigo nome: Sit Stay Fetch.",
+          "gravity": 0,
+          "comissao": "75% (taxa inicial); EPC US$ 1,24 e APV US$ 39,49",
+          "pagina": "kingdomofpets.com/affiliates",
+          "risco": "Abordagem mais conservadora que as outras duas. Confirme a string do hoplink atual, pois o produto mudou de nome. A página de afiliados não tem página de ferramentas nem contato. Gravity não encontrado."
+        },
+        {
+          "nome": "The Online Dog Trainer (Doggy Dan)",
+          "vendor": "doggyd4n",
+          "o_que_e": "Funil de treinamento canino baseado em webinar, apresentado como um dos principais vendors do nicho desde 2009.",
+          "gravity": 0,
+          "comissao": "70% (taxa inicial); EPC US$ 0,62 e APV US$ 47,16; artigo mais antigo cita 59%",
+          "pagina": "theonlinedogtrainer.com",
+          "risco": "A promoção exige aprovação, que pode levar até 24h. A taxa de comissão pode ter mudado. O histórico 'desde 2009' é afirmação do vendor. Gravity não encontrado."
+        }
+      ]
     },
     {
       "nicho": "car maintenance",
@@ -228,7 +257,18 @@
           "icepathauto.com"
         ]
       },
-      "prioridade": 79.5
+      "prioridade": 79.5,
+      "clickbank": [
+        {
+          "nome": "Forel Publishing - eBooks (produto especifico nao identificado)",
+          "vendor": "FORDMANUAL",
+          "o_que_e": "Editora Forel Publishing, cujos eBooks sao vendidos pelo ClickBank; as notas nao identificam um titulo especifico nem o tema dos eBooks.",
+          "gravity": 0,
+          "comissao": "",
+          "pagina": "",
+          "risco": "Fonte com cerca de 668 dias; confirmar se o vendedor e os produtos ainda estao ativos antes de usar. Gravity, comissao e pagina de vendas nao foram encontrados."
+        }
+      ]
     },
     {
       "nicho": "houseplant care",
@@ -436,7 +476,63 @@
           "chopandstack.com"
         ]
       },
-      "prioridade": 44.1
+      "prioridade": 44.1,
+      "clickbank": [
+        {
+          "nome": "The Complete Plant-Based Cookbook",
+          "vendor": "plantbc",
+          "o_que_e": "Livro de receitas à base de plantas com plano alimentar digital e calendário com café da manhã, almoço e jantar diários.",
+          "gravity": 0,
+          "comissao": "65% inicial (post de 2025, pode estar desatualizado; EPC US$ 1,65 e APV US$ 14,36 no mesmo post)",
+          "pagina": "https://www.plantbasedcookbook.com/affiliates/",
+          "risco": "Vendor ID plantbc é provável, não verificado. Gravity não encontrada. Dados de comissão têm mais de um ano."
+        },
+        {
+          "nome": "Metabolic Cooking (Fat Loss Cookbook)",
+          "vendor": "fitcooking",
+          "o_que_e": "Livro de receitas para perda de gordura com 250 receitas.",
+          "gravity": 0,
+          "comissao": "Alegação do vendedor de 100% de comissão para super afiliados (não é média verificada)",
+          "pagina": "metaboliccooking.com",
+          "risco": "Vendor ID fitcooking não verificado. Gravity não encontrada. Ângulo de emagrecimento: checar se a página faz promessas exageradas. Página obtida de listagem de cupons."
+        },
+        {
+          "nome": "30 Day Guide to Paleo",
+          "vendor": "",
+          "o_que_e": "Guia com dois planos alimentares de 30 dias e livro de receitas com mais de 180 receitas.",
+          "gravity": 0,
+          "comissao": "",
+          "pagina": "https://www.clickbank.com/products/food-wine-cooking/30-day-guide-to-paleo/",
+          "risco": ""
+        },
+        {
+          "nome": "Trim Down Club",
+          "vendor": "",
+          "o_que_e": "Plano de associação com planejamento alimentar personalizado e coleção de receitas.",
+          "gravity": 0,
+          "comissao": "",
+          "pagina": "",
+          "risco": ""
+        },
+        {
+          "nome": "The Smoothie Diet",
+          "vendor": "",
+          "o_que_e": "Plano de perda de peso rápida baseado em smoothies.",
+          "gravity": 258,
+          "comissao": "75%",
+          "pagina": "",
+          "risco": "Promessa de emagrecimento rápido. Fontes divergem na gravity (258 em uma, 140+ em outra)."
+        },
+        {
+          "nome": "Keto Resources",
+          "vendor": "ketores",
+          "o_que_e": "Recursos sobre dieta cetogênica, não focados em meal prep.",
+          "gravity": 0,
+          "comissao": "EPC US$ 0,08 (baixo)",
+          "pagina": "",
+          "risco": "Foco em keto, não em meal prep."
+        }
+      ]
     },
     {
       "nicho": "woodworking",
@@ -752,7 +848,18 @@
           "homespinpro.com"
         ]
       },
-      "prioridade": 62.0
+      "prioridade": 62.0,
+      "clickbank": [
+        {
+          "nome": "How to Make Your Own Natural, Safe & Cheap Cleaning Products",
+          "vendor": "",
+          "o_que_e": "Guia de 52 páginas com receitas de produtos de limpeza naturais, seguros e baratos, usando óleos essenciais e ingredientes comuns de cozinha.",
+          "gravity": 0,
+          "comissao": "",
+          "pagina": "https://www.clickbank.com/products/general-green-products/how-to-make-your-own-natural-safe-cheap-cleaning-products/",
+          "risco": "Encaixe apenas parcial: é um guia de limpeza doméstica geral, não de limpeza de eletrodomésticos. Gravity, comissão e ID do vendedor não foram confirmados."
+        }
+      ]
     },
     {
       "nicho": "homeschool",
@@ -1051,7 +1158,8 @@
           "mulchfield.com"
         ]
       },
-      "prioridade": 46.1
+      "prioridade": 46.1,
+      "clickbank": []
     },
     {
       "nicho": "lawn care",
@@ -1162,7 +1270,36 @@
           "lawnkeel.com"
         ]
       },
-      "prioridade": 63.7
+      "prioridade": 63.7,
+      "clickbank": [
+        {
+          "nome": "Lawn Care Magic (grow your lawn 3x faster)",
+          "vendor": "",
+          "o_que_e": "Produto para acelerar o crescimento do gramado, anunciado com a promessa de crescer 3 vezes mais rápido.",
+          "gravity": 0,
+          "comissao": "75",
+          "pagina": "",
+          "risco": "Promessa de crescimento 3x mais rápido, um claim milagroso; dados de gravity e comissão desatualizados e não verificados."
+        },
+        {
+          "nome": "Ideas4Landscaping",
+          "vendor": "ideas4land",
+          "o_que_e": "Produto de ideias de design paisagístico, não um guia de cuidado de gramado.",
+          "gravity": 0,
+          "comissao": "75% por venda",
+          "pagina": "",
+          "risco": "Produto de design e não de cuidado de gramado, por isso encaixa apenas de forma indireta no tema; gravity não informado."
+        },
+        {
+          "nome": "Beginner's Guide to Lawn Care (Start a Lawn Business e-course)",
+          "vendor": "",
+          "o_que_e": "E-course para iniciar um negócio de lawn care (cuidado de gramados).",
+          "gravity": 0,
+          "comissao": "",
+          "pagina": "",
+          "risco": "Página antiga que indicava venda via JVZoo, com ClickBank previsto 'em breve'; verificar se já está no ClickBank antes de usar."
+        }
+      ]
     },
     {
       "nicho": "home repair",
