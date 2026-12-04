@@ -258,6 +258,8 @@ def main() -> None:
                 continue
             o = aluguel.criar_landing(b)
             print(f"[{key}] LANDING: {o['url']} | pagina inicial: {'sim' if o['pagina_inicial'] else 'nao (ajuste em Configuracoes > Leitura)'}")
+            for f in aluguel.preparar_site(b):
+                print(f"[{key}] SITE: {f}")
         return
 
     if args.acao == "dominio":
@@ -388,6 +390,8 @@ def main() -> None:
         try:
             lp = aluguel.criar_landing(b)
             print(f"[{kw}] pagina principal (landing): {lp['url']}")
+            for f in aluguel.preparar_site(b):
+                print(f"[{kw}] site: {f}")
         except Exception as e:  # noqa: BLE001
             print(f"[{kw}] pagina principal: nao criada agora ({e}); use o botao no painel depois")
         if ping.ok:

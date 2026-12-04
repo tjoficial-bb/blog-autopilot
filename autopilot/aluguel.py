@@ -301,3 +301,72 @@ def criar_landing(blog) -> dict:
     except Exception:  # noqa: BLE001
         pass
     return {"id": pid, "url": r.json().get("link"), "pagina_inicial": s.ok, "titulo": d["titulo"]}
+
+
+def preparar_site(blog) -> list[str]:
+    """Tira a cara de WordPress recem-instalado: apaga 'Ola, mundo' e a pagina de exemplo, nome do site, menu do topo com
+    Inicio/Servicos/Regioes/Dicas/Orcamento e rodape simples (temas de blocos, ex.: Twenty Twenty-Five), e paginas
+    principais duplicadas."""
+    from .pipeline import preferencias
+    from .wordpress import WordPress
+    import html as _h
+    wp = WordPress(blog)
+    base = f"{blog.url}/wp-json/wp/v2"
+    feitos = []
+    pref = preferencias(blog)
+    lead = pref.get("lead") or {}
+    marca = (blog.get("marca") or lead.get("marca") or "").strip()
+    if not marca:
+        host = blog.url.split("//")[-1].split("/")[0].replace("www.", "").split(".")[0]
+        marca = " ".join(w.capitalize() for w in re.sub(r"(bh|sp|rj)$", r" \1", host).split()).replace(" Bh", " BH").replace(" Sp", " SP").replace(" Rj", " RJ")
+    servico, cidade = lead.get("servico") or blog.get("niche") or "", lead.get("cidade") or ""
+    # 1) conteudo de exemplo do WordPress
+    for tipo, nomes in (("posts", ("hello world!", "olá, mundo!", "ola, mundo!")), ("pages", ("sample page", "página exemplo", "pagina exemplo", "privacy policy rascunho"))):
+        r = wp.session.get(f"{base}/{tipo}", params={"per_page": 50, "status": "publish,draft", "_fields": "id,title"}, timeout=60)
+        for p in (r.json() if r.ok else []):
+            if _h.unescape(p["title"]["rendered"]).strip().lower() in nomes:
+                wp.session.delete(f"{base}/{tipo}/{p['id']}", timeout=60)
+                feitos.append(f"apagado conteudo de exemplo: {p['title']['rendered']}")
+    # 2) paginas principais duplicadas (de tentativas anteriores)
+    pid = pref.get("landing_page_id")
+    r = wp.session.get(f"{base}/pages", params={"per_page": 50, "context": "edit", "_fields": "id,content,title"}, timeout=60)
+    for p in (r.json() if r.ok else []):
+        if p["id"] != pid and "bap-landing" in ((p.get("content") or {}).get("raw") or ""):
+            wp.session.delete(f"{base}/pages/{p['id']}", timeout=60)
+            feitos.append(f"pagina principal duplicada apagada: {p['id']}")
+    # 3) nome e frase do site
+    s = wp.session.post(f"{base}/settings", json={"title": marca, "description": f"{servico.capitalize()} em {cidade}".strip()}, timeout=60)
+    if s.ok:
+        feitos.append(f"nome do site: {marca}")
+    # 4) menu do topo e rodape (so temas de blocos)
+    cats = {}
+    r = wp.session.get(f"{base}/categories", params={"per_page": 50, "_fields": "name,link"}, timeout=60)
+    for c in (r.json() if r.ok else []):
+        cats[_h.unescape(c["name"])] = c["link"]
+    links = [("Início", "/"), ("Serviços", cats.get("Serviços")), ("Regiões", cats.get("Regiões atendidas")), ("Dicas", cats.get("Dicas")), ("Orçamento", "/#orcamento")]
+    links = [(t, u) for t, u in links if u]
+    nav = "".join(f'<!-- wp:navigation-link {{"label":"{t}","url":"{u}","kind":"custom"}} /-->' for t, u in links)
+    header = ('<!-- wp:group {"align":"full","style":{"spacing":{"padding":{"top":"14px","bottom":"14px","left":"20px","right":"20px"}}},'
+              '"layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between"}} --><div class="wp-block-group alignfull" '
+              'style="padding-top:14px;padding-right:20px;padding-bottom:14px;padding-left:20px"><!-- wp:site-title {"level":0} /-->'
+              '<!-- wp:navigation {"overlayMenu":"mobile","layout":{"type":"flex","justifyContent":"right"}} -->' + nav +
+              '<!-- /wp:navigation --></div><!-- /wp:group -->')
+    rodape_links = " · ".join(f'<a href="{u}">{t}</a>' for t, u in links if t != "Início")
+    footer = ('<!-- wp:group {"align":"full","style":{"spacing":{"padding":{"top":"28px","bottom":"28px","left":"20px","right":"20px"}}},'
+              '"layout":{"type":"constrained"}} --><div class="wp-block-group alignfull" style="padding-top:28px;padding-right:20px;'
+              'padding-bottom:28px;padding-left:20px"><!-- wp:paragraph --><p><strong>' + _h.escape(marca) + '</strong> · ' +
+              _h.escape(f"{servico.capitalize()} em {cidade}".strip()) + ' · Atendimento em toda a cidade</p><!-- /wp:paragraph -->'
+              '<!-- wp:paragraph --><p>' + rodape_links + '</p><!-- /wp:paragraph --></div><!-- /wp:group -->')
+    r = wp.session.get(f"{base}/template-parts", params={"context": "edit", "per_page": 100, "_fields": "id,slug,area"}, timeout=60)
+    for tp in (r.json() if r.ok and isinstance(r.json(), list) else []):
+        conteudo = header if tp.get("area") == "header" or tp.get("slug") == "header" else footer if tp.get("area") == "footer" or tp.get("slug") == "footer" else None
+        if conteudo and tp.get("slug") in ("header", "footer"):
+            u = wp.session.post(f"{base}/template-parts/{tp['id']}", json={"content": conteudo}, timeout=60)
+            feitos.append(f"{tp['slug']} do tema: {'ok' if u.ok else u.status_code}")
+    if not any("do tema" in f for f in feitos):
+        feitos.append("tema classico: menu e rodape ficam como estao (ajuste em Aparencia > Menus se quiser)")
+    try:
+        wp.session.post(f"{blog.url}/wp-json/autopilot/v1/purge", timeout=60)
+    except Exception:  # noqa: BLE001
+        pass
+    return feitos
