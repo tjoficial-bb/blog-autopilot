@@ -41,7 +41,10 @@ DIAGRAMAÇÃO (o artigo precisa ser bonito e gostoso de ler, não um bloco de te
 def _slug(text: str) -> str:
     t = unicodedata.normalize("NFKD", h.unescape(re.sub(r"<[^>]+>", "", text)))
     t = t.encode("ascii", "ignore").decode().lower()
-    return re.sub(r"[^a-z0-9]+", "-", t).strip("-")[:60] or "abschnitt"
+    t = re.sub(r"[^a-z0-9]+", "-", t).strip("-")
+    if len(t) > 60:  # corta no fim de uma palavra, nunca no meio
+        t = t[:61].rsplit("-", 1)[0]
+    return t or "abschnitt"
 
 
 def _style_components(body: str, lang: str) -> str:

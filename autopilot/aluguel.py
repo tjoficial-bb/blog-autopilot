@@ -138,7 +138,7 @@ def estrategia(nicho: str, cidade: str) -> dict:
         f"Vou criar um site de geracao de contatos (rank & rent) para o nicho '{nicho}' em {nome} {uf} e depois alugar para uma empresa local.\n"
         f"Buscas reais feitas na cidade (DataForSEO, volume/mes e CPC em US$): {ideias[:80]}\n\n"
         "Monte em portugues do Brasil:\n"
-        "- bairros: 20 bairros ou regioes REAIS dessa cidade, os mais populosos/relevantes.\n"
+        "- bairros: 20 bairros ou regioes REAIS dentro do municipio (nunca outras cidades da regiao metropolitana), os mais populosos/relevantes.\n"
         "- servicos: 5 a 8 paginas de servico (titulo + palavra-chave das buscas acima + 1 frase).\n"
         "- regioes: 6 a 10 paginas por regiao/bairro (ex.: '<nicho> no <bairro>'), so regioes que fazem sentido.\n"
         "- artigos: 15 artigos de blog que tragam trafego e levem ao contato (duvidas, precos, como resolver, quando chamar profissional).\n"
@@ -274,7 +274,7 @@ def criar_landing(blog) -> dict:
         "- garantias: 3 frases VERDADEIRAS sem prometer o que depende da empresa (nada de '24 horas', 'X anos', 'garantia de N dias', "
         "preco ou avaliacoes; use 'Orçamento sem compromisso', 'Atendimento em toda a cidade', 'Resposta rápida pelo WhatsApp').\n"
         "- servicos: 4 a 6; em 'post' coloque o id da pagina publicada que fala desse servico, ou 0.\n"
-        "- passos: 3. bairros: 12 a 20 reais. faq: 6 perguntas reais com respostas curtas e honestas (preco: 'depende..., peça o orçamento').\n"
+        "- passos: 3. bairros: 12 a 20 reais, so dentro do municipio (nada de cidades vizinhas). faq: 6 perguntas reais com respostas curtas e honestas (preco: 'depende..., peça o orçamento').\n"
         "- chamada_final curta. seo_titulo (ate 60 caracteres) e seo_descricao (ate 155) com a palavra principal.",
         LANDING, max_tokens=5000, tag="aluguel-landing")
     links = {p["id"]: p["url"] for p in lista}

@@ -63,7 +63,7 @@ def _dados_local(blog: Blog, item: dict) -> dict:
     return llm.structured(
         f"Site de servico local: {lead.get('servico') or blog.get('niche') or ''} em {lead.get('cidade') or ''} ({blog.url}, idioma {blog.language_code}).\n"
         f"Artigo sobre '{item['keyword']}'. Gere: chamada curta para pedir orcamento ligada ao tema do artigo; 4 a 6 servicos (titulo + 1 frase); "
-        "3 passos de como funciona o atendimento; 8 a 15 bairros/regioes reais da cidade. Nada de preco, avaliacao ou numero inventado.",
+        "3 passos de como funciona o atendimento; 8 a 15 bairros/regioes reais DENTRO do municipio (nunca outras cidades da regiao metropolitana). Nada de preco, avaliacao ou numero inventado.",
         ESQ_LOCAL, model=blog.model, max_tokens=2500, tag="vitrine-local")
 
 
@@ -136,3 +136,51 @@ def refazer_layout(blog: Blog, post_url: str) -> str:
     except Exception:  # noqa: BLE001
         pass
     return f"{tirados} blocos antigos trocados pelo modelo '{modelo}'"
+
+
+def remover_trechos(blog: Blog, alvo: str, trechos: list[str]) -> list[str]:
+    """Tira de posts/paginas publicados o paragrafo, item de lista ou etiqueta que contem cada trecho.
+    alvo = url do post ou 'todos' (todos os posts e paginas). Para etiquetas curtas (ex.: bairro), so tira se o texto for igual."""
+    from bs4 import BeautifulSoup
+    wp = WordPress(blog)
+    trechos = [" ".join(t.split()) for t in trechos if t.strip()]
+    itens = []
+    for tipo in ("posts", "pages"):
+        pg = 1
+        while True:
+            r = wp.session.get(f"{blog.url}/wp-json/wp/v2/{tipo}", params={"per_page": 100, "page": pg, "context": "edit",
+                                                                         "_fields": "id,link,content"}, timeout=60)
+            if not r.ok or not r.json():
+                break
+            itens += [(tipo, p) for p in r.json()]
+            if len(r.json()) < 100:
+                break
+            pg += 1
+    if alvo != "todos":
+        a = alvo.rstrip("/")
+        itens = [(t, p) for t, p in itens if p["link"].rstrip("/") == a]
+        if not itens:
+            return [f"Nao achei {alvo}"]
+    feitos = []
+    for tipo, p in itens:
+        raw = p["content"]["raw"]
+        sopa = BeautifulSoup(raw, "html.parser")
+        n = 0
+        for tr in trechos:
+            curto = len(tr) < 40
+            for el in list(sopa.find_all(["span", "li", "p"])):
+                if el.decomposed or el.attrs is None:
+                    continue
+                txt = " ".join(el.get_text(" ").split())
+                if (curto and txt.strip(" ,;") == tr) or (not curto and tr in txt and el.name in ("p", "li")):
+                    el.decompose()
+                    n += 1
+        if n:
+            novo = str(sopa)
+            wp.session.post(f"{blog.url}/wp-json/wp/v2/{tipo}/{p['id']}", json={"content": novo}, timeout=90).raise_for_status()
+            feitos.append(f"{p['link']}: {n} trecho(s) removido(s)")
+    try:
+        wp.session.post(f"{blog.url}/wp-json/autopilot/v1/purge", timeout=60)
+    except Exception:  # noqa: BLE001
+        pass
+    return feitos or ["Nenhum trecho encontrado"]

@@ -348,6 +348,16 @@ h2{font-size:clamp(24px,3vw,32px);margin:8px 0 6px}
    <p class="mut">Visitas (contador próprio do plugin, sem cookie), Google (Search Console), contatos e quanto esses cliques custariam no Google Ads. Atualiza sozinho toda segunda-feira.</p>
    <div class="kpis" id="rvKpi"></div><div id="rvBody"></div>
    <p class="mut" id="rvGsc" style="margin-top:8px"></p></div>
+  <div class="card" style="margin-top:14px"><h3>Google Analytics e Search Console (dados oficiais para o cliente)</h3>
+   <p class="mut">Os números acima também podem ser vistos pelo cliente direto nas ferramentas do Google, o que dá mais confiança do que um relatório nosso. O sistema cria a propriedade do Google Analytics 4 deste site, instala a tag e marca WhatsApp, ligação e formulário como contatos (eventos-chave).</p>
+   <div id="gaStatus" class="mut" style="margin:8px 0"></div>
+   <div class="row"><input id="gaId" placeholder="opcional: G-XXXXXXX|123456789 (ID de medição | nº da propriedade)" style="flex:1;min-width:240px"><button class="b s" id="gaLigar">Ligar o Google Analytics</button></div>
+   <div id="gaLinks" class="row" style="margin-top:10px"></div>
+   <details style="margin-top:10px"><summary><b>Como dar acesso ao cliente</b></summary><ol class="mut" style="margin:8px 0 0;padding-left:20px">
+    <li><b>Google Analytics</b>: Administrador › Gerenciamento de acesso da <i>propriedade</i> › + › e-mail do cliente com a função <b>Leitor</b>.</li>
+    <li><b>Search Console</b>: Configurações › Usuários e permissões › Adicionar usuário › e-mail do cliente com permissão <b>Restrita</b>.</li>
+    <li><b>Painel no Looker Studio</b>: clique nos botões acima (abrem o relatório pronto na sua conta Google), ajuste se quiser e use Compartilhar › e-mail do cliente como <b>Leitor</b>. O cliente vê os dados ao vivo, com a marca do Google.</li>
+    <li>Você continua dono de tudo. Ao fim do contrato basta remover o acesso. Se vender o site, transfira a propriedade.</li></ol></details></div>
   <div class="card" style="margin-top:14px"><h3>Perfil da Empresa no Google (Google Meu Negócio)</h3>
    <p class="mut">O Google não permite perfil para site de geração de contatos: o perfil precisa ser da empresa real que atende o cliente. O jeito certo de usar os dois juntos: o inquilino coloca o endereço deste site no perfil dele e publica os posts abaixo (prontos toda semana, cada um levando para um artigo do site). Assim o mapa e o site trabalham juntos para o mesmo número de WhatsApp.</p>
    <div id="rvPosts"></div></div>
@@ -494,7 +504,7 @@ async function loadAll(){
     for(const[k,v]of Object.entries(extra))if(!BLOGS[k]){BLOGS[k]={nome:String(v.url||k).replace(/^https?:\/\//,"").replace(/\/$/,""),pais:"Brasil",aluguel:true};novo=true}
     if(novo)for(const id of["wBlog","qBlog","pBlog","mBlog","nBlog","gBlog","fBlog","jBlog","lvBlog","gSel","rBlog"]){const el=$(id);if(!el)continue;const v=el.value;el.innerHTML=(id==="rBlog"?'<option value="">Todos os blogs</option>':"")+opts();if(v)el.value=v}
     const ks=Object.keys(BLOGS);
-    const files=["queue","history","produtos","wp_setup","buscas_por_produto","rascunhos","seo","status","feito","preferencias","analises","bing","concorrencia","links","backlinks","backlinks_status","leads","relatorio_valor","conexao"];
+    const files=["queue","history","produtos","wp_setup","buscas_por_produto","rascunhos","seo","status","feito","preferencias","analises","bing","concorrencia","links","backlinks","backlinks_status","leads","relatorio_valor","conexao","ga4"];
     const res=await Promise.all(ks.flatMap(k=>files.map(f=>readJSON(`data/${k}/${f}.json`))));
     ks.forEach((k,i)=>{const o={};files.forEach((f,j)=>o[f]=res[i*files.length+j]);D.blogs[k]=o});
     await loadCfg();D.custos=await readJSON("data/custos.json")||{};D.orc=await readJSON("data/orcamento.json")||{diario:5,mensal:50};D.min=await readJSON("data/minutos.json");D.alerta=await readJSON("data/alerta.json");D.neuron=await readJSON("data/neuron_usage.json")||{};D.consumo=await readJSON("data/consumo.json");D.gscEmail=(await readJSON("data/gsc_email.json")||{}).email;D.saldos=await readJSON("data/saldos.json")||{};
@@ -930,7 +940,7 @@ function renderAluguel(){lvOpcoes();renderValor();const k=$("lvBlog").value,P=D.
 $("lvBlog").addEventListener("change",renderAluguel);
 const usd=v=>v==null?"–":"US$ "+Number(v).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2});
 function renderValor(){const k=$("lvBlog").value,R=D.blogs[k]?.relatorio_valor;
-  if(!R){$("rvKpi").innerHTML="";$("rvBody").innerHTML='<p class="mut">Ainda sem relatório deste site. Clique em Atualizar relatório (precisa do plugin 1.16).</p>';$("rvPosts").innerHTML="";return}
+  if(!R){$("rvKpi").innerHTML="";$("rvBody").innerHTML='<p class="mut">Ainda sem relatório deste site. Clique em Atualizar relatório (precisa do plugin 1.16).</p>';$("rvPosts").innerHTML="";renderGa(k,null);return}
   const g=R.google||{},c=R.contatos_mes||{};
   $("rvKpi").innerHTML=kpi(num(R.visitas_30d),"visitas em 30 dias")+kpi(num(g.cliques),"cliques vindos do Google")+kpi(g.posicao!=null?Number(g.posicao).toFixed(1):"–","posição média no Google")+kpi(num(c.total),"contatos no mês")+kpi(usd(R.valor_anuncios_usd),"esses cliques custariam no Google Ads","ok")+kpi(R.custo_por_contato_usd!=null?usd(R.custo_por_contato_usd):"–","custo por contato equivalente");
   const mx=Math.max(1,...(R.visitas_dia||[]).map(d=>d.visitas));
@@ -938,7 +948,16 @@ function renderValor(){const k=$("lvBlog").value,R=D.blogs[k]?.relatorio_valor;
    ${Object.keys(R.fontes_mes||{}).length?`<p class="mut">De onde vieram este mês: ${Object.entries(R.fontes_mes).map(([f,n])=>esc(f.replace("_"," "))+" "+n).join(" · ")}</p>`:""}
    ${(R.buscas||[]).length?`<div class="scroll"><table class="stack"><thead><tr><th>Busca no Google</th><th class="n">Cliques</th><th class="n">Posição</th><th class="n">CPC</th><th class="n">Valor</th></tr></thead><tbody>${R.buscas.slice(0,12).map(b=>`<tr><td>${esc(b.busca)}</td><td class="n">${num(b.cliques)}</td><td class="n">${b.posicao!=null?Number(b.posicao).toFixed(1):"–"}</td><td class="n">${usd(b.cpc)}</td><td class="n">${usd(b.valor)}</td></tr>`).join("")}</tbody></table></div>`:""}`;
   $("rvPosts").innerHTML=(R.posts_perfil_google||[]).map((p,i)=>`<div class="card" style="margin:8px 0"><b>${esc(p.titulo)}</b><p style="white-space:pre-wrap;margin:6px 0">${esc(p.texto)}</p><p class="mut">Botão: ${esc(p.botao)} · Link: <a href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.link)}</a></p><button class="b g s" data-rvp="${i}">Copiar post</button></div>`).join("")||'<p class="mut">Os posts aparecem junto com o relatório.</p>';
+  renderGa(k,R);
   $("rvGsc").innerHTML=D.gscEmail?`Para os dados do Google aparecerem num site novo: no Search Console, adicione <code>${esc(D.gscEmail)}</code> como usuário "Completo" da propriedade do site.`:""}
+function renderGa(k,R){const G=D.blogs[k]?.ga4||{},g4=R?.ga4,L=R?.looker||{};
+  $("gaStatus").innerHTML=G.measurement_id?`✅ Google Analytics ligado: <b>${esc(G.measurement_id)}</b>${G.property_id?" · propriedade "+esc(G.property_id):""}`:"Google Analytics ainda não ligado neste site.";
+  const gaLink=G.property_id?`https://analytics.google.com/analytics/web/#/p${encodeURIComponent(G.property_id)}/reports/intelligenthome`:"";
+  $("gaLinks").innerHTML=[gaLink&&`<a class="b g s" target="_blank" rel="noopener" href="${gaLink}">Abrir no Google Analytics</a>`,R?.search_console_url&&`<a class="b g s" target="_blank" rel="noopener" href="${esc(R.search_console_url)}">Abrir no Search Console</a>`,L.ga4&&`<a class="b s" target="_blank" rel="noopener" href="${esc(L.ga4)}">Criar painel Looker (Analytics)</a>`,L.search_console&&`<a class="b s" target="_blank" rel="noopener" href="${esc(L.search_console)}">Criar painel Looker (Search Console)</a>`].filter(Boolean).join("");
+  if(g4&&!g4.erro){const ct=g4.contatos||{};$("rvBody").insertAdjacentHTML("beforeend",`<h3 style="margin-top:16px">Google Analytics 4 (últimos ${g4.periodo_dias} dias)</h3><div class="kpis">${kpi(num(g4.usuarios),"usuários")+kpi(num(g4.sessoes),"sessões")+kpi(num(g4.visualizacoes),"páginas vistas")+kpi(num((ct.clique_whatsapp||0)+(ct.clique_telefone||0)+(ct.generate_lead||0)),"contatos medidos pelo GA4","ok")}</div>${Object.keys(g4.canais||{}).length?`<p class="mut">Canais: ${Object.entries(g4.canais).map(([c,n])=>esc(c)+" "+num(n)).join(" · ")}</p>`:""}`)}
+  else if(g4?.erro)$("rvBody").insertAdjacentHTML("beforeend",`<p class="mut">⚠️ Google Analytics: ${esc(g4.erro)}</p>`)}
+$("gaLigar").addEventListener("click",run(()=>acao("ga4",$("lvBlog").value,$("gaId").value.trim(),"Ligando o Google Analytics. Em 1 a 2 minutos clique em Atualizar dados."),()=>({key:"ga:"+$("lvBlog").value+":"+Math.floor(Date.now()/6e5),label:"Google Analytics: "+BLOGS[$("lvBlog").value].nome})));
+RAPIDAS.push("ga4");
 $("lpVer").addEventListener("click",()=>abrirPrevia("landing",null));
 RAPIDAS.push("aluguel-landing");
 $("rvUpd").addEventListener("click",run(()=>acao("aluguel-relatorio",$("lvBlog").value,"","Gerando o relatório. Em 1 a 2 minutos clique em Atualizar dados."),()=>({key:"rv:"+$("lvBlog").value+":"+Math.floor(Date.now()/6e5),label:"Relatório de valor: "+BLOGS[$("lvBlog").value].nome})));
@@ -950,8 +969,9 @@ $("rvAbrir").addEventListener("click",()=>{const k=$("lvBlog").value,R=D.blogs[k
    <button onclick="print()" style="float:right;padding:8px 14px">Imprimir / salvar PDF</button><h1>Relatório de resultados</h1><p class="m">${esc(BLOGS[k].nome)} · ${esc(L.servico||"")} em ${esc(L.cidade||"")} · gerado em ${hoje}</p>
    <div class="k"><div><b>${num(R.visitas_30d)}</b>visitas nos últimos 30 dias</div><div><b>${num(c.total)}</b>contatos este mês (WhatsApp ${num(c.whatsapp)}, ligações ${num(c.telefone)}, formulário ${num(c.formulario)})</div><div><b>${usd(R.valor_anuncios_usd)}</b>quanto esses cliques custariam no Google Ads</div>
    <div><b>${num(g.cliques)}</b>cliques vindos do Google</div><div><b>${num(g.impressoes)}</b>vezes que o site apareceu no Google</div><div><b>${R.custo_por_contato_usd!=null?usd(R.custo_por_contato_usd):"–"}</b>custo por contato equivalente em anúncios</div></div>
+   ${R.ga4&&!R.ga4.erro?`<h2>Google Analytics 4 (últimos ${R.ga4.periodo_dias} dias)</h2><div class="k"><div><b>${num(R.ga4.usuarios)}</b>usuários</div><div><b>${num(R.ga4.sessoes)}</b>sessões</div><div><b>${num((R.ga4.contatos?.clique_whatsapp||0)+(R.ga4.contatos?.clique_telefone||0)+(R.ga4.contatos?.generate_lead||0))}</b>contatos registrados pelo Google Analytics</div></div><p class="m">Canais: ${Object.entries(R.ga4.canais||{}).map(([c,n])=>esc(c)+" "+num(n)).join(" · ")}. Você pode conferir estes números no seu acesso ao Google Analytics e ao Search Console.</p>`:""}
    ${linhas?`<h2>Buscas que mais trouxeram clientes</h2><table><tr><th>Busca</th><th>Cliques</th><th>Posição</th><th>Valor em anúncios</th></tr>${linhas}</table>`:""}
-   <p class="m" style="margin-top:20px">Valores de anúncio estimados com o custo por clique do Google Ads para cada busca (fonte: DataForSEO). Visitas medidas pelo próprio site, sem cookies. Dados do Google: Search Console, últimos 28 dias.</p></body></html>`);w.document.close()});
+   <p class="m" style="margin-top:20px">Valores de anúncio estimados com o custo por clique do Google Ads para cada busca (fonte: DataForSEO). Visitas medidas pelo próprio site, sem cookies. Dados do Google: Search Console${R.ga4&&!R.ga4.erro?" e Google Analytics 4":""}, últimos 28 dias.</p></body></html>`);w.document.close()});
 $("lvSave").addEventListener("click",run(async()=>{const k=$("lvBlog").value,p=`data/${k}/preferencias.json`;const atual=await readJSON(p)||{};
   const lead={...((await readJSON(p))?.lead||{}),ativo:$("lvAtivo").checked,flutuante:$("lvFlut").checked,barra:$("lvBarra").checked,modo_servico:$("lvModo").checked,empresa:$("lvEmp").value.trim(),servico:$("lvServ").value.trim(),cidade:$("lvCid").value.trim(),whatsapp:$("lvWa").value.trim(),telefone:$("lvTel").value.trim(),email:$("lvMail").value.trim(),mensagem:$("lvMsg").value.trim()};
   if(lead.ativo&&!lead.whatsapp.replace(/\D/g,"")){toast("Para ligar os botões, informe o WhatsApp.");return false}

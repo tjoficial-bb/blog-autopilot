@@ -93,6 +93,19 @@ def run(blog: Blog) -> dict:
            "buscas": top[:25], "valor_anuncios_usd": valor,
            "custo_por_contato_usd": round(valor / contatos["total"], 2) if contatos["total"] else None,
            "posts_publicados": seo.get("posts_publicados")}
+    # numeros oficiais do Google Analytics 4 e do Search Console (mais credibilidade com o cliente)
+    try:
+        from . import ga4
+        g4 = ga4.relatorio(blog)
+        if g4:
+            out["ga4"] = g4
+        out["looker"] = ga4.link_looker(blog)
+    except Exception as e:  # noqa: BLE001
+        log(blog.data_dir, f"relatorio: ga4 {e}")
+    gp = blog.get("gsc_property") or ""
+    if gp:
+        from urllib.parse import quote
+        out["search_console_url"] = "https://search.google.com/search-console/performance/search-analytics?resource_id=" + quote(gp, safe="")
     # posts para o Perfil da Empresa no Google do inquilino
     try:
         artigos = [{"titulo": p.get("titulo"), "url": p.get("url")} for p in (seo.get("posts") or [])[:20]]

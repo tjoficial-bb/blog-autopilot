@@ -223,7 +223,7 @@ def cmd_pedidos(blogs, arquivo: str | None = None) -> None:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description="Blog Autopilot")
-    ap.add_argument("acao", choices=["check", "analisar", "pautas", "escrever", "diario", "pedidos", "atualizar", "nicho", "ofertas", "catalogo", "produto-pautas", "arrumar-wp", "rascunhos", "aprovar", "seo", "indexar", "capas", "config-site", "bing", "duplicados", "confianca", "links-internos", "minutos-registrar", "minutos-ok", "idioma", "concorrencia", "links", "trocar-link", "volumes", "expandir", "backlinks", "consumo", "lead-config", "aluguel-ranking", "aluguel-estrategia", "aluguel-conectar", "aluguel-relatorio", "dominio", "aluguel-landing", "corrigir-textos", "refazer-layout"])
+    ap.add_argument("acao", choices=["check", "analisar", "pautas", "escrever", "diario", "pedidos", "atualizar", "nicho", "ofertas", "catalogo", "produto-pautas", "arrumar-wp", "rascunhos", "aprovar", "seo", "indexar", "capas", "config-site", "bing", "duplicados", "confianca", "links-internos", "minutos-registrar", "minutos-ok", "idioma", "concorrencia", "links", "trocar-link", "volumes", "expandir", "backlinks", "consumo", "lead-config", "aluguel-ranking", "aluguel-estrategia", "aluguel-conectar", "aluguel-relatorio", "dominio", "aluguel-landing", "corrigir-textos", "refazer-layout", "remover-trechos", "ga4"])
     ap.add_argument("blog", nargs="?")
     ap.add_argument("--kw", help="palavra-chave especifica (pula a fila)")
     ap.add_argument("--n", type=int, default=30, help="quantas pautas gerar")
@@ -258,6 +258,20 @@ def main() -> None:
                 print(f"[{args.blog}] LAYOUT {u.strip()}: {vitrine.refazer_layout(blogs[args.blog], u.strip())}")
         return
 
+    if args.acao == "remover-trechos":
+        # --kw "url do post (ou todos)||trecho 1;;trecho 2"
+        from autopilot import vitrine
+        alvo, _, resto = (args.kw or "").partition("||")
+        tr = [t for t in resto.split(";;") if t.strip()]
+        print(f"[{args.blog}] REMOVER:", *vitrine.remover_trechos(blogs[args.blog], alvo.strip() or "todos", tr), sep="\n  - ")
+        return
+
+    if args.acao == "ga4":
+        # --kw "G-XXXX|123456789" (id de medicao | id da propriedade) ou vazio para criar sozinho pela conta de servico
+        from autopilot import ga4
+        print(f"[{args.blog}] GA4:", *ga4.configurar(blogs[args.blog], args.kw or ""), sep="\n  - ")
+        return
+
     if args.acao == "corrigir-textos":
         # conserta textos fixos em posts ja publicados (rotulos em ingles, FAQ repetido, link para post de exemplo)
         import re as _re
@@ -284,6 +298,12 @@ def main() -> None:
             novo = novo.replace("Hello world!", "").replace("Olá, mundo!", "")
             if novo.count(">" + _T["faq"].get(lang, "FAQ")) > 1:
                 novo = tira_faq_repetido(novo)
+            # sumario: ancoras antigas cortadas no meio da palavra -> refaz pelo titulo da secao
+            from autopilot.design import _slug as _sl
+            for _m in list(_re.finditer(r'<h2 id="([a-z0-9-]{60})"([^>]*)>(.*?)</h2>', novo, flags=_re.S)):
+                _velho, _novo_id = _m.group(1), _sl(_m.group(3))
+                if _novo_id != _velho and f'id="{_novo_id}"' not in novo:
+                    novo = novo.replace(f'id="{_velho}"', f'id="{_novo_id}"').replace(f'href="#{_velho}"', f'href="#{_novo_id}"')
             if novo != raw:
                 wp.update_post(p["id"], {"content": novo})
                 n += 1
