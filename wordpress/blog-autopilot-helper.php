@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Blog Autopilot Helper
  * Description: Blog Autopilot: campos SEO (Rank Math/Yoast/All in One SEO) pela API, barra de CTA no celular, robots.txt liberado para IAs, /llms.txt e aviso IndexNow (Bing/ChatGPT) ao publicar.
- * Version: 1.21
+ * Version: 1.22
  *
  * Instalacao: envie este arquivo para wp-content/mu-plugins/ (crie a pasta se nao existir).
  * Ou compacte em .zip e instale em Plugins > Adicionar novo > Enviar plugin.
@@ -19,7 +19,7 @@ if (defined('BAP_CARREGADO') || function_exists('bap_indexnow_key')) {
     return;
 }
 define('BAP_CARREGADO', __FILE__);
-defined('BAP_VERSION') || define('BAP_VERSION', '1.21');
+defined('BAP_VERSION') || define('BAP_VERSION', '1.22');
 // Seguranca: se este arquivo causar um erro fatal, volta sozinho para a copia anterior (.bak) no proximo acesso
 register_shutdown_function(function () {
     $e = error_get_last();
@@ -370,6 +370,7 @@ add_action('wp_head', function () {
        . '.wp-block-table,.entry-content table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}'
        . '}'
        . 'body.bap-landing-page .bap-landing h1,body.bap-landing-page .bap-landing h2,.bap-sv-title{font-weight:800!important;letter-spacing:-.01em}'
+       . 'body.bap-landing-page main.wp-block-group{margin-top:0!important}body.bap-landing-page main>.wp-block-group{padding-top:16px!important}'
        . '</style>';
 }, 61);
 
