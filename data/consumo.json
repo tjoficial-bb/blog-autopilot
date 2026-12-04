@@ -1,8 +1,8 @@
 {
-  "atualizado": "2026-12-04T10:11:19-03:00",
+  "atualizado": "2026-12-04T10:13:16-03:00",
   "claude": {
-    "mes": 7.236,
-    "hoje": 0.5046,
+    "mes": 7.2374,
+    "hoje": 0.506,
     "chamadas_mes": 819,
     "buscas_web_mes": 212,
     "por_tarefa": {
@@ -42,11 +42,11 @@
     "limite": 75
   },
   "github": {
-    "usados": 3000,
+    "usados": 3007,
     "limite_sistema": 5500,
     "incluidos": 3000,
-    "excedente_min": 0,
-    "excedente_usd": 0.0,
+    "excedente_min": 7,
+    "excedente_usd": 0.04,
     "por_acao": {
       "antes do controle": 2750,
       "status": 25,
@@ -66,9 +66,9 @@
       "schedule": 22,
       "aluguel-conectar": 8,
       "aluguel-landing": 7,
-      "lead-config": 4,
+      "lead-config": 6,
       "diario": 7,
-      "atualizar": 2
+      "atualizar": 9
     }
   },
   "gratis": [
