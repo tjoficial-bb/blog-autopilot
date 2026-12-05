@@ -691,6 +691,32 @@ def main() -> None:
             _status(False, "site", f"O site respondeu {me.status_code} em /wp-json. Confira se o WordPress esta instalado e com links permanentes ativos.")
             return
         print(f"[{kw}] acesso ao WordPress OK")
+        if b.get("area") == "ativo":  # site de blog AdSense / venda: sem paginas de servico nem landing
+            pref = _rj(b.data_dir / "preferencias.json", {})
+            pref.update({"tipo_site": "ativo", "publicar_novos_direto": pref.get("publicar_novos_direto", True),
+                         "aplicar_melhorias_direto": pref.get("aplicar_melhorias_direto", True), "aprovar_auto": pref.get("aprovar_auto", True),
+                         "weekdays": pref.get("weekdays", [0, 1, 2, 3, 4, 5, 6]), "refresh_weekdays": pref.get("refresh_weekdays", []),
+                         "posts_por_dia": pref.get("posts_por_dia", 1), "palavras_minimas": pref.get("palavras_minimas", 1500)})
+            _wj(b.data_dir / "preferencias.json", pref)
+            ping = wp.session.get(f"{b.url}/wp-json/autopilot/v1/ping", timeout=30)
+            print(f"[{kw}] plugin Blog Autopilot Helper:", ping.json().get("version") if ping.ok else "NAO INSTALADO")
+            try:  # e-mail da conta de servico do Search Console, para o painel mostrar
+                import json as _js
+                ce = _js.loads(open(os.getenv("GSC_SERVICE_ACCOUNT_JSON") or "config/gsc-service-account.json").read()).get("client_email")
+                if ce:
+                    _wj(aluguel.DATA_DIR / "gsc_email.json", {"email": ce})
+                    print(f"[{kw}] Search Console: adicione {ce} como usuario (Completo) da propriedade {b.get('gsc_property')}")
+            except Exception:  # noqa: BLE001
+                pass
+            if ping.ok:
+                _status(True, "conectado", "Site conectado: publicacao diaria ligada (1 post por dia) e o sistema escolhe os temas dentro do nicho. "
+                        "Falta so dar acesso ao Search Console para ver cliques e posicoes.", plugin=ping.json().get("version"))
+            else:
+                _status(True, "plugin", "Acesso ao WordPress OK e publicacao ligada, mas o plugin Blog Autopilot Helper nao esta instalado/ativo. "
+                        "Envie o .zip em Plugins > Adicionar plugin > Enviar plugin, ative e clique em Conectar de novo.")
+            from autopilot.storage import registrar as _reg
+            _reg(b.data_dir, "site conectado", f"Site AdSense {b.url} ligado ao sistema", b.url, [f"nicho: {b.get('niche')}"])
+            return
         est = _rj(aluguel.DATA_DIR / "aluguel" / str(b.get("estrategia") or ""), {}) if b.get("estrategia") else {}
         cats = []
         for c, desc in (("Serviços", "Serviços oferecidos"), ("Regiões atendidas", "Atendimento por bairro e região"), ("Dicas", "Dicas e respostas para dúvidas comuns")):
