@@ -1,10 +1,10 @@
 {
   "blog": "desentupebh",
-  "atualizado": "2026-12-04T14:35:10",
+  "atualizado": "2026-12-05T14:21:35",
   "fonte": "search_console",
   "avisos": [
-    "DataForSEO Bing: DataForSEO: 40501 Invalid Field: 'location_code'.",
-    "Bing: desentupebh.com.br nao esta no Bing Webmaster desta chave (importe do Search Console)"
+    "DataForSEO: DataForSEO dataforseo_labs/google/ranked_keywords/live: HTTP 402 {\"version\":\"0.1.20261117\",\"status_code\":40200,\"status_message\":\"Payment Required.\",\"time\":\"0 sec.\",\"cost\":0,\"tasks_count\":1,\"tasks_erro",
+    "Palavra principal: DataForSEO keywords_data/google_ads/search_volume/live: HTTP 402 {\n    \"version\": \"0.1.20261117\",\n    \"status_code\": 40200,\n    \"status_message\": \"Pay"
   ],
   "indexacao": {
     "robots_bloqueia": false,
@@ -12,8 +12,8 @@
     "sitemaps": [
       {
         "url": "https://desentupebh.com.br/wp-sitemap.xml",
-        "enviado": "2026-12-04T14:28:06.598Z",
-        "lido": "2026-12-04T14:28:07.820Z",
+        "enviado": "2026-12-05T13:58:31.380Z",
+        "lido": "2026-12-05T13:58:32.963Z",
         "erros": 0,
         "avisos": 0
       }
@@ -39,9 +39,9 @@
       },
       {
         "url": "https://desentupebh.com.br/desentupidora-24-horas/",
-        "veredito": "NEUTRAL",
-        "estado": "Discovered - currently not indexed",
-        "ultimo_rastreio": null
+        "veredito": "PASS",
+        "estado": "Submitted and indexed",
+        "ultimo_rastreio": "2026-12-04T21:58:01Z"
       },
       {
         "url": "https://desentupebh.com.br/desentupidora-de-ralo/",
@@ -51,15 +51,15 @@
       },
       {
         "url": "https://desentupebh.com.br/limpa-fossa/",
-        "veredito": "NEUTRAL",
-        "estado": "Discovered - currently not indexed",
-        "ultimo_rastreio": null
+        "veredito": "PASS",
+        "estado": "Submitted and indexed",
+        "ultimo_rastreio": "2026-12-04T21:50:01Z"
       },
       {
         "url": "https://desentupebh.com.br/desentupidora-de-esgoto/",
-        "veredito": "NEUTRAL",
-        "estado": "Discovered - currently not indexed",
-        "ultimo_rastreio": null
+        "veredito": "PASS",
+        "estado": "Submitted and indexed",
+        "ultimo_rastreio": "2026-12-04T14:48:03Z"
       },
       {
         "url": "https://desentupebh.com.br/desentupidora-de-pia/",
@@ -70,13 +70,39 @@
       {
         "url": "https://desentupebh.com.br/desentupidora-de-vaso/",
         "veredito": "NEUTRAL",
-        "estado": "Discovered - currently not indexed",
+        "estado": "Crawled - currently not indexed",
+        "ultimo_rastreio": "2026-12-04T21:21:55Z"
+      },
+      {
+        "url": "https://desentupebh.com.br/desentupidora-em-belo-horizonte/",
+        "veredito": "NEUTRAL",
+        "estado": "URL is unknown to Google",
+        "ultimo_rastreio": null
+      },
+      {
+        "url": "https://desentupebh.com.br/desentupidora-barreiro-bh/",
+        "veredito": "NEUTRAL",
+        "estado": "URL is unknown to Google",
         "ultimo_rastreio": null
       }
     ]
   },
-  "posts_publicados": 9,
+  "posts_publicados": 11,
   "posts": [
+    {
+      "id": 102,
+      "url": "https://desentupebh.com.br/desentupidora-em-belo-horizonte/",
+      "titulo": "Desentupidora em Belo Horizonte: guia de preços, bairros e plantão",
+      "data": "2026-12-05",
+      "palavras": 5204
+    },
+    {
+      "id": 97,
+      "url": "https://desentupebh.com.br/desentupidora-barreiro-bh/",
+      "titulo": "Desentupidora Barreiro BH 24h: atendimento urgente, orçamento gratuito e chegada rápida",
+      "data": "2026-12-05",
+      "palavras": 4835
+    },
     {
       "id": 77,
       "url": "https://desentupebh.com.br/desentupidora-pampulha-bh/",
@@ -138,14 +164,19 @@
       "url": "https://desentupebh.com.br/desentupidora-de-vaso/",
       "titulo": "Desentupidora de vaso: como desentupir e quando chamar um profissional",
       "data": "2026-12-04",
-      "palavras": 4713
+      "palavras": 5859
     }
   ],
   "plugins": [
     {
       "nome": "Blog Autopilot Helper",
       "ativo": true,
-      "versao": "1.20"
+      "versao": "1.31"
+    },
+    {
+      "nome": "Site Kit por Google",
+      "ativo": true,
+      "versao": "1.193.0"
     }
   ],
   "helper_instalado": true,
@@ -160,49 +191,34 @@
       "impressoes": 0
     }
   },
-  "serie": [],
+  "serie": [
+    {
+      "data": "2026-12-03",
+      "cliques": 0,
+      "impressoes": 0
+    }
+  ],
   "paginas": [],
   "palavras": [],
-  "ranking_dataforseo": [],
-  "kw_principal": {
-    "https://desentupebh.com.br/desentupidora-pampulha-bh/": {
-      "kw": "desentupidora pampulha",
-      "vol": 210
-    },
-    "https://desentupebh.com.br/desentupidora-em-venda-nova/": {
-      "kw": "desentupidora em venda nova",
-      "vol": 140
-    },
-    "https://desentupebh.com.br/desentupidora-de-caixa-de-gordura/": {
-      "kw": "desentupidora de caixa de gordura",
-      "vol": 1300
-    },
-    "https://desentupebh.com.br/desentupidora-24-horas/": {
-      "kw": "desentupidora 24 horas",
-      "vol": 1600
-    },
-    "https://desentupebh.com.br/desentupidora-de-ralo/": {
-      "kw": "desentupidora de ralo",
-      "vol": 8100
-    },
-    "https://desentupebh.com.br/limpa-fossa/": {
-      "kw": "limpa fossa",
-      "vol": 18100
-    },
-    "https://desentupebh.com.br/desentupidora-de-esgoto/": {
-      "kw": "desentupidora de esgoto",
-      "vol": 22200
-    },
-    "https://desentupebh.com.br/desentupidora-de-pia/": {
-      "kw": "desentupidora de pia",
-      "vol": 27100
-    },
-    "https://desentupebh.com.br/desentupidora-de-vaso/": {
-      "kw": "desentupidora de vaso",
-      "vol": 49500
-    }
+  "bing": {
+    "cliques": 0,
+    "impressoes": 0
   },
   "oportunidades": [
+    {
+      "tipo": "sem_trafego",
+      "keyword": null,
+      "url": "https://desentupebh.com.br/desentupidora-em-belo-horizonte/",
+      "posicao": null,
+      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
+    },
+    {
+      "tipo": "sem_trafego",
+      "keyword": null,
+      "url": "https://desentupebh.com.br/desentupidora-barreiro-bh/",
+      "posicao": null,
+      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
+    },
     {
       "tipo": "sem_trafego",
       "keyword": null,
