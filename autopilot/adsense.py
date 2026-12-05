@@ -95,6 +95,9 @@ def pesquisar(pais: str, nichos: list[str] | None = None) -> dict[str, Any]:
                 continue
             print(f"[{pais}] {n}: nota {r['nota']} | {r['faceis']} faceis ({r['buscas_faceis']} buscas) | CPC {r['cpc']} | "
                   f"~US$ {r['receita_mes']}/mes | venda US$ {r['valor_venda'][0]}-{r['valor_venda'][1]}")
+        except dataforseo.LimiteDataForSEO as e:
+            print(f"[{pais}] {e}")
+            break
         except Exception as e:  # noqa: BLE001
             print(f"[{pais}] {n}: erro {str(e)[:150]}")
     res = {"pais": pais, "idioma": idioma, "atualizado": datetime.now().isoformat(timespec="seconds"),

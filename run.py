@@ -261,6 +261,9 @@ def main() -> None:
     ap.add_argument("--ids", help="ids dos rascunhos a aprovar, separados por virgula")
     ap.add_argument("--teste", action="store_true", help="nao envia ao WordPress")
     args = ap.parse_args()
+    os.environ["BAP_ORIGEM"] = args.acao  # o controle de gasto do DataForSEO registra de qual tarefa veio cada custo
+    from autopilot import dataforseo as _dfs
+    _dfs.ORIGEM = args.acao
 
     blogs = load_blogs()
     from autopilot.config import _segredo
@@ -548,7 +551,9 @@ def main() -> None:
         for pais in mercados.PAISES:
             try:
                 p = mercados.pesquisar(pais)
-                print(f"[{pais}] buscas/mes (26 temas): {p['buscas_mes']} | sites grandes no topo (medio): {p['grandes_pct_medio']}%")
+                print(f"[{pais}] buscas/mes ({p['temas_feitos']} de {p['temas_total']} temas): {p['buscas_mes']} | sites grandes no topo (medio): {p['grandes_pct_medio']}%")
+                if p.get("parou"):
+                    break  # limite de gasto do dia: o resto continua amanha
             except Exception:  # noqa: BLE001
                 print(f"[{pais}] ERRO: {traceback.format_exc()[-300:]}")
         mercados.resumo()

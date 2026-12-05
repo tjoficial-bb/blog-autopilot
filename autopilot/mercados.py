@@ -85,15 +85,39 @@ def _tema(pais: str, lang: str, tid: str, sem: list[str]) -> dict:
 
 
 def pesquisar(pais: str) -> dict:
+    """Pesquisa os temas do pais e guarda a cada lote: se o limite de gasto do dia acabar, continua de onde parou no dia seguinte."""
     lang = PAISES[pais]
     sem = _sementes(lang)
-    with ThreadPoolExecutor(max_workers=4) as ex:
-        temas = list(ex.map(lambda kv: _tema(pais, lang, kv[0], kv[1]), sem.items()))
-    out = {"pais": pais, "idioma": lang, "data": date.today().isoformat(), "temas": temas,
-           "buscas_mes": sum(t["volume"] for t in temas)}
+    arq = DATA_DIR / "mercados" / f"{pais}.json"
+    ant = read_json(arq, {})
+    recente = ant.get("data") and (date.today() - date.fromisoformat(ant["data"])).days <= 14
+    feitos = {t["tema"]: t for t in (ant.get("temas") or [])} if recente else {}
+    faltam = [(k, v) for k, v in sem.items() if k not in feitos]
+    parou = None
+    for i in range(0, len(faltam), 4):
+        try:
+            with ThreadPoolExecutor(max_workers=4) as ex:
+                for t in ex.map(lambda kv: _tema(pais, lang, kv[0], kv[1]), faltam[i:i + 4]):
+                    feitos[t["tema"]] = t
+        except dataforseo.LimiteDataForSEO as e:
+            parou = str(e)
+            break
+        finally:
+            _salvar(pais, lang, feitos, len(sem), arq)
+    out = _salvar(pais, lang, feitos, len(sem), arq)
+    if parou:
+        out["parou"] = parou
+        print(f"[{pais}] {parou}")
+    return out
+
+
+def _salvar(pais: str, lang: str, feitos: dict, total: int, arq) -> dict:
+    temas = list(feitos.values())
+    out = {"pais": pais, "idioma": lang, "data": date.today().isoformat(), "temas": temas, "buscas_mes": sum(t["volume"] for t in temas),
+           "temas_feitos": len(temas), "temas_total": total, "completo": len(temas) >= total}
     gp = [t["grandes_pct"] for t in temas if t["grandes_pct"] is not None]
     out["grandes_pct_medio"] = round(sum(gp) / len(gp)) if gp else None
-    write_json(DATA_DIR / "mercados" / f"{pais}.json", out)
+    write_json(arq, out)
     return out
 
 

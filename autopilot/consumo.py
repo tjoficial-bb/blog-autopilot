@@ -80,7 +80,19 @@ def _dataforseo() -> dict:
     def gasto(ref: dict) -> float:
         return round(max(0.0, ref["saldo"] + (dep - ref["depositado"]) - saldo), 4)
     return {"conectado": True, "saldo": round(saldo, 2), "depositado_total": round(dep, 2),
-            "gasto_hoje": gasto(hist[hoje]), "gasto_mes": gasto(hist[mes])}
+            "gasto_hoje": gasto(hist[hoje]), "gasto_mes": gasto(hist[mes]), "controle": _controle_dfs()}
+
+
+def _controle_dfs() -> dict:
+    """Gasto registrado por tarefa (a cada consulta paga) e os limites por dia."""
+    hoje = dataforseo.hoje_br()
+    dias = {}
+    for i in range(7):
+        d = (datetime.now(timezone(timedelta(hours=-3))) - timedelta(days=i)).strftime("%Y-%m-%d")
+        g = dataforseo.gasto_do_dia(d)
+        if g["chamadas"]:
+            dias[d] = {"total": g["total"], "chamadas": g["chamadas"], "por_origem": g["por_origem"], "por_endpoint": g["por_endpoint"]}
+    return {"limites": dataforseo.limites(), "hoje": dataforseo.gasto_do_dia(hoje), "dias": dias}
 
 
 def run() -> dict:

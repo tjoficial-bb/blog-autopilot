@@ -6,14 +6,18 @@ Custo aproximado: ideias/volume ~US$ 0,075-0,09 por consulta; dificuldade ~US$ 0
 """
 from __future__ import annotations
 
+import json
 import math
+import os
 import threading
 import time
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
 from typing import Any
 
 import requests
 
-from .config import env
+from .config import DATA_DIR, env
 
 API = "https://api.dataforseo.com/v3"
 
@@ -22,6 +26,87 @@ LOCATIONS = {"DE": 2276, "FR": 2250, "MX": 2484, "US": 2840, "BR": 2076, "ES": 2
 
 def enabled() -> bool:
     return bool(env("DATAFORSEO_LOGIN", False) and env("DATAFORSEO_PASSWORD", False))
+
+
+# ---------------- controle de gasto ----------------
+# Cada chamada paga grava o custo real (campo "cost" da resposta) em data/dataforseo/<dia>-<execucao>.json.
+# Limites por dia (US$) em data/orcamento.json: "dataforseo_diario" (tudo) e "dataforseo_pesquisa" (so pesquisas grandes).
+ORIGEM = os.getenv("BAP_ORIGEM") or "rotina"
+PESQUISAS = {"mercados", "adsense-nichos", "adulto-pesquisa", "adulto-serp", "adulto-estrutura", "dominios-expirados", "aluguel-estrategia",
+             "aluguel-ranking", "nicho", "concorrencia", "expandir", "volumes", "concorrentes-aluguel", "aluguel-palavras"}
+LIMITE_DIARIO_PADRAO, LIMITE_PESQUISA_PADRAO = 3.0, 2.0
+
+
+class LimiteDataForSEO(RuntimeError):
+    """O limite de gasto do dia foi atingido: o resto fica para amanha."""
+
+
+_gasto_lock = threading.Lock()
+_proprio: dict[str, Any] = {"dia": None, "total": 0.0, "pesquisa": 0.0, "chamadas": 0, "por_endpoint": {}, "arq": None}
+
+
+def hoje_br() -> str:
+    return datetime.now(timezone(timedelta(hours=-3))).strftime("%Y-%m-%d")
+
+
+def limites() -> dict[str, float]:
+    try:
+        o = json.loads((DATA_DIR / "orcamento.json").read_text())
+    except Exception:  # noqa: BLE001
+        o = {}
+    return {"diario": float(o.get("dataforseo_diario", LIMITE_DIARIO_PADRAO)), "pesquisa": float(o.get("dataforseo_pesquisa", LIMITE_PESQUISA_PADRAO))}
+
+
+def gasto_do_dia(dia: str | None = None) -> dict[str, Any]:
+    """Soma de tudo que as execucoes registraram no dia (inclui esta execucao)."""
+    dia = dia or hoje_br()
+    tot, pesq, n, por_origem, por_endpoint = 0.0, 0.0, 0, {}, {}
+    for f in sorted((DATA_DIR / "dataforseo").glob(f"{dia}-*.json")):
+        try:
+            d = json.loads(f.read_text())
+        except Exception:  # noqa: BLE001
+            continue
+        tot += float(d.get("total") or 0)
+        pesq += float(d.get("pesquisa") or 0)
+        n += int(d.get("chamadas") or 0)
+        for k, v in (d.get("por_origem") or {}).items():
+            por_origem[k] = round(por_origem.get(k, 0) + v, 4)
+        for k, v in (d.get("por_endpoint") or {}).items():
+            por_endpoint[k] = round(por_endpoint.get(k, 0) + v, 4)
+    return {"dia": dia, "total": round(tot, 4), "pesquisa": round(pesq, 4), "chamadas": n, "por_origem": por_origem, "por_endpoint": por_endpoint}
+
+
+def _checar_limite(path: str) -> None:
+    if path.startswith("appendix"):
+        return
+    lim, g = limites(), gasto_do_dia()
+    if g["total"] >= lim["diario"]:
+        raise LimiteDataForSEO(f"Limite diario do DataForSEO atingido (US$ {g['total']:.2f} de US$ {lim['diario']:.2f}): o resto fica para amanha")
+    if ORIGEM in PESQUISAS and g["pesquisa"] >= lim["pesquisa"]:
+        raise LimiteDataForSEO(f"Limite diario de pesquisas do DataForSEO atingido (US$ {g['pesquisa']:.2f} de US$ {lim['pesquisa']:.2f}): continua amanha")
+
+
+def _registrar_custo(path: str, custo: float) -> None:
+    if not custo:
+        return
+    with _gasto_lock:
+        dia = hoje_br()
+        if _proprio["dia"] != dia:
+            _proprio.update({"dia": dia, "total": 0.0, "pesquisa": 0.0, "chamadas": 0, "por_endpoint": {}, "por_origem": {},
+                             "arq": DATA_DIR / "dataforseo" / f"{dia}-{os.getenv('GITHUB_RUN_ID') or 'local'}-{os.getpid()}.json"})
+        _proprio["total"] = round(_proprio["total"] + custo, 6)
+        if ORIGEM in PESQUISAS:
+            _proprio["pesquisa"] = round(_proprio["pesquisa"] + custo, 6)
+        _proprio["chamadas"] += 1
+        ep = "/".join(path.split("/")[:3])
+        _proprio["por_endpoint"][ep] = round(_proprio["por_endpoint"].get(ep, 0) + custo, 6)
+        po = _proprio.setdefault("por_origem", {})
+        po[ORIGEM] = round(po.get(ORIGEM, 0) + custo, 6)
+        try:
+            _proprio["arq"].parent.mkdir(parents=True, exist_ok=True)
+            _proprio["arq"].write_text(json.dumps({k: v for k, v in _proprio.items() if k not in ("arq", "dia")} | {"dia": dia}, ensure_ascii=False))
+        except Exception:  # noqa: BLE001
+            pass
 
 
 # O Google Ads (keywords_data) aceita so 12 consultas por minuto na conta: seguramos em 10 para todas as threads juntas.
@@ -49,6 +134,7 @@ def _espera_vez(path: str) -> None:
 
 def _post(path: str, payload: list[dict[str, Any]]) -> list[dict[str, Any]]:
     for tentativa in range(6):
+        _checar_limite(path)
         _espera_vez(path)
         r = requests.post(f"{API}/{path}", json=payload, timeout=120,
                           auth=(env("DATAFORSEO_LOGIN"), env("DATAFORSEO_PASSWORD")))
@@ -62,6 +148,10 @@ def _post(path: str, payload: list[dict[str, Any]]) -> list[dict[str, Any]]:
         if task.get("status_code") == 40202 and tentativa < 5:  # limite por minuto: espera e tenta de novo
             time.sleep(20 * (tentativa + 1))
             continue
+        try:
+            _registrar_custo(path, float(data.get("cost") or task.get("cost") or 0))
+        except Exception:  # noqa: BLE001
+            pass
         if task.get("status_code") not in (20000, None):
             raise RuntimeError(f"DataForSEO: {task.get('status_code')} {task.get('status_message')}")
         return task.get("result") or []

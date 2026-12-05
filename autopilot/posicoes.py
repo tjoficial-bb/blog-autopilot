@@ -3,7 +3,7 @@ Cada leitura confere a palavra principal do artigo no topo 30 do pais do site (o
 Guarda o historico em data/<site>/posicoes.json: {url: {kw, pos, data, hist:[[data,pos],...]}}. pos = None -> fora do top 30."""
 from __future__ import annotations
 
-from datetime import date
+from datetime import date, timedelta
 from urllib.parse import urlparse
 
 from . import dataforseo
@@ -24,7 +24,10 @@ def _loc(blog) -> dict:
             "language_code": blog.language_code}
 
 
-def rodar(blog, max_por_dia: int = 30) -> list[str]:
+INTERVALO_DIAS = 4  # cada artigo e conferido a cada 4 dias (custa pouco; todo dia gastaria 4x mais)
+
+
+def rodar(blog, max_por_dia: int = 15) -> list[str]:
     if not dataforseo.enabled():
         return ["posicoes: DataForSEO nao configurado"]
     arq = blog.data_dir / "posicoes.json"
@@ -41,7 +44,8 @@ def rodar(blog, max_por_dia: int = 30) -> list[str]:
         if kw and u not in alvos:
             alvos[u] = {"url": u, "kw": kw}
     hoje = date.today().isoformat()
-    fila = sorted((a for u, a in alvos.items() if (est.get(u) or {}).get("data") != hoje),
+    limite = (date.today() - timedelta(days=INTERVALO_DIAS - 1)).isoformat()
+    fila = sorted((a for u, a in alvos.items() if ((est.get(u) or {}).get("data") or "") < limite),
                   key=lambda a: (est.get(_n(a["url"])) or {}).get("data") or "")[:max_por_dia]
     meu = urlparse(blog.url).netloc.lower().replace("www.", "")
     loc, feitas = _loc(blog), 0
@@ -61,6 +65,8 @@ def rodar(blog, max_por_dia: int = 30) -> list[str]:
             est[u] = {"kw": a["kw"], "pos": pos, "outra_pagina": outra, "data": hoje, "hist": h}
             feitas += 1
         except Exception as e:  # noqa: BLE001
+            if feitas:
+                write_json(arq, est)  # guarda o que ja foi lido
             return [f"posicoes: {feitas} lidas; parou: {str(e)[:100]}"] if feitas else [f"posicoes: erro {str(e)[:100]}"]
     write_json(arq, est)
     return [f"posicoes: {feitas} artigos conferidos no Google"]
