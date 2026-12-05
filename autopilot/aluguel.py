@@ -180,6 +180,66 @@ def pautas_do_site(estrat: dict) -> list[dict]:
     return fila
 
 
+def palavras_do_artigo(blog, item: dict) -> dict:
+    """Palavras-chave de um artigo de site de aluguel: a principal (com buscas/mes e CPC na cidade) e as
+    buscas reais da cidade parecidas com ela (mesmo nicho), para o artigo falar do que as pessoas digitam."""
+    from .pipeline import preferencias
+    lead = preferencias(blog).get("lead") or {}
+    cidade, uf = (lead.get("cidade") or "").strip(), (lead.get("uf") or "").strip().upper()
+    if not cidade or not item.get("keyword"):
+        return {}
+    kw = str(item["keyword"])
+    arq = DATA_DIR / "aluguel" / f"{slug(lead.get('servico') or '')}-{slug(cidade)}.json"
+    ideias = read_json(arq, {}).get("ideias") or []
+    por_kw = {str(i.get("keyword", "")).lower(): i for i in ideias if i.get("keyword")}
+    p = por_kw.get(kw.lower(), {})
+    vol = item.get("volume") if item.get("volume") is not None else p.get("volume")
+    cpc = item.get("cpc") if item.get("cpc") is not None else p.get("cpc")
+    if vol is None:  # sem dado guardado: uma consulta so para esta palavra
+        try:
+            chave = dataforseo._limpa_kw(kw)
+            v = _volumes([chave], _local(cidade, uf)).get(chave, {})
+            vol, cpc = v.get("volume"), v.get("cpc")
+        except Exception:  # noqa: BLE001
+            pass
+    # secundarias: primeiro as que dividem termos com a palavra do artigo (ex.: "gordura"), depois as mais buscadas
+    genericos = {"de", "do", "da", "em", "a", "o", "e", "para", "com", "bh", "belo", "horizonte", "desentupidora", "desentupidor", "mg"}
+    base = {t for t in slug(kw).split("-") if t and t not in genericos}
+    cand = [i for k, i in por_kw.items() if k != kw.lower() and (i.get("volume") or 0) >= 10]
+    rel = sorted((i for i in cand if base & {t for t in slug(i["keyword"]).split("-") if t not in genericos}),
+                 key=lambda i: -(i.get("volume") or 0))
+    ger = sorted((i for i in cand if i not in rel), key=lambda i: -(i.get("volume") or 0))
+    sec = (rel[:6] + ger[:2])[:8]
+    return {"cidade": cidade, "uf": uf,
+            "principal": {"keyword": kw, "volume": vol, "cpc": cpc},
+            "secundarias": [{"keyword": i["keyword"], "volume": i.get("volume"), "cpc": i.get("cpc")} for i in sec],
+            "fonte": f"DataForSEO (Google Ads), buscas mensais de quem esta em {cidade}"}
+
+
+def palavras_existentes(blog) -> int:
+    """Preenche as palavras-chave dos artigos ja publicados (que foram escritos antes desta funcao)."""
+    from .storage import read_json as _rj, write_json as _wj
+    n = 0
+    hist_arq = blog.data_dir / "history.json"
+    hist = _rj(hist_arq, [])
+    for arq in sorted((blog.data_dir / "articles").glob("*.json")):
+        data = _rj(arq, {})
+        if not data or data.get("palavras") or not data.get("keyword"):
+            continue
+        pal = palavras_do_artigo(blog, {"keyword": data["keyword"]})
+        if not pal:
+            continue
+        data["palavras"] = pal
+        _wj(arq, data)
+        for h in hist:
+            if h.get("slug") == data.get("slug"):
+                h["palavras"] = pal
+        n += 1
+    if n:
+        _wj(hist_arq, hist)
+    return n
+
+
 def verificar_dominio(d: str) -> dict:
     """Historico de um dominio antes de comprar: registro atual, se ja existiu (Wayback), paginas no Google,
     posicoes antigas (DataForSEO Labs) e sinais de problema."""

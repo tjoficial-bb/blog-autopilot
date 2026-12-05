@@ -1482,7 +1482,7 @@ $("pBody").addEventListener("click",e=>{const a=e.target.closest("[data-pv],[dat
   const id=e.target.dataset?.p;if(!id)return;sync($("pBlog").value);renderProdSel();$("wProd").value=id;show("escrever");$("wKw").focus()});
 
 function renderHist(){const k=$("mBlog").value;
-  $("hBody").innerHTML=[...hist(k)].reverse().map(x=>`<tr><td><b>${esc(x.h1||x.keyword)}</b><div class="mut">${esc(x.keyword)}${x.refreshed_post?" · versão melhorada":""}</div></td><td class="n"><span class="tag ${x.neuron_score>=70?"ok":"warn"}">${num(x.neuron_score)}</span></td><td class="n">${num(x.words)}</td><td>${esc((x.created_at||"").slice(0,10))}</td><td>${x.url?`<a href="${esc(x.url)}">abrir</a>`:""}</td></tr>`).join("")||'<tr><td colspan="5" class="mut">Nenhum artigo ainda.</td></tr>';
+  $("hBody").innerHTML=[...hist(k)].reverse().map(x=>`<tr><td><b>${esc(x.h1||x.keyword)}</b><div class="mut">${esc(x.keyword)}${x.refreshed_post?" · versão melhorada":""}</div>${x.palavras?`<div class="mut" style="margin-top:4px"><b>Buscas na cidade:</b> ${num(x.palavras.principal?.volume)}/mês (${esc(x.palavras.cidade)})${(x.palavras.secundarias||[]).length?` · também usadas: ${x.palavras.secundarias.slice(0,8).map(s=>esc(s.keyword)+" ("+num(s.volume)+")").join(", ")}`:""}</div>`:""}</td><td class="n"><span class="tag ${x.neuron_score>=70?"ok":"warn"}">${num(x.neuron_score)}</span></td><td class="n">${num(x.words)}</td><td>${esc((x.created_at||"").slice(0,10))}</td><td>${x.url?`<a href="${esc(x.url)}">abrir</a>`:""}</td></tr>`).join("")||'<tr><td colspan="5" class="mut">Nenhum artigo ainda.</td></tr>';
 }
 function renderRuns(){
   const nome={schedule:"Rotina diária",push:"Pedido do painel/chat",workflow_dispatch:"Comando do painel"};

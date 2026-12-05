@@ -316,6 +316,13 @@ def run_one(blog: Blog, keyword: str | None = None, dry_run: bool = False,
     links = profile.get("posts", []) + [{"url": x.get("url"), "title": x.get("h1")} for x in history if x.get("url")]
     if existing:
         links = [x for x in links if x.get("url", "").rstrip("/") != existing["url"].rstrip("/")]
+    try:  # site de aluguel: palavras-chave e buscas reais da cidade (volume) para o redator e o painel
+        from .areas import area as _area_de
+        if _area_de(blog) == "aluguel":
+            from . import aluguel as _aluguel
+            item["palavras"] = _aluguel.palavras_do_artigo(blog, item)
+    except Exception as e:  # noqa: BLE001
+        log(d, f"Palavras-chave do site de aluguel nao carregadas: {e}")
     article = writer.write_article(blog, item, brief, product, links, notes, existing=existing)
     if existing:
         article["slug"] = existing["slug"]
@@ -432,6 +439,11 @@ def run_one(blog: Blog, keyword: str | None = None, dry_run: bool = False,
     if layout_usado:
         mudancas.append(f"Layout de vitrine: {layout_usado}")
         report["layout"] = layout_usado
+    if item.get("palavras"):
+        report["palavras"] = item["palavras"]
+        pp = item["palavras"]
+        mudancas.append(f"Palavras-chave: {pp['principal']['keyword']} ({pp['principal'].get('volume') or 0} buscas/mes em {pp['cidade']})"
+                        f" + {len(pp.get('secundarias') or [])} buscas da cidade no texto")
     report["mudancas"] = mudancas
 
     # publicar direto? (escolha do painel) - com trava de qualidade

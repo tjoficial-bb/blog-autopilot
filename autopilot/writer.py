@@ -164,9 +164,20 @@ CONTEÚDO ATUAL (HTML):
         area_block = AREAS[_area(blog)]["estilo"]
     except Exception:  # noqa: BLE001
         area_block = ""
+    local_block = ""
+    pal = item.get("palavras") or {}
+    if pal.get("cidade"):  # site de aluguel: artigo para quem busca NA cidade, com as buscas reais
+        sec = ", ".join(f"{s['keyword']} ({s.get('volume') or 0} buscas/mes)" for s in pal.get("secundarias") or []) or "nenhuma"
+        local_block = f"""
+FOCO LOCAL: o artigo e para quem mora ou precisa do servico em {pal['cidade']}{', ' + pal['uf'] if pal.get('uf') else ''}.
+- Fale da cidade e dos bairros/regioes reais DENTRO de {pal['cidade']} (nunca apresente outra cidade como se fosse a mesma area).
+- Use as buscas reais abaixo com naturalidade: a principal no primeiro paragrafo e as secundarias nos H2 e na FAQ, quando couber. Nao repita a mesma busca em excesso.
+- BUSCAS REAIS NA CIDADE (volume/mes): principal = {pal['principal'].get('keyword')} ({pal['principal'].get('volume') or 0}); secundarias = {sec}.
+"""
     prompt = f"""Escreva o artigo completo.
 {refresh_block}
 {area_block}
+{local_block}
 
 PALAVRA-CHAVE PRINCIPAL: {item['keyword']}
 Secundárias: {item.get('secondary')}
