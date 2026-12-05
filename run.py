@@ -1113,12 +1113,23 @@ def main() -> None:
                 print(f"[{key}] hoje nao e dia de artigo, pulando")
                 continue
             for _ in range(int(prefs.get("posts_por_dia", blog.posts_per_run))):
-                try:
-                    rep = run_one(blog)
-                    print(f"[{key}] OK -> {rep.get('url') or rep['slug']} (nota {rep['neuron_score']})")
-                except Exception:  # noqa: BLE001
-                    failed = True
-                    print(f"[{key}] ERRO:\n{traceback.format_exc()}")
+                for tentativa in range(4):  # tema repetido (canibalizacao) ja saiu da fila: tenta o proximo
+                    try:
+                        rep = run_one(blog)
+                        print(f"[{key}] OK -> {rep.get('url') or rep['slug']} (nota {rep['neuron_score']})")
+                        break
+                    except Exception as e:  # noqa: BLE001
+                        if "mesma intencao de busca" in str(e) and tentativa < 3:
+                            print(f"[{key}] tema repetido, tentando o proximo: {str(e)[:120]}")
+                            continue
+                        failed = True
+                        print(f"[{key}] ERRO:\n{traceback.format_exc()}")
+                        if "max_tokens" in str(e):  # o tema que trava vai para o fim da fila, nao bloqueia amanha
+                            fila = read_json_safe(blog.data_dir / "queue.json")
+                            if isinstance(fila, list) and len(fila) > 1:
+                                from autopilot.storage import write_json as _wjq
+                                _wjq(blog.data_dir / "queue.json", fila[1:] + fila[:1])
+                        break
         sys.exit(1 if failed else 0)
 
     if not args.blog or args.blog not in blogs:

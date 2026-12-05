@@ -258,9 +258,18 @@ Sem H1, sem <html>/<body>, sem estilos inline (exceto nos marcadores de CTA, que
         # (o modelo forte custava ~20x mais e era o maior gasto por artigo)
         if "max_tokens" not in str(e):
             raise
-        return llm.structured(prompt + "\n\nIMPORTANTE: no maximo 3000 palavras no total. Nao repita trechos, "
-                              "nao liste palavras-chave, termine o JSON corretamente.",
-                              ARTICLE_SCHEMA, system=system, model=model, max_tokens=24000, tag="escrita-retry")
+        aviso = ("\n\nIMPORTANTE: no maximo 3000 palavras no total. Nao repita trechos, "
+                 "nao liste palavras-chave, termine o JSON corretamente.")
+        try:
+            return llm.structured(prompt + aviso, ARTICLE_SCHEMA, system=system, model=model,
+                                  max_tokens=24000, tag="escrita-retry")
+        except RuntimeError as e2:
+            premium = blog.get("model_premium", blog.model)
+            if "max_tokens" not in str(e2) or premium == model:
+                raise
+            # o modelo economico entrou em loop 2x: ultima tentativa com o modelo forte (so neste artigo)
+            return llm.structured(prompt + aviso, ARTICLE_SCHEMA, system=system, model=premium,
+                                  max_tokens=16000, tag="escrita-retry-premium")
 
 
 def revise(blog: Blog, article: dict[str, Any], missing: list[str], banned: list[str],
