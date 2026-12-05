@@ -1,17 +1,17 @@
 {
-  "atualizado": "2026-12-05T11:23:22-03:00",
+  "atualizado": "2026-12-05T11:35:41-03:00",
   "claude": {
-    "mes": 10.1985,
-    "hoje": 0.8778,
-    "chamadas_mes": 1127,
-    "buscas_web_mes": 364,
+    "mes": 10.6169,
+    "hoje": 1.2962,
+    "chamadas_mes": 1151,
+    "buscas_web_mes": 372,
     "por_tarefa": {
-      "pesquisa": 4.0563,
-      "escrita": 2.0559,
-      "revisao": 1.1234,
-      "briefing": 0.9444,
+      "pesquisa": 4.1081,
+      "escrita": 2.0945,
+      "revisao": 1.1344,
+      "briefing": 0.9953,
       "escrita-premium": 0.4892,
-      "escrita-retry": 0.3769,
+      "escrita-retry": 0.4058,
       "links-fonte": 0.345,
       "adsense-clickbank": 0.2905
     },
@@ -19,16 +19,18 @@
       "2026-12-02": 1.9454,
       "2026-12-03": 4.786,
       "2026-12-04": 2.5893,
-      "2026-12-05": 0.8778
+      "2026-12-05": 1.2962
     },
-    "total_registrado": 10.1985,
+    "total_registrado": 10.6169,
     "limites": {
       "diario": 5,
       "mensal": 50,
       "minutos_mes": 2500,
       "minutos_por_mes": {
         "2026-12": 5500
-      }
+      },
+      "dataforseo_diario": 3,
+      "dataforseo_pesquisa": 2
     }
   },
   "dataforseo": {
@@ -36,23 +38,38 @@
     "saldo": -0.02,
     "depositado_total": 56.0,
     "gasto_hoje": 35.5362,
-    "gasto_mes": 49.7216
+    "gasto_mes": 49.7216,
+    "controle": {
+      "limites": {
+        "diario": 3.0,
+        "pesquisa": 2.0
+      },
+      "hoje": {
+        "dia": "2026-12-05",
+        "total": 0.0,
+        "pesquisa": 0.0,
+        "chamadas": 0,
+        "por_origem": {},
+        "por_endpoint": {}
+      },
+      "dias": {}
+    }
   },
   "neuronwriter": {
     "usados": 38,
     "limite": 75
   },
   "github": {
-    "usados": 3352,
+    "usados": 3368,
     "limite_sistema": 5500,
     "incluidos": 3000,
-    "excedente_min": 352,
-    "excedente_usd": 2.11,
+    "excedente_min": 368,
+    "excedente_usd": 2.21,
     "por_acao": {
       "antes do controle": 2750,
       "status": 25,
       "idioma": 18,
-      "seo": 20,
+      "seo": 36,
       "concorrencia": 16,
       "links": 23,
       "volumes": 8,
