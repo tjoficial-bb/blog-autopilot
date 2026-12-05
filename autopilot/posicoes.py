@@ -1,0 +1,66 @@
+"""Posicao de cada artigo no Google (DataForSEO), todo dia, para os artigos que o Search Console ainda nao mostra.
+Cada leitura confere a palavra principal do artigo no topo 30 do pais do site (ou da cidade, nos sites de aluguel).
+Guarda o historico em data/<site>/posicoes.json: {url: {kw, pos, data, hist:[[data,pos],...]}}. pos = None -> fora do top 30."""
+from __future__ import annotations
+
+from datetime import date
+from urllib.parse import urlparse
+
+from . import dataforseo
+from .storage import read_json, write_json
+
+
+def _n(u: str) -> str:
+    return (u or "").split("#")[0].split("?")[0].rstrip("/").lower()
+
+
+def _loc(blog) -> dict:
+    from .pipeline import preferencias
+    lead = (preferencias(blog).get("lead") or {})
+    if lead.get("cidade"):
+        from .aluguel import _local
+        return _local(lead["cidade"], (lead.get("uf") or "").upper())
+    return {"location_code": dataforseo.LOCATIONS.get(str(blog.get("country", "US")).upper(), 2840),
+            "language_code": blog.language_code}
+
+
+def rodar(blog, max_por_dia: int = 30) -> list[str]:
+    if not dataforseo.enabled():
+        return ["posicoes: DataForSEO nao configurado"]
+    arq = blog.data_dir / "posicoes.json"
+    est = read_json(arq, {})
+    hist = read_json(blog.data_dir / "history.json", [])
+    seo = read_json(blog.data_dir / "seo.json", {})
+    kwp = {_n(u): v.get("kw") for u, v in (seo.get("kw_principal") or {}).items()}
+    alvos = {}
+    for h in hist:
+        u = _n(h.get("url") or "")
+        if u and not h.get("refreshed_post") and (h.get("keyword") or kwp.get(u)):
+            alvos[u] = {"url": h["url"], "kw": h.get("keyword") or kwp.get(u)}
+    for u, kw in kwp.items():
+        if kw and u not in alvos:
+            alvos[u] = {"url": u, "kw": kw}
+    hoje = date.today().isoformat()
+    fila = sorted((a for u, a in alvos.items() if (est.get(u) or {}).get("data") != hoje),
+                  key=lambda a: (est.get(_n(a["url"])) or {}).get("data") or "")[:max_por_dia]
+    meu = urlparse(blog.url).netloc.lower().replace("www.", "")
+    loc, feitas = _loc(blog), 0
+    for a in fila:
+        try:
+            rows = dataforseo._post("serp/google/organic/live/regular", [{"keyword": a["kw"], **loc, "depth": 30}])
+            org = [x for x in (rows[0].get("items") or []) if x.get("type") == "organic"] if rows else []
+            pos = next((x.get("rank_group") for x in org if dataforseo.dominio_real(x).endswith(meu)
+                        and _n(x.get("url") or "").split("?")[0] == _n(a["url"])), None)
+            if pos is None:  # outra pagina do mesmo site aparece (canibalizacao): guarda a posicao dela como aviso
+                outra = next((x.get("rank_group") for x in org if dataforseo.dominio_real(x).endswith(meu)), None)
+            else:
+                outra = None
+            u = _n(a["url"])
+            ant = est.get(u) or {}
+            h = (ant.get("hist") or [])[-60:] + [[hoje, pos]]
+            est[u] = {"kw": a["kw"], "pos": pos, "outra_pagina": outra, "data": hoje, "hist": h}
+            feitas += 1
+        except Exception as e:  # noqa: BLE001
+            return [f"posicoes: {feitas} lidas; parou: {str(e)[:100]}"] if feitas else [f"posicoes: erro {str(e)[:100]}"]
+    write_json(arq, est)
+    return [f"posicoes: {feitas} artigos conferidos no Google"]

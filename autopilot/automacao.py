@@ -190,7 +190,8 @@ def aplicar_acoes(blog: Blog, max_por_dia: int = 1, forcar: bool = False) -> lis
                 msgs.append(f"melhorado: {a['titulo']} ({'; '.join(a['motivos'])})")
                 registrar(blog.data_dir, "melhoria automatica", f"{a['titulo']}", a["url"], a["motivos"] + [f"rascunho/post {rep.get('wp_id')}"])
             except Exception as e:  # noqa: BLE001
-                feitas[a["url"]] = hoje  # nao insiste no mesmo erro todo dia
+                # erro: nao fica 30 dias sem tentar; tenta de novo em 3 dias (28 dias atras + 30 = 2 dias, usamos 27)
+                feitas[a["url"]] = (datetime.now() - timedelta(days=27)).strftime("%Y-%m-%d")
                 msgs.append(f"nao consegui melhorar {a['url']}: {str(e)[:120]}")
                 log(blog.data_dir, f"acoes auto {a['url']}: {e}")
     est.update({"atualizado": datetime.now().isoformat(timespec="seconds"), "fila": fila[:50], "feitas": feitas, "ultimo": msgs})

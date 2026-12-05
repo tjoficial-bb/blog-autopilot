@@ -251,7 +251,7 @@ def read_json_safe(p):
 
 def main() -> None:
     ap = argparse.ArgumentParser(description="Blog Autopilot")
-    ap.add_argument("acao", choices=["check", "analisar", "pautas", "escrever", "diario", "pedidos", "atualizar", "nicho", "ofertas", "catalogo", "produto-pautas", "arrumar-wp", "rascunhos", "aprovar", "seo", "indexar", "capas", "config-site", "bing", "duplicados", "confianca", "links-internos", "minutos-registrar", "minutos-ok", "idioma", "concorrencia", "links", "trocar-link", "volumes", "expandir", "backlinks", "consumo", "lead-config", "aluguel-ranking", "aluguel-estrategia", "aluguel-conectar", "aluguel-relatorio", "dominio", "aluguel-landing", "corrigir-textos", "refazer-layout", "remover-trechos", "ga4", "plugin", "home", "indexar-auto", "acoes-auto", "conteudo-auto", "gsc-diario", "plataformas", "logo", "configuracoes", "velocidade", "ofertas-drcash", "temas", "temas-decidir", "velocidade-auto", "adsense-nichos", "dominios-expirados", "aluguel-palavras", "concorrentes-aluguel", "adulto-estrutura", "adulto-pesquisa", "adulto-serp", "mercados"])
+    ap.add_argument("acao", choices=["check", "analisar", "pautas", "escrever", "diario", "pedidos", "atualizar", "nicho", "ofertas", "catalogo", "produto-pautas", "arrumar-wp", "rascunhos", "aprovar", "seo", "indexar", "capas", "config-site", "bing", "duplicados", "confianca", "links-internos", "minutos-registrar", "minutos-ok", "idioma", "concorrencia", "links", "trocar-link", "volumes", "expandir", "backlinks", "consumo", "lead-config", "aluguel-ranking", "aluguel-estrategia", "aluguel-conectar", "aluguel-relatorio", "dominio", "aluguel-landing", "corrigir-textos", "refazer-layout", "remover-trechos", "ga4", "plugin", "home", "indexar-auto", "acoes-auto", "conteudo-auto", "gsc-diario", "plataformas", "logo", "configuracoes", "velocidade", "ofertas-drcash", "temas", "temas-decidir", "velocidade-auto", "adsense-nichos", "dominios-expirados", "aluguel-palavras", "concorrentes-aluguel", "adulto-estrutura", "adulto-pesquisa", "adulto-serp", "mercados", "posicoes"])
     ap.add_argument("blog", nargs="?")
     ap.add_argument("--kw", help="palavra-chave especifica (pula a fila)")
     ap.add_argument("--n", type=int, default=30, help="quantas pautas gerar")
@@ -530,6 +530,17 @@ def main() -> None:
                         print(f"   mudanca: {m}")
                 except Exception:  # noqa: BLE001
                     print(f"[{key}] ERRO concorrentes {kw}: {traceback.format_exc()[-400:]}")
+        return
+
+    if args.acao == "posicoes":  # posicao de cada artigo no Google (DataForSEO)
+        from autopilot import posicoes
+        for key, b in blogs.items():
+            if args.blog and key != args.blog:
+                continue
+            try:
+                print(f"[{key}]", *posicoes.rodar(b, max_por_dia=int(args.n) if args.n != 30 else 60))
+            except Exception:  # noqa: BLE001
+                print(f"[{key}] ERRO posicoes: {traceback.format_exc()[-300:]}")
         return
 
     if args.acao == "mercados":  # compara paises para novos sites de afiliado
@@ -1086,6 +1097,17 @@ def main() -> None:
                 continue
             from autopilot.pipeline import preferencias
             prefs = preferencias(blog)
+            # os horarios de reserva (12:40 e 15:40 UTC) so rodam o que o das 10:40 nao conseguiu rodar hoje
+            _marca_arq = ROOT / "data" / "diario_marca.json"
+            _marca = read_json_safe(_marca_arq) or {}
+            _hoje_br = datetime.now(timezone(timedelta(hours=-3))).strftime("%Y-%m-%d")
+            if os.getenv("GITHUB_EVENT_NAME") == "schedule" and not args.blog and _marca.get(key) == _hoje_br:
+                print(f"[{key}] ja rodou hoje, pulando")
+                continue
+            if not args.blog:
+                from autopilot.storage import write_json as _wjm
+                _marca[key] = _hoje_br
+                _wjm(_marca_arq, _marca)
             dias_novos = prefs.get("weekdays", blog.get("weekdays") or list(range(7)))
             dias_melhoria = prefs.get("refresh_weekdays", blog.get("refresh_weekdays") or [])
             if not args.blog:  # dados do Google dia a dia (gratis) para o relatorio por periodo
@@ -1108,6 +1130,11 @@ def main() -> None:
                     print(f"[{key}] erro no piloto automatico:\n{traceback.format_exc()}")
                 try:
                     from autopilot import novidades
+                    from autopilot import posicoes as _pos
+                    print(f"[{key}]", *_pos.rodar(blog))
+                except Exception as e:  # noqa: BLE001
+                    print(f"[{key}] posicoes: {str(e)[:200]}")
+                try:
                     print(f"[{key}] NOVIDADES:", *(novidades.calcular(blog) or ["nada novo"]), sep="\n  - ")
                 except Exception as e:  # noqa: BLE001
                     print(f"[{key}] novidades: {str(e)[:200]}")
