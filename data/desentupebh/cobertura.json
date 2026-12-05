@@ -1,14 +1,14 @@
 {
-  "atualizado": "2026-12-05T10:53:33",
+  "atualizado": "2026-12-05T14:35:13",
   "cidade": "Belo Horizonte",
   "servico": "desentupidora",
   "resumo": {
     "buscas": 150,
     "volume_total": 12060,
     "coberta": 8540,
-    "fila": 2600,
-    "lacuna": 920,
-    "n_lacuna": 58,
+    "fila": 2730,
+    "lacuna": 790,
+    "n_lacuna": 54,
     "pct_coberta": 71
   },
   "buscas": [
@@ -635,9 +635,14 @@
       "keyword": "fossa para esgoto",
       "volume": 40,
       "cpc": 0.09,
-      "situacao": "lacuna",
-      "pagina": null,
-      "sugestao": "serviço"
+      "situacao": "fila",
+      "pagina": {
+        "titulo": "Fossa para esgoto em Belo Horizonte: responder as buscas reais da cidade (40 buscas/mes somando as variacoes)",
+        "url": null,
+        "tipo": "serviço",
+        "keyword": "fossa para esgoto"
+      },
+      "sugestao": null
     },
     {
       "keyword": "limpeza de fossa",
@@ -721,9 +726,14 @@
       "keyword": "fossa ecológica",
       "volume": 30,
       "cpc": 0.09,
-      "situacao": "lacuna",
-      "pagina": null,
-      "sugestao": "serviço"
+      "situacao": "fila",
+      "pagina": {
+        "titulo": "Fossa ecológica em Belo Horizonte: responder as buscas reais da cidade (30 buscas/mes somando as variacoes)",
+        "url": null,
+        "tipo": "serviço",
+        "keyword": "fossa ecológica"
+      },
+      "sugestao": null
     },
     {
       "keyword": "turbo desentupidora",
@@ -750,17 +760,27 @@
       "keyword": "desentupidora manual",
       "volume": 30,
       "cpc": 0.04,
-      "situacao": "lacuna",
-      "pagina": null,
-      "sugestao": "serviço"
+      "situacao": "fila",
+      "pagina": {
+        "titulo": "Desentupidora manual em Belo Horizonte: responder as buscas reais da cidade (30 buscas/mes somando as variacoes)",
+        "url": null,
+        "tipo": "serviço",
+        "keyword": "desentupidora manual"
+      },
+      "sugestao": null
     },
     {
       "keyword": "fossa negra",
       "volume": 30,
       "cpc": 0,
-      "situacao": "lacuna",
-      "pagina": null,
-      "sugestao": "serviço"
+      "situacao": "fila",
+      "pagina": {
+        "titulo": "Fossa negra em Belo Horizonte: responder as buscas reais da cidade (30 buscas/mes somando as variacoes)",
+        "url": null,
+        "tipo": "serviço",
+        "keyword": "fossa negra"
+      },
+      "sugestao": null
     },
     {
       "keyword": "desentupir privada",
@@ -2070,19 +2090,17 @@
       "volume_total": 70
     }
   ],
+  "enriquecidas": {
+    "https://desentupebh.com.br/desentupidora-de-vaso/": "2026-12-05",
+    "https://desentupebh.com.br/desentupidora-em-belo-horizonte/": "2026-11-08",
+    "https://desentupebh.com.br/desentupidora-de-esgoto/": "2026-11-08"
+  },
+  "ultimo": [
+    "enriquecida: Desentupidora de vaso: como desentupir e quando chamar um profissional (+4 buscas, 330/mes)",
+    "nao consegui enriquecer https://desentupebh.com.br/desentupidora-em-belo-horizonte/: Post nao encontrado (ou ja atualizado): https://desentupebh.com.br/desentupidora-em-belo-horizonte/",
+    "nao consegui enriquecer https://desentupebh.com.br/desentupidora-de-esgoto/: Resposta cortada (max_tokens); aumente max_tokens"
+  ],
   "a_enriquecer": [
-    {
-      "url": "https://desentupebh.com.br/desentupidora-de-vaso/",
-      "titulo": "Desentupidora de vaso: como desentupir e quando chamar um profissional",
-      "faltam": 4,
-      "volume": 330,
-      "sem": [
-        "desentupidora de vaso sanitário",
-        "desentupindo vaso sanitário",
-        "desentupindo vaso",
-        "desentupidora vaso sanitário"
-      ]
-    },
     {
       "url": "https://desentupebh.com.br/desentupidora-em-belo-horizonte/",
       "titulo": "Desentupidora em Belo Horizonte: guia de preços, bairros e plantão",
@@ -2095,6 +2113,16 @@
         "desentupidora bh org",
         "desentupidora preço",
         "empresa de desentupimento"
+      ]
+    },
+    {
+      "url": "https://desentupebh.com.br/desentupidora-de-vaso/",
+      "titulo": "Desentupidora de vaso: como desentupir e quando chamar um profissional",
+      "faltam": 2,
+      "volume": 140,
+      "sem": [
+        "desentupindo vaso sanitário",
+        "desentupindo vaso"
       ]
     },
     {
