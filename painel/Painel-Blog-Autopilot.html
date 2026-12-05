@@ -605,8 +605,13 @@ $("tabs").innerHTML=TABS.map(([k,v])=>(GRUPOS[k]?`<span class="grp">${GRUPOS[k]}
 $("tabs").addEventListener("click",e=>{const t=e.target.closest("[data-t]")?.dataset.t;if(t){show(t);scrollTo({top:0})}});
 const opts=()=>Object.entries(BLOGS).map(([k,b])=>`<option value="${k}">${b.nome} (${b.pais})</option>`).join("");
 for(const id of["wBlog","qBlog","pBlog","mBlog","nBlog","gBlog","fBlog","jBlog","lvBlog"]){$(id).innerHTML=opts();$(id).value=store.get("bap_blog")||"brasmed";$(id).addEventListener("change",e=>{store.set("bap_blog",e.target.value);sync(e.target.value)})}
-function sync(v){try{wLayOpts()}catch(e){}try{renderAuto()}catch(e){}for(const id of["wBlog","qBlog","pBlog","mBlog","nBlog","gBlog","fBlog","jBlog","gSel","lvBlog"])$(id).value=v;renderAluguel();renderBing();renderAgenda();renderDrafts();renderArtigos();$("arDet").innerHTML="";renderProdSel();renderQueue();renderProds();renderHist();renderGoogle();renderFeito();renderAjustes();renderConc();renderSaude();renderBl()}
+document.addEventListener("click",e=>{const a=e.target.closest("[data-novtodos]");if(!a)return;e.preventDefault();NOV_TODOS=a.dataset.novtodos==="1";renderNovidades()});
+function sync(v){try{wLayOpts()}catch(e){}try{renderAuto()}catch(e){}for(const id of["wBlog","qBlog","pBlog","mBlog","nBlog","gBlog","fBlog","jBlog","gSel","lvBlog"])$(id).value=v;renderAluguel();renderBing();renderAgenda();renderDrafts();renderArtigos();$("arDet").innerHTML="";renderProdSel();renderQueue();renderProds();renderHist();renderGoogle();renderFeito();renderAjustes();renderConc();renderSaude();renderBl();try{renderNovidades()}catch(e){}}
 
+const SITE_FILES=["queue","history","produtos","wp_setup","buscas_por_produto","rascunhos","seo","status","feito","preferencias","analises","bing","concorrencia","links","backlinks","backlinks_status","leads","relatorio_valor","conexao","ga4","acoes","indexacao_auto","pendencias","gsc_diario","velocidade","temas","nichos","novidades","posicoes","cobertura"];
+const _carga={};
+function carregaSite(k){if(D.blogs[k]?.__ok)return Promise.resolve();return _carga[k]||(_carga[k]=Promise.all(SITE_FILES.map(f=>f==="preferencias"&&D.blogs[k]?.preferencias!==undefined?D.blogs[k].preferencias:readJSON(`data/${k}/${f}.json`))).then(res=>{const o={};SITE_FILES.forEach((f,j)=>o[f]=res[j]);o.__ok=1;D.blogs[k]=o}).finally(()=>{delete _carga[k]}))}
+async function carregaArea(a){await Promise.all(Object.keys(TODOS).filter(k=>areaDe(k)===a).map(carregaSite))}
 async function loadAll(){
   if(!tok()){show("config");$("tokMsg").textContent="Cole a chave para começar.";return}
   $("sub").textContent="Carregando dados do GitHub...";
@@ -615,13 +620,13 @@ async function loadAll(){
     for(const[k,v]of Object.entries(extra))if(!TODOS[k]){TODOS[k]={nome:String(v.url||k).replace(/^https?:\/\//,"").replace(/\/$/,""),pais:v.pais_nome||"Brasil",aluguel:v.tipo==="local"||(!v.area&&!v.tipo),area:v.area};novo=true}
     if(novo)for(const id of["wBlog","qBlog","pBlog","mBlog","nBlog","gBlog","fBlog","jBlog","lvBlog","gSel","rBlog"]){const el=$(id);if(!el)continue;const v=el.value;el.innerHTML=(id==="rBlog"?'<option value="">Todos os blogs</option>':"")+opts();if(v)el.value=v}
     const ks=Object.keys(TODOS);
-    const files=["queue","history","produtos","wp_setup","buscas_por_produto","rascunhos","seo","status","feito","preferencias","analises","bing","concorrencia","links","backlinks","backlinks_status","leads","relatorio_valor","conexao","ga4","acoes","indexacao_auto","pendencias","gsc_diario","velocidade","temas","nichos","novidades","posicoes","cobertura"];
-    const res=await Promise.all(ks.flatMap(k=>files.map(f=>readJSON(`data/${k}/${f}.json`))));
-    ks.forEach((k,i)=>{const o={};files.forEach((f,j)=>o[f]=res[i*files.length+j]);D.blogs[k]=o});
+    const prefs=await Promise.all(ks.map(k=>readJSON(`data/${k}/preferencias.json`)));ks.forEach((k,i)=>{D.blogs[k]={preferencias:prefs[i]}});
+    await Promise.all(ks.filter(k=>areaDe(k)===AREA).map(carregaSite));  // so os sites da area aberta primeiro: abre bem mais rapido
     await loadCfg();D.custos=await readJSON("data/custos.json")||{};D.plataformas=await readJSON("data/plataformas.json");D.drcash=await readJSON("data/ofertas/drcash.json");D.dcBloq=new Set(((await readJSON("data/ofertas/drcash_bloqueadas.json"))||{}).bloqueadas||[]);D.orc=await readJSON("data/orcamento.json")||{diario:5,mensal:50};D.adulto=await readJSON("data/adulto/resumo.json");D.adSites=await readJSON("data/adulto/sites.json");D.min=await readJSON("data/minutos.json");D.alerta=await readJSON("data/alerta.json");D.neuron=await readJSON("data/neuron_usage.json")||{};D.consumo=await readJSON("data/consumo.json");D.gscEmail=(await readJSON("data/gsc_email.json")||{}).email;D.saldos=await readJSON("data/saldos.json")||{};
     await Promise.all([loadRuns(true),loadFeitos()]);
     $("sub").textContent="Dados atualizados às "+new Date().toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"});
     aplicarArea(AREA,false);renderAll();
+    Promise.all(Object.keys(TODOS).filter(k=>!D.blogs[k]?.__ok).map(carregaSite)).then(()=>{renderAll();try{renderNovidades()}catch(e){}}).catch(()=>{});
   }catch(err){$("sub").textContent="Erro ao ler o GitHub: "+err.message;if(/401|403/.test(err.message))show("config")}
 }
 async function loadRuns(silent){
@@ -966,11 +971,12 @@ function novResumo(k){const B=D.blogs[k]||{},G=B.gsc_diario,Bi=B.bing,I=B.indexa
     r.topBuscas=Q.filter(x=>x.i>0).sort((a,b)=>b.c-a.c||b.i-a.i).slice(0,5)}
   if(Bi&&(Bi.serie||[]).length){const s=Bi.serie,u=s.slice(-7),v=s.slice(-14,-7),sm=(L,f)=>L.reduce((t,x)=>t+(x[f]||0),0);r.b={c:sm(u,"cliques"),i:sm(u,"impressoes"),c0:sm(v,"cliques"),i0:sm(v,"impressoes")}}
   if(I&&I.pendentes)r.fora=I.pendentes.length;r.hist=(B.novidades?.historico||[]).slice(0,4);return r}
-function renderNovidades(){const el=$("novidades");if(!el)return;const ks=Object.keys(BLOGS);if(!ks.length){el.innerHTML="";return}
+let NOV_TODOS=false;
+function renderNovidades(){const el=$("novidades");if(!el)return;const todos=Object.keys(BLOGS);if(!todos.length){el.innerHTML="";return}const sel=$("gSel")?.value;const ks=NOV_TODOS||!BLOGS[sel]?todos:[sel];
   const dl=(a,b,inv)=>{if(b==null||a==null)return"";const d=a-b;if(!d)return'<span class="mut">=</span>';const bom=inv?d<0:d>0;const pc=b?` ${d>0?"+":""}${Math.round(d/b*100)}%`:"";return `<span style="color:${bom?"var(--ok,#1a7f37)":"var(--bad,#c0392b)"}">${d>0?"▲":"▼"} ${d>0?"+":""}${Number.isInteger(d)?d:d.toFixed(1)}${pc}</span>`};
   const tile=(t,v,dv,sub)=>`<div class="kpi"><div class="mut">${t}</div><b>${v}</b> ${dv||""}${sub?`<div class="mut" style="font-size:12px">${sub}</div>`:""}</div>`;
   const curta=u=>esc(String(u).replace(/^https?:\/\/[^/]+/,"")||"/");
-  el.innerHTML=`<h2>Novidades no Google e no Bing</h2><p class="lead">Últimos 7 dias com dados, comparados com os 7 dias anteriores. O Google entrega os números com 2 a 3 dias de atraso. Atualiza toda manhã.</p>`+ks.map(k=>{const r=novResumo(k),g=r.g,b=r.b;
+  el.innerHTML=`<h2>Novidades no Google e no Bing</h2><p class="lead">Últimos 7 dias com dados, comparados com os 7 dias anteriores. O Google entrega os números com 2 a 3 dias de atraso. Atualiza toda manhã. ${ks.length===1&&todos.length>1?`Mostrando só o site escolhido no seletor do topo. <a href="#" data-novtodos="1">Ver todos os sites</a>`:todos.length>1?`Mostrando todos os sites. <a href="#" data-novtodos="0">Ver só o site do seletor</a>`:""}</p>`+ks.map(k=>{const r=novResumo(k),g=r.g,b=r.b;
     return `<div class="card" style="padding:14px;margin-bottom:12px"><h3 style="margin:0 0 8px">${esc(BLOGS[k].nome||k)}${g?` <span class="mut" style="font-weight:400">· até ${g.ate.split("-").reverse().slice(0,2).join("/")}</span>`:""}</h3>
     <div class="kpis">${g?tile("Cliques Google",num(g.c),dl(g.c,g.c0))+tile("Impressões Google",num(g.i),dl(g.i,g.i0))+tile("Posição média",g.pos?g.pos.toFixed(1):"–",g.pos&&g.pos0?dl(+g.pos.toFixed(1),+g.pos0.toFixed(1),true):"","menor é melhor"):tile("Google","sem dados","")}
     ${b?tile("Cliques Bing",num(b.c),dl(b.c,b.c0))+tile("Impressões Bing",num(b.i),dl(b.i,b.i0)):""}${r.fora!=null?tile("Fora do Google",num(r.fora),"","páginas esperando indexação"):""}</div>
@@ -1497,7 +1503,7 @@ function aplicarArea(a,rerender=true){AREA=AREAS[a]?a:"info";if(AREA==="ativo")s
   try{wLayOpts()}catch(e){}
   const cur=(location.hash||"").slice(1);if(!visF.some(([x])=>x===cur))show("inicio");
   if(rerender&&D.blogs&&Object.keys(D.blogs).length)renderAll()}
-document.getElementById("areas").addEventListener("click",e=>{const b=e.target.closest("[data-area]");if(b)aplicarArea(b.dataset.area)});
+document.getElementById("areas").addEventListener("click",async e=>{const b=e.target.closest("[data-area]");if(!b)return;$("sub").textContent="Carregando "+(AREAS[b.dataset.area]?.nome||"")+"...";await carregaArea(b.dataset.area);aplicarArea(b.dataset.area)});
 function renderBlogs(){
   const maxQ=Math.max(1,...Object.keys(BLOGS).map(k=>queue(k).length));
   $("blogs").innerHTML=Object.entries(BLOGS).map(([k,b])=>{const q=queue(k).length,h=hist(k).length,p=prods(k).length,ws=D.blogs[k]?.wp_setup;

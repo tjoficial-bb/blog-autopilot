@@ -7,6 +7,8 @@ Custo aproximado: ideias/volume ~US$ 0,075-0,09 por consulta; dificuldade ~US$ 0
 from __future__ import annotations
 
 import math
+import threading
+import time
 from typing import Any
 
 import requests
@@ -22,16 +24,48 @@ def enabled() -> bool:
     return bool(env("DATAFORSEO_LOGIN", False) and env("DATAFORSEO_PASSWORD", False))
 
 
+# O Google Ads (keywords_data) aceita so 12 consultas por minuto na conta: seguramos em 10 para todas as threads juntas.
+_LIMITE = {"keywords_data/google_ads": 10}
+_janela: dict[str, list[float]] = {}
+_trava = threading.Lock()
+
+
+def _espera_vez(path: str) -> None:
+    for prefixo, por_min in _LIMITE.items():
+        if not path.startswith(prefixo):
+            continue
+        while True:
+            with _trava:
+                agora = time.time()
+                usados = [t for t in _janela.get(prefixo, []) if agora - t < 60]
+                if len(usados) < por_min:
+                    usados.append(agora)
+                    _janela[prefixo] = usados
+                    return
+                falta = 60 - (agora - usados[0]) + 0.5
+                _janela[prefixo] = usados
+            time.sleep(max(1.0, falta))
+
+
 def _post(path: str, payload: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    r = requests.post(f"{API}/{path}", json=payload, timeout=120,
-                      auth=(env("DATAFORSEO_LOGIN"), env("DATAFORSEO_PASSWORD")))
-    if not r.ok:
-        raise RuntimeError(f"DataForSEO {path}: HTTP {r.status_code} {r.text[:400]}")
-    data = r.json()
-    task = (data.get("tasks") or [{}])[0]
-    if task.get("status_code") not in (20000, None):
-        raise RuntimeError(f"DataForSEO: {task.get('status_code')} {task.get('status_message')}")
-    return task.get("result") or []
+    for tentativa in range(6):
+        _espera_vez(path)
+        r = requests.post(f"{API}/{path}", json=payload, timeout=120,
+                          auth=(env("DATAFORSEO_LOGIN"), env("DATAFORSEO_PASSWORD")))
+        if r.status_code == 429 and tentativa < 5:
+            time.sleep(20 * (tentativa + 1))
+            continue
+        if not r.ok:
+            raise RuntimeError(f"DataForSEO {path}: HTTP {r.status_code} {r.text[:400]}")
+        data = r.json()
+        task = (data.get("tasks") or [{}])[0]
+        if task.get("status_code") == 40202 and tentativa < 5:  # limite por minuto: espera e tenta de novo
+            time.sleep(20 * (tentativa + 1))
+            continue
+        if task.get("status_code") not in (20000, None):
+            raise RuntimeError(f"DataForSEO: {task.get('status_code')} {task.get('status_message')}")
+        return task.get("result") or []
+    return []
 
 
 def keyword_ideas(seeds: list[str], country: str, lang: str, limit: int = 300) -> list[dict[str, Any]]:
