@@ -1,12 +1,12 @@
 {
-  "atualizado": "2026-12-04T18:27:14",
-  "posts": 66,
+  "atualizado": "2026-12-05T19:03:49",
+  "posts": 72,
   "resumo": {
-    "links": 448,
+    "links": 497,
     "afiliados": 78,
-    "quebrados": 28,
+    "quebrados": 15,
     "afiliados_quebrados": 3,
-    "consertados": 24,
+    "consertados": 11,
     "precisam_de_voce": 4
   },
   "links": [
@@ -58,171 +58,130 @@
       "corrigido": false
     },
     {
-      "url": "https://brasmed.de/?p=95",
+      "url": "https://brasmed.de/?p=105",
       "tipo": "interno",
-      "texto": "Kürbiskerne und Prostata: Was die Studien wirklich zeigen",
+      "texto": "Blutzucker senken natürlich",
       "status": 200,
-      "final": "https://brasmed.de/kuerbiskerne-prostata/",
+      "final": "https://brasmed.de/blutzucker-senken-natuerlich/",
       "problema": "redireciona",
       "posts": [
         {
-          "id": 765,
-          "titulo": "TUR-P: Ablauf, Risiken und Erholung verständlich erklärt",
-          "url": "https://brasmed.de/tur-p-ablauf-risiken-erholung/"
+          "id": 938,
+          "titulo": "HbA1c senken: Was wirklich hilft und was Betasulin verspricht",
+          "url": "https://brasmed.de/hba1c-senken/"
         },
         {
-          "id": 350,
-          "titulo": "Prostatahyperplasie: Symptome, Ursachen und Behandlung verständlich erklärt",
-          "url": "https://brasmed.de/prostatahyperplasie-symptome-behandlung/"
+          "id": 933,
+          "titulo": "Blutzucker nach dem Essen: Normalwerte, Grenzwerte und Tipps",
+          "url": "https://brasmed.de/blutzucker-nach-dem-essen-normalwerte/"
         }
       ],
       "no_catalogo": false,
-      "conserto": "trocado por https://brasmed.de/kuerbiskerne-prostata/",
+      "conserto": "trocado por https://brasmed.de/blutzucker-senken-natuerlich/",
       "corrigido": true
     },
     {
-      "url": "https://brasmed.de/prostatahyperplasie-symptome-ursachen-behandlung/",
+      "url": "https://brasmed.de/?p=206",
       "tipo": "interno",
-      "texto": "Prostatahyperplasie",
-      "status": 200,
-      "final": "https://brasmed.de/prostatahyperplasie-symptome-behandlung/",
-      "problema": "redireciona",
-      "posts": [
-        {
-          "id": 765,
-          "titulo": "TUR-P: Ablauf, Risiken und Erholung verständlich erklärt",
-          "url": "https://brasmed.de/tur-p-ablauf-risiken-erholung/"
-        }
-      ],
-      "no_catalogo": false,
-      "conserto": "trocado por https://brasmed.de/prostatahyperplasie-symptome-behandlung/",
-      "corrigido": true
-    },
-    {
-      "url": "https://www.prostata-lexikon.de/behandlung/turp-operation/",
-      "tipo": "externo",
-      "texto": "TURP-Operation &#8211; Prostata-Lexikon",
-      "status": null,
-      "final": "https://www.prostata-lexikon.de/behandlung/turp-operation/",
-      "problema": "site fora do ar",
-      "posts": [
-        {
-          "id": 765,
-          "titulo": "TUR-P: Ablauf, Risiken und Erholung verständlich erklärt",
-          "url": "https://brasmed.de/tur-p-ablauf-risiken-erholung/"
-        },
-        {
-          "id": 360,
-          "titulo": "TUR-P: Ablauf, Risiken und Erholung bei der Prostataoperation",
-          "url": "https://brasmed.de/tur-p-prostata-op-ablauf-risiken-erholung/"
-        }
-      ],
-      "no_catalogo": false,
-      "conserto": "link tirado (a página não existe mais; o texto ficou)",
-      "corrigido": true
-    },
-    {
-      "url": "https://www2.medizin.uni-greifswald.de/urologie/erkrankungentherapien/transurethrale-resektionsverfahrenlasertherapie/tur-p/",
-      "tipo": "externo",
-      "texto": "Uni Greifswald: TUR-P",
-      "status": null,
-      "final": "https://www2.medizin.uni-greifswald.de/urologie/erkrankungentherapien/transurethrale-resektionsverfahrenlasertherapie/tur-p/",
-      "problema": "site fora do ar",
-      "posts": [
-        {
-          "id": 676,
-          "titulo": "TUR-P: Ablauf, Risiken und Erholung bei der Prostata-OP",
-          "url": "https://brasmed.de/tur-p-prostata-operation-ablauf-risiken/"
-        }
-      ],
-      "no_catalogo": false,
-      "conserto": "fonte trocada por https://www2.unimedizin-greifswald.de/urologie/erkrankungentherapien/transurethrale-resektionsverfahrenlasertherapie/tur-p/",
-      "corrigido": true
-    },
-    {
-      "url": "https://www.prostata-lexikon.de/behandlung/tur-prostata-op-ablauf/",
-      "tipo": "externo",
-      "texto": "Prostata-Lexikon: TUR-P Ablauf",
-      "status": null,
-      "final": "https://www.prostata-lexikon.de/behandlung/tur-prostata-op-ablauf/",
-      "problema": "site fora do ar",
-      "posts": [
-        {
-          "id": 676,
-          "titulo": "TUR-P: Ablauf, Risiken und Erholung bei der Prostata-OP",
-          "url": "https://brasmed.de/tur-p-prostata-operation-ablauf-risiken/"
-        }
-      ],
-      "no_catalogo": false,
-      "conserto": "fonte trocada por https://urowissen.de/therapie/turp/",
-      "corrigido": true
-    },
-    {
-      "url": "https://fet-ev.eu/viszerales-fettgewebe-bauchfett/",
-      "tipo": "externo",
-      "texto": "Viszerales Fettgewebe und Bauchfett &#8211; FET e.V.",
-      "status": null,
-      "final": "https://fet-ev.eu/viszerales-fettgewebe-bauchfett/",
-      "problema": "site fora do ar",
-      "posts": [
-        {
-          "id": 440,
-          "titulo": "Bauchfett verlieren: Was wirklich hilft und was nicht",
-          "url": "https://brasmed.de/bauchfett-verlieren/"
-        }
-      ],
-      "no_catalogo": false,
-      "conserto": "link tirado (a página não existe mais; o texto ficou)",
-      "corrigido": true
-    },
-    {
-      "url": "https://www.ad-hoc-news.de/wissenschaft/grosser-bauch-trotz-normalgewicht-herz-kreislauf-risiko-steigt-um-bis-zu-50-prozent/70453390",
-      "tipo": "externo",
-      "texto": "Großer Bauch trotz Normalgewicht: Herz-Kreislauf-Risiko &#8211; ad-hoc-news",
-      "status": null,
-      "final": "https://www.ad-hoc-news.de/wissenschaft/grosser-bauch-trotz-normalgewicht-herz-kreislauf-risiko-steigt-um-bis-zu-50-prozent/70453390",
-      "problema": "site fora do ar",
-      "posts": [
-        {
-          "id": 440,
-          "titulo": "Bauchfett verlieren: Was wirklich hilft und was nicht",
-          "url": "https://brasmed.de/bauchfett-verlieren/"
-        }
-      ],
-      "no_catalogo": false,
-      "conserto": "fonte trocada por https://herzstiftung.de/service-und-aktuelles/herzmedizin/herzrisiko-bauchumfang-bmi",
-      "corrigido": true
-    },
-    {
-      "url": "https://www.ad-hoc-news.de/wissenschaft/viszerales-bauchfett-studie-mit-844-000-menschen-stellt-bmi-grenzen-infrage/70541876",
-      "tipo": "externo",
-      "texto": "Viszerales Bauchfett: Studie mit 844.000 Menschen stellt BMI-Grenzen infrage &#8",
-      "status": null,
-      "final": "https://www.ad-hoc-news.de/wissenschaft/viszerales-bauchfett-studie-mit-844-000-menschen-stellt-bmi-grenzen-infrage/70541876",
-      "problema": "site fora do ar",
-      "posts": [
-        {
-          "id": 440,
-          "titulo": "Bauchfett verlieren: Was wirklich hilft und was nicht",
-          "url": "https://brasmed.de/bauchfett-verlieren/"
-        }
-      ],
-      "no_catalogo": false,
-      "conserto": "link tirado (a página não existe mais; o texto ficou)",
-      "corrigido": true
-    },
-    {
-      "url": "https://www.abnehmen.de/wissen/abnehmen-in-den-wechseljahren.html",
-      "tipo": "externo",
-      "texto": "abnehmen.de: Abnehmen in den Wechseljahren",
+      "texto": "Weitere Alltagstipps zum Blutzucker",
       "status": 404,
-      "final": "https://www.abnehmen.de/wissen/abnehmen-in-den-wechseljahren.html",
+      "final": "https://brasmed.de/?p=206",
       "problema": "erro 404",
       "posts": [
         {
-          "id": 423,
-          "titulo": "Abnehmen in den Wechseljahren: Warum es schwerer wird und was wirklich hilft",
-          "url": "https://brasmed.de/abnehmen-in-den-wechseljahren/"
+          "id": 938,
+          "titulo": "HbA1c senken: Was wirklich hilft und was Betasulin verspricht",
+          "url": "https://brasmed.de/hba1c-senken/"
+        }
+      ],
+      "no_catalogo": false,
+      "conserto": "link tirado (o texto ficou)",
+      "corrigido": true
+    },
+    {
+      "url": "https://brasmed.de/?p=581",
+      "tipo": "interno",
+      "texto": "Ratgeber zu Symptomen und Ursachen",
+      "status": 200,
+      "final": "https://brasmed.de/kniearthrose-symptome-behandlung/",
+      "problema": "redireciona",
+      "posts": [
+        {
+          "id": 928,
+          "titulo": "Knorpelaufbau Gelenke: Ursachen, Nährstoffe und Bewegung",
+          "url": "https://brasmed.de/knorpelaufbau-gelenke/"
+        }
+      ],
+      "no_catalogo": false,
+      "conserto": "trocado por https://brasmed.de/kniearthrose-symptome-behandlung/",
+      "corrigido": true
+    },
+    {
+      "url": "https://brasmed.de/?p=218",
+      "tipo": "interno",
+      "texto": "Rauschen auf einem Ohr",
+      "status": 200,
+      "final": "https://brasmed.de/rauschen-auf-einem-ohr/",
+      "problema": "redireciona",
+      "posts": [
+        {
+          "id": 120,
+          "titulo": "Rauschen im Ohr: Ursachen, wann zum Arzt und was hilft",
+          "url": "https://brasmed.de/rauschen-im-ohr-ursachen-arzt-tinnitus-training/"
+        }
+      ],
+      "no_catalogo": false,
+      "conserto": "trocado por https://brasmed.de/rauschen-auf-einem-ohr/",
+      "corrigido": true
+    },
+    {
+      "url": "https://www.kurklinikverzeichnis.de/aktuelles/bluthochdruck-gesunder-lebensstil-reicht-nicht-immer-aus",
+      "tipo": "externo",
+      "texto": "Kurklinikverzeichnis: Gesunder Lebensstil reicht nicht immer aus",
+      "status": 404,
+      "final": "https://www.kurklinikverzeichnis.de/aktuelles/bluthochdruck-gesunder-lebensstil-reicht-nicht-immer-aus",
+      "problema": "erro 404",
+      "posts": [
+        {
+          "id": 948,
+          "titulo": "Bluthochdruck natürlich senken: Lebensmittel, Lebensstil und Hausmittel im Überblick",
+          "url": "https://brasmed.de/bluthochdruck-natuerlich-senken/"
+        }
+      ],
+      "no_catalogo": false,
+      "conserto": "fonte trocada por https://www.gesundheitsinformation.de/den-blutdruck-durch-einen-veraenderten-lebensstil-senken.html",
+      "corrigido": true
+    },
+    {
+      "url": "https://www.urologenportal.de/fileadmin/MDB/redakteure/schmidt/Weiberg/Juli_2024.pdf",
+      "tipo": "externo",
+      "texto": "UroEvidence-Auswertung",
+      "status": 404,
+      "final": "https://dgu.de/fileadmin/MDB/redakteure/schmidt/Weiberg/Juli_2024.pdf",
+      "problema": "erro 404",
+      "posts": [
+        {
+          "id": 953,
+          "titulo": "Reizblase Frau: Was hilft? Symptome, Ursachen und Behandlung",
+          "url": "https://brasmed.de/reizblase-frau-was-hilft/"
+        }
+      ],
+      "no_catalogo": false,
+      "conserto": "fonte trocada por https://www.cochranelibrary.com/cdsr/doi/10.1002/14651858.CD013571.pub2/full",
+      "corrigido": true
+    },
+    {
+      "url": "https://www.ad-hoc-news.de/wissenschaft/kollagen-bei-kniearthrose-meta-analyse-zeigt-weniger-schmerz-aber-keinen-knorpelaufbau/70449949",
+      "tipo": "externo",
+      "texto": "Metaanalyse Kollagen bei Kniearthrose (Wissenschaftsportal, Zweitquelle)",
+      "status": null,
+      "final": "https://www.ad-hoc-news.de/wissenschaft/kollagen-bei-kniearthrose-meta-analyse-zeigt-weniger-schmerz-aber-keinen-knorpelaufbau/70449949",
+      "problema": "site fora do ar",
+      "posts": [
+        {
+          "id": 928,
+          "titulo": "Knorpelaufbau Gelenke: Ursachen, Nährstoffe und Bewegung",
+          "url": "https://brasmed.de/knorpelaufbau-gelenke/"
         }
       ],
       "no_catalogo": false,
@@ -230,57 +189,21 @@
       "corrigido": true
     },
     {
-      "url": "https://www.wheyprotein.de/stoffwechsel-anregen/",
+      "url": "https://www.ad-hoc-news.de/wissenschaft/kollagen-fuer-gelenke-studien-belegen-keinen-wiederaufbau-von-knorpel/70385155",
       "tipo": "externo",
-      "texto": "wheyprotein.de",
+      "texto": "Kollagen für Gelenke: Studien belegen keinen Wiederaufbau von Knorpel (Zweitquel",
       "status": null,
-      "final": "https://www.wheyprotein.de/stoffwechsel-anregen/",
+      "final": "https://www.ad-hoc-news.de/wissenschaft/kollagen-fuer-gelenke-studien-belegen-keinen-wiederaufbau-von-knorpel/70385155",
       "problema": "site fora do ar",
       "posts": [
         {
-          "id": 413,
-          "titulo": "Stoffwechsel anregen: Was wirklich hilft und was nur gut klingt",
-          "url": "https://brasmed.de/stoffwechsel-anregen-natuerlich/"
-        }
-      ],
-      "no_catalogo": false,
-      "conserto": "fonte trocada por https://www.mhplus-krankenkasse.de/privatkunden/wissen/stoffwechsel-anregen",
-      "corrigido": true
-    },
-    {
-      "url": "https://fet-ev.eu/hohe-triglyzeride-ernaehrungstherapie/",
-      "tipo": "externo",
-      "texto": "FET e.V.: Hohe Triglyzeride und Ernährungstherapie",
-      "status": null,
-      "final": "https://fet-ev.eu/hohe-triglyzeride-ernaehrungstherapie/",
-      "problema": "site fora do ar",
-      "posts": [
-        {
-          "id": 511,
-          "titulo": "Triglyceride senken: Was wirklich hilft und was nur gut klingt",
-          "url": "https://brasmed.de/triglyceride-senken-was-wirklich-hilft/"
+          "id": 928,
+          "titulo": "Knorpelaufbau Gelenke: Ursachen, Nährstoffe und Bewegung",
+          "url": "https://brasmed.de/knorpelaufbau-gelenke/"
         }
       ],
       "no_catalogo": false,
       "conserto": "link tirado (a página não existe mais; o texto ficou)",
-      "corrigido": true
-    },
-    {
-      "url": "https://www.ad-hoc-news.de/wissenschaft/cortisol-senken-metaanalyse-mit-45-studien-belegt-wirkung-von-meditation/70310701",
-      "tipo": "externo",
-      "texto": "ad-hoc-news: Cortisol senken – Metaanalyse mit 45 Studien belegt Wirkung von Med",
-      "status": null,
-      "final": "https://www.ad-hoc-news.de/wissenschaft/cortisol-senken-metaanalyse-mit-45-studien-belegt-wirkung-von-meditation/70310701",
-      "problema": "site fora do ar",
-      "posts": [
-        {
-          "id": 526,
-          "titulo": "Cortisol abbauen: Was wirklich hilft (und was nur gut klingt)",
-          "url": "https://brasmed.de/cortisol-abbau-was-wirklich-hilft/"
-        }
-      ],
-      "no_catalogo": false,
-      "conserto": "fonte trocada por https://pubmed.ncbi.nlm.nih.gov/28863392/?dopt=Abstract",
       "corrigido": true
     },
     {
@@ -301,165 +224,16 @@
       "corrigido": false
     },
     {
-      "url": "https://www.medical-tribune.de/medizin-und-forschung/artigo/knacksende-knie-warnen-vor-spaeterer-arthrose",
-      "tipo": "externo",
-      "texto": "Medical Tribune: Knackende Knie warnen vor späterer Arthrose",
-      "status": 404,
-      "final": "https://www.medical-tribune.de/medizin-und-forschung/artigo/knacksende-knie-warnen-vor-spaeterer-arthrose",
-      "problema": "erro 404",
-      "posts": [
-        {
-          "id": 576,
-          "titulo": "Knackende Knie: Harmlos oder Warnsignal?",
-          "url": "https://brasmed.de/knackende-knie-harmlos-oder-warnsignal/"
-        }
-      ],
-      "no_catalogo": false,
-      "conserto": "fonte trocada por https://www.medical-tribune.de/medizin-und-forschung/artikel/knacksende-knie-warnen-vor-spaeterer-arthrose",
-      "corrigido": true
-    },
-    {
-      "url": "https://www.bewegenohneschmerzen.de/knackende-knie-arthrose/",
-      "tipo": "externo",
-      "texto": "Bewegen ohne Schmerzen: Knackende Knie und Arthrose",
-      "status": null,
-      "final": "https://www.bewegenohneschmerzen.de/knackende-knie-arthrose/",
-      "problema": "site fora do ar",
-      "posts": [
-        {
-          "id": 576,
-          "titulo": "Knackende Knie: Harmlos oder Warnsignal?",
-          "url": "https://brasmed.de/knackende-knie-harmlos-oder-warnsignal/"
-        }
-      ],
-      "no_catalogo": false,
-      "conserto": "fonte trocada por https://orthinform.de/patienteninformationen/wenn-das-knie-knirscht",
-      "corrigido": true
-    },
-    {
-      "url": "https://www.hear-it.org/de/vorkommen-von-tinnitus",
-      "tipo": "externo",
-      "texto": "hear-it.org: Vorkommen von Tinnitus",
-      "status": null,
-      "final": "https://www.hear-it.org/de/vorkommen-von-tinnitus",
-      "problema": "site fora do ar",
-      "posts": [
-        {
-          "id": 218,
-          "titulo": "Rauschen auf einem Ohr: Ursachen, Warnzeichen und was Sie jetzt tun können",
-          "url": "https://brasmed.de/rauschen-auf-einem-ohr/"
-        },
-        {
-          "id": 59,
-          "titulo": "Tinnitus Therapie und Behandlung bei Tinnitus: Was wirklich hilft",
-          "url": "https://brasmed.de/tinnitus-therapie-und-behandlung-bei-tinnitus/"
-        }
-      ],
-      "no_catalogo": false,
-      "conserto": "link tirado (a página não existe mais; o texto ficou)",
-      "corrigido": true
-    },
-    {
-      "url": "https://www.urologenportal.de/fileadmin/MDB/PDF/prostahyper.pdf",
-      "tipo": "externo",
-      "texto": "Patienteninformation Prostatahyperplasie – DGU und BDU",
-      "status": 404,
-      "final": "https://dgu.de/fileadmin/MDB/PDF/prostahyper.pdf",
-      "problema": "erro 404",
-      "posts": [
-        {
-          "id": 355,
-          "titulo": "Prostatavergrößerung: Symptome, Ursachen und Behandlung verständlich erklärt",
-          "url": "https://brasmed.de/prostatavergroesserung-symptome-ursachen-behandlung/"
-        }
-      ],
-      "no_catalogo": false,
-      "conserto": "link tirado (a página não existe mais; o texto ficou)",
-      "corrigido": true
-    },
-    {
-      "url": "https://urowissen.de/news/s3-leitlinie-bps-2026-update/",
-      "tipo": "externo",
-      "texto": "S3-Leitlinie BPS 2026 Update – UroWissen",
-      "status": 404,
-      "final": "https://urowissen.de/news/s3-leitlinie-bps-2026-update/",
-      "problema": "erro 404",
-      "posts": [
-        {
-          "id": 350,
-          "titulo": "Prostatahyperplasie: Symptome, Ursachen und Behandlung verständlich erklärt",
-          "url": "https://brasmed.de/prostatahyperplasie-symptome-behandlung/"
-        }
-      ],
-      "no_catalogo": false,
-      "conserto": "link tirado (a página não existe mais; o texto ficou)",
-      "corrigido": true
-    },
-    {
-      "url": "https://www.dgu.de/fileadmin/MDB/PDF/BPS.pdf",
-      "tipo": "externo",
-      "texto": "Benignes Prostatasyndrom – Informationen der Deutschen Gesellschaft für Urologie",
-      "status": 404,
-      "final": "https://dgu.de/fileadmin/MDB/PDF/BPS.pdf",
-      "problema": "erro 404",
-      "posts": [
-        {
-          "id": 365,
-          "titulo": "Vergrößerte Prostata: Symptome, Ursachen und was wirklich hilft",
-          "url": "https://brasmed.de/vergroesserte-prostata/"
-        }
-      ],
-      "no_catalogo": false,
-      "conserto": "link tirado (a página não existe mais; o texto ficou)",
-      "corrigido": true
-    },
-    {
-      "url": "https://www.prostata-lexikon.de/behandlung/tur-prostata-op",
-      "tipo": "externo",
-      "texto": "TUR-Prostata-OP, Prostata-Lexikon",
-      "status": null,
-      "final": "https://www.prostata-lexikon.de/behandlung/tur-prostata-op",
-      "problema": "site fora do ar",
-      "posts": [
-        {
-          "id": 360,
-          "titulo": "TUR-P: Ablauf, Risiken und Erholung bei der Prostataoperation",
-          "url": "https://brasmed.de/tur-p-prostata-op-ablauf-risiken-erholung/"
-        }
-      ],
-      "no_catalogo": false,
-      "conserto": "link tirado (a página não existe mais; o texto ficou)",
-      "corrigido": true
-    },
-    {
-      "url": "https://www.prostata-lexikon.de/erkrankungen/warum-vergroessert-sich-die-prostata/",
-      "tipo": "externo",
-      "texto": "prostata-lexikon.de",
-      "status": null,
-      "final": "https://www.prostata-lexikon.de/erkrankungen/warum-vergroessert-sich-die-prostata/",
-      "problema": "site fora do ar",
-      "posts": [
-        {
-          "id": 370,
-          "titulo": "Prostata verkleinern: Was bei gutartiger Prostatavergrößerung wirklich hilft",
-          "url": "https://brasmed.de/prostata-verkleinern-gutartige-vergroesserung-was-hilft/"
-        }
-      ],
-      "no_catalogo": false,
-      "conserto": "link tirado (a página não existe mais; o texto ficou)",
-      "corrigido": true
-    },
-    {
       "url": "https://gesundheitwissen.de/kuerbiskerne-prostata/",
       "tipo": "externo",
-      "texto": "gesundheitwissen.de",
+      "texto": "Kürbiskerne und Prostata – gesundheitwissen.de",
       "status": null,
       "final": "https://gesundheitwissen.de/kuerbiskerne-prostata/",
       "problema": "site fora do ar",
       "posts": [
         {
           "id": 95,
-          "titulo": "Kürbiskerne und Prostata: Was die Studien wirklich zeigen (und was nicht)",
+          "titulo": "Kürbiskerne Prostata: Was die Studien wirklich zeigen (und was nicht)",
           "url": "https://brasmed.de/kuerbiskerne-prostata/"
         }
       ],
@@ -468,57 +242,39 @@
       "corrigido": true
     },
     {
-      "url": "https://www.prostata-lexikon.de/vorbeugung/kuerbiskerne-bei-prostata/",
+      "url": "https://www.prostata-lexikon.de/vorbeugung/wieviel-kuerbiskerne-pro-tag-bei-prostata/",
       "tipo": "externo",
-      "texto": "Prostata-Lexikon",
+      "texto": "Wie viel Kürbiskerne pro Tag bei Prostata? – Prostata-Lexikon",
       "status": null,
-      "final": "https://www.prostata-lexikon.de/vorbeugung/kuerbiskerne-bei-prostata/",
+      "final": "https://www.prostata-lexikon.de/vorbeugung/wieviel-kuerbiskerne-pro-tag-bei-prostata/",
       "problema": "site fora do ar",
       "posts": [
         {
           "id": 95,
-          "titulo": "Kürbiskerne und Prostata: Was die Studien wirklich zeigen (und was nicht)",
+          "titulo": "Kürbiskerne Prostata: Was die Studien wirklich zeigen (und was nicht)",
           "url": "https://brasmed.de/kuerbiskerne-prostata/"
         }
       ],
       "no_catalogo": false,
-      "conserto": "link tirado (a página não existe mais; o texto ficou)",
+      "conserto": "fonte trocada por https://www.ema.europa.eu/en/documents/herbal-monograph/final-community-herbal-monograph-cucurbita-pepo-l-semen_en.pdf",
       "corrigido": true
     },
     {
-      "url": "https://dortmund-hno.de/hoersturz/",
+      "url": "https://www.ad-hoc-news.de/wissenschaft/rueckenschmerzen-leitlinien-review-raet-zu-bewegung-statt-routine-scans/70411156",
       "tipo": "externo",
-      "texto": "HNO-Praxisportal",
-      "status": 404,
-      "final": "https://dortmund-hno.de/hoersturz/",
-      "problema": "erro 404",
-      "posts": [
-        {
-          "id": 120,
-          "titulo": "Rauschen im Ohr: Ursachen, wann zum Arzt und wie Tinnitus-Training im Alltag hilft",
-          "url": "https://brasmed.de/rauschen-im-ohr-ursachen-arzt-tinnitus-training/"
-        }
-      ],
-      "no_catalogo": false,
-      "conserto": "link tirado (a página não existe mais; o texto ficou)",
-      "corrigido": true
-    },
-    {
-      "url": "https://mediatum.ub.tum.de/download/625752/625752.pdf",
-      "tipo": "externo",
-      "texto": "Arbeit TU München (Hyperakusis bei Tinnitus)",
+      "texto": "Leitlinien-Review: Bewegung statt Routine-Scans (ad-hoc-news)",
       "status": null,
-      "final": "https://mediatum.ub.tum.de/download/625752/625752.pdf",
+      "final": "https://www.ad-hoc-news.de/wissenschaft/rueckenschmerzen-leitlinien-review-raet-zu-bewegung-statt-routine-scans/70411156",
       "problema": "site fora do ar",
       "posts": [
         {
-          "id": 233,
-          "titulo": "Hyperakusis: Symptome, Ursachen und was im Alltag wirklich hilft",
-          "url": "https://brasmed.de/hyperakusis-symptome-ursachen-umgang/"
+          "id": 336,
+          "titulo": "Übungen gegen Schmerzen im unteren Rücken: Was wirklich hilft",
+          "url": "https://brasmed.de/uebungen-unterer-ruecken-schmerzen/"
         }
       ],
       "no_catalogo": false,
-      "conserto": "link tirado (a página não existe mais; o texto ficou)",
+      "conserto": "fonte trocada por https://www.thelancet.com/journals/lanrhe/article/PIIS2665-9913(26",
       "corrigido": true
     },
     {
@@ -635,6 +391,23 @@
       "corrigido": false
     },
     {
+      "url": "https://www.helios-gesundheit.de/magazin/news/02/blutzuckerwerte/",
+      "tipo": "externo",
+      "texto": "Helios Gesundheit: Blutzuckerwerte",
+      "status": 403,
+      "final": "https://www.helios-gesundheit.de/magazin/news/02/blutzuckerwerte/",
+      "problema": "bloqueia robos",
+      "posts": [
+        {
+          "id": 933,
+          "titulo": "Blutzucker nach dem Essen: Normalwerte, Grenzwerte und Tipps",
+          "url": "https://brasmed.de/blutzucker-nach-dem-essen-normalwerte/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
       "url": "https://www.researchgate.net/publication/393346832_S3-Leitlinie_Pravention_und_Therapie_der_Gonarthrose",
       "tipo": "externo",
       "texto": "S3-Leitlinie Prävention und Therapie der Gonarthrose",
@@ -703,23 +476,6 @@
       "corrigido": false
     },
     {
-      "url": "https://de.wikipedia.org/wiki/Dawn-Ph%C3%A4nomen",
-      "tipo": "externo",
-      "texto": "Wikipedia zum Dawn-Phänomen",
-      "status": 429,
-      "final": "https://de.wikipedia.org/wiki/Dawn-Ph%C3%A4nomen",
-      "problema": "bloqueia robos",
-      "posts": [
-        {
-          "id": 490,
-          "titulo": "Morgenzucker senken: Ursachen erkennen und wirksame Schritte gehen",
-          "url": "https://brasmed.de/morgenzucker-senken/"
-        }
-      ],
-      "no_catalogo": false,
-      "corrigido": false
-    },
-    {
       "url": "https://diabetes.mediq.de/diabetes-ratgeber/zuckerwerte-und-deren-folgen",
       "tipo": "externo",
       "texto": "Diabetes-Ratgeber: Zuckerwerte und deren Folgen, mediq",
@@ -737,6 +493,23 @@
       "corrigido": false
     },
     {
+      "url": "https://herzstiftung.de/service-und-aktuelles/herzmedizin/herzrisiko-bauchumfang-bmi",
+      "tipo": "externo",
+      "texto": "Großer Bauch trotz Normalgewicht: Herz-Kreislauf-Risiko &#8211; ad-hoc-news",
+      "status": 403,
+      "final": "https://herzstiftung.de/service-und-aktuelles/herzmedizin/herzrisiko-bauchumfang-bmi",
+      "problema": "bloqueia robos",
+      "posts": [
+        {
+          "id": 440,
+          "titulo": "Bauchfett verlieren: Was wirklich hilft und was nicht",
+          "url": "https://brasmed.de/bauchfett-verlieren/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
       "url": "https://www.rewe.de/ernaehrung/abnehmen-ohne-sport/",
       "tipo": "externo",
       "texto": "Ratgeber von REWE",
@@ -748,23 +521,6 @@
           "id": 435,
           "titulo": "Abnehmen ohne Sport: Geht das wirklich und wie?",
           "url": "https://brasmed.de/abnehmen-ohne-sport/"
-        }
-      ],
-      "no_catalogo": false,
-      "corrigido": false
-    },
-    {
-      "url": "https://de.wikipedia.org/wiki/HbA1c",
-      "tipo": "externo",
-      "texto": "Laut Wikipedia entspricht der HbA1c-Wert genau diesem Langzeit-Blutzucker",
-      "status": 429,
-      "final": "https://de.wikipedia.org/wiki/HbA1c",
-      "problema": "bloqueia robos",
-      "posts": [
-        {
-          "id": 495,
-          "titulo": "Langzeitzuckerwert: Normalwerte, HbA1c und was du jetzt tun kannst",
-          "url": "https://brasmed.de/langzeitzuckerwert-normalwerte-hba1c/"
         }
       ],
       "no_catalogo": false,
@@ -856,23 +612,6 @@
       "corrigido": false
     },
     {
-      "url": "https://www.praxis-willi-treiber.de/immunsystem-staerken-massnahmen-und-praevention/",
-      "tipo": "externo",
-      "texto": "Praxis Willi Treiber",
-      "status": 403,
-      "final": "https://www.praxis-willi-treiber.de/immunsystem-staerken-massnahmen-und-praevention/",
-      "problema": "bloqueia robos",
-      "posts": [
-        {
-          "id": 687,
-          "titulo": "Immunsystem stärken Testsieger: Was Tests wirklich zeigen",
-          "url": "https://brasmed.de/immunsystem-staerken-testsieger/"
-        }
-      ],
-      "no_catalogo": false,
-      "corrigido": false
-    },
-    {
       "url": "https://www.helios-gesundheit.de/magazin/news/02/knieschmerzen/",
       "tipo": "externo",
       "texto": "Knieschmerzen: Ursachen, Symptome und Behandlung – Helios Gesundheit",
@@ -907,64 +646,18 @@
       "corrigido": false
     },
     {
-      "url": "https://www.researchgate.net/publication/376131002_Lass_mich_nicht_allein_Trennungsangststorung_im_Erwachsenenalter_nach_ICD-11",
-      "tipo": "externo",
-      "texto": "Trennungsangststörung im Erwachsenenalter nach ICD-11 – ResearchGate",
-      "status": 403,
-      "final": "https://www.researchgate.net/publication/376131002_Lass_mich_nicht_allein_Trennungsangststorung_im_Erwachsenenalter_nach_ICD-11",
-      "problema": "bloqueia robos",
-      "posts": [
-        {
-          "id": 314,
-          "titulo": "Verlustangst im Erwachsenenalter: Ursachen, Symptome und Wege heraus",
-          "url": "https://brasmed.de/verlustaengste-ursachen-symptome-hilfe/"
-        }
-      ],
-      "no_catalogo": false,
-      "corrigido": false
-    },
-    {
-      "url": "https://mediatum.ub.tum.de/doc/1099268/1099268.pdf",
-      "tipo": "externo",
-      "texto": "Dissertation TU München (Prävalenz Geräuschüberempfindlichkeit)",
-      "status": 429,
-      "final": "https://mediatum.ub.tum.de/doc/1099268/1099268.pdf",
-      "problema": "bloqueia robos",
-      "posts": [
-        {
-          "id": 233,
-          "titulo": "Hyperakusis: Symptome, Ursachen und was im Alltag wirklich hilft",
-          "url": "https://brasmed.de/hyperakusis-symptome-ursachen-umgang/"
-        }
-      ],
-      "no_catalogo": false,
-      "corrigido": false
-    },
-    {
-      "url": "https://de.wikipedia.org/wiki/Verlustangst",
-      "tipo": "externo",
-      "texto": "Verlustangst auf Wikipedia",
-      "status": 429,
-      "final": "https://de.wikipedia.org/wiki/Verlustangst",
-      "problema": "bloqueia robos",
-      "posts": [
-        {
-          "id": 245,
-          "titulo": "Verlustangst im Erwachsenenalter: Ursachen, Symptome und was wirklich hilft",
-          "url": "https://brasmed.de/verlustangst-ursachen-symptome-hilfe/"
-        }
-      ],
-      "no_catalogo": false,
-      "corrigido": false
-    },
-    {
       "url": "https://www.helios-gesundheit.de/magazin/news/03/tinnitus/",
       "tipo": "externo",
-      "texto": "Helios Magazin",
+      "texto": "Helios Gesundheit: Tinnitus",
       "status": 403,
       "final": "https://www.helios-gesundheit.de/magazin/news/03/tinnitus/",
       "problema": "bloqueia robos",
       "posts": [
+        {
+          "id": 120,
+          "titulo": "Rauschen im Ohr: Ursachen, wann zum Arzt und was hilft",
+          "url": "https://brasmed.de/rauschen-im-ohr-ursachen-arzt-tinnitus-training/"
+        },
         {
           "id": 65,
           "titulo": "Tinnitus: Ohrgeräusche, Symptome und Behandlung – was wirklich hilft",
@@ -980,17 +673,17 @@
       "corrigido": false
     },
     {
-      "url": "https://de.wikipedia.org/wiki/Trennungsangstst%C3%B6rung_bei_Erwachsenen",
+      "url": "https://www.researchgate.net/publication/376131002_Lass_mich_nicht_allein_Trennungsangststorung_im_Erwachsenenalter_nach_ICD-11",
       "tipo": "externo",
-      "texto": "Wikipedia: Trennungsangststörung bei Erwachsenen",
-      "status": 429,
-      "final": "https://de.wikipedia.org/wiki/Trennungsangstst%C3%B6rung_bei_Erwachsenen",
+      "texto": "Trennungsangststörung im Erwachsenenalter nach ICD-11 – ResearchGate",
+      "status": 403,
+      "final": "https://www.researchgate.net/publication/376131002_Lass_mich_nicht_allein_Trennungsangststorung_im_Erwachsenenalter_nach_ICD-11",
       "problema": "bloqueia robos",
       "posts": [
         {
-          "id": 36,
-          "titulo": "Verlustangst: Symptome erkennen und überwinden",
-          "url": "https://brasmed.de/verlustangst-symptome-erkennen-und-ueberwinden/"
+          "id": 314,
+          "titulo": "Verlustangst im Erwachsenenalter: Ursachen, Symptome und Wege heraus",
+          "url": "https://brasmed.de/verlustaengste-ursachen-symptome-hilfe/"
         }
       ],
       "no_catalogo": false,
@@ -1723,7 +1416,7 @@
       "posts": [
         {
           "id": 95,
-          "titulo": "Kürbiskerne und Prostata: Was die Studien wirklich zeigen (und was nicht)",
+          "titulo": "Kürbiskerne Prostata: Was die Studien wirklich zeigen (und was nicht)",
           "url": "https://brasmed.de/kuerbiskerne-prostata/"
         }
       ],
@@ -1740,7 +1433,7 @@
       "posts": [
         {
           "id": 120,
-          "titulo": "Rauschen im Ohr: Ursachen, wann zum Arzt und wie Tinnitus-Training im Alltag hilft",
+          "titulo": "Rauschen im Ohr: Ursachen, wann zum Arzt und was hilft",
           "url": "https://brasmed.de/rauschen-im-ohr-ursachen-arzt-tinnitus-training/"
         }
       ],
@@ -2083,87 +1776,23 @@
       "corrigido": false
     },
     {
-      "url": "https://brasmed.de/gutartige-prostatavergroesserung-urologie-behandlung/",
-      "tipo": "interno",
-      "texto": "gutartigen Prostatavergrößerung",
-      "status": 200,
-      "final": "https://brasmed.de/gutartige-prostatavergroesserung-urologie-behandlung/",
-      "problema": null,
-      "posts": [
-        {
-          "id": 765,
-          "titulo": "TUR-P: Ablauf, Risiken und Erholung verständlich erklärt",
-          "url": "https://brasmed.de/tur-p-ablauf-risiken-erholung/"
-        },
-        {
-          "id": 676,
-          "titulo": "TUR-P: Ablauf, Risiken und Erholung bei der Prostata-OP",
-          "url": "https://brasmed.de/tur-p-prostata-operation-ablauf-risiken/"
-        },
-        {
-          "id": 692,
-          "titulo": "Harnwegsinfekte: Symptome, Ursachen und was wirklich hilft",
-          "url": "https://brasmed.de/harnwegsinfekte-symptome-ursachen-hilfe/"
-        },
-        {
-          "id": 355,
-          "titulo": "Prostatavergrößerung: Symptome, Ursachen und Behandlung verständlich erklärt",
-          "url": "https://brasmed.de/prostatavergroesserung-symptome-ursachen-behandlung/"
-        },
-        {
-          "id": 350,
-          "titulo": "Prostatahyperplasie: Symptome, Ursachen und Behandlung verständlich erklärt",
-          "url": "https://brasmed.de/prostatahyperplasie-symptome-behandlung/"
-        },
-        {
-          "id": 365,
-          "titulo": "Vergrößerte Prostata: Symptome, Ursachen und was wirklich hilft",
-          "url": "https://brasmed.de/vergroesserte-prostata/"
-        },
-        {
-          "id": 360,
-          "titulo": "TUR-P: Ablauf, Risiken und Erholung bei der Prostataoperation",
-          "url": "https://brasmed.de/tur-p-prostata-op-ablauf-risiken-erholung/"
-        },
-        {
-          "id": 370,
-          "titulo": "Prostata verkleinern: Was bei gutartiger Prostatavergrößerung wirklich hilft",
-          "url": "https://brasmed.de/prostata-verkleinern-gutartige-vergroesserung-was-hilft/"
-        },
-        {
-          "id": 95,
-          "titulo": "Kürbiskerne und Prostata: Was die Studien wirklich zeigen (und was nicht)",
-          "url": "https://brasmed.de/kuerbiskerne-prostata/"
-        }
-      ],
-      "no_catalogo": false,
-      "corrigido": false
-    },
-    {
-      "url": "https://brasmed.de/knackende-knie-harmlos-oder-warnsignal/",
-      "tipo": "interno",
-      "texto": "knackenden Knien",
-      "status": 200,
-      "final": "https://brasmed.de/knackende-knie-harmlos-oder-warnsignal/",
-      "problema": null,
-      "posts": [
-        {
-          "id": 581,
-          "titulo": "Kniearthrose: Symptome, Ursachen und was wirklich hilft",
-          "url": "https://brasmed.de/kniearthrose-symptome-behandlung/"
-        }
-      ],
-      "no_catalogo": false,
-      "corrigido": false
-    },
-    {
       "url": "https://brasmed.de/pilates-fur-anfanger-ubungen-und-vorteile/",
       "tipo": "interno",
-      "texto": "Pilates für Anfänger",
+      "texto": "hier nachlesen",
       "status": 200,
       "final": "https://brasmed.de/pilates-fur-anfanger-ubungen-und-vorteile/",
       "problema": null,
       "posts": [
+        {
+          "id": 948,
+          "titulo": "Bluthochdruck natürlich senken: Lebensmittel, Lebensstil und Hausmittel im Überblick",
+          "url": "https://brasmed.de/bluthochdruck-natuerlich-senken/"
+        },
+        {
+          "id": 928,
+          "titulo": "Knorpelaufbau Gelenke: Ursachen, Nährstoffe und Bewegung",
+          "url": "https://brasmed.de/knorpelaufbau-gelenke/"
+        },
         {
           "id": 581,
           "titulo": "Kniearthrose: Symptome, Ursachen und was wirklich hilft",
@@ -2259,22 +1888,86 @@
       "corrigido": false
     },
     {
-      "url": "https://brasmed.de/prostatahyperplasie-symptome-behandlung/",
+      "url": "https://brasmed.de/innere-unruhe-ursachen-symptome-hilfe-2/",
       "tipo": "interno",
-      "texto": "Prostatahyperplasie: Symptome, Ursachen und Behandlung",
+      "texto": "Innere Unruhe: Ursachen und Symptome",
       "status": 200,
-      "final": "https://brasmed.de/prostatahyperplasie-symptome-behandlung/",
+      "final": "https://brasmed.de/innere-unruhe-ursachen-symptome-hilfe-2/",
       "problema": null,
       "posts": [
+        {
+          "id": 948,
+          "titulo": "Bluthochdruck natürlich senken: Lebensmittel, Lebensstil und Hausmittel im Überblick",
+          "url": "https://brasmed.de/bluthochdruck-natuerlich-senken/"
+        },
+        {
+          "id": 571,
+          "titulo": "Immunsystem stärken: Was wirklich hilft und was nicht",
+          "url": "https://brasmed.de/immunsystem-staerken-2/"
+        },
+        {
+          "id": 65,
+          "titulo": "Tinnitus: Ohrgeräusche, Symptome und Behandlung – was wirklich hilft",
+          "url": "https://brasmed.de/tinnitus-ohrgeraeusche-symptome-behandlung/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
+      "url": "https://brasmed.de/knackende-knie-harmlos-oder-warnsignal/",
+      "tipo": "interno",
+      "texto": "knackenden Knien",
+      "status": 200,
+      "final": "https://brasmed.de/knackende-knie-harmlos-oder-warnsignal/",
+      "problema": null,
+      "posts": [
+        {
+          "id": 928,
+          "titulo": "Knorpelaufbau Gelenke: Ursachen, Nährstoffe und Bewegung",
+          "url": "https://brasmed.de/knorpelaufbau-gelenke/"
+        },
+        {
+          "id": 581,
+          "titulo": "Kniearthrose: Symptome, Ursachen und was wirklich hilft",
+          "url": "https://brasmed.de/kniearthrose-symptome-behandlung/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
+      "url": "https://brasmed.de/gutartige-prostatavergroesserung-urologie-behandlung/",
+      "tipo": "interno",
+      "texto": "gutartigen Prostatavergrößerung",
+      "status": 200,
+      "final": "https://brasmed.de/gutartige-prostatavergroesserung-urologie-behandlung/",
+      "problema": null,
+      "posts": [
+        {
+          "id": 765,
+          "titulo": "TUR-P: Ablauf, Risiken und Erholung verständlich erklärt",
+          "url": "https://brasmed.de/tur-p-ablauf-risiken-erholung/"
+        },
         {
           "id": 676,
           "titulo": "TUR-P: Ablauf, Risiken und Erholung bei der Prostata-OP",
           "url": "https://brasmed.de/tur-p-prostata-operation-ablauf-risiken/"
         },
         {
+          "id": 692,
+          "titulo": "Harnwegsinfekte: Symptome, Ursachen und was wirklich hilft",
+          "url": "https://brasmed.de/harnwegsinfekte-symptome-ursachen-hilfe/"
+        },
+        {
           "id": 355,
           "titulo": "Prostatavergrößerung: Symptome, Ursachen und Behandlung verständlich erklärt",
           "url": "https://brasmed.de/prostatavergroesserung-symptome-ursachen-behandlung/"
+        },
+        {
+          "id": 350,
+          "titulo": "Prostatahyperplasie: Symptome, Ursachen und Behandlung verständlich erklärt",
+          "url": "https://brasmed.de/prostatahyperplasie-symptome-behandlung/"
         },
         {
           "id": 365,
@@ -2290,6 +1983,11 @@
           "id": 370,
           "titulo": "Prostata verkleinern: Was bei gutartiger Prostatavergrößerung wirklich hilft",
           "url": "https://brasmed.de/prostata-verkleinern-gutartige-vergroesserung-was-hilft/"
+        },
+        {
+          "id": 95,
+          "titulo": "Kürbiskerne Prostata: Was die Studien wirklich zeigen (und was nicht)",
+          "url": "https://brasmed.de/kuerbiskerne-prostata/"
         }
       ],
       "no_catalogo": false,
@@ -2304,6 +2002,11 @@
       "problema": null,
       "posts": [
         {
+          "id": 765,
+          "titulo": "TUR-P: Ablauf, Risiken und Erholung verständlich erklärt",
+          "url": "https://brasmed.de/tur-p-ablauf-risiken-erholung/"
+        },
+        {
           "id": 676,
           "titulo": "TUR-P: Ablauf, Risiken und Erholung bei der Prostata-OP",
           "url": "https://brasmed.de/tur-p-prostata-operation-ablauf-risiken/"
@@ -2312,6 +2015,11 @@
           "id": 355,
           "titulo": "Prostatavergrößerung: Symptome, Ursachen und Behandlung verständlich erklärt",
           "url": "https://brasmed.de/prostatavergroesserung-symptome-ursachen-behandlung/"
+        },
+        {
+          "id": 350,
+          "titulo": "Prostatahyperplasie: Symptome, Ursachen und Behandlung verständlich erklärt",
+          "url": "https://brasmed.de/prostatahyperplasie-symptome-behandlung/"
         },
         {
           "id": 365,
@@ -2332,6 +2040,48 @@
           "id": 74,
           "titulo": "Gutartige Prostatavergrößerung: Symptome, Ursachen und Behandlung",
           "url": "https://brasmed.de/gutartige-prostatavergroesserung-urologie-behandlung/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
+      "url": "https://brasmed.de/prostatahyperplasie-symptome-behandlung/",
+      "tipo": "interno",
+      "texto": "Prostatahyperplasie",
+      "status": 200,
+      "final": "https://brasmed.de/prostatahyperplasie-symptome-behandlung/",
+      "problema": null,
+      "posts": [
+        {
+          "id": 765,
+          "titulo": "TUR-P: Ablauf, Risiken und Erholung verständlich erklärt",
+          "url": "https://brasmed.de/tur-p-ablauf-risiken-erholung/"
+        },
+        {
+          "id": 676,
+          "titulo": "TUR-P: Ablauf, Risiken und Erholung bei der Prostata-OP",
+          "url": "https://brasmed.de/tur-p-prostata-operation-ablauf-risiken/"
+        },
+        {
+          "id": 355,
+          "titulo": "Prostatavergrößerung: Symptome, Ursachen und Behandlung verständlich erklärt",
+          "url": "https://brasmed.de/prostatavergroesserung-symptome-ursachen-behandlung/"
+        },
+        {
+          "id": 365,
+          "titulo": "Vergrößerte Prostata: Symptome, Ursachen und was wirklich hilft",
+          "url": "https://brasmed.de/vergroesserte-prostata/"
+        },
+        {
+          "id": 360,
+          "titulo": "TUR-P: Ablauf, Risiken und Erholung bei der Prostataoperation",
+          "url": "https://brasmed.de/tur-p-prostata-op-ablauf-risiken-erholung/"
+        },
+        {
+          "id": 370,
+          "titulo": "Prostata verkleinern: Was bei gutartiger Prostatavergrößerung wirklich hilft",
+          "url": "https://brasmed.de/prostata-verkleinern-gutartige-vergroesserung-was-hilft/"
         }
       ],
       "no_catalogo": false,
@@ -2507,11 +2257,6 @@
           "url": "https://brasmed.de/moringa-abnehmen/"
         },
         {
-          "id": 95,
-          "titulo": "Kürbiskerne und Prostata: Was die Studien wirklich zeigen (und was nicht)",
-          "url": "https://brasmed.de/kuerbiskerne-prostata/"
-        },
-        {
           "id": 105,
           "titulo": "Blutzucker natürlich senken: Was wirklich hilft – und was nur gut klingt",
           "url": "https://brasmed.de/blutzucker-senken-natuerlich/"
@@ -2589,6 +2334,11 @@
           "id": 381,
           "titulo": "Darmflora aufbauen: Was wirklich hilft und was nicht",
           "url": "https://brasmed.de/darmflora-aufbauen/"
+        },
+        {
+          "id": 95,
+          "titulo": "Kürbiskerne Prostata: Was die Studien wirklich zeigen (und was nicht)",
+          "url": "https://brasmed.de/kuerbiskerne-prostata/"
         },
         {
           "id": 79,
@@ -2824,28 +2574,6 @@
       "corrigido": false
     },
     {
-      "url": "https://brasmed.de/innere-unruhe-ursachen-symptome-hilfe-2/",
-      "tipo": "interno",
-      "texto": "Innere Unruhe: Symptome, Ursachen und was wirklich hilft",
-      "status": 200,
-      "final": "https://brasmed.de/innere-unruhe-ursachen-symptome-hilfe-2/",
-      "problema": null,
-      "posts": [
-        {
-          "id": 571,
-          "titulo": "Immunsystem stärken: Was wirklich hilft und was nicht",
-          "url": "https://brasmed.de/immunsystem-staerken-2/"
-        },
-        {
-          "id": 65,
-          "titulo": "Tinnitus: Ohrgeräusche, Symptome und Behandlung – was wirklich hilft",
-          "url": "https://brasmed.de/tinnitus-ohrgeraeusche-symptome-behandlung/"
-        }
-      ],
-      "no_catalogo": false,
-      "corrigido": false
-    },
-    {
       "url": "https://brasmed.de/immunsystem-staerken/",
       "tipo": "interno",
       "texto": "Immunsystem stärken: Was wirklich hilft und was nicht",
@@ -2933,7 +2661,7 @@
         },
         {
           "id": 120,
-          "titulo": "Rauschen im Ohr: Ursachen, wann zum Arzt und wie Tinnitus-Training im Alltag hilft",
+          "titulo": "Rauschen im Ohr: Ursachen, wann zum Arzt und was hilft",
           "url": "https://brasmed.de/rauschen-im-ohr-ursachen-arzt-tinnitus-training/"
         },
         {
@@ -2960,7 +2688,7 @@
         },
         {
           "id": 120,
-          "titulo": "Rauschen im Ohr: Ursachen, wann zum Arzt und wie Tinnitus-Training im Alltag hilft",
+          "titulo": "Rauschen im Ohr: Ursachen, wann zum Arzt und was hilft",
           "url": "https://brasmed.de/rauschen-im-ohr-ursachen-arzt-tinnitus-training/"
         },
         {
@@ -3353,6 +3081,822 @@
       "corrigido": false
     },
     {
+      "url": "https://9hw4i.doctorthetran.com/l/?sub1=brasmed",
+      "tipo": "externo",
+      "texto": "Zum offiziellen Angebot &rarr;",
+      "status": 200,
+      "final": "https://9hw4i.doctorthetran.com/l?sub1=brasmed",
+      "problema": null,
+      "posts": [
+        {
+          "id": 948,
+          "titulo": "Bluthochdruck natürlich senken: Lebensmittel, Lebensstil und Hausmittel im Überblick",
+          "url": "https://brasmed.de/bluthochdruck-natuerlich-senken/"
+        }
+      ],
+      "no_catalogo": true,
+      "corrigido": false
+    },
+    {
+      "url": "https://www.hochdruckliga.de/nachricht/pm-wht-2023-laien-230426",
+      "tipo": "externo",
+      "texto": "Deutsche Hochdruckliga: Pressemitteilung Laien 2023",
+      "status": 200,
+      "final": "https://www.hochdruckliga.de/nachricht/pm-wht-2023-laien-230426",
+      "problema": null,
+      "posts": [
+        {
+          "id": 948,
+          "titulo": "Bluthochdruck natürlich senken: Lebensmittel, Lebensstil und Hausmittel im Überblick",
+          "url": "https://brasmed.de/bluthochdruck-natuerlich-senken/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
+      "url": "https://www.hochdruckliga.de/pressemitteilung/gute-vorsaetze-durchhalten-ihr-blutdruck-wird-es-ihnen-danken",
+      "tipo": "externo",
+      "texto": "Deutsche Hochdruckliga: Gute Vorsätze durchhalten",
+      "status": 200,
+      "final": "https://www.hochdruckliga.de/pressemitteilung/gute-vorsaetze-durchhalten-ihr-blutdruck-wird-es-ihnen-danken",
+      "problema": null,
+      "posts": [
+        {
+          "id": 948,
+          "titulo": "Bluthochdruck natürlich senken: Lebensmittel, Lebensstil und Hausmittel im Überblick",
+          "url": "https://brasmed.de/bluthochdruck-natuerlich-senken/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
+      "url": "https://www.adac.de/gesundheit/krankheiten/bluthochdruck-senken/",
+      "tipo": "externo",
+      "texto": "ADAC: Bluthochdruck senken",
+      "status": 200,
+      "final": "https://www.adac.de/gesundheit/krankheiten/bluthochdruck-senken/",
+      "problema": null,
+      "posts": [
+        {
+          "id": 948,
+          "titulo": "Bluthochdruck natürlich senken: Lebensmittel, Lebensstil und Hausmittel im Überblick",
+          "url": "https://brasmed.de/bluthochdruck-natuerlich-senken/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
+      "url": "https://www.hochdruckliga.de/presse/informationen/spannungsfeld-hypertonie",
+      "tipo": "externo",
+      "texto": "Deutsche Hochdruckliga: Spannungsfeld Hypertonie",
+      "status": 200,
+      "final": "https://www.hochdruckliga.de/presse/informationen/spannungsfeld-hypertonie",
+      "problema": null,
+      "posts": [
+        {
+          "id": 948,
+          "titulo": "Bluthochdruck natürlich senken: Lebensmittel, Lebensstil und Hausmittel im Überblick",
+          "url": "https://brasmed.de/bluthochdruck-natuerlich-senken/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
+      "url": "https://www.hochdruckliga.de/fileadmin/downloads/patienten/leitfaden/TW-Patientenleitlinien2019-Internet.pdf",
+      "tipo": "externo",
+      "texto": "Deutsche Hochdruckliga: Patientenleitlinie Bluthochdruck",
+      "status": 200,
+      "final": "https://www.hochdruckliga.de/fileadmin/downloads/patienten/leitfaden/TW-Patientenleitlinien2019-Internet.pdf",
+      "problema": null,
+      "posts": [
+        {
+          "id": 948,
+          "titulo": "Bluthochdruck natürlich senken: Lebensmittel, Lebensstil und Hausmittel im Überblick",
+          "url": "https://brasmed.de/bluthochdruck-natuerlich-senken/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
+      "url": "https://www.hochdruckliga.de/betroffene/bluthochdruck/bluthochdruck-bei-erwachsenen",
+      "tipo": "externo",
+      "texto": "Deutsche Hochdruckliga: Bluthochdruck bei Erwachsenen",
+      "status": 200,
+      "final": "https://www.hochdruckliga.de/betroffene/bluthochdruck/bluthochdruck-bei-erwachsenen",
+      "problema": null,
+      "posts": [
+        {
+          "id": 948,
+          "titulo": "Bluthochdruck natürlich senken: Lebensmittel, Lebensstil und Hausmittel im Überblick",
+          "url": "https://brasmed.de/bluthochdruck-natuerlich-senken/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
+      "url": "https://www.t-online.de/gesundheit/krankheiten-symptome/bluthochdruck/id_100437200/bluthochdruck-natuerlich-senken-ohne-medikamente-7-tipps.html",
+      "tipo": "externo",
+      "texto": "t-online: Bluthochdruck natürlich senken ohne Medikamente",
+      "status": 200,
+      "final": "https://www.t-online.de/gesundheit/krankheiten-symptome/bluthochdruck/id_100437200/bluthochdruck-natuerlich-senken-ohne-medikamente-7-tipps.html",
+      "problema": null,
+      "posts": [
+        {
+          "id": 948,
+          "titulo": "Bluthochdruck natürlich senken: Lebensmittel, Lebensstil und Hausmittel im Überblick",
+          "url": "https://brasmed.de/bluthochdruck-natuerlich-senken/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
+      "url": "https://3jbqg.doctortraffox.com/l/?sub1=brasmed",
+      "tipo": "externo",
+      "texto": "Ich lese die ehrlichen Details &rarr;",
+      "status": 200,
+      "final": "https://3jbqg.doctortraffox.com/l?sub1=brasmed",
+      "problema": null,
+      "posts": [
+        {
+          "id": 953,
+          "titulo": "Reizblase Frau: Was hilft? Symptome, Ursachen und Behandlung",
+          "url": "https://brasmed.de/reizblase-frau-was-hilft/"
+        }
+      ],
+      "no_catalogo": true,
+      "corrigido": false
+    },
+    {
+      "url": "https://www.tk.de/techniker/krankheit-und-behandlungen/erkrankungen/behandlungen-und-medizin/gynaekologische-und-urologische-erkrankungen/was-versteht-man-unter-einer-reizblase-ueberaktive-blase-2017304",
+      "tipo": "externo",
+      "texto": "Techniker Krankenkasse",
+      "status": 200,
+      "final": "https://www.tk.de/techniker/krankheit-und-behandlungen/erkrankungen/behandlungen-und-medizin/gynaekologische-und-urologische-erkrankungen/was-versteht-man-unter-einer-reizblase-ueberaktive-blase-2017304",
+      "problema": null,
+      "posts": [
+        {
+          "id": 953,
+          "titulo": "Reizblase Frau: Was hilft? Symptome, Ursachen und Behandlung",
+          "url": "https://brasmed.de/reizblase-frau-was-hilft/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
+      "url": "https://www.ksw.ch/gesundheitsthemen/reizblase-ueberaktive-blase/",
+      "tipo": "externo",
+      "texto": "KSW",
+      "status": 200,
+      "final": "https://www.ksw.ch/gesundheitsthemen/reizblase-ueberaktive-blase/",
+      "problema": null,
+      "posts": [
+        {
+          "id": 953,
+          "titulo": "Reizblase Frau: Was hilft? Symptome, Ursachen und Behandlung",
+          "url": "https://brasmed.de/reizblase-frau-was-hilft/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
+      "url": "https://menoelle.com/wechseljahre/reizblase",
+      "tipo": "externo",
+      "texto": "menoelle",
+      "status": 200,
+      "final": "https://menoelle.com/wechseljahre/reizblase",
+      "problema": null,
+      "posts": [
+        {
+          "id": 953,
+          "titulo": "Reizblase Frau: Was hilft? Symptome, Ursachen und Behandlung",
+          "url": "https://brasmed.de/reizblase-frau-was-hilft/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
+      "url": "https://urolind.at/reizblase/",
+      "tipo": "externo",
+      "texto": "Urologie-Seite urolind",
+      "status": 200,
+      "final": "https://urolind.at/reizblase/",
+      "problema": null,
+      "posts": [
+        {
+          "id": 953,
+          "titulo": "Reizblase Frau: Was hilft? Symptome, Ursachen und Behandlung",
+          "url": "https://brasmed.de/reizblase-frau-was-hilft/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
+      "url": "https://www.hescuro.de/krankheiten/reizblase-bei-frauen/",
+      "tipo": "externo",
+      "texto": "hescuro",
+      "status": 200,
+      "final": "https://www.hescuro.de/krankheiten/reizblase-bei-frauen/",
+      "problema": null,
+      "posts": [
+        {
+          "id": 953,
+          "titulo": "Reizblase Frau: Was hilft? Symptome, Ursachen und Behandlung",
+          "url": "https://brasmed.de/reizblase-frau-was-hilft/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
+      "url": "https://www.dak.de/dak/gesundheit/erkrankungen/frauengesundheit/reizblase_58004",
+      "tipo": "externo",
+      "texto": "DAK",
+      "status": 200,
+      "final": "https://www.dak.de/dak/gesundheit/erkrankungen/frauengesundheit/reizblase_58004",
+      "problema": null,
+      "posts": [
+        {
+          "id": 953,
+          "titulo": "Reizblase Frau: Was hilft? Symptome, Ursachen und Behandlung",
+          "url": "https://brasmed.de/reizblase-frau-was-hilft/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
+      "url": "https://www.kup.at/kup/pdf/7955.pdf",
+      "tipo": "externo",
+      "texto": "S2k-Leitlinie überaktive Blase (ältere Fassung, 2009, kup.at)",
+      "status": 200,
+      "final": "https://www.kup.at/kup/pdf/7955.pdf",
+      "problema": null,
+      "posts": [
+        {
+          "id": 953,
+          "titulo": "Reizblase Frau: Was hilft? Symptome, Ursachen und Behandlung",
+          "url": "https://brasmed.de/reizblase-frau-was-hilft/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
+      "url": "https://01gaj.doctorthetran.com/l/?sub1=brasmed",
+      "tipo": "externo",
+      "texto": "Angebot auf der offiziellen Website ansehen &rarr;",
+      "status": 200,
+      "final": "https://01gaj.doctorthetran.com/l?sub1=brasmed",
+      "problema": null,
+      "posts": [
+        {
+          "id": 943,
+          "titulo": "Nächtlicher Harndrang beim Mann: Ursachen, Prostata und Behandlung",
+          "url": "https://brasmed.de/naechtlicher-harndrang-mann/"
+        }
+      ],
+      "no_catalogo": true,
+      "corrigido": false
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Nocturia",
+      "tipo": "externo",
+      "texto": "Wikipedia-Seite zur Nocturia",
+      "status": 200,
+      "final": "https://en.wikipedia.org/wiki/Nocturia",
+      "problema": null,
+      "posts": [
+        {
+          "id": 943,
+          "titulo": "Nächtlicher Harndrang beim Mann: Ursachen, Prostata und Behandlung",
+          "url": "https://brasmed.de/naechtlicher-harndrang-mann/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
+      "url": "https://de.wikipedia.org/wiki/Nykturie",
+      "tipo": "externo",
+      "texto": "Wikipedia (deutsch)",
+      "status": 200,
+      "final": "https://de.wikipedia.org/wiki/Nykturie",
+      "problema": null,
+      "posts": [
+        {
+          "id": 943,
+          "titulo": "Nächtlicher Harndrang beim Mann: Ursachen, Prostata und Behandlung",
+          "url": "https://brasmed.de/naechtlicher-harndrang-mann/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
+      "url": "https://link.springer.com/article/10.1007/s41973-024-00264-2",
+      "tipo": "externo",
+      "texto": "Urologie in der Praxis",
+      "status": 200,
+      "final": "https://link.springer.com/article/10.1007/s41973-024-00264-2",
+      "problema": null,
+      "posts": [
+        {
+          "id": 943,
+          "titulo": "Nächtlicher Harndrang beim Mann: Ursachen, Prostata und Behandlung",
+          "url": "https://brasmed.de/naechtlicher-harndrang-mann/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
+      "url": "https://www.ratgeber-maennerurologie.de/urogenitalbeschwerden/nachts-wasserlassen/",
+      "tipo": "externo",
+      "texto": "Ratgeber der Männerurologie",
+      "status": 200,
+      "final": "https://www.ratgeber-maennerurologie.de/urogenitalbeschwerden/nachts-wasserlassen/",
+      "problema": null,
+      "posts": [
+        {
+          "id": 943,
+          "titulo": "Nächtlicher Harndrang beim Mann: Ursachen, Prostata und Behandlung",
+          "url": "https://brasmed.de/naechtlicher-harndrang-mann/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
+      "url": "https://www.pharmazeutische-zeitung.de/aufstehen-statt-ausschlafen-162740/seite/alle/?cHash=37ff2fcb31ba8ced485678d18a0da450",
+      "tipo": "externo",
+      "texto": "Pharmazeutische Zeitung",
+      "status": 200,
+      "final": "https://www.pharmazeutische-zeitung.de/aufstehen-statt-ausschlafen-162740/seite/alle/?cHash=37ff2fcb31ba8ced485678d18a0da450",
+      "problema": null,
+      "posts": [
+        {
+          "id": 943,
+          "titulo": "Nächtlicher Harndrang beim Mann: Ursachen, Prostata und Behandlung",
+          "url": "https://brasmed.de/naechtlicher-harndrang-mann/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
+      "url": "https://www.pharmazeutische-zeitung.de/ausgabe-452014/nykturie-erfolgreich-behandeln/",
+      "tipo": "externo",
+      "texto": "Pharmazeutischen Zeitung",
+      "status": 200,
+      "final": "https://www.pharmazeutische-zeitung.de/ausgabe-452014/nykturie-erfolgreich-behandeln/",
+      "problema": null,
+      "posts": [
+        {
+          "id": 943,
+          "titulo": "Nächtlicher Harndrang beim Mann: Ursachen, Prostata und Behandlung",
+          "url": "https://brasmed.de/naechtlicher-harndrang-mann/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
+      "url": "https://www.springermedizin.de/vom-symptom-zur-diagnose-nykturie/50528074",
+      "tipo": "externo",
+      "texto": "Vom Symptom zur Diagnose: Nykturie – Springer Medizin",
+      "status": 200,
+      "final": "https://www.springermedizin.de/vom-symptom-zur-diagnose-nykturie/50528074",
+      "problema": null,
+      "posts": [
+        {
+          "id": 943,
+          "titulo": "Nächtlicher Harndrang beim Mann: Ursachen, Prostata und Behandlung",
+          "url": "https://brasmed.de/naechtlicher-harndrang-mann/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
+      "url": "https://urologie.zuerich/naechtlicher-harndrang-beim-mann",
+      "tipo": "externo",
+      "texto": "Nächtlicher Harndrang beim Mann – Urologie Zürich",
+      "status": 200,
+      "final": "https://urologie.zuerich/naechtlicher-harndrang-beim-mann",
+      "problema": null,
+      "posts": [
+        {
+          "id": 943,
+          "titulo": "Nächtlicher Harndrang beim Mann: Ursachen, Prostata und Behandlung",
+          "url": "https://brasmed.de/naechtlicher-harndrang-mann/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
+      "url": "https://2xudg.doctorhygia.com/l/?sub1=brasmed",
+      "tipo": "externo",
+      "texto": "Herstellerseite öffnen &rarr;",
+      "status": 200,
+      "final": "https://2xudg.doctorhygia.com/l?sub1=brasmed",
+      "problema": null,
+      "posts": [
+        {
+          "id": 938,
+          "titulo": "HbA1c senken: Was wirklich hilft und was Betasulin verspricht",
+          "url": "https://brasmed.de/hba1c-senken/"
+        }
+      ],
+      "no_catalogo": true,
+      "corrigido": false
+    },
+    {
+      "url": "https://www.alta-klinik.de/ratgeber/test-kit/hba1c-wert-und-diabetes-risiko-verstehen/",
+      "tipo": "externo",
+      "texto": "Klinik-Übersicht zu HbA1c und Diabetes-Risiko",
+      "status": 200,
+      "final": "https://www.alta-klinik.de/ratgeber/test-kit/hba1c-wert-und-diabetes-risiko-verstehen/",
+      "problema": null,
+      "posts": [
+        {
+          "id": 938,
+          "titulo": "HbA1c senken: Was wirklich hilft und was Betasulin verspricht",
+          "url": "https://brasmed.de/hba1c-senken/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
+      "url": "https://www.blutzucker-kompass.de/hba1c-senken/",
+      "tipo": "externo",
+      "texto": "Übersicht zu HbA1c senken",
+      "status": 200,
+      "final": "https://www.blutzucker-kompass.de/hba1c-senken/",
+      "problema": null,
+      "posts": [
+        {
+          "id": 938,
+          "titulo": "HbA1c senken: Was wirklich hilft und was Betasulin verspricht",
+          "url": "https://brasmed.de/hba1c-senken/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
+      "url": "https://bahnhofsapotheke-olching.de/product/betasulin/",
+      "tipo": "externo",
+      "texto": "Apothekenseite",
+      "status": 200,
+      "final": "https://bahnhofsapotheke-olching.de/product/betasulin/",
+      "problema": null,
+      "posts": [
+        {
+          "id": 938,
+          "titulo": "HbA1c senken: Was wirklich hilft und was Betasulin verspricht",
+          "url": "https://brasmed.de/hba1c-senken/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
+      "url": "https://dr-ondrej-vorisek.de/produkt/betasulin/",
+      "tipo": "externo",
+      "texto": "Gliclazid als Hauptinhaltsstoff",
+      "status": 200,
+      "final": "https://www.allergologenverband-brandenburg.de/",
+      "problema": null,
+      "posts": [
+        {
+          "id": 938,
+          "titulo": "HbA1c senken: Was wirklich hilft und was Betasulin verspricht",
+          "url": "https://brasmed.de/hba1c-senken/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
+      "url": "https://glucoseguru.de/diabetes/hba1c/",
+      "tipo": "externo",
+      "texto": "HbA1c Wert: Diabetes und Bewegung (glucoseguru)",
+      "status": 200,
+      "final": "https://glucoseguru.de/diabetes/hba1c/",
+      "problema": null,
+      "posts": [
+        {
+          "id": 938,
+          "titulo": "HbA1c senken: Was wirklich hilft und was Betasulin verspricht",
+          "url": "https://brasmed.de/hba1c-senken/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
+      "url": "https://vidagesund.de/blutzuckergedaechtnis-hba1c/",
+      "tipo": "externo",
+      "texto": "Blutzuckergedächtnis HbA1c (vidagesund)",
+      "status": 200,
+      "final": "https://vidagesund.de/blutzuckergedaechtnis-hba1c/",
+      "problema": null,
+      "posts": [
+        {
+          "id": 938,
+          "titulo": "HbA1c senken: Was wirklich hilft und was Betasulin verspricht",
+          "url": "https://brasmed.de/hba1c-senken/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
+      "url": "https://homediq.de/blogs/alle-blogs/hba1c-senken-tipps",
+      "tipo": "externo",
+      "texto": "HbA1c senken: Tipps (homediq)",
+      "status": 200,
+      "final": "https://homediq.de/blogs/alle-blogs/hba1c-senken-tipps",
+      "problema": null,
+      "posts": [
+        {
+          "id": 938,
+          "titulo": "HbA1c senken: Was wirklich hilft und was Betasulin verspricht",
+          "url": "https://brasmed.de/hba1c-senken/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
+      "url": "https://www.diabetiker-nds.de/news/meldung/news/hba1c-laesst-sich-auch-ohne-gewichtsreduktion-senken",
+      "tipo": "externo",
+      "texto": "HbA1c lässt sich auch ohne Gewichtsreduktion senken (diabetiker-nds)",
+      "status": 200,
+      "final": "https://www.diabetiker-nds.de/news/meldung/news/hba1c-laesst-sich-auch-ohne-gewichtsreduktion-senken",
+      "problema": null,
+      "posts": [
+        {
+          "id": 938,
+          "titulo": "HbA1c senken: Was wirklich hilft und was Betasulin verspricht",
+          "url": "https://brasmed.de/hba1c-senken/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
+      "url": "https://orzkh.doctorekiw.com/l/?sub1=brasmed",
+      "tipo": "externo",
+      "texto": "Ehrliche Einordnung lesen &rarr;",
+      "status": 200,
+      "final": "https://orzkh.doctorekiw.com/l?sub1=brasmed",
+      "problema": null,
+      "posts": [
+        {
+          "id": 933,
+          "titulo": "Blutzucker nach dem Essen: Normalwerte, Grenzwerte und Tipps",
+          "url": "https://brasmed.de/blutzucker-nach-dem-essen-normalwerte/"
+        }
+      ],
+      "no_catalogo": true,
+      "corrigido": false
+    },
+    {
+      "url": "https://www.blutbefund-inspektor.de/wissen/blutzuckerwerte-tabelle",
+      "tipo": "externo",
+      "texto": "Blutbefund-Inspektor: Blutzuckerwerte Tabelle",
+      "status": 200,
+      "final": "https://www.blutbefund-inspektor.de/wissen/blutzuckerwerte-tabelle",
+      "problema": null,
+      "posts": [
+        {
+          "id": 933,
+          "titulo": "Blutzucker nach dem Essen: Normalwerte, Grenzwerte und Tipps",
+          "url": "https://brasmed.de/blutzucker-nach-dem-essen-normalwerte/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
+      "url": "https://www.blutbefund-inspektor.at/wissen/blutzucker-nach-dem-essen",
+      "tipo": "externo",
+      "texto": "Blutbefund-Inspektor (AT): Blutzucker nach dem Essen",
+      "status": 200,
+      "final": "https://www.blutbefund-inspektor.at/wissen/blutzucker-nach-dem-essen",
+      "problema": null,
+      "posts": [
+        {
+          "id": 933,
+          "titulo": "Blutzucker nach dem Essen: Normalwerte, Grenzwerte und Tipps",
+          "url": "https://brasmed.de/blutzucker-nach-dem-essen-normalwerte/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
+      "url": "https://www.blutzucker-kompass.de/blutzucker-nach-dem-essen/",
+      "tipo": "externo",
+      "texto": "Blutzucker-Kompass: Blutzucker nach dem Essen",
+      "status": 200,
+      "final": "https://www.blutzucker-kompass.de/blutzucker-nach-dem-essen/",
+      "problema": null,
+      "posts": [
+        {
+          "id": 933,
+          "titulo": "Blutzucker nach dem Essen: Normalwerte, Grenzwerte und Tipps",
+          "url": "https://brasmed.de/blutzucker-nach-dem-essen-normalwerte/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
+      "url": "https://meinpharmazeut.de/artikel/haematologie/normen-des-zucker-im-blut-nach-einer-mahlzeit/",
+      "tipo": "externo",
+      "texto": "MeinPharmazeut: Normen des Zuckers im Blut nach einer Mahlzeit",
+      "status": 200,
+      "final": "https://meinpharmazeut.de/artikel/haematologie/normen-des-zucker-im-blut-nach-einer-mahlzeit/",
+      "problema": null,
+      "posts": [
+        {
+          "id": 933,
+          "titulo": "Blutzucker nach dem Essen: Normalwerte, Grenzwerte und Tipps",
+          "url": "https://brasmed.de/blutzucker-nach-dem-essen-normalwerte/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
+      "url": "https://glucoseguru.de/blutzucker/nach-dem-essen/",
+      "tipo": "externo",
+      "texto": "Glucoseguru: Blutzucker nach dem Essen",
+      "status": 200,
+      "final": "https://glucoseguru.de/blutzucker/nach-dem-essen/",
+      "problema": null,
+      "posts": [
+        {
+          "id": 933,
+          "titulo": "Blutzucker nach dem Essen: Normalwerte, Grenzwerte und Tipps",
+          "url": "https://brasmed.de/blutzucker-nach-dem-essen-normalwerte/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
+      "url": "https://bitterliebe.com/pages/blutzucker-nachdem-essen",
+      "tipo": "externo",
+      "texto": "Bitterliebe: Blutzucker nach dem Essen",
+      "status": 200,
+      "final": "https://bitterliebe.com/pages/blutzucker-nachdem-essen",
+      "problema": null,
+      "posts": [
+        {
+          "id": 933,
+          "titulo": "Blutzucker nach dem Essen: Normalwerte, Grenzwerte und Tipps",
+          "url": "https://brasmed.de/blutzucker-nach-dem-essen-normalwerte/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
+      "url": "https://glucortex.org/de/",
+      "tipo": "externo",
+      "texto": "Glucortex: Herstellerseite",
+      "status": 200,
+      "final": "https://glucortex.org/de/",
+      "problema": null,
+      "posts": [
+        {
+          "id": 933,
+          "titulo": "Blutzucker nach dem Essen: Normalwerte, Grenzwerte und Tipps",
+          "url": "https://brasmed.de/blutzucker-nach-dem-essen-normalwerte/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
+      "url": "https://tjdu3.doctorzakaria.com/l/?sub1=brasmed",
+      "tipo": "externo",
+      "texto": "Zum Osteomed-Angebot des Herstellers &rarr;",
+      "status": 200,
+      "final": "https://tjdu3.doctorzakaria.com/l?sub1=brasmed",
+      "problema": null,
+      "posts": [
+        {
+          "id": 928,
+          "titulo": "Knorpelaufbau Gelenke: Ursachen, Nährstoffe und Bewegung",
+          "url": "https://brasmed.de/knorpelaufbau-gelenke/"
+        }
+      ],
+      "no_catalogo": true,
+      "corrigido": false
+    },
+    {
+      "url": "https://www.verbraucherzentrale.de/wissen/lebensmittel/nahrungsergaenzungsmittel/glucosamin-und-chondroitin-hilfe-bei-gelenkbeschwerden-13573",
+      "tipo": "externo",
+      "texto": "Verbraucherzentrale zu Glucosamin und Chondroitin",
+      "status": 200,
+      "final": "https://www.verbraucherzentrale.de/wissen/lebensmittel/nahrungsergaenzungsmittel/glucosamin-und-chondroitin-hilfe-bei-gelenkbeschwerden-13573",
+      "problema": null,
+      "posts": [
+        {
+          "id": 928,
+          "titulo": "Knorpelaufbau Gelenke: Ursachen, Nährstoffe und Bewegung",
+          "url": "https://brasmed.de/knorpelaufbau-gelenke/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
+      "url": "https://drks.de/search/de/trial/DRKS00024095",
+      "tipo": "externo",
+      "texto": "Eintrag DRKS00024095",
+      "status": 200,
+      "final": "https://drks.de/search/de/trial/DRKS00024095",
+      "problema": null,
+      "posts": [
+        {
+          "id": 928,
+          "titulo": "Knorpelaufbau Gelenke: Ursachen, Nährstoffe und Bewegung",
+          "url": "https://brasmed.de/knorpelaufbau-gelenke/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
+      "url": "https://www.akdae.de/fileadmin/user_upload/akdae/Arzneimitteltherapie/AVP/Artikel/2025-02/118.pdf",
+      "tipo": "externo",
+      "texto": "S3-Leitlinie Gonarthrose über die AkdÄ (Version 5.0, 2024)",
+      "status": 200,
+      "final": "https://www.akdae.de/fileadmin/user_upload/akdae/Arzneimitteltherapie/AVP/Artikel/2025-02/118.pdf",
+      "problema": null,
+      "posts": [
+        {
+          "id": 928,
+          "titulo": "Knorpelaufbau Gelenke: Ursachen, Nährstoffe und Bewegung",
+          "url": "https://brasmed.de/knorpelaufbau-gelenke/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
+      "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8081692/",
+      "tipo": "externo",
+      "texto": "Nehrer und Neubauer, Übersicht zur Gelenkdegeneration (Der Orthopäde, PMC)",
+      "status": 200,
+      "final": "https://pmc.ncbi.nlm.nih.gov:443/articles/PMC8081692/",
+      "problema": null,
+      "posts": [
+        {
+          "id": 928,
+          "titulo": "Knorpelaufbau Gelenke: Ursachen, Nährstoffe und Bewegung",
+          "url": "https://brasmed.de/knorpelaufbau-gelenke/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
+      "url": "https://natuerlich.thieme.de/therapieverfahren/naehrstofftherapie/detail/chondroitinsulfat-und-glucosamin-bei-arthrose-410",
+      "tipo": "externo",
+      "texto": "Thieme Natürlich: Chondroitinsulfat und Glucosamin bei Arthrose",
+      "status": 200,
+      "final": "https://natuerlich.thieme.de/therapieverfahren/naehrstofftherapie/detail/chondroitinsulfat-und-glucosamin-bei-arthrose-410",
+      "problema": null,
+      "posts": [
+        {
+          "id": 928,
+          "titulo": "Knorpelaufbau Gelenke: Ursachen, Nährstoffe und Bewegung",
+          "url": "https://brasmed.de/knorpelaufbau-gelenke/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
       "url": "https://urologische-stiftung-gesundheit.de/urologische-therapien/prostataresektion-tur-p-bei-gutartiger-prostatavergroesserung/",
       "tipo": "externo",
       "texto": "Prostataresektion (TUR-P bei gutartiger Prostatavergrößerung) &#8211; Urologisch",
@@ -3599,11 +4143,45 @@
       "corrigido": false
     },
     {
+      "url": "https://www2.unimedizin-greifswald.de/urologie/erkrankungentherapien/transurethrale-resektionsverfahrenlasertherapie/tur-p/",
+      "tipo": "externo",
+      "texto": "Uni Greifswald: TUR-P",
+      "status": 200,
+      "final": "https://www2.unimedizin-greifswald.de/urologie/erkrankungentherapien/transurethrale-resektionsverfahrenlasertherapie/tur-p/",
+      "problema": null,
+      "posts": [
+        {
+          "id": 676,
+          "titulo": "TUR-P: Ablauf, Risiken und Erholung bei der Prostata-OP",
+          "url": "https://brasmed.de/tur-p-prostata-operation-ablauf-risiken/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
       "url": "https://www.primomedico.com/de/behandlung/tur-p-transurethrale-prostataresektion/",
       "tipo": "externo",
       "texto": "Primomedico: TUR-P",
       "status": 200,
       "final": "https://www.primomedico.com/de/behandlung/tur-p-transurethrale-prostataresektion/",
+      "problema": null,
+      "posts": [
+        {
+          "id": 676,
+          "titulo": "TUR-P: Ablauf, Risiken und Erholung bei der Prostata-OP",
+          "url": "https://brasmed.de/tur-p-prostata-operation-ablauf-risiken/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
+      "url": "https://urowissen.de/therapie/turp/",
+      "tipo": "externo",
+      "texto": "Prostata-Lexikon: TUR-P Ablauf",
+      "status": 200,
+      "final": "https://urowissen.de/therapie/turp/",
       "problema": null,
       "posts": [
         {
@@ -3906,6 +4484,23 @@
           "id": 89,
           "titulo": "Moringa Wirkung: Was der „Wunderbaum“ wirklich kann – und was nicht",
           "url": "https://brasmed.de/moringa-wirkung/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
+      "url": "https://de.wikipedia.org/wiki/Dawn-Ph%C3%A4nomen",
+      "tipo": "externo",
+      "texto": "Wikipedia zum Dawn-Phänomen",
+      "status": 200,
+      "final": "https://de.wikipedia.org/wiki/Dawn-Ph%C3%A4nomen",
+      "problema": null,
+      "posts": [
+        {
+          "id": 490,
+          "titulo": "Morgenzucker senken: Ursachen erkennen und wirksame Schritte gehen",
+          "url": "https://brasmed.de/morgenzucker-senken/"
         }
       ],
       "no_catalogo": false,
@@ -4254,7 +4849,7 @@
       "tipo": "externo",
       "texto": "clav-health: Gewichtszunahme in den Wechseljahren, die hormonellen Ursachen",
       "status": 200,
-      "final": "https://us.clav-health.com/blogs/magazine/gewichtszunahme-in-den-wechseljahren-die-hormonellen-ursachen?shpxid=a4086263-9ebe-410e-a35b-66f04cfe3d61",
+      "final": "https://us.clav-health.com/blogs/magazine/gewichtszunahme-in-den-wechseljahren-die-hormonellen-ursachen?shpxid=e3d2fae3-00fc-40bc-af4d-333f46cdb793",
       "problema": null,
       "posts": [
         {
@@ -4464,6 +5059,23 @@
       "corrigido": false
     },
     {
+      "url": "https://www.mhplus-krankenkasse.de/privatkunden/wissen/stoffwechsel-anregen",
+      "tipo": "externo",
+      "texto": "wheyprotein.de",
+      "status": 200,
+      "final": "https://www.mhplus-krankenkasse.de/privatkunden/wissen/stoffwechsel-anregen",
+      "problema": null,
+      "posts": [
+        {
+          "id": 413,
+          "titulo": "Stoffwechsel anregen: Was wirklich hilft und was nur gut klingt",
+          "url": "https://brasmed.de/stoffwechsel-anregen-natuerlich/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
       "url": "https://www.verbraucherzentrale.de/wissen/lebensmittel/schlankheitsmittel-und-diaeten/von-stoffwechseldiaeten-bis-trennkost-erfolgsaussichten-und-gefahren-6555",
       "tipo": "externo",
       "texto": "der Verbraucherzentrale",
@@ -4536,6 +5148,23 @@
           "id": 387,
           "titulo": "Keto-Diät: Wirkung, Risiken und was wirklich dahintersteckt",
           "url": "https://brasmed.de/keto-diaet-wirkung-risiken/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
+      "url": "https://de.wikipedia.org/wiki/HbA1c",
+      "tipo": "externo",
+      "texto": "Laut Wikipedia entspricht der HbA1c-Wert genau diesem Langzeit-Blutzucker",
+      "status": 200,
+      "final": "https://de.wikipedia.org/wiki/HbA1c",
+      "problema": null,
+      "posts": [
+        {
+          "id": 495,
+          "titulo": "Langzeitzuckerwert: Normalwerte, HbA1c und was du jetzt tun kannst",
+          "url": "https://brasmed.de/langzeitzuckerwert-normalwerte-hba1c/"
         }
       ],
       "no_catalogo": false,
@@ -5023,6 +5652,23 @@
       "corrigido": false
     },
     {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28863392/?dopt=Abstract",
+      "tipo": "externo",
+      "texto": "ad-hoc-news: Cortisol senken – Metaanalyse mit 45 Studien belegt Wirkung von Med",
+      "status": 203,
+      "final": "https://pubmed.ncbi.nlm.nih.gov/28863392/?dopt=Abstract",
+      "problema": null,
+      "posts": [
+        {
+          "id": 526,
+          "titulo": "Cortisol abbauen: Was wirklich hilft (und was nur gut klingt)",
+          "url": "https://brasmed.de/cortisol-abbau-was-wirklich-hilft/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
       "url": "https://www.bfr.bund.de/cm/343/ausgewaehlte-fragen-und-antworten-zu-vitamin-d.pdf",
       "tipo": "externo",
       "texto": "öffentlich zugänglichen PDF",
@@ -5373,6 +6019,23 @@
       "texto": "DAK",
       "status": 200,
       "final": "https://www.dak.de/dak/gesundheit/erkrankungen/lungen-und-atemwegserkrankungen/immunsystem-staerken_228976",
+      "problema": null,
+      "posts": [
+        {
+          "id": 687,
+          "titulo": "Immunsystem stärken Testsieger: Was Tests wirklich zeigen",
+          "url": "https://brasmed.de/immunsystem-staerken-testsieger/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
+      "url": "https://www.praxis-willi-treiber.de/immunsystem-staerken-massnahmen-und-praevention/",
+      "tipo": "externo",
+      "texto": "Praxis Willi Treiber",
+      "status": 200,
+      "final": "https://www.praxis-willi-treiber.de/immunsystem-staerken-massnahmen-und-praevention/",
       "problema": null,
       "posts": [
         {
@@ -5742,6 +6405,23 @@
       "corrigido": false
     },
     {
+      "url": "https://www.medical-tribune.de/medizin-und-forschung/artikel/knacksende-knie-warnen-vor-spaeterer-arthrose",
+      "tipo": "externo",
+      "texto": "Medical Tribune: Knackende Knie warnen vor späterer Arthrose",
+      "status": 200,
+      "final": "https://www.medical-tribune.de/medizin/orthopaedie/knacksende-knie-warnen-vor-spaeterer-arthrose",
+      "problema": null,
+      "posts": [
+        {
+          "id": 576,
+          "titulo": "Knackende Knie: Harmlos oder Warnsignal?",
+          "url": "https://brasmed.de/knackende-knie-harmlos-oder-warnsignal/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
       "url": "https://www.mhp-bonn.de/blog/knacken-im-knie",
       "tipo": "externo",
       "texto": "MHP Bonn: Knacken im Knie",
@@ -5798,6 +6478,23 @@
       "texto": "Physiotherapievergleich: Knacken im Knie",
       "status": 200,
       "final": "https://www.truvuna.ch/de/ratgeber/knacken-im-knie-warum-machen-die-kniegelenke-geraeusche-c:12370",
+      "problema": null,
+      "posts": [
+        {
+          "id": 576,
+          "titulo": "Knackende Knie: Harmlos oder Warnsignal?",
+          "url": "https://brasmed.de/knackende-knie-harmlos-oder-warnsignal/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
+      "url": "https://orthinform.de/patienteninformationen/wenn-das-knie-knirscht",
+      "tipo": "externo",
+      "texto": "Bewegen ohne Schmerzen: Knackende Knie und Arthrose",
+      "status": 200,
+      "final": "https://orthinform.de/patienteninformationen/wenn-das-knie-knirscht",
       "problema": null,
       "posts": [
         {
@@ -6179,7 +6876,7 @@
         },
         {
           "id": 120,
-          "titulo": "Rauschen im Ohr: Ursachen, wann zum Arzt und wie Tinnitus-Training im Alltag hilft",
+          "titulo": "Rauschen im Ohr: Ursachen, wann zum Arzt und was hilft",
           "url": "https://brasmed.de/rauschen-im-ohr-ursachen-arzt-tinnitus-training/"
         }
       ],
@@ -6198,11 +6895,6 @@
           "id": 218,
           "titulo": "Rauschen auf einem Ohr: Ursachen, Warnzeichen und was Sie jetzt tun können",
           "url": "https://brasmed.de/rauschen-auf-einem-ohr/"
-        },
-        {
-          "id": 120,
-          "titulo": "Rauschen im Ohr: Ursachen, wann zum Arzt und wie Tinnitus-Training im Alltag hilft",
-          "url": "https://brasmed.de/rauschen-im-ohr-ursachen-arzt-tinnitus-training/"
         }
       ],
       "no_catalogo": false,
@@ -7254,24 +7946,7 @@
       "posts": [
         {
           "id": 95,
-          "titulo": "Kürbiskerne und Prostata: Was die Studien wirklich zeigen (und was nicht)",
-          "url": "https://brasmed.de/kuerbiskerne-prostata/"
-        }
-      ],
-      "no_catalogo": false,
-      "corrigido": false
-    },
-    {
-      "url": "https://www.t-online.de/gesundheit/krankheiten-symptome/prostataprobleme/id_100678590/prostatabeschwerden-koennen-kuerbiskerne-wirklich-helfen-.html",
-      "tipo": "externo",
-      "texto": "Gesundheitsportal von t-online",
-      "status": 200,
-      "final": "https://www.t-online.de/gesundheit/krankheiten-symptome/prostataprobleme/id_100678590/prostatabeschwerden-koennen-kuerbiskerne-wirklich-helfen-.html",
-      "problema": null,
-      "posts": [
-        {
-          "id": 95,
-          "titulo": "Kürbiskerne und Prostata: Was die Studien wirklich zeigen (und was nicht)",
+          "titulo": "Kürbiskerne Prostata: Was die Studien wirklich zeigen (und was nicht)",
           "url": "https://brasmed.de/kuerbiskerne-prostata/"
         }
       ],
@@ -7281,14 +7956,14 @@
     {
       "url": "https://www.verbraucherzentrale.de/wissen/lebensmittel/nahrungsergaenzungsmittel/kuerbiskernextrakte-natuerliche-prostatawirkstoffe-8069",
       "tipo": "externo",
-      "texto": "Verbraucherzentrale",
+      "texto": "Kürbiskernextrakte: natürliche Prostatawirkstoffe? – Verbraucherzentrale",
       "status": 200,
       "final": "https://www.verbraucherzentrale.de/wissen/lebensmittel/nahrungsergaenzungsmittel/kuerbiskernextrakte-natuerliche-prostatawirkstoffe-8069",
       "problema": null,
       "posts": [
         {
           "id": 95,
-          "titulo": "Kürbiskerne und Prostata: Was die Studien wirklich zeigen (und was nicht)",
+          "titulo": "Kürbiskerne Prostata: Was die Studien wirklich zeigen (und was nicht)",
           "url": "https://brasmed.de/kuerbiskerne-prostata/"
         }
       ],
@@ -7296,16 +7971,50 @@
       "corrigido": false
     },
     {
-      "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10589196/",
+      "url": "https://www.t-online.de/gesundheit/krankheiten-symptome/prostataprobleme/id_100678590/prostatabeschwerden-koennen-kuerbiskerne-wirklich-helfen-.html",
       "tipo": "externo",
-      "texto": "Pubmed Central: Studie zu Tinnitus-Belastung (PMC10589196)",
+      "texto": "Prostatabeschwerden: Können Kürbiskerne wirklich helfen? – t-online",
       "status": 200,
-      "final": "https://pmc.ncbi.nlm.nih.gov:443/articles/PMC10589196/",
+      "final": "https://www.t-online.de/gesundheit/krankheiten-symptome/prostataprobleme/id_100678590/prostatabeschwerden-koennen-kuerbiskerne-wirklich-helfen-.html",
+      "problema": null,
+      "posts": [
+        {
+          "id": 95,
+          "titulo": "Kürbiskerne Prostata: Was die Studien wirklich zeigen (und was nicht)",
+          "url": "https://brasmed.de/kuerbiskerne-prostata/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
+      "url": "https://vitalmagazin.com/kuerbiskerne-gesund-kuerbiskernoel/",
+      "tipo": "externo",
+      "texto": "Kürbiskerne gesund? Kürbiskernöl – Vital Magazin",
+      "status": 200,
+      "final": "https://vitalmagazin.com/kuerbiskerne-gesund-kuerbiskernoel/",
+      "problema": null,
+      "posts": [
+        {
+          "id": 95,
+          "titulo": "Kürbiskerne Prostata: Was die Studien wirklich zeigen (und was nicht)",
+          "url": "https://brasmed.de/kuerbiskerne-prostata/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
+      "url": "https://www.dasrehaportal.de/erkrankungen/tinnitus",
+      "tipo": "externo",
+      "texto": "Rehaportal",
+      "status": 200,
+      "final": "https://www.dasrehaportal.de/erkrankungen/tinnitus",
       "problema": null,
       "posts": [
         {
           "id": 120,
-          "titulo": "Rauschen im Ohr: Ursachen, wann zum Arzt und wie Tinnitus-Training im Alltag hilft",
+          "titulo": "Rauschen im Ohr: Ursachen, wann zum Arzt und was hilft",
           "url": "https://brasmed.de/rauschen-im-ohr-ursachen-arzt-tinnitus-training/"
         }
       ],
@@ -7313,16 +8022,84 @@
       "corrigido": false
     },
     {
-      "url": "https://www.t-online.de/gesundheit/krankheiten-symptome/tinnitus/id_81255392/tinnitus-wann-sie-zum-arzt-gehen-sollten.html",
+      "url": "https://www.aok.de/pk/magazin/koerper-psyche/organe/chronischer-tinnitus-ursachen-symptome-und-behandlung/",
       "tipo": "externo",
-      "texto": "T-Online: Tinnitus – wann Sie zum Arzt gehen sollten",
+      "texto": "AOK: Chronischer Tinnitus, Ursachen, Symptome und Behandlung",
       "status": 200,
-      "final": "https://www.t-online.de/gesundheit/krankheiten-symptome/tinnitus/id_81255392/tinnitus-wann-sie-zum-arzt-gehen-sollten.html",
+      "final": "https://www.aok.de/pk/magazin/koerper-psyche/organe/chronischer-tinnitus-ursachen-symptome-und-behandlung/",
       "problema": null,
       "posts": [
         {
           "id": 120,
-          "titulo": "Rauschen im Ohr: Ursachen, wann zum Arzt und wie Tinnitus-Training im Alltag hilft",
+          "titulo": "Rauschen im Ohr: Ursachen, wann zum Arzt und was hilft",
+          "url": "https://brasmed.de/rauschen-im-ohr-ursachen-arzt-tinnitus-training/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
+      "url": "https://www.gesundheitsinformation.de/ohrgeraeusche-tinnitus.html",
+      "tipo": "externo",
+      "texto": "gesundheitsinformation.de: Ohrgeräusche (Tinnitus)",
+      "status": 200,
+      "final": "https://www.gesundheitsinformation.de/ohrgeraeusche-tinnitus.html",
+      "problema": null,
+      "posts": [
+        {
+          "id": 120,
+          "titulo": "Rauschen im Ohr: Ursachen, wann zum Arzt und was hilft",
+          "url": "https://brasmed.de/rauschen-im-ohr-ursachen-arzt-tinnitus-training/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
+      "url": "https://www.presseportal.de/pm/70547/6360735",
+      "tipo": "externo",
+      "texto": "Presseportal: Auswertung zur Verbreitung von Tinnitus",
+      "status": 200,
+      "final": "https://www.presseportal.de/pm/70547/6360735",
+      "problema": null,
+      "posts": [
+        {
+          "id": 120,
+          "titulo": "Rauschen im Ohr: Ursachen, wann zum Arzt und was hilft",
+          "url": "https://brasmed.de/rauschen-im-ohr-ursachen-arzt-tinnitus-training/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
+      "url": "https://www.tinnitus-shg-daun.de/tinitus/",
+      "tipo": "externo",
+      "texto": "Tinnitus-Selbsthilfe Daun: Tinnitus",
+      "status": 200,
+      "final": "https://www.tinnitus-shg-daun.de/tinitus/",
+      "problema": null,
+      "posts": [
+        {
+          "id": 120,
+          "titulo": "Rauschen im Ohr: Ursachen, wann zum Arzt und was hilft",
+          "url": "https://brasmed.de/rauschen-im-ohr-ursachen-arzt-tinnitus-training/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
+      "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8545742/",
+      "tipo": "externo",
+      "texto": "PubMed Central: Pilotstudie zu Tinnitus (PMC8545742)",
+      "status": 200,
+      "final": "https://pmc.ncbi.nlm.nih.gov:443/articles/PMC8545742/",
+      "problema": null,
+      "posts": [
+        {
+          "id": 120,
+          "titulo": "Rauschen im Ohr: Ursachen, wann zum Arzt und was hilft",
           "url": "https://brasmed.de/rauschen-im-ohr-ursachen-arzt-tinnitus-training/"
         }
       ],
@@ -7573,23 +8350,6 @@
       "texto": "Prospektive Kohortenstudien zu Rückenschmerzen (SHIP-TREND, Zenodo)",
       "status": 200,
       "final": "https://zenodo.org/records/12545977",
-      "problema": null,
-      "posts": [
-        {
-          "id": 336,
-          "titulo": "Übungen gegen Schmerzen im unteren Rücken: Was wirklich hilft",
-          "url": "https://brasmed.de/uebungen-unterer-ruecken-schmerzen/"
-        }
-      ],
-      "no_catalogo": false,
-      "corrigido": false
-    },
-    {
-      "url": "https://www.ad-hoc-news.de/wissenschaft/rueckenschmerzen-leitlinien-review-raet-zu-bewegung-statt-routine-scans/70411156",
-      "tipo": "externo",
-      "texto": "Leitlinien-Review: Bewegung statt Routine-Scans (ad-hoc-news)",
-      "status": 200,
-      "final": "https://www.ad-hoc-news.de/wissenschaft/rueckenschmerzen-leitlinien-review-raet-zu-bewegung-statt-routine-scans/70411156",
       "problema": null,
       "posts": [
         {
@@ -7855,6 +8615,23 @@
       "corrigido": false
     },
     {
+      "url": "https://mediatum.ub.tum.de/doc/1099268/1099268.pdf",
+      "tipo": "externo",
+      "texto": "Dissertation TU München (Prävalenz Geräuschüberempfindlichkeit)",
+      "status": 200,
+      "final": "https://mediatum.ub.tum.de/doc/1099268/1099268.pdf",
+      "problema": null,
+      "posts": [
+        {
+          "id": 233,
+          "titulo": "Hyperakusis: Symptome, Ursachen und was im Alltag wirklich hilft",
+          "url": "https://brasmed.de/hyperakusis-symptome-ursachen-umgang/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
       "url": "https://www.neuroces.de/post/panikattacken-verstehen",
       "tipo": "externo",
       "texto": "neuroces.de",
@@ -7917,6 +8694,23 @@
           "id": 238,
           "titulo": "Panikattacke: Symptome, Ursachen und was im Akutfall wirklich hilft",
           "url": "https://brasmed.de/panikattacke-symptome-ursachen-hilfe/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
+      "url": "https://de.wikipedia.org/wiki/Verlustangst",
+      "tipo": "externo",
+      "texto": "Verlustangst auf Wikipedia",
+      "status": 200,
+      "final": "https://de.wikipedia.org/wiki/Verlustangst",
+      "problema": null,
+      "posts": [
+        {
+          "id": 245,
+          "titulo": "Verlustangst im Erwachsenenalter: Ursachen, Symptome und was wirklich hilft",
+          "url": "https://brasmed.de/verlustangst-ursachen-symptome-hilfe/"
         }
       ],
       "no_catalogo": false,
@@ -8234,6 +9028,23 @@
       "corrigido": false
     },
     {
+      "url": "https://de.wikipedia.org/wiki/Trennungsangstst%C3%B6rung_bei_Erwachsenen",
+      "tipo": "externo",
+      "texto": "Wikipedia: Trennungsangststörung bei Erwachsenen",
+      "status": 200,
+      "final": "https://de.wikipedia.org/wiki/Trennungsangstst%C3%B6rung_bei_Erwachsenen",
+      "problema": null,
+      "posts": [
+        {
+          "id": 36,
+          "titulo": "Verlustangst: Symptome erkennen und überwinden",
+          "url": "https://brasmed.de/verlustangst-symptome-erkennen-und-ueberwinden/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
       "url": "https://www.pharmazeutische-zeitung.de/mit-apps-gegen-depression-und-angststoerungen-128728/",
       "tipo": "externo",
       "texto": "Pharmazeutische Zeitung zu Apps gegen Angst und Depression",
@@ -8334,6 +9145,28 @@
       ],
       "no_catalogo": false,
       "corrigido": false
+    },
+    {
+      "url": "https://fmm33.doctorzakaria.com/l/?sub1=brasmed",
+      "tipo": "externo",
+      "texto": "",
+      "status": 200,
+      "final": "https://fmm33.doctorzakaria.com/l?sub1=brasmed",
+      "problema": null,
+      "posts": [],
+      "no_catalogo": true,
+      "corrigido": false
+    },
+    {
+      "url": "https://8aupc.doctorekiw.com/l/?sub1=brasmed",
+      "tipo": "externo",
+      "texto": "",
+      "status": 200,
+      "final": "https://8aupc.doctorekiw.com/l?sub1=brasmed",
+      "problema": null,
+      "posts": [],
+      "no_catalogo": true,
+      "corrigido": false
     }
   ],
   "auditoria": [
@@ -8341,8 +9174,8 @@
       "url": "https://brasmed.de/cholesterinsenker-ohne-statine/",
       "titulo": "Cholesterinsenker ohne Statine: Was wirklich hilft und was nicht",
       "palavras": 4303,
-      "tempo": 1.4,
-      "kb": 122,
+      "tempo": 0.9,
+      "kb": 120,
       "title": "Cholesterinsenker ohne Statine: Alternativen, Belege und Fragen an den Arzt",
       "descricao": "Alternative zu Statinen: Ezetimib, Bempedoinsäure, Pflanzensterine und mehr. Was zu hohem LDL-Cholesterin im Blut belegt ist und welche Fragen du dem Arzt stellen solltest.",
       "links_internos": 0,
@@ -8364,45 +9197,45 @@
       "nota": 82
     },
     {
-      "url": "https://brasmed.de/tur-p-ablauf-risiken-erholung/",
-      "titulo": "TUR-P: Ablauf, Risiken und Erholung verständlich erklärt",
-      "palavras": 3728,
-      "tempo": 3.4,
-      "kb": 119,
-      "title": "TUR-P (TURP): Ablauf, Risiken und Erholung bei gutartiger Prostatavergrößerung",
-      "descricao": "TUR-P bzw. TURP bei gutartiger Prostatavergrößerung: Ablauf, Dauer von 60 bis 90 Minuten, Risiken, Erholungszeit und Alternativen wie HoLEP verständlich erklärt.",
-      "links_internos": 3,
+      "url": "https://brasmed.de/reizblase-frau-was-hilft/",
+      "titulo": "Reizblase Frau: Was hilft? Symptome, Ursachen und Behandlung",
+      "palavras": 4531,
+      "tempo": 1.0,
+      "kb": 136,
+      "title": "Reizblase bei Frauen: Symptome, Ursachen, Behandlung",
+      "descricao": "Gereizte Blase bei Frauen: Symptome, Ursachen, Blasentraining, Medikamente und Heilpflanzen wie Brennnessel oder Arzneikürbis (Kürbiskerne). Was belegt ist und wann Sie zum Arzt gehen sollten.",
+      "links_internos": 0,
       "imagens_sem_alt": 0,
       "problemas": [
         [
           "baixa",
-          "título com 78 caracteres (o Google corta depois de ~60)"
+          "descrição com 192 caracteres (ideal 120-155)"
         ],
         [
           "media",
-          "página demorou 3.4s para responder"
+          "só 0 link(s) interno(s): ligue a outros posts do blog"
         ]
       ],
       "nota": 86
     },
     {
-      "url": "https://brasmed.de/tur-p-prostata-operation-ablauf-risiken/",
-      "titulo": "TUR-P: Ablauf, Risiken und Erholung bei der Prostata-OP",
-      "palavras": 4299,
-      "tempo": 3.4,
-      "kb": 125,
-      "title": "TUR-P: Ablauf, Narkose, Risiken und Erholung bei Prostatavergrößerung",
-      "descricao": "TUR-P erklärt: Ablauf, Narkose, Erholungszeit, Risiken, überschüssiges Prostatagewebe und häufige Fragen, mit ehrlichen Grenzen der Datenlage.",
-      "links_internos": 3,
+      "url": "https://brasmed.de/blutzucker-nach-dem-essen-normalwerte/",
+      "titulo": "Blutzucker nach dem Essen: Normalwerte, Grenzwerte und Tipps",
+      "palavras": 4873,
+      "tempo": 0.9,
+      "kb": 119,
+      "title": "Blutzucker nach dem Essen: Normalwerte, Grenzwerte, glykämischer Index",
+      "descricao": "Richtwerte für Blutzucker nach dem Essen nach 1 und 2 Stunden, Zielwerte bei Diabetes, Messung und glykämischer Index. Mit Quellen, FAQ und ehrlichen Tipps.",
+      "links_internos": 1,
       "imagens_sem_alt": 0,
       "problemas": [
         [
           "baixa",
-          "título com 69 caracteres (o Google corta depois de ~60)"
+          "título com 70 caracteres (o Google corta depois de ~60)"
         ],
         [
           "media",
-          "página demorou 3.4s para responder"
+          "só 1 link(s) interno(s): ligue a outros posts do blog"
         ]
       ],
       "nota": 86
@@ -8411,8 +9244,8 @@
       "url": "https://brasmed.de/morgenzucker-senken/",
       "titulo": "Morgenzucker senken: Ursachen erkennen und wirksame Schritte gehen",
       "palavras": 3421,
-      "tempo": 1.9,
-      "kb": 118,
+      "tempo": 0.9,
+      "kb": 115,
       "title": "Morgenzucker senken: Dawn-Phänomen, Ursachen und Schritte",
       "descricao": "Morgenzucker senken: Dawn-Phänomen verstehen, Blutzuckerwerten und Blutzuckerspiegel mit Ernährung und Bewegung beeinflussen, Warnzeichen erkennen und wissen, wann du zum Arzt gehst.",
       "links_internos": 0,
@@ -8433,8 +9266,8 @@
       "url": "https://brasmed.de/blutzucker-normalwerte/",
       "titulo": "Blutzucker Normalwerte: Tabelle, Werte und was sie bedeuten",
       "palavras": 3517,
-      "tempo": 1.8,
-      "kb": 108,
+      "tempo": 0.8,
+      "kb": 110,
       "title": "Blutzucker Normalwerte: Tabelle, Grenzwerte und Einordnung",
       "descricao": "Blutzucker Normalwerte: nüchtern unter 100 mg/dl, nach dem Essen unter 140 mg/dl. Mit Tabelle, Blutzuckermessung, Diabetes-Grenzwerten und Warnzeichen verständlich erklärt.",
       "links_internos": 0,
@@ -8455,8 +9288,8 @@
       "url": "https://brasmed.de/moringa-wirkung-einnahme-nebenwirkungen/",
       "titulo": "Moringa Wirkung: Was die Studien wirklich zeigen – und was nicht",
       "palavras": 3947,
-      "tempo": 2.0,
-      "kb": 124,
+      "tempo": 0.9,
+      "kb": 121,
       "title": "Moringa Wirkung und Einnahme: Was belegt ist und was nur Werbung ist",
       "descricao": "Was kann Moringa wirklich? Der ehrliche Check zu Moringa Wirkung, Einnahme von Moringa, Studienlage und Nebenwirkungen – mit Quellen und klaren Grenzen.",
       "links_internos": 1,
@@ -8477,8 +9310,8 @@
       "url": "https://brasmed.de/abnehmpillen-was-wirklich-hilft/",
       "titulo": "Abnehmpillen: Was wirklich hilft – und wovor du dich hüten solltest",
       "palavras": 4543,
-      "tempo": 2.4,
-      "kb": 130,
+      "tempo": 0.9,
+      "kb": 127,
       "title": "Abnehmpillen im Test: Wirkstoffe, Nebenwirkungen und sichere Kauftipps",
       "descricao": "Abnehmpillen im Faktencheck: Semaglutid, mögliche Nebenwirkungen, Warnungen von Behörden und ab BMI 27 ärztlicher Rat vor dem Kauf.",
       "links_internos": 0,
@@ -8499,8 +9332,8 @@
       "url": "https://brasmed.de/ketogene-ernaehrung/",
       "titulo": "Ketogene Ernährung: Wirkung, Erlaubtes und Risiken nach aktuellem Studienstand",
       "palavras": 4258,
-      "tempo": 1.4,
-      "kb": 120,
+      "tempo": 1.1,
+      "kb": 121,
       "title": "Ketogene Ernährung: Ketose, Wirkung und Risiken im Check",
       "descricao": "Ketogene Ernährung erklärt: Ketose (Stoffwechsel), sogenannte Ketonkörper, erlaubte Lebensmittel, Studienlage zur Gewichtsreduktion und Risiken sowie wann du vorher ärztlichen Rat brauchst.",
       "links_internos": 1,
@@ -8518,19 +9351,19 @@
       "nota": 86
     },
     {
-      "url": "https://brasmed.de/moringa-kapseln-wirkung-dosierung-kauf-check/",
-      "titulo": "Moringa Kapseln: Wirkung, Dosierung und worauf du beim Kauf achten solltest",
-      "palavras": 3604,
-      "tempo": 3.5,
-      "kb": 117,
-      "title": "Moringa Kapseln Bio: Dosierung, Studienlage & Kauf-Check",
-      "descricao": "Moringa Kapseln im Check: Dosis pro Kapsel, Studienlage, Zutaten und Kaufcheck. Was belegt ist und worauf du bei Bio Moringa Kapseln achten solltest.",
-      "links_internos": 2,
+      "url": "https://brasmed.de/naechtlicher-harndrang-mann/",
+      "titulo": "Nächtlicher Harndrang beim Mann: Ursachen, Prostata und Behandlung",
+      "palavras": 4850,
+      "tempo": 0.9,
+      "kb": 129,
+      "title": "Nächtlicher Harndrang beim Mann: Ursachen, Prostata, Behandlung",
+      "descricao": "Nächtlicher Harndrang beim Mann: Ursachen wie Prostata, Trinkmenge am Abend und Schlafapnoe, was selbst hilft, Warnsignale und Diagnose mit Miktionsprotokoll.",
+      "links_internos": 0,
       "imagens_sem_alt": 0,
       "problemas": [
         [
           "media",
-          "página demorou 3.5s para responder"
+          "só 0 link(s) interno(s): ligue a outros posts do blog"
         ]
       ],
       "nota": 90
@@ -8539,8 +9372,8 @@
       "url": "https://brasmed.de/abnehmen-ohne-sport/",
       "titulo": "Abnehmen ohne Sport: Geht das wirklich und wie?",
       "palavras": 3830,
-      "tempo": 1.9,
-      "kb": 115,
+      "tempo": 0.9,
+      "kb": 116,
       "title": "Abnehmen ohne Sport: Geht das? Fakten, Stoffwechsel, Plan",
       "descricao": "Abnehmen ohne Sport über Kaloriendefizit, Stoffwechsel und gesunde Ernährung: Fakten, DGE-Empfehlung von höchstens 0,5 kg pro Woche, Jo-Jo-Effekt und Alltagsplan.",
       "links_internos": 1,
@@ -8557,8 +9390,8 @@
       "url": "https://brasmed.de/abnehmen-gesund-und-nachhaltig/",
       "titulo": "Abnehmen: Gesund und nachhaltig – was wirklich hilft",
       "palavras": 3829,
-      "tempo": 1.7,
-      "kb": 118,
+      "tempo": 0.8,
+      "kb": 119,
       "title": "Gesund abnehmen: Was wirklich hilft und nachhaltig wirkt",
       "descricao": "Gesund und nachhaltig abnehmen: richtige Ernährung, Portionen, Bewegung und belastbare Zahlen. Ehrlich erklärt, ohne Crash-Diät.",
       "links_internos": 1,
@@ -8575,8 +9408,8 @@
       "url": "https://brasmed.de/keto-rezeptbuch-rezepte-kauf-check/",
       "titulo": "Keto-Kochbuch: Welches Rezeptbuch im Alltag wirklich hilft",
       "palavras": 3808,
-      "tempo": 1.8,
-      "kb": 119,
+      "tempo": 0.9,
+      "kb": 116,
       "title": "Keto Rezeptbuch im Check: Low Carb Rezepte und Kauf-Check",
       "descricao": "Keto Rezeptbuch im Check: ketogenes Kochbuch, Low Carb Rezepte, Nährwerte, Einstieg in die Keto Diät und ein ehrlicher Kauf-Check. Jetzt verständlich lesen.",
       "links_internos": 0,
@@ -8593,8 +9426,8 @@
       "url": "https://brasmed.de/langzeitzuckerwert-normalwerte-hba1c/",
       "titulo": "Langzeitzuckerwert: Normalwerte, HbA1c und was du jetzt tun kannst",
       "palavras": 3583,
-      "tempo": 2.0,
-      "kb": 122,
+      "tempo": 1.0,
+      "kb": 120,
       "title": "Langzeitzuckerwert (HbA1c-Wert): Normalwerte und Deutung",
       "descricao": "Langzeitblutzuckerwert und HbA1c-Wert erklärt: was der Langzeitzuckerwert zeigt, welche Normalwerte gelten und wann du ärztlichen Rat brauchst.",
       "links_internos": 0,
@@ -8611,8 +9444,8 @@
       "url": "https://brasmed.de/cholesterin-senken/",
       "titulo": "Cholesterin senken: Was wirklich hilft, wo die Grenzen liegen und wann Medikamente nötig sind",
       "palavras": 3740,
-      "tempo": 1.7,
-      "kb": 119,
+      "tempo": 0.9,
+      "kb": 117,
       "title": "Cholesterinspiegel senken: Ernährung, Bewegung und ehrliche Tipps",
       "descricao": "Cholesterinspiegel senken mit Ernährung und Bewegung: Was Studien zeigen, wann Medikamente notwendig sind und wann du zum Arzt solltest.",
       "links_internos": 1,
@@ -8629,8 +9462,8 @@
       "url": "https://brasmed.de/innere-unruhe-ursachen-symptome-hilfe/",
       "titulo": "Innere Unruhe: Ursachen, Symptome und was wirklich hilft",
       "palavras": 3608,
-      "tempo": 1.4,
-      "kb": 120,
+      "tempo": 0.9,
+      "kb": 118,
       "title": "Innere Unruhe: Symptome, Ursachen und Behandlungsmöglichkeiten",
       "descricao": "Innere Unruhe verstehen: typische Symptome, Ursachen, Behandlungsmöglichkeiten und wann Sie zum Arzt sollten. Ehrlich eingeordnet, ohne Heilversprechen.",
       "links_internos": 1,
@@ -8647,8 +9480,8 @@
       "url": "https://brasmed.de/immunsystem-staerken-hausmittel/",
       "titulo": "Immunsystem stärken mit Hausmitteln: Was wirklich hilft und was nicht",
       "palavras": 3429,
-      "tempo": 1.9,
-      "kb": 115,
+      "tempo": 0.8,
+      "kb": 113,
       "title": "Immunsystem unterstützen: Hausmittel mit Belegen",
       "descricao": "Tipps für starke Abwehrkräfte: Immunsystem unterstützen mit richtiger Ernährung, Schlaf und Hausmitteln. Belege zu Vitamin C und Echinacea kompakt eingeordnet.",
       "links_internos": 1,
@@ -8665,8 +9498,8 @@
       "url": "https://brasmed.de/innere-unruhe-ursachen-symptome-hilfe-2/",
       "titulo": "Innere Unruhe: Symptome, Ursachen und was wirklich hilft",
       "palavras": 4868,
-      "tempo": 2.7,
-      "kb": 132,
+      "tempo": 0.9,
+      "kb": 130,
       "title": "Innere Unruhe und Nervosität: Ursachen, Symptome & Hilfe",
       "descricao": "Innere Unruhe und Nervosität unterscheiden, Symptome und Ursachen erkennen, Warnzeichen für den Arzt kennen und Achtsamkeit sowie Entspannung im Alltag nutzen.",
       "links_internos": 0,
@@ -8683,8 +9516,8 @@
       "url": "https://brasmed.de/uebungen-unterer-ruecken-schmerzen/",
       "titulo": "Übungen gegen Schmerzen im unteren Rücken: Was wirklich hilft",
       "palavras": 4634,
-      "tempo": 1.3,
-      "kb": 129,
+      "tempo": 1.1,
+      "kb": 127,
       "title": "Übungen bei Schmerzen im unteren Rücken: was hilft wirklich",
       "descricao": "Übungen bei Schmerzen im unteren Rücken: Dehnen, Kräftigen, Dosierung und Warnzeichen. Was die Evidenz hergibt und wann du zum Arzt solltest.",
       "links_internos": 1,
@@ -8701,8 +9534,8 @@
       "url": "https://brasmed.de/verlustaengste-ursachen-symptome-hilfe/",
       "titulo": "Verlustangst im Erwachsenenalter: Ursachen, Symptome und Wege heraus",
       "palavras": 4979,
-      "tempo": 1.4,
-      "kb": 128,
+      "tempo": 1.0,
+      "kb": 126,
       "title": "Verlustängste verstehen: Ursachen, Symptome und Hilfe",
       "descricao": "Verlustängste verstehen: Ursachen, Symptome und Trennungsangststörung bei Erwachsenen. Was das DSM-5 dazu sagt, wann du zum Arzt gehst und welche Wege es gibt.",
       "links_internos": 1,
@@ -8719,8 +9552,8 @@
       "url": "https://brasmed.de/panikattacke-symptome-ursachen-hilfe/",
       "titulo": "Panikattacke: Symptome, Ursachen und was im Akutfall wirklich hilft",
       "palavras": 3381,
-      "tempo": 1.4,
-      "kb": 116,
+      "tempo": 0.9,
+      "kb": 113,
       "title": "Panikattacke: Symptome, Ursachen und Hilfe im Akutfall",
       "descricao": "Panikattacke erkennen: Symptome wie Tachykardie und Dyspnoe, Sofort-Hilfe, Herzinfarkt-Abgrenzung und klarer Hinweis, wann du zum Arzt gehst.",
       "links_internos": 1,
@@ -8737,8 +9570,8 @@
       "url": "https://brasmed.de/tinnitus-therapie-und-behandlung-bei-tinnitus/",
       "titulo": "Tinnitus Therapie und Behandlung bei Tinnitus: Was wirklich hilft",
       "palavras": 3430,
-      "tempo": 2.3,
-      "kb": 114,
+      "tempo": 0.9,
+      "kb": 112,
       "title": "Tinnitus Therapie: Was laut Leitlinie hilft und was nicht",
       "descricao": "Tinnitus Therapie im Überblick: Was laut Leitlinie belegt ist, was nicht hilft und wann Sie bei Ohrgeräuschen sofort zum Arzt sollten.",
       "links_internos": 0,
@@ -8755,8 +9588,8 @@
       "url": "https://brasmed.de/abnehmen-in-den-wechseljahren/",
       "titulo": "Abnehmen in den Wechseljahren: Warum es schwerer wird und was wirklich hilft",
       "palavras": 4665,
-      "tempo": 1.9,
-      "kb": 121,
+      "tempo": 0.9,
+      "kb": 122,
       "title": "Abnehmen in den Wechseljahren: Gewicht verlieren mit Strategien, Low Carb und Alltagstipps",
       "descricao": "Abnehmen in den Wechseljahren fällt schwerer? Erfahre, warum Hormone, Muskelabbau und Bauchfett eine Rolle spielen, wie du Gewicht verlieren kannst, Strategien im Alltag integrierst, Low Carb einordnest und wann ärztlicher Rat nötig ist.",
       "links_internos": 2,
@@ -8777,8 +9610,8 @@
       "url": "https://brasmed.de/knieschmerzen-ursachen-symptome-behandlung/",
       "titulo": "Knieschmerzen: Ursachen, Symptome und was wirklich hilft",
       "palavras": 4612,
-      "tempo": 2.5,
-      "kb": 128,
+      "tempo": 0.9,
+      "kb": 125,
       "title": "Knieschmerzen: Ursachen, Behandlung und Warnzeichen – was wirklich hilft",
       "descricao": "Knieschmerzen verstehen: Ursachen, Risikofaktoren, Warnzeichen und Behandlung im Alltag, auch bei fortgeschrittener Kniearthrose – verständlich und mit Quellen erklärt.",
       "links_internos": 2,
@@ -8799,8 +9632,8 @@
       "url": "https://brasmed.de/immunsystem-staerken-2/",
       "titulo": "Immunsystem stärken: Was wirklich hilft und was nicht",
       "palavras": 4159,
-      "tempo": 2.3,
-      "kb": 127,
+      "tempo": 0.9,
+      "kb": 124,
       "title": "Immunsystem stärken: Was Ernährung und erholsamer Schlaf wirklich bewirken",
       "descricao": "Immunsystem stärken mit Ernährung, Bewegung und erholsamem Schlaf: was die Quellen belegen, wie viele Stunden Schlaf pro Nacht sinnvoll sind und was Nahrungsergänzung leisten kann.",
       "links_internos": 6,
@@ -8818,11 +9651,83 @@
       "nota": 92
     },
     {
+      "url": "https://brasmed.de/bluthochdruck-natuerlich-senken/",
+      "titulo": "Bluthochdruck natürlich senken: Lebensmittel, Lebensstil und Hausmittel im Überblick",
+      "palavras": 3698,
+      "tempo": 0.9,
+      "kb": 119,
+      "title": "Bluthochdruck natürlich senken ohne Medikamente: Was wirklich hilft",
+      "descricao": "Bluthochdruck natürlich senken: Blutdruckwerte, Ernährung, Salz, Bewegung und Grenzen laut Studien, mit klaren Zielwerten und Arztcheck.",
+      "links_internos": 2,
+      "imagens_sem_alt": 0,
+      "problemas": [
+        [
+          "baixa",
+          "título com 67 caracteres (o Google corta depois de ~60)"
+        ]
+      ],
+      "nota": 96
+    },
+    {
+      "url": "https://brasmed.de/knorpelaufbau-gelenke/",
+      "titulo": "Knorpelaufbau Gelenke: Ursachen, Nährstoffe und Bewegung",
+      "palavras": 4399,
+      "tempo": 1.0,
+      "kb": 125,
+      "title": "Knorpelaufbau Gelenke: Was Studien zu Knorpelschaden zeigen",
+      "descricao": "Kann Knorpel nachwachsen? Aufbau und Funktion des Gelenkknorpels, Rolle des subchondralen Knochens, Leitlinien, Studien zu Nährstoffen und Bewegung, ehrlich eingeordnet.",
+      "links_internos": 3,
+      "imagens_sem_alt": 0,
+      "problemas": [
+        [
+          "baixa",
+          "descrição com 169 caracteres (ideal 120-155)"
+        ]
+      ],
+      "nota": 96
+    },
+    {
+      "url": "https://brasmed.de/tur-p-ablauf-risiken-erholung/",
+      "titulo": "TUR-P: Ablauf, Risiken und Erholung verständlich erklärt",
+      "palavras": 3728,
+      "tempo": 0.9,
+      "kb": 117,
+      "title": "TUR-P (TURP): Ablauf, Risiken und Erholung bei gutartiger Prostatavergrößerung",
+      "descricao": "TUR-P bzw. TURP bei gutartiger Prostatavergrößerung: Ablauf, Dauer von 60 bis 90 Minuten, Risiken, Erholungszeit und Alternativen wie HoLEP verständlich erklärt.",
+      "links_internos": 3,
+      "imagens_sem_alt": 0,
+      "problemas": [
+        [
+          "baixa",
+          "título com 78 caracteres (o Google corta depois de ~60)"
+        ]
+      ],
+      "nota": 96
+    },
+    {
+      "url": "https://brasmed.de/tur-p-prostata-operation-ablauf-risiken/",
+      "titulo": "TUR-P: Ablauf, Risiken und Erholung bei der Prostata-OP",
+      "palavras": 4299,
+      "tempo": 0.9,
+      "kb": 125,
+      "title": "TUR-P: Ablauf, Narkose, Risiken und Erholung bei Prostatavergrößerung",
+      "descricao": "TUR-P erklärt: Ablauf, Narkose, Erholungszeit, Risiken, überschüssiges Prostatagewebe und häufige Fragen, mit ehrlichen Grenzen der Datenlage.",
+      "links_internos": 3,
+      "imagens_sem_alt": 0,
+      "problemas": [
+        [
+          "baixa",
+          "título com 69 caracteres (o Google corta depois de ~60)"
+        ]
+      ],
+      "nota": 96
+    },
+    {
       "url": "https://brasmed.de/cortisol-abbau-was-wirklich-hilft/",
       "titulo": "Cortisol abbauen: Was wirklich hilft (und was nur gut klingt)",
       "palavras": 3548,
-      "tempo": 1.6,
-      "kb": 122,
+      "tempo": 0.9,
+      "kb": 120,
       "title": "Cortisol senken: Was Studien wirklich zeigen und was im Alltag hilft",
       "descricao": "Cortisol senken im Alltag: Was Studien zeigen, welche Gewohnheiten, Hausmittel und typische Symptome zählen und wann du zum Arzt solltest.",
       "links_internos": 2,
@@ -8839,8 +9744,8 @@
       "url": "https://brasmed.de/immunsystem-staerken-testsieger/",
       "titulo": "Immunsystem stärken Testsieger: Was Tests wirklich zeigen",
       "palavras": 4390,
-      "tempo": 1.8,
-      "kb": 126,
+      "tempo": 0.9,
+      "kb": 124,
       "title": "Immunsystem stärken: Testsieger, Belege und Wirksamkeit",
       "descricao": "Gibt es einen Testsieger fürs Immunsystem? Was Stiftung Warentest zu Vitamin A, Vitaminen, Zink und Immun-Präparaten sagt und wie Sie Wirksamkeit und Erkältungszeit einordnen.",
       "links_internos": 2,
@@ -8857,8 +9762,8 @@
       "url": "https://brasmed.de/rauschen-auf-einem-ohr/",
       "titulo": "Rauschen auf einem Ohr: Ursachen, Warnzeichen und was Sie jetzt tun können",
       "palavras": 4958,
-      "tempo": 1.8,
-      "kb": 129,
+      "tempo": 0.9,
+      "kb": 126,
       "title": "Rauschen im Ohr einseitig: Ursachen, Warnzeichen und Abklärung beim Arzt",
       "descricao": "Rauschen im Ohr einseitig oder pulsierend? Mögliche Ursachen, Durchblutungsstörungen, Warnzeichen und wann Sie zum Arzt gehen sollten.",
       "links_internos": 2,
@@ -8875,8 +9780,8 @@
       "url": "https://brasmed.de/prostatahyperplasie-symptome-behandlung/",
       "titulo": "Prostatahyperplasie: Symptome, Ursachen und Behandlung verständlich erklärt",
       "palavras": 4179,
-      "tempo": 0.2,
-      "kb": 128,
+      "tempo": 0.9,
+      "kb": 126,
       "title": "Vergrößerte Prostata (BPH): Symptome, Ursachen, Diagnostik und Therapie",
       "descricao": "Vergrößerte Prostata und Prostatahyperplasie (BPH) verständlich erklärt: Wachstum der Prostata, benigne Prostataobstruktion, PSA, Diagnostik und Therapie.",
       "links_internos": 2,
@@ -8893,8 +9798,8 @@
       "url": "https://brasmed.de/vergroesserte-prostata/",
       "titulo": "Vergrößerte Prostata: Symptome, Ursachen und was wirklich hilft",
       "palavras": 5316,
-      "tempo": 1.7,
-      "kb": 132,
+      "tempo": 1.3,
+      "kb": 129,
       "title": "Prostata vergrößert (BPH): Symptome, Ursachen, Behandlung",
       "descricao": "Prostata vergrößert? Gutartige Prostatavergrößerung (BPH) verständlich erklärt: Symptome, Miktion, Untersuchungen, Behandlung und was Studien zu Pflanzenstoffen zeigen.",
       "links_internos": 3,
@@ -8911,8 +9816,8 @@
       "url": "https://brasmed.de/tur-p-prostata-op-ablauf-risiken-erholung/",
       "titulo": "TUR-P: Ablauf, Risiken und Erholung bei der Prostataoperation",
       "palavras": 4447,
-      "tempo": 2.0,
-      "kb": 121,
+      "tempo": 1.3,
+      "kb": 122,
       "title": "TURP bei gutartiger Prostatavergrößerung: Ablauf, Risiken und Heilung nach einer TURP",
       "descricao": "TUR-P bei gutartiger Prostatavergrößerung: Ablauf, monopolare oder bipolare Technik, Risiken, Gewebe und Heilung nach einer TUR-P verständlich erklärt.",
       "links_internos": 8,
@@ -8929,8 +9834,8 @@
       "url": "https://brasmed.de/verstopfung-was-tun/",
       "titulo": "Verstopfung was tun? Sofort-Hilfe, Ursachen und Warnzeichen",
       "palavras": 4520,
-      "tempo": 1.8,
-      "kb": 126,
+      "tempo": 1.3,
+      "kb": 124,
       "title": "Verstopfung was tun? Hausmittel, Ursachen, chronische Obstipation und Warnzeichen",
       "descricao": "Verstopfung was tun? Hausmittel bei Verstopfung, mögliche Ursachen, Stuhlgang und chronische Obstipation verständlich erklärt. Wann zum Arzt?",
       "links_internos": 5,
@@ -8947,8 +9852,8 @@
       "url": "https://brasmed.de/prostata-verkleinern-gutartige-vergroesserung-was-hilft/",
       "titulo": "Prostata verkleinern: Was bei gutartiger Prostatavergrößerung wirklich hilft",
       "palavras": 3976,
-      "tempo": 1.7,
-      "kb": 113,
+      "tempo": 1.3,
+      "kb": 114,
       "title": "Prostata verkleinern: Was bei gutartiger Vergrößerung der Prostata wirklich hilft",
       "descricao": "Prostata verkleinern ohne Mythen: Was Medikamente, Operation und Pflanzen bei gutartiger Vergrößerung der Prostata (BPH) leisten – mit Quellen.",
       "links_internos": 3,
@@ -8965,10 +9870,28 @@
       "url": "https://brasmed.de/darmflora-aufbauen/",
       "titulo": "Darmflora aufbauen: Was wirklich hilft und was nicht",
       "palavras": 4749,
-      "tempo": 1.8,
-      "kb": 131,
+      "tempo": 1.3,
+      "kb": 129,
       "title": "Darmflora stärken: Was wirklich hilft und was nicht",
       "descricao": "Darmflora stärken mit Ballaststoffen und Alltagsgewohnheiten: was Studien zu Probiotika wirklich zeigen, welche Antibiotika-Folgen zählen und wann du zur Ärztin gehst.",
+      "links_internos": 2,
+      "imagens_sem_alt": 0,
+      "problemas": [
+        [
+          "baixa",
+          "descrição com 167 caracteres (ideal 120-155)"
+        ]
+      ],
+      "nota": 96
+    },
+    {
+      "url": "https://brasmed.de/kuerbiskerne-prostata/",
+      "titulo": "Kürbiskerne Prostata: Was die Studien wirklich zeigen (und was nicht)",
+      "palavras": 3543,
+      "tempo": 1.0,
+      "kb": 112,
+      "title": "Kürbiskerne bei der Prostata: Studien, Dosis und Grenzen",
+      "descricao": "GRANU-Studie, Donau-Universität Krems und die Dosierung im Überblick: was Kürbiskerne bei Prostatabeschwerden belegen und wann du zum Arzt musst. Ohne Heilversprechen.",
       "links_internos": 2,
       "imagens_sem_alt": 0,
       "problemas": [
@@ -8983,8 +9906,8 @@
       "url": "https://brasmed.de/moringa-wirkung/",
       "titulo": "Moringa Wirkung: Was der „Wunderbaum“ wirklich kann – und was nicht",
       "palavras": 3978,
-      "tempo": 1.3,
-      "kb": 110,
+      "tempo": 1.0,
+      "kb": 108,
       "title": "Moringa Wirkung: Was der „Wunderbaum“ wirklich kann – und was nicht",
       "descricao": "Moringa gilt als Superfood, doch was ist an der Wirkung dran? Wir ordnen Nährstoffe, Studienlage, Risiken und Wechselwirkungen ehrlich für dich ein.",
       "links_internos": 3,
@@ -9001,8 +9924,8 @@
       "url": "https://brasmed.de/verlustangst-ursachen-symptome-hilfe/",
       "titulo": "Verlustangst im Erwachsenenalter: Ursachen, Symptome und was wirklich hilft",
       "palavras": 3618,
-      "tempo": 1.3,
-      "kb": 120,
+      "tempo": 0.9,
+      "kb": 117,
       "title": "Verlustangst: Ursachen, Symptome & was wirklich hilft",
       "descricao": "Verlustangst erkennen: typische Symptome, Auslöser und realistische Wege, damit umzugehen. Mit ehrlicher Einordnung, Checkliste und Hinweisen, wann du zum Arzt gehen solltest.",
       "links_internos": 3,
@@ -9019,8 +9942,8 @@
       "url": "https://brasmed.de/bindungsangst-symptom-ursachen-und-wege-heraus/",
       "titulo": "Bindungsangst erkennen: Symptome, Ursachen und Wege heraus",
       "palavras": 3527,
-      "tempo": 2.2,
-      "kb": 120,
+      "tempo": 1.0,
+      "kb": 118,
       "title": "Bindungsangst erkennen: Symptome, Ursachen und Wege heraus",
       "descricao": "Du sehnst dich nach Nähe und willst gleichzeitig weglaufen? Dieser Ratgeber erklärt, was Bindungsangst ist, woran du sie erkennst, woher sie kommt und welche Wege es gibt – ehrlich und ohne Heilsversprechen.",
       "links_internos": 2,
@@ -9037,8 +9960,8 @@
       "url": "https://brasmed.de/innere-unruhe-symptome-ursachen-behandlung-2/",
       "titulo": "Innere Unruhe: Symptome, Ursachen und Behandlung",
       "palavras": 3364,
-      "tempo": 2.2,
-      "kb": 116,
+      "tempo": 0.8,
+      "kb": 114,
       "title": "Innere Unruhe: Symptome, Ursachen & Behandlungsmöglichkeiten",
       "descricao": "Innere Unruhe erkennen: Symptome, Ursachen für innere Unruhe, Schlafzusammenhang, Behandlungsmöglichkeiten und wann du zum Arzt solltest. Ehrlich geprüft, ohne Heilversprechen.",
       "links_internos": 2,
@@ -9052,11 +9975,24 @@
       "nota": 96
     },
     {
+      "url": "https://brasmed.de/hba1c-senken/",
+      "titulo": "HbA1c senken: Was wirklich hilft und was Betasulin verspricht",
+      "palavras": 3820,
+      "tempo": 0.9,
+      "kb": 114,
+      "title": "HbA1c senken: Was wirklich hilft und was Betasulin kann",
+      "descricao": "HbA1c senken mit Ernährung, Bewegung und ärztlicher Begleitung: Normwerte, Hypoglykämie-Warnzeichen und eine unabhängige Einordnung von Betasulin.",
+      "links_internos": 2,
+      "imagens_sem_alt": 0,
+      "problemas": [],
+      "nota": 100
+    },
+    {
       "url": "https://brasmed.de/kniearthrose-symptome-behandlung/",
       "titulo": "Kniearthrose: Symptome, Ursachen und was wirklich hilft",
       "palavras": 5300,
-      "tempo": 2.8,
-      "kb": 116,
+      "tempo": 0.9,
+      "kb": 119,
       "title": "Kniearthrose: Symptome, Grad 1-4, Therapie, Reha und OP",
       "descricao": "Kniearthrose verständlich erklärt: Symptome, Formen, Grad 1 bis 4, Physiotherapie, Medikamente, künstliches Kniegelenk und Reha. Mit Quellen und Arzt-Hinweisen.",
       "links_internos": 2,
@@ -9068,10 +10004,23 @@
       "url": "https://brasmed.de/d-mannose-bei-blasenentzuendung/",
       "titulo": "D-Mannose bei Blasenentzündung: Was wirklich hilft",
       "palavras": 4193,
-      "tempo": 2.9,
-      "kb": 122,
+      "tempo": 0.9,
+      "kb": 120,
       "title": "D-Mannose bei Blasenentzündung: Was Studien wirklich zeigen",
       "descricao": "D-Mannose bei Blasenentzündung: Was die Studien von 2014 und 2024 zeigen, wo ihre Grenzen liegen und wann du zum Arzt solltest.",
+      "links_internos": 2,
+      "imagens_sem_alt": 0,
+      "problemas": [],
+      "nota": 100
+    },
+    {
+      "url": "https://brasmed.de/moringa-kapseln-wirkung-dosierung-kauf-check/",
+      "titulo": "Moringa Kapseln: Wirkung, Dosierung und worauf du beim Kauf achten solltest",
+      "palavras": 3604,
+      "tempo": 0.8,
+      "kb": 115,
+      "title": "Moringa Kapseln Bio: Dosierung, Studienlage & Kauf-Check",
+      "descricao": "Moringa Kapseln im Check: Dosis pro Kapsel, Studienlage, Zutaten und Kaufcheck. Was belegt ist und worauf du bei Bio Moringa Kapseln achten solltest.",
       "links_internos": 2,
       "imagens_sem_alt": 0,
       "problemas": [],
@@ -9081,8 +10030,8 @@
       "url": "https://brasmed.de/moringa-tee-wirkung-zubereitung-risiken/",
       "titulo": "Moringa Tee: Was er wirklich kann und was nicht",
       "palavras": 3885,
-      "tempo": 3.0,
-      "kb": 121,
+      "tempo": 0.9,
+      "kb": 119,
       "title": "Moringa Tee kaufen: Geschmack, Studienlage und Risiken",
       "descricao": "Moringa Tee kaufen? Geschmack, Studienlage, übliche Menge, Risiken bei Medikamenten und worauf du bei Bio-Ware achten solltest, kompakt eingeordnet.",
       "links_internos": 3,
@@ -9094,8 +10043,8 @@
       "url": "https://brasmed.de/bauchfett-verlieren/",
       "titulo": "Bauchfett verlieren: Was wirklich hilft und was nicht",
       "palavras": 4420,
-      "tempo": 1.8,
-      "kb": 124,
+      "tempo": 0.9,
+      "kb": 122,
       "title": "Bauchfett reduzieren und Bauchumfang: Was Studien zeigen",
       "descricao": "Bauchfett zu reduzieren, flachen Bauch und Bauchumfang ab 80 cm einordnen: was Studien zeigen, ohne Versprechen. Jetzt lesen.",
       "links_internos": 3,
@@ -9107,8 +10056,8 @@
       "url": "https://brasmed.de/stoffwechselkur-ablauf-essen-einordnung/",
       "titulo": "Stoffwechselkur und Stoffwechseldiät: Ablauf, Essen und ehrliche Einordnung",
       "palavras": 3646,
-      "tempo": 1.7,
-      "kb": 120,
+      "tempo": 0.9,
+      "kb": 117,
       "title": "Stoffwechselkur & Stoffwechseldiät: Ablauf, Essen, Einordnung",
       "descricao": "Stoffwechselkur und Stoffwechseldiät einfach erklärt: Ablauf, Reduktionsphase, erlaubte Lebensmittel, Beispiel-Tagesplan und ehrliche Einordnung zu Risiken.",
       "links_internos": 2,
@@ -9120,8 +10069,8 @@
       "url": "https://brasmed.de/stoffwechsel-anregen-natuerlich/",
       "titulo": "Stoffwechsel anregen: Was wirklich hilft und was nur gut klingt",
       "palavras": 3592,
-      "tempo": 1.8,
-      "kb": 109,
+      "tempo": 1.0,
+      "kb": 110,
       "title": "Stoffwechsel anregen: Was wirklich hilft und was Mythos ist",
       "descricao": "Stoffwechsel natürlich anregen: Was Studien zeigen, welche Gewohnheiten helfen und wo die Grenzen liegen. Ehrlich, belegt und ohne Versprechen.",
       "links_internos": 3,
@@ -9133,8 +10082,8 @@
       "url": "https://brasmed.de/triglyceride-senken-was-wirklich-hilft/",
       "titulo": "Triglyceride senken: Was wirklich hilft und was nur gut klingt",
       "palavras": 4294,
-      "tempo": 1.8,
-      "kb": 128,
+      "tempo": 0.9,
+      "kb": 126,
       "title": "Triglyceride senken: Triglycerid-Werte richtig einordnen",
       "descricao": "Triglyceride senken mit Ernährung, Bewegung und ärztlichem Rat: Was Triglyceriden im Blut bedeuten, wann Medikamente nötig werden und wo die Grenzen liegen.",
       "links_internos": 2,
@@ -9146,8 +10095,8 @@
       "url": "https://brasmed.de/autogenes-training-einschlafen/",
       "titulo": "Autogenes Training einschlafen: Anleitung, Übungen und was wirklich hilft",
       "palavras": 3875,
-      "tempo": 1.7,
-      "kb": 116,
+      "tempo": 0.9,
+      "kb": 115,
       "title": "Autogenes Training einschlafen: Übung, Fakten, Grenzen",
       "descricao": "Autogenes Training zum Einschlafen: Schwereübung, Wärmeübung und Schritt-für-Schritt-Anleitung, Studienlage und Grenzen erklärt.",
       "links_internos": 2,
@@ -9159,8 +10108,8 @@
       "url": "https://brasmed.de/immunsystem-staerken/",
       "titulo": "Immunsystem stärken: Was wirklich hilft und was nicht",
       "palavras": 4071,
-      "tempo": 2.0,
-      "kb": 127,
+      "tempo": 0.9,
+      "kb": 124,
       "title": "Immunsystem stärken: Was wirklich hilft und was nicht",
       "descricao": "Immunsystem stärken mit gesunder Ernährung, Bewegung, Schlaf und Stressabbau: Was Krankenkassen und das BfR sagen und wo die Beweislage dünn ist.",
       "links_internos": 2,
@@ -9172,8 +10121,8 @@
       "url": "https://brasmed.de/blasenentzuendung-hausmittel/",
       "titulo": "Blasenentzündung Hausmittel: Was wirklich hilft und was nicht",
       "palavras": 3867,
-      "tempo": 1.9,
-      "kb": 121,
+      "tempo": 0.9,
+      "kb": 118,
       "title": "Blasenentzündung Hausmittel: Was hilft, was nicht, wann zum Arzt",
       "descricao": "Blasenentzündung Hausmittel im Check: Evidenz, Warnzeichen, Vorbeugung und wann Sie sofort zum Arzt gehen sollten.",
       "links_internos": 2,
@@ -9185,8 +10134,8 @@
       "url": "https://brasmed.de/harnwegsinfekte-symptome-ursachen-hilfe/",
       "titulo": "Harnwegsinfekte: Symptome, Ursachen und was wirklich hilft",
       "palavras": 4097,
-      "tempo": 1.8,
-      "kb": 124,
+      "tempo": 0.9,
+      "kb": 121,
       "title": "Harnwegsinfektionen: Symptome, Ursachen und Therapie",
       "descricao": "Harnwegsinfekte erkennen: Symptome, Ursachen, ambulant erworbene Harnwegsinfektionen bei Erwachsenen, Diagnostik und wann Sie zum Arzt müssen.",
       "links_internos": 2,
@@ -9198,8 +10147,8 @@
       "url": "https://brasmed.de/abnehmen-gesund-nachhaltig/",
       "titulo": "Abnehmen: Gesund und nachhaltig – was wirklich hilft",
       "palavras": 4735,
-      "tempo": 2.0,
-      "kb": 122,
+      "tempo": 0.9,
+      "kb": 123,
       "title": "Gesund abnehmen: Hilfe beim Abnehmen ohne Crash-Diät",
       "descricao": "Gewicht verlieren mit moderatem Kalorienminus, Bewegung und gesunder Ernährung. Was Kurse für Menschen mit Übergewicht oder Adipositas leisten, ohne Versprechen.",
       "links_internos": 3,
@@ -9211,8 +10160,8 @@
       "url": "https://brasmed.de/knackende-knie-harmlos-oder-warnsignal/",
       "titulo": "Knackende Knie: Harmlos oder Warnsignal?",
       "palavras": 3707,
-      "tempo": 2.2,
-      "kb": 121,
+      "tempo": 0.9,
+      "kb": 119,
       "title": "Knackendes Knie: Ursachen, Warnsignale und Übungen",
       "descricao": "Knackendes Knie: Wann Geräusche im Kniegelenk harmlos sind, welche Symptome zum Arzt führen und welche Übungen im Alltag helfen.",
       "links_internos": 6,
@@ -9224,8 +10173,8 @@
       "url": "https://brasmed.de/moringa-wirkung-nebenwirkungen-einnahme/",
       "titulo": "Moringa: Wirkung, Nebenwirkungen und Einnahme – was wirklich belegt ist",
       "palavras": 3909,
-      "tempo": 1.7,
-      "kb": 121,
+      "tempo": 0.9,
+      "kb": 119,
       "title": "Moringa: Wirkung, Nebenwirkungen & Dosierung im Check",
       "descricao": "Moringa im Check: Nährstoffe, Studienlage, Risiken wie Keime und Schadstoffe, Pulver, Kapseln und Dosierung verständlich erklärt.",
       "links_internos": 3,
@@ -9237,8 +10186,8 @@
       "url": "https://brasmed.de/yoga-in-meiner-naehe/",
       "titulo": "Yoga in meiner Nähe finden: Kurse, Kosten und Zuschuss",
       "palavras": 4075,
-      "tempo": 1.9,
-      "kb": 114,
+      "tempo": 0.9,
+      "kb": 113,
       "title": "Yoga in meiner Nähe finden: Kurse, Stile und Zuschuss 2026",
       "descricao": "Yoga in meiner Nähe finden: Ortsteile und Postleitzahlgebiete prüfen, Yogahaus Dresden und Anfängerkurse vergleichen, Kosten und Zuschuss der Krankenkasse klären.",
       "links_internos": 6,
@@ -9250,8 +10199,8 @@
       "url": "https://brasmed.de/prostatavergroesserung-symptome-ursachen-behandlung/",
       "titulo": "Prostatavergrößerung: Symptome, Ursachen und Behandlung verständlich erklärt",
       "palavras": 4423,
-      "tempo": 1.6,
-      "kb": 129,
+      "tempo": 1.0,
+      "kb": 126,
       "title": "BPH: Symptome & Behandlung bei Prostatavergrößerung",
       "descricao": "BPH und benignes Prostatasyndrom erklärt: häufige und erste Symptome, Ursachen, Untersuchungen, Behandlung und Operation. Wann du zum Urologen solltest.",
       "links_internos": 7,
@@ -9263,8 +10212,8 @@
       "url": "https://brasmed.de/keto-diaet-wirkung-risiken/",
       "titulo": "Keto-Diät: Wirkung, Risiken und was wirklich dahintersteckt",
       "palavras": 4908,
-      "tempo": 1.6,
-      "kb": 131,
+      "tempo": 1.2,
+      "kb": 129,
       "title": "Keto-Diät: Sogenannte Ketonkörper, Wirkung und Risiken im Check",
       "descricao": "Keto-Diät ehrlich erklärt: sogenannte Ketonkörper, Ketose, Vergleich mit 50 Prozent Kohlenhydraten in der Mischkost, Risiken, Epilepsie und Quellen.",
       "links_internos": 2,
@@ -9276,8 +10225,8 @@
       "url": "https://brasmed.de/moringa-abnehmen/",
       "titulo": "Moringa abnehmen: Hilft das Superfood aus Moringa oleifera wirklich?",
       "palavras": 3440,
-      "tempo": 1.4,
-      "kb": 123,
+      "tempo": 1.3,
+      "kb": 120,
       "title": "Moringa abnehmen: Was die Studien wirklich zeigen",
       "descricao": "Moringa abnehmen im Check: Was die Studien zeigen, welche Risiken es gibt, wann du Moringa meiden solltest und worauf du beim Kauf achten musst.",
       "links_internos": 3,
@@ -9286,27 +10235,14 @@
       "nota": 100
     },
     {
-      "url": "https://brasmed.de/kuerbiskerne-prostata/",
-      "titulo": "Kürbiskerne und Prostata: Was die Studien wirklich zeigen (und was nicht)",
-      "palavras": 3883,
-      "tempo": 0.2,
-      "kb": 113,
-      "title": "Kürbiskerne Prostata: Was die Studien wirklich zeigen",
-      "descricao": "Kürbiskerne Prostata: Was sagen Studien zu Wirkung, Menge und Kapseln? Ehrliche Einordnung ohne Heilsversprechen – jetzt lesen.",
-      "links_internos": 2,
-      "imagens_sem_alt": 0,
-      "problemas": [],
-      "nota": 100
-    },
-    {
       "url": "https://brasmed.de/rauschen-im-ohr-ursachen-arzt-tinnitus-training/",
-      "titulo": "Rauschen im Ohr: Ursachen, wann zum Arzt und wie Tinnitus-Training im Alltag hilft",
-      "palavras": 3767,
-      "tempo": 1.5,
-      "kb": 120,
-      "title": "Rauschen im Ohr: Ursachen, Arzt & Tinnitus behandeln",
-      "descricao": "Rauschen im Ohr? Ursachen, Warnzeichen und wann du zum Ohrenarzt solltest. Tinnitus-Training im Alltag verständlich erklärt.",
-      "links_internos": 2,
+      "titulo": "Rauschen im Ohr: Ursachen, wann zum Arzt und was hilft",
+      "palavras": 4922,
+      "tempo": 1.3,
+      "kb": 124,
+      "title": "Rauschen im Ohr: Ursachen, Warnzeichen und Hilfe bei Tinnitus",
+      "descricao": "Rauschen im Ohr: Ursachen, Warnzeichen, Herzschlag im Ohr und was bei chronischem Tinnitus im Alltag hilft, mit Quellen und ärztlichen Hinweisen.",
+      "links_internos": 3,
       "imagens_sem_alt": 0,
       "problemas": [],
       "nota": 100
@@ -9315,8 +10251,8 @@
       "url": "https://brasmed.de/yoga-hatha-uebungen-einstieg-anfaenger/",
       "titulo": "Yoga Hatha: Übungen, Nutzen und Einstieg für Anfänger",
       "palavras": 4329,
-      "tempo": 1.5,
-      "kb": 117,
+      "tempo": 1.3,
+      "kb": 116,
       "title": "Hatha-Yoga-Stunde: Ablauf, Nutzen und Einstieg für Anfänger",
       "descricao": "Hatha-Yoga-Stunde einfach erklärt: Ablauf, Asanas, Pranayama und sechs Übungen für den Start. Was Studien zeigen und wann du vorher zum Arzt solltest.",
       "links_internos": 2,
@@ -9328,8 +10264,8 @@
       "url": "https://brasmed.de/klaustrophobie-angst-vor-engen-raeumen/",
       "titulo": "Klaustrophobie: Angst vor engen Räumen verstehen und Wege heraus finden",
       "palavras": 4251,
-      "tempo": 1.2,
-      "kb": 121,
+      "tempo": 1.1,
+      "kb": 119,
       "title": "Klaustrophobie: Angst vor engen Räumen, Ursachen und Diagnose",
       "descricao": "Klaustrophobie erklärt: Symptome, Ursachen, Diagnose und Behandlung der Angst vor engen Räumen. Mit ehrlicher Studienlage und Hinweisen, wann du zum Arzt gehst.",
       "links_internos": 2,
@@ -9341,8 +10277,8 @@
       "url": "https://brasmed.de/blutzucker-senken-natuerlich/",
       "titulo": "Blutzucker natürlich senken: Was wirklich hilft – und was nur gut klingt",
       "palavras": 3547,
-      "tempo": 0.2,
-      "kb": 110,
+      "tempo": 1.0,
+      "kb": 111,
       "title": "Blutzucker senken natürlich: Was wirklich hilft und was nicht",
       "descricao": "Blutzucker senken natürlich: Ernährung, Bewegung und Hausmittel ehrlich eingeordnet, mit Blutzuckerwerten, Quellen und Checkliste für den Alltag.",
       "links_internos": 2,
@@ -9354,8 +10290,8 @@
       "url": "https://brasmed.de/hyperakusis-symptome-ursachen-umgang/",
       "titulo": "Hyperakusis: Symptome, Ursachen und was im Alltag wirklich hilft",
       "palavras": 3926,
-      "tempo": 1.9,
-      "kb": 121,
+      "tempo": 1.0,
+      "kb": 118,
       "title": "Hyperakusis: Symptome, Ursachen & Umgang im Alltag",
       "descricao": "Hyperakusis verstehen: Symptome, Ursachen, Diagnose und Umgang mit Geräuschen im Alltag – ehrlich erklärt, ohne Heilversprechen. Jetzt lesen.",
       "links_internos": 3,
@@ -9367,8 +10303,8 @@
       "url": "https://brasmed.de/bio-moringa-kapseln-vegan-moringa-oleifera/",
       "titulo": "Bio Moringa Kapseln: vegan, Dosierung und was wirklich dahintersteckt",
       "palavras": 3527,
-      "tempo": 1.9,
-      "kb": 120,
+      "tempo": 0.9,
+      "kb": 118,
       "title": "Bio Moringa Kapseln vegan: Dosierung, Zusatzstoffe & Studienlage",
       "descricao": "Bio Moringa Oleifera Kapseln vegan: Verzehrempfehlung, Zusatzstoffe, Allergene und Studienlage ehrlich erklärt. Was die Kapsel kann und was nicht.",
       "links_internos": 7,
@@ -9380,8 +10316,8 @@
       "url": "https://brasmed.de/gutartige-prostatavergroesserung-urologie-behandlung/",
       "titulo": "Gutartige Prostatavergrößerung: Symptome, Ursachen und Behandlung",
       "palavras": 3440,
-      "tempo": 0.2,
-      "kb": 116,
+      "tempo": 1.0,
+      "kb": 114,
       "title": "Gutartige Prostatavergrößerung: Symptome, Ursachen & Behandlung",
       "descricao": "Gutartige Prostatavergrößerung (BPH) verständlich erklärt: Symptome, Ursachen, Behandlung, Operation und wann du zum Urologen solltest.",
       "links_internos": 2,
@@ -9393,8 +10329,8 @@
       "url": "https://brasmed.de/tinnitus-ohrgeraeusche-symptome-behandlung/",
       "titulo": "Tinnitus: Ohrgeräusche, Symptome und Behandlung – was wirklich hilft",
       "palavras": 3620,
-      "tempo": 1.8,
-      "kb": 119,
+      "tempo": 0.9,
+      "kb": 116,
       "title": "Tinnitus: Ursachen, Symptome & Behandlung im Überblick",
       "descricao": "Tinnitus verständlich erklärt: Ursachen, Schweregrad, Symptome und Behandlungen mit ehrlicher Studienlage. Wann du zur HNO-Ärztin oder zum Arzt solltest.",
       "links_internos": 6,
@@ -9406,8 +10342,8 @@
       "url": "https://brasmed.de/verlustangst-symptome-erkennen-und-ueberwinden/",
       "titulo": "Verlustangst: Symptome erkennen und überwinden",
       "palavras": 3938,
-      "tempo": 2.4,
-      "kb": 118,
+      "tempo": 0.9,
+      "kb": 116,
       "title": "Verlustangst: Symptome erkennen und überwinden",
       "descricao": "Verlustangst erkennen: typische Symptome, Ursachen und eine Checkliste. Mit klaren Schritten und Hinweisen, wann du Hilfe holen solltest.",
       "links_internos": 2,
@@ -9419,8 +10355,8 @@
       "url": "https://brasmed.de/pilates-fur-anfanger-ubungen-und-vorteile/",
       "titulo": "Pilates für Anfänger: Übungen, Vorteile und der sichere Einstieg",
       "palavras": 3729,
-      "tempo": 0.2,
-      "kb": 113,
+      "tempo": 0.8,
+      "kb": 112,
       "title": "Pilates für Anfänger: Übungen, Vorteile & Start",
       "descricao": "Pilates für Anfänger: Grundübungen, ein Trainingsplan für 12 Wochen und eine ehrliche Einschätzung der Studienlage. Mit Hinweisen, wann du vorher zum Arzt solltest.",
       "links_internos": 5,
@@ -9433,33 +10369,30 @@
     {
       "url": "https://brasmed.de/",
       "nota": 98,
-      "lcp": "1.2 s",
+      "lcp": "1.3 s",
       "cls": "0.069",
       "tbt": "0 ms",
-      "fcp": "1.2 s",
-      "dicas": [
-        "Reduce unused CSS"
-      ],
+      "fcp": "1.3 s",
+      "dicas": [],
       "auditorias": {
-        "cache-insight": {
-          "titulo": "Use efficient cache lifetimes",
-          "valor": "Est savings of 6 KiB",
-          "nota": 0.5,
+        "render-blocking-insight": {
+          "titulo": "Render-blocking requests",
+          "valor": "Est savings of 750 ms",
+          "nota": 0,
           "itens": [
+            "https://brasmed.de/wp-content/cache/min/1/wp-content/themes/expertly/style.css?ver=1796497429",
             "https://brasmed.de/wp-includes/js/jquery/jquery.min.js?ver=3.7.1",
-            "https://brasmed.de/wp-content/plugins/wp-rocket/assets/js/wpr-beacon.min.js",
-            "https://brasmed.de/wp-content/themes/expertly/css/fonts/icons.ttf",
             "https://brasmed.de/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.4.1"
           ]
         },
-        "render-blocking-insight": {
-          "titulo": "Render-blocking requests",
-          "valor": "Est savings of 780 ms",
-          "nota": 0,
+        "cache-insight": {
+          "titulo": "Use efficient cache lifetimes",
+          "valor": "Est savings of 2 KiB",
+          "nota": 0.5,
           "itens": [
+            "https://brasmed.de/wp-content/themes/expertly/css/fonts/icons.ttf",
             "https://brasmed.de/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.4.1",
-            "https://brasmed.de/wp-content/cache/min/1/wp-content/themes/expertly/js/scripts.js?ver=1796408837",
-            "https://brasmed.de/wp-content/cache/min/1/wp-content/themes/expertly/js/colcade.js?ver=1796408837",
+            "https://brasmed.de/wp-includes/js/imagesloaded.min.js?ver=5.0.0",
             "https://brasmed.de/wp-content/themes/expertly/js/ofi.min.js?ver=3.2.3"
           ]
         },
@@ -9476,34 +10409,24 @@
         "unused-css-rules": {
           "titulo": "Reduce unused CSS",
           "valor": "Est savings of 17 KiB",
-          "nota": 0.5,
+          "nota": 0,
           "itens": [
-            "https://brasmed.de/wp-content/cache/min/1/wp-content/themes/expertly/style.css?ver=1796408837"
+            "https://brasmed.de/wp-content/cache/min/1/wp-content/themes/expertly/style.css?ver=1796497429"
           ]
         }
       }
     },
     {
       "url": "https://brasmed.de/tinnitus-ohrgeraeusche-symptome-behandlung/",
-      "nota": 99,
-      "lcp": "1.2 s",
+      "nota": 100,
+      "lcp": "1.3 s",
       "cls": "0",
       "tbt": "0 ms",
-      "fcp": "1.2 s",
+      "fcp": "1.3 s",
       "dicas": [
         "Reduce unused CSS"
       ],
       "auditorias": {
-        "render-blocking-insight": {
-          "titulo": "Render-blocking requests",
-          "valor": "Est savings of 710 ms",
-          "nota": 0,
-          "itens": [
-            "https://brasmed.de/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.4.1",
-            "https://brasmed.de/wp-includes/js/jquery/jquery.min.js?ver=3.7.1",
-            "https://brasmed.de/wp-content/cache/min/1/wp-content/themes/expertly/style.css?ver=1796408837"
-          ]
-        },
         "network-dependency-tree-insight": {
           "titulo": "Network dependency tree",
           "valor": null,
@@ -9516,13 +10439,32 @@
         },
         "cache-insight": {
           "titulo": "Use efficient cache lifetimes",
-          "valor": "Est savings of 7 KiB",
+          "valor": "Est savings of 5 KiB",
           "nota": 0.5,
           "itens": [
             "https://brasmed.de/wp-includes/js/jquery/jquery.min.js?ver=3.7.1",
-            "https://secure.gravatar.com/avatar/593af604c312c3a5ad67176bdc1c762c3e2c46726de5679a6662ec5e77efd224?s=40&d=mm&r=g",
             "https://brasmed.de/wp-content/plugins/wp-rocket/assets/js/wpr-beacon.min.js",
-            "https://brasmed.de/wp-content/themes/expertly/css/fonts/icons.ttf"
+            "https://brasmed.de/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.4.1",
+            "https://brasmed.de/wp-includes/js/imagesloaded.min.js?ver=5.0.0"
+          ]
+        },
+        "render-blocking-insight": {
+          "titulo": "Render-blocking requests",
+          "valor": "Est savings of 740 ms",
+          "nota": 0,
+          "itens": [
+            "https://brasmed.de/wp-content/cache/min/1/wp-content/themes/expertly/style.css?ver=1796497429",
+            "https://brasmed.de/wp-includes/js/jquery/jquery.min.js?ver=3.7.1",
+            "https://brasmed.de/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.4.1"
+          ]
+        },
+        "forced-reflow-insight": {
+          "titulo": "Forced reflow",
+          "valor": null,
+          "nota": 0,
+          "itens": [
+            "",
+            ""
           ]
         },
         "unused-css-rules": {
@@ -9530,14 +10472,14 @@
           "valor": "Est savings of 17 KiB",
           "nota": 0.5,
           "itens": [
-            "https://brasmed.de/wp-content/cache/min/1/wp-content/themes/expertly/style.css?ver=1796408837"
+            "https://brasmed.de/wp-content/cache/min/1/wp-content/themes/expertly/style.css?ver=1796497429"
           ]
         }
       }
     },
     {
       "url": "https://brasmed.de/pilates-fur-anfanger-ubungen-und-vorteile/",
-      "nota": 99,
+      "nota": 100,
       "lcp": "1.2 s",
       "cls": "0",
       "tbt": "0 ms",
@@ -9546,24 +10488,6 @@
         "Reduce unused CSS"
       ],
       "auditorias": {
-        "render-blocking-insight": {
-          "titulo": "Render-blocking requests",
-          "valor": "Est savings of 790 ms",
-          "nota": 0,
-          "itens": [
-            "https://brasmed.de/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.4.1",
-            "https://brasmed.de/wp-content/cache/min/1/wp-content/themes/expertly/style.css?ver=1796408837",
-            "https://brasmed.de/wp-includes/js/jquery/jquery.min.js?ver=3.7.1"
-          ]
-        },
-        "unused-css-rules": {
-          "titulo": "Reduce unused CSS",
-          "valor": "Est savings of 17 KiB",
-          "nota": 0.5,
-          "itens": [
-            "https://brasmed.de/wp-content/cache/min/1/wp-content/themes/expertly/style.css?ver=1796408837"
-          ]
-        },
         "image-delivery-insight": {
           "titulo": "Improve image delivery",
           "valor": "Est savings of 25 KiB",
@@ -9575,13 +10499,21 @@
         },
         "cache-insight": {
           "titulo": "Use efficient cache lifetimes",
-          "valor": "Est savings of 7 KiB",
+          "valor": "Est savings of 2 KiB",
           "nota": 0.5,
           "itens": [
-            "https://brasmed.de/wp-includes/js/jquery/jquery.min.js?ver=3.7.1",
-            "https://secure.gravatar.com/avatar/593af604c312c3a5ad67176bdc1c762c3e2c46726de5679a6662ec5e77efd224?s=40&d=mm&r=g",
             "https://brasmed.de/wp-content/plugins/wp-rocket/assets/js/wpr-beacon.min.js",
-            "https://brasmed.de/wp-content/themes/expertly/css/fonts/icons.ttf"
+            "https://brasmed.de/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.4.1",
+            "https://brasmed.de/wp-includes/js/imagesloaded.min.js?ver=5.0.0",
+            "https://brasmed.de/wp-content/themes/expertly/js/ofi.min.js?ver=3.2.3"
+          ]
+        },
+        "unused-css-rules": {
+          "titulo": "Reduce unused CSS",
+          "valor": "Est savings of 17 KiB",
+          "nota": 0.5,
+          "itens": [
+            "https://brasmed.de/wp-content/cache/min/1/wp-content/themes/expertly/style.css?ver=1796497429"
           ]
         },
         "network-dependency-tree-insight": {
@@ -9592,6 +10524,16 @@
             "",
             "",
             ""
+          ]
+        },
+        "render-blocking-insight": {
+          "titulo": "Render-blocking requests",
+          "valor": "Est savings of 740 ms",
+          "nota": 0,
+          "itens": [
+            "https://brasmed.de/wp-includes/js/jquery/jquery.min.js?ver=3.7.1",
+            "https://brasmed.de/wp-content/cache/min/1/wp-content/themes/expertly/style.css?ver=1796497429",
+            "https://brasmed.de/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.4.1"
           ]
         }
       }

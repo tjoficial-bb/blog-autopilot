@@ -1,15 +1,15 @@
 {
-  "atualizado": "2026-12-05T14:35:13",
+  "atualizado": "2026-12-05T19:05:42",
   "cidade": "Belo Horizonte",
   "servico": "desentupidora",
   "resumo": {
     "buscas": 150,
     "volume_total": 12060,
-    "coberta": 8540,
-    "fila": 2730,
+    "coberta": 8640,
+    "fila": 2630,
     "lacuna": 790,
     "n_lacuna": 54,
-    "pct_coberta": 71
+    "pct_coberta": 72
   },
   "buscas": [
     {
@@ -635,11 +635,11 @@
       "keyword": "fossa para esgoto",
       "volume": 40,
       "cpc": 0.09,
-      "situacao": "fila",
+      "situacao": "coberta",
       "pagina": {
-        "titulo": "Fossa para esgoto em Belo Horizonte: responder as buscas reais da cidade (40 buscas/mes somando as variacoes)",
-        "url": null,
-        "tipo": "serviço",
+        "titulo": "Fossa para esgoto em Belo Horizonte: como funciona, tipos, instalação e limpeza",
+        "url": "https://desentupebh.com.br/fossa-para-esgoto/",
+        "tipo": "artigo",
         "keyword": "fossa para esgoto"
       },
       "sugestao": null
@@ -726,11 +726,11 @@
       "keyword": "fossa ecológica",
       "volume": 30,
       "cpc": 0.09,
-      "situacao": "fila",
+      "situacao": "coberta",
       "pagina": {
-        "titulo": "Fossa ecológica em Belo Horizonte: responder as buscas reais da cidade (30 buscas/mes somando as variacoes)",
-        "url": null,
-        "tipo": "serviço",
+        "titulo": "Fossa ecológica em Belo Horizonte: como funciona e quando chamar um profissional",
+        "url": "https://desentupebh.com.br/fossa-ecologica-belo-horizonte/",
+        "tipo": "artigo",
         "keyword": "fossa ecológica"
       },
       "sugestao": null
@@ -773,11 +773,11 @@
       "keyword": "fossa negra",
       "volume": 30,
       "cpc": 0,
-      "situacao": "fila",
+      "situacao": "coberta",
       "pagina": {
-        "titulo": "Fossa negra em Belo Horizonte: responder as buscas reais da cidade (30 buscas/mes somando as variacoes)",
-        "url": null,
-        "tipo": "serviço",
+        "titulo": "Fossa negra em Belo Horizonte: riscos, como substituir e quando chamar um profissional",
+        "url": "https://desentupebh.com.br/?p=131",
+        "tipo": "artigo",
         "keyword": "fossa negra"
       },
       "sugestao": null
@@ -2088,6 +2088,48 @@
         }
       ],
       "volume_total": 70
+    },
+    {
+      "url": "https://desentupebh.com.br/fossa-para-esgoto/",
+      "titulo": "Fossa para esgoto em Belo Horizonte: como funciona, tipos, instalação e limpeza",
+      "tipo": "artigo",
+      "keyword": "fossa para esgoto",
+      "buscas": [
+        {
+          "keyword": "fossa para esgoto",
+          "volume": 40,
+          "cpc": 0.09
+        }
+      ],
+      "volume_total": 40
+    },
+    {
+      "url": "https://desentupebh.com.br/fossa-ecologica-belo-horizonte/",
+      "titulo": "Fossa ecológica em Belo Horizonte: como funciona e quando chamar um profissional",
+      "tipo": "artigo",
+      "keyword": "fossa ecológica",
+      "buscas": [
+        {
+          "keyword": "fossa ecológica",
+          "volume": 30,
+          "cpc": 0.09
+        }
+      ],
+      "volume_total": 30
+    },
+    {
+      "url": "https://desentupebh.com.br/?p=131",
+      "titulo": "Fossa negra em Belo Horizonte: riscos, como substituir e quando chamar um profissional",
+      "tipo": "artigo",
+      "keyword": "fossa negra",
+      "buscas": [
+        {
+          "keyword": "fossa negra",
+          "volume": 30,
+          "cpc": 0
+        }
+      ],
+      "volume_total": 30
     }
   ],
   "enriquecidas": {
@@ -2095,11 +2137,6 @@
     "https://desentupebh.com.br/desentupidora-em-belo-horizonte/": "2026-11-08",
     "https://desentupebh.com.br/desentupidora-de-esgoto/": "2026-11-08"
   },
-  "ultimo": [
-    "enriquecida: Desentupidora de vaso: como desentupir e quando chamar um profissional (+4 buscas, 330/mes)",
-    "nao consegui enriquecer https://desentupebh.com.br/desentupidora-em-belo-horizonte/: Post nao encontrado (ou ja atualizado): https://desentupebh.com.br/desentupidora-em-belo-horizonte/",
-    "nao consegui enriquecer https://desentupebh.com.br/desentupidora-de-esgoto/: Resposta cortada (max_tokens); aumente max_tokens"
-  ],
   "a_enriquecer": [
     {
       "url": "https://desentupebh.com.br/desentupidora-em-belo-horizonte/",
