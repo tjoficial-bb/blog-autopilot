@@ -76,8 +76,8 @@ Responda com um resumo detalhado em texto (vou estruturar depois)."""
     try:
         llm.checar_orcamento()
         resp = llm.client().messages.create(
-            model=blog.model, max_tokens=6000,
-            tools=[{"type": blog.get("web_search_tool", "web_search_20250305"), "name": "web_search", "max_uses": 2}],
+            model=blog.model, max_tokens=3000,
+            tools=[{"type": blog.get("web_search_tool", "web_search_20250305"), "name": "web_search", "max_uses": 1}],
             messages=[{"role": "user", "content": prompt}])
         llm.record(resp, blog.model, "briefing")
         notes = "\n".join(b.text for b in resp.content if getattr(b, "type", "") == "text")
