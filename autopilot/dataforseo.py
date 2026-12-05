@@ -129,3 +129,14 @@ def opportunities(seeds: list[str], country: str, lang: str, top: int = 60) -> l
         i["score"] = round(math.log10(max(i["volume"], 1)) * ((100 - min(d, 100)) / 100) ** 2, 3)
     ideas = [i for i in ideas if i["volume"] >= 30]
     return sorted(ideas, key=lambda x: x["score"], reverse=True)[:top]
+
+
+def dominio_real(it: dict[str, Any]) -> str:
+    """Dominio de um resultado organico. O Google agora devolve links /goto: ai pega o site real pelo breadcrumb."""
+    import re as _re
+    from urllib.parse import urlparse as _up
+    dom = (it.get("domain") or _up(it.get("url") or "").netloc or "").lower().replace("www.", "")
+    if dom.startswith("google."):
+        m = _re.match(r"https?://([^/\s›]+)", it.get("breadcrumb") or "")
+        dom = (m.group(1) if m else it.get("website_name") or dom).lower().replace("www.", "")
+    return dom

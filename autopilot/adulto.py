@@ -108,7 +108,7 @@ def verificar_serp(site: str, pais: str, n: int = 8) -> dict:
             "keyword": item["keyword"], "location_code": dataforseo.LOCATIONS.get(pais, 2840),
             "language_code": lang, "depth": 10}])
         org = [it for it in (rows[0].get("items") or []) if it.get("type") == "organic"] if rows else []
-        doms = [(it.get("domain") or "").replace("www.", "") for it in org[:10]]
+        doms = [dataforseo.dominio_real(it) for it in org[:10]]
         grandes_top10 = sum(1 for d in doms if _grande(d))
         leituras.append({"palavra": item["keyword"], "volume": item["volume"],
                          "grandes_no_top10": grandes_top10, "top3": doms[:3]})

@@ -40,7 +40,7 @@ def _serp(keyword: str, cidade: str) -> list[dict]:
     for it in (rows[0].get("items") or []) if rows else []:
         if it.get("type") != "organic" or not it.get("url"):
             continue
-        out.append({"posicao": it.get("rank_group"), "url": it["url"], "dominio": _dominio(it["url"]),
+        out.append({"posicao": it.get("rank_group"), "url": it["url"], "dominio": dataforseo.dominio_real(it),
                     "titulo": it.get("title") or "", "trecho": it.get("description") or ""})
     return out[:10]
 
