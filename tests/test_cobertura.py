@@ -2,7 +2,7 @@ from autopilot import cobertura as c
 
 
 def test_variacoes_dividem_radical():
-    ig = {"bh", "belo", "horizont"}
+    ig = {"bh", "belo", "horizon"}
     assert c._tokens("desentupir pias", ig) == c._tokens("desentupidora de pia", ig)
     assert c._tokens("desentupidora bh", ig) == c._tokens("desentupidora em belo horizonte", ig)
 
