@@ -36,7 +36,23 @@ TAREFAS = {
     "links": ("semanal_links", None, [0]),
     "temas": ("temas_auto", None, [0]),
     "velocidade": ("velocidade_auto", None, [0]),
+    "concorrentes": ("concorrentes_auto", None, [0]),
 }
+
+
+def concorrentes_aluguel(blog: Blog, max_palavras: int = 3) -> list[str]:
+    """Le o topo do Google na cidade para as palavras principais do site (as 3 de mais busca) e diz o que mudou."""
+    from . import modelos_aluguel
+    from .pipeline import preferencias
+    lead = preferencias(blog).get("lead") or {}
+    cidade = f"{lead.get('cidade', '')}, {lead.get('uf', '')}"
+    fila = sorted(read_json(blog.data_dir / "queue.json", []), key=lambda x: -(x.get("volume") or 0))
+    out = []
+    for kw in [x["keyword"] for x in fila if x.get("keyword")][:max_palavras]:
+        a = modelos_aluguel.analisar(blog, kw, cidade)
+        ev = modelos_aluguel.evolucao(blog, kw)
+        out.append(f"{kw}: minha posicao {a['minha_posicao'] or 'fora do top 10'}; " + ("; ".join(ev.get("mudancas", [])[:5]) or "sem mudanca no top 10"))
+    return out
 
 
 def ligada(p: dict, tarefa: str) -> bool:
@@ -277,6 +293,11 @@ def rodar_agenda(blog: Blog, hoje: int) -> list[str]:
             out += ["velocidade: " + m for m in velocidade_auto(blog)]
         except Exception as e:  # noqa: BLE001
             out.append(f"velocidade: erro {str(e)[:150]}")
+    if p.get("tipo_site") == "aluguel" and hoje_e_dia(p, "concorrentes", hoje):  # 1x por semana: quem esta no topo na cidade
+        try:
+            out += ["concorrentes: " + m for m in concorrentes_aluguel(blog)]
+        except Exception as e:  # noqa: BLE001
+            out.append(f"concorrentes: erro {str(e)[:150]}")
     if hoje_e_dia(p, "melhorar", hoje):
         out += ["melhoria: " + m for m in aplicar_acoes(blog)]
     else:
