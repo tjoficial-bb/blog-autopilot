@@ -222,6 +222,10 @@ h2{font-size:clamp(24px,3vw,32px);margin:8px 0 6px}
   <p class="mut" id="gSrc" style="margin-top:10px"></p><div id="gAv"></div>
   <div class="grid" id="gKpi" style="margin-top:10px"></div>
   <div class="card" id="gSerieBox" style="margin-top:14px;display:none"><h3>Cliques e impressões por dia</h3><div class="fig" style="min-height:220px"><svg id="gSerie"></svg></div><div class="mut"><span style="color:var(--co)">━</span> cliques &nbsp; <span style="color:var(--mut)">┅</span> impressões</div></div>
+  <h2 style="margin-top:28px">Artigos ranqueados</h2>
+  <p class="mut">Cada artigo com a posição no Google (e quanto subiu ou caiu desde a leitura anterior), no Bing, buscas, impressões e cliques. Ordenado do melhor para o pior.</p>
+  <div class="row" style="margin-bottom:10px"><select id="gRa" style="max-width:280px"><option value="">Todos os artigos</option><option value="top3">Top 3</option><option value="pg1">1ª página (até 10)</option><option value="quase">Posição 11 a 20 (quase lá)</option><option value="longe">Posição 21 a 100</option><option value="fora">Fora do top 30 (conferido)</option><option value="sem">Sem posição ainda</option><option value="caiu">Caíram de posição</option><option value="subiu">Subiram de posição</option></select><span class="mut" id="gRaN"></span></div>
+  <div class="scroll"><table class="stack"><thead><tr><th>Artigo</th><th>Palavra principal</th><th class="n">Google</th><th class="n">Variação</th><th class="n">Bing</th><th class="n">Buscas/mês</th><th class="n">Impressões</th><th class="n">Cliques</th><th>Indexado</th></tr></thead><tbody id="gRaBody"></tbody></table></div>
   <h2 style="margin-top:28px">Oportunidades para subir</h2><div id="gOps"></div>
   <h2 style="margin-top:28px">Palavras em que o blog aparece</h2>
   <p class="mut">Clique no título de qualquer coluna para ordenar (de novo para inverter). Vale para todas as tabelas do painel.</p>
@@ -641,6 +645,8 @@ function renderGoogle(){
    (t?`<div class="card"><h3>Cliques</h3><div class="big">${num(t.cliques)}</div><div class="mut">${t.periodo}${delta(t.cliques,t.anterior?.cliques)}</div></div>
    <div class="card"><h3>Impressões</h3><div class="big">${num(t.impressoes)}</div><div class="mut">vezes que apareceu no Google${delta(t.impressoes,t.anterior?.impressoes)}</div></div>
    <div class="card"><h3>CTR e posição média</h3><div class="big">${t.ctr}%</div><div class="mut">posição média ${t.posicao}</div></div>`:"")+
+   (()=>{let R=[];try{R=artigos(k)}catch(e){}const com=R.filter(a=>a.pos),t3=com.filter(a=>a.pos<=3).length,p1=com.filter(a=>a.pos<=10).length,q=com.filter(a=>a.pos>10&&a.pos<=20).length;
+     return `<div class="card go" data-go="artigos:pg1" style="cursor:pointer"><h3>Artigos ranqueados →</h3><div class="big">${num(com.length)}<span class="mut" style="font-size:16px"> de ${num(R.length)}</span></div><div class="mut">top 3: ${t3} · 1ª página: ${p1} · 11 a 20: ${q}</div></div><div class="card go" data-go="artigos:semtrafego" style="cursor:pointer"><h3>Sem aparecer →</h3><div class="big">${num(R.length-com.length)}</div><div class="mut">artigos sem posição no Google ainda</div></div>`})()+
    `<div class="card"><h3>Palavras no Google</h3><div class="big">${num(pal.length)}</div><div class="mut">top 3: ${n(1,3)} · 4 a 10: ${n(4,10)} · 11 a 20: ${n(11,20)} · 21+: ${pal.filter(p=>p.posicao>20).length}</div></div>`;
   const se=o.serie||[];$("gSerieBox").style.display=se.length?"":"none";if(se.length)drawSerie(se);
   const tipo={quase_topo:["Quase no topo","warn"],longe:["Pode subir","warn"],ctr_baixo:["Poucos cliques","bad"],sem_trafego:["Sem aparecer","bad"]};
@@ -653,6 +659,7 @@ function renderGoogle(){
     (!rg||(rg==="vol"?(p.volume||0)>=100:rg==="imp"?(p.impressoes||0)>0&&!p.cliques:(()=>{const[a,b]=rg.split("-").map(Number);return p.posicao>=a&&p.posicao<=b})())));
   $("gCount").textContent=palF.length+" de "+pal.length+" palavras";
   $("gKw").innerHTML=palF.slice(0,300).map(p=>`<tr><td>${esc(p.keyword)}</td><td class="n"><span class="tag ${p.posicao<=3?"ok":p.posicao<=10?"":"warn"}">${esc(p.posicao??"–")}</span></td><td class="n">${num(p.volume)}</td><td class="n">${num(p.cliques)}</td><td class="n">${num(p.impressoes)}</td><td class="n">${p.ctr!=null?esc(p.ctr)+"%":"–"}</td><td><a href="${esc(p.url)}">${esc(short(p.url))}</a></td></tr>`).join("")||'<tr><td colspan="7" class="mut">Nenhuma palavra ainda.</td></tr>';
+  renderRankArt();
   const ix=o.indexacao||{},pl=o.plugins||[];const seoPl=pl.filter(p=>/index|seo|rank|yoast|sitemap|cache|speed|autopilot/i.test(p.nome));
   const insp=ix.inspecao||[];const okI=insp.filter(i=>i.veredito==="PASS").length;
   const hp=pl.find(p=>/autopilot/i.test(p.nome));
@@ -662,6 +669,14 @@ function renderGoogle(){
    ${(ix.sitemaps||[]).map(m=>`<div class="mut">Sitemap ${esc(short(m.url))}: lido em ${esc((m.lido||"–").slice(0,10))}${m.erros?`, ${m.erros} erros`:""}</div>`).join("")}
    ${insp.length?`<div class="mut">${okI} de ${insp.length} posts verificados estão indexados.</div>`:""}</div>`;
 }
+function renderRankArt(){const k=$("gBlog").value;let R=[];try{R=artigos(k)}catch(e){}
+  const var_=a=>{const h=(a.posHist||[]).filter(x=>x[1]!=null);if(h.length<2)return null;return h[h.length-2][1]-h[h.length-1][1]};
+  const f=$("gRa").value;
+  let L=R.filter(a=>!f||(f==="top3"?a.pos&&a.pos<=3:f==="pg1"?a.pos&&a.pos<=10:f==="quase"?a.pos>10&&a.pos<=20:f==="longe"?a.pos>20:f==="fora"?a.fora30:f==="sem"?!a.pos&&!a.fora30:f==="caiu"?(var_(a)||0)<0:f==="subiu"?(var_(a)||0)>0:true));
+  L.sort((a,b)=>(a.pos||999)-(b.pos||999));
+  $("gRaN").textContent=`${L.length} de ${R.length} artigos`;
+  $("gRaBody").innerHTML=L.map(a=>{const v=var_(a);return `<tr><td><a href="${esc(a.url)}" target="_blank" rel="noopener"><b>${esc(a.titulo)}</b></a></td><td>${esc(a.kw||"–")}</td><td class="n">${a.pos?`<span class="tag ${a.pos<=3?"ok":a.pos<=10?"":"warn"}">${Number(a.pos).toFixed(1)}</span>`:a.fora30?'<span class="mut" title="fora do top 30">&gt;30</span>':"–"}</td><td class="n">${v?`<span class="tag ${v>0?"ok":"bad"}">${v>0?"▲":"▼"} ${Math.abs(v)}</span>`:"–"}</td><td class="n">${a.bing?Number(a.bing).toFixed(1):"–"}</td><td class="n">${num(a.kwVol??a.vol)}</td><td class="n">${num(a.imp)}</td><td class="n">${num(a.cliques)}</td><td>${a.idx==="sim"?'<span class="tag ok">sim</span>':`<span class="tag warn">${esc(a.idx)}</span>`}</td></tr>`}).join("")||'<tr><td colspan="9" class="mut">Nenhum artigo nesse filtro.</td></tr>'}
+$("gRa")?.addEventListener("change",renderRankArt);
 function drawSerie(se,id="gSerie"){const s=$(id),draw=()=>{const W=s.clientWidth,H=s.clientHeight,pad=28;const mc=Math.max(1,...se.map(d=>d.cliques)),mi=Math.max(1,...se.map(d=>d.impressoes));
   const x=i=>pad+i*(W-2*pad)/Math.max(1,se.length-1),line=(f,m)=>se.map((d,i)=>(i?"L":"M")+x(i).toFixed(1)+","+(H-pad-(f(d)/m)*(H-2*pad)).toFixed(1)).join("");
   s.innerHTML=`<path d="${line(d=>d.impressoes,mi)}" fill="none" stroke="var(--mut)" stroke-dasharray="4 4" stroke-width="1.5"/><path d="${line(d=>d.cliques,mc)}" fill="none" stroke="var(--co)" stroke-width="2.5"/>
