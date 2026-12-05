@@ -1,53 +1,113 @@
-"""Comparacao de paises para novos sites de afiliado (saude/infoproduto): volume, dificuldade e sites grandes no topo.
-Saida: data/mercados/<PAIS>.json e data/mercados/resumo.json (o painel e o chat leem)."""
+"""Comparacao de paises E de temas para novos sites de afiliado (saude e nichos vizinhos; sem financas/cripto/adulto).
+Para cada pais: volume por tema, CPC e quantos sites grandes ocupam o topo do Google.
+Saida: data/mercados/<PAIS>.json, data/mercados/resumo.json (pais) e data/mercados/temas.json (melhores combinacoes pais x tema)."""
 from __future__ import annotations
 
+from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 
-from . import dataforseo
+from . import dataforseo, llm
 from .adulto import _grande
 from .config import DATA_DIR
 from .storage import read_json, write_json
 
 dataforseo.LOCATIONS.update({"CA": 2124, "AU": 2036, "IT": 2380, "PL": 2616, "NL": 2528, "PT": 2620})
-JA_TEM = {"DE", "MX", "US"}  # brasmed.de, brasmed.com.mx, mywebsiteofficial.com
 PAISES = {"GB": "en", "CA": "en", "AU": "en", "BR": "pt", "PT": "pt", "ES": "es", "FR": "fr", "IT": "it", "PL": "pl", "NL": "nl"}
-SEMENTES = {
-    "en": ["prostate health supplement", "blood sugar support", "joint pain relief", "tinnitus relief", "weight loss supplement", "sleep aid natural"],
-    "pt": ["suplemento para próstata", "controle da glicemia", "dor nas articulações", "zumbido no ouvido", "emagrecer rápido", "insônia natural"],
-    "es": ["suplemento para la próstata", "controlar el azúcar en sangre", "dolor de articulaciones", "tinnitus zumbido", "adelgazar rápido", "insomnio natural"],
-    "fr": ["complément prostate", "diabète glycémie naturel", "douleur articulaire", "acouphènes soulagement", "perdre du poids rapidement", "insomnie naturel"],
-    "it": ["integratore prostata", "glicemia alta rimedi", "dolori articolari rimedi", "acufene rimedi", "dimagrire velocemente", "insonnia rimedi naturali"],
-    "pl": ["suplement na prostatę", "obniżenie cukru we krwi", "ból stawów", "szumy uszne", "szybkie odchudzanie", "bezsenność naturalne sposoby"],
-    "nl": ["prostaat supplement", "bloedsuiker verlagen", "gewrichtspijn", "oorsuizen", "snel afvallen", "slecht slapen natuurlijk"],
+
+# tema -> 3 sementes em ingles (traduzidas uma vez por idioma e guardadas)
+TEMAS = {
+    "prostata": ["prostate health supplement", "enlarged prostate remedies", "frequent urination at night"],
+    "glicemia": ["blood sugar support", "lower blood sugar naturally", "prediabetes diet"],
+    "articulacoes": ["joint pain relief", "arthritis natural remedies", "knee pain exercises"],
+    "zumbido-audicao": ["tinnitus relief", "hearing loss remedies", "ringing in ears"],
+    "emagrecer": ["weight loss supplement", "how to lose belly fat", "lose weight after 50"],
+    "sono": ["natural sleep aid", "how to fall asleep fast", "insomnia remedies"],
+    "visao": ["eye health supplement", "improve eyesight naturally", "dry eyes treatment"],
+    "queda-cabelo": ["hair loss treatment", "hair regrowth natural", "thinning hair men"],
+    "pele-antiidade": ["anti aging skincare", "wrinkle cream that works", "dark spots removal"],
+    "memoria": ["memory supplement", "brain fog remedies", "prevent dementia naturally"],
+    "circulacao-varizes": ["varicose veins treatment", "poor circulation legs", "swollen feet remedies"],
+    "digestao": ["gut health probiotic", "bloating remedies", "acid reflux natural remedies"],
+    "dor-nas-costas": ["lower back pain relief", "sciatica exercises", "posture corrector"],
+    "caes": ["dog training course", "stop dog barking", "puppy training tips"],
+    "gatos": ["cat behavior problems", "cat health care", "stop cat scratching furniture"],
+    "jardim-plantas": ["vegetable gardening for beginners", "houseplant care", "grow fruit trees at home"],
+    "diy-casa": ["home repair diy", "woodworking plans", "build a shed plans"],
+    "sobrevivencia": ["survival skills", "emergency food storage", "off grid living"],
+    "idiomas-cursos": ["learn english online course", "learn guitar online", "learn to draw"],
+    "relacionamento": ["save my marriage", "how to get ex back", "dating advice for men"],
+    "bebes-pais": ["baby sleep training", "toddler tantrums", "potty training"],
+    "treino-casa": ["home workout plan", "yoga for beginners", "build muscle after 40"],
+    "culinaria-dieta": ["keto diet recipes", "mediterranean diet plan", "air fryer recipes"],
+    "idosos": ["senior care at home", "balance exercises for seniors", "mobility aids for elderly"],
+    "pragas-casa": ["get rid of ants", "bed bugs treatment", "mice in house"],
+    "energia-casa": ["save electricity at home", "solar panels for home", "reduce energy bill"],
 }
 
 
-def pesquisar(pais: str, n_serp: int = 6) -> dict:
+def _sementes(lang: str) -> dict:
+    arq = DATA_DIR / "mercados" / f"sementes-{lang}.json"
+    ja = read_json(arq, {})
+    if ja:
+        return ja
+    if lang == "en":
+        out = TEMAS
+    else:
+        schema = {"type": "object", "properties": {"temas": {"type": "array", "items": {"type": "object", "properties": {
+            "id": {"type": "string"}, "sementes": {"type": "array", "items": {"type": "string"}}},
+            "required": ["id", "sementes"], "additionalProperties": False}}}, "required": ["temas"], "additionalProperties": False}
+        r = llm.structured("Traduza as buscas abaixo para o idioma '" + lang + "' como um nativo digitaria no Google (nao literal; "
+                           "use o termo mais buscado). Mantenha o id e 3 buscas por tema.\n" +
+                           "\n".join(f"{k}: {'; '.join(v)}" for k, v in TEMAS.items()), schema, max_tokens=6000, tag="mercados")
+        out = {t["id"]: t["sementes"][:3] for t in r["temas"] if t["id"] in TEMAS}
+    write_json(arq, out)
+    return out
+
+
+def _tema(pais: str, lang: str, tid: str, sem: list[str]) -> dict:
+    ideias = dataforseo.keyword_ideas(sem, pais, lang, limit=40)
+    top = [i for i in ideias if i["volume"] >= 50][:15]
+    vol = sum(i["volume"] for i in top)
+    cpcs = [i["cpc"] for i in top if i.get("cpc")]
+    grandes, lidas = 0, 0
+    for it in top[:2]:  # topo do Google das 2 maiores buscas do tema
+        try:
+            rows = dataforseo._post("serp/google/organic/live/regular", [{
+                "keyword": it["keyword"], "location_code": dataforseo.LOCATIONS[pais], "language_code": lang, "depth": 10}])
+            org = [x for x in (rows[0].get("items") or []) if x.get("type") == "organic"][:10] if rows else []
+            grandes += sum(_grande(dataforseo.dominio_real(x)) for x in org)
+            lidas += len(org)
+        except Exception:  # noqa: BLE001
+            pass
+    return {"tema": tid, "volume": vol, "cpc": round(sum(cpcs) / len(cpcs), 2) if cpcs else None,
+            "grandes_pct": round(100 * grandes / lidas) if lidas else None,
+            "melhores": [{"keyword": i["keyword"], "volume": i["volume"]} for i in top[:4]]}
+
+
+def pesquisar(pais: str) -> dict:
     lang = PAISES[pais]
-    itens = dataforseo.opportunities(SEMENTES[lang], pais, lang, top=60)
-    kds = [i["difficulty"] for i in itens if i.get("difficulty") is not None]
-    serp = []
-    for it in itens[:n_serp]:
-        rows = dataforseo._post("serp/google/organic/live/regular", [{
-            "keyword": it["keyword"], "location_code": dataforseo.LOCATIONS[pais], "language_code": lang, "depth": 10}])
-        org = [x for x in (rows[0].get("items") or []) if x.get("type") == "organic"] if rows else []
-        doms = [dataforseo.dominio_real(x) for x in org[:10]]
-        serp.append({"palavra": it["keyword"], "volume": it["volume"], "grandes": sum(_grande(d) for d in doms), "top3": doms[:3]})
-    out = {"pais": pais, "idioma": lang, "data": date.today().isoformat(),
-           "buscas_mes_top60": sum(i["volume"] for i in itens),
-           "dificuldade_media": round(sum(kds) / len(kds)) if kds else None,
-           "grandes_pct_top10": round(100 * sum(s["grandes"] for s in serp) / (10 * len(serp))) if serp else None,
-           "top": itens[:15], "serp": serp}
+    sem = _sementes(lang)
+    with ThreadPoolExecutor(max_workers=4) as ex:
+        temas = list(ex.map(lambda kv: _tema(pais, lang, kv[0], kv[1]), sem.items()))
+    out = {"pais": pais, "idioma": lang, "data": date.today().isoformat(), "temas": temas,
+           "buscas_mes": sum(t["volume"] for t in temas)}
+    gp = [t["grandes_pct"] for t in temas if t["grandes_pct"] is not None]
+    out["grandes_pct_medio"] = round(sum(gp) / len(gp)) if gp else None
     write_json(DATA_DIR / "mercados" / f"{pais}.json", out)
     return out
 
 
-def resumo() -> list[dict]:
-    linhas = []
+def resumo() -> dict:
+    linhas, combos = [], []
     for pais in PAISES:
         p = read_json(DATA_DIR / "mercados" / f"{pais}.json", {})
-        if p:
-            linhas.append({k: p.get(k) for k in ("pais", "idioma", "buscas_mes_top60", "dificuldade_media", "grandes_pct_top10", "data")})
-    write_json(DATA_DIR / "mercados" / "resumo.json", {"linhas": linhas})
-    return linhas
+        if not p:
+            continue
+        linhas.append({"pais": pais, "idioma": p["idioma"], "buscas_mes": p["buscas_mes"], "grandes_pct_medio": p.get("grandes_pct_medio"), "data": p["data"]})
+        for t in p["temas"]:  # oportunidade: muita busca, pouco site grande no topo
+            if t["volume"] and t["grandes_pct"] is not None:
+                combos.append({"pais": pais, **t, "nota": round(t["volume"] * (100 - t["grandes_pct"]) / 100)})
+    combos.sort(key=lambda c: -c["nota"])
+    out = {"paises": linhas, "melhores": combos[:40]}
+    write_json(DATA_DIR / "mercados" / "resumo.json", out)
+    return out

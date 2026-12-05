@@ -537,7 +537,7 @@ def main() -> None:
         for pais in mercados.PAISES:
             try:
                 p = mercados.pesquisar(pais)
-                print(f"[{pais}] buscas/mes: {p['buscas_mes_top60']} | KD: {p['dificuldade_media']} | sites grandes no topo: {p['grandes_pct_top10']}%")
+                print(f"[{pais}] buscas/mes (26 temas): {p['buscas_mes']} | sites grandes no topo (medio): {p['grandes_pct_medio']}%")
             except Exception:  # noqa: BLE001
                 print(f"[{pais}] ERRO: {traceback.format_exc()[-300:]}")
         mercados.resumo()
