@@ -1,22 +1,22 @@
 {
-  "atualizado": "2026-12-05T11:17:17",
-  "publicados": 11,
+  "atualizado": "2026-12-05T15:14:57",
+  "publicados": 13,
   "meta": 30,
-  "pct": 20,
+  "pct": 43,
   "pronto": false,
   "itens": [
     {
       "id": "artigos",
       "rotulo": "30 artigos publicados",
       "ok": false,
-      "detalhe": "11 no ar; faltam 19 (o sistema escreve até 4 por dia até chegar lá)",
+      "detalhe": "13 no ar; faltam 17 (o sistema escreve até 4 por dia até chegar lá)",
       "peso": 3
     },
     {
       "id": "tamanho",
       "rotulo": "Artigos com conteúdo de verdade (mais de 800 palavras)",
       "ok": true,
-      "detalhe": "mediana de 3196 palavras; 0 artigo(s) com menos de 600",
+      "detalhe": "mediana de 3184 palavras; 0 artigo(s) com menos de 600",
       "peso": 1
     },
     {
@@ -59,10 +59,31 @@
       "peso": 1
     },
     {
+      "id": "noindex",
+      "rotulo": "Site aberto para o Google (sem noindex)",
+      "ok": true,
+      "detalhe": "ok",
+      "peso": 3
+    },
+    {
+      "id": "menu",
+      "rotulo": "Páginas obrigatórias ligadas no menu ou no rodapé",
+      "ok": false,
+      "detalhe": "0 de 0 aparecem na página inicial; coloque no menu ou rodapé (Aparência > Menus)",
+      "peso": 1
+    },
+    {
+      "id": "robots",
+      "rotulo": "robots.txt não bloqueia o site",
+      "ok": true,
+      "detalhe": "ok",
+      "peso": 2
+    },
+    {
       "id": "sitemap",
       "rotulo": "Mapa do site (sitemap) disponível",
-      "ok": false,
-      "detalhe": "não encontrei",
+      "ok": true,
+      "detalhe": "https://desentupebh.com.br/wp-sitemap.xml",
       "peso": 1
     },
     {
