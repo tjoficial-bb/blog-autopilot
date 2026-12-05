@@ -359,7 +359,14 @@ def run_one(blog: Blog, keyword: str | None = None, dry_run: bool = False,
         miss = missing_terms(brief, strip_html(article["html"])) if brief and not ok_score else []
         if brief and not ok_score:
             log(d, f"Termos do NeuronWriter faltando: {len(miss)} -> {', '.join(miss[:15])}")
-        rev = writer.revise(blog, article, miss, banned, score, min_words=min_words, words=words)
+        try:
+            rev = writer.revise(blog, article, miss, banned, score, min_words=min_words, words=words)
+        except RuntimeError as e:
+            if "max_tokens" not in str(e):
+                raise
+            # a revisao entrou em loop e estourou o limite: segue com o texto atual em vez de perder o artigo
+            log(d, f"Revisao cortada (max_tokens) na rodada {rnd}; seguindo com o texto atual")
+            break
         article.update({k: rev[k] for k in ("html", "seo_title", "meta_description")})
         log(d, f"Revisado: {rev['changes'][:200]}")
         revisoes.append(rev["changes"][:400])
