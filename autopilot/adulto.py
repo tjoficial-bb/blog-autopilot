@@ -75,6 +75,45 @@ def resumo() -> list[dict]:
         for pais in MERCADOS:
             p = read_json(DATA_DIR / "adulto" / f"pesquisa-{site}-{pais}.json", {})
             if p:
-                linhas.append({k: p.get(k) for k in ("site", "pais", "buscas_mes_top60", "dificuldade_media", "oportunidades_facil", "data")})
+                linhas.append({k: p.get(k) for k in ("site", "pais", "buscas_mes_top60", "dificuldade_media", "oportunidades_facil", "grandes_pct_top10", "data")})
     write_json(DATA_DIR / "adulto" / "resumo.json", {"linhas": linhas})
     return linhas
+
+
+# sites grandes de saude/varejo/redes: quando dominam o topo, ranquear um site novo fica muito dificil
+GRANDES = {"amazon", "walmart", "webmd", "healthline", "mayoclinic", "drugs.com", "wikipedia", "youtube", "reddit",
+           "cvs", "walgreens", "nhs.uk", "netdoctor", "apotheke", "shop-apotheke", "doctolib", "gesundheit.de",
+           "medlineplus", "cleveclinic", "everydayhealth", "verywellhealth", "menshealth", "womenshealth", "ro.co",
+           "hims.com", "hers.com", "prevention.com", "self.com", "cosmopolitan.com", "mdsaude", "minhavida", "drauzio",
+           "tuasaude", "saude.abril", "cnnbrasil", "g1.globo", "uol.com", "mercadolivre", "drogasil", "pague menos",
+           "mundodomexico", "farmaciasdesconto", "pastillas", "farmaciasguadalajara", "similares", "benavides"}
+
+
+def _grande(dominio: str) -> bool:
+    d = (dominio or "").lower().replace("www.", "")
+    return any(g in d for g in GRANDES)
+
+
+def verificar_serp(site: str, pais: str, n: int = 8) -> dict:
+    """Le o topo do Google para os temas mais buscados: quantos resultados sao de sites grandes.
+    Isso mostra a dificuldade de verdade, porque a dificuldade do endpoint veio quase toda em 0."""
+    arq = DATA_DIR / "adulto" / f"pesquisa-{site}-{pais}.json"
+    p = read_json(arq, {})
+    if not p:
+        return {}
+    lang = MERCADOS[pais]
+    leituras = []
+    for item in p.get("top", [])[:n]:
+        rows = dataforseo._post("serp/google/organic/live/regular", [{
+            "keyword": item["keyword"], "location_code": dataforseo.LOCATIONS.get(pais, 2840),
+            "language_code": lang, "depth": 10}])
+        org = [it for it in (rows[0].get("items") or []) if it.get("type") == "organic"] if rows else []
+        doms = [(it.get("domain") or "").replace("www.", "") for it in org[:10]]
+        grandes_top10 = sum(1 for d in doms if _grande(d))
+        leituras.append({"palavra": item["keyword"], "volume": item["volume"],
+                         "grandes_no_top10": grandes_top10, "top3": doms[:3]})
+    total = sum(x["grandes_no_top10"] for x in leituras)
+    p["serp"] = leituras
+    p["grandes_pct_top10"] = round(100 * total / (10 * len(leituras))) if leituras else None
+    write_json(arq, p)
+    return {"site": site, "pais": pais, "grandes_pct_top10": p["grandes_pct_top10"]}
