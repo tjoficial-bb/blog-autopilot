@@ -125,7 +125,7 @@ def cmd_pedidos(blogs, arquivo: str | None = None) -> None:
         # pega o estado mais novo do repositorio: se outra execucao ja fez este pedido, pula
         if os.getenv("GITHUB_ACTIONS"):
             subprocess.run("git add -A data pedidos && git -c user.name=bap -c user.email=bap@x commit -qm 'progresso' ; "
-                           "git pull -q --rebase -X theirs && git push -q", shell=True)
+                           "bash tools/sync_git.sh", shell=True)
             if not f.exists():
                 continue
         if _t.time() - inicio > 150 * 60:  # deixa o resto para a proxima execucao (o GitHub corta em 4h)
@@ -232,7 +232,7 @@ def cmd_pedidos(blogs, arquivo: str | None = None) -> None:
                     (feitos / f"{f.stem}-progresso.yaml").write_text(
                         yaml.safe_dump({"resultados": resultados}, allow_unicode=True, sort_keys=False), encoding="utf-8")
                     subprocess.run("git add -A data pedidos && git -c user.name=bap -c user.email=bap@x commit -qm 'progresso' ; "
-                                   "git pull -q --rebase -X theirs && git push -q", shell=True)
+                                   "bash tools/sync_git.sh", shell=True)
         if parar:
             break
         pedido["resultados"] = resultados
