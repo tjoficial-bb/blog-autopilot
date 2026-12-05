@@ -309,6 +309,13 @@ def rodar_agenda(blog: Blog, hoje: int) -> list[str]:
                 out += ["cobertura: " + m for m in cobertura.enriquecer(blog, max_por_dia=1)]
         except Exception as e:  # noqa: BLE001
             out.append(f"cobertura: erro {str(e)[:150]}")
+    try:  # prontidao para o AdSense (so consulta o site; as paginas obrigatorias sao criadas pelo botao do painel)
+        from . import adsense_pronto
+        r = adsense_pronto.check(blog)
+        faltam = [i["rotulo"] for i in r["itens"] if not i["ok"]]
+        out.append(f"adsense: {r['publicados']} de {r['meta']} artigos, {r['pct']}% dos requisitos" + (f"; falta: {'; '.join(faltam[:4])}" if faltam else "; pronto"))
+    except Exception as e:  # noqa: BLE001
+        out.append(f"adsense: erro {str(e)[:120]}")
     if hoje_e_dia(p, "melhorar", hoje):
         out += ["melhoria: " + m for m in aplicar_acoes(blog)]
     else:

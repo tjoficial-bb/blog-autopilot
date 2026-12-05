@@ -150,7 +150,7 @@ def cmd_pedidos(blogs, arquivo: str | None = None) -> None:
                         cmd += ["--ids", str(item.get("keyword") or "")]
                     elif item["acao"] == "nicho":
                         cmd += ["--tema", str(item.get("keyword") or "")]
-                    elif item["acao"] in ("trocar-link", "links", "concorrencia", "temas-decidir", "adsense-nichos", "dominios-expirados", "concorrentes-aluguel", "aluguel-cobertura") and item.get("keyword"):
+                    elif item["acao"] in ("trocar-link", "links", "concorrencia", "temas-decidir", "adsense-nichos", "dominios-expirados", "concorrentes-aluguel", "aluguel-cobertura", "adsense-pronto") and item.get("keyword"):
                         cmd += ["--kw", str(item["keyword"])]
                     rc = _sp.run(cmd).returncode
                     resultados.append({**item, "ok": rc == 0})
@@ -251,7 +251,7 @@ def read_json_safe(p):
 
 def main() -> None:
     ap = argparse.ArgumentParser(description="Blog Autopilot")
-    ap.add_argument("acao", choices=["check", "analisar", "pautas", "escrever", "diario", "pedidos", "atualizar", "nicho", "ofertas", "catalogo", "produto-pautas", "arrumar-wp", "rascunhos", "aprovar", "seo", "indexar", "capas", "config-site", "bing", "duplicados", "confianca", "links-internos", "minutos-registrar", "minutos-ok", "idioma", "concorrencia", "links", "trocar-link", "volumes", "expandir", "backlinks", "consumo", "lead-config", "aluguel-ranking", "aluguel-estrategia", "aluguel-conectar", "aluguel-relatorio", "dominio", "aluguel-landing", "corrigir-textos", "refazer-layout", "remover-trechos", "ga4", "plugin", "home", "indexar-auto", "acoes-auto", "conteudo-auto", "gsc-diario", "plataformas", "logo", "configuracoes", "velocidade", "ofertas-drcash", "temas", "temas-decidir", "velocidade-auto", "adsense-nichos", "dominios-expirados", "aluguel-palavras", "aluguel-cobertura", "concorrentes-aluguel", "adulto-estrutura", "adulto-pesquisa", "adulto-serp", "mercados", "posicoes"])
+    ap.add_argument("acao", choices=["check", "analisar", "pautas", "escrever", "diario", "pedidos", "atualizar", "nicho", "ofertas", "catalogo", "produto-pautas", "arrumar-wp", "rascunhos", "aprovar", "seo", "indexar", "capas", "config-site", "bing", "duplicados", "confianca", "links-internos", "minutos-registrar", "minutos-ok", "idioma", "concorrencia", "links", "trocar-link", "volumes", "expandir", "backlinks", "consumo", "lead-config", "aluguel-ranking", "aluguel-estrategia", "aluguel-conectar", "aluguel-relatorio", "dominio", "aluguel-landing", "corrigir-textos", "refazer-layout", "remover-trechos", "ga4", "plugin", "home", "indexar-auto", "acoes-auto", "conteudo-auto", "gsc-diario", "plataformas", "logo", "configuracoes", "velocidade", "ofertas-drcash", "temas", "temas-decidir", "velocidade-auto", "adsense-nichos", "dominios-expirados", "aluguel-palavras", "aluguel-cobertura", "adsense-pronto", "concorrentes-aluguel", "adulto-estrutura", "adulto-pesquisa", "adulto-serp", "mercados", "posicoes"])
     ap.add_argument("blog", nargs="?")
     ap.add_argument("--kw", help="palavra-chave especifica (pula a fila)")
     ap.add_argument("--n", type=int, default=30, help="quantas pautas gerar")
@@ -579,6 +579,23 @@ def main() -> None:
                     except Exception:  # noqa: BLE001
                         print(f"[{site} {pais}] ERRO: {traceback.format_exc()[-300:]}")
             adulto.resumo()
+        return
+
+    if args.acao == "adsense-pronto":  # confere os requisitos do AdSense; com "criar" cria as paginas obrigatorias que faltam
+        from autopilot import adsense_pronto
+        for key, b in blogs.items():
+            if (args.blog and key != args.blog) or (not args.blog and key == "brasmed_fr"):
+                continue
+            try:
+                r = adsense_pronto.check(b)
+                print(f"[{key}] ADSENSE: {r['publicados']} de {r['meta']} artigos | {r['pct']}% dos requisitos | pronto: {r['pronto']}")
+                for i in r["itens"]:
+                    print(f"[{key}]   {'OK ' if i['ok'] else 'FALTA'} {i['rotulo']}: {i['detalhe']}")
+                if (args.kw or "") == "criar":
+                    for m in adsense_pronto.criar_paginas(b):
+                        print(f"[{key}] {m}")
+            except Exception:  # noqa: BLE001
+                print(f"[{key}] ERRO adsense-pronto: {traceback.format_exc()[-500:]}")
         return
 
     if args.acao == "aluguel-cobertura":  # buscas reais da cidade x paginas do site: o que falta, o que melhorar
@@ -1193,10 +1210,17 @@ def main() -> None:
                     failed = True
                     print(f"[{key}] ERRO na atualizacao:\n{traceback.format_exc()}")
                 continue
-            if not args.blog and today not in dias_novos:
+            from autopilot import adsense_pronto as _ap
+            try:  # meta de artigos (30 = minimo para pedir o AdSense): abaixo dela escreve mais por dia, todos os dias
+                n_hoje, abaixo, _pub, _meta = _ap.ritmo(blog, prefs, int(prefs.get("posts_por_dia", blog.posts_per_run)))
+            except Exception:  # noqa: BLE001
+                n_hoje, abaixo, _pub, _meta = int(prefs.get("posts_por_dia", blog.posts_per_run)), False, 0, 0
+            if abaixo:
+                print(f"[{key}] META: {_pub} de {_meta} artigos no ar: escrevendo {n_hoje} hoje")
+            if not args.blog and today not in dias_novos and not abaixo:
                 print(f"[{key}] hoje nao e dia de artigo, pulando")
                 continue
-            for _ in range(int(prefs.get("posts_por_dia", blog.posts_per_run))):
+            for _ in range(n_hoje):
                 for tentativa in range(4):  # tema repetido (canibalizacao) ja saiu da fila: tenta o proximo
                     try:
                         rep = run_one(blog)
