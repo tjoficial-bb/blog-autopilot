@@ -18,9 +18,13 @@ from .config import DATA_DIR
 from .storage import read_json, write_json
 
 # RPM tipico do AdSense em blog de conteudo (US$ por 1.000 visitas) e CPC de referencia por pais: estimativas de mercado
-RPM_BASE = {"US": 12.0, "GB": 10.0, "DE": 9.0, "FR": 6.0, "ES": 4.0, "MX": 2.5, "BR": 1.8}
-CPC_REF = {"US": 1.0, "GB": 0.9, "DE": 0.8, "FR": 0.6, "ES": 0.5, "MX": 0.3, "BR": 0.25}
-IDIOMA = {"US": "en", "GB": "en", "DE": "de", "FR": "fr", "ES": "es", "MX": "es", "BR": "pt"}
+RPM_BASE = {"US": 12.0, "CH": 11.0, "GB": 10.0, "CA": 9.0, "AU": 9.0, "DE": 9.0, "IE": 8.0, "NL": 7.0, "AT": 7.0, "NZ": 7.0,
+            "FR": 6.0, "ES": 4.0, "MX": 2.5, "BR": 1.8}
+CPC_REF = {"US": 1.0, "CH": 1.0, "GB": 0.9, "CA": 0.85, "AU": 0.85, "DE": 0.8, "IE": 0.8, "NL": 0.65, "AT": 0.7, "NZ": 0.7,
+           "FR": 0.6, "ES": 0.5, "MX": 0.3, "BR": 0.25}
+IDIOMA = {"US": "en", "GB": "en", "CA": "en", "AU": "en", "IE": "en", "NZ": "en", "DE": "de", "AT": "de", "CH": "de",
+          "NL": "nl", "FR": "fr", "ES": "es", "MX": "es", "BR": "pt"}
+dataforseo.LOCATIONS.update({"CA": 2124, "AU": 2036, "IE": 2372, "NZ": 2554, "AT": 2040, "CH": 2756, "NL": 2528})
 MULT_MEDIO, MULT_TOP = 2.32, 4.68  # Flippa H1/2026: sites de conteudo, x lucro anual
 
 SUGERIR = {"type": "object", "properties": {"nichos": {"type": "array", "items": {"type": "object", "properties": {
@@ -36,8 +40,11 @@ def sugerir(pais: str, n: int = 15) -> list[dict[str, str]]:
         "Criterios: muitas buscas informativas e perenes (como fazer, guias, ideias, problemas do dia a dia), "
         "concorrencia fraca (forums e blogs pequenos no topo), anunciantes pagando bem (casa, jardim, pets, reforma, "
         "hobbies, culinaria, viagem nacional, carros/manutencao, educacao, ferramentas), e temas que a resposta da IA do "
-        "Google nao resolve em uma linha. EVITE: saude/remedios e financas (Google exige autoridade, dificil para site novo), "
-        "noticias, celebridades, temas adultos, apostas e cripto. A 'nicho' e a semente de busca no idioma do pais.",
+        "Google nao resolve em uma linha. INCLUA obrigatoriamente pelo menos 3 nichos de RECEITAS (ex.: receitas de airfryer, "
+        "pao caseiro, sobremesas, marmitas, receitas por ingrediente) e pelo menos 3 de REMEDIOS CASEIROS e bem-estar natural "
+        "(ex.: cha para dor de garganta, remedios caseiros para tosse, para azia, para dor de cabeca), pois dao muito volume; "
+        "o resto variado. EVITE: financas, noticias, celebridades, temas adultos, apostas e cripto. "
+        "A 'nicho' e a semente de busca no idioma do pais.",
         SUGERIR, max_tokens=4000, tag="adsense-sugerir")
     return r.get("nichos", [])
 
