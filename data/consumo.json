@@ -1,26 +1,27 @@
 {
-  "atualizado": "2026-12-04T22:29:44-03:00",
+  "atualizado": "2026-12-05T08:56:10-03:00",
   "claude": {
-    "mes": 9.3207,
-    "hoje": 0,
-    "chamadas_mes": 1027,
-    "buscas_web_mes": 322,
+    "mes": 9.8882,
+    "hoje": 0.5676,
+    "chamadas_mes": 1087,
+    "buscas_web_mes": 346,
     "por_tarefa": {
-      "pesquisa": 3.803,
-      "escrita": 1.8742,
-      "revisao": 1.0494,
-      "briefing": 0.7916,
+      "pesquisa": 4.006,
+      "escrita": 2.0215,
+      "revisao": 1.11,
+      "briefing": 0.8937,
       "escrita-premium": 0.4892,
+      "escrita-retry": 0.3569,
       "links-fonte": 0.345,
-      "escrita-retry": 0.3159,
       "adsense-clickbank": 0.1692
     },
     "por_dia": {
       "2026-12-02": 1.9454,
       "2026-12-03": 4.786,
-      "2026-12-04": 2.5893
+      "2026-12-04": 2.5893,
+      "2026-12-05": 0.5676
     },
-    "total_registrado": 9.3207,
+    "total_registrado": 9.8882,
     "limites": {
       "diario": 5,
       "mensal": 50,
@@ -32,21 +33,21 @@
   },
   "dataforseo": {
     "conectado": true,
-    "saldo": 32.82,
+    "saldo": 32.71,
     "depositado_total": 56.0,
-    "gasto_hoje": 2.704,
-    "gasto_mes": 16.8894
+    "gasto_hoje": 2.81,
+    "gasto_mes": 16.9954
   },
   "neuronwriter": {
     "usados": 38,
     "limite": 75
   },
   "github": {
-    "usados": 3271,
+    "usados": 3284,
     "limite_sistema": 5500,
     "incluidos": 3000,
-    "excedente_min": 271,
-    "excedente_usd": 1.63,
+    "excedente_min": 284,
+    "excedente_usd": 1.7,
     "por_acao": {
       "antes do controle": 2750,
       "status": 25,
@@ -85,7 +86,7 @@
       "configuracoes": 6,
       "velocidade": 15,
       "ofertas-drcash": 2,
-      "pedido-rapido": 34,
+      "pedido-rapido": 47,
       "push": 40,
       "pedidos": 13
     }
