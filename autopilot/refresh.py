@@ -66,7 +66,8 @@ def candidates(blog: Blog, ignorar_recentes: bool = False) -> list[dict[str, Any
 
 
 def refresh_one(blog: Blog, post_url: str | None = None, dry_run: bool = False,
-                publicar: bool | None = None, usar_analise: bool = True) -> dict[str, Any]:
+                publicar: bool | None = None, usar_analise: bool = True,
+                palavra: str | None = None, plano_extra: str | None = None) -> dict[str, Any]:
     cands = candidates(blog, ignorar_recentes=bool(post_url))  # pedido a mao: vale mesmo para post recente
     if post_url:
         cands = [c for c in cands if _norm(c["url"]) == _norm(post_url)] or cands[:0]
@@ -92,15 +93,17 @@ def refresh_one(blog: Blog, post_url: str | None = None, dry_run: bool = False,
         f"Termo do Search Console: {keyword}\nProdutos: {products}\n"
         f"Diga a palavra-chave principal (no idioma {blog.language_code}) e o produto que combina (ou null).",
         KW_SCHEMA, model=blog.model, max_tokens=2000)
-    keyword = keyword or guess["keyword"]
+    keyword = palavra or keyword or guess["keyword"]
     product_id = guess.get("product_id")
     log(blog.data_dir, f"Atualizando {c['url']} (keyword: {keyword}, {c['words']} palavras hoje)")
     from . import analise
     plano = analise.instrucoes(blog, c["url"]) if usar_analise else None
+    if plano_extra:
+        plano = (plano + "\n\n" if plano else "") + plano_extra
     if plano:
         log(blog.data_dir, "Usando o plano da analise de concorrentes")
     rep = run_one(blog, keyword=keyword, dry_run=dry_run, product_id=product_id, existing=existing,
                   publicar=publicar, instrucoes=plano)
-    if plano:
+    if plano and usar_analise and analise.instrucoes(blog, c["url"]):
         analise.marcar_aplicada(blog, c["url"])
     return rep

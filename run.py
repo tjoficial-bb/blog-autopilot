@@ -150,7 +150,7 @@ def cmd_pedidos(blogs, arquivo: str | None = None) -> None:
                         cmd += ["--ids", str(item.get("keyword") or "")]
                     elif item["acao"] == "nicho":
                         cmd += ["--tema", str(item.get("keyword") or "")]
-                    elif item["acao"] in ("trocar-link", "links", "concorrencia", "temas-decidir", "adsense-nichos", "dominios-expirados", "concorrentes-aluguel") and item.get("keyword"):
+                    elif item["acao"] in ("trocar-link", "links", "concorrencia", "temas-decidir", "adsense-nichos", "dominios-expirados", "concorrentes-aluguel", "aluguel-cobertura") and item.get("keyword"):
                         cmd += ["--kw", str(item["keyword"])]
                     rc = _sp.run(cmd).returncode
                     resultados.append({**item, "ok": rc == 0})
@@ -251,7 +251,7 @@ def read_json_safe(p):
 
 def main() -> None:
     ap = argparse.ArgumentParser(description="Blog Autopilot")
-    ap.add_argument("acao", choices=["check", "analisar", "pautas", "escrever", "diario", "pedidos", "atualizar", "nicho", "ofertas", "catalogo", "produto-pautas", "arrumar-wp", "rascunhos", "aprovar", "seo", "indexar", "capas", "config-site", "bing", "duplicados", "confianca", "links-internos", "minutos-registrar", "minutos-ok", "idioma", "concorrencia", "links", "trocar-link", "volumes", "expandir", "backlinks", "consumo", "lead-config", "aluguel-ranking", "aluguel-estrategia", "aluguel-conectar", "aluguel-relatorio", "dominio", "aluguel-landing", "corrigir-textos", "refazer-layout", "remover-trechos", "ga4", "plugin", "home", "indexar-auto", "acoes-auto", "conteudo-auto", "gsc-diario", "plataformas", "logo", "configuracoes", "velocidade", "ofertas-drcash", "temas", "temas-decidir", "velocidade-auto", "adsense-nichos", "dominios-expirados", "aluguel-palavras", "concorrentes-aluguel", "adulto-estrutura", "adulto-pesquisa", "adulto-serp", "mercados", "posicoes"])
+    ap.add_argument("acao", choices=["check", "analisar", "pautas", "escrever", "diario", "pedidos", "atualizar", "nicho", "ofertas", "catalogo", "produto-pautas", "arrumar-wp", "rascunhos", "aprovar", "seo", "indexar", "capas", "config-site", "bing", "duplicados", "confianca", "links-internos", "minutos-registrar", "minutos-ok", "idioma", "concorrencia", "links", "trocar-link", "volumes", "expandir", "backlinks", "consumo", "lead-config", "aluguel-ranking", "aluguel-estrategia", "aluguel-conectar", "aluguel-relatorio", "dominio", "aluguel-landing", "corrigir-textos", "refazer-layout", "remover-trechos", "ga4", "plugin", "home", "indexar-auto", "acoes-auto", "conteudo-auto", "gsc-diario", "plataformas", "logo", "configuracoes", "velocidade", "ofertas-drcash", "temas", "temas-decidir", "velocidade-auto", "adsense-nichos", "dominios-expirados", "aluguel-palavras", "aluguel-cobertura", "concorrentes-aluguel", "adulto-estrutura", "adulto-pesquisa", "adulto-serp", "mercados", "posicoes"])
     ap.add_argument("blog", nargs="?")
     ap.add_argument("--kw", help="palavra-chave especifica (pula a fila)")
     ap.add_argument("--n", type=int, default=30, help="quantas pautas gerar")
@@ -579,6 +579,26 @@ def main() -> None:
                     except Exception:  # noqa: BLE001
                         print(f"[{site} {pais}] ERRO: {traceback.format_exc()[-300:]}")
             adulto.resumo()
+        return
+
+    if args.acao == "aluguel-cobertura":  # buscas reais da cidade x paginas do site: o que falta, o que melhorar
+        from autopilot import cobertura
+        from autopilot.pipeline import preferencias as _pf
+        for key, b in blogs.items():
+            if (args.blog and key != args.blog) or (not args.blog and _pf(b).get("tipo_site") != "aluguel"):
+                continue
+            try:
+                c = cobertura.calcular(b)
+                r = c.get("resumo") or {}
+                print(f"[{key}] COBERTURA: {r.get('pct_coberta')}% do volume tem pagina; {r.get('n_lacuna')} buscas ({r.get('lacuna')}/mes) sem pagina")
+                if (args.kw or "") in ("", "completar", "tudo"):
+                    for m in cobertura.completar(b):
+                        print(f"[{key}] FILA: {m}")
+                if (args.kw or "") in ("enriquecer", "tudo"):
+                    for m in cobertura.enriquecer(b, max_por_dia=3, forcar=True):
+                        print(f"[{key}] MELHORIA: {m}")
+            except Exception:  # noqa: BLE001
+                print(f"[{key}] ERRO cobertura: {traceback.format_exc()[-500:]}")
         return
 
     if args.acao == "aluguel-palavras":  # palavras-chave e volume dos artigos ja publicados dos sites de aluguel

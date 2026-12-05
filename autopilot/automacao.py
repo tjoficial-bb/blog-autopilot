@@ -299,6 +299,16 @@ def rodar_agenda(blog: Blog, hoje: int) -> list[str]:
             out += ["concorrentes: " + m for m in concorrentes_aluguel(blog)]
         except Exception as e:  # noqa: BLE001
             out.append(f"concorrentes: erro {str(e)[:150]}")
+    if p.get("tipo_site") == "aluguel":  # buscas reais da cidade: paginas que faltam (semanal) e paginas que melhorar (diario)
+        try:
+            from . import cobertura
+            cobertura.calcular(blog)
+            if hoje_e_dia(p, "palavras", hoje) and len(read_json(blog.data_dir / "queue.json", [])) < 8:
+                out += ["cobertura: " + m for m in cobertura.completar(blog)]
+            if hoje_e_dia(p, "melhorar", hoje):
+                out += ["cobertura: " + m for m in cobertura.enriquecer(blog, max_por_dia=1)]
+        except Exception as e:  # noqa: BLE001
+            out.append(f"cobertura: erro {str(e)[:150]}")
     if hoje_e_dia(p, "melhorar", hoje):
         out += ["melhoria: " + m for m in aplicar_acoes(blog)]
     else:
