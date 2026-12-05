@@ -17,16 +17,16 @@ MERCADOS = {"US": "en", "BR": "pt", "MX": "es", "DE": "de"}
 # temas-semente por site e idioma (so saude e bem-estar, sem linguagem sexual explicita)
 SEMENTES = {
     "masculino": {
-        "pt": ["saude masculina", "ereção", "disfunção erétil", "ejaculação precoce", "libido masculina", "testosterona natural"],
-        "en": ["men's health", "erectile dysfunction", "premature ejaculation", "male libido", "natural testosterone"],
-        "es": ["salud masculina", "disfunción eréctil", "eyaculación precoz", "libido masculina", "testosterona natural"],
-        "de": ["männergesundheit", "erektile dysfunktion", "vorzeitige ejakulation", "libido mann", "natürliches testosteron"],
+        "pt": ["saude masculina", "pomada para ereção", "cápsula para ereção", "cápsula para libido masculina", "disfunção erétil", "ejaculação precoce", "creme retardante", "testosterona natural"],
+        "en": ["male enhancement pills", "erection cream", "erection pills", "male libido supplement", "erectile dysfunction", "premature ejaculation", "delay spray", "natural testosterone booster"],
+        "es": ["pastilla para erección", "crema para erección", "cápsulas para libido masculina", "disfunción eréctil", "eyaculación precoz", "retardante masculino", "testosterona natural"],
+        "de": ["potenzmittel", "potenzpille", "potenzcreme", "libido kapseln mann", "erektile dysfunktion", "vorzeitige ejakulation", "verzögerungsspray", "natürliches testosteron"],
     },
     "feminino": {
-        "pt": ["saude intima feminina", "lubrificante intimo", "ressecamento vaginal", "libido feminina", "menopausa libido"],
-        "en": ["women's intimate health", "vaginal dryness", "personal lubricant", "female libido", "menopause libido"],
-        "es": ["salud intima femenina", "sequedad vaginal", "lubricante intimo", "libido femenina", "menopausia libido"],
-        "de": ["intimgesundheit frau", "vaginale trockenheit", "gleitgel", "libido frau", "wechseljahre libido"],
+        "pt": ["lubrificante intimo", "gel lubrificante", "cápsula para libido feminina", "creme para libido feminina", "ressecamento vaginal", "menopausa libido", "saude intima feminina"],
+        "en": ["female libido supplement", "libido pills for women", "personal lubricant", "vaginal dryness", "menopause libido", "women's intimate health"],
+        "es": ["lubricante intimo", "gel lubricante", "pastillas para libido femenina", "sequedad vaginal", "menopausia libido", "salud intima femenina"],
+        "de": ["gleitgel", "gleitmittel", "libido kapseln frau", "lustlosigkeit frau", "vaginale trockenheit", "wechseljahre libido"],
     },
 }
 
