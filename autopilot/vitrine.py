@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import re
+from html import escape as html_escape
 from typing import Any
 
 from . import layouts, llm
@@ -122,6 +123,14 @@ def aplicar(blog: Blog, item: dict, product: Any, final_html: str) -> tuple[str,
         partes = layouts.render(modelo, blog.language_code, dados, link)
         log(blog.data_dir, f"Layout '{modelo}' ({fam}) aplicado no artigo")
         novo = layouts.inserir(final_html, partes)
+        if fam == "fisico":  # fotos do corpo (figuras) tambem levam ao melhor produto, com o link de afiliado
+            try:
+                top = sorted(dados["produtos"], key=lambda x: -float(x.get("nota") or 0))[0]
+                href = html_escape(link(top), quote=True)
+                novo = re.sub(r'(<figure class="bap-figure">)(<img\b[^>]*>)',
+                              lambda m: f'{m.group(1)}<a href="{href}" rel="sponsored nofollow noopener" target="_blank">{m.group(2)}</a>', novo)
+            except Exception:  # noqa: BLE001
+                pass
         if fam == "local":  # artigo de site de aluguel com cara de landing: contato no topo, no meio e no fim
             tema = (p.get("lead") or {}).get("servico") or item["keyword"]
             novo = layouts.ctas_meio(novo, blog.language_code, tema)
