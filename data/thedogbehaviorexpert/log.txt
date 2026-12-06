@@ -211,3 +211,19 @@ RuntimeError: Resposta cortada (max_tokens); aumente max_tokens
     raise RuntimeError("Resposta cortada (max_tokens); aumente max_tokens")
 RuntimeError: Resposta cortada (max_tokens); aumente max_tokens
 
+[2026-12-06T03:48:30] == Artigo: 'best probiotics for dogs with upset stomach'
+[2026-12-06T03:48:30] Produto: PawBiotix
+[2026-12-06T03:48:58] Briefing proprio pronto: 50 termos, meta ~2000 palavras
+[2026-12-06T03:52:34] ERRO no lote (best probiotics for dogs with upset stomach): RuntimeError: Resposta cortada (max_tokens); aumente max_tokens
+[2026-12-06T03:52:34] : str(e)[:120], "corpo": (resp.text[:500] if resp is not None else "")}
+          ^^^^^^
+  File "/home/runner/work/blog-autopilot/blog-autopilot/autopilot/pipeline.py", line 328, in run_one
+    article = writer.write_article(blog, item, brief, product, links, notes, existing=existing)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/blog-autopilot/blog-autopilot/autopilot/writer.py", line 272, in write_article
+    return llm.structured(prompt + aviso2, ARTICLE_SCHEMA, system=system, model=model,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/blog-autopilot/blog-autopilot/autopilot/llm.py", line 158, in structured
+    raise RuntimeError("Resposta cortada (max_tokens); aumente max_tokens")
+RuntimeError: Resposta cortada (max_tokens); aumente max_tokens
+
