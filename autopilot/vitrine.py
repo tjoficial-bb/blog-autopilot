@@ -96,6 +96,17 @@ def aplicar(blog: Blog, item: dict, product: Any, final_html: str) -> tuple[str,
                 log(blog.data_dir, f"Layout Amazon: so {len(dados.get('produtos') or [])} produtos encontrados para '{item['keyword']}'")
                 return final_html, None
             link = lambda pr: amazon.link(blog, pr)  # noqa: E731
+            try:  # foto de banco de imagens (livre) do tipo de produto, clicavel no topo; nunca foto da Amazon
+                from . import images
+                from .wordpress import WordPress
+                base = re.sub(r"(?i)\b(test|testsieger|vergleich|beste[rsn]?|kaufberatung|2026|2025)\b", " ", item["keyword"]).strip()
+                foto, dados_img = images.escolher_foto(blog.data_dir, base or item["keyword"], "large")
+                if foto and dados_img:
+                    m = WordPress(blog).upload_media(dados_img, f"{re.sub(r'[^a-z0-9]+', '-', base.lower()).strip('-') or 'produkt'}-guide.jpg",
+                                                     alt=base or item["keyword"])
+                    dados["imagem"] = m.get("source_url") or (m.get("guid") or {}).get("rendered") or ""
+            except Exception as e:  # noqa: BLE001
+                print(f"  (sem foto de topo: {e})", flush=True)
         elif fam == "digital":
             dados = _dados_digital(blog, item, product)
             href = _attr(product, "hoplink") or ""
@@ -147,7 +158,7 @@ def refazer_layout(blog: Blog, post_url: str) -> str:
         fold = lambda t: _re.sub(r"[^a-z0-9]+", "-", str(t).lower().translate(str.maketrans({"ä": "a", "ö": "o", "ü": "u", "ß": "ss"}))).strip("-")  # noqa: E731
         slug = post_url.rstrip("/").split("/")[-1]
         for x in _rj(blog.data_dir / "queue.json", []) + _rj(blog.data_dir / "history.json", []):
-            if x.get("layout") and fold(x.get("keyword")) == slug:
+            if x.get("layout") and (fold(x.get("keyword")) == slug or str(x.get("url", "")).rstrip("/") == post_url.rstrip("/")):
                 item = {**item, "keyword": x["keyword"], "layout": x["layout"]}
                 break
     except Exception:  # noqa: BLE001

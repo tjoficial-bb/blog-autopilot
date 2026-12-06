@@ -147,10 +147,40 @@ def _aviso(txt: str) -> str:
 
 
 # ---------------- fisicos ----------------
+
+HERO = {
+    "de": dict(tag="🏆 Unsere Top-Empfehlung", btn="Aktuellen Preis auf Amazon ansehen →", mais="Weitere starke Alternativen", btn2="Zum Angebot →",
+               chips=["Unabhängig recherchiert", "Für dich ohne Mehrkosten", "Verfügbarkeit direkt prüfen"], kicker="Jetzt Testsieger ansehen"),
+    "en": dict(tag="🏆 Our top pick", btn="See today's price on Amazon →", mais="More strong alternatives", btn2="View deal →",
+               chips=["Independently researched", "No extra cost to you", "Check availability now"], kicker="See the winner now"),
+    "es": dict(tag="🏆 Nuestra mejor elección", btn="Ver el precio de hoy en Amazon →", mais="Otras alternativas muy buenas", btn2="Ver oferta →",
+               chips=["Investigado de forma independiente", "Sin costo extra para ti", "Comprueba la disponibilidad"], kicker="Ver la ganadora"),
+    "pt": dict(tag="🏆 Nossa melhor escolha", btn="Ver o preço de hoje na Amazon →", mais="Outras boas alternativas", btn2="Ver oferta →",
+               chips=["Pesquisa independente", "Sem custo extra para você", "Confira a disponibilidade"], kicker="Ver a vencedora"),
+}
+
+
+def _hero(lang: str, ps: list, link, t: dict, img: str = "") -> str:
+    """Topo de venda: cartao grande da melhor opcao (imagem clicavel + botao forte) e as outras duas logo abaixo."""
+    h = HERO.get(lang, HERO["en"])
+    ps = sorted(ps, key=lambda p: -float(p.get("nota") or 0))
+    if not ps:
+        return ""
+    top, outros = ps[0], ps[1:3]
+    foto = (f'<a class="bap-hr-img" href="{_e(link(top))}" {REL}><img src="{_e(img)}" alt="{_e(top["nome"])}" loading="eager"></a>' if img else "")
+    chips = "".join(f"<li>{_e(c)}</li>" for c in h["chips"])
+    alt = "".join(f'<div class="bap-hr-mini">{_selo(p, t)}<b>{_e(p["nome"])}</b><span>{_nota(p)}</span>'
+                  f'<a class="bap-hr-go bap-hr-go2" href="{_e(link(p))}" {REL}>{_e(h["btn2"])}</a></div>' for p in outros)
+    return (f'<div class="bap-lx bap-hr"><p class="bap-hr-tag">{_e(h["tag"])}</p><div class="bap-hr-main">{foto}<div class="bap-hr-body">'
+            f'{_selo(top, t)}<p class="bap-hr-name">{_e(top["nome"])}</p><p class="bap-hr-st">{_nota(top)} <span>· {_e(t["nota"])}</span></p>'
+            f'<p class="bap-hr-v">{_e(top.get("veredito") or top.get("resumo") or "")}</p>'
+            f'<a class="bap-hr-go" href="{_e(link(top))}" {REL}>{_e(h["btn"])}</a><ul class="bap-hr-chips">{chips}</ul></div></div>'
+            + (f'<p class="bap-hr-more">{_e(h["mais"])}</p><div class="bap-hr-row">{alt}</div>' if alt else "") + '</div>')
+
 def _loja(lang, d, link):
     t, ps = _t(lang), d.get("produtos") or []
     dest = [p for p in ps if p.get("selo") in SEL][:3] or ps[:3]
-    topo = (f'<div class="bap-lx bap-lx-loja-top"><p class="bap-lx-h">{_e(t["escolha"])}</p><div class="bap-lx-grid">' +
+    topo = _hero(lang, ps, link, t, d.get("imagem", "")) + (f'<div class="bap-lx bap-lx-loja-top"><p class="bap-lx-h">{_e(t["escolha"])}</p><div class="bap-lx-grid">' +
             "".join(f'<div class="bap-lx-pick">{_selo(p, t)}<p class="bap-lx-name">{_e(p["nome"])}</p><p>{_nota(p)}</p>'
                     f'<p class="bap-lx-for">{_e(t["ideal"])}: {_e(p.get("ideal_para"))}</p>{_btn(link(p), t["botao"])}</div>' for p in dest) +
             f'</div>{_aviso(t["aviso_amz"])}</div>')
@@ -196,7 +226,7 @@ def _barras(p: dict) -> str:
 def _ranking(lang, d, link):
     t, ps = _t(lang), d.get("produtos") or []
     ps = sorted(ps, key=lambda p: -float(p.get("nota") or 0))
-    topo = (f'<div class="bap-lx bap-lx-rank-top"><p class="bap-lx-h">{_e(t["ranking"])}</p><ol class="bap-lx-ol">' +
+    topo = _hero(lang, ps, link, t, d.get("imagem", "")) + (f'<div class="bap-lx bap-lx-rank-top"><p class="bap-lx-h">{_e(t["ranking"])}</p><ol class="bap-lx-ol">' +
             "".join(f'<li><a href="#produto-{i + 1}"><span class="bap-lx-n">{i + 1}</span><span class="bap-lx-rn">{_e(p["nome"])}</span>'
                     f'<span class="bap-lx-score">{float(p.get("nota") or 0) * 2:.1f}</span></a></li>' for i, p in enumerate(ps)) +
             f'</ol>{_aviso(t["aviso_amz"])}</div>')
@@ -233,7 +263,7 @@ def _comparador(lang, d, link):
     corpo = '<div class="bap-lx-mini">' + "".join(
         f'<div class="bap-lx bap-lx-card">{_selo(p, t)}<p class="bap-lx-name">{_e(p["nome"])}</p><p>{_e(p.get("resumo"))}</p>{_pc(p, t)}'
         f'{_btn(link(p), t["botao"])}</div>' for p in ps) + "</div>"
-    return {"topo": tab, "corpo": corpo + _aviso(t["aviso_amz"])}
+    return {"topo": _hero(lang, ps, link, t, d.get("imagem", "")) + tab, "corpo": corpo + _aviso(t["aviso_amz"])}
 
 
 # ---------------- digitais ----------------
@@ -585,6 +615,22 @@ CSS = """
 .bap-barra a.bap-b-wa{background:#25d366}.bap-barra a.bap-b-orc{background:#f59e0b;color:#111!important}
 @media(max-width:820px){.bap-barra{display:flex}body.bap-tem-barra{padding-bottom:58px}}
 @media(max-width:600px){.bap-lx{padding:14px;border-radius:10px}.bap-lx-pc,.bap-lx-cols{grid-template-columns:1fr}.bap-lx-big{max-width:none}.bap-lx-dhead{flex-direction:column}}
+"""
+CSS += """
+.bap-lx-card .bap-lx-big{background:linear-gradient(180deg,#ff9a1f,#ea580c)!important;border:0!important;color:#fff!important;font-weight:900;border-radius:12px;max-width:none;padding:15px 18px!important;box-shadow:0 6px 16px rgba(234,88,12,.4)}
+.bap-lx-card .bap-lx-big::after{content:" →"}.bap-lx-sm{background:linear-gradient(180deg,#ff9a1f,#ea580c)!important;border:0!important;color:#fff!important;font-weight:800}
+.bap-hr{background:linear-gradient(135deg,#fff7ed,#fff);border:2px solid #fb923c!important;box-shadow:0 10px 30px rgba(234,88,12,.15);padding:20px!important}
+.bap-hr-tag{display:inline-block;background:#ea580c;color:#fff;font-weight:800;border-radius:99px;padding:5px 14px;margin:0 0 12px!important;font-size:.95em}
+.bap-hr-main{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:18px;align-items:center}.bap-hr-main:not(:has(.bap-hr-img)){grid-template-columns:1fr}
+.bap-hr-img{display:block;border-radius:12px;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.18)}.bap-hr-img img{display:block;width:100%;height:100%;max-height:300px;object-fit:cover;transition:transform .3s}.bap-hr-img:hover img{transform:scale(1.05)}
+.bap-hr-name{font-size:1.45em;font-weight:900;line-height:1.2;margin:.3em 0!important}.bap-hr-st span{color:#565959;font-size:.9em}.bap-hr-v{font-size:1.02em;color:#222}
+.bap-hr-go{display:block;text-align:center;background:linear-gradient(180deg,#ff9a1f,#ea580c);color:#fff!important;font-weight:900;font-size:1.15em;text-decoration:none!important;border-radius:12px;padding:16px 20px;margin:14px 0 8px;box-shadow:0 8px 20px rgba(234,88,12,.45);animation:bapHr 2.2s ease-in-out infinite}
+.bap-hr-go:hover{filter:brightness(1.07);transform:translateY(-1px)}@keyframes bapHr{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}
+.bap-hr-chips{list-style:none!important;padding:0!important;margin:0!important;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.88em;color:#374151}.bap-hr-chips li::before{content:"✓ ";color:#16a34a;font-weight:900}
+.bap-hr-more{font-weight:800;margin:16px 0 8px!important}.bap-hr-row{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.bap-hr-mini{background:#fff;border:1px solid #fed7aa;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:4px}.bap-hr-go2{font-size:1em;padding:11px 14px;margin:8px 0 0;animation:none;box-shadow:0 4px 12px rgba(234,88,12,.3)}
+@media(max-width:700px){.bap-hr-main{grid-template-columns:1fr}.bap-hr-go{font-size:1.08em}}
+@media(prefers-reduced-motion:reduce){.bap-hr-go{animation:none}}
 """
 CSS += HOME_CSS
 
