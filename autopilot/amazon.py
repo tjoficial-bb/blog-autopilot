@@ -121,12 +121,20 @@ def escolher_produtos(blog: Blog, keyword: str, n: int = 5) -> dict[str, Any]:
     notas = ""
     try:  # 1) pesquisa na web (produtos reais, testes, ASIN)
         llm.checar_orcamento()
-        resp = llm.client().messages.create(
-            model=blog.model, max_tokens=6000,
-            tools=[{"type": blog.get("web_search_tool", "web_search_20250305"), "name": "web_search", "max_uses": 4}],
-            messages=[{"role": "user", "content": prompt + "\n\nResponda com as anotacoes da pesquisa (produtos, ASIN, links vistos, dados)."}])
-        llm.record(resp, blog.model, "amazon-pesquisa")
-        notas = "\n".join(b.text for b in resp.content if getattr(b, "type", "") == "text")
+        msgs = [{"role": "user", "content": prompt + "\n\nResponda com as anotacoes da pesquisa (produtos, ASIN, links vistos, dados)."}]
+        textos: list[str] = []
+        for _ in range(4):  # a pesquisa pode pausar no meio; continua de onde parou
+            resp = llm.client().messages.create(
+                model=blog.model, max_tokens=6000,
+                tools=[{"type": blog.get("web_search_tool", "web_search_20250305"), "name": "web_search", "max_uses": 4}],
+                messages=msgs)
+            llm.record(resp, blog.model, "amazon-pesquisa")
+            textos += [b.text for b in resp.content if getattr(b, "type", "") == "text" and b.text.strip()]
+            print(f"  (Amazon pesquisa: stop={resp.stop_reason}, blocos={[getattr(b, 'type', '') for b in resp.content][:8]})", flush=True)
+            if resp.stop_reason != "pause_turn":
+                break
+            msgs = msgs + [{"role": "assistant", "content": resp.content}]
+        notas = "\n".join(textos)
     except Exception as e:  # noqa: BLE001
         print(f"  (pesquisa Amazon sem web: {e})")
     # 2) organiza no formato fixo, so com o que foi visto na pesquisa
