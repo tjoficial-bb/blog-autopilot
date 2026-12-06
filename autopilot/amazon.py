@@ -101,6 +101,27 @@ ESQUEMA = {"type": "object", "properties": {
     "required": ["como_escolhemos", "produtos"]}
 
 
+ASIN_RE = re.compile(r"amazon\.[a-z.]+/(?:[^/\s?\"]+/)?(?:dp|gp/product)/([A-Z0-9]{10})")
+
+
+def asins_vistos(resp: Any, loja: str = "amazon.de") -> dict[str, str]:
+    """{asin: titulo} so dos enderecos de produto da Amazon do pais que apareceram nos resultados REAIS da busca."""
+    out: dict[str, str] = {}
+    for b in getattr(resp, "content", []) or []:
+        if getattr(b, "type", "") != "web_search_tool_result":
+            continue
+        itens = getattr(b, "content", None)
+        if not isinstance(itens, list):
+            continue
+        for it in itens:
+            url = str(getattr(it, "url", "") or "")
+            if loja.split("www.")[-1] in url:
+                m = ASIN_RE.search(url)
+                if m:
+                    out[m.group(1)] = str(getattr(it, "title", "") or "")
+    return out
+
+
 def escolher_produtos(blog: Blog, keyword: str, n: int = 5) -> dict[str, Any]:
     """Pesquisa na web produtos REAIS vendidos na Amazon do pais e monta os dados (sem preco, sem estrelas da Amazon)."""
     from . import llm
@@ -119,6 +140,7 @@ def escolher_produtos(blog: Blog, keyword: str, n: int = 5) -> dict[str, Any]:
               "- pros 3, contras 2, honestos. Nada de promessa de cura. Textos no idioma do blog.\n"
               "- como_escolhemos: 2 frases no idioma do blog explicando os criterios.")
     notas = ""
+    vistos: dict[str, str] = {}
     try:  # 1) pesquisa na web (produtos reais, testes, ASIN)
         llm.checar_orcamento()
         msgs = [{"role": "user", "content": prompt + "\n\nResponda com as anotacoes da pesquisa (produtos, ASIN, links vistos, dados)."}]
@@ -126,10 +148,11 @@ def escolher_produtos(blog: Blog, keyword: str, n: int = 5) -> dict[str, Any]:
         for _ in range(4):  # a pesquisa pode pausar no meio; continua de onde parou
             resp = llm.client().messages.create(
                 model=blog.model, max_tokens=8000, thinking={"type": "disabled"},
-                tools=[{"type": blog.get("web_search_tool", "web_search_20250305"), "name": "web_search", "max_uses": 4}],
+                tools=[{"type": blog.get("web_search_tool", "web_search_20250305"), "name": "web_search", "max_uses": 8}],
                 messages=msgs)
             llm.record(resp, blog.model, "amazon-pesquisa")
             textos += [b.text for b in resp.content if getattr(b, "type", "") == "text" and b.text.strip()]
+            vistos.update(asins_vistos(resp, loja))
             print(f"  (Amazon pesquisa: stop={resp.stop_reason}, blocos={[getattr(b, 'type', '') for b in resp.content][:8]})", flush=True)
             if resp.stop_reason != "pause_turn":
                 break
@@ -138,12 +161,20 @@ def escolher_produtos(blog: Blog, keyword: str, n: int = 5) -> dict[str, Any]:
     except Exception as e:  # noqa: BLE001
         print(f"  (pesquisa Amazon sem web: {e})")
     # 2) organiza no formato fixo, so com o que foi visto na pesquisa
-    print(f"  (Amazon: anotacoes da pesquisa com {len(notas)} caracteres)", flush=True)
+    print(f"  (Amazon: anotacoes da pesquisa com {len(notas)} caracteres; {len(vistos)} paginas de produto vistas)", flush=True)
+    if vistos:
+        notas += "\n\nPAGINAS DE PRODUTO DA AMAZON VISTAS NA BUSCA (ASIN: titulo) - use o asin SO se o produto for um destes:\n" + "\n".join(f"{a}: {t}" for a, t in vistos.items())
     regra = ("Use os produtos que aparecem nas anotacoes. Se as anotacoes forem curtas ou vazias, complete com produtos reais e bem conhecidos "
              f"desse mercado em {loja} (marca + modelo que voce tem certeza que existem), com asin '' (o link vai para a busca da Amazon). "
              f"Entregue exatamente {n} produtos. Nao invente marcas nem modelos.")
-    return llm.structured(prompt + "\n\n" + regra + "\n\nANOTACOES DA PESQUISA:\n" + (notas or "nenhuma"),
-                          ESQUEMA, model=blog.model, max_tokens=8000, tag="amazon-produtos")
+    dados = llm.structured(prompt + "\n\n" + regra + "\n\nANOTACOES DA PESQUISA:\n" + (notas or "nenhuma"),
+                           ESQUEMA, model=blog.model, max_tokens=8000, tag="amazon-produtos")
+    for p in dados.get("produtos") or []:  # ASIN inventado nao vale: so os que apareceram nos resultados
+        a = str(p.get("asin") or "").strip().upper()
+        p["asin"] = a if a in vistos else ""
+    com = sum(1 for p in dados.get("produtos") or [] if p.get("asin"))
+    print(f"  (Amazon: {com}/{len(dados.get('produtos') or [])} produtos com link direto /dp/ASIN)", flush=True)
+    return dados
 
 
 def _e(s: Any) -> str:

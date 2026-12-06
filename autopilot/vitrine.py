@@ -123,7 +123,9 @@ def aplicar(blog: Blog, item: dict, product: Any, final_html: str) -> tuple[str,
         partes = layouts.render(modelo, blog.language_code, dados, link)
         log(blog.data_dir, f"Layout '{modelo}' ({fam}) aplicado no artigo")
         novo = layouts.inserir(final_html, partes)
-        if fam == "fisico":  # fotos do corpo (figuras) tambem levam ao melhor produto, com o link de afiliado
+        if fam == "fisico":  # guia de compra: sem fotos de banco de imagens no corpo (nao mostram o produto); so as imagens dos produtos
+            novo = re.sub(r'<figure class="bap-figure">.*?</figure>', "", novo, flags=re.S)
+        if False:  # (desativado) fotos do corpo com link
             try:
                 top = sorted(dados["produtos"], key=lambda x: -float(x.get("nota") or 0))[0]
                 href = html_escape(link(top), quote=True)
