@@ -184,7 +184,8 @@ def montar(blog: Blog, nome: str | None = None) -> dict[str, Any]:
           "single_layout_setting": "no-sidebar", "archive_layout_setting": "no-sidebar", "footer_widget_setting": "0",
           "excerpt_length": 28, "back_to_top": "", **m.get("gp", {})}
     return {"slug": m.get("tema", "generatepress"), "modelo": nome, "settings": gp, "css": css(m), "menu": itens,
-            "rodape": rodape, "limpar_exemplo": True}
+            "rodape": rodape, "limpar_exemplo": True,
+            "locale": {"en": "en_US", "pt": "pt_BR", "de": "de_DE", "fr": "fr_FR", "es": "es_ES"}.get(lang)}
 
 
 def aplicar(blog: Blog, nome: str | None = None) -> str:

@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Blog Autopilot Helper
  * Description: Blog Autopilot: campos SEO (Rank Math/Yoast/All in One SEO) pela API, barra de CTA no celular, robots.txt liberado para IAs, /llms.txt e aviso IndexNow (Bing/ChatGPT) ao publicar.
- * Version: 1.32
+ * Version: 1.33
  *
  * Instalacao: envie este arquivo para wp-content/mu-plugins/ (crie a pasta se nao existir).
  * Ou compacte em .zip e instale em Plugins > Adicionar novo > Enviar plugin.
@@ -19,7 +19,7 @@ if (defined('BAP_CARREGADO') || function_exists('bap_indexnow_key')) {
     return;
 }
 define('BAP_CARREGADO', __FILE__);
-defined('BAP_VERSION') || define('BAP_VERSION', '1.32');
+defined('BAP_VERSION') || define('BAP_VERSION', '1.33');
 // Seguranca: se este arquivo causar um erro fatal, volta sozinho para a copia anterior (.bak) no proximo acesso
 register_shutdown_function(function () {
     $e = error_get_last();
@@ -933,6 +933,17 @@ function bap_tema_aplicar($req) {
     if (is_string($rod)) update_option('bap_tema_rodape', $rod, false);
     $modelo = $req->get_param('modelo');
     if ($modelo) update_option('bap_tema_modelo', sanitize_text_field((string) $modelo), false);
+    // idioma do WordPress (datas, "Uncategorized", etc.) igual ao idioma do site
+    $loc = $req->get_param('locale');
+    if (is_string($loc) && preg_match('/^[a-z]{2,3}(_[A-Z]{2})?$/', $loc)) {
+        if ($loc === 'en_US') { update_option('WPLANG', ''); $passos[] = 'idioma do WordPress: en_US'; }
+        else {
+            require_once ABSPATH . 'wp-admin/includes/translation-install.php';
+            $ok = function_exists('wp_download_language_pack') ? wp_download_language_pack($loc) : false;
+            if ($ok) { update_option('WPLANG', $loc); $passos[] = 'idioma do WordPress: ' . $loc; }
+            else $passos[] = 'idioma ' . $loc . ' nao instalado (mantido o atual)';
+        }
+    }
     // menu principal
     $itens = $req->get_param('menu');
     if (is_array($itens) && $itens) {
