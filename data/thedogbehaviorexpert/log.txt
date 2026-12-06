@@ -244,3 +244,13 @@ RuntimeError: Resposta cortada (max_tokens); aumente max_tokens
     raise RuntimeError("Resposta cortada (max_tokens); aumente max_tokens")
 RuntimeError: Resposta cortada (max_tokens); aumente max_tokens
 
+[2026-12-06T04:14:12] == Artigo: 'how to stop dog barking at night'
+[2026-12-06T04:14:12] Produto: Brain Training for Dogs
+[2026-12-06T04:14:44] Briefing proprio pronto: 50 termos, meta ~2100 palavras
+[2026-12-06T04:17:22] Rascunho escrito: 2748 palavras
+[2026-12-06T04:17:22] Rodada 0: nota=79.5 | palavras=2748 | promessas proibidas=0
+[2026-12-06T04:17:22] Termos do NeuronWriter faltando: 17 -> territorial behavior, sleep schedule, daily routine, ignore the barking, interrupt the bark, noise complaints, certified dog trainer, underlying medical issue, breed traits, guarding instinct, alone at night, Why Dogs Bark at Night, Tools That Can Help (White Noise, Blackout Curtains, Calming Aids), Frequently Asked Questions, Cognitive dysfunction
+[2026-12-06T04:17:55] Revisado: Adicionadas seções com os termos em falta (territorial behavior, territorial barking, guarding instinct, guarding behavior, breed traits, sleep schedule, daily routine, ignore the barking, interrupt t
+[2026-12-06T04:17:55] Rodada 1: nota=100.0 | palavras=3454 | promessas proibidas=0
+[2026-12-06T04:18:02] Imagens: capa + 3 imagens no corpo
+[2026-12-06T04:18:05] WordPress: post 82 salvo como 'publish'
