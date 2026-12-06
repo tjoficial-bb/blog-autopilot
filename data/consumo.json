@@ -1,17 +1,17 @@
 {
-  "atualizado": "2026-12-06T00:54:55-03:00",
+  "atualizado": "2026-12-06T01:42:23-03:00",
   "claude": {
-    "mes": 13.8004,
-    "hoje": 1.8092,
-    "chamadas_mes": 1378,
-    "buscas_web_mes": 438,
+    "mes": 14.1988,
+    "hoje": 2.2076,
+    "chamadas_mes": 1435,
+    "buscas_web_mes": 454,
     "por_tarefa": {
-      "pesquisa": 4.4203,
-      "escrita": 2.3383,
+      "pesquisa": 4.5259,
+      "escrita": 2.4076,
       "escrita-retry-premium": 1.9109,
-      "briefing": 1.3204,
-      "revisao": 1.2089,
-      "escrita-retry": 0.5773,
+      "briefing": 1.4256,
+      "revisao": 1.2232,
+      "escrita-retry": 0.6315,
       "links-fonte": 0.5468,
       "escrita-premium": 0.4892
     },
@@ -20,9 +20,9 @@
       "2026-12-03": 4.786,
       "2026-12-04": 2.5893,
       "2026-12-05": 2.6705,
-      "2026-12-06": 1.8084
+      "2026-12-06": 2.2076
     },
-    "total_registrado": 13.7997,
+    "total_registrado": 14.1988,
     "limites": {
       "diario": 5,
       "mensal": 50,
@@ -38,8 +38,8 @@
       "base": 11.9998,
       "data": "2026-12-06T00:06:08.200Z"
     },
-    "gasto_desde_recarga": 1.7999,
-    "saldo_estimado": 4.16
+    "gasto_desde_recarga": 2.199,
+    "saldo_estimado": 3.76
   },
   "dataforseo": {
     "conectado": true,
@@ -68,16 +68,16 @@
     "limite": 75
   },
   "github": {
-    "usados": 3598,
+    "usados": 3615,
     "limite_sistema": 5500,
     "incluidos": 3000,
-    "excedente_min": 598,
-    "excedente_usd": 3.59,
+    "excedente_min": 615,
+    "excedente_usd": 3.69,
     "por_acao": {
       "antes do controle": 2750,
       "status": 25,
       "idioma": 18,
-      "seo": 36,
+      "seo": 53,
       "concorrencia": 16,
       "links": 23,
       "volumes": 8,
@@ -99,7 +99,7 @@
       "refazer-layout": 2,
       "rascunhos": 10,
       "remover-trechos": 7,
-      "plugin": 35,
+      "plugin": 38,
       "ga4": 6,
       "capas": 2,
       "conteudo-auto": 4,
@@ -116,10 +116,11 @@
       "pedidos": 110,
       "escrever": 16,
       "bing": 2,
-      "ativo-lote": 52,
+      "ativo-lote": 88,
       "wp-teste": 10,
       "tema": 6,
-      "marca": 5
+      "marca": 13,
+      "home": 3
     }
   },
   "gratis": [
