@@ -88,6 +88,13 @@ def criar_home(blog: Blog, modelo: str = "") -> str:
     if not s.ok:
         log(blog.data_dir, f"home: nao consegui definir a pagina inicial: {s.text[:200]}")
     pref.update({"home_page_id": pid, "layout_home": modelo})
+    # landing de aluguel esquecida num site que nao e de aluguel (aconteceu no brasmed.de): tira do ar
+    velha = pref.pop("landing_page_id", None)
+    if velha and int(velha) != int(pid):
+        try:
+            wp.session.post(f"{blog.url}/wp-json/wp/v2/pages/{velha}", json={"status": "draft"}, timeout=60)
+        except Exception:  # noqa: BLE001
+            pass
     write_json(pref_path, pref)
     try:
         wp.session.post(f"{blog.url}/wp-json/autopilot/v1/purge", timeout=60)
