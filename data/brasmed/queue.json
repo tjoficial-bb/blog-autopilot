@@ -30,6 +30,26 @@
     "origem": "buscas_por_produto"
   },
   {
+    "keyword": "Blutzuckerwerte Tabelle",
+    "secondary": [
+      "Blutzuckerwerte nüchtern Tabelle",
+      "Normale Blutzuckerwerte Übersicht",
+      "Blutzucker Referenzwerte mg/dl mmol/l"
+    ],
+    "intent": "informational",
+    "article_type": "Tabela de referência (guia com tabela)",
+    "angle": "Tabela com faixas de referência de glicemia em jejum e após refeições, em mg/dl e mmol/l, explicando o que cada faixa significa e que a tabela não substitui diagnóstico médico.",
+    "why": "Termo da semente fornecida, com intenção clara de consulta rápida. Como são dados médicos, o texto deve ser informativo e sem promessas, sempre orientando a procurar médico para interpretar valores.",
+    "priority": 1,
+    "category": "Blutzucker & Diabetes",
+    "product_id": "np-sugar-control",
+    "volume": null,
+    "difficulty": null,
+    "cpc": null,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-06T01:45:37"
+  },
+  {
     "keyword": "Blutdruck Werte Tabelle",
     "secondary": [
       "Normaler Blutdruck Tabelle",
@@ -48,6 +68,26 @@
     "cpc": null,
     "origem": "nicho-novo",
     "added_at": "2026-12-06T01:45:13"
+  },
+  {
+    "keyword": "Prädiabetes Symptome",
+    "secondary": [
+      "Anzeichen für Prädiabetes",
+      "Prädiabetes erkennen",
+      "Vorstufe Diabetes Warnzeichen"
+    ],
+    "intent": "informational",
+    "article_type": "Guia completo (o que é e sinais)",
+    "angle": "Explica o que é pré-diabetes, quais sinais costumam aparecer (que são pouco específicos) e por que apenas exame de sangue confirma a condição, com orientação de quando procurar o médico.",
+    "why": "Termo da semente fornecida, com alto interesse de pessoas preocupadas e tema de saúde que exige tom honesto e sem alarmismo.",
+    "priority": 2,
+    "category": "Blutzucker & Diabetes",
+    "product_id": null,
+    "volume": null,
+    "difficulty": null,
+    "cpc": null,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-06T01:45:37"
   },
   {
     "keyword": "Low FODMAP Liste Lebensmittel",
@@ -70,6 +110,26 @@
     "added_at": "2026-12-06T01:44:48"
   },
   {
+    "keyword": "Diabetes Typ 2 Ernährung",
+    "secondary": [
+      "Ernährungsplan bei Diabetes Typ 2",
+      "Kohlenhydrate bei Diabetes Typ 2",
+      "Diabetes Ernährung Grundlagen"
+    ],
+    "intent": "informational",
+    "article_type": "Guia completo (ernährung)",
+    "angle": "Guia geral sobre princípios alimentares no diabetes tipo 2 (carboidratos, fibras, porções, regularidade das refeições), reforçando que a dieta deve ser ajustada com equipe médica ou nutricionista.",
+    "why": "Termo da semente fornecida, tema evergreen com bom volume potencial e possibilidade de links para conteúdos de receitas e produtos, sem prometer cura.",
+    "priority": 3,
+    "category": "Blutzucker & Diabetes",
+    "product_id": "dc-24802",
+    "volume": null,
+    "difficulty": null,
+    "cpc": null,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-06T01:45:37"
+  },
+  {
     "keyword": "Symptome hoher Blutdruck",
     "secondary": [
       "Bluthochdruck Anzeichen",
@@ -88,6 +148,26 @@
     "cpc": null,
     "origem": "nicho-novo",
     "added_at": "2026-12-06T01:45:13"
+  },
+  {
+    "keyword": "Blutzuckermessgerät Vergleich",
+    "secondary": [
+      "Blutzuckermessgerät Test",
+      "Glukosemessgerät Vergleich",
+      "Blutzuckermessgerät Teststreifen Kosten"
+    ],
+    "intent": "comparison",
+    "article_type": "Comparativo de produtos",
+    "angle": "Compara tipos de medidores (tradicional com tiras, sensor de glicose contínuo) em critérios como precisão, custo das tiras, uso e cobertura, sem indicar um vencedor absoluto.",
+    "why": "Intenção comercial com CPC tende a ser alto em equipamentos de saúde, e o formato comparativo gera receita por afiliados. Precisa de aviso de que a escolha deve considerar orientação médica.",
+    "priority": 4,
+    "category": "Blutzucker & Diabetes",
+    "product_id": "np-sugar-control",
+    "volume": null,
+    "difficulty": null,
+    "cpc": null,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-06T01:45:37"
   },
   {
     "keyword": "Tinnitus was tun",
@@ -110,6 +190,26 @@
     "added_at": "2026-12-06T01:43:33"
   },
   {
+    "keyword": "Prädiabetes Test Krankenkasse Kosten",
+    "secondary": [
+      "Diabetes Risiko Test Kosten",
+      "Prädiabetes Test bezahlen",
+      "FINDRISK Test Krankenkasse"
+    ],
+    "intent": "informational",
+    "article_type": "Guia de custos (kosten)",
+    "angle": "Explica quais testes de risco e exames de glicemia são cobertos pelo plano de saúde na Alemanha, o que pode ser pago do próprio bolso e como pedir o reembolso, sem garantir cobertura individual.",
+    "why": "Combina tema de dinheiro com saúde, o que tende a ter CPC alto para AdSense. A abordagem deve ser informativa e indicar que regras variam por seguradora.",
+    "priority": 5,
+    "category": "Blutzucker & Diabetes",
+    "product_id": null,
+    "volume": null,
+    "difficulty": null,
+    "cpc": null,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-06T01:45:37"
+  },
+  {
     "keyword": "Blutdruckmessgerät Vergleich Test",
     "secondary": [
       "Blutdruckmessgerät Oberarm Handgelenk",
@@ -128,6 +228,26 @@
     "cpc": null,
     "origem": "nicho-novo",
     "added_at": "2026-12-06T01:45:13"
+  },
+  {
+    "keyword": "Diabetikerschulung beantragen",
+    "secondary": [
+      "strukturierte Diabetesschulung Krankenkasse",
+      "DMP Diabetes Typ 2 Schulung",
+      "Diabetes Schulung Antrag"
+    ],
+    "intent": "informational",
+    "article_type": "Guia prático (beantragen)",
+    "angle": "Passo a passo para solicitar a formação estruturada em diabetes pela Krankenkasse, incluindo programas DMP, documentos e prazos, com alerta de que a aprovação depende da seguradora e do médico.",
+    "why": "Tema de processo burocrático com intenção clara de ação, pouca concorrência de conteúdo claro e forte valor de utilidade. Pode ter CPC moderado a alto.",
+    "priority": 6,
+    "category": "Blutzucker & Diabetes",
+    "product_id": null,
+    "volume": null,
+    "difficulty": null,
+    "cpc": null,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-06T01:45:37"
   },
   {
     "keyword": "Probiotika oder Präbiotika Unterschiede",
@@ -150,6 +270,26 @@
     "added_at": "2026-12-06T01:44:48"
   },
   {
+    "keyword": "Glykämischer Index Lebensmittel Liste",
+    "secondary": [
+      "Lebensmittel niedriger glykämischer Index",
+      "GI Tabelle Lebensmittel",
+      "Lebensmittel mit niedrigem GI Liste"
+    ],
+    "intent": "informational",
+    "article_type": "Lista com categorias",
+    "angle": "Lista organizada por categorias (cereais, frutas, laticínios, leguminosas) com valores de índice glicêmico e explicação de que o GI varia com preparo e combinação de alimentos.",
+    "why": "Formato de lista é fácil de consumir e tem bom potencial de busca recorrente. Evita prometer controle de glicemia só por escolha de alimentos.",
+    "priority": 7,
+    "category": "Blutzucker & Diabetes",
+    "product_id": null,
+    "volume": null,
+    "difficulty": null,
+    "cpc": null,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-06T01:45:37"
+  },
+  {
     "keyword": "Blutdruck richtig messen",
     "secondary": [
       "Blutdruck messen Anleitung",
@@ -168,6 +308,26 @@
     "cpc": null,
     "origem": "nicho-novo",
     "added_at": "2026-12-06T01:45:13"
+  },
+  {
+    "keyword": "Blutzucker nach dem Essen normal",
+    "secondary": [
+      "Blutzucker 2 Stunden nach dem Essen",
+      "postprandiale Blutzuckerwerte",
+      "Blutzuckerspitze nach dem Essen"
+    ],
+    "intent": "informational",
+    "article_type": "Guia explicativo (o que é normal)",
+    "angle": "Explica como a glicemia sobe após refeições, quais faixas são consideradas referência ao longo de duas horas e quais fatores (tamanho da refeição, atividade, sono) influenciam, sem diagnosticar.",
+    "why": "Pergunta frequente de pessoas que monitoram glicemia, com ângulo distinto da tabela geral de referência. Indicado como complemento para internal linking dentro da categoria.",
+    "priority": 8,
+    "category": "Blutzucker & Diabetes",
+    "product_id": "np-sugar-control",
+    "volume": null,
+    "difficulty": null,
+    "cpc": null,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-06T01:45:37"
   },
   {
     "keyword": "Yoga Präventionskurs Krankenkasse",
