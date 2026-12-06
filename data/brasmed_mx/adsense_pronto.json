@@ -1,8 +1,8 @@
 {
-  "atualizado": "2026-12-05T19:05:20",
+  "atualizado": "2026-12-06T01:02:25",
   "publicados": 14,
   "meta": 30,
-  "pct": 38,
+  "pct": 76,
   "pronto": false,
   "itens": [
     {
@@ -22,34 +22,34 @@
     {
       "id": "pg_sobre",
       "rotulo": "Página: Quiénes somos",
-      "ok": false,
-      "detalhe": "falta",
+      "ok": true,
+      "detalhe": "https://brasmed.com.mx/quienes-somos/",
       "peso": 2,
-      "criavel": true
+      "criavel": false
     },
     {
       "id": "pg_contato",
       "rotulo": "Página: Contacto",
-      "ok": false,
-      "detalhe": "falta (informe o e-mail de contato)",
+      "ok": true,
+      "detalhe": "https://brasmed.com.mx/contacto/",
       "peso": 2,
       "criavel": false
     },
     {
       "id": "pg_privacidade",
       "rotulo": "Página: Política de Privacidad",
-      "ok": false,
-      "detalhe": "falta",
+      "ok": true,
+      "detalhe": "https://brasmed.com.mx/politica-de-privacidad/",
       "peso": 2,
-      "criavel": true
+      "criavel": false
     },
     {
       "id": "pg_termos",
       "rotulo": "Página: Términos de Uso y Aviso Legal",
-      "ok": false,
-      "detalhe": "falta",
+      "ok": true,
+      "detalhe": "https://brasmed.com.mx/terminos-de-uso-y-aviso-legal/",
       "peso": 2,
-      "criavel": true
+      "criavel": false
     },
     {
       "id": "https",
@@ -69,7 +69,7 @@
       "id": "menu",
       "rotulo": "Páginas obrigatórias ligadas no menu ou no rodapé",
       "ok": false,
-      "detalhe": "0 de 0 aparecem na página inicial; coloque no menu ou rodapé (Aparência > Menus)",
+      "detalhe": "0 de 4 aparecem na página inicial; coloque no menu ou rodapé (Aparência > Menus)",
       "peso": 1
     },
     {
