@@ -252,7 +252,7 @@ def read_json_safe(p):
 
 def main() -> None:
     ap = argparse.ArgumentParser(description="Blog Autopilot")
-    ap.add_argument("acao", choices=["check", "analisar", "pautas", "escrever", "diario", "pedidos", "atualizar", "nicho", "ofertas", "catalogo", "produto-pautas", "arrumar-wp", "rascunhos", "aprovar", "seo", "indexar", "capas", "config-site", "bing", "duplicados", "confianca", "links-internos", "minutos-registrar", "minutos-ok", "idioma", "concorrencia", "links", "trocar-link", "volumes", "expandir", "backlinks", "consumo", "lead-config", "aluguel-ranking", "aluguel-estrategia", "aluguel-conectar", "aluguel-relatorio", "dominio", "aluguel-landing", "corrigir-textos", "refazer-layout", "remover-trechos", "ga4", "plugin", "home", "indexar-auto", "acoes-auto", "conteudo-auto", "gsc-diario", "plataformas", "logo", "configuracoes", "velocidade", "ofertas-drcash", "temas", "temas-decidir", "velocidade-auto", "adsense-nichos", "dominios-expirados", "aluguel-palavras", "aluguel-cobertura", "adsense-pronto", "concorrentes-aluguel", "adulto-estrutura", "adulto-pesquisa", "adulto-serp", "mercados", "posicoes", "ativo-lote", "wp-teste", "tema", "marca"])
+    ap.add_argument("acao", choices=["check", "analisar", "pautas", "escrever", "diario", "pedidos", "atualizar", "nicho", "ofertas", "catalogo", "produto-pautas", "arrumar-wp", "rascunhos", "aprovar", "seo", "indexar", "capas", "config-site", "bing", "duplicados", "confianca", "links-internos", "minutos-registrar", "minutos-ok", "idioma", "concorrencia", "links", "trocar-link", "volumes", "expandir", "backlinks", "consumo", "lead-config", "aluguel-ranking", "aluguel-estrategia", "aluguel-conectar", "aluguel-relatorio", "dominio", "aluguel-landing", "corrigir-textos", "refazer-layout", "remover-trechos", "ga4", "plugin", "home", "indexar-auto", "acoes-auto", "conteudo-auto", "gsc-diario", "plataformas", "logo", "configuracoes", "velocidade", "ofertas-drcash", "temas", "temas-decidir", "velocidade-auto", "adsense-nichos", "dominios-expirados", "aluguel-palavras", "aluguel-cobertura", "adsense-pronto", "concorrentes-aluguel", "adulto-estrutura", "adulto-pesquisa", "adulto-serp", "mercados", "posicoes", "ativo-lote", "wp-teste", "tema", "marca", "fotos"])
     ap.add_argument("blog", nargs="?")
     ap.add_argument("--kw", help="palavra-chave especifica (pula a fila)")
     ap.add_argument("--n", type=int, default=30, help="quantas pautas gerar")
@@ -319,6 +319,21 @@ def main() -> None:
         print("Outros secrets (so os nomes):", ", ".join(r["outros"]) or "nenhum")
         for x in plataformas.run()["plataformas"]:
             print(f"plataforma {x['nome']}: {x['estado']} ({x['detalhe']})")
+        return
+
+    if args.acao == "fotos":
+        # --blog <site>|todos [--kw ver]: acha fotos repetidas entre os posts e troca por fotos novas (kw=ver so lista)
+        from autopilot import fotos as _fotos
+        for key, b in blogs.items():
+            if args.blog not in (None, "", "todos") and key != args.blog:
+                continue
+            if not os.getenv(b.get("wp_password_env") or "", ""):
+                continue
+            try:
+                print(f"[{key}] FOTOS:", *_fotos.reparar(b, trocar=(args.kw != "ver")), sep="\n  - ", flush=True)
+            except Exception as e:  # noqa: BLE001
+                print(f"[{key}] fotos: {type(e).__name__}: {str(e)[:250]}", flush=True)
+        subprocess.run(["bash", "tools/sync_git.sh"], check=False)
         return
 
     if args.acao == "marca":

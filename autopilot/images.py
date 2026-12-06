@@ -42,7 +42,7 @@ def pixabay_search(query: str, n: int = 3) -> list[dict[str, Any]]:
             return sc
         hits = sorted(r.json().get("hits", []), key=score, reverse=True)
         hits = [h for h in hits if score(h) > -50] or hits
-        return [{"src": {"large": h["largeImageURL"], "large2x": h["largeImageURL"]},
+        return [{"id": h.get("id"), "src": {"large": h["largeImageURL"], "large2x": h["largeImageURL"]},
                  "photographer": h.get("user", ""), "source": "Pixabay"} for h in hits][:n]
     except Exception:  # noqa: BLE001
         return []
@@ -218,3 +218,38 @@ def make_tip_card(text: str, label: str) -> bytes:
     out = io.BytesIO()
     img.save(out, "JPEG", quality=88, optimize=True)
     return out.getvalue()
+
+
+def escolher_foto(pasta, query: str, tamanho: str = "large") -> tuple[dict[str, Any] | None, bytes | None]:
+    """Escolhe uma foto que o site AINDA NAO usou (guarda os ids e o hash dos bytes em fotos_usadas.json).
+    Antes pegava sempre as primeiras fotos da busca, entao posts parecidos ficavam com a mesma imagem."""
+    import hashlib
+
+    from .storage import read_json, write_json
+    arq = pasta / "fotos_usadas.json"
+    reg = read_json(arq, {"ids": [], "md5": []})
+    ids, hashes = set(map(str, reg.get("ids", []))), set(reg.get("md5", []))
+    palavras = re.findall(r"[a-zA-Z]+", query)
+    consultas = [query] + ([" ".join(palavras[:3])] if len(palavras) > 3 else []) + ([" ".join(palavras[:2])] if len(palavras) > 2 else [])
+    for q in consultas:
+        for p in pesquisar_muitas(q):
+            pid = str(p.get("id") or p["src"].get(tamanho) or p["src"]["large"])
+            if pid in ids:
+                continue
+            data = download(p["src"].get(tamanho) or p["src"]["large"])
+            if not data:
+                continue
+            h = hashlib.md5(data).hexdigest()
+            if h in hashes:
+                ids.add(pid)
+                continue
+            ids.add(pid)
+            hashes.add(h)
+            write_json(arq, {"ids": sorted(ids), "md5": sorted(hashes)})
+            return p, data
+    return None, None
+
+
+def pesquisar_muitas(query: str) -> list[dict[str, Any]]:
+    """Ate 30 resultados (Pexels) ou 20 (Pixabay), para dar escolha entre fotos ainda nao usadas."""
+    return pexels_search(query, 30)

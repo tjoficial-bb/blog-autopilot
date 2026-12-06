@@ -133,7 +133,8 @@ def add_images(blog: Blog, article: dict[str, Any], art_dir: Path, wp: WordPress
         return m.get("source_url", name), m.get("id")
 
     # capa
-    cover_photo = images.pexels_search(article.get("cover_query_en") or article["slug"].replace("-", " "), 1)
+    cover_photo, cover_data = images.escolher_foto(blog.data_dir, article.get("cover_query_en") or article["slug"].replace("-", " "), "large2x")
+    cover_photo = [cover_photo] if cover_photo else []
     packshot = None
     if product is not None:
         from . import product_media
@@ -144,19 +145,16 @@ def add_images(blog: Blog, article: dict[str, Any], art_dir: Path, wp: WordPress
             log(blog.data_dir, f"Foto do produto indisponivel: {e}")
     is_review = product is not None and product.name.lower() in article["h1"].lower()
     cover_bytes = images.make_cover(article["h1"], blog.url,
-                                    images.download(cover_photo[0]["src"]["large2x"]) if cover_photo else None,
+                                    cover_data if cover_photo else None,
                                     packshot=packshot, label=tr("review" if is_review else "label", lang))
     cover_url, cover_id = save(cover_bytes, f"{slug}-cover.jpg", article["h1"], "")
 
     # corpo
     for i, img in enumerate(article.get("images", [])[:3], start=1):
         marker = f"<!--IMG:{i}-->"
-        photos = images.pexels_search(img["photo_query_en"], 3)
+        p, data = images.escolher_foto(blog.data_dir, img["photo_query_en"], "large")
         credit = ""
-        data = None
-        if photos:
-            p = photos[(i - 1) % len(photos)]
-            data = images.download(p["src"]["large"])
+        if p and data:
             credit = f' · {tr("photo", lang)}: {h.escape(p.get("photographer", ""))} / {p.get("source", "Pexels")}'
         if not data:
             data = images.make_tip_card(img["tip"], tr("tip", lang))
