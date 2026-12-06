@@ -1550,3 +1550,15 @@
     raise RuntimeError(f"'{item['keyword']}' tem a mesma intencao de busca do post {canibal}: "
 RuntimeError: 'tinnitus was hilft' tem a mesma intencao de busca do post https://brasmed.de/tinnitus-ohrgeraeusche-symptome-behandlung/: melhore aquele em vez de criar outro (evita canibalizacao no Google)
 
+[2026-12-06T11:37:19] == Artigo: 'angststörung behandlung'
+[2026-12-06T11:37:19] Produto: Mission Angstfrei 2.0
+[2026-12-06T11:37:24] NeuronWriter indisponivel (429 Client Error: Too Many Requests for url: https://app.neuronwriter.com/neuron-api/0.5/writer/new-query); usando briefing proprio
+[2026-12-06T11:37:52] Briefing proprio pronto: 67 termos, meta ~2750 palavras
+[2026-12-06T11:38:46] Rascunho escrito: 1539 palavras
+[2026-12-06T11:38:46] Rodada 0: nota=74.5 | palavras=1539 | promessas proibidas=0
+[2026-12-06T11:38:46] Termos do NeuronWriter faltando: 24 -> Angstbehandlung, Behandlung der Angststörung, Selbstwirksamkeit, Psychiater, Psychologische Psychotherapeutin, Kassenzulassung, Akutbehandlung, Sport und Bewegung, Langzeitverlauf, Hausaufgaben in der Therapie, Psychotherapie-Richtlinie, Chronifizierung, Lebensqualität, Angst vor der Angst, Fragebogen
+[2026-12-06T11:39:04] Revisado: Neue H2-Abschnitte für Erkennung, Angst vor der Angst, Fragebogen, Ausschluss körperlicher Ursachen, Medikamentenwirkung, Akutbehandlung, Selbstwirksamkeit, Hausaufgaben, Psychotherapie-Richtlinie, Sp
+[2026-12-06T11:39:04] Rodada 1: nota=99.0 | palavras=2477 | promessas proibidas=0
+[2026-12-06T11:39:25] Imagens: capa + 3 imagens no corpo
+[2026-12-06T11:39:30] Layout 'bridge' (digital) aplicado no artigo
+[2026-12-06T11:39:37] WordPress: post 1010 salvo como 'publish'
