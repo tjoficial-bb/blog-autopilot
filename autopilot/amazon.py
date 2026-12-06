@@ -122,7 +122,7 @@ def asins_vistos(resp: Any, loja: str = "amazon.de") -> dict[str, str]:
     return out
 
 
-def escolher_produtos(blog: Blog, keyword: str, n: int = 5) -> dict[str, Any]:
+def escolher_produtos(blog: Blog, keyword: str, n: int = 5, foco: bool = False) -> dict[str, Any]:
     """Pesquisa na web produtos REAIS vendidos na Amazon do pais e monta os dados (sem preco, sem estrelas da Amazon)."""
     from . import llm
     loja = LOJA.get(blog.country.upper(), "www.amazon.com")
@@ -139,6 +139,9 @@ def escolher_produtos(blog: Blog, keyword: str, n: int = 5) -> dict[str, Any]:
               "- dados: use as MESMAS chaves para todos os produtos (para a tabela comparativa); recurso sim/nao como 'ja'/'yes'/'sí'.\n"
               "- pros 3, contras 2, honestos. Nada de promessa de cura. Textos no idioma do blog.\n"
               "- como_escolhemos: 2 frases no idioma do blog explicando os criterios.")
+    if foco:
+        prompt += (f"\nATENCAO: a busca e por UM produto especifico ('{keyword}'). O PRIMEIRO item de 'produtos' deve ser exatamente esse produto "
+                   "(marca + modelo), com selo 'melhor'. Os demais sao 2 ou 3 alternativas reais e proximas, selo 'nenhum'.")
     notas = ""
     vistos: dict[str, str] = {}
     try:  # 1) pesquisa na web (produtos reais, testes, ASIN)

@@ -44,9 +44,9 @@ def familia_do_artigo(blog: Blog, item: dict, product: Any) -> str | None:
         return "local"
     from . import amazon
     if ar == "marketplace":  # site de marketplace: artigo de compra sempre no modelo de loja/guia
-        return "fisico" if (amazon.ativo(blog) or item.get("layout") in ("loja", "revista", "ranking", "comparador")) and \
+        return "fisico" if (amazon.ativo(blog) or item.get("layout") in ("loja", "revista", "ranking", "comparador", "produto")) and \
             (amazon.eh_artigo_de_compra(item["keyword"], item.get("intent", "")) or item.get("layout")) else None
-    if item.get("layout") in ("loja", "revista", "ranking", "comparador") and amazon.ativo(blog):
+    if item.get("layout") in ("loja", "revista", "ranking", "comparador", "produto") and amazon.ativo(blog):
         return "fisico"  # pauta de guia de compra da Amazon em site de conteudo (ex.: brasmed.de)
     rede = str(_attr(product, "network") or "").lower() if product else ""
     if product and rede in DIGITAIS and p.get("layout_digital", "auto") != "nenhum" and \
@@ -89,10 +89,11 @@ def aplicar(blog: Blog, item: dict, product: Any, final_html: str) -> tuple[str,
     try:
         if fam == "fisico":
             from . import amazon
-            dados = amazon.escolher_produtos(blog, item["keyword"])
-            if len(dados.get("produtos") or []) < 3:  # uma segunda tentativa antes de desistir
-                dados = amazon.escolher_produtos(blog, item["keyword"])
-            if len(dados.get("produtos") or []) < 3:
+            unico = modelo == "produto"
+            dados = amazon.escolher_produtos(blog, item["keyword"], n=4 if unico else 5, foco=unico)
+            if len(dados.get("produtos") or []) < (2 if unico else 3):  # uma segunda tentativa antes de desistir
+                dados = amazon.escolher_produtos(blog, item["keyword"], n=4 if unico else 5, foco=unico)
+            if len(dados.get("produtos") or []) < (2 if unico else 3):
                 print(f"  Layout: a pesquisa de produtos voltou com {len(dados.get('produtos') or [])} itens (minimo 3)", flush=True)
                 log(blog.data_dir, f"Layout Amazon: so {len(dados.get('produtos') or [])} produtos encontrados para '{item['keyword']}'")
                 return final_html, None
@@ -103,8 +104,9 @@ def aplicar(blog: Blog, item: dict, product: Any, final_html: str) -> tuple[str,
                 wp_ = WordPress(blog)
                 slug_k = re.sub(r"[^a-z0-9]+", "-", item["keyword"].lower().translate(str.maketrans({"ä": "a", "ö": "o", "ü": "u", "ß": "ss"}))).strip("-") or "guide"
                 lang_ = str(blog.language_code)[:2]
-                ps_ = sorted(dados["produtos"], key=lambda x: -float(x.get("nota") or 0))
-                m = wp_.upload_media(imagens_produto.banner(item["keyword"], ps_, lang_, slug_k), f"{slug_k}-top3.jpg", alt=item["keyword"])
+                ps_ = list(dados["produtos"]) if unico else sorted(dados["produtos"], key=lambda x: -float(x.get("nota") or 0))
+                m = wp_.upload_media(imagens_produto.cartao(ps_[0], 0, lang_, slug_k) if unico else imagens_produto.banner(item["keyword"], ps_, lang_, slug_k),
+                                     f"{slug_k}-top.jpg", alt=item["keyword"])
                 dados["imagem"] = m.get("source_url") or ""
                 for n_, pr in enumerate(dados["produtos"], 1):
                     pos = next((k + 1 for k, x in enumerate(ps_) if x is pr), n_)
@@ -127,7 +129,7 @@ def aplicar(blog: Blog, item: dict, product: Any, final_html: str) -> tuple[str,
             novo = re.sub(r'<figure class="bap-figure">.*?</figure>', "", novo, flags=re.S)
         if False:  # (desativado) fotos do corpo com link
             try:
-                top = sorted(dados["produtos"], key=lambda x: -float(x.get("nota") or 0))[0]
+                top = dados["produtos"][0] if modelo == "produto" else sorted(dados["produtos"], key=lambda x: -float(x.get("nota") or 0))[0]
                 href = html_escape(link(top), quote=True)
                 novo = re.sub(r'(<figure class="bap-figure">)(<img\b[^>]*>)',
                               lambda m: f'{m.group(1)}<a href="{href}" rel="sponsored nofollow noopener" target="_blank">{m.group(2)}</a>', novo)

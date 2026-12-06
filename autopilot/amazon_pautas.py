@@ -15,18 +15,26 @@ from .config import Blog
 from .storage import read_json, registrar, write_json
 
 ESQ = {"type": "object", "properties": {"itens": {"type": "array", "items": {"type": "object", "properties": {
-    "keyword": {"type": "string"}, "produto": {"type": "string"}, "layout": {"type": "string", "enum": ["ranking", "comparador", "loja", "revista"]},
+    "keyword": {"type": "string"}, "produto": {"type": "string"}, "layout": {"type": "string", "enum": ["ranking", "comparador", "loja", "revista", "produto"]},
     "dificuldade": {"type": "string", "enum": ["baixa", "media", "alta"]}, "demanda": {"type": "string", "enum": ["baixa", "media", "alta"]},
     "porque": {"type": "string"}, "secundarias": {"type": "array", "items": {"type": "string"}}},
     "required": ["keyword", "produto", "layout", "dificuldade", "demanda", "porque", "secundarias"]}}}, "required": ["itens"]}
 
 
-def pesquisar(blog: Blog, n: int = 30, geral: bool = False) -> str:
+def pesquisar(blog: Blog, n: int = 30, geral: bool = False, unico: bool = False) -> str:
     llm.checar_orcamento()
     fila = read_json(blog.data_dir / "queue.json", [])
     hist = read_json(blog.data_dir / "history.json", [])
     existentes = {str(x.get("keyword", "")).lower() for x in fila} | {str(x.get("keyword", "")).lower() for x in (hist if isinstance(hist, list) else [])}
-    prompt = (f"Voce e estrategista de afiliados da Amazon. Site {blog.url} (idioma {blog.language_code}, pais {blog.country}, nicho: "
+    if unico:
+        prompt = (f"Voce e estrategista de afiliados da Amazon. Site {blog.url} (idioma {blog.language_code}, pais {blog.country}, nicho: "
+                  f"{blog.get('niche') or 'saude e bem-estar'}). Pesquise na web e liste {n + 10} PRODUTOS ESPECIFICOS (marca + modelo) vendidos na Amazon "
+                  "do pais, do nicho do site, que as pessoas procuram pelo nome (ex.: 'Blackroll Standard Faszienrolle Erfahrungen', 'Omron M500 Erfahrungen'). "
+                  "Prefira produtos populares com muitas avaliacoes, concorrencia fraca na pagina 1 para a busca 'Marca Modelo Erfahrungen' e ticket de 25 a 200 euros. "
+                  "Nada de medicamento nem suplemento com promessa de cura. Em 'keyword' use 'Marca Modelo Erfahrungen' (ou 'Bewertung'); 'produto' e o nome completo; "
+                  "'layout' sempre 'produto'. Evite: " + ", ".join(sorted(existentes)[:60]) + ". Em 'porque' 1 frase (demanda x dificuldade); em 'secundarias' 3 buscas relacionadas.")
+    else:
+      prompt = (f"Voce e estrategista de afiliados da Amazon. Site {blog.url} (idioma {blog.language_code}, pais {blog.country}, nicho: "
               f"{blog.get('niche') or 'saude e bem-estar'}). Pesquise na web e liste {n + 15} oportunidades de GUIA DE COMPRA "
               f"(ex.: 'Blutdruckmessgerät Test', 'beste Massagepistole') de produtos fisicos vendidos na Amazon do pais, " +
               ("de QUALQUER categoria popular (casa, cozinha, ferramentas, tecnologia, esporte, bebe, pets, jardim), nao so saude. "
@@ -63,9 +71,9 @@ def pesquisar(blog: Blog, n: int = 30, geral: bool = False) -> str:
     novas_pautas = []
     for it in novos:
         novas_pautas.append({"keyword": it["keyword"], "secondary": it["secundarias"][:4], "intent": "commercial", "article_type": "guia de compra",
-                     "layout": it["layout"], "angle": f"Guia de compra independente: {it['produto']}", "why": it["porque"],
+                     "layout": it["layout"], "angle": (f"Review independente do produto: {it['produto']}" if unico else f"Guia de compra independente: {it['produto']}"), "why": it["porque"],
                      "priority": 100, "product_id": "", "category": "", "volume": None, "difficulty": it["dificuldade"], "cpc": None,
-                     "origem": "amazon-geral" if geral else "amazon", "added_at": agora})
+                     "origem": "amazon-geral" if geral else ("amazon-produto" if unico else "amazon"), "added_at": agora})
     fila = novas_pautas + fila  # guias de compra entram na FRENTE da fila
     write_json(blog.data_dir / "queue.json", fila)
     write_json(blog.data_dir / "amazon_oportunidades.json", {"em": agora, "itens": cand})

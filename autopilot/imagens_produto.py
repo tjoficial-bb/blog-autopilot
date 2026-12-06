@@ -77,7 +77,7 @@ def cartao(p: dict, pos: int, lang: str, chave: str) -> bytes:
     img, d, base, acento = _fundo(chave)
     d.rounded_rectangle([60, 60, 1140, 570], radius=34, fill=(255, 255, 255, 235))
     d.ellipse([90, 90, 210, 210], fill=acento)
-    d.text((150, 150), str(pos), font=_f("Poppins-Bold.ttf", 72), fill="white", anchor="mm")
+    d.text((150, 150), str(pos) if pos else "TOP", font=_f("Poppins-Bold.ttf", 72 if pos else 52), fill="white", anchor="mm")
     sel = SELO.get(lang, SELO["en"]).get(p.get("selo") or "")
     x0 = 240
     if sel:

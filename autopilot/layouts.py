@@ -77,6 +77,8 @@ MODELOS: dict[str, dict[str, Any]] = {
                 "descricao": "Lista numerada 1, 2, 3 com barras de nota por critério (precisão, uso, custo-benefício). Bom para 'Test' e 'Top 5'."},
     "comparador": {"familia": "fisico", "nome": "Comparador lado a lado", "inspiracao": "comparadores de ficha técnica",
                    "descricao": "Tabela grande com ✓/✗ por recurso e cartões curtos. Bom para 'X vs Y' e produtos técnicos."},
+    "produto": {"familia": "fisico", "nome": "Produto unico (review)", "inspiracao": "paginas de review de um produto, busca 'Marca Modelo Erfahrungen'",
+                "descricao": "Um produto em destaque: veredito, nota por criterio, para quem e, pros/contras, dados tecnicos e botao forte; alternativas no fim."},
     "review": {"familia": "digital", "nome": "Review de infoproduto", "inspiracao": "reviews honestas de cursos e programas",
                "descricao": "Caixa de resumo com nota, o que você recebe, para quem é e para quem não é, garantia, prós/contras e veredito."},
     "bridge": {"familia": "digital", "nome": "Página ponte (pré-venda)", "inspiracao": "bridge pages de afiliados de marketplace",
@@ -166,10 +168,10 @@ HERO = {
 }
 
 
-def _hero(lang: str, ps: list, link, t: dict, img: str = "") -> str:
+def _hero(lang: str, ps: list, link, t: dict, img: str = "", ordenar: bool = True) -> str:
     """Topo de venda: cartao grande da melhor opcao (imagem clicavel + botao forte) e as outras duas logo abaixo."""
     h = HERO.get(lang, HERO["en"])
-    ps = sorted(ps, key=lambda p: -float(p.get("nota") or 0))
+    ps = sorted(ps, key=lambda p: -float(p.get("nota") or 0)) if ordenar else list(ps)
     if not ps:
         return ""
     top, outros = ps[0], ps[1:3]
@@ -240,6 +242,25 @@ def _ranking(lang, d, link):
                     f'<div><h3 class="bap-lx-title">{_e(p["nome"])}</h3>{_selo(p, t)}</div><span class="bap-lx-score bap-lx-score-big">{float(p.get("nota") or 0) * 2:.1f}</span></div>{_pimg(p, link)}'
                     f'<p>{_e(p.get("resumo"))}</p>{_barras(p)}<p class="bap-lx-for"><b>{_e(t["ideal"])}:</b> {_e(p.get("ideal_para"))}</p>'
                     f'{_pc(p, t)}{_btn(link(p), t["botao"], "bap-lx-big")}</div>' for i, p in enumerate(ps))
+    return {"topo": topo, "alto": "1", "corpo": corpo + _aviso(t["aviso_amz"])}
+
+
+def _produto(lang, d, link):
+    """Pagina de UM produto (busca 'Marca Modelo Erfahrungen'): o 1o produto e o foco; os demais sao alternativas."""
+    t, ps = _t(lang), d.get("produtos") or []
+    if not ps:
+        return {"topo": "", "corpo": ""}
+    p, alt = ps[0], ps[1:4]
+    h = HERO.get(lang, HERO["en"])
+    topo = _hero(lang, ps[:1], link, t, d.get("imagem", ""), ordenar=False)
+    corpo = (f'<div class="bap-lx bap-lx-card bap-lx-rank-card"><p class="bap-lx-h">{_e(p["nome"])}</p>{_pimg(p, link)}'
+             f'<p>{_e(p.get("resumo"))}</p>{_barras(p)}<p class="bap-lx-for"><b>{_e(t["ideal"])}:</b> {_e(p.get("ideal_para"))}</p>'
+             f'{_pc(p, t)}{_specs(p, t)}<div class="bap-lx-verdict-box"><p class="bap-lx-kicker">{_e(t["veredito"])}</p><p>{_e(p.get("veredito"))}</p>'
+             f'{_btn(link(p), h["btn"], "bap-lx-big")}</div></div>')
+    if alt:
+        corpo += (f'<div class="bap-lx"><p class="bap-lx-h">{_e(h["mais"])}</p><div class="bap-hr-row">' +
+                  "".join(f'<div class="bap-hr-mini"><b>{_e(a["nome"])}</b><span>{_nota(a)}</span><span class="bap-lx-for">{_e(a.get("ideal_para"))}</span>'
+                          f'<a class="bap-hr-go bap-hr-go2" href="{_e(link(a))}" {REL}>{_e(h["btn2"])}</a></div>' for a in alt) + '</div></div>')
     return {"topo": topo, "alto": "1", "corpo": corpo + _aviso(t["aviso_amz"])}
 
 
@@ -392,7 +413,7 @@ def ctas_meio(html_body: str, lang: str, tema: str, max_ctas: int = 3) -> str:
     return html_body
 
 
-RENDER: dict[str, Callable] = {"loja": _loja, "revista": _revista, "ranking": _ranking, "comparador": _comparador,
+RENDER: dict[str, Callable] = {"produto": _produto, "loja": _loja, "revista": _revista, "ranking": _ranking, "comparador": _comparador,
                                "review": _review, "bridge": _bridge, "servico": _servico, "orcamento": _orcamento}
 
 

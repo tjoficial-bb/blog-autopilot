@@ -638,8 +638,9 @@ def main() -> None:
         from autopilot import amazon_pautas
         kw = (args.kw or "").strip()
         geral = kw.startswith("geral")
+        unico = kw.startswith("produto")
         n = int("".join(c for c in kw if c.isdigit()) or 30)
-        print(f"[{args.blog}] AMAZON:", amazon_pautas.pesquisar(blogs[args.blog], n, geral), flush=True)
+        print(f"[{args.blog}] AMAZON:", amazon_pautas.pesquisar(blogs[args.blog], n, geral, unico), flush=True)
         return
 
     if args.acao == "home":

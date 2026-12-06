@@ -26,7 +26,7 @@ AREAS: dict[str, dict[str, Any]] = {
         "nome": "Marketplaces", "plataformas": "Amazon, Shein, Mercado Livre",
         "familia": "fisico",
         "pref_artigo": "layout_fisico",
-        "modelos": {"home": ["vitrine"], "artigo": ["loja", "revista", "ranking", "comparador"], "pagina": []},
+        "modelos": {"home": ["vitrine"], "artigo": ["loja", "revista", "ranking", "comparador", "produto"], "pagina": []},
         "estilo": (
             "AREA: AFILIADO DE PRODUTOS FISICOS EM MARKETPLACES (Amazon, Shein, Mercado Livre).\n"
             "Escreva como os maiores sites de guia de compra (Wirecutter, RTINGS, Tom's Guide, Stiftung Warentest):\n"
