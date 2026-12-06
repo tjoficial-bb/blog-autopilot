@@ -66,7 +66,7 @@ Responda com um resumo detalhado em texto (vou estruturar depois)."""
     from .storage import read_json as _rj, write_json as _wj
     import hashlib, re as _re
     _ch = _re.sub(r"[^a-z0-9]+", "-", keyword.lower()).strip("-")[:60] or "x"
-    _arq = blog.data_dir / "pesquisas" / f"serp-{_ch}-{hashlib.md5(_ch.encode()).hexdigest()[:6]}.json"
+    _arq = blog.data_dir / "pesquisas" / f"serp-{blog.language_code}-{_ch}-{hashlib.md5(_ch.encode()).hexdigest()[:6]}.json"
     _c = _rj(_arq, {})
     try:
         if _c.get("briefing") and (_dt.now() - _dt.fromisoformat(_c["data"])).days < 120:
@@ -83,9 +83,14 @@ Responda com um resumo detalhado em texto (vou estruturar depois)."""
         notes = "\n".join(b.text for b in resp.content if getattr(b, "type", "") == "text")
     except Exception as e:  # noqa: BLE001
         notes = f"(busca indisponivel: {e}) Use seu conhecimento do tema."
+    _idioma = {"en": "English", "pt": "Portuguese", "de": "German", "fr": "French", "es": "Spanish",
+               "it": "Italian"}.get(str(blog.language_code)[:2], str(blog.language_code))
     structured = llm.structured(
         f"Monte o briefing de SEO para \"{keyword}\" ({blog.language_code}-{blog.country}) a partir destas notas "
-        f"da SERP. Termos SEMPRE no idioma do blog.\n\n{notes}", BRIEF_SCHEMA, model=blog.model, max_tokens=8000)
+        f"da SERP. IMPORTANTE: TODOS os termos, H2, entidades e perguntas devem estar em {_idioma} "
+        f"(o idioma do blog e do publico), mesmo que estas instrucoes estejam em portugues. "
+        f"Meta de palavras: use word_count_target entre {blog.get('word_count_min', 1500)} e "
+        f"{blog.get('word_count_max', 2800)}.\n\n{notes}", BRIEF_SCHEMA, model=blog.model, max_tokens=8000)
     structured["source"] = "claude"
     if "busca indisponivel" not in notes:
         _wj(_arq, {"data": _dt.now().isoformat(timespec="seconds"), "keyword": keyword, "briefing": structured})

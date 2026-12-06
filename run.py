@@ -326,6 +326,10 @@ def main() -> None:
         from autopilot import ativo
         from autopilot.pipeline import run_one as _ro
         b = blogs[args.blog]
+        try:
+            sys.stdout.reconfigure(line_buffering=True)
+        except Exception:  # noqa: BLE001
+            pass
         n = int(args.kw) if (args.kw or "").isdigit() else 30
         print(f"[{args.blog}] afiliado:", ativo.ligar(b))
         print(f"[{args.blog}] fila com", ativo.planejar(b, n), "pautas")
@@ -344,8 +348,26 @@ def main() -> None:
                 print(f"[{args.blog}] {feitos}/{total} OK -> {rep.get('url') or rep['slug']}")
             except Exception as e:  # noqa: BLE001
                 erros += 1
-                print(f"[{args.blog}] ERRO {erros}: {str(e)[:200]}")
-                if "Orcamento" in str(e) or "LimiteDataForSEO" in str(e):
+                _msg = f"{type(e).__name__}: {str(e)[:600]}"
+                print(f"[{args.blog}] ERRO {erros}: {_msg}", flush=True)
+                try:
+                    from autopilot.storage import log as _lg
+                    _lg(b.data_dir, f"ERRO no lote ({_prox}): {_msg}")
+                    _lg(b.data_dir, traceback.format_exc()[-900:])
+                except Exception:  # noqa: BLE001
+                    pass
+                _pg.marcar(b, "lote", f"Escrevendo {total} artigos do nicho", feitos, total, _prox,
+                           estado="erro", erros=erros, erro=_msg)
+                subprocess.run(["bash", "tools/sync_git.sh"], check=False)
+                # nao repete o mesmo artigo: manda a pauta para o fim da fila
+                try:
+                    _q = __import__("autopilot.storage", fromlist=["read_json"]).read_json(b.data_dir / "queue.json", [])
+                    if len(_q) > 1 and _q[0].get("keyword") == _prox:
+                        _q.append(_q.pop(0))
+                        __import__("autopilot.storage", fromlist=["write_json"]).write_json(b.data_dir / "queue.json", _q)
+                except Exception:  # noqa: BLE001
+                    pass
+                if "Orcamento" in str(e) or "LimiteDataForSEO" in str(e) or erros >= 2:
                     break
         _pg.marcar(b, "lote", f"Escrevendo {total} artigos do nicho", feitos, total, "", estado="concluido" if feitos >= total else "parou", erros=erros)
         subprocess.run(["bash", "tools/sync_git.sh"], check=False)

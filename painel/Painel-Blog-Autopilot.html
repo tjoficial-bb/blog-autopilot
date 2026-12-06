@@ -1586,7 +1586,7 @@ function renderAndamento(){const el=$("andamento");if(!el)return;const agora=Dat
   el.innerHTML=L.length?`<h3 style="margin:0 0 8px">Em andamento</h3>`+L.map(({k,x})=>{const pc=x.total?Math.min(100,x.feitos/x.total*100):0,est=x.estado==="rodando"?"":x.estado==="concluido"?" fim":" par";
     return `<div class="and${est}"><div class="top"><div><b>${esc(x.titulo)}</b> <span class="mut">· ${esc(TODOS[k]?.nome||k)}</span></div><span class="nn">${x.feitos}/${x.total}</span></div>
     <div class="vgp"><i style="width:${pc}%"></i></div>
-    <div class="vgm"><span>${x.estado==="rodando"?(x.atual?"agora: "+esc(x.atual):"começando…"):x.estado==="concluido"?"✓ concluído":"parou antes do fim"+(x.erros?` (${x.erros} erro${x.erros>1?"s":""})`:"")}</span><span>atualizado ${esc(quando(x.atualizado))}</span></div></div>`}).join(""):"";
+    <div class="vgm"><span>${x.estado==="rodando"?(x.atual?"agora: "+esc(x.atual):"começando…")+(x.erros?` · ${x.erros} erro${x.erros>1?"s":""}`:""):x.estado==="concluido"?"✓ concluído":x.estado==="erro"?"⚠ erro em "+esc(x.atual||"")+": "+esc(x.erro||""):"parou antes do fim"+(x.erros?` (${x.erros} erro${x.erros>1?"s":""})`:"")}</span><span>atualizado ${esc(quando(x.atualizado))}</span></div></div>`}).join(""):"";
 }
 let _pollAnd=null;
 function pollAndamento(){if(_pollAnd)return;_pollAnd=setInterval(async()=>{try{const ks=Object.keys(todosSites()).filter(k=>Object.values(D.blogs[k]?.progresso||{}).some(x=>x.estado==="rodando"&&Date.now()-new Date(x.atualizado).getTime()<4*3600e3));
