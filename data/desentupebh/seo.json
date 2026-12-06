@@ -1,9 +1,9 @@
 {
   "blog": "desentupebh",
-  "atualizado": "2026-12-06T03:52:42",
+  "atualizado": "2026-12-06T19:55:02",
   "fonte": "search_console",
   "avisos": [
-    "DataForSEO: DataForSEO dataforseo_labs/google/ranked_keywords/live: HTTP 402 {\"version\":\"0.1.20261117\",\"status_code\":40200,\"status_message\":\"Payment Required.\",\"time\":\"0 sec.\",\"cost\":0,\"tasks_count\":1,\"tasks_erro",
+    "DataForSEO: DataForSEO dataforseo_labs/google/ranked_keywords/live: HTTP 402 {\"version\":\"0.1.20261117\",\"status_code\":20000,\"status_message\":\"Ok.\",\"time\":\"0 sec.\",\"cost\":0,\"tasks_count\":1,\"tasks_error\":1,\"tasks\":[",
     "Palavra principal: DataForSEO keywords_data/google_ads/search_volume/live: HTTP 402 {\n    \"version\": \"0.1.20261117\",\n    \"status_code\": 20000,\n    \"status_message\": \"Ok."
   ],
   "indexacao": {
@@ -21,27 +21,27 @@
     "inspecao": [
       {
         "url": "https://desentupebh.com.br/desentupidora-pampulha-bh/",
-        "veredito": "NEUTRAL",
-        "estado": "URL is unknown to Google",
-        "ultimo_rastreio": null
+        "veredito": "PASS",
+        "estado": "Submitted and indexed",
+        "ultimo_rastreio": "2026-12-06T15:19:15Z"
       },
       {
         "url": "https://desentupebh.com.br/desentupidora-em-venda-nova/",
-        "veredito": "NEUTRAL",
-        "estado": "URL is unknown to Google",
-        "ultimo_rastreio": null
+        "veredito": "PASS",
+        "estado": "Submitted and indexed",
+        "ultimo_rastreio": "2026-12-06T15:21:57Z"
       },
       {
         "url": "https://desentupebh.com.br/desentupidora-de-caixa-de-gordura/",
-        "veredito": "NEUTRAL",
-        "estado": "URL is unknown to Google",
-        "ultimo_rastreio": null
+        "veredito": "PASS",
+        "estado": "Submitted and indexed",
+        "ultimo_rastreio": "2026-12-06T15:17:18Z"
       },
       {
         "url": "https://desentupebh.com.br/desentupidora-24-horas/",
         "veredito": "PASS",
         "estado": "Submitted and indexed",
-        "ultimo_rastreio": "2026-12-04T21:58:01Z"
+        "ultimo_rastreio": "2026-12-06T15:20:24Z"
       },
       {
         "url": "https://desentupebh.com.br/desentupidora-de-ralo/",
@@ -53,7 +53,7 @@
         "url": "https://desentupebh.com.br/limpa-fossa/",
         "veredito": "PASS",
         "estado": "Submitted and indexed",
-        "ultimo_rastreio": "2026-12-04T21:50:01Z"
+        "ultimo_rastreio": "2026-12-06T15:22:47Z"
       },
       {
         "url": "https://desentupebh.com.br/desentupidora-de-esgoto/",
@@ -64,7 +64,7 @@
       {
         "url": "https://desentupebh.com.br/desentupidora-de-pia/",
         "veredito": "NEUTRAL",
-        "estado": "Discovered - currently not indexed",
+        "estado": "URL is unknown to Google",
         "ultimo_rastreio": null
       },
       {
@@ -76,31 +76,31 @@
       {
         "url": "https://desentupebh.com.br/fossa-negra-belo-horizonte/",
         "veredito": "NEUTRAL",
-        "estado": "URL is unknown to Google",
+        "estado": "Discovered - currently not indexed",
         "ultimo_rastreio": null
       },
       {
         "url": "https://desentupebh.com.br/fossa-ecologica-belo-horizonte/",
-        "veredito": "NEUTRAL",
-        "estado": "URL is unknown to Google",
-        "ultimo_rastreio": null
+        "veredito": "PASS",
+        "estado": "Submitted and indexed",
+        "ultimo_rastreio": "2026-12-06T15:24:54Z"
       },
       {
         "url": "https://desentupebh.com.br/fossa-para-esgoto/",
-        "veredito": "NEUTRAL",
-        "estado": "URL is unknown to Google",
-        "ultimo_rastreio": null
+        "veredito": "PASS",
+        "estado": "Submitted and indexed",
+        "ultimo_rastreio": "2026-12-06T15:52:00Z"
       },
       {
         "url": "https://desentupebh.com.br/desentupidora-em-belo-horizonte/",
-        "veredito": "NEUTRAL",
-        "estado": "URL is unknown to Google",
-        "ultimo_rastreio": null
+        "veredito": "PASS",
+        "estado": "Submitted and indexed",
+        "ultimo_rastreio": "2026-12-06T15:26:27Z"
       },
       {
         "url": "https://desentupebh.com.br/desentupidora-barreiro-bh/",
         "veredito": "NEUTRAL",
-        "estado": "URL is unknown to Google",
+        "estado": "Discovered - currently not indexed",
         "ultimo_rastreio": null
       }
     ]
@@ -210,7 +210,7 @@
     {
       "nome": "Blog Autopilot Helper",
       "ativo": true,
-      "versao": "1.35"
+      "versao": "1.36"
     },
     {
       "nome": "Site Kit por Google",
