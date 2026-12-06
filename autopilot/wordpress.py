@@ -149,6 +149,22 @@ class WordPress:
             # helper nao instalado: publica sem os campos SEO
             data.pop("meta")
             r = self.session.post(f"{self.base}/posts", json=data, timeout=120)
+        if r.status_code >= 500 and data.get("featured_media"):
+            # alguns temas/plugins (ex.: Hostinger AI Theme) dao erro fatal ao criar o post ja com capa:
+            # cria sem capa e anexa a capa em seguida
+            capa = data.pop("featured_media")
+            r = self.session.post(f"{self.base}/posts", json=data, timeout=120)
+            r.raise_for_status()
+            post = r.json()
+            try:
+                r2 = self.session.post(f"{self.base}/posts/{post['id']}", json={"featured_media": capa}, timeout=120)
+                if r2.status_code < 300:
+                    post = r2.json()
+                else:
+                    print(f"[wp] capa nao anexada (HTTP {r2.status_code}); post segue sem capa", flush=True)
+            except Exception as e:  # noqa: BLE001
+                print(f"[wp] capa nao anexada: {e}", flush=True)
+            return post
         r.raise_for_status()
         return r.json()
 

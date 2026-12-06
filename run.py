@@ -351,7 +351,7 @@ def main() -> None:
         for nome, kw_ in var.items():
             try:
                 p = wp.create_post(**kw_)
-                res[nome] = {"ok": p["id"]}
+                res[nome] = {"ok": p["id"], "capa": p.get("featured_media")}
                 wp.session.delete(f"{wp.base}/posts/{p['id']}", params={"force": "true"}, timeout=60)
             except Exception as e:  # noqa: BLE001
                 resp = getattr(e, "response", None)
