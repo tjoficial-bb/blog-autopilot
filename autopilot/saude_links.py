@@ -26,7 +26,7 @@ from urllib.parse import urljoin, urlparse
 import requests
 
 from . import http
-from .config import Blog
+from .config import ROOT, Blog
 from .storage import log, read_json, registrar, write_json
 from .wordpress import WordPress
 
@@ -77,7 +77,30 @@ def _sem(url: str) -> threading.Semaphore:
         return _SEM.setdefault(h, threading.Semaphore(2 if any(a in h for a in ("ds24", "digistore", "clickbank")) else 4))
 
 
+_CACHE_AF = ROOT / "data" / "links_afiliado_cache.json"
+_CACHE_LOCK = threading.Lock()
+_CACHE_DIAS = 14
+
+
 def checar(url: str, tipo: str, dominio: str) -> dict:
+    """Links de afiliado sao abertos no maximo 1 vez a cada 14 dias por oferta (sem a parte ?t=...):
+    cada abertura vira 'clique' no painel da rede (NutriProfits mostrou dezenas de cliques falsos nossos)."""
+    if tipo == "afiliado":
+        base = url.split("?")[0].split("#")[0]
+        agora = time.time()
+        with _CACHE_LOCK:
+            cache = read_json(_CACHE_AF, {})
+            c = cache.get(base)
+            if c and agora - c.get("ts", 0) < _CACHE_DIAS * 86400:
+                return dict(c["res"])
+        with _sem(url):
+            res = _checar(base, tipo, dominio)
+        if res.get("problema") != "site fora do ar":
+            with _CACHE_LOCK:
+                cache = read_json(_CACHE_AF, {})
+                cache[base] = {"ts": agora, "res": res}
+                write_json(_CACHE_AF, cache)
+        return res
     with _sem(url):
         return _checar(url, tipo, dominio)
 
