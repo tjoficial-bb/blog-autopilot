@@ -816,3 +816,14 @@ RuntimeError: 'iron deficiency hair loss symptoms' tem a mesma intencao de busca
     raise RuntimeError(f"'{item['keyword']}' tem a mesma intencao de busca do post {canibal}: "
 RuntimeError: 'brain fog causes in adults over 50' tem a mesma intencao de busca do post https://mywebsiteofficial.com/?p=1071: melhore aquele em vez de criar outro (evita canibalizacao no Google)
 
+[2026-12-06T11:55:11] == Artigo: 'collagen supplements for hair growth'
+[2026-12-06T11:55:11] Produto: nenhum
+[2026-12-06T11:55:14] NeuronWriter indisponivel (429 Client Error: Too Many Requests for url: https://app.neuronwriter.com/neuron-api/0.5/writer/new-query); usando briefing proprio
+[2026-12-06T11:55:42] Briefing proprio pronto: 65 termos, meta ~2750 palavras
+[2026-12-06T11:56:36] Rascunho escrito: 2121 palavras
+[2026-12-06T11:56:36] Rodada 0: nota=58.3 | palavras=2121 | promessas proibidas=0
+[2026-12-06T11:56:36] Termos do NeuronWriter faltando: 41 -> thicker hair, fuller hair, hair breakage, thinning hair, hair density, scalp health, healthy scalp, type I collagen, type II collagen, hyaluronic acid, keratin, saw palmetto, oxidative stress, clinical study, randomized controlled trial
+[2026-12-06T11:56:49] Revisado: Adicionadas seções novas sobre espessura/densidade capilar, quebra, couro cabeludo, dosagem em gramas por dia, ensaios clínicos e randomizados, biodisponibilidade, cronograma de resultados, gravidez e
+[2026-12-06T11:56:49] Rodada 1: nota=86.1 | palavras=2743 | promessas proibidas=0
+[2026-12-06T11:56:59] Imagens: capa + 3 imagens no corpo
+[2026-12-06T11:57:05] WordPress: post 1101 salvo como 'publish'
