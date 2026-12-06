@@ -354,6 +354,15 @@ RuntimeError: Resposta cortada (max_tokens); aumente max_tokens
     raise RuntimeError(f"Resposta cortada (max_tokens); aumente max_tokens | saida={getattr(msg.usage, 'output_tokens', '?')} "
 RuntimeError: Resposta cortada (max_tokens); aumente max_tokens | saida=12000 blocos=['thinking', 'text'] chars=7326 fim='aily total under control. Pick treats with a clear kcal listing on the label.</p><table><thead><tr><th>Treat type</th><th>Typical reward size</th><th>Calorie check</th><th>Best use</th></tr></thead><tbody><tr><td>Plain k'
 
-[2026-12-06T11:34:25] == Artigo: 'dog itching and skin allergies signs'
-[2026-12-06T11:34:25] Produto: UltraK9 Pro
-[2026-12-06T11:34:55] Briefing proprio pronto: 48 termos, meta ~2000 palavras
+[2026-12-06T11:37:05] == Artigo: 'dog itching and skin allergies signs'
+[2026-12-06T11:37:05] Produto: UltraK9 Pro
+[2026-12-06T11:37:34] Briefing proprio pronto: 49 termos, meta ~2100 palavras
+[2026-12-06T11:38:27] Rascunho escrito: 2031 palavras
+[2026-12-06T11:38:27] Rodada 0: nota=86.1 | palavras=2031 | promessas proibidas=2
+[2026-12-06T11:38:32] Revisado: Adicionei duas seções novas de FAQ com exemplos práticos sobre prazo de melhora e manejo sem medicação; troquei duas frases que prometiam cura por linguagem de manejo de longo prazo; ajustei o título 
+[2026-12-06T11:38:32] Rodada 1: nota=86.1 | palavras=2137 | promessas proibidas=2
+[2026-12-06T11:38:35] Revisado: Reescritas as duas frases com promessas de cura/controle absoluto por formulações neutras sobre manejo de longo prazo; adicionado um novo parágrafo de FAQ sobre a possibilidade de a alergia mudar com 
+[2026-12-06T11:38:35] Rodada 2: nota=86.1 | palavras=2183 | promessas proibidas=2
+[2026-12-06T11:38:43] Imagens: capa + 3 imagens no corpo
+[2026-12-06T11:38:43] Publicacao direta BLOQUEADA pela trava de qualidade (frases de promessa proibidas): fica como rascunho
+[2026-12-06T11:38:44] WordPress: post 97 salvo como 'draft'
