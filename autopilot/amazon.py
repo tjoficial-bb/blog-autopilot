@@ -130,7 +130,11 @@ def escolher_produtos(blog: Blog, keyword: str, n: int = 5) -> dict[str, Any]:
     except Exception as e:  # noqa: BLE001
         print(f"  (pesquisa Amazon sem web: {e})")
     # 2) organiza no formato fixo, so com o que foi visto na pesquisa
-    return llm.structured(prompt + "\n\nANOTACOES DA PESQUISA (use so produtos que aparecem aqui):\n" + (notas or "nenhuma"),
+    print(f"  (Amazon: anotacoes da pesquisa com {len(notas)} caracteres)", flush=True)
+    regra = ("Use os produtos que aparecem nas anotacoes. Se as anotacoes forem curtas ou vazias, complete com produtos reais e bem conhecidos "
+             f"desse mercado em {loja} (marca + modelo que voce tem certeza que existem), com asin '' (o link vai para a busca da Amazon). "
+             f"Entregue exatamente {n} produtos. Nao invente marcas nem modelos.")
+    return llm.structured(prompt + "\n\n" + regra + "\n\nANOTACOES DA PESQUISA:\n" + (notas or "nenhuma"),
                           ESQUEMA, model=blog.model, max_tokens=8000, tag="amazon-produtos")
 
 
