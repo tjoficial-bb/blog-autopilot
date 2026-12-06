@@ -63,7 +63,7 @@ def pesquisar(blog: Blog, n: int = 30, geral: bool = False) -> str:
     for it in novos:
         fila.append({"keyword": it["keyword"], "secondary": it["secundarias"][:4], "intent": "commercial", "article_type": "guia de compra",
                      "layout": it["layout"], "angle": f"Guia de compra independente: {it['produto']}", "why": it["porque"],
-                     "priority": 25, "product_id": "", "category": "", "volume": None, "difficulty": it["dificuldade"], "cpc": None,
+                     "priority": 100, "product_id": "", "category": "", "volume": None, "difficulty": it["dificuldade"], "cpc": None,
                      "origem": "amazon-geral" if geral else "amazon", "added_at": agora})
     write_json(blog.data_dir / "queue.json", fila)
     write_json(blog.data_dir / "amazon_oportunidades.json", {"em": agora, "itens": cand})
