@@ -369,3 +369,14 @@
     raise RuntimeError(f"'{item['keyword']}' tem a mesma intencao de busca do post {canibal}: "
 RuntimeError: 'vitaminas para mejorar la vista' tem a mesma intencao de busca do post https://brasmed.com.mx/vitaminas-para-los-ojos-suplemento-para-mejorar-la-vista/: melhore aquele em vez de criar outro (evita canibalizacao no Google)
 
+[2026-12-06T11:39:31] == Artigo: 'glucemia como bajarla'
+[2026-12-06T11:39:31] Produto: NuviaLab Sugar Control
+[2026-12-06T11:39:34] NeuronWriter indisponivel (429 Client Error: Too Many Requests for url: https://app.neuronwriter.com/neuron-api/0.5/writer/new-query); usando briefing proprio
+[2026-12-06T11:40:03] Briefing proprio pronto: 52 termos, meta ~2700 palavras
+[2026-12-06T11:41:01] Rascunho escrito: 2520 palavras
+[2026-12-06T11:41:01] Rodada 0: nota=82.5 | palavras=2520 | promessas proibidas=0
+[2026-12-06T11:41:01] Termos do NeuronWriter faltando: 14 -> ayuno, resistencia a la insulina, azúcar en sangre en ayunas, control de porciones, plato del bien comer, Síntomas de glucemia alta (hiperglucemia), Síntomas de glucemia baja (hipoglucemia) y qué hacer, Alimentos que ayudan a bajar la glucemia, Ejercicio y actividad física para controlar el azúcar en sangre, Medicamentos y tratamiento médico para la glucemia alta, Errores comunes que elevan el azúcar en sangre, Secretaría de Salud de México, Federación Internacional de Diabetes, Cetoacidosis diabética
+[2026-12-06T11:41:09] Revisado: Se añadieron párrafos nuevos bajo varios H2 para cubrir los términos faltantes (ayuno, resistencia a la insulina, azúcar en sangre en ayunas, control de porciones, plato del bien comer, síntomas de hi
+[2026-12-06T11:41:09] Rodada 1: nota=85.0 | palavras=2926 | promessas proibidas=0
+[2026-12-06T11:41:20] Imagens: capa + 3 imagens no corpo
+[2026-12-06T11:41:25] WordPress: post 200 salvo como 'publish'
