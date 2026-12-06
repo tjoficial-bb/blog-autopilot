@@ -329,6 +329,19 @@ def main() -> None:
                 continue
             if key in _marca.PULAR or key == "brasmed_fr" and args.blog in (None, "", "todos") or "TODO" in str(b.get("wp_user")) or not os.getenv(b.get("wp_password_env") or "", ""):
                 continue
+            if args.kw == "diag":
+                from autopilot.wordpress import WordPress as _WP
+                _w = _WP(b)
+                try:
+                    _t = _w.session.get(f"{b.url}/wp-json/wp/v2/template-parts", params={"context": "edit", "per_page": 100, "_fields": "id,slug,theme,content"}, timeout=60)
+                    for tp in (_t.json() if _t.ok else []):
+                        if tp.get("slug") in ("header", "header-large-title", "header-small"):
+                            print(f"[{key}] template-part {tp['slug']} ({tp.get('theme')}): {str((tp.get('content') or {}).get('raw'))[:1200]}", flush=True)
+                    _th = _w.session.get(f"{b.url}/wp-json/wp/v2/themes", params={"status": "active"}, timeout=60)
+                    print(f"[{key}] tema ativo:", [x.get("stylesheet") for x in (_th.json() if _th.ok else [])], flush=True)
+                except Exception as e:  # noqa: BLE001
+                    print(f"[{key}] diag: {e}", flush=True)
+                continue
             try:
                 print(f"[{key}] MARCA:", *_marca.aplicar(b), sep="\n  - ", flush=True)
             except Exception as e:  # noqa: BLE001
