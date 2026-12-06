@@ -16,7 +16,7 @@ from .storage import read_json, registrar, write_json
 from .wordpress import WordPress
 
 PASTA = ROOT / "config" / "temas"
-PADRAO = "editorial"
+PADRAO = "natureza"  # modelo padrao (o do site de caes); os outros ficam como opcao
 
 TEXTOS = {
     "en": {"home": "Home", "artigos": "Articles", "direitos": "All rights reserved."},
@@ -188,6 +188,18 @@ def montar(blog: Blog, nome: str | None = None) -> dict[str, Any]:
             "locale": {"en": "en_US", "pt": "pt_BR", "de": "de_DE", "fr": "fr_FR", "es": "es_ES"}.get(lang)}
 
 
+def _home_em_blocos(blog: Blog, wp: WordPress) -> str:
+    """Home = grade de cartoes com os ultimos artigos (como no site de caes). Nao mexe em site de aluguel."""
+    from .areas import area
+    if area(blog) == "aluguel":
+        return ""
+    pref = read_json(blog.data_dir / "preferencias.json", {})
+    if pref.get("home_em_blocos") is False:
+        return ""
+    s = wp.session.post(f"{blog.url}/wp-json/wp/v2/settings", json={"show_on_front": "posts"}, timeout=60)
+    return "home em blocos (ultimos artigos)" if s.ok else f"home em blocos falhou: HTTP {s.status_code}"
+
+
 def aplicar(blog: Blog, nome: str | None = None) -> str:
     pacote = montar(blog, nome)
     wp = WordPress(blog)
@@ -197,6 +209,9 @@ def aplicar(blog: Blog, nome: str | None = None) -> str:
     if not r.ok:
         raise RuntimeError(f"tema: HTTP {r.status_code}: {r.text[:400]}")
     res = r.json()
+    passos_home = _home_em_blocos(blog, wp)
+    if passos_home:
+        res.setdefault("passos", []).append(passos_home)
     write_json(blog.data_dir / "tema.json", {"modelo": pacote["modelo"], "tema": res.get("tema"), "aplicado_em": datetime.now().isoformat(timespec="seconds"),
                                               "passos": res.get("passos", [])})
     registrar(blog.data_dir, "tema aplicado", f"Tema {res.get('tema')} + modelo {pacote['modelo']}", blog.url, res.get("passos", []))
