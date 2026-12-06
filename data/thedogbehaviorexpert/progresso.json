@@ -4,9 +4,9 @@
     "feitos": 2,
     "total": 30,
     "atual": "why is my dog so lazy",
-    "estado": "rodando",
-    "erros": 1,
-    "erro": "",
-    "atualizado": "2026-12-06T03:11:14"
+    "estado": "erro",
+    "erros": 2,
+    "erro": "RuntimeError: Resposta cortada (max_tokens); aumente max_tokens",
+    "atualizado": "2026-12-06T03:16:18"
   }
 }
