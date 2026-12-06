@@ -155,7 +155,10 @@ def structured(
             record(msg, model, tag)
             text = "".join(b.text for b in msg.content if getattr(b, "type", "") == "text")
             if msg.stop_reason == "max_tokens":
-                raise RuntimeError("Resposta cortada (max_tokens); aumente max_tokens")
+                _blocos = [getattr(b, "type", "?") for b in msg.content]
+                _fim = text[-220:].replace("\n", " ")
+                raise RuntimeError(f"Resposta cortada (max_tokens); aumente max_tokens | saida={getattr(msg.usage, 'output_tokens', '?')} "
+                                   f"blocos={_blocos} chars={len(text)} fim='{_fim}'")
             return json.loads(text)
         except (anthropic.RateLimitError, anthropic.APIConnectionError,
                 anthropic.InternalServerError, json.JSONDecodeError) as e:
