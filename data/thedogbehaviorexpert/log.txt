@@ -108,3 +108,16 @@ RuntimeError: Resposta cortada (max_tokens); aumente max_tokens
     raise RuntimeError("Resposta cortada (max_tokens); aumente max_tokens")
 RuntimeError: Resposta cortada (max_tokens); aumente max_tokens
 
+[2026-12-06T03:19:53] == Artigo: 'dog nail clippers'
+[2026-12-06T03:19:53] Produto: Brain Training for Dogs
+[2026-12-06T03:20:24] Briefing proprio pronto: 54 termos, meta ~2000 palavras
+[2026-12-06T03:22:42] Rascunho escrito: 1885 palavras
+[2026-12-06T03:22:42] Rodada 0: nota=34.1 | palavras=1885 | promessas proibidas=0
+[2026-12-06T03:22:42] Termos do NeuronWriter faltando: 50 -> dog nail trimmers, LED light, black nails, white nails, cat nail clippers, dewclaw, trim frequency, how often to trim dog nails, dog grooming, spring-loaded, durability, value for money, price range, budget-friendly, pet-safe
+[2026-12-06T03:23:10] Revisado: Adicionei seções novas e úteis cobrindo termos que faltavam: unhas pretas e brancas, dewclaw, spring-loaded, clip cut, LED light, cordless e low-noise grinder, frequência de corte, unhas excessivament
+[2026-12-06T03:23:10] Rodada 1: nota=67.0 | palavras=2550 | promessas proibidas=0
+[2026-12-06T03:23:10] Termos do NeuronWriter faltando: 30 -> dog nail trimmers, tested, hands-on testing, editor's pick, best overall, best for beginners, free shipping, The Best Dog Nail Clippers at a Glance, How We Chose the Best Dog Nail Clippers, The Best Dog Nail Clippers, Ranked, Best Dog Nail Clippers for Small Dogs, Best Dog Nail Clippers for Large Dogs, Best Dog Nail Clippers for Dark Nails, How to Choose the Right Dog Nail Clippers, How to Trim Your Dog's Nails Safely
+[2026-12-06T03:23:50] Revisado: Adicionadas seções H2 novas para os títulos pedidos (melhores modelos, ranking, por porte, unhas escuras, como escolher, como cortar com segurança e FAQ) e parágrafos úteis com exemplos. Incluído o te
+[2026-12-06T03:23:50] Rodada 2: nota=98.9 | palavras=3376 | promessas proibidas=0
+[2026-12-06T03:23:55] Imagens: capa + 3 imagens no corpo
+[2026-12-06T03:23:57] WordPress: post 57 salvo como 'publish'
