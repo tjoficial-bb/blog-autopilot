@@ -111,7 +111,8 @@ def aplicar(blog: Blog, item: dict, product: Any, final_html: str) -> tuple[str,
                 dados["imagem"] = m.get("source_url") or ""
                 try:  # foto de banco gratuito (Pexels/Pixabay, uso comercial) do TIPO de produto, dentro do cartao
                     from . import images
-                    consultas = imagens_produto.consultas_foto(blog, [x["nome"] for x in dados["produtos"]])
+                    consultas = (imagens_produto.consultas_foto(blog, [x["nome"] for x in dados["produtos"]])
+                                 if _prefs(blog).get("foto_banco_produto") else [""] * len(dados["produtos"]))
                 except Exception:  # noqa: BLE001
                     consultas = [""] * len(dados["produtos"])
                 for n_, pr in enumerate(dados["produtos"], 1):
