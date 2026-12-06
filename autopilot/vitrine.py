@@ -109,10 +109,23 @@ def aplicar(blog: Blog, item: dict, product: Any, final_html: str) -> tuple[str,
                 m = wp_.upload_media(imagens_produto.cartao(ps_[0], 0, lang_, slug_k) if unico else imagens_produto.banner(item["keyword"], ps_, lang_, slug_k),
                                      f"{slug_k}-top.jpg", alt=item["keyword"])
                 dados["imagem"] = m.get("source_url") or ""
+                try:  # foto de banco gratuito (Pexels/Pixabay, uso comercial) do TIPO de produto, dentro do cartao
+                    from . import images
+                    consultas = imagens_produto.consultas_foto(blog, [x["nome"] for x in dados["produtos"]])
+                except Exception:  # noqa: BLE001
+                    consultas = [""] * len(dados["produtos"])
                 for n_, pr in enumerate(dados["produtos"], 1):
                     pos = next((k + 1 for k, x in enumerate(ps_) if x is pr), n_)
-                    mm = wp_.upload_media(imagens_produto.cartao(pr, pos, lang_, slug_k), f"{slug_k}-{pos}.jpg", alt=pr["nome"])
+                    foto_b = None
+                    if consultas[n_ - 1]:
+                        try:
+                            _, foto_b = images.escolher_foto(blog.data_dir, consultas[n_ - 1])
+                        except Exception:  # noqa: BLE001
+                            foto_b = None
+                    mm = wp_.upload_media(imagens_produto.cartao(pr, pos, lang_, slug_k, foto_b), f"{slug_k}-{pos}.jpg", alt=pr["nome"])
                     pr["imagem"] = mm.get("source_url") or ""
+                if unico and dados["produtos"][0].get("imagem"):
+                    dados["imagem"] = dados["produtos"][0]["imagem"]
                 try:  # foto real informada pelo dono (SiteStripe, hospedada na Amazon) tem prioridade sobre o cartao desenhado
                     from .amazon_links import carregar_fotos
                     reais = carregar_fotos(blog)

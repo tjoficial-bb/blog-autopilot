@@ -72,7 +72,7 @@ def _jpg(img: Image.Image) -> bytes:
     return b.getvalue()
 
 
-def cartao(p: dict, pos: int, lang: str, chave: str) -> bytes:
+def cartao(p: dict, pos: int, lang: str, chave: str, foto: bytes | None = None) -> bytes:
     """Imagem do produto (1200x630): numero, selo, nome, marca, nota e dados principais."""
     img, d, base, acento = _fundo(chave)
     d.rounded_rectangle([60, 60, 1140, 570], radius=34, fill=(255, 255, 255, 235))
@@ -86,22 +86,37 @@ def cartao(p: dict, pos: int, lang: str, chave: str) -> bytes:
         d.rounded_rectangle([x0, 100, x0 + wsel, 148], radius=24, fill=base)
         d.text((x0 + wsel / 2, 124), sel, font=fs, fill="white", anchor="mm")
     nome = str(p.get("nome") or "")
-    fn = _f("Poppins-Bold.ttf", 54)
+    fn = _f("Poppins-Bold.ttf", 44 if foto else 54)
     y = 170
-    for ln in _quebra(d, nome, fn, 840, 2):
+    larg_txt = 470 if foto else 840
+    if foto:
+        from PIL import Image as _I, ImageDraw as _D
+        try:
+            im = _I.open(__import__("io").BytesIO(foto)).convert("RGB")
+            pw, ph = 330, 380
+            r = max(pw / im.width, ph / im.height)
+            im = im.resize((int(im.width * r) + 1, int(im.height * r) + 1))
+            l, t = (im.width - pw) // 2, (im.height - ph) // 2
+            im = im.crop((l, t, l + pw, t + ph))
+            m = _I.new("L", (pw, ph), 0)
+            _D.Draw(m).rounded_rectangle([0, 0, pw, ph], radius=26, fill=255)
+            img.paste(im, (780, 90), m)
+        except Exception:  # noqa: BLE001
+            larg_txt = 840
+    for ln in _quebra(d, nome, fn, larg_txt, 3 if foto else 2):
         d.text((x0, y), ln, font=fn, fill=(17, 24, 39, 255))
-        y += 66
-    if p.get("marca"):
+        y += 56 if foto else 66
+    if p.get("marca") and not foto:
         d.text((x0, y + 4), str(p["marca"]), font=_f("Poppins-Medium.ttf", 30), fill=(75, 85, 99, 255))
     # nota
     d.rounded_rectangle([90, 250, 210, 330], radius=18, fill=base)
     d.text((150, 290), f"{float(p.get('nota') or 0) * 2:.1f}", font=_f("Poppins-Bold.ttf", 46), fill="white", anchor="mm")
     # dados
-    yy = 350
+    yy = max(350, y + 14)
     fd = _f("Poppins-Medium.ttf", 30)
-    for item in (p.get("dados") or [])[:3]:
+    for item in (p.get("dados") or [])[: (2 if foto else 3)]:
         txt = f"{item['k']}: {item['v']}"
-        for ln in _quebra(d, txt, fd, 820, 1):
+        for ln in _quebra(d, txt, fd, 520 if foto else 820, 1):
             d.text((x0, yy), "• " + ln, font=fd, fill=(31, 41, 55, 255))
         yy += 46
     # botao
@@ -140,3 +155,17 @@ def banner(keyword: str, produtos: list[dict], lang: str, chave: str) -> bytes:
         d.text((x + larg // 2, 520), f"{float(p.get('nota') or 0) * 2:.1f} / 10", font=_f("Poppins-Bold.ttf", 34), fill=base, anchor="mm")
         x += larg + gap
     return _jpg(img)
+
+
+def consultas_foto(blog, nomes: list[str]) -> list[str]:
+    """Busca curta em ingles (ex.: 'foam roller', 'weighted blanket') para uma foto de banco gratuita do TIPO de produto."""
+    from . import llm
+    esq = {"type": "object", "properties": {"q": {"type": "array", "items": {"type": "string"}}}, "required": ["q"]}
+    try:
+        d = llm.structured("Para cada produto abaixo, devolva em 'q' (mesma ordem) uma busca de 2 a 3 palavras em INGLES para achar uma foto de banco de imagens do TIPO "
+                           "de produto (sem marca nem modelo), ex.: 'foam roller', 'weighted blanket', 'sleep mask'.\n" + "\n".join(nomes),
+                           esq, model=blog.model, max_tokens=600, tag="foto-consulta")
+        q = [str(x) for x in d.get("q", [])]
+        return (q + [""] * len(nomes))[: len(nomes)]
+    except Exception:  # noqa: BLE001
+        return [""] * len(nomes)
