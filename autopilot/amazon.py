@@ -125,7 +125,7 @@ def escolher_produtos(blog: Blog, keyword: str, n: int = 5) -> dict[str, Any]:
         textos: list[str] = []
         for _ in range(4):  # a pesquisa pode pausar no meio; continua de onde parou
             resp = llm.client().messages.create(
-                model=blog.model, max_tokens=6000,
+                model=blog.model, max_tokens=8000, thinking={"type": "disabled"},
                 tools=[{"type": blog.get("web_search_tool", "web_search_20250305"), "name": "web_search", "max_uses": 4}],
                 messages=msgs)
             llm.record(resp, blog.model, "amazon-pesquisa")
