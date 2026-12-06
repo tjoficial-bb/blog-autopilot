@@ -329,18 +329,26 @@ def main() -> None:
         n = int(args.kw) if (args.kw or "").isdigit() else 30
         print(f"[{args.blog}] afiliado:", ativo.ligar(b))
         print(f"[{args.blog}] fila com", ativo.planejar(b, n), "pautas")
+        from autopilot import progresso as _pg
+        fila = len(__import__("autopilot.storage", fromlist=["read_json"]).read_json(b.data_dir / "queue.json", []))
+        total = min(n, fila) or n
         feitos, erros = 0, 0
-        while feitos < n and erros < 6:
+        _pg.marcar(b, "lote", f"Escrevendo {total} artigos do nicho", 0, total)
+        while feitos < total and erros < 6:
+            _prox = (__import__("autopilot.storage", fromlist=["read_json"]).read_json(b.data_dir / "queue.json", []) or [{}])[0].get("keyword", "")
+            _pg.marcar(b, "lote", f"Escrevendo {total} artigos do nicho", feitos, total, _prox, erros=erros)
+            subprocess.run(["bash", "tools/sync_git.sh"], check=False)
             try:
                 rep = _ro(b)
                 feitos += 1
-                print(f"[{args.blog}] {feitos}/{n} OK -> {rep.get('url') or rep['slug']}")
+                print(f"[{args.blog}] {feitos}/{total} OK -> {rep.get('url') or rep['slug']}")
             except Exception as e:  # noqa: BLE001
                 erros += 1
                 print(f"[{args.blog}] ERRO {erros}: {str(e)[:200]}")
                 if "Orcamento" in str(e) or "LimiteDataForSEO" in str(e):
                     break
-            subprocess.run(["bash", "tools/sync_git.sh"], check=False)
+        _pg.marcar(b, "lote", f"Escrevendo {total} artigos do nicho", feitos, total, "", estado="concluido" if feitos >= total else "parou", erros=erros)
+        subprocess.run(["bash", "tools/sync_git.sh"], check=False)
         return
 
     if args.acao == "dominios-expirados":
@@ -1248,11 +1256,16 @@ def main() -> None:
             if not args.blog and today not in dias_novos and not abaixo:
                 print(f"[{key}] hoje nao e dia de artigo, pulando")
                 continue
+            from autopilot import progresso as _pg2
+            _feitos_hoje = 0
+            _pg2.marcar(blog, "diario", f"Artigos de hoje", 0, n_hoje)
             for _ in range(n_hoje):
                 for tentativa in range(4):  # tema repetido (canibalizacao) ja saiu da fila: tenta o proximo
                     try:
                         rep = run_one(blog)
                         print(f"[{key}] OK -> {rep.get('url') or rep['slug']} (nota {rep['neuron_score']})")
+                        _feitos_hoje += 1
+                        _pg2.marcar(blog, "diario", "Artigos de hoje", _feitos_hoje, n_hoje, estado="concluido" if _feitos_hoje >= n_hoje else "rodando")
                         break
                     except Exception as e:  # noqa: BLE001
                         if "mesma intencao de busca" in str(e) and tentativa < 3:

@@ -97,6 +97,8 @@ jobs:
             python run.py ${{ inputs.acao }} ${{ inputs.blog }} --kw "${{ inputs.keyword }}"
           elif [ "${{ inputs.acao }}" = "links" ] || [ "${{ inputs.acao }}" = "concorrencia" ] || [ "${{ inputs.acao }}" = "trocar-link" ] || [ "${{ inputs.acao }}" = "volumes" ] || [ "${{ inputs.acao }}" = "expandir" ] || [ "${{ inputs.acao }}" = "backlinks" ] || [ "${{ inputs.acao }}" = "consumo" ] || [ "${{ inputs.acao }}" = "lead-config" ] || [ "${{ inputs.acao }}" = "aluguel-ranking" ] || [ "${{ inputs.acao }}" = "aluguel-estrategia" ] || [ "${{ inputs.acao }}" = "aluguel-relatorio" ] || [ "${{ inputs.acao }}" = "dominio" ] || [ "${{ inputs.acao }}" = "aluguel-landing" ] || [ "${{ inputs.acao }}" = "corrigir-textos" ] || [ "${{ inputs.acao }}" = "refazer-layout" ] || [ "${{ inputs.acao }}" = "remover-trechos" ] || [ "${{ inputs.acao }}" = "ga4" ] || [ "${{ inputs.acao }}" = "plugin" ] || [ "${{ inputs.acao }}" = "home" ] || [ "${{ inputs.acao }}" = "indexar-auto" ] || [ "${{ inputs.acao }}" = "acoes-auto" ] || [ "${{ inputs.acao }}" = "conteudo-auto" ] || [ "${{ inputs.acao }}" = "gsc-diario" ] || [ "${{ inputs.acao }}" = "plataformas" ] || [ "${{ inputs.acao }}" = "logo" ] || [ "${{ inputs.acao }}" = "configuracoes" ] || [ "${{ inputs.acao }}" = "velocidade" ] || [ "${{ inputs.acao }}" = "ofertas-drcash" ]; then
             timeout 30m python run.py ${{ inputs.acao }} ${{ inputs.blog }} --kw "$KW"
+          elif [ "${{ inputs.acao }}" = "ativo-lote" ]; then
+            timeout 215m python run.py ativo-lote "${{ inputs.blog }}" --kw "$KW"
           elif [ "${{ inputs.acao }}" = "aluguel-conectar" ]; then
             python run.py aluguel-conectar --kw "$KW"
           elif [ "${{ inputs.acao }}" = "aprovar" ]; then

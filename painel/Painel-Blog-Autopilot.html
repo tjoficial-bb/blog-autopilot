@@ -81,6 +81,7 @@ nav button{flex:none;background:none;border:0;border-bottom:3px solid transparen
 nav button.on{color:var(--ink);border-color:var(--co)}
 main{padding:24px max(3vw,16px) 60px;max-width:1240px;width:100%;margin:0 auto}
 section{display:none}section.on{display:block}
+.and{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--co);border-radius:14px;padding:14px 16px;margin-bottom:12px;box-shadow:var(--shadow)}.and .top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}.and .nn{font:700 22px "Space Grotesk",Inter,sans-serif}.and .vgp{margin:8px 0 6px;height:10px}.and.fim{border-left-color:var(--ok)}.and.par{border-left-color:var(--warn)}
 .ini2{display:grid;gap:18px;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:start}@media(max-width:1100px){.ini2{grid-template-columns:1fr}}
 details.sec{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);margin-bottom:16px;overflow:hidden}details.sec>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:14px 18px}details.sec>summary::-webkit-details-marker{display:none}details.sec>summary h3{margin:0;font-size:17px;flex:1}details.sec>summary::after{content:"▾";color:var(--mut)}details.sec:not([open])>summary::after{content:"▸"}details.sec>.body{padding:0 18px 16px}
 .cnt{font-size:12px;font-weight:700;background:var(--zone);border-radius:99px;padding:2px 10px;color:var(--co)}.cnt:empty{display:none}
@@ -131,6 +132,7 @@ h2{font-size:clamp(24px,3vw,32px);margin:8px 0 6px}
 <section id="s-inicio">
 <div class="vazio" id="areaVazia" style="display:none"></div>
   <div class="vgh"><h2>Visão geral</h2><span class="mut" id="vgNota"></span></div>
+  <div id="andamento"></div>
   <div class="kpis" id="vgKpis" style="margin-bottom:16px"></div>
   <div id="alerts" class="alerts"></div>
   <div class="vg" id="blogs" style="margin-bottom:22px"></div>
@@ -627,7 +629,7 @@ for(const id of["wBlog","qBlog","pBlog","mBlog","nBlog","gBlog","fBlog","jBlog",
 document.addEventListener("click",e=>{const a=e.target.closest("[data-novtodos]");if(!a)return;e.preventDefault();NOV_TODOS=a.dataset.novtodos==="1";renderNovidades()});
 function sync(v){if(v&&v!=="__todos"&&VER_TODOS){VER_TODOS=false;try{localStorage.setItem("bap_ver_todos","0")}catch(e){}}try{wLayOpts()}catch(e){}try{renderAuto()}catch(e){}for(const id of["wBlog","qBlog","pBlog","mBlog","nBlog","gBlog","fBlog","jBlog","gSel","lvBlog"])$(id).value=v;renderAluguel();renderBing();renderAgenda();renderDrafts();renderArtigos();$("arDet").innerHTML="";renderProdSel();renderQueue();renderProds();renderHist();renderGoogle();renderFeito();renderAjustes();renderConc();renderSaude();renderBl();try{renderNovidades()}catch(e){}}
 
-const SITE_FILES=["queue","history","produtos","wp_setup","buscas_por_produto","rascunhos","seo","status","feito","preferencias","analises","bing","concorrencia","links","backlinks","backlinks_status","leads","relatorio_valor","conexao","ga4","acoes","indexacao_auto","pendencias","gsc_diario","velocidade","temas","nichos","novidades","posicoes","cobertura","adsense_pronto"];
+const SITE_FILES=["queue","history","produtos","wp_setup","buscas_por_produto","rascunhos","seo","status","feito","preferencias","analises","bing","concorrencia","links","backlinks","backlinks_status","leads","relatorio_valor","conexao","ga4","acoes","indexacao_auto","pendencias","gsc_diario","velocidade","temas","nichos","novidades","posicoes","cobertura","adsense_pronto","progresso"];
 const _carga={};
 function carregaSite(k){if(D.blogs[k]?.__ok)return Promise.resolve();return _carga[k]||(_carga[k]=Promise.all(SITE_FILES.map(f=>f==="preferencias"&&D.blogs[k]?.preferencias!==undefined?D.blogs[k].preferencias:readJSON(`data/${k}/${f}.json`))).then(res=>{const o={};SITE_FILES.forEach((f,j)=>o[f]=res[j]);o.__ok=1;D.blogs[k]=o}).finally(()=>{delete _carga[k]}))}
 async function carregaArea(a){await Promise.all(Object.keys(TODOS).filter(k=>areaDe(k)===a).map(carregaSite))}
@@ -1523,8 +1525,9 @@ function renderAdsites(){try{renderPronto()}catch(e){console.warn(e)}const ks=Ob
   return `<div class="card" style="margin:8px 0;border-left:4px solid var(--${cls||"line"})"><div class="row" style="justify-content:space-between"><b>${esc(u)}</b><span class="tag ${cls}">${!c?"aguardando":c.ok&&c.etapa==="conectado"?"conectado":c.ok?"falta o plugin":"não conectou"}</span></div>
    <p style="margin:6px 0">${esc(txt)}</p>${c?.secrets_wp?.length?`<p class="mut">Secrets de WordPress que existem hoje: ${esc(c.secrets_wp.join(", "))}</p>`:""}${c?`<p class="mut">Verificado em ${quando(c.quando)}</p>`:""}
    <p class="mut">${esc((D.extra[k]||{}).niche||"")} · ${num(D.blogs[k]?.status?.posts_publicados??0)} posts publicados · ${num((D.blogs[k]?.queue||[]).length)} na fila · ${D.blogs[k]?.preferencias?.posts_por_dia||1} por dia</p>
-   <div class="row">${!(c&&c.ok&&c.etapa==="conectado")?`<button class="b s" data-adre="${esc(k)}" data-key="${esc("adre:"+k+":"+(c?.quando||""))}">Conectar de novo</button>`:""}<button class="b g s" data-adir="google|${esc(k)}">Desempenho no Google</button><button class="b g s" data-adir="artigos|${esc(k)}">Artigos</button><a class="b g s" href="${esc(u)}" target="_blank" rel="noopener">Abrir o site</a></div></div>`}).join("");markSent()}
-$("adsStatus").addEventListener("click",e=>{const r=e.target.closest("[data-adre]");if(r)return run(()=>acao("aluguel-conectar","",r.dataset.adre,"Tentando conectar de novo. Em 1 a 2 minutos clique em Atualizar dados."))({currentTarget:r});
+   <div class="row">${!(c&&c.ok&&c.etapa==="conectado")?`<button class="b s" data-adre="${esc(k)}" data-key="${esc("adre:"+k+":"+(c?.quando||""))}">Conectar de novo</button>`:""}${c&&c.ok&&c.etapa==="conectado"?`<button class="b s" data-adlote="${esc(k)}" data-key="${esc("adlote:"+k)}">Escrever 30 artigos agora</button>`:""}<button class="b g s" data-adir="google|${esc(k)}">Desempenho no Google</button><button class="b g s" data-adir="artigos|${esc(k)}">Artigos</button><a class="b g s" href="${esc(u)}" target="_blank" rel="noopener">Abrir o site</a></div></div>`}).join("");markSent()}
+$("adsStatus").addEventListener("click",e=>{const lt=e.target.closest("[data-adlote]");if(lt)return run(()=>acao("ativo-lote",lt.dataset.adlote,"30","Lote na fila. Em Início, o quadro 'Em andamento' mostra quantos artigos já saíram (ex.: 2/30)."),()=>({key:"adlote:"+lt.dataset.adlote,label:"Escrever 30 artigos: "+(TODOS[lt.dataset.adlote]?.nome||lt.dataset.adlote)}))({currentTarget:lt});
+ const r=e.target.closest("[data-adre]");if(r)return run(()=>acao("aluguel-conectar","",r.dataset.adre,"Tentando conectar de novo. Em 1 a 2 minutos clique em Atualizar dados."))({currentTarget:r});
  const g=e.target.closest("[data-adir]");if(g){const[t,k]=g.dataset.adir.split("|");VER_TODOS=false;try{localStorage.setItem("bap_ver_todos","0")}catch(x){}store.set("bap_blog",k);for(const id of SEL_IDS){const el=$(id);if(el&&id!=="rBlog")el.value=k}show(t)}});
 $("adsUrl").addEventListener("input",adsSecretTxt);$("adsZip").addEventListener("click",()=>$("alZip").click());
 $("adsCon").addEventListener("click",run(async()=>{let u=$("adsUrl").value.trim();if(!/^https?:\/\//.test(u)){toast("Escreva o endereço completo, com https://");return false}u=u.replace(/\/$/,"");const user=$("adsUser").value.trim();if(!user){toast("Informe o usuário do WordPress.");return false}
@@ -1561,6 +1564,7 @@ function renderBlogs(){
   const L=ks.map(k=>{const B=D.blogs[k]||{},ok=!!B.__ok;let r=null;if(ok){try{r=rDados(k)}catch(e){}}return{k,B,ok,r,a:areaDe(k)}});
   const S=f=>L.reduce((a,x)=>a+((x.r&&+f(x.r))||0),0);
   const falta=L.filter(x=>!x.ok).length;
+  try{renderAndamento();pollAndamento()}catch(e){}
   $("vgNota").textContent=falta?`carregando dados de ${falta} site(s)…`:(ks.length>1?"dados de todos os sites":"dados de "+(TODOS[ks[0]]?.nome||""));
   const m=(D.custos||{})[month()]||{};
   $("vgKpis").innerHTML=kpi(num(S(r=>r.nPosts)),"posts no ar")+kpi(num(S(r=>r.rasc)),"rascunhos esperando",S(r=>r.rasc)?"warn":"")+kpi(num(S(r=>r.t.cliques)),"cliques no Google (28 dias)","ok")+kpi(num(S(r=>r.t.impressoes)),"impressões no Google")+kpi(num(S(r=>r.pg1)),"posts na 1ª página","ok")+kpi("US$ "+Number(m.usd||0).toFixed(2),"gasto da API no mês");
@@ -1575,6 +1579,18 @@ function renderBlogs(){
       <div class="vgch">${chips}</div>
       <div class="vgl"><a href="#" data-site="${k}" data-to="relatorio">Relatório</a><a href="#" data-site="${k}" data-to="artigos">Artigos</a><a href="#" data-site="${k}" data-to="fila">Pautas</a>${a==="ativo"?`<a href="#" data-site="${k}" data-to="adsites">Prontidão AdSense</a>`:""}</div></div>`}).join("");
 }
+function renderAndamento(){const el=$("andamento");if(!el)return;const agora=Date.now();const L=[];
+  for(const k of escopo()){const P=D.blogs[k]?.progresso||{};for(const[t,x]of Object.entries(P)){const idade=agora-new Date(x.atualizado).getTime();
+    if(x.estado==="rodando"&&idade>4*3600e3)continue;if(x.estado!=="rodando"&&idade>8*3600e3)continue;L.push({k,t,x,idade})}}
+  L.sort((a,b)=>(b.x.estado==="rodando")-(a.x.estado==="rodando")||a.idade-b.idade);
+  el.innerHTML=L.length?`<h3 style="margin:0 0 8px">Em andamento</h3>`+L.map(({k,x})=>{const pc=x.total?Math.min(100,x.feitos/x.total*100):0,est=x.estado==="rodando"?"":x.estado==="concluido"?" fim":" par";
+    return `<div class="and${est}"><div class="top"><div><b>${esc(x.titulo)}</b> <span class="mut">· ${esc(TODOS[k]?.nome||k)}</span></div><span class="nn">${x.feitos}/${x.total}</span></div>
+    <div class="vgp"><i style="width:${pc}%"></i></div>
+    <div class="vgm"><span>${x.estado==="rodando"?(x.atual?"agora: "+esc(x.atual):"começando…"):x.estado==="concluido"?"✓ concluído":"parou antes do fim"+(x.erros?` (${x.erros} erro${x.erros>1?"s":""})`:"")}</span><span>atualizado ${esc(quando(x.atualizado))}</span></div></div>`}).join(""):"";
+}
+let _pollAnd=null;
+function pollAndamento(){if(_pollAnd)return;_pollAnd=setInterval(async()=>{try{const ks=Object.keys(todosSites()).filter(k=>Object.values(D.blogs[k]?.progresso||{}).some(x=>x.estado==="rodando"&&Date.now()-new Date(x.atualizado).getTime()<4*3600e3));
+  if(!ks.length)return;await Promise.all(ks.map(async k=>{const p=await readJSON(`data/${k}/progresso.json`);if(p)D.blogs[k].progresso=p}));renderAndamento()}catch(e){}},45000)}
 function minLim(){const o=D.orc||{},m=month();return +((o.minutos_por_mes||{})[m]||o.minutos_mes||2500)}
 function renderCustos(){
   const m=D.custos[month()]||{usd:0,chamadas:0,por_tarefa:{}};const used=D.neuron[month()]||0;const left=Math.max(0,NEURON_LIMIT-used);
