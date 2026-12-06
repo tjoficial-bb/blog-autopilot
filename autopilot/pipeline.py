@@ -66,10 +66,16 @@ def _faq_html(faq: list[dict[str, str]], lang: str) -> str:
 
 def _article_schema(blog: Blog, article: dict[str, Any], cover_url: str | None) -> str:
     author = blog.get("author_name") or f"Redaktion {blog.url.split('//')[-1]}"
+    try:
+        from .areas import area as _area
+        ar = _area(blog)
+    except Exception:  # noqa: BLE001
+        ar = "info"
+    saude = ar == "info" and blog.key not in ("thedogbehaviorexpert",)
+    tema = article.get("tema") or article["h1"].split(":")[0][:80]
     schema = {
-        "@context": "https://schema.org", "@type": ["Article", "MedicalWebPage"],
-        "about": {"@type": "MedicalCondition", "name": article.get("tema") or article["h1"].split(":")[0][:80]},
-        "lastReviewed": date.today().isoformat(),
+        "@context": "https://schema.org", "@type": ["Article", "MedicalWebPage"] if saude else "Article",
+        "about": {"@type": "MedicalCondition" if saude else "Thing", "name": tema},
         "headline": article["h1"][:110], "description": article["meta_description"],
         "inLanguage": blog.language_code, "datePublished": date.today().isoformat(),
         "dateModified": date.today().isoformat(),
@@ -77,6 +83,8 @@ def _article_schema(blog: Blog, article: dict[str, Any], cover_url: str | None) 
         "publisher": {"@type": "Organization", "name": blog.url.split("//")[-1], "url": blog.url},
         "mainEntityOfPage": f"{blog.url}/{article['slug']}/",
     }
+    if saude:
+        schema["lastReviewed"] = date.today().isoformat()
     if cover_url:
         schema["image"] = cover_url
     return f'<script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>'
