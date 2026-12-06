@@ -89,7 +89,11 @@ def aplicar(blog: Blog, item: dict, product: Any, final_html: str) -> tuple[str,
         if fam == "fisico":
             from . import amazon
             dados = amazon.escolher_produtos(blog, item["keyword"])
+            if len(dados.get("produtos") or []) < 3:  # uma segunda tentativa antes de desistir
+                dados = amazon.escolher_produtos(blog, item["keyword"])
             if len(dados.get("produtos") or []) < 3:
+                print(f"  Layout: a pesquisa de produtos voltou com {len(dados.get('produtos') or [])} itens (minimo 3)", flush=True)
+                log(blog.data_dir, f"Layout Amazon: so {len(dados.get('produtos') or [])} produtos encontrados para '{item['keyword']}'")
                 return final_html, None
             link = lambda pr: amazon.link(blog, pr)  # noqa: E731
         elif fam == "digital":
