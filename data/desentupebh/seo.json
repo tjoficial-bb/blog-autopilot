@@ -1,10 +1,10 @@
 {
   "blog": "desentupebh",
-  "atualizado": "2026-12-05T14:21:35",
+  "atualizado": "2026-12-06T03:52:42",
   "fonte": "search_console",
   "avisos": [
     "DataForSEO: DataForSEO dataforseo_labs/google/ranked_keywords/live: HTTP 402 {\"version\":\"0.1.20261117\",\"status_code\":40200,\"status_message\":\"Payment Required.\",\"time\":\"0 sec.\",\"cost\":0,\"tasks_count\":1,\"tasks_erro",
-    "Palavra principal: DataForSEO keywords_data/google_ads/search_volume/live: HTTP 402 {\n    \"version\": \"0.1.20261117\",\n    \"status_code\": 40200,\n    \"status_message\": \"Pay"
+    "Palavra principal: DataForSEO keywords_data/google_ads/search_volume/live: HTTP 402 {\n    \"version\": \"0.1.20261117\",\n    \"status_code\": 20000,\n    \"status_message\": \"Ok."
   ],
   "indexacao": {
     "robots_bloqueia": false,
@@ -12,8 +12,8 @@
     "sitemaps": [
       {
         "url": "https://desentupebh.com.br/wp-sitemap.xml",
-        "enviado": "2026-12-05T13:58:31.380Z",
-        "lido": "2026-12-05T13:58:32.963Z",
+        "enviado": "2026-12-05T19:05:37.894Z",
+        "lido": "2026-12-05T19:05:39.174Z",
         "erros": 0,
         "avisos": 0
       }
@@ -34,7 +34,7 @@
       {
         "url": "https://desentupebh.com.br/desentupidora-de-caixa-de-gordura/",
         "veredito": "NEUTRAL",
-        "estado": "Discovered - currently not indexed",
+        "estado": "URL is unknown to Google",
         "ultimo_rastreio": null
       },
       {
@@ -64,7 +64,7 @@
       {
         "url": "https://desentupebh.com.br/desentupidora-de-pia/",
         "veredito": "NEUTRAL",
-        "estado": "URL is unknown to Google",
+        "estado": "Discovered - currently not indexed",
         "ultimo_rastreio": null
       },
       {
@@ -72,6 +72,24 @@
         "veredito": "NEUTRAL",
         "estado": "Crawled - currently not indexed",
         "ultimo_rastreio": "2026-12-04T21:21:55Z"
+      },
+      {
+        "url": "https://desentupebh.com.br/fossa-negra-belo-horizonte/",
+        "veredito": "NEUTRAL",
+        "estado": "URL is unknown to Google",
+        "ultimo_rastreio": null
+      },
+      {
+        "url": "https://desentupebh.com.br/fossa-ecologica-belo-horizonte/",
+        "veredito": "NEUTRAL",
+        "estado": "URL is unknown to Google",
+        "ultimo_rastreio": null
+      },
+      {
+        "url": "https://desentupebh.com.br/fossa-para-esgoto/",
+        "veredito": "NEUTRAL",
+        "estado": "URL is unknown to Google",
+        "ultimo_rastreio": null
       },
       {
         "url": "https://desentupebh.com.br/desentupidora-em-belo-horizonte/",
@@ -87,8 +105,29 @@
       }
     ]
   },
-  "posts_publicados": 11,
+  "posts_publicados": 14,
   "posts": [
+    {
+      "id": 131,
+      "url": "https://desentupebh.com.br/fossa-negra-belo-horizonte/",
+      "titulo": "Fossa negra em Belo Horizonte: riscos, como substituir e quando chamar um profissional",
+      "data": "2026-12-05",
+      "palavras": 5089
+    },
+    {
+      "id": 126,
+      "url": "https://desentupebh.com.br/fossa-ecologica-belo-horizonte/",
+      "titulo": "Fossa ecológica em Belo Horizonte: como funciona e quando chamar um profissional",
+      "data": "2026-12-05",
+      "palavras": 4644
+    },
+    {
+      "id": 121,
+      "url": "https://desentupebh.com.br/fossa-para-esgoto/",
+      "titulo": "Fossa para esgoto em Belo Horizonte: como funciona, tipos, instalação e limpeza",
+      "data": "2026-12-05",
+      "palavras": 5140
+    },
     {
       "id": 102,
       "url": "https://desentupebh.com.br/desentupidora-em-belo-horizonte/",
@@ -164,14 +203,14 @@
       "url": "https://desentupebh.com.br/desentupidora-de-vaso/",
       "titulo": "Desentupidora de vaso: como desentupir e quando chamar um profissional",
       "data": "2026-12-04",
-      "palavras": 5859
+      "palavras": 5797
     }
   ],
   "plugins": [
     {
       "nome": "Blog Autopilot Helper",
       "ativo": true,
-      "versao": "1.31"
+      "versao": "1.35"
     },
     {
       "nome": "Site Kit por Google",
@@ -182,9 +221,9 @@
   "helper_instalado": true,
   "totais": {
     "cliques": 0,
-    "impressoes": 0,
+    "impressoes": 2,
     "ctr": 0.0,
-    "posicao": 0.0,
+    "posicao": 9.0,
     "periodo": "ultimos 28 dias",
     "anterior": {
       "cliques": 0,
@@ -196,15 +235,68 @@
       "data": "2026-12-03",
       "cliques": 0,
       "impressoes": 0
+    },
+    {
+      "data": "2026-12-04",
+      "cliques": 0,
+      "impressoes": 2
     }
   ],
-  "paginas": [],
-  "palavras": [],
+  "paginas": [
+    {
+      "page": "https://desentupebh.com.br/desentupidora-de-esgoto/",
+      "cliques": 0,
+      "impressoes": 2,
+      "ctr": 0,
+      "posicao": 9
+    }
+  ],
+  "palavras": [
+    {
+      "keyword": "desentupidora de esgoto",
+      "url": "https://desentupebh.com.br/desentupidora-de-esgoto/",
+      "posicao": 9,
+      "cliques": 0,
+      "impressoes": 2,
+      "ctr": 0,
+      "volume": null
+    }
+  ],
   "bing": {
     "cliques": 0,
     "impressoes": 0
   },
   "oportunidades": [
+    {
+      "tipo": "quase_topo",
+      "keyword": "desentupidora de esgoto",
+      "url": "https://desentupebh.com.br/desentupidora-de-esgoto/",
+      "posicao": 9,
+      "impressoes": 2,
+      "volume": null,
+      "acao": "Esta em 9o. Melhorar o post com os termos e perguntas que os concorrentes do topo cobrem, resposta direta no inicio e FAQ. Subir para o top 3 pode multiplicar os cliques."
+    },
+    {
+      "tipo": "sem_trafego",
+      "keyword": null,
+      "url": "https://desentupebh.com.br/fossa-negra-belo-horizonte/",
+      "posicao": null,
+      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
+    },
+    {
+      "tipo": "sem_trafego",
+      "keyword": null,
+      "url": "https://desentupebh.com.br/fossa-ecologica-belo-horizonte/",
+      "posicao": null,
+      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
+    },
+    {
+      "tipo": "sem_trafego",
+      "keyword": null,
+      "url": "https://desentupebh.com.br/fossa-para-esgoto/",
+      "posicao": null,
+      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
+    },
     {
       "tipo": "sem_trafego",
       "keyword": null,
@@ -258,13 +350,6 @@
       "tipo": "sem_trafego",
       "keyword": null,
       "url": "https://desentupebh.com.br/limpa-fossa/",
-      "posicao": null,
-      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
-    },
-    {
-      "tipo": "sem_trafego",
-      "keyword": null,
-      "url": "https://desentupebh.com.br/desentupidora-de-esgoto/",
       "posicao": null,
       "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
     },
