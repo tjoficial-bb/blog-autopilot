@@ -404,3 +404,14 @@ RuntimeError: 'cuál es la mejor vitamina para la vista' tem a mesma intencao de
     raise RuntimeError(f"'{item['keyword']}' tem a mesma intencao de busca do post {canibal}: "
 RuntimeError: 'gotas para ojos rojos y cansados' tem a mesma intencao de busca do post https://brasmed.com.mx/gotas-para-ojos-cansados-como-elegir/: melhore aquele em vez de criar outro (evita canibalizacao no Google)
 
+[2026-12-06T11:41:47] == Artigo: 'alimentos buenos para la vista'
+[2026-12-06T11:41:47] Produto: nenhum
+[2026-12-06T11:41:50] NeuronWriter indisponivel (429 Client Error: Too Many Requests for url: https://app.neuronwriter.com/neuron-api/0.5/writer/new-query); usando briefing proprio
+[2026-12-06T11:42:17] Briefing proprio pronto: 60 termos, meta ~2600 palavras
+[2026-12-06T11:43:14] Rascunho escrito: 2149 palavras
+[2026-12-06T11:43:14] Rodada 0: nota=75.3 | palavras=2149 | promessas proibidas=0
+[2026-12-06T11:43:14] Termos do NeuronWriter faltando: 21 -> espinacas, yema de huevo, dieta equilibrada, revisión oftalmológica, pantallas digitales, protección solar, envejecimiento ocular, consulta médica, receta sugerida, porción diaria, cocina mexicana, Alimentos ricos en luteína y zeaxantina, Vitamina A y zanahorias: mitos y realidades, Omega-3 y salud visual, Antioxidantes que protegen contra la degeneración macular
+[2026-12-06T11:43:23] Revisado: Se añadieron nuevas secciones con ejemplos prácticos (porción diaria de huevo, receta sugerida de crema de zanahoria, tacos de sardina con cocina mexicana, ensalada con espinaca y aguacate), cobertura
+[2026-12-06T11:43:23] Rodada 1: nota=90.6 | palavras=2563 | promessas proibidas=0
+[2026-12-06T11:43:33] Imagens: capa + 3 imagens no corpo
+[2026-12-06T11:43:39] WordPress: post 205 salvo como 'publish'
