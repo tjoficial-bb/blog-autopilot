@@ -115,6 +115,11 @@ def aplicar(blog: Blog, item: dict, product: Any, final_html: str) -> tuple[str,
                                  if _prefs(blog).get("foto_banco_produto") else [""] * len(dados["produtos"]))
                 except Exception:  # noqa: BLE001
                     consultas = [""] * len(dados["produtos"])
+                try:
+                    for pr_, t_ in zip(dados["produtos"], imagens_produto.tipos_de(blog, [x["nome"] for x in dados["produtos"]])):
+                        pr_["tipo"] = t_
+                except Exception:  # noqa: BLE001
+                    pass
                 for n_, pr in enumerate(dados["produtos"], 1):
                     pos = next((k + 1 for k, x in enumerate(ps_) if x is pr), n_)
                     foto_b = None

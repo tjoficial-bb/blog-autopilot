@@ -86,9 +86,13 @@ def cartao(p: dict, pos: int, lang: str, chave: str, foto: bytes | None = None) 
         d.rounded_rectangle([x0, 100, x0 + wsel, 148], radius=24, fill=base)
         d.text((x0 + wsel / 2, 124), sel, font=fs, fill="white", anchor="mm")
     nome = str(p.get("nome") or "")
-    fn = _f("Poppins-Bold.ttf", 44 if foto else 54)
+    tipo = None if foto else p.get("tipo")
+    fn = _f("Poppins-Bold.ttf", 44 if (foto or tipo) else 54)
     y = 170
-    larg_txt = 470 if foto else 840
+    larg_txt = 470 if (foto or tipo) else 840
+    if tipo:
+        ic = icone(tipo, base, acento, 330)
+        img.paste(ic, (780, 100), ic)
     if foto:
         from PIL import Image as _I, ImageDraw as _D
         try:
@@ -103,10 +107,10 @@ def cartao(p: dict, pos: int, lang: str, chave: str, foto: bytes | None = None) 
             img.paste(im, (780, 90), m)
         except Exception:  # noqa: BLE001
             larg_txt = 840
-    for ln in _quebra(d, nome, fn, larg_txt, 3 if foto else 2):
+    for ln in _quebra(d, nome, fn, larg_txt, 3 if (foto or tipo) else 2):
         d.text((x0, y), ln, font=fn, fill=(17, 24, 39, 255))
-        y += 56 if foto else 66
-    if p.get("marca") and not foto:
+        y += 56 if (foto or tipo) else 66
+    if p.get("marca") and not (foto or tipo):
         d.text((x0, y + 4), str(p["marca"]), font=_f("Poppins-Medium.ttf", 30), fill=(75, 85, 99, 255))
     # nota
     d.rounded_rectangle([90, 250, 210, 330], radius=18, fill=base)
@@ -114,9 +118,9 @@ def cartao(p: dict, pos: int, lang: str, chave: str, foto: bytes | None = None) 
     # dados
     yy = max(350, y + 14)
     fd = _f("Poppins-Medium.ttf", 30)
-    for item in (p.get("dados") or [])[: (2 if foto else 3)]:
+    for item in (p.get("dados") or [])[: (2 if (foto or tipo) else 3)]:
         txt = f"{item['k']}: {item['v']}"
-        for ln in _quebra(d, txt, fd, 520 if foto else 820, 1):
+        for ln in _quebra(d, txt, fd, 520 if (foto or tipo) else 820, 1):
             d.text((x0, yy), "• " + ln, font=fd, fill=(31, 41, 55, 255))
         yy += 46
     # botao
@@ -169,3 +173,82 @@ def consultas_foto(blog, nomes: list[str]) -> list[str]:
         return (q + [""] * len(nomes))[: len(nomes)]
     except Exception:  # noqa: BLE001
         return [""] * len(nomes)
+
+
+# ---------------- ilustracoes originais por tipo de produto (desenhadas aqui; nada de foto de terceiros) ----------------
+TIPOS = ["pressao", "rolo", "capsulas", "travesseiro", "massageador", "balanca", "aquecedor", "bolsa_agua", "mascara", "manta", "anel", "bastoes",
+         "plataforma", "prancha", "meia", "termometro", "inalador", "escova", "tapete", "mouse", "garrafa", "generico"]
+
+
+def icone(tipo: str, cor: tuple, acento: tuple, tam: int = 330) -> Image.Image:
+    """Ilustracao vetorial simples do TIPO de produto, em RGBA (desenhada com supersampling)."""
+    S = 4
+    n = tam * S
+    im = Image.new("RGBA", (n, n), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    u = n / 100.0
+    b, a, br, cl = cor + (255,), acento + (255,), (255, 255, 255, 255), (cor[0] // 2 + 120, cor[1] // 2 + 120, cor[2] // 2 + 120, 255)
+    R = lambda x0, y0, x1, y1, r, f: d.rounded_rectangle([x0 * u, y0 * u, x1 * u, y1 * u], radius=r * u, fill=f)  # noqa: E731
+    E = lambda x0, y0, x1, y1, f: d.ellipse([x0 * u, y0 * u, x1 * u, y1 * u], fill=f)  # noqa: E731
+    L = lambda pts, w, f: d.line([(x * u, y * u) for x, y in pts], fill=f, width=int(w * u))  # noqa: E731
+    E(8, 8, 92, 92, (255, 255, 255, 60))
+    if tipo == "pressao":
+        R(22, 42, 78, 78, 8, b); R(28, 48, 72, 64, 3, br); E(60, 68, 72, 76, a)
+        L([(35, 42), (35, 25), (50, 18), (65, 25), (65, 42)], 4, cl); E(44, 52, 52, 60, a)
+    elif tipo == "rolo":
+        R(14, 36, 86, 64, 14, b); [d.line([(x * u, 36 * u), (x * u, 64 * u)], fill=cl, width=int(2 * u)) for x in range(24, 84, 10)]; E(10, 34, 24, 66, a)
+    elif tipo == "capsulas":
+        R(30, 28, 70, 82, 8, b); R(34, 16, 66, 30, 4, a); R(36, 44, 64, 68, 3, br)
+        d.line([(42 * u, 56 * u), (58 * u, 56 * u)], fill=a, width=int(3 * u)); E(20, 70, 34, 84, a); E(72, 66, 86, 80, cl)
+    elif tipo == "travesseiro":
+        R(14, 32, 86, 70, 18, b); L([(24, 44), (76, 44)], 2, cl); L([(24, 52), (76, 52)], 2, cl); L([(24, 60), (76, 60)], 2, cl)
+    elif tipo == "massageador":
+        R(18, 30, 58, 58, 10, b); R(56, 38, 78, 50, 4, cl); E(76, 36, 90, 52, a); R(28, 58, 46, 84, 6, a)
+    elif tipo == "balanca":
+        R(18, 34, 82, 74, 10, b); R(34, 42, 66, 56, 4, br); E(46, 60, 54, 68, a)
+    elif tipo == "aquecedor":
+        R(14, 28, 86, 72, 8, b); [L([(24, y), (76, y)], 2.4, a) for y in (40, 50, 60)]
+    elif tipo == "bolsa_agua":
+        E(24, 28, 76, 80, b); R(40, 14, 60, 34, 4, a); L([(34, 52), (66, 52)], 2, cl); L([(34, 62), (66, 62)], 2, cl)
+    elif tipo == "mascara":
+        R(12, 36, 88, 66, 18, b); E(26, 44, 42, 58, br); E(58, 44, 74, 58, br); L([(10, 50), (2, 50)], 3, cl); L([(90, 50), (98, 50)], 3, cl)
+    elif tipo == "manta":
+        R(14, 26, 86, 76, 6, b); [d.line([(x * u, 26 * u), (x * u, 76 * u)], fill=cl, width=int(1.5 * u)) for x in range(26, 86, 12)]; R(14, 66, 86, 76, 4, a)
+    elif tipo == "anel":
+        E(16, 16, 84, 84, b); E(30, 30, 70, 70, (255, 255, 255, 255)); R(8, 42, 24, 58, 4, a); R(76, 42, 92, 58, 4, a)
+    elif tipo == "bastoes":
+        L([(30, 90), (46, 14)], 4, b); L([(66, 90), (52, 14)], 4, b); R(40, 10, 52, 30, 4, a); R(48, 10, 60, 30, 4, a)
+    elif tipo == "plataforma":
+        R(12, 58, 88, 74, 6, b); R(22, 44, 78, 58, 4, cl); L([(40, 44), (40, 18)], 3, a); L([(60, 44), (60, 18)], 3, a); R(30, 12, 70, 20, 3, a)
+    elif tipo == "prancha":
+        R(12, 52, 88, 66, 7, b); E(38, 62, 62, 82, a)
+    elif tipo == "meia":
+        R(34, 14, 62, 62, 8, b); R(34, 56, 80, 82, 12, b); [L([(36, y), (60, y)], 1.6, cl) for y in (26, 36, 46)]; R(34, 14, 62, 24, 4, a)
+    elif tipo == "termometro":
+        R(42, 14, 58, 66, 8, br); d.rounded_rectangle([42 * u, 14 * u, 58 * u, 66 * u], radius=8 * u, outline=b, width=int(3 * u)); E(36, 60, 64, 88, a); R(47, 30, 53, 66, 2, a)
+    elif tipo == "inalador":
+        R(20, 50, 56, 84, 8, b); R(52, 38, 84, 54, 8, cl); E(72, 24, 88, 40, a); L([(30, 60), (46, 60)], 2.5, br)
+    elif tipo == "escova":
+        R(40, 38, 60, 92, 8, b); R(34, 12, 66, 42, 8, a); [L([(40 + i * 5, 16), (40 + i * 5, 34)], 1.6, br) for i in range(6)]
+    elif tipo == "tapete":
+        R(14, 40, 86, 60, 4, b); E(2, 38, 26, 62, a); E(6, 42, 22, 58, cl)
+    elif tipo == "mouse":
+        R(30, 18, 70, 82, 22, b); L([(50, 18), (50, 42)], 2, br); R(46, 46, 54, 56, 3, a)
+    elif tipo == "garrafa":
+        R(34, 28, 66, 88, 10, b); R(40, 14, 60, 30, 4, a); R(38, 48, 62, 70, 3, br)
+    else:
+        R(22, 22, 78, 78, 14, b); E(40, 40, 60, 60, a)
+    return im.resize((tam, tam), Image.LANCZOS)
+
+
+def tipos_de(blog, nomes: list[str]) -> list[str]:
+    """Pergunta ao modelo qual ilustracao serve para cada produto (uma das TIPOS)."""
+    from . import llm
+    esq = {"type": "object", "properties": {"t": {"type": "array", "items": {"type": "string", "enum": TIPOS}}}, "required": ["t"]}
+    try:
+        d = llm.structured("Escolha, para cada produto (mesma ordem), o tipo de ilustracao que melhor o representa:\n" + "\n".join(nomes), esq,
+                           model=blog.model, max_tokens=500, tag="tipo-ilustracao")
+        t = [x for x in d.get("t", [])]
+        return (t + ["generico"] * len(nomes))[: len(nomes)]
+    except Exception:  # noqa: BLE001
+        return ["generico"] * len(nomes)
