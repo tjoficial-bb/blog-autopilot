@@ -545,7 +545,7 @@ async function pedido(nome,itens,msg){
   await gh(`/contents/pedidos/${stamp()}-${nome}.yaml`,{method:"PUT",body:JSON.stringify({message:"Pedido pelo painel: "+nome,content:b64(y),branch:"main"})});
   toast(msg||"Pedido enviado. O sistema começa em 1 a 2 minutos; acompanhe em Atividade.");setTimeout(loadRuns,8000);
 }
-const RAPIDAS=["tema","plugin","status","bing","config-site","pedido-rapido","seo","links","concorrencia","trocar-link","backlinks"];
+const RAPIDAS=["tema","marca","plugin","status","bing","config-site","pedido-rapido","seo","links","concorrencia","trocar-link","backlinks"];
 async function acao(acao,blog="",keyword="",msg){
   if(!RAPIDAS.includes(acao))return pedido((blog||"todos")+"-"+acao,[{blog,acao,...(keyword?{keyword}:{})}],msg||"Pedido na fila. Acompanhe em Início → Seus pedidos.");
   await gh("/actions/workflows/diario.yml/dispatches",{method:"POST",body:JSON.stringify({ref:"main",inputs:{acao,blog,keyword}})});

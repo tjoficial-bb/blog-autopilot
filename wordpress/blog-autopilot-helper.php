@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Blog Autopilot Helper
  * Description: Blog Autopilot: campos SEO (Rank Math/Yoast/All in One SEO) pela API, barra de CTA no celular, robots.txt liberado para IAs, /llms.txt e aviso IndexNow (Bing/ChatGPT) ao publicar.
- * Version: 1.33
+ * Version: 1.34
  *
  * Instalacao: envie este arquivo para wp-content/mu-plugins/ (crie a pasta se nao existir).
  * Ou compacte em .zip e instale em Plugins > Adicionar novo > Enviar plugin.
@@ -19,7 +19,7 @@ if (defined('BAP_CARREGADO') || function_exists('bap_indexnow_key')) {
     return;
 }
 define('BAP_CARREGADO', __FILE__);
-defined('BAP_VERSION') || define('BAP_VERSION', '1.33');
+defined('BAP_VERSION') || define('BAP_VERSION', '1.34');
 // Seguranca: se este arquivo causar um erro fatal, volta sozinho para a copia anterior (.bak) no proximo acesso
 register_shutdown_function(function () {
     $e = error_get_last();
@@ -212,14 +212,18 @@ add_action('wp_head', function () {
     <style>
       .bap-summary{background:#f5f5f4;border-radius:12px;padding:6px 20px;margin:20px 0}
       .bap-cta a:hover{filter:brightness(1.08);transform:translateY(-1px)}
+      .bap-cta a[rel*="sponsored"]{background:linear-gradient(180deg,#ff7a1a,#e8590c)!important;font-size:1.12em!important;padding:16px 34px!important;border-radius:12px!important;box-shadow:0 6px 0 #b4440a,0 12px 26px rgba(232,89,12,.38)!important;animation:bapBtn 2.2s ease-in-out infinite}
+      .bap-cta.bap-top{box-shadow:0 8px 28px rgba(232,89,12,.18)}
+      @keyframes bapBtn{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
+      @media(prefers-reduced-motion:reduce){.bap-cta a[rel*="sponsored"]{animation:none}}
       .bap-sticky{display:none!important}
       .bap-fx,.bap-fx *{box-sizing:border-box!important;margin:0!important;float:none!important;text-transform:none!important;letter-spacing:normal!important}
       .bap-fx{position:fixed!important;z-index:99999!important;font:600 15px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif!important;
         opacity:0;transform:translateY(24px);transition:opacity .35s,transform .35s;pointer-events:none;-webkit-font-smoothing:antialiased}
       .bap-fx.on{opacity:1;transform:none;pointer-events:auto}
-      .bap-fx a.bap-go{display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 0 auto!important;min-height:44px!important;
-        background:#e8590c!important;color:#fff!important;text-decoration:none!important;border:0!important;border-radius:999px!important;padding:0 18px!important;
-        font-weight:700!important;font-size:15px!important;line-height:1!important;font-family:inherit!important;white-space:nowrap!important;box-shadow:0 4px 0 #b4440a!important;width:auto!important}
+      .bap-fx a.bap-go{display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 0 auto!important;min-height:48px!important;
+        background:linear-gradient(180deg,#ff7a1a,#e8590c)!important;color:#fff!important;text-decoration:none!important;border:0!important;border-radius:999px!important;padding:0 24px!important;
+        font-weight:800!important;font-size:16px!important;line-height:1!important;font-family:inherit!important;white-space:nowrap!important;box-shadow:0 4px 0 #b4440a!important;width:auto!important}
       .bap-fx a.bap-go:hover{filter:brightness(1.07)}
       .bap-fx button.bap-x{all:unset;box-sizing:border-box!important;flex:0 0 36px!important;width:36px!important;height:36px!important;display:flex!important;
         align-items:center!important;justify-content:center!important;border-radius:50%!important;font:400 22px/1 system-ui,sans-serif!important;
@@ -236,8 +240,8 @@ add_action('wp_head', function () {
       .bap-pill .bap-in{display:flex!important;gap:10px!important;align-items:center!important}
       .bap-pill img{border-radius:50%!important;width:40px!important;height:40px!important}
       .bap-pill .bap-t{-webkit-line-clamp:1!important}
-      @keyframes bapPulse{0%,100%{box-shadow:0 4px 0 #b4440a,0 0 0 0 rgba(232,89,12,.45)}50%{box-shadow:0 4px 0 #b4440a,0 0 0 10px rgba(232,89,12,0)}}
-      .bap-fx.on a.bap-go{animation:bapPulse 2.6s ease-in-out 3}
+      @keyframes bapPulse{0%,100%{box-shadow:0 4px 0 #b4440a,0 0 0 0 rgba(232,89,12,.45)}50%{box-shadow:0 4px 0 #b4440a,0 0 0 14px rgba(232,89,12,0)}}
+      .bap-fx.on a.bap-go{animation:bapPulse 1.8s ease-in-out 10}.bap-fx a.bap-go::after{content:' \2192';margin-left:6px}
       @media(prefers-reduced-motion:reduce){.bap-fx{transition:none}.bap-fx.on a.bap-go{animation:none}}
       @media(max-width:700px){
         .bap-fx{font-size:14px!important}
@@ -278,7 +282,7 @@ add_action('wp_footer', function () {
       document.body.appendChild(el); if(modo==='barra')document.body.classList.add('bap-has-bar');
       var vis=new Set(), rolou=false;
       function upd(){el.classList.toggle('on',rolou&&vis.size===0)}
-      addEventListener('scroll',function(){var p=scrollY/(document.body.scrollHeight-innerHeight||1);rolou=p>.2;upd()},{passive:true});
+      setTimeout(function(){rolou=true;upd()},5000);
       if('IntersectionObserver'in window){var io=new IntersectionObserver(function(es){es.forEach(function(x){x.isIntersecting?vis.add(x.target):vis.delete(x.target)});upd()});
         document.querySelectorAll('.bap-cta').forEach(function(c){io.observe(c)})}
     })();
@@ -978,3 +982,40 @@ function bap_tema_aplicar($req) {
     if (function_exists('bap_limpar_cache')) bap_limpar_cache();
     return array('ok' => true, 'tema' => get_stylesheet(), 'passos' => $passos);
 }
+
+
+// 10) Logo: coloca a logomarca no topo, tira o nome do site (so a logo) e define o icone do site. So administradores.
+add_action('wp_head', function () {
+    if (!get_option('bap_logo_ativa')) return;
+    $h = (int) get_option('bap_logo_altura', 46);
+    echo '<style id="bap-logo">.site-title,.main-title,.site-description,.wp-block-site-title,.wp-block-site-tagline{display:none!important}'
+        . '.site-logo img,.header-image,.custom-logo,.wp-block-site-logo img{max-height:' . $h . 'px!important;width:auto!important;height:auto}'
+        . '.wp-block-site-logo{line-height:0}.site-branding .site-logo,.site-logo a{display:inline-flex;align-items:center}</style>' . "\n";
+}, 98);
+add_action('rest_api_init', function () {
+    register_rest_route('autopilot/v1', '/logo', array(
+        'methods' => 'POST',
+        'permission_callback' => function () { return current_user_can('manage_options'); },
+        'callback' => function ($req) {
+            $id = (int) $req->get_param('logo_id');
+            $ic = (int) $req->get_param('icone_id');
+            $passos = array();
+            if ($id) {
+                set_theme_mod('custom_logo', $id);
+                update_option('site_logo', $id);
+                update_option('bap_logo_ativa', 1, false);
+                update_option('bap_logo_altura', max(24, min(120, (int) ($req->get_param('altura') ?: 46))), false);
+                if (get_stylesheet() === 'generatepress') {
+                    $gp = get_option('generate_settings', array());
+                    if (!is_array($gp)) $gp = array();
+                    $gp['hide_title'] = true; $gp['hide_tagline'] = true;
+                    update_option('generate_settings', $gp);
+                }
+                $passos[] = 'logo definida (anexo ' . $id . ')';
+            }
+            if ($ic) { update_option('site_icon', $ic); $passos[] = 'icone do site definido'; }
+            if (function_exists('bap_limpar_cache')) bap_limpar_cache();
+            return array('ok' => true, 'tema' => get_stylesheet(), 'passos' => $passos);
+        },
+    ));
+});

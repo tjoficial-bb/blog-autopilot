@@ -64,8 +64,8 @@ def _button(url: str, label: str, big: bool = False) -> str:
     pad = "18px 34px" if big else "14px 28px"
     size = "20px" if big else "17px"
     return (
-        f'<a href="{_e(url)}" target="_blank" rel="nofollow sponsored noopener" '
-        f'style="display:inline-block;background:{ACCENT};color:#fff;font-weight:700;'
+        f'<a class="bap-btn" href="{_e(url)}" target="_blank" rel="nofollow sponsored noopener" '
+        f'style="display:inline-block;background:{ACCENT};color:#fff;font-weight:800;'
         f'font-size:{size};padding:{pad};border-radius:10px;text-decoration:none;'
         f'box-shadow:0 6px 0 {ACCENT_DARK};line-height:1.2;">{_e(label)} &rarr;</a>'
     )
