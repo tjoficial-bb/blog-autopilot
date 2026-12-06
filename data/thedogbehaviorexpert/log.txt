@@ -28,3 +28,26 @@
 [2026-12-06T02:30:31] == Artigo: 'aggressive dog training'
 [2026-12-06T02:30:31] Produto: Brain Training for Dogs
 [2026-12-06T02:30:32] Briefing proprio pronto: 49 termos, meta ~0 palavras
+[2026-12-06T02:35:42] == Artigo: 'aggressive dog training'
+[2026-12-06T02:35:42] Produto: Brain Training for Dogs
+[2026-12-06T02:36:16] Briefing proprio pronto: 53 termos, meta ~2100 palavras
+[2026-12-06T02:40:23] Rascunho escrito: 2856 palavras
+[2026-12-06T02:40:23] Rodada 0: nota=79.1 | palavras=2856 | promessas proibidas=2
+[2026-12-06T02:40:23] Termos do NeuronWriter faltando: 20 -> bite inhibition, What Aggressive Dog Training Really Means, Types of Dog Aggression: Fear, Dominance, Leash Reactivity and Territorial, Rule Out Pain and Medical Causes First, Positive Reinforcement Training Basics, Counter-Conditioning and Desensitization Step by Step, Management Tools: Leashes, Muzzles and Barriers, Training Exercises You Can Do at Home, Common Mistakes That Make Aggression Worse, When to Hire a Certified Trainer or Behaviorist, Choosing a Trainer: Credentials and Red Flags, Safety Tips for Owners, Children and Visitors, Frequently Asked Questions, Dominance aggression, Systematic desensitization
+[2026-12-06T02:41:11] Revisao cortada (max_tokens) na rodada 0; seguindo com o texto atual
+[2026-12-06T02:41:18] Imagens: capa + 3 imagens no corpo
+[2026-12-06T02:41:18] Publicacao direta BLOQUEADA pela trava de qualidade (frases de promessa proibidas): fica como rascunho
+[2026-12-06T02:41:20] ERRO no lote (aggressive dog training): HTTPError: 500 Server Error: Internal Server Error for url: https://thedogbehaviorexpert.com/wp-json/wp/v2/posts
+[2026-12-06T02:41:20] Traceback (most recent call last):
+  File "/home/runner/work/blog-autopilot/blog-autopilot/run.py", line 346, in main
+    rep = _ro(b)
+          ^^^^^^
+  File "/home/runner/work/blog-autopilot/blog-autopilot/autopilot/pipeline.py", line 481, in run_one
+    post = wp.create_post(
+           ^^^^^^^^^^^^^^^
+  File "/home/runner/work/blog-autopilot/blog-autopilot/autopilot/wordpress.py", line 152, in create_post
+    r.raise_for_status()
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 500 Server Error: Internal Server Error for url: https://thedogbehaviorexpert.com/wp-json/wp/v2/posts
+
