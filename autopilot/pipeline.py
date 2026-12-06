@@ -105,9 +105,11 @@ def assemble(blog: Blog, article: dict[str, Any], product, tracking_id: str,
     byline = (f'<p class="bap-byline" style="font-size:14px;color:#78716c;">'
               f'{tr("updated", lang)} {date.today().strftime("%d.%m.%Y")}'
               f' · ⏱ {design.reading_minutes(body_words(article["html"]))} {design.LBL["read"].get(lang, "min")}</p>')
+    from . import ativo as _ativo
+    _aviso = (blog.get("affiliate_disclosure") or "").strip() or (_ativo.disclosure(lang) if product else "")
     disclosure = (f'<p class="bap-disclosure" style="font-size:13px;color:#78716c;border-bottom:1px solid #e7e5e4;'
-                  f'padding-bottom:10px;">{h.escape(blog.affiliate_disclosure.strip())}</p>'
-                  if product and blog.get("affiliate_disclosure") else "")
+                  f'padding-bottom:10px;">{h.escape(_aviso)}</p>'
+                  if product and _aviso else "")
     disclaimer = (f'<p class="bap-disclaimer" style="font-size:13px;color:#78716c;border-top:1px solid #e7e5e4;'
                   f'padding-top:12px;margin-top:30px;"><strong>{tr("note", lang)}:</strong> '
                   f'{h.escape(blog.medical_disclaimer.strip())}</p>'

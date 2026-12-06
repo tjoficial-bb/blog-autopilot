@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import os
 import argparse
+import subprocess
 import sys
 import traceback
 
@@ -150,7 +151,7 @@ def cmd_pedidos(blogs, arquivo: str | None = None) -> None:
                         cmd += ["--ids", str(item.get("keyword") or "")]
                     elif item["acao"] == "nicho":
                         cmd += ["--tema", str(item.get("keyword") or "")]
-                    elif item["acao"] in ("trocar-link", "links", "concorrencia", "temas-decidir", "adsense-nichos", "dominios-expirados", "concorrentes-aluguel", "aluguel-cobertura", "adsense-pronto") and item.get("keyword"):
+                    elif item["acao"] in ("trocar-link", "links", "concorrencia", "temas-decidir", "adsense-nichos", "dominios-expirados", "concorrentes-aluguel", "aluguel-cobertura", "adsense-pronto", "ativo-lote") and item.get("keyword"):
                         cmd += ["--kw", str(item["keyword"])]
                     rc = _sp.run(cmd).returncode
                     resultados.append({**item, "ok": rc == 0})
@@ -251,7 +252,7 @@ def read_json_safe(p):
 
 def main() -> None:
     ap = argparse.ArgumentParser(description="Blog Autopilot")
-    ap.add_argument("acao", choices=["check", "analisar", "pautas", "escrever", "diario", "pedidos", "atualizar", "nicho", "ofertas", "catalogo", "produto-pautas", "arrumar-wp", "rascunhos", "aprovar", "seo", "indexar", "capas", "config-site", "bing", "duplicados", "confianca", "links-internos", "minutos-registrar", "minutos-ok", "idioma", "concorrencia", "links", "trocar-link", "volumes", "expandir", "backlinks", "consumo", "lead-config", "aluguel-ranking", "aluguel-estrategia", "aluguel-conectar", "aluguel-relatorio", "dominio", "aluguel-landing", "corrigir-textos", "refazer-layout", "remover-trechos", "ga4", "plugin", "home", "indexar-auto", "acoes-auto", "conteudo-auto", "gsc-diario", "plataformas", "logo", "configuracoes", "velocidade", "ofertas-drcash", "temas", "temas-decidir", "velocidade-auto", "adsense-nichos", "dominios-expirados", "aluguel-palavras", "aluguel-cobertura", "adsense-pronto", "concorrentes-aluguel", "adulto-estrutura", "adulto-pesquisa", "adulto-serp", "mercados", "posicoes"])
+    ap.add_argument("acao", choices=["check", "analisar", "pautas", "escrever", "diario", "pedidos", "atualizar", "nicho", "ofertas", "catalogo", "produto-pautas", "arrumar-wp", "rascunhos", "aprovar", "seo", "indexar", "capas", "config-site", "bing", "duplicados", "confianca", "links-internos", "minutos-registrar", "minutos-ok", "idioma", "concorrencia", "links", "trocar-link", "volumes", "expandir", "backlinks", "consumo", "lead-config", "aluguel-ranking", "aluguel-estrategia", "aluguel-conectar", "aluguel-relatorio", "dominio", "aluguel-landing", "corrigir-textos", "refazer-layout", "remover-trechos", "ga4", "plugin", "home", "indexar-auto", "acoes-auto", "conteudo-auto", "gsc-diario", "plataformas", "logo", "configuracoes", "velocidade", "ofertas-drcash", "temas", "temas-decidir", "velocidade-auto", "adsense-nichos", "dominios-expirados", "aluguel-palavras", "aluguel-cobertura", "adsense-pronto", "concorrentes-aluguel", "adulto-estrutura", "adulto-pesquisa", "adulto-serp", "mercados", "posicoes", "ativo-lote"])
     ap.add_argument("blog", nargs="?")
     ap.add_argument("--kw", help="palavra-chave especifica (pula a fila)")
     ap.add_argument("--n", type=int, default=30, help="quantas pautas gerar")
@@ -318,6 +319,28 @@ def main() -> None:
         print("Outros secrets (so os nomes):", ", ".join(r["outros"]) or "nenhum")
         for x in plataformas.run()["plataformas"]:
             print(f"plataforma {x['nome']}: {x['estado']} ({x['detalhe']})")
+        return
+
+    if args.acao == "ativo-lote":
+        # --blog <site ativo> [--kw 30]: liga o afiliado (ClickBank) e escreve o lote de artigos de uma vez
+        from autopilot import ativo
+        from autopilot.pipeline import run_one as _ro
+        b = blogs[args.blog]
+        n = int(args.kw) if (args.kw or "").isdigit() else 30
+        print(f"[{args.blog}] afiliado:", ativo.ligar(b))
+        print(f"[{args.blog}] fila com", ativo.planejar(b, n), "pautas")
+        feitos, erros = 0, 0
+        while feitos < n and erros < 6:
+            try:
+                rep = _ro(b)
+                feitos += 1
+                print(f"[{args.blog}] {feitos}/{n} OK -> {rep.get('url') or rep['slug']}")
+            except Exception as e:  # noqa: BLE001
+                erros += 1
+                print(f"[{args.blog}] ERRO {erros}: {str(e)[:200]}")
+                if "Orcamento" in str(e) or "LimiteDataForSEO" in str(e):
+                    break
+            subprocess.run(["bash", "tools/sync_git.sh"], check=False)
         return
 
     if args.acao == "dominios-expirados":
