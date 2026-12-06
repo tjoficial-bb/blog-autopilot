@@ -4,9 +4,9 @@
     "feitos": 0,
     "total": 30,
     "atual": "how many treats to give a dog during training",
-    "estado": "rodando",
-    "erros": 0,
-    "erro": "",
-    "atualizado": "2026-12-06T11:29:59"
+    "estado": "erro",
+    "erros": 1,
+    "erro": "RuntimeError: Resposta cortada (max_tokens); aumente max_tokens | saida=12000 blocos=['thinking', 'text'] chars=7326 fim='aily total under control. Pick treats with a clear kcal listing on the label.</p><table><thead><tr><th>Treat type</th><th>Typical reward size</th><th>Calorie check</th><th>Best use</th></tr></thead><tbody><tr><td>Plain k'",
+    "atualizado": "2026-12-06T11:34:21"
   }
 }

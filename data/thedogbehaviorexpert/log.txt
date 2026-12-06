@@ -342,3 +342,15 @@ RuntimeError: Resposta cortada (max_tokens); aumente max_tokens
     raise RuntimeError("Resposta cortada (max_tokens); aumente max_tokens")
 RuntimeError: Resposta cortada (max_tokens); aumente max_tokens
 
+[2026-12-06T11:30:01] == Artigo: 'how many treats to give a dog during training'
+[2026-12-06T11:30:01] Produto: PawBiotix
+[2026-12-06T11:30:41] Briefing proprio pronto: 51 termos, meta ~2000 palavras
+[2026-12-06T11:34:21] ERRO no lote (how many treats to give a dog during training): RuntimeError: Resposta cortada (max_tokens); aumente max_tokens | saida=12000 blocos=['thinking', 'text'] chars=7326 fim='aily total under control. Pick treats with a clear kcal listing on the label.</p><table><thead><tr><th>Treat type</th><th>Typical reward size</th><th>Calorie check</th><th>Best use</th></tr></thead><tbody><tr><td>Plain k'
+[2026-12-06T11:34:21] ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/blog-autopilot/blog-autopilot/autopilot/writer.py", line 272, in write_article
+    return llm.structured(prompt + aviso2, ARTICLE_SCHEMA, system=system, model=model,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/blog-autopilot/blog-autopilot/autopilot/llm.py", line 160, in structured
+    raise RuntimeError(f"Resposta cortada (max_tokens); aumente max_tokens | saida={getattr(msg.usage, 'output_tokens', '?')} "
+RuntimeError: Resposta cortada (max_tokens); aumente max_tokens | saida=12000 blocos=['thinking', 'text'] chars=7326 fim='aily total under control. Pick treats with a clear kcal listing on the label.</p><table><thead><tr><th>Treat type</th><th>Typical reward size</th><th>Calorie check</th><th>Best use</th></tr></thead><tbody><tr><td>Plain k'
+
