@@ -21,14 +21,17 @@ ESQ = {"type": "object", "properties": {"itens": {"type": "array", "items": {"ty
     "required": ["keyword", "produto", "layout", "dificuldade", "demanda", "porque", "secundarias"]}}}, "required": ["itens"]}
 
 
-def pesquisar(blog: Blog, n: int = 30) -> str:
+def pesquisar(blog: Blog, n: int = 30, geral: bool = False) -> str:
     llm.checar_orcamento()
     fila = read_json(blog.data_dir / "queue.json", [])
     hist = read_json(blog.data_dir / "history.json", [])
     existentes = {str(x.get("keyword", "")).lower() for x in fila} | {str(x.get("keyword", "")).lower() for x in (hist if isinstance(hist, list) else [])}
     prompt = (f"Voce e estrategista de afiliados da Amazon. Site {blog.url} (idioma {blog.language_code}, pais {blog.country}, nicho: "
               f"{blog.get('niche') or 'saude e bem-estar'}). Pesquise na web e liste {n + 15} oportunidades de GUIA DE COMPRA "
-              f"(ex.: 'Blutdruckmessgerät Test', 'beste Massagepistole') de produtos fisicos vendidos na Amazon do pais, ligados a saude/bem-estar.\n"
+              f"(ex.: 'Blutdruckmessgerät Test', 'beste Massagepistole') de produtos fisicos vendidos na Amazon do pais, " +
+              ("de QUALQUER categoria popular (casa, cozinha, ferramentas, tecnologia, esporte, bebe, pets, jardim), nao so saude. "
+               "Prefira categorias de compra frequente e ticket medio, onde guias de compra pequenos conseguem ranquear.\n" if geral
+               else "ligados a saude/bem-estar.\n") +
               "Prefira: demanda real e constante; concorrencia fraca na pagina 1 (sites pequenos, blogs, foruns, sem grandes portais de teste); "
               "ticket medio de 25 a 150 euros; poucas restricoes legais (nada de medicamento, suplemento com promessa de cura, dispositivo medico de risco). "
               "Palavra-chave no idioma do site, como as pessoas digitam. Evite as que ja existem: " + ", ".join(sorted(existentes)[:60]) +
@@ -61,7 +64,7 @@ def pesquisar(blog: Blog, n: int = 30) -> str:
         fila.append({"keyword": it["keyword"], "secondary": it["secundarias"][:4], "intent": "commercial", "article_type": "guia de compra",
                      "layout": it["layout"], "angle": f"Guia de compra independente: {it['produto']}", "why": it["porque"],
                      "priority": 25, "product_id": "", "category": "", "volume": None, "difficulty": it["dificuldade"], "cpc": None,
-                     "origem": "amazon", "added_at": agora})
+                     "origem": "amazon-geral" if geral else "amazon", "added_at": agora})
     write_json(blog.data_dir / "queue.json", fila)
     write_json(blog.data_dir / "amazon_oportunidades.json", {"em": agora, "itens": cand})
     registrar(blog.data_dir, "pautas amazon", f"{len(novos)} guias de compra adicionados a fila", blog.url, [i["keyword"] for i in novos])

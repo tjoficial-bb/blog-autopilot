@@ -142,6 +142,12 @@ def _nota(p: dict) -> str:
     return f'<span class="bap-lx-stars">{_estrelas(p.get("nota"))}</span> <b>{float(p.get("nota") or 0):.1f}</b>'
 
 
+def _pimg(p: dict, link) -> str:
+    """Imagem do produto (desenhada pelo sistema), clicavel para o link de afiliado."""
+    u = p.get("imagem")
+    return (f'<a class="bap-lx-pimg" href="{_e(link(p))}" {REL}><img src="{_e(u)}" alt="{_e(p["nome"])}" loading="lazy" width="1200" height="630"></a>' if u else "")
+
+
 def _aviso(txt: str) -> str:
     return f'<p class="bap-lx-disc">{_e(txt)}</p>'
 
@@ -188,12 +194,12 @@ def _loja(lang, d, link):
            f'<th>{_e(t["nota"])}</th><th>{_e(t["ideal"])}</th><th></th></tr></thead><tbody>' +
            "".join(f'<tr><td><b>{_e(p["nome"])}</b><br>{_selo(p, t)}</td><td>{_nota(p)}</td><td>{_e(p.get("ideal_para"))}</td>'
                    f'<td>{_btn(link(p), t["ver"], "bap-lx-sm")}</td></tr>' for p in ps) + "</tbody></table></div></div>")
-    cards = "".join(f'<div class="bap-lx bap-lx-card" id="produto-{i + 1}">{_selo(p, t)}<h3 class="bap-lx-title">{i + 1}. {_e(p["nome"])}</h3>'
+    cards = "".join(f'<div class="bap-lx bap-lx-card" id="produto-{i + 1}">{_selo(p, t)}<h3 class="bap-lx-title">{i + 1}. {_e(p["nome"])}</h3>{_pimg(p, link)}'
                     f'<p>{_nota(p)} <span class="bap-lx-mut">· {_e(t["nota"])}</span></p><p>{_e(p.get("resumo"))}</p>'
                     f'<p class="bap-lx-for"><b>{_e(t["ideal"])}:</b> {_e(p.get("ideal_para"))}</p>{_pc(p, t)}{_specs(p, t)}'
                     f'{_btn(link(p), t["botao"], "bap-lx-big")}</div>' for i, p in enumerate(ps))
     como = f'<p class="bap-lx-how"><b>{_e(t["como"])}:</b> {_e(d.get("como_escolhemos"))}</p>' if d.get("como_escolhemos") else ""
-    return {"topo": topo, "corpo": tab + como + cards + _aviso(t["aviso_amz"])}
+    return {"topo": topo, "alto": "1", "corpo": tab + como + cards + _aviso(t["aviso_amz"])}
 
 
 def _revista(lang, d, link):
@@ -213,7 +219,7 @@ def _revista(lang, d, link):
     corpo += "".join(f'<div class="bap-lx bap-lx-card bap-lx-rev-card">{_selo(p, t)}<h3 class="bap-lx-title">{_e(p["nome"])}</h3>'
                      f'<p class="bap-lx-verdict">{_e(p.get("veredito") or p.get("resumo"))}</p><p>{_nota(p)}</p>{_pc(p, t)}{_specs(p, t)}'
                      f'{_btn(link(p), t["botao"], "bap-lx-big")}</div>' for p in ps)
-    return {"topo": topo, "corpo": corpo + _aviso(t["aviso_amz"])}
+    return {"topo": topo, "alto": "1", "corpo": corpo + _aviso(t["aviso_amz"])}
 
 
 def _barras(p: dict) -> str:
@@ -231,10 +237,10 @@ def _ranking(lang, d, link):
                     f'<span class="bap-lx-score">{float(p.get("nota") or 0) * 2:.1f}</span></a></li>' for i, p in enumerate(ps)) +
             f'</ol>{_aviso(t["aviso_amz"])}</div>')
     corpo = "".join(f'<div class="bap-lx bap-lx-card bap-lx-rank-card" id="produto-{i + 1}"><div class="bap-lx-rhead"><span class="bap-lx-big-n">{i + 1}</span>'
-                    f'<div><h3 class="bap-lx-title">{_e(p["nome"])}</h3>{_selo(p, t)}</div><span class="bap-lx-score bap-lx-score-big">{float(p.get("nota") or 0) * 2:.1f}</span></div>'
+                    f'<div><h3 class="bap-lx-title">{_e(p["nome"])}</h3>{_selo(p, t)}</div><span class="bap-lx-score bap-lx-score-big">{float(p.get("nota") or 0) * 2:.1f}</span></div>{_pimg(p, link)}'
                     f'<p>{_e(p.get("resumo"))}</p>{_barras(p)}<p class="bap-lx-for"><b>{_e(t["ideal"])}:</b> {_e(p.get("ideal_para"))}</p>'
                     f'{_pc(p, t)}{_btn(link(p), t["botao"], "bap-lx-big")}</div>' for i, p in enumerate(ps))
-    return {"topo": topo, "corpo": corpo + _aviso(t["aviso_amz"])}
+    return {"topo": topo, "alto": "1", "corpo": corpo + _aviso(t["aviso_amz"])}
 
 
 def _comparador(lang, d, link):
@@ -263,7 +269,7 @@ def _comparador(lang, d, link):
     corpo = '<div class="bap-lx-mini">' + "".join(
         f'<div class="bap-lx bap-lx-card">{_selo(p, t)}<p class="bap-lx-name">{_e(p["nome"])}</p><p>{_e(p.get("resumo"))}</p>{_pc(p, t)}'
         f'{_btn(link(p), t["botao"])}</div>' for p in ps) + "</div>"
-    return {"topo": _hero(lang, ps, link, t, d.get("imagem", "")) + tab, "corpo": corpo + _aviso(t["aviso_amz"])}
+    return {"topo": _hero(lang, ps, link, t, d.get("imagem", "")) + tab, "alto": "1", "corpo": corpo + _aviso(t["aviso_amz"])}
 
 
 # ---------------- digitais ----------------
@@ -416,6 +422,12 @@ def inserir(html_body: str, partes: dict[str, str]) -> str:
     """Topo depois da introducao (antes do 1o H2); corpo antes do FAQ/fontes, ou no fim."""
     h2 = [m.start() for m in re.finditer(r"<h2", html_body)]
     pos_topo = h2[0] if h2 else 0
+    if partes.get("alto"):  # guia de compra: produtos logo depois do primeiro paragrafo da introducao
+        for m in re.finditer(r"</p>", html_body):
+            ate = html_body[:m.end()]
+            if ate.count("<div") == ate.count("</div>") and m.end() <= pos_topo:
+                pos_topo = m.end()
+                break
     m = re.search(r'<(?:h2|div)[^>]*>\s*(?:Häufige Fragen|FAQ|Preguntas frecuentes|Perguntas frequentes|Frequently Asked|Quellen|Fuentes|Fontes|Sources)', html_body)
     pos_corpo = m.start() if m and m.start() >= pos_topo else len(html_body)
     return html_body[:pos_topo] + partes.get("topo", "") + html_body[pos_topo:pos_corpo] + partes.get("corpo", "") + html_body[pos_corpo:]
@@ -619,6 +631,7 @@ CSS = """
 CSS += """
 .bap-lx-card .bap-lx-big{background:linear-gradient(180deg,#ff9a1f,#ea580c)!important;border:0!important;color:#fff!important;font-weight:900;border-radius:12px;max-width:none;padding:15px 18px!important;box-shadow:0 6px 16px rgba(234,88,12,.4)}
 .bap-lx-card .bap-lx-big::after{content:" →"}.bap-lx-sm{background:linear-gradient(180deg,#ff9a1f,#ea580c)!important;border:0!important;color:#fff!important;font-weight:800}
+.bap-lx-pimg{display:block;margin:10px 0;border-radius:12px;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.15)}.bap-lx-pimg img{display:block;width:100%;height:auto;transition:transform .3s}.bap-lx-pimg:hover img{transform:scale(1.03)}
 .bap-hr{background:linear-gradient(135deg,#fff7ed,#fff);border:2px solid #fb923c!important;box-shadow:0 10px 30px rgba(234,88,12,.15);padding:20px!important}
 .bap-hr-tag{display:inline-block;background:#ea580c;color:#fff;font-weight:800;border-radius:99px;padding:5px 14px;margin:0 0 12px!important;font-size:.95em}
 .bap-hr-main{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:18px;align-items:center}.bap-hr-main:not(:has(.bap-hr-img)){grid-template-columns:1fr}

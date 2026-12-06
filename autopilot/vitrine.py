@@ -96,17 +96,21 @@ def aplicar(blog: Blog, item: dict, product: Any, final_html: str) -> tuple[str,
                 log(blog.data_dir, f"Layout Amazon: so {len(dados.get('produtos') or [])} produtos encontrados para '{item['keyword']}'")
                 return final_html, None
             link = lambda pr: amazon.link(blog, pr)  # noqa: E731
-            try:  # foto de banco de imagens (livre) do tipo de produto, clicavel no topo; nunca foto da Amazon
-                from . import images
+            try:  # imagens ORIGINAIS desenhadas pelo sistema (banner do podio + cartao de cada produto); nunca foto de loja
+                from . import imagens_produto
                 from .wordpress import WordPress
-                base = re.sub(r"(?i)\b(test|testsieger|vergleich|beste[rsn]?|kaufberatung|2026|2025)\b", " ", item["keyword"]).strip()
-                foto, dados_img = images.escolher_foto(blog.data_dir, base or item["keyword"], "large")
-                if foto and dados_img:
-                    m = WordPress(blog).upload_media(dados_img, f"{re.sub(r'[^a-z0-9]+', '-', base.lower()).strip('-') or 'produkt'}-guide.jpg",
-                                                     alt=base or item["keyword"])
-                    dados["imagem"] = m.get("source_url") or (m.get("guid") or {}).get("rendered") or ""
+                wp_ = WordPress(blog)
+                slug_k = re.sub(r"[^a-z0-9]+", "-", item["keyword"].lower().translate(str.maketrans({"ä": "a", "ö": "o", "ü": "u", "ß": "ss"}))).strip("-") or "guide"
+                lang_ = str(blog.language_code)[:2]
+                ps_ = sorted(dados["produtos"], key=lambda x: -float(x.get("nota") or 0))
+                m = wp_.upload_media(imagens_produto.banner(item["keyword"], ps_, lang_, slug_k), f"{slug_k}-top3.jpg", alt=item["keyword"])
+                dados["imagem"] = m.get("source_url") or ""
+                for n_, pr in enumerate(dados["produtos"], 1):
+                    pos = next((k + 1 for k, x in enumerate(ps_) if x is pr), n_)
+                    mm = wp_.upload_media(imagens_produto.cartao(pr, pos, lang_, slug_k), f"{slug_k}-{pos}.jpg", alt=pr["nome"])
+                    pr["imagem"] = mm.get("source_url") or ""
             except Exception as e:  # noqa: BLE001
-                print(f"  (sem foto de topo: {e})", flush=True)
+                print(f"  (sem imagens de produto: {e})", flush=True)
         elif fam == "digital":
             dados = _dados_digital(blog, item, product)
             href = _attr(product, "hoplink") or ""

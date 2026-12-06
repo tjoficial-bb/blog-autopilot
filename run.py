@@ -252,7 +252,7 @@ def read_json_safe(p):
 
 def main() -> None:
     ap = argparse.ArgumentParser(description="Blog Autopilot")
-    ap.add_argument("acao", choices=["apagar-post","despublicar","amazon-pautas","check", "analisar", "pautas", "escrever", "diario", "pedidos", "atualizar", "nicho", "ofertas", "catalogo", "produto-pautas", "arrumar-wp", "rascunhos", "aprovar", "seo", "indexar", "capas", "config-site", "bing", "duplicados", "confianca", "links-internos", "minutos-registrar", "minutos-ok", "idioma", "concorrencia", "links", "trocar-link", "volumes", "expandir", "backlinks", "consumo", "lead-config", "aluguel-ranking", "aluguel-estrategia", "aluguel-conectar", "aluguel-relatorio", "dominio", "aluguel-landing", "corrigir-textos", "refazer-layout", "remover-trechos", "ga4", "plugin", "home", "indexar-auto", "acoes-auto", "conteudo-auto", "gsc-diario", "plataformas", "logo", "configuracoes", "velocidade", "ofertas-drcash", "temas", "temas-decidir", "velocidade-auto", "adsense-nichos", "dominios-expirados", "aluguel-palavras", "aluguel-cobertura", "adsense-pronto", "concorrentes-aluguel", "adulto-estrutura", "adulto-pesquisa", "adulto-serp", "mercados", "posicoes", "ativo-lote", "wp-teste", "tema", "marca", "fotos"])
+    ap.add_argument("acao", choices=["publicar-post","apagar-post","despublicar","amazon-pautas","check", "analisar", "pautas", "escrever", "diario", "pedidos", "atualizar", "nicho", "ofertas", "catalogo", "produto-pautas", "arrumar-wp", "rascunhos", "aprovar", "seo", "indexar", "capas", "config-site", "bing", "duplicados", "confianca", "links-internos", "minutos-registrar", "minutos-ok", "idioma", "concorrencia", "links", "trocar-link", "volumes", "expandir", "backlinks", "consumo", "lead-config", "aluguel-ranking", "aluguel-estrategia", "aluguel-conectar", "aluguel-relatorio", "dominio", "aluguel-landing", "corrigir-textos", "refazer-layout", "remover-trechos", "ga4", "plugin", "home", "indexar-auto", "acoes-auto", "conteudo-auto", "gsc-diario", "plataformas", "logo", "configuracoes", "velocidade", "ofertas-drcash", "temas", "temas-decidir", "velocidade-auto", "adsense-nichos", "dominios-expirados", "aluguel-palavras", "aluguel-cobertura", "adsense-pronto", "concorrentes-aluguel", "adulto-estrutura", "adulto-pesquisa", "adulto-serp", "mercados", "posicoes", "ativo-lote", "wp-teste", "tema", "marca", "fotos"])
     ap.add_argument("blog", nargs="?")
     ap.add_argument("--kw", help="palavra-chave especifica (pula a fila)")
     ap.add_argument("--n", type=int, default=30, help="quantas pautas gerar")
@@ -590,6 +590,14 @@ def main() -> None:
                 print(f"[{key}] CONTEUDO:", *automacao.encher_fila(b, palavras=o in ("", "palavras"), produtos=o in ("", "produtos")), sep="\n  - ")
         return
 
+    if args.acao == "publicar-post":
+        # --kw ID do rascunho: publica
+        from autopilot import wordpress as _w
+        b = blogs[args.blog]; wp = _w.WordPress(b)
+        u = wp.session.post(f"{b.url}/wp-json/wp/v2/posts/{int((args.kw or '0').strip())}", json={"status": "publish"}, timeout=60)
+        print(f"[{args.blog}] PUBLICAR: post {args.kw} -> HTTP {u.status_code} {u.json().get('link', '')}")
+        return
+
     if args.acao == "apagar-post":
         # --kw slug: manda o post para a lixeira do WordPress (recuperavel por 30 dias)
         from autopilot import wordpress as _w
@@ -618,8 +626,10 @@ def main() -> None:
 
     if args.acao == "amazon-pautas":
         from autopilot import amazon_pautas
-        n = int(args.kw) if args.kw and args.kw.isdigit() else 30
-        print(f"[{args.blog}] AMAZON:", amazon_pautas.pesquisar(blogs[args.blog], n), flush=True)
+        kw = (args.kw or "").strip()
+        geral = kw.startswith("geral")
+        n = int("".join(c for c in kw if c.isdigit()) or 30)
+        print(f"[{args.blog}] AMAZON:", amazon_pautas.pesquisar(blogs[args.blog], n, geral), flush=True)
         return
 
     if args.acao == "home":
