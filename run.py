@@ -329,24 +329,26 @@ def main() -> None:
         from autopilot.storage import write_json as _wj
         b = blogs[args.blog]
         wp = _w.WordPress(b)
-        arq = sorted((b.data_dir / "articles").glob("*.json"), key=lambda p: p.stat().st_mtime)[-1]
+        arq = b.data_dir / "articles" / f"{args.kw if args.kw and args.kw != 'x' else 'aggressive-dog-training'}.json"
         art = _j.loads(arq.read_text(encoding="utf-8"))["article"]
         prod = b.products[0] if b.products else None
         cheio = _as(b, art, prod, "tdbtest", "")
-        sem_prod = _as(b, art, None, "tdbtest", "")
-        sem_script = _re.sub(r"<script.*?</script>", "", cheio, flags=_re.S)
-        sem_clique = cheio.replace("hop.clickbank.net", "example.com")
-        var = {"A minimo": "<p>teste</p>", "B completo": cheio, "C sem produto": sem_prod, "D sem script": sem_script,
-               "E sem hoplink": sem_clique, "F so corpo": art["html"], "G metade": cheio[: len(cheio) // 2]}
-        res = {}
-        for nome, html_ in var.items():
+        base = dict(title=art["h1"], content=cheio, slug=art["slug"], excerpt=art["excerpt"], status="draft",
+                    category=None, tags=art.get("tags"), seo_title=art["seo_title"],
+                    meta_description=art["meta_description"], focus_keyword="aggressive dog training")
+        var = {"A tudo": base, "B sem tags": {**base, "tags": None}, "C sem seo": {**base, "seo_title": "", "meta_description": "", "focus_keyword": ""},
+               "D sem excerpt": {**base, "excerpt": ""}, "E metade": {**base, "content": cheio[: len(cheio) // 2]},
+               "F so 20k": {**base, "content": cheio[:20000]}, "G corpo": {**base, "content": art["html"]}}
+        res = {"tamanho_total": len(cheio), "palavras": len(art["html"].split()), "tags": art.get("tags"), "slug": art["slug"],
+               "excerpt_len": len(art["excerpt"]), "seo_title_len": len(art["seo_title"]), "meta_len": len(art["meta_description"])}
+        for nome, kw_ in var.items():
             try:
-                r = wp.session.post(f"{wp.base}/posts", json={"title": "teste " + nome, "content": html_, "status": "draft"}, timeout=120)
-                res[nome] = {"http": r.status_code, "tam": len(html_), "resp": r.text[:200]}
-                if r.status_code < 300:
-                    wp.session.delete(f"{wp.base}/posts/{r.json()['id']}", params={"force": "true"}, timeout=60)
+                p = wp.create_post(**kw_)
+                res[nome] = {"ok": p["id"]}
+                wp.session.delete(f"{wp.base}/posts/{p['id']}", params={"force": "true"}, timeout=60)
             except Exception as e:  # noqa: BLE001
-                res[nome] = {"erro": str(e)[:200]}
+                resp = getattr(e, "response", None)
+                res[nome] = {"erro": str(e)[:120], "corpo": (resp.text[:500] if resp is not None else "")}
             print(nome, res[nome], flush=True)
         _wj(b.data_dir / "wp-teste.json", res)
         subprocess.run(["bash", "tools/sync_git.sh"], check=False)
