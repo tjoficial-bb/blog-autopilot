@@ -1,26 +1,5 @@
 [
   {
-    "keyword": "Augenuntersuchung ab welchem Alter",
-    "secondary": [
-      "Augenarzt Vorsorge Erwachsene",
-      "Augen Check ab 40",
-      "Augenarzt Früherkennung Glaukom",
-      "Augenuntersuchung Intervall"
-    ],
-    "intent": "informational",
-    "article_type": "Guia de Vorsorge por idade",
-    "angle": "Mostrar quais exames são indicados em cada faixa etária (grüner Star, Netzhaut, Sehtest) e o que costuma ser coberto pela Kasse versus IGeL, de forma neutra.",
-    "why": "Ligado à augenvorsorge im Alter pedido no briefing; pergunta factual com intenção clara. Tema sensível (dinheiro e saúde), por isso o ângulo é informativo, sem recomendar exames pagos.",
-    "priority": 6,
-    "category": "Augen & Sehkraft",
-    "product_id": null,
-    "volume": null,
-    "difficulty": null,
-    "cpc": null,
-    "origem": "nicho-novo",
-    "added_at": "2026-12-06T01:47:23"
-  },
-  {
     "keyword": "schwere Beine was hilft",
     "secondary": [
       "müde Beine Tipps",
@@ -3375,5 +3354,26 @@
     "cpc": null,
     "origem": "nicho-novo",
     "added_at": "2026-12-06T01:46:56"
+  },
+  {
+    "keyword": "Augenuntersuchung ab welchem Alter",
+    "secondary": [
+      "Augenarzt Vorsorge Erwachsene",
+      "Augen Check ab 40",
+      "Augenarzt Früherkennung Glaukom",
+      "Augenuntersuchung Intervall"
+    ],
+    "intent": "informational",
+    "article_type": "Guia de Vorsorge por idade",
+    "angle": "Mostrar quais exames são indicados em cada faixa etária (grüner Star, Netzhaut, Sehtest) e o que costuma ser coberto pela Kasse versus IGeL, de forma neutra.",
+    "why": "Ligado à augenvorsorge im Alter pedido no briefing; pergunta factual com intenção clara. Tema sensível (dinheiro e saúde), por isso o ângulo é informativo, sem recomendar exames pagos.",
+    "priority": 6,
+    "category": "Augen & Sehkraft",
+    "product_id": null,
+    "volume": null,
+    "difficulty": null,
+    "cpc": null,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-06T01:47:23"
   }
 ]
