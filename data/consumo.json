@@ -1,9 +1,9 @@
 {
-  "atualizado": "2026-12-05T21:01:54-03:00",
+  "atualizado": "2026-12-05T21:31:07-03:00",
   "claude": {
-    "mes": 11.9998,
-    "hoje": 0.0085,
-    "chamadas_mes": 1230,
+    "mes": 12.0018,
+    "hoje": 0.0106,
+    "chamadas_mes": 1231,
     "buscas_web_mes": 409,
     "por_tarefa": {
       "pesquisa": 4.2351,
@@ -20,9 +20,9 @@
       "2026-12-03": 4.786,
       "2026-12-04": 2.5893,
       "2026-12-05": 2.6705,
-      "2026-12-06": 0.0085
+      "2026-12-06": 0.0106
     },
-    "total_registrado": 11.9998,
+    "total_registrado": 12.0018,
     "limites": {
       "diario": 5,
       "mensal": 50,
@@ -32,7 +32,14 @@
       },
       "dataforseo_diario": 3,
       "dataforseo_pesquisa": 2
-    }
+    },
+    "recarga": {
+      "valor": 5.96,
+      "base": 11.9998,
+      "data": "2026-12-06T00:06:08.200Z"
+    },
+    "gasto_desde_recarga": 0.002,
+    "saldo_estimado": 5.96
   },
   "dataforseo": {
     "conectado": true,
@@ -61,11 +68,11 @@
     "limite": 75
   },
   "github": {
-    "usados": 3463,
+    "usados": 3467,
     "limite_sistema": 5500,
     "incluidos": 3000,
-    "excedente_min": 463,
-    "excedente_usd": 2.78,
+    "excedente_min": 467,
+    "excedente_usd": 2.8,
     "por_acao": {
       "antes do controle": 2750,
       "status": 25,
@@ -106,7 +113,7 @@
       "ofertas-drcash": 2,
       "pedido-rapido": 50,
       "push": 56,
-      "pedidos": 89,
+      "pedidos": 93,
       "escrever": 16
     }
   },
