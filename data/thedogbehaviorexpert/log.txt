@@ -354,3 +354,6 @@ RuntimeError: Resposta cortada (max_tokens); aumente max_tokens
     raise RuntimeError(f"Resposta cortada (max_tokens); aumente max_tokens | saida={getattr(msg.usage, 'output_tokens', '?')} "
 RuntimeError: Resposta cortada (max_tokens); aumente max_tokens | saida=12000 blocos=['thinking', 'text'] chars=7326 fim='aily total under control. Pick treats with a clear kcal listing on the label.</p><table><thead><tr><th>Treat type</th><th>Typical reward size</th><th>Calorie check</th><th>Best use</th></tr></thead><tbody><tr><td>Plain k'
 
+[2026-12-06T11:34:25] == Artigo: 'dog itching and skin allergies signs'
+[2026-12-06T11:34:25] Produto: UltraK9 Pro
+[2026-12-06T11:34:55] Briefing proprio pronto: 48 termos, meta ~2000 palavras
