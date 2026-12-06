@@ -30,13 +30,13 @@ permissions:
 # que estiver na fila faz TODOS os pedidos pendentes: se o GitHub trocar uma execucao pendente
 # por outra mais nova, nada se perde. Acoes rapidas (status, bing...) rodam fora da fila.
 concurrency:
-  group: ${{ contains(fromJSON('["status","bing","config-site","pedido-rapido","duplicados","seo","confianca","links-internos","idioma","links","concorrencia","trocar-link","volumes","expandir","backlinks","consumo","lead-config","aluguel-ranking","aluguel-estrategia","aluguel-conectar","aluguel-relatorio","dominio","aluguel-landing","corrigir-textos","refazer-layout","remover-trechos","ga4","plugin","home","indexar-auto","acoes-auto","conteudo-auto","gsc-diario","plataformas","logo","configuracoes","velocidade","ofertas-drcash","tema","wp-teste","marca"]'), inputs.acao) && format('rapido-{0}', github.run_id) || 'autopilot' }}
+  group: ${{ contains(fromJSON('["status","bing","config-site","pedido-rapido","duplicados","seo","confianca","links-internos","idioma","links","concorrencia","trocar-link","volumes","expandir","backlinks","consumo","lead-config","aluguel-ranking","aluguel-estrategia","aluguel-conectar","aluguel-relatorio","dominio","aluguel-landing","corrigir-textos","refazer-layout","remover-trechos","ga4","plugin","home","indexar-auto","acoes-auto","conteudo-auto","gsc-diario","plataformas","logo","configuracoes","velocidade","ofertas-drcash","tema","wp-teste","marca"]'), inputs.acao) && format('rapido-{0}', github.run_id) || (inputs.acao == 'ativo-lote' && format('lote-{0}', inputs.blog) || 'autopilot') }}
   cancel-in-progress: false
 
 jobs:
   escrever:
     runs-on: ubuntu-latest
-    timeout-minutes: 240
+    timeout-minutes: 355
     env:
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
       NEURONWRITER_API_KEY: ${{ secrets.NEURONWRITER_API_KEY }}
@@ -56,6 +56,7 @@ jobs:
       COPYSCAPE_KEY: ${{ secrets.COPYSCAPE_KEY }}
       GSC_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
       GSC_SERVICE_ACCOUNT_JSON: config/gsc-service-account.json
+      GH_TOKEN: ${{ github.token }}
       ALL_SECRETS: ${{ toJSON(secrets) }}   # senhas de sites novos criados pelo painel (nunca aparecem no log)
     steps:
       - run: echo "BAP_T0=$(date +%s)" >> $GITHUB_ENV
@@ -98,7 +99,7 @@ jobs:
           elif [ "${{ inputs.acao }}" = "links" ] || [ "${{ inputs.acao }}" = "concorrencia" ] || [ "${{ inputs.acao }}" = "trocar-link" ] || [ "${{ inputs.acao }}" = "volumes" ] || [ "${{ inputs.acao }}" = "expandir" ] || [ "${{ inputs.acao }}" = "backlinks" ] || [ "${{ inputs.acao }}" = "consumo" ] || [ "${{ inputs.acao }}" = "lead-config" ] || [ "${{ inputs.acao }}" = "aluguel-ranking" ] || [ "${{ inputs.acao }}" = "aluguel-estrategia" ] || [ "${{ inputs.acao }}" = "aluguel-relatorio" ] || [ "${{ inputs.acao }}" = "dominio" ] || [ "${{ inputs.acao }}" = "aluguel-landing" ] || [ "${{ inputs.acao }}" = "corrigir-textos" ] || [ "${{ inputs.acao }}" = "refazer-layout" ] || [ "${{ inputs.acao }}" = "remover-trechos" ] || [ "${{ inputs.acao }}" = "ga4" ] || [ "${{ inputs.acao }}" = "plugin" ] || [ "${{ inputs.acao }}" = "home" ] || [ "${{ inputs.acao }}" = "indexar-auto" ] || [ "${{ inputs.acao }}" = "acoes-auto" ] || [ "${{ inputs.acao }}" = "conteudo-auto" ] || [ "${{ inputs.acao }}" = "gsc-diario" ] || [ "${{ inputs.acao }}" = "plataformas" ] || [ "${{ inputs.acao }}" = "logo" ] || [ "${{ inputs.acao }}" = "configuracoes" ] || [ "${{ inputs.acao }}" = "velocidade" ] || [ "${{ inputs.acao }}" = "ofertas-drcash" ] || [ "${{ inputs.acao }}" = "wp-teste" ] || [ "${{ inputs.acao }}" = "tema" ] || [ "${{ inputs.acao }}" = "marca" ]; then
             timeout 30m python run.py ${{ inputs.acao }} ${{ inputs.blog }} --kw "$KW"
           elif [ "${{ inputs.acao }}" = "ativo-lote" ]; then
-            timeout 215m python run.py ativo-lote "${{ inputs.blog }}" --kw "$KW"
+            timeout 350m python run.py ativo-lote "${{ inputs.blog }}" --kw "$KW"
           elif [ "${{ inputs.acao }}" = "aluguel-conectar" ]; then
             python run.py aluguel-conectar --kw "$KW"
           elif [ "${{ inputs.acao }}" = "aprovar" ]; then

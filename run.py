@@ -408,15 +408,21 @@ def main() -> None:
             sys.stdout.reconfigure(line_buffering=True)
         except Exception:  # noqa: BLE001
             pass
-        n = int(args.kw) if (args.kw or "").isdigit() else 30
-        print(f"[{args.blog}] afiliado:", ativo.ligar(b))
-        print(f"[{args.blog}] fila com", ativo.planejar(b, n), "pautas")
+        import time as _time
+        from autopilot.areas import area as _area
+        _t0 = _time.time()
+        _rj = __import__("autopilot.storage", fromlist=["read_json"]).read_json
+        n = int(args.kw) if (args.kw or "").isdigit() else (100000 if (args.kw or "") in ("fila", "tudo") else 30)
+        if _area(b) == "ativo":
+            print(f"[{args.blog}] afiliado:", ativo.ligar(b))
+            if len(_rj(b.data_dir / "queue.json", [])) < min(n, 5):   # so planeja pautas novas se a fila acabou
+                print(f"[{args.blog}] fila com", ativo.planejar(b, min(n, 30)), "pautas")
         from autopilot import progresso as _pg
-        fila = len(__import__("autopilot.storage", fromlist=["read_json"]).read_json(b.data_dir / "queue.json", []))
-        total = min(n, fila) or n
+        fila = len(_rj(b.data_dir / "queue.json", []))
+        total = min(n, fila) or 1
         feitos, erros = 0, 0
         _pg.marcar(b, "lote", f"Escrevendo {total} artigos do nicho", 0, total)
-        while feitos < total and erros < 6:
+        while feitos < total and erros < 6 and _time.time() - _t0 < 335 * 60:
             _prox = (__import__("autopilot.storage", fromlist=["read_json"]).read_json(b.data_dir / "queue.json", []) or [{}])[0].get("keyword", "")
             _pg.marcar(b, "lote", f"Escrevendo {total} artigos do nicho", feitos, total, _prox, erros=erros)
             subprocess.run(["bash", "tools/sync_git.sh"], check=False)
@@ -447,8 +453,14 @@ def main() -> None:
                     pass
                 if "Orcamento" in str(e) or "LimiteDataForSEO" in str(e) or erros >= 5:
                     break
-        _pg.marcar(b, "lote", f"Escrevendo {total} artigos do nicho", feitos, total, "", estado="concluido" if feitos >= total else "parou", erros=erros)
+        _tempo = _time.time() - _t0 >= 335 * 60
+        _pg.marcar(b, "lote", f"Escrevendo {total} artigos do nicho", feitos, total, "", estado="concluido" if feitos >= total else ("rodando" if _tempo else "parou"), erros=erros)
         subprocess.run(["bash", "tools/sync_git.sh"], check=False)
+        if _tempo and feitos < total and os.getenv("GH_TOKEN") and os.getenv("GITHUB_REPOSITORY"):
+            # o GitHub limita cada execucao a 6 horas: continua sozinho em uma nova execucao
+            subprocess.run(["gh", "api", "-X", "POST", f"repos/{os.environ['GITHUB_REPOSITORY']}/actions/workflows/diario.yml/dispatches",
+                            "-f", "ref=main", "-f", "inputs[acao]=ativo-lote", "-f", f"inputs[blog]={args.blog}", "-f", "inputs[keyword]=fila"], check=False)
+            print(f"[{args.blog}] continua em nova execucao", flush=True)
         return
 
     if args.acao == "dominios-expirados":
@@ -1346,6 +1358,13 @@ def main() -> None:
                     failed = True
                     print(f"[{key}] ERRO na atualizacao:\n{traceback.format_exc()}")
                 continue
+            try:  # um lote em andamento neste site ja esta escrevendo a fila: nao duplica os artigos de hoje
+                _lt = (read_json_safe(blog.data_dir / "progresso.json").get("lote") or {})
+                if _lt.get("estado") in ("rodando", "erro") and (datetime.now() - datetime.fromisoformat(_lt.get("atualizado", "2000-01-01T00:00:00"))).total_seconds() < 2400:
+                    print(f"[{key}] lote em andamento: artigos de hoje ficam por conta dele")
+                    continue
+            except Exception:  # noqa: BLE001
+                pass
             from autopilot import adsense_pronto as _ap
             try:  # meta de artigos (30 = minimo para pedir o AdSense): abaixo dela escreve mais por dia, todos os dias
                 n_hoje, abaixo, _pub, _meta = _ap.ritmo(blog, prefs, int(prefs.get("posts_por_dia", blog.posts_per_run)))

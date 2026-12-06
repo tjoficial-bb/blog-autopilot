@@ -128,6 +128,11 @@ def _strict(schema: dict[str, Any]) -> dict[str, Any]:
     return s
 
 
+# o modelo economico "pensa" por padrao e gastava ate 10 mil dos 12-16 mil tokens antes de escrever o texto
+# (resposta cortada em ~metade dos artigos). Para texto estruturado nao precisa: desliga.
+_SEM_PENSAR: dict[str, Any] = {"thinking": {"type": "disabled"}}
+
+
 def structured(
     prompt: str,
     schema: dict[str, Any],
@@ -150,6 +155,7 @@ def structured(
                 if system else anthropic.NOT_GIVEN,
                 output_config={"format": {"type": "json_schema", "schema": _strict(schema)}},
                 messages=[{"role": "user", "content": prompt}],
+                **_SEM_PENSAR,
             ) as stream:
                 msg = stream.get_final_message()
             record(msg, model, tag)
@@ -164,6 +170,11 @@ def structured(
                 anthropic.InternalServerError, json.JSONDecodeError) as e:
             last_err = e
             time.sleep(10 * (attempt + 1))
+        except anthropic.BadRequestError as e:
+            if "thinking" in str(e).lower() and _SEM_PENSAR:
+                _SEM_PENSAR.clear()  # esta versao/modelo nao aceita: segue sem o parametro
+                continue
+            raise
         except Exception as e:  # noqa: BLE001  conexao cortada no meio do streaming (httpx RemoteProtocolError etc.)
             if "max_tokens" in str(e) or not any(w in type(e).__name__ for w in ("Protocol", "Connect", "Timeout", "Read")):
                 raise
