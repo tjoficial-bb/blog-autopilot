@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Blog Autopilot Helper
  * Description: Blog Autopilot: campos SEO (Rank Math/Yoast/All in One SEO) pela API, barra de CTA no celular, robots.txt liberado para IAs, /llms.txt e aviso IndexNow (Bing/ChatGPT) ao publicar.
- * Version: 1.34
+ * Version: 1.35
  *
  * Instalacao: envie este arquivo para wp-content/mu-plugins/ (crie a pasta se nao existir).
  * Ou compacte em .zip e instale em Plugins > Adicionar novo > Enviar plugin.
@@ -19,7 +19,7 @@ if (defined('BAP_CARREGADO') || function_exists('bap_indexnow_key')) {
     return;
 }
 define('BAP_CARREGADO', __FILE__);
-defined('BAP_VERSION') || define('BAP_VERSION', '1.34');
+defined('BAP_VERSION') || define('BAP_VERSION', '1.35');
 // Seguranca: se este arquivo causar um erro fatal, volta sozinho para a copia anterior (.bak) no proximo acesso
 register_shutdown_function(function () {
     $e = error_get_last();
@@ -988,9 +988,21 @@ function bap_tema_aplicar($req) {
 add_action('wp_head', function () {
     if (!get_option('bap_logo_ativa')) return;
     $h = (int) get_option('bap_logo_altura', 46);
-    echo '<style id="bap-logo">.site-title,.main-title,.site-description,.wp-block-site-title,.wp-block-site-tagline{display:none!important}'
+    $css = '.site-description,.wp-block-site-tagline,.navbar-text.site-description{display:none!important}'
         . '.site-logo img,.header-image,.custom-logo,.wp-block-site-logo img{max-height:' . $h . 'px!important;width:auto!important;height:auto}'
-        . '.wp-block-site-logo{line-height:0}.site-branding .site-logo,.site-logo a{display:inline-flex;align-items:center}</style>' . "\n";
+        . '.wp-block-site-logo{line-height:0}.site-branding .site-logo,.site-logo a{display:inline-flex;align-items:center}';
+    $id = (int) get_option('bap_logo_id', 0);
+    if (get_option('bap_logo_modo') === 'fundo' && $id) {
+        // tema sem suporte a logo: a imagem vira o fundo do proprio link do nome do site (mesmo endereco, mesmo SEO)
+        $m = wp_get_attachment_metadata($id);
+        $w = !empty($m['width']) ? (int) $m['width'] : 600; $hh = !empty($m['height']) ? (int) $m['height'] : 150;
+        $largura = (int) round($h * $w / max(1, $hh));
+        $css .= 'a.site-title,.site-title>a,a.navbar-brand.site-title,.site-branding .site-title a{display:block!important;width:' . $largura . 'px;max-width:62vw;height:' . $h
+            . 'px;font-size:0!important;line-height:0!important;color:transparent!important;background:url(' . esc_url(wp_get_attachment_url($id)) . ') no-repeat left center/contain!important;overflow:hidden}';
+    } else {
+        $css .= '.site-title,.main-title,.wp-block-site-title{display:none!important}';
+    }
+    echo '<style id="bap-logo">' . $css . '</style>' . "\n";
 }, 98);
 add_action('rest_api_init', function () {
     register_rest_route('autopilot/v1', '/logo', array(
@@ -1004,6 +1016,8 @@ add_action('rest_api_init', function () {
                 set_theme_mod('custom_logo', $id);
                 update_option('site_logo', $id);
                 update_option('bap_logo_ativa', 1, false);
+                update_option('bap_logo_id', $id, false);
+                update_option('bap_logo_modo', $req->get_param('modo') === 'fundo' ? 'fundo' : 'nativo', false);
                 update_option('bap_logo_altura', max(24, min(120, (int) ($req->get_param('altura') ?: 46))), false);
                 if (get_stylesheet() === 'generatepress') {
                     $gp = get_option('generate_settings', array());

@@ -143,6 +143,16 @@ def aplicar(blog: Blog, forcar: bool = False) -> list[str]:
         return out
     r.raise_for_status()
     out += r.json().get("passos", [])
+    # o tema mostra a logo sozinho? se nao, usa a imagem como fundo do link do nome do site
+    try:
+        import time as _t
+        _t.sleep(2)
+        pag = wp.session.get(f"{blog.url}/?bap={int(_t.time())}", timeout=60, headers={"Cache-Control": "no-cache"}).text
+        if not re.search(r'<img[^>]+class="[^"]*custom-logo|wp-block-site-logo', pag):
+            r2 = wp.session.post(f"{blog.url}/wp-json/autopilot/v1/logo", json={"logo_id": lid, "altura": int(cfg.get("altura", 46)), "modo": "fundo"}, timeout=120)
+            out.append("tema sem suporte a logo: imagem aplicada no link do nome do site" if r2.ok else f"modo fundo falhou: {r2.status_code}")
+    except Exception as e:  # noqa: BLE001
+        out.append(f"conferencia do cabecalho: {str(e)[:100]}")
     # temas de blocos: garante o bloco da logo no cabecalho (no lugar do titulo do site)
     base = f"{blog.url}/wp-json/wp/v2"
     try:
