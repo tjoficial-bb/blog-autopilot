@@ -476,3 +476,10 @@ RuntimeError: Resposta cortada (max_tokens); aumente max_tokens | saida=12000 bl
     raise RuntimeError(f"'{item['keyword']}' tem a mesma intencao de busca do post {canibal}: "
 RuntimeError: 'best dog nail clippers for anxious dogs' tem a mesma intencao de busca do post https://thedogbehaviorexpert.com/dog-nail-clippers-trim-dog-nails-without-bleeding/: melhore aquele em vez de criar outro (evita canibalizacao no Google)
 
+[2026-12-06T11:53:13] == Artigo: 'why is my dog so lazy'
+[2026-12-06T11:53:13] Produto: Brain Training for Dogs
+[2026-12-06T11:53:14] Briefing proprio pronto: 48 termos, meta ~2000 palavras
+[2026-12-06T11:53:42] Rascunho escrito: 1681 palavras
+[2026-12-06T11:53:42] Rodada 0: nota=89.3 | palavras=1681 | promessas proibidas=0
+[2026-12-06T11:53:49] Imagens: capa + 3 imagens no corpo
+[2026-12-06T11:53:51] WordPress: post 142 salvo como 'publish'
