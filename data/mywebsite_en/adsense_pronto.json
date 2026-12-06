@@ -1,8 +1,8 @@
 {
-  "atualizado": "2026-12-05T19:05:05",
+  "atualizado": "2026-12-06T01:03:10",
   "publicados": 32,
   "meta": 30,
-  "pct": 67,
+  "pct": 95,
   "pronto": false,
   "itens": [
     {
@@ -22,16 +22,16 @@
     {
       "id": "pg_sobre",
       "rotulo": "Página: About Us",
-      "ok": false,
-      "detalhe": "falta",
+      "ok": true,
+      "detalhe": "https://mywebsiteofficial.com/about-us/",
       "peso": 2,
-      "criavel": true
+      "criavel": false
     },
     {
       "id": "pg_contato",
       "rotulo": "Página: Contact",
-      "ok": false,
-      "detalhe": "falta (informe o e-mail de contato)",
+      "ok": true,
+      "detalhe": "https://mywebsiteofficial.com/contact/",
       "peso": 2,
       "criavel": false
     },
@@ -46,10 +46,10 @@
     {
       "id": "pg_termos",
       "rotulo": "Página: Terms of Use and Disclaimer",
-      "ok": false,
-      "detalhe": "falta",
+      "ok": true,
+      "detalhe": "https://mywebsiteofficial.com/terms-of-use-and-disclaimer/",
       "peso": 2,
-      "criavel": true
+      "criavel": false
     },
     {
       "id": "https",
@@ -69,7 +69,7 @@
       "id": "menu",
       "rotulo": "Páginas obrigatórias ligadas no menu ou no rodapé",
       "ok": false,
-      "detalhe": "0 de 1 aparecem na página inicial; coloque no menu ou rodapé (Aparência > Menus)",
+      "detalhe": "0 de 4 aparecem na página inicial; coloque no menu ou rodapé (Aparência > Menus)",
       "peso": 1
     },
     {
