@@ -14,25 +14,15 @@
   "excerpt_len": 156,
   "seo_title_len": 50,
   "meta_len": 141,
-  "A tudo": {
-    "ok": 25
+  "H publish": {
+    "ok": 32
   },
-  "B sem tags": {
-    "ok": 26
+  "I capa": {
+    "erro": "500 Server Error: Internal Server Error for url: https://thedogbehaviorexpert.com/wp-json/wp/v2/posts",
+    "corpo": "{\"code\":\"internal_server_error\",\"message\":\"<p>H\\u00e1 um erro cr\\u00edtico no seu site.<\\/p><p><a href=\\\"https:\\/\\/wordpress.org\\/documentation\\/article\\/faq-troubleshooting\\/\\\">Saiba mais sobre a como resolver problemas do WordPress.<\\/a><\\/p>\",\"data\":{\"status\":500,\"error\":{\"type\":1,\"message\":\"Uncaught TypeError: Hostinger\\\\AiTheme\\\\Builder\\\\ImageManager::clean_external_image_data(): Argument #1 ($post_id) must be of type int, null given, called in \\/home\\/u301264571\\/domains\\/thedogbehaviorexp"
   },
-  "C sem seo": {
-    "ok": 27
-  },
-  "D sem excerpt": {
-    "ok": 28
-  },
-  "E metade": {
-    "ok": 29
-  },
-  "F so 20k": {
-    "ok": 30
-  },
-  "G corpo": {
-    "ok": 31
+  "J publish+capa": {
+    "erro": "500 Server Error: Internal Server Error for url: https://thedogbehaviorexpert.com/wp-json/wp/v2/posts",
+    "corpo": "{\"code\":\"internal_server_error\",\"message\":\"<p>H\\u00e1 um erro cr\\u00edtico no seu site.<\\/p><p><a href=\\\"https:\\/\\/wordpress.org\\/documentation\\/article\\/faq-troubleshooting\\/\\\">Saiba mais sobre a como resolver problemas do WordPress.<\\/a><\\/p>\",\"data\":{\"status\":500,\"error\":{\"type\":1,\"message\":\"Uncaught TypeError: Hostinger\\\\AiTheme\\\\Builder\\\\ImageManager::clean_external_image_data(): Argument #1 ($post_id) must be of type int, null given, called in \\/home\\/u301264571\\/domains\\/thedogbehaviorexp"
   }
 }
