@@ -1,18 +1,18 @@
 {
-  "atualizado": "2026-12-05T23:54:51-03:00",
+  "atualizado": "2026-12-06T00:16:36-03:00",
   "claude": {
-    "mes": 12.5472,
-    "hoje": 0.5559,
-    "chamadas_mes": 1291,
-    "buscas_web_mes": 416,
+    "mes": 13.1645,
+    "hoje": 1.1732,
+    "chamadas_mes": 1311,
+    "buscas_web_mes": 420,
     "por_tarefa": {
-      "pesquisa": 4.2748,
-      "escrita": 2.2334,
-      "escrita-retry-premium": 1.2292,
-      "revisao": 1.1809,
-      "briefing": 1.1757,
+      "pesquisa": 4.3011,
+      "escrita": 2.2599,
+      "escrita-retry-premium": 1.732,
+      "briefing": 1.2022,
+      "revisao": 1.1889,
       "links-fonte": 0.5468,
-      "escrita-retry": 0.4942,
+      "escrita-retry": 0.5175,
       "escrita-premium": 0.4892
     },
     "por_dia": {
@@ -20,9 +20,9 @@
       "2026-12-03": 4.786,
       "2026-12-04": 2.5893,
       "2026-12-05": 2.6705,
-      "2026-12-06": 0.5559
+      "2026-12-06": 1.1732
     },
-    "total_registrado": 12.5472,
+    "total_registrado": 13.1645,
     "limites": {
       "diario": 5,
       "mensal": 50,
@@ -38,8 +38,8 @@
       "base": 11.9998,
       "data": "2026-12-06T00:06:08.200Z"
     },
-    "gasto_desde_recarga": 0.5474,
-    "saldo_estimado": 5.41
+    "gasto_desde_recarga": 1.1647,
+    "saldo_estimado": 4.8
   },
   "dataforseo": {
     "conectado": true,
@@ -53,7 +53,7 @@
         "pesquisa": 2.0
       },
       "hoje": {
-        "dia": "2026-12-05",
+        "dia": "2026-12-06",
         "total": 0.0,
         "pesquisa": 0.0,
         "chamadas": 0,
@@ -68,11 +68,11 @@
     "limite": 75
   },
   "github": {
-    "usados": 3553,
+    "usados": 3555,
     "limite_sistema": 5500,
     "incluidos": 3000,
-    "excedente_min": 553,
-    "excedente_usd": 3.32,
+    "excedente_min": 555,
+    "excedente_usd": 3.33,
     "por_acao": {
       "antes do controle": 2750,
       "status": 25,
@@ -117,7 +117,7 @@
       "escrever": 16,
       "bing": 2,
       "ativo-lote": 29,
-      "wp-teste": 8
+      "wp-teste": 10
     }
   },
   "gratis": [
