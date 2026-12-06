@@ -1,9 +1,17 @@
 {
  "dia": "2026-12-06",
- "usd": 0.00389,
- "chamadas": 1,
- "buscas": 0,
+ "usd": 0.20062,
+ "chamadas": 10,
+ "buscas": 2,
  "por_tarefa": {
-  "ativo-lote": 0.00389
+  "ativo-lote": 0.00389,
+  "canibalizacao": 5e-05,
+  "briefing": 0.01304,
+  "outros": 0.00217,
+  "pesquisa": 0.01326,
+  "escrita": 0.00906,
+  "escrita-retry": 0.00783,
+  "escrita-retry-premium": 0.14327,
+  "revisao": 0.00805
  }
 }
