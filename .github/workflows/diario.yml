@@ -30,7 +30,7 @@ permissions:
 # que estiver na fila faz TODOS os pedidos pendentes: se o GitHub trocar uma execucao pendente
 # por outra mais nova, nada se perde. Acoes rapidas (status, bing...) rodam fora da fila.
 concurrency:
-  group: ${{ contains(fromJSON('["status","bing","config-site","pedido-rapido","duplicados","seo","confianca","links-internos","idioma","links","concorrencia","trocar-link","volumes","expandir","backlinks","consumo","lead-config","aluguel-ranking","aluguel-estrategia","aluguel-conectar","aluguel-relatorio","dominio","aluguel-landing","corrigir-textos","refazer-layout","remover-trechos","ga4","plugin","home","indexar-auto","acoes-auto","conteudo-auto","gsc-diario","plataformas","logo","configuracoes","velocidade","ofertas-drcash","tema","wp-teste","marca","fotos"]'), inputs.acao) && format('rapido-{0}', github.run_id) || (inputs.acao == 'ativo-lote' && format('lote-{0}', inputs.blog) || 'autopilot') }}
+  group: ${{ contains(fromJSON('["status","amazon-links","amazon-pautas","publicar-post","apagar-post","despublicar","bing","config-site","pedido-rapido","duplicados","seo","confianca","links-internos","idioma","links","concorrencia","trocar-link","volumes","expandir","backlinks","consumo","lead-config","aluguel-ranking","aluguel-estrategia","aluguel-conectar","aluguel-relatorio","dominio","aluguel-landing","corrigir-textos","refazer-layout","remover-trechos","ga4","plugin","home","indexar-auto","acoes-auto","conteudo-auto","gsc-diario","plataformas","logo","configuracoes","velocidade","ofertas-drcash","tema","wp-teste","marca","fotos"]'), inputs.acao) && format('rapido-{0}', github.run_id) || (inputs.acao == 'ativo-lote' && format('lote-{0}', inputs.blog) || 'autopilot') }}
   cancel-in-progress: false
 
 jobs:
