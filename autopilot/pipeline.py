@@ -257,6 +257,11 @@ def run_one(blog: Blog, keyword: str | None = None, dry_run: bool = False,
     if keyword:
         item = {"keyword": keyword, "secondary": [], "intent": "", "article_type": "",
                 "angle": "", "product_id": product_id, "category": blog.get("wp_category") or ""}
+        # se a palavra ja esta na fila, usa os dados da pauta (layout, intencao, secundarias, angulo)
+        noq = next((x for x in read_json(blog.data_dir / "queue.json", [])
+                    if str(x.get("keyword", "")).strip().lower() == keyword.strip().lower()), None)
+        if noq:
+            item = {**item, **{k: v for k, v in noq.items() if v not in (None, "")}, "product_id": product_id or noq.get("product_id") or ""}
     else:
         item = keywords.next_item(blog)
         if not item:
