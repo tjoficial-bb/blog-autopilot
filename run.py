@@ -339,6 +339,13 @@ def main() -> None:
         var = {"A tudo": base, "B sem tags": {**base, "tags": None}, "C sem seo": {**base, "seo_title": "", "meta_description": "", "focus_keyword": ""},
                "D sem excerpt": {**base, "excerpt": ""}, "E metade": {**base, "content": cheio[: len(cheio) // 2]},
                "F so 20k": {**base, "content": cheio[:20000]}, "G corpo": {**base, "content": art["html"]}}
+        try:
+            _m = wp.session.get(f"{wp.base}/media", params={"per_page": 3}, timeout=30).json()
+            mid = _m[0]["id"] if _m else None
+        except Exception:  # noqa: BLE001
+            mid = None
+        var = {"H publish": {**base, "status": "publish"}, "I capa": {**base, "featured_media": mid},
+               "J publish+capa": {**base, "status": "publish", "featured_media": mid}}
         res = {"tamanho_total": len(cheio), "palavras": len(art["html"].split()), "tags": art.get("tags"), "slug": art["slug"],
                "excerpt_len": len(art["excerpt"]), "seo_title_len": len(art["seo_title"]), "meta_len": len(art["meta_description"])}
         for nome, kw_ in var.items():
