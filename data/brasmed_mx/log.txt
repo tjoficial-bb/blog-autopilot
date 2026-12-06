@@ -357,3 +357,15 @@
 [2026-12-06T11:38:56] Rodada 1: nota=96.1 | palavras=2653 | promessas proibidas=0
 [2026-12-06T11:39:10] Imagens: capa + 3 imagens no corpo
 [2026-12-06T11:39:16] WordPress: post 195 salvo como 'publish'
+[2026-12-06T11:39:25] == Artigo: 'vitaminas para mejorar la vista'
+[2026-12-06T11:39:25] Produto: nenhum
+[2026-12-06T11:39:27] Pulado: 'vitaminas para mejorar la vista' tem a mesma intencao de busca de https://brasmed.com.mx/vitaminas-para-los-ojos-suplemento-para-mejorar-la-vista/
+[2026-12-06T11:39:27] ERRO no lote (vitaminas para mejorar la vista): RuntimeError: 'vitaminas para mejorar la vista' tem a mesma intencao de busca do post https://brasmed.com.mx/vitaminas-para-los-ojos-suplemento-para-mejorar-la-vista/: melhore aquele em vez de criar outro (evita canibalizacao no Google)
+[2026-12-06T11:39:27] Traceback (most recent call last):
+  File "/home/runner/work/blog-autopilot/blog-autopilot/run.py", line 430, in main
+    rep = _ro(b)
+          ^^^^^^
+  File "/home/runner/work/blog-autopilot/blog-autopilot/autopilot/pipeline.py", line 276, in run_one
+    raise RuntimeError(f"'{item['keyword']}' tem a mesma intencao de busca do post {canibal}: "
+RuntimeError: 'vitaminas para mejorar la vista' tem a mesma intencao de busca do post https://brasmed.com.mx/vitaminas-para-los-ojos-suplemento-para-mejorar-la-vista/: melhore aquele em vez de criar outro (evita canibalizacao no Google)
+
