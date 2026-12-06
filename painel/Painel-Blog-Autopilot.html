@@ -610,7 +610,7 @@ $("tabs").addEventListener("click",e=>{const t=e.target.closest("[data-t]")?.dat
 const opts=()=>Object.entries(BLOGS).map(([k,b])=>`<option value="${k}">${b.nome} (${b.pais})</option>`).join("");
 let VER_TODOS=false;try{VER_TODOS=localStorage.getItem("bap_ver_todos")==="1"}catch(e){}
 const gOpts=()=>'<option value="__todos">Todos os sites (todas as áreas)</option>'+opts();
-const gk=()=>{const v=gk();return v==="__todos"?(store.get("bap_blog")&&BLOGS[store.get("bap_blog")]?store.get("bap_blog"):Object.keys(BLOGS)[0]||""):v};
+const gk=()=>{const v=$("gSel").value;return v==="__todos"?(store.get("bap_blog")&&BLOGS[store.get("bap_blog")]?store.get("bap_blog"):Object.keys(BLOGS)[0]||""):v};
 for(const id of["wBlog","qBlog","pBlog","mBlog","nBlog","gBlog","fBlog","jBlog","lvBlog"]){$(id).innerHTML=opts();$(id).value=store.get("bap_blog")||"brasmed";$(id).addEventListener("change",e=>{store.set("bap_blog",e.target.value);sync(e.target.value)})}
 document.addEventListener("click",e=>{const a=e.target.closest("[data-novtodos]");if(!a)return;e.preventDefault();NOV_TODOS=a.dataset.novtodos==="1";renderNovidades()});
 function sync(v){if(v&&v!=="__todos"&&VER_TODOS){VER_TODOS=false;try{localStorage.setItem("bap_ver_todos","0")}catch(e){}}try{wLayOpts()}catch(e){}try{renderAuto()}catch(e){}for(const id of["wBlog","qBlog","pBlog","mBlog","nBlog","gBlog","fBlog","jBlog","gSel","lvBlog"])$(id).value=v;renderAluguel();renderBing();renderAgenda();renderDrafts();renderArtigos();$("arDet").innerHTML="";renderProdSel();renderQueue();renderProds();renderHist();renderGoogle();renderFeito();renderAjustes();renderConc();renderSaude();renderBl();try{renderNovidades()}catch(e){}}
