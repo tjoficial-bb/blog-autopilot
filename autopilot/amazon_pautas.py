@@ -31,7 +31,8 @@ def pesquisar(blog: Blog, n: int = 30, geral: bool = False, unico: bool = False)
                   f"{blog.get('niche') or 'saude e bem-estar'}). Pesquise na web e liste {n + 10} PRODUTOS ESPECIFICOS (marca + modelo) vendidos na Amazon "
                   "do pais, do nicho do site, que as pessoas procuram pelo nome (ex.: 'Blackroll Standard Faszienrolle Erfahrungen', 'Omron M500 Erfahrungen'). "
                   "Prefira produtos populares com muitas avaliacoes, concorrencia fraca na pagina 1 para a busca 'Marca Modelo Erfahrungen' e ticket de 25 a 200 euros. "
-                  "Nada de medicamento nem suplemento com promessa de cura. Em 'keyword' use 'Marca Modelo Erfahrungen' (ou 'Bewertung'); 'produto' e o nome completo; "
+                  "Inclua tambem alguns suplementos em capsulas/comprimidos populares (ex.: Magnesium, Vitamin D3, Omega-3, Zink, Ashwagandha, Kollagen) que as pessoas procuram pelo nome; "
+                  "nada de medicamento nem produto com promessa de cura ou alegacao de saude proibida (EU Health Claims). Em 'keyword' use 'Marca Modelo Erfahrungen' (ou 'Bewertung'); 'produto' e o nome completo; "
                   "'layout' sempre 'produto'. Evite: " + ", ".join(sorted(existentes)[:60]) + ". Em 'porque' 1 frase (demanda x dificuldade); em 'secundarias' 3 buscas relacionadas.")
     else:
       prompt = (f"Voce e estrategista de afiliados da Amazon. Site {blog.url} (idioma {blog.language_code}, pais {blog.country}, nicho: "
