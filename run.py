@@ -431,6 +431,18 @@ def main() -> None:
                 feitos += 1
                 print(f"[{args.blog}] {feitos}/{total} OK -> {rep.get('url') or rep['slug']}")
             except Exception as e:  # noqa: BLE001
+                if "mesma intencao de busca" in str(e):
+                    # pauta repetida de um post que ja existe: descarta da fila e segue (nao e erro)
+                    try:
+                        _q = _rj(b.data_dir / "queue.json", [])
+                        _q = [it for it in _q if it.get("keyword") != _prox]
+                        __import__("autopilot.storage", fromlist=["write_json"]).write_json(b.data_dir / "queue.json", _q)
+                        from autopilot.storage import log as _lg0
+                        _lg0(b.data_dir, f"pauta descartada (ja existe post com a mesma intencao): {_prox}")
+                    except Exception:  # noqa: BLE001
+                        pass
+                    total = max(feitos, min(total, feitos + len(_rj(b.data_dir / "queue.json", []))))
+                    continue
                 erros += 1
                 _msg = f"{type(e).__name__}: {str(e)[:600]}"
                 print(f"[{args.blog}] ERRO {erros}: {_msg}", flush=True)
