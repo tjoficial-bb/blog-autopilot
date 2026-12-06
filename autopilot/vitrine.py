@@ -45,6 +45,8 @@ def familia_do_artigo(blog: Blog, item: dict, product: Any) -> str | None:
     if ar == "marketplace":  # site de marketplace: artigo de compra sempre no modelo de loja/guia
         return "fisico" if (amazon.ativo(blog) or item.get("layout") in ("loja", "revista", "ranking", "comparador")) and \
             (amazon.eh_artigo_de_compra(item["keyword"], item.get("intent", "")) or item.get("layout")) else None
+    if item.get("layout") in ("loja", "revista", "ranking", "comparador") and amazon.ativo(blog):
+        return "fisico"  # pauta de guia de compra da Amazon em site de conteudo (ex.: brasmed.de)
     rede = str(_attr(product, "network") or "").lower() if product else ""
     if product and rede in DIGITAIS and p.get("layout_digital", "auto") != "nenhum" and \
             (item.get("intent") in ("review", "commercial", "transactional") or item.get("layout") in ("review", "bridge")):

@@ -1,0 +1,68 @@
+"""Pesquisa de oportunidades de guias de compra da Amazon (por site) e cria as pautas na fila.
+
+1) Claude pesquisa na web produtos de saude/bem-estar com busca real no pais, onde os concorrentes sao fracos
+   (sites pequenos, forum, Amazon/Idealo no topo) e que convertem (compra recorrente ou de impulso, ticket medio).
+2) Cada candidato e medido pelo autocomplete do Google (quantas buscas relacionadas existem = demanda).
+3) As melhores viram pautas com layout de loja/ranking/comparador (so essas saem no formato de guia de compra).
+"""
+from __future__ import annotations
+
+from datetime import datetime
+from typing import Any
+
+from . import keywords, llm
+from .config import Blog
+from .storage import read_json, registrar, write_json
+
+ESQ = {"type": "object", "properties": {"itens": {"type": "array", "items": {"type": "object", "properties": {
+    "keyword": {"type": "string"}, "produto": {"type": "string"}, "layout": {"type": "string", "enum": ["ranking", "comparador", "loja", "revista"]},
+    "dificuldade": {"type": "string", "enum": ["baixa", "media", "alta"]}, "demanda": {"type": "string", "enum": ["baixa", "media", "alta"]},
+    "porque": {"type": "string"}, "secundarias": {"type": "array", "items": {"type": "string"}}},
+    "required": ["keyword", "produto", "layout", "dificuldade", "demanda", "porque", "secundarias"]}}}, "required": ["itens"]}
+
+
+def pesquisar(blog: Blog, n: int = 30) -> str:
+    llm.checar_orcamento()
+    fila = read_json(blog.data_dir / "queue.json", [])
+    hist = read_json(blog.data_dir / "history.json", [])
+    existentes = {str(x.get("keyword", "")).lower() for x in fila} | {str(x.get("keyword", "")).lower() for x in (hist if isinstance(hist, list) else [])}
+    prompt = (f"Voce e estrategista de afiliados da Amazon. Site {blog.url} (idioma {blog.language_code}, pais {blog.country}, nicho: "
+              f"{blog.get('niche') or 'saude e bem-estar'}). Pesquise na web e liste {n + 15} oportunidades de GUIA DE COMPRA "
+              f"(ex.: 'Blutdruckmessgerät Test', 'beste Massagepistole') de produtos fisicos vendidos na Amazon do pais, ligados a saude/bem-estar.\n"
+              "Prefira: demanda real e constante; concorrencia fraca na pagina 1 (sites pequenos, blogs, foruns, sem grandes portais de teste); "
+              "ticket medio de 25 a 150 euros; poucas restricoes legais (nada de medicamento, suplemento com promessa de cura, dispositivo medico de risco). "
+              "Palavra-chave no idioma do site, como as pessoas digitam. Evite as que ja existem: " + ", ".join(sorted(existentes)[:60]) +
+              ". Em 'porque' diga em 1 frase o motivo (demanda x dificuldade). Em 'secundarias' de 3 a 4 buscas relacionadas.")
+    try:
+        resp = llm.client().messages.create(
+            model=blog.model, max_tokens=6000,
+            tools=[{"type": blog.get("web_search_tool", "web_search_20250305"), "name": "web_search", "max_uses": 6}],
+            messages=[{"role": "user", "content": prompt + "\n\nResponda com anotacoes da pesquisa (produtos, quem ranqueia, sinais de demanda)."}])
+        llm.record(resp, blog.model, "amazon-oportunidades")
+        notas = "\n".join(b.text for b in resp.content if getattr(b, "type", "") == "text")
+    except Exception as e:  # noqa: BLE001
+        notas = ""
+        print(f"  (sem pesquisa web: {e})")
+    d = llm.structured(prompt + "\n\nANOTACOES DA PESQUISA:\n" + (notas or "nenhuma"), ESQ, model=blog.model, max_tokens=8000, tag="amazon-oportunidades")
+    lang, pais = str(blog.language_code)[:2], str(blog.country)
+    pts = {"baixa": 0, "media": 1, "alta": 2}
+    cand: list[dict[str, Any]] = []
+    for it in d["itens"]:
+        k = it["keyword"].strip()
+        if not k or k.lower() in existentes:
+            continue
+        sug = keywords.autocomplete(k, lang, pais, expand=False)
+        score = len(sug) + 4 * pts[it["demanda"]] + 5 * (2 - pts[it["dificuldade"]])
+        cand.append({**it, "autocomplete": len(sug), "score": score})
+    cand.sort(key=lambda x: -x["score"])
+    novos = cand[:n]
+    agora = datetime.now().isoformat(timespec="seconds")
+    for it in novos:
+        fila.append({"keyword": it["keyword"], "secondary": it["secundarias"][:4], "intent": "commercial", "article_type": "guia de compra",
+                     "layout": it["layout"], "angle": f"Guia de compra independente: {it['produto']}", "why": it["porque"],
+                     "priority": 25, "product_id": "", "category": "", "volume": None, "difficulty": it["dificuldade"], "cpc": None,
+                     "origem": "amazon", "added_at": agora})
+    write_json(blog.data_dir / "queue.json", fila)
+    write_json(blog.data_dir / "amazon_oportunidades.json", {"em": agora, "itens": cand})
+    registrar(blog.data_dir, "pautas amazon", f"{len(novos)} guias de compra adicionados a fila", blog.url, [i["keyword"] for i in novos])
+    return f"{len(novos)} pautas da Amazon adicionadas: " + "; ".join(f"{i['keyword']} (demanda {i['demanda']}, dificuldade {i['dificuldade']})" for i in novos[:12])
