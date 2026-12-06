@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Blog Autopilot Helper
  * Description: Blog Autopilot: campos SEO (Rank Math/Yoast/All in One SEO) pela API, barra de CTA no celular, robots.txt liberado para IAs, /llms.txt e aviso IndexNow (Bing/ChatGPT) ao publicar.
- * Version: 1.35
+ * Version: 1.36
  *
  * Instalacao: envie este arquivo para wp-content/mu-plugins/ (crie a pasta se nao existir).
  * Ou compacte em .zip e instale em Plugins > Adicionar novo > Enviar plugin.
@@ -19,7 +19,7 @@ if (defined('BAP_CARREGADO') || function_exists('bap_indexnow_key')) {
     return;
 }
 define('BAP_CARREGADO', __FILE__);
-defined('BAP_VERSION') || define('BAP_VERSION', '1.35');
+defined('BAP_VERSION') || define('BAP_VERSION', '1.36');
 // Seguranca: se este arquivo causar um erro fatal, volta sozinho para a copia anterior (.bak) no proximo acesso
 register_shutdown_function(function () {
     $e = error_get_last();
@@ -1033,3 +1033,43 @@ add_action('rest_api_init', function () {
         },
     ));
 });
+
+
+// 11) SEO/leitura: linha "Atualizado em + tempo de leitura" no topo do post, trilha (BreadcrumbList) e
+//     dados do site (WebSite + Organization) na home. Sem imagem e sem fonte externa (nao pesa).
+add_filter('the_content', function ($c) {
+    if (!is_singular('post') || !in_the_loop() || !is_main_query()) return $c;
+    $loc = strtolower(substr(get_locale(), 0, 2));
+    $t = array(
+        'pt' => array('Atualizado em', 'min de leitura'), 'de' => array('Aktualisiert am', 'Min. Lesezeit'),
+        'es' => array('Actualizado el', 'min de lectura'), 'fr' => array('Mis à jour le', 'min de lecture'),
+        'en' => array('Updated', 'min read'),
+    );
+    $x = isset($t[$loc]) ? $t[$loc] : $t['en'];
+    $palavras = str_word_count(wp_strip_all_tags($c));
+    $min = max(1, (int) round($palavras / 220));
+    $data = get_the_modified_date('Y-m-d');
+    $txt = date_i18n(get_option('date_format'), strtotime($data));
+    $linha = '<p class="bap-meta"><time datetime="' . esc_attr($data) . '">' . esc_html($x[0] . ' ' . $txt) . '</time> · ' . (int) $min . ' ' . esc_html($x[1]) . '</p>';
+    return $linha . $c;
+}, 5);
+
+add_action('wp_head', function () {
+    echo '<style>.bap-meta{font-size:.85rem;color:#5f6f66;margin:0 0 14px}</style>' . "\n";
+    if (is_singular('post')) {
+        $cats = get_the_category();
+        $itens = array(array('@type' => 'ListItem', 'position' => 1, 'name' => get_bloginfo('name'), 'item' => home_url('/')));
+        if (!empty($cats)) $itens[] = array('@type' => 'ListItem', 'position' => 2, 'name' => $cats[0]->name, 'item' => get_category_link($cats[0]->term_id));
+        $itens[] = array('@type' => 'ListItem', 'position' => count($itens) + 1, 'name' => get_the_title(), 'item' => get_permalink());
+        echo '<script type="application/ld+json">' . wp_json_encode(array('@context' => 'https://schema.org', '@type' => 'BreadcrumbList', 'itemListElement' => $itens), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . "</script>\n";
+    }
+    if (is_front_page()) {
+        $logo = get_theme_mod('custom_logo') ? wp_get_attachment_image_url(get_theme_mod('custom_logo'), 'full') : '';
+        $org = array('@type' => 'Organization', 'name' => get_bloginfo('name'), 'url' => home_url('/'));
+        if ($logo) $org['logo'] = $logo;
+        echo '<script type="application/ld+json">' . wp_json_encode(array('@context' => 'https://schema.org', '@graph' => array(
+            array('@type' => 'WebSite', 'name' => get_bloginfo('name'), 'url' => home_url('/'), 'inLanguage' => get_bloginfo('language'),
+                  'potentialAction' => array('@type' => 'SearchAction', 'target' => home_url('/?s={q}'), 'query-input' => 'required name=q')),
+            $org)), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . "</script>\n";
+    }
+}, 20);
