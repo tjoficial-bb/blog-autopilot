@@ -1,17 +1,17 @@
 {
-  "atualizado": "2026-12-06T13:25:33-03:00",
+  "atualizado": "2026-12-06T13:25:35-03:00",
   "claude": {
-    "mes": 18.6485,
-    "hoje": 6.6573,
-    "chamadas_mes": 2105,
-    "buscas_web_mes": 723,
+    "mes": 18.586,
+    "hoje": 6.5947,
+    "chamadas_mes": 2096,
+    "buscas_web_mes": 719,
     "por_tarefa": {
-      "pesquisa": 5.6161,
-      "escrita": 2.8815,
-      "briefing": 2.534,
+      "pesquisa": 5.6028,
+      "escrita": 2.8769,
+      "briefing": 2.5207,
       "escrita-retry-premium": 1.9109,
-      "revisao": 1.4831,
-      "amazon-pesquisa": 1.0974,
+      "revisao": 1.4792,
+      "amazon-pesquisa": 1.0732,
       "escrita-retry": 0.6471,
       "links-fonte": 0.5468
     },
@@ -20,9 +20,9 @@
       "2026-12-03": 4.786,
       "2026-12-04": 2.5893,
       "2026-12-05": 2.6705,
-      "2026-12-06": 6.6573
+      "2026-12-06": 6.5947
     },
-    "total_registrado": 18.6485,
+    "total_registrado": 18.586,
     "limites": {
       "diario": 15,
       "mensal": 70
@@ -32,8 +32,8 @@
       "base": 11.9998,
       "data": "2026-12-06T00:06:08.200Z"
     },
-    "gasto_desde_recarga": 6.6487,
-    "saldo_estimado": -0.69
+    "gasto_desde_recarga": 6.5862,
+    "saldo_estimado": -0.63
   },
   "dataforseo": {
     "conectado": true,
@@ -62,11 +62,11 @@
     "limite": 75
   },
   "github": {
-    "usados": 4028,
+    "usados": 4042,
     "limite_sistema": 2500,
     "incluidos": 3000,
-    "excedente_min": 1028,
-    "excedente_usd": 6.17,
+    "excedente_min": 1042,
+    "excedente_usd": 6.25,
     "por_acao": {
       "antes do controle": 2750,
       "status": 25,
@@ -119,7 +119,8 @@
       "amazon-pautas": 12,
       "despublicar": 2,
       "apagar-post": 2,
-      "publicar-post": 2
+      "publicar-post": 2,
+      "amazon-links": 14
     }
   },
   "gratis": [
