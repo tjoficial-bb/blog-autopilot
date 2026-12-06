@@ -93,7 +93,9 @@ a:hover{{color:var(--bap-a)}}
 .paging-navigation .page-numbers{{padding:8px 14px;border:1px solid var(--bap-b);border-radius:999px;background:var(--bap-c);color:var(--bap-t);text-decoration:none}}
 .paging-navigation .page-numbers.current{{background:var(--bap-p);border-color:var(--bap-p);color:#fff}}
 /* artigo */
-.single .site-main,.page .site-main{{max-width:820px;margin:0 auto}}
+body.single .site-main,body.page .site-main{{max-width:820px;margin-left:auto!important;margin-right:auto!important}}
+body.single .content-area,body.page .content-area{{width:100%}}
+.blog .entry-meta .tags-links,.archive .entry-meta .tags-links,.search .entry-meta .tags-links,.blog .entry-meta .cat-links,.archive .entry-meta .cat-links,.search .entry-meta .cat-links{{display:none}}
 .single .inside-article,.page .inside-article{{padding:clamp(20px,4.5vw,52px)}}
 .single .entry-title,.page .entry-title{{font-size:clamp(1.75rem,4.2vw,2.55rem);margin-bottom:.4em}}
 .single .post-image img,.page .post-image img{{width:100%;height:auto;border-radius:calc(var(--bap-r) - 4px);margin:0 0 1.4em}}
