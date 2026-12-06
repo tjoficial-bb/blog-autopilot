@@ -111,3 +111,53 @@ def titulos(blog: Blog) -> str:
         wp.update_post(p["id"], {"title": d["h1"], "meta": {"rank_math_title": d["seo_title"], "rank_math_description": d["meta"]}})
         out.append(f"{atual}  ->  {d['h1']}")
     return "\n  ".join(out) or "nenhum titulo para ajustar"
+
+
+# ---------------- fotos reais dos produtos (SiteStripe) ----------------
+_URL_IMG = re.compile(r'(https?://[^\s"\'<>]+?\.(?:jpg|jpeg|png|webp))', re.I)
+
+
+def carregar_fotos(blog: Blog) -> dict[str, str]:
+    """ASIN -> URL da imagem hospedada na Amazon (colada pelo dono via SiteStripe). Aceita a URL ou o codigo <img ...> inteiro."""
+    from .storage import read_json
+    d = read_json(blog.data_dir / "fotos_amazon.json", {})
+    out = {}
+    for asin, v in (d.get("fotos") if isinstance(d, dict) and "fotos" in d else d).items():
+        m = _URL_IMG.search(str(v or ""))
+        if m and re.fullmatch(r"[A-Z0-9]{10}", asin):
+            out[asin] = m.group(1)
+    return out
+
+
+_A_IMG = re.compile(r'(<a class="bap-(?:lx-pimg|hr-img)" href="https://www\.amazon\.[a-z.]+/dp/([A-Z0-9]{10})[^"]*"[^>]*>)<img src="[^"]*"')
+
+
+def fotos(blog: Blog) -> str:
+    """Lista os produtos dos guias publicados em data/<blog>/fotos_amazon.json e troca os cartoes desenhados pelas fotos informadas."""
+    from .storage import read_json, write_json
+    wp = WordPress(blog)
+    mapa = carregar_fotos(blog)
+    arq = blog.data_dir / "fotos_amazon.json"
+    cur = read_json(arq, {})
+    lista = dict(cur.get("fotos", cur)) if isinstance(cur, dict) else {}
+    nomes = dict(cur.get("produtos", {})) if isinstance(cur, dict) else {}
+    trocados = 0
+    for p in wp.all_posts():
+        raw = wp.get_post(p["id"])["content"]["raw"]
+        if "bap-lx" not in raw or "/dp/" not in raw:
+            continue
+        for m in re.finditer(r'href="https://www\.amazon\.[a-z.]+/dp/([A-Z0-9]{10})[^"]*"[^>]*><img [^>]*alt="([^"]*)"', raw):
+            lista.setdefault(m.group(1), "")
+            nomes.setdefault(m.group(1), m.group(2))
+        for a in set(DIRETO.findall(raw)):
+            lista.setdefault(a, "")
+        if not mapa:
+            continue
+        novo = _A_IMG.sub(lambda m: f'{m.group(1)}<img src="{mapa[m.group(2)]}"' if m.group(2) in mapa else m.group(0), raw)
+        if novo != raw:
+            wp.update_post(p["id"], {"content": novo})
+            trocados += 1
+    write_json(arq, {"instrucoes": "Cole em 'fotos' a URL da imagem (SiteStripe > Imagem) de cada ASIN; depois rode amazon-links com kw 'fotos'.",
+                     "produtos": nomes, "fotos": lista})
+    falta = [a for a, v in lista.items() if not v]
+    return f"{trocados} guias atualizados com fotos reais; {len(mapa)} fotos informadas; {len(falta)} produtos ainda sem foto"

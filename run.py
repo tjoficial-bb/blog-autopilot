@@ -597,6 +597,9 @@ def main() -> None:
 
     if args.acao == "amazon-links":
         from autopilot import amazon_links
+        if (args.kw or "").strip() == "fotos":
+            print(f"[{args.blog}] AMAZON-FOTOS: {amazon_links.fotos(blogs[args.blog])}", flush=True)
+            return
         print(f"[{args.blog}] AMAZON-LINKS:\n  " + amazon_links.auditar(blogs[args.blog], corrigir=(args.kw or "").strip() != "ver"), flush=True)
         return
 

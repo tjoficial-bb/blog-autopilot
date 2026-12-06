@@ -113,6 +113,16 @@ def aplicar(blog: Blog, item: dict, product: Any, final_html: str) -> tuple[str,
                     pos = next((k + 1 for k, x in enumerate(ps_) if x is pr), n_)
                     mm = wp_.upload_media(imagens_produto.cartao(pr, pos, lang_, slug_k), f"{slug_k}-{pos}.jpg", alt=pr["nome"])
                     pr["imagem"] = mm.get("source_url") or ""
+                try:  # foto real informada pelo dono (SiteStripe, hospedada na Amazon) tem prioridade sobre o cartao desenhado
+                    from .amazon_links import carregar_fotos
+                    reais = carregar_fotos(blog)
+                    for pr in dados["produtos"]:
+                        if reais.get(pr.get("asin") or ""):
+                            pr["imagem"] = reais[pr["asin"]]
+                    if unico and reais.get(dados["produtos"][0].get("asin") or ""):
+                        dados["imagem"] = reais[dados["produtos"][0]["asin"]]
+                except Exception:  # noqa: BLE001
+                    pass
             except Exception as e:  # noqa: BLE001
                 print(f"  (sem imagens de produto: {e})", flush=True)
         elif fam == "digital":
