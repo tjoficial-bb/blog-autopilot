@@ -135,6 +135,17 @@ def refazer_layout(blog: Blog, post_url: str) -> str:
             tirados += 1
     limpo = str(sopa)
     item = {"keyword": alvo["title"]["rendered"], "intent": "transactional", "layout": None}
+    try:  # pauta de guia de compra da Amazon: usa os dados da fila (palavra-chave e layout)
+        import re as _re
+        from .storage import read_json as _rj
+        fold = lambda t: _re.sub(r"[^a-z0-9]+", "-", str(t).lower().translate(str.maketrans({"ä": "a", "ö": "o", "ü": "u", "ß": "ss"}))).strip("-")  # noqa: E731
+        slug = post_url.rstrip("/").split("/")[-1]
+        for x in _rj(blog.data_dir / "queue.json", []) + _rj(blog.data_dir / "history.json", []):
+            if x.get("layout") and fold(x.get("keyword")) == slug:
+                item = {**item, "keyword": x["keyword"], "layout": x["layout"]}
+                break
+    except Exception:  # noqa: BLE001
+        pass
     novo, modelo = aplicar(blog, item, None, limpo)
     if not modelo:
         raise RuntimeError("Este site nao esta marcado como site de aluguel (Ajustes > Tipo deste site)")
