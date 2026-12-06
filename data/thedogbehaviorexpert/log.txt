@@ -179,3 +179,19 @@ RuntimeError: Resposta cortada (max_tokens); aumente max_tokens
 [2026-12-06T03:39:55] Imagens: capa + 3 imagens no corpo
 [2026-12-06T03:40:02] Layout 'bridge' (digital) aplicado no artigo
 [2026-12-06T03:40:05] WordPress: post 72 salvo como 'publish'
+[2026-12-06T03:40:13] == Artigo: 'brain training for dogs review'
+[2026-12-06T03:40:13] Produto: Brain Training for Dogs
+[2026-12-06T03:40:43] Briefing proprio pronto: 48 termos, meta ~2000 palavras
+[2026-12-06T03:44:16] ERRO no lote (brain training for dogs review): RuntimeError: Resposta cortada (max_tokens); aumente max_tokens
+[2026-12-06T03:44:16] : str(e)[:120], "corpo": (resp.text[:500] if resp is not None else "")}
+          ^^^^^^
+  File "/home/runner/work/blog-autopilot/blog-autopilot/autopilot/pipeline.py", line 328, in run_one
+    article = writer.write_article(blog, item, brief, product, links, notes, existing=existing)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/blog-autopilot/blog-autopilot/autopilot/writer.py", line 272, in write_article
+    return llm.structured(prompt + aviso2, ARTICLE_SCHEMA, system=system, model=model,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/blog-autopilot/blog-autopilot/autopilot/llm.py", line 158, in structured
+    raise RuntimeError("Resposta cortada (max_tokens); aumente max_tokens")
+RuntimeError: Resposta cortada (max_tokens); aumente max_tokens
+
