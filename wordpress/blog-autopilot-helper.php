@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Blog Autopilot Helper
  * Description: Blog Autopilot: campos SEO (Rank Math/Yoast/All in One SEO) pela API, barra de CTA no celular, robots.txt liberado para IAs, /llms.txt e aviso IndexNow (Bing/ChatGPT) ao publicar.
- * Version: 1.31
+ * Version: 1.32
  *
  * Instalacao: envie este arquivo para wp-content/mu-plugins/ (crie a pasta se nao existir).
  * Ou compacte em .zip e instale em Plugins > Adicionar novo > Enviar plugin.
@@ -19,7 +19,7 @@ if (defined('BAP_CARREGADO') || function_exists('bap_indexnow_key')) {
     return;
 }
 define('BAP_CARREGADO', __FILE__);
-defined('BAP_VERSION') || define('BAP_VERSION', '1.31');
+defined('BAP_VERSION') || define('BAP_VERSION', '1.32');
 // Seguranca: se este arquivo causar um erro fatal, volta sozinho para a copia anterior (.bak) no proximo acesso
 register_shutdown_function(function () {
     $e = error_get_last();
@@ -873,3 +873,97 @@ add_filter('script_loader_tag', function ($tag, $h, $src) {
 }, 10, 3);
 // sem avatares do Gravatar no site (pedido externo que atrasa e nao aparece autor)
 add_filter('pre_option_show_avatars', function ($v) { return (!is_admin() && bap_vel('sem_gravatar')) ? '0' : $v; });
+
+
+// 9) Tema: instala/ativa um tema do wordpress.org, grava ajustes, CSS do modelo de design, menu e rodape
+//    So administradores. Usado pela acao "tema" do sistema (modelos em config/temas).
+add_action('wp_head', function () {
+    $css = get_option('bap_tema_css', '');
+    if ($css) echo '<style id="bap-tema">' . $css . '</style>' . "\n";
+}, 99);
+add_filter('generate_copyright', function ($c) {
+    $t = get_option('bap_tema_rodape', '');
+    return $t ? wp_kses_post($t) : $c;
+});
+add_action('rest_api_init', function () {
+    register_rest_route('autopilot/v1', '/tema', array(
+        'methods' => 'POST',
+        'permission_callback' => function () { return current_user_can('manage_options'); },
+        'callback' => 'bap_tema_aplicar',
+    ));
+});
+function bap_tema_aplicar($req) {
+    $slug = sanitize_key((string) ($req->get_param('slug') ?: 'generatepress'));
+    $passos = array();
+    require_once ABSPATH . 'wp-admin/includes/file.php';
+    require_once ABSPATH . 'wp-admin/includes/theme.php';
+    require_once ABSPATH . 'wp-admin/includes/class-wp-upgrader.php';
+    if (!class_exists('WP_Ajax_Upgrader_Skin')) require_once ABSPATH . 'wp-admin/includes/class-wp-ajax-upgrader-skin.php';
+    $tema = wp_get_theme($slug);
+    if (!$tema->exists()) {
+        WP_Filesystem();
+        $api = themes_api('theme_information', array('slug' => $slug, 'fields' => array('sections' => false)));
+        if (is_wp_error($api)) return new WP_Error('bap_tema_api', 'Tema nao encontrado no wordpress.org: ' . $api->get_error_message(), array('status' => 400));
+        $skin = new WP_Ajax_Upgrader_Skin();
+        $up = new Theme_Upgrader($skin);
+        $r = $up->install($api->download_link);
+        if (is_wp_error($r) || !$r) {
+            $msg = is_wp_error($r) ? $r->get_error_message() : implode(' | ', array_map('strval', (array) $skin->get_errors()->get_error_messages()));
+            return new WP_Error('bap_tema_install', 'Falha ao instalar o tema: ' . $msg, array('status' => 500));
+        }
+        wp_clean_themes_cache();
+        $tema = wp_get_theme($slug);
+        if (!$tema->exists()) return new WP_Error('bap_tema_install', 'Tema instalado mas nao encontrado', array('status' => 500));
+        $passos[] = 'tema instalado: ' . $tema->get('Name') . ' ' . $tema->get('Version');
+    } else {
+        $passos[] = 'tema ja instalado: ' . $tema->get('Name') . ' ' . $tema->get('Version');
+    }
+    if (get_stylesheet() !== $slug) { switch_theme($slug); $passos[] = 'tema ativado'; }
+    // ajustes do tema (GeneratePress guarda tudo em generate_settings)
+    $gp = $req->get_param('settings');
+    if (is_array($gp) && $gp) {
+        $atual = get_option('generate_settings', array());
+        if (!is_array($atual)) $atual = array();
+        update_option('generate_settings', array_merge($atual, $gp));
+        $passos[] = 'ajustes do tema gravados (' . count($gp) . ')';
+    }
+    $css = $req->get_param('css');
+    if (is_string($css)) { update_option('bap_tema_css', wp_strip_all_tags($css), false); $passos[] = 'CSS do modelo gravado (' . strlen($css) . ' bytes)'; }
+    $rod = $req->get_param('rodape');
+    if (is_string($rod)) update_option('bap_tema_rodape', $rod, false);
+    $modelo = $req->get_param('modelo');
+    if ($modelo) update_option('bap_tema_modelo', sanitize_text_field((string) $modelo), false);
+    // menu principal
+    $itens = $req->get_param('menu');
+    if (is_array($itens) && $itens) {
+        $nome = 'Principal';
+        $m = wp_get_nav_menu_object($nome);
+        $mid = $m ? $m->term_id : wp_create_nav_menu($nome);
+        if (!is_wp_error($mid)) {
+            foreach ((array) wp_get_nav_menu_items($mid) as $it) wp_delete_post($it->ID, true);
+            foreach ($itens as $i => $it) {
+                if (empty($it['titulo']) || empty($it['url'])) continue;
+                wp_update_nav_menu_item($mid, 0, array(
+                    'menu-item-title' => sanitize_text_field($it['titulo']), 'menu-item-url' => esc_url_raw($it['url']),
+                    'menu-item-type' => 'custom', 'menu-item-status' => 'publish', 'menu-item-position' => $i + 1));
+            }
+            $loc = get_theme_mod('nav_menu_locations', array());
+            if (!is_array($loc)) $loc = array();
+            $loc['primary'] = $mid;
+            set_theme_mod('nav_menu_locations', $loc);
+            $passos[] = 'menu principal com ' . count($itens) . ' itens';
+        }
+    }
+    // limpa o conteudo de exemplo do WordPress (so se ainda for o padrao)
+    if ($req->get_param('limpar_exemplo')) {
+        foreach (array('hello-world' => 'post', 'sample-page' => 'page') as $s => $tp) {
+            $q = get_posts(array('name' => $s, 'post_type' => $tp, 'post_status' => 'any', 'numberposts' => 1));
+            if ($q && (strpos((string) $q[0]->post_content, 'Welcome to WordPress') !== false || strpos((string) $q[0]->post_content, 'Bem-vindo') !== false || strpos((string) $q[0]->post_content, 'Boas-vindas') !== false || strpos((string) $q[0]->post_content, 'página de exemplo') !== false
+                || strpos((string) $q[0]->post_content, 'This is an example') !== false || strpos((string) $q[0]->post_content, 'Este é um exemplo') !== false)) {
+                wp_delete_post($q[0]->ID, true); $passos[] = 'removido conteudo de exemplo: ' . $s;
+            }
+        }
+    }
+    if (function_exists('bap_limpar_cache')) bap_limpar_cache();
+    return array('ok' => true, 'tema' => get_stylesheet(), 'passos' => $passos);
+}
