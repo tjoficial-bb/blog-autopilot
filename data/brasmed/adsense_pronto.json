@@ -1,8 +1,8 @@
 {
-  "atualizado": "2026-12-06T00:43:26",
+  "atualizado": "2026-12-06T01:00:09",
   "publicados": 72,
   "meta": 30,
-  "pct": 83,
+  "pct": 87,
   "pronto": false,
   "itens": [
     {
@@ -30,8 +30,8 @@
     {
       "id": "pg_contato",
       "rotulo": "Página: Kontakt",
-      "ok": false,
-      "detalhe": "falta (informe o e-mail de contato)",
+      "ok": true,
+      "detalhe": "https://brasmed.de/kontakt/",
       "peso": 2,
       "criavel": false
     },
@@ -76,8 +76,8 @@
     {
       "id": "menu",
       "rotulo": "Páginas obrigatórias ligadas no menu ou no rodapé",
-      "ok": true,
-      "detalhe": "2 de 3 aparecem na página inicial; coloque no menu ou rodapé (Aparência > Menus)",
+      "ok": false,
+      "detalhe": "2 de 4 aparecem na página inicial; coloque no menu ou rodapé (Aparência > Menus)",
       "peso": 1
     },
     {
