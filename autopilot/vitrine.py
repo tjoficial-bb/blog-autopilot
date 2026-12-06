@@ -77,6 +77,7 @@ def aplicar(blog: Blog, item: dict, product: Any, final_html: str) -> tuple[str,
     """Devolve (html, modelo usado ou None)."""
     fam = familia_do_artigo(blog, item, product)
     if not fam:
+        print(f"  Layout: sem familia para '{item.get('keyword')}' (layout={item.get('layout')})", flush=True)
         return final_html, None
     p = _prefs(blog)
     eh_pagina = str(item.get("article_type") or "").startswith("pagina")  # paginas de servico/regiao e paginas ponte
@@ -108,6 +109,7 @@ def aplicar(blog: Blog, item: dict, product: Any, final_html: str) -> tuple[str,
         return novo, modelo
     except Exception as e:  # noqa: BLE001
         log(blog.data_dir, f"Layout {modelo}: nao aplicado ({e})")
+        print(f"  Layout {modelo}: nao aplicado ({type(e).__name__}: {e})", flush=True)
         return final_html, None
 
 
