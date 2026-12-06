@@ -254,3 +254,20 @@ RuntimeError: Resposta cortada (max_tokens); aumente max_tokens
 [2026-12-06T04:17:55] Rodada 1: nota=100.0 | palavras=3454 | promessas proibidas=0
 [2026-12-06T04:18:02] Imagens: capa + 3 imagens no corpo
 [2026-12-06T04:18:05] WordPress: post 82 salvo como 'publish'
+[2026-12-06T04:18:09] == Artigo: 'dog mental stimulation games indoors'
+[2026-12-06T04:18:09] Produto: Brain Training for Dogs
+[2026-12-06T04:18:41] Briefing proprio pronto: 54 termos, meta ~2000 palavras
+[2026-12-06T04:22:22] ERRO no lote (dog mental stimulation games indoors): RuntimeError: Resposta cortada (max_tokens); aumente max_tokens
+[2026-12-06T04:22:22] og-autopilot/blog-autopilot/run.py", line 424, in main
+    rep = _ro(b)
+          ^^^^^^
+  File "/home/runner/work/blog-autopilot/blog-autopilot/autopilot/pipeline.py", line 328, in run_one
+    article = writer.write_article(blog, item, brief, product, links, notes, existing=existing)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/blog-autopilot/blog-autopilot/autopilot/writer.py", line 272, in write_article
+    return llm.structured(prompt + aviso2, ARTICLE_SCHEMA, system=system, model=model,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/blog-autopilot/blog-autopilot/autopilot/llm.py", line 158, in structured
+    raise RuntimeError("Resposta cortada (max_tokens); aumente max_tokens")
+RuntimeError: Resposta cortada (max_tokens); aumente max_tokens
+
