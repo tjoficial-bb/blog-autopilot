@@ -174,6 +174,11 @@ FOCO LOCAL: o artigo e para quem mora ou precisa do servico em {pal['cidade']}{'
 - Use as buscas reais abaixo com naturalidade: a principal no primeiro paragrafo e as secundarias nos H2 e na FAQ, quando couber. Nao repita a mesma busca em excesso.
 - BUSCAS REAIS NA CIDADE (volume/mes): principal = {pal['principal'].get('keyword')} ({pal['principal'].get('volume') or 0}); secundarias = {sec}.
 """
+    if item.get("layout") in ("loja", "revista", "ranking", "comparador"):
+        area_block += ("\nREGRAS DE TITULO DO GUIA DE COMPRA (obrigatorias): NAO afirme que a redacao testou os produtos. Nao use 'Test', "
+                       "'Testsieger' nem 'getestet' no h1/seo_title (a redacao analisa testes e dados de fabricantes, nao testa em laboratorio). "
+                       "Varie o formato: 'X kaufen: N Modelle im Vergleich', 'Welche X ist die richtige? Ratgeber 2026', 'X Empfehlungen: so waehlst du richtig', "
+                       "'Die besten X im Ueberblick'. No texto, diga com honestidade: 'Wir haben Testberichte, Herstellerangaben und Nutzerfeedback ausgewertet'.\n")
     prompt = f"""Escreva o artigo completo.
 {refresh_block}
 {area_block}

@@ -80,3 +80,34 @@ def auditar(blog: Blog, corrigir: bool = True) -> str:
     resumo = (f"{total_dir} links diretos, {total_busca} de busca antes; {total_ok} trocados; "
               f"{len(ruins)} sem ASIN confirmado: " + "; ".join(ruins[:15]))
     return "\n  ".join(linhas + [resumo])
+
+
+TITULOS = {"type": "object", "properties": {"h1": {"type": "string"}, "seo_title": {"type": "string"}, "meta": {"type": "string"}},
+           "required": ["h1", "seo_title", "meta"]}
+
+
+def titulos(blog: Blog) -> str:
+    """Reescreve os titulos dos guias (sem 'Test'/'Testsieger': a redacao nao testa os produtos) e varia o formato."""
+    wp = WordPress(blog)
+    formatos = ["{X} kaufen: {N} Modelle im Vergleich", "Welche {X} ist die richtige? Ratgeber {A}", "{X} Empfehlungen: so wählst du richtig",
+                "Die besten {X} im Überblick ({A})", "{X}: Worauf du beim Kauf achten solltest", "{X} im Vergleich: {N} Optionen {A}"]
+    out, i = [], 0
+    for p in wp.all_posts():
+        raw = wp.get_post(p["id"])["content"]["raw"]
+        if "bap-lx" not in raw or "amazon." not in raw:
+            continue
+        atual = re.sub(r"<[^>]+>", "", p["title"]["rendered"])
+        if not re.search(r"(?i)\btest|getestet", atual):
+            continue
+        llm.checar_orcamento()
+        nomes = re.findall(r'class="bap-lx-title">(?:\d+\.\s*)?([^<]+)', raw)[:6]
+        formato = formatos[i % len(formatos)]
+        i += 1
+        d = llm.structured(
+            f"Titulo atual de um guia de compra alemao (afiliado Amazon): '{atual}'. Produtos: {nomes}.\n"
+            f"Reescreva h1 e seo_title (ate 60 caracteres, termo principal no inicio) e meta (ate 150) em alemao, sem as palavras Test/Testsieger/getestet "
+            f"(a redacao NAO testou os produtos), sem prometer cura. Formato sugerido: '{formato}' (X = tipo de produto, N = numero de produtos, A = 2026). "
+            "Natuerlich, nao identico aos outros guias.", TITULOS, model=blog.model, max_tokens=600, tag="amazon-titulos")
+        wp.update_post(p["id"], {"title": d["h1"], "meta": {"rank_math_title": d["seo_title"], "rank_math_description": d["meta"]}})
+        out.append(f"{atual}  ->  {d['h1']}")
+    return "\n  ".join(out) or "nenhum titulo para ajustar"

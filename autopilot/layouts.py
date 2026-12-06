@@ -17,7 +17,7 @@ import re
 from typing import Any, Callable
 
 T = {
-    "de": dict(escolha="Unsere Empfehlungen auf einen Blick", melhor="Testsieger", custo="Preis-Leistungs-Tipp", premium="Premium-Wahl",
+    "de": dict(escolha="Unsere Empfehlungen auf einen Blick", melhor="Unsere Empfehlung", custo="Preis-Leistungs-Tipp", premium="Premium-Wahl",
                botao="Preis auf Amazon prüfen", tabela="Vergleichstabelle", produto="Produkt", ideal="Ideal für", nota="Bewertung der Redaktion",
                pros="Vorteile", contras="Nachteile", dados="Wichtigste Daten", ver="Ansehen", como="So haben wir ausgewählt",
                vencedor="Unsere Wahl", tambem="Auch gut", veredito="Fazit", ranking="Die besten im Vergleich", criterios="Bewertung im Detail",
@@ -156,7 +156,7 @@ def _aviso(txt: str) -> str:
 
 HERO = {
     "de": dict(tag="🏆 Unsere Top-Empfehlung", btn="Aktuellen Preis auf Amazon ansehen →", mais="Weitere starke Alternativen", btn2="Zum Angebot →",
-               chips=["Unabhängig recherchiert", "Für dich ohne Mehrkosten", "Verfügbarkeit direkt prüfen"], kicker="Jetzt Testsieger ansehen"),
+               chips=["Unabhängig recherchiert", "Für dich ohne Mehrkosten", "Verfügbarkeit direkt prüfen"], kicker="Jetzt Empfehlung ansehen"),
     "en": dict(tag="🏆 Our top pick", btn="See today's price on Amazon →", mais="More strong alternatives", btn2="View deal →",
                chips=["Independently researched", "No extra cost to you", "Check availability now"], kicker="See the winner now"),
     "es": dict(tag="🏆 Nuestra mejor elección", btn="Ver el precio de hoy en Amazon →", mais="Otras alternativas muy buenas", btn2="Ver oferta →",

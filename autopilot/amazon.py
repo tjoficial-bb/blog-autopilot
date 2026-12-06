@@ -29,7 +29,7 @@ LOJA = {"DE": "www.amazon.de", "US": "www.amazon.com", "MX": "www.amazon.com.mx"
 PAIS_TAG = {"DE": "de", "US": "us", "MX": "mx", "FR": "fr"}
 
 TXT = {
-    "de": {"escolha": "Unsere Empfehlungen auf einen Blick", "melhor": "Testsieger", "custo": "Preis-Leistungs-Tipp",
+    "de": {"escolha": "Unsere Empfehlungen auf einen Blick", "melhor": "Unsere Empfehlung", "custo": "Preis-Leistungs-Tipp",
            "premium": "Premium-Wahl", "botao": "Preis auf Amazon prüfen", "tabela": "Vergleichstabelle",
            "produto": "Produkt", "ideal": "Ideal für", "nota": "Bewertung der Redaktion", "pros": "Vorteile",
            "contras": "Nachteile", "dados": "Wichtigste Daten", "ver": "Ansehen",

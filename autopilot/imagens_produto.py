@@ -14,7 +14,7 @@ from PIL import Image, ImageDraw, ImageFont
 FONTES = Path(__file__).resolve().parent.parent / "assets" / "fonts"
 W, H = 1200, 630
 BOTAO = {"de": "Preis prüfen", "en": "Check price", "es": "Ver precio", "pt": "Ver preço", "fr": "Voir le prix"}
-SELO = {"de": {"melhor": "TESTSIEGER", "custo": "PREIS-LEISTUNG", "premium": "PREMIUM"},
+SELO = {"de": {"melhor": "EMPFEHLUNG", "custo": "PREIS-LEISTUNG", "premium": "PREMIUM"},
         "en": {"melhor": "BEST OVERALL", "custo": "BEST VALUE", "premium": "PREMIUM PICK"},
         "es": {"melhor": "LA MEJOR", "custo": "CALIDAD-PRECIO", "premium": "PREMIUM"},
         "pt": {"melhor": "MELHOR", "custo": "CUSTO-BENEFÍCIO", "premium": "PREMIUM"}}
