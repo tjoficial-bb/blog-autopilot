@@ -417,7 +417,7 @@ def main() -> None:
                         __import__("autopilot.storage", fromlist=["write_json"]).write_json(b.data_dir / "queue.json", _q)
                 except Exception:  # noqa: BLE001
                     pass
-                if "Orcamento" in str(e) or "LimiteDataForSEO" in str(e) or erros >= 2:
+                if "Orcamento" in str(e) or "LimiteDataForSEO" in str(e) or erros >= 5:
                     break
         _pg.marcar(b, "lote", f"Escrevendo {total} artigos do nicho", feitos, total, "", estado="concluido" if feitos >= total else "parou", erros=erros)
         subprocess.run(["bash", "tools/sync_git.sh"], check=False)

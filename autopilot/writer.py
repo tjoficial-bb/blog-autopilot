@@ -264,12 +264,13 @@ Sem H1, sem <html>/<body>, sem estilos inline (exceto nos marcadores de CTA, que
             return llm.structured(prompt + aviso, ARTICLE_SCHEMA, system=system, model=model,
                                   max_tokens=14000, tag="escrita-retry")
         except RuntimeError as e2:
-            premium = blog.get("model_premium", blog.model)
-            if "max_tokens" not in str(e2) or premium == model:
+            if "max_tokens" not in str(e2):
                 raise
-            # o modelo economico entrou em loop 2x: ultima tentativa com o modelo forte (so neste artigo)
-            return llm.structured(prompt + aviso, ARTICLE_SCHEMA, system=system, model=premium,
-                                  max_tokens=16000, tag="escrita-retry-premium")
+            # 3a tentativa, ainda com o modelo economico (o forte custava ~US$0,35 por artigo): texto bem mais curto
+            aviso2 = ("\n\nIMPORTANTE: escreva um artigo ENXUTO de 1500 a 2000 palavras. Cada seção com no máximo "
+                      "3 parágrafos curtos. FAQ com no máximo 4 perguntas curtas. Nao repita nada e termine o JSON.")
+            return llm.structured(prompt + aviso2, ARTICLE_SCHEMA, system=system, model=model,
+                                  max_tokens=12000, tag="escrita-retry2")
 
 
 def revise(blog: Blog, article: dict[str, Any], missing: list[str], banned: list[str],
