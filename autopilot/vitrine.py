@@ -134,7 +134,10 @@ def refazer_layout(blog: Blog, post_url: str) -> str:
     from .wordpress import WordPress
     wp = WordPress(blog)
     alvo = None
-    for p in wp.all_posts():
+    mid = re.search(r"[?&]p=(\d+)", post_url)
+    if mid:  # rascunho: endereco ?p=ID
+        alvo = wp.get_post(int(mid.group(1)))
+    for p in ([] if alvo else wp.all_posts()):
         if p["link"].rstrip("/") == post_url.rstrip("/"):
             alvo = p
             break
