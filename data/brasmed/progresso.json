@@ -4,9 +4,9 @@
     "feitos": 6,
     "total": 12,
     "atual": "Lebensmittel für gesunde Gelenke",
-    "estado": "rodando",
-    "erros": 1,
-    "erro": "",
-    "atualizado": "2026-12-06T15:31:44"
+    "estado": "erro",
+    "erros": 2,
+    "erro": "BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011ChkiKx3BShWoX4ya136mh, path: /v1/messages, type: invalid_request_error)",
+    "atualizado": "2026-12-06T15:31:50"
   }
 }

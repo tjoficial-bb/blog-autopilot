@@ -1831,3 +1831,17 @@ RuntimeError: 'tinnitus was hilft' tem a mesma intencao de busca do post https:/
     raise self._make_status_error_from_response(response) from None
 anthropic.BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011ChkiKMx5JbHvW5rCGBDTw, path: /v1/messages, type: invalid_request_error)
 
+[2026-12-06T15:31:45] == Artigo: 'Lebensmittel für gesunde Gelenke'
+[2026-12-06T15:31:45] Produto: NuviaLab Flex
+[2026-12-06T15:31:49] NeuronWriter indisponivel (429 Client Error: Too Many Requests for url: https://app.neuronwriter.com/neuron-api/0.5/writer/new-query); usando briefing proprio
+[2026-12-06T15:31:50] Briefing proprio falhou (400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011ChkiKvjoJdQgeYh5i6Uu2, path: /v1/messages, type: invalid_request_error)); seguindo so com a pesquisa
+[2026-12-06T15:31:50] ERRO no lote (Lebensmittel für gesunde Gelenke): BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011ChkiKx3BShWoX4ya136mh, path: /v1/messages, type: invalid_request_error)
+[2026-12-06T15:31:50] ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/anthropic/_base_client.py", line 1334, in request
+    return self._request(cast_to, options, stream=stream, stream_cls=stream_cls)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/anthropic/_base_client.py", line 1441, in _request
+    raise self._make_status_error_from_response(response) from None
+anthropic.BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011ChkiKx3BShWoX4ya136mh, path: /v1/messages, type: invalid_request_error)
+
