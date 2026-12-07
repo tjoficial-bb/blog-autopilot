@@ -1,10 +1,10 @@
 {
   "blog": "brasmed",
-  "atualizado": "2026-12-06T21:39:02",
+  "atualizado": "2026-12-07T11:11:53",
   "fonte": "search_console",
   "avisos": [
     "DataForSEO: DataForSEO dataforseo_labs/google/ranked_keywords/live: HTTP 402 {\"version\":\"0.1.20261117\",\"status_code\":20000,\"status_message\":\"Ok.\",\"time\":\"0 sec.\",\"cost\":0,\"tasks_count\":1,\"tasks_error\":1,\"tasks\":[",
-    "Palavra principal: DataForSEO keywords_data/google_ads/search_volume/live: HTTP 402 {\n    \"version\": \"0.1.20261117\",\n    \"status_code\": 20000,\n    \"status_message\": \"Ok."
+    "Palavra principal: DataForSEO keywords_data/google_ads/search_volume/live: HTTP 402 {\n    \"version\": \"0.1.20261117\",\n    \"status_code\": 40200,\n    \"status_message\": \"Pay"
   ],
   "indexacao": {
     "robots_bloqueia": false,
@@ -1346,21 +1346,16 @@
   "helper_instalado": true,
   "totais": {
     "cliques": 0,
-    "impressoes": 581,
+    "impressoes": 608,
     "ctr": 0.0,
-    "posicao": 26.6,
+    "posicao": 26.9,
     "periodo": "ultimos 28 dias",
     "anterior": {
       "cliques": 0,
-      "impressoes": 52
+      "impressoes": 49
     }
   },
   "serie": [
-    {
-      "data": "2026-11-07",
-      "cliques": 0,
-      "impressoes": 0
-    },
     {
       "data": "2026-11-08",
       "cliques": 0,
@@ -1495,65 +1490,70 @@
       "data": "2026-12-04",
       "cliques": 0,
       "impressoes": 16
+    },
+    {
+      "data": "2026-12-05",
+      "cliques": 0,
+      "impressoes": 27
     }
   ],
   "paginas": [
     {
       "page": "https://brasmed.de/tinnitus-ohrgeraeusche-symptome-behandlung/",
       "cliques": 0,
-      "impressoes": 503,
+      "impressoes": 524,
       "ctr": 0,
-      "posicao": 24.4
+      "posicao": 24.8
     },
     {
       "page": "https://brasmed.de/pilates-fur-anfanger-ubungen-und-vorteile/",
       "cliques": 0,
-      "impressoes": 76,
+      "impressoes": 80,
       "ctr": 0,
-      "posicao": 41.6
+      "posicao": 40.9
     },
     {
       "page": "https://brasmed.de/tag/geraeuschempfindlichkeit/",
       "cliques": 0,
-      "impressoes": 2,
+      "impressoes": 4,
       "ctr": 0,
-      "posicao": 20
+      "posicao": 26.2
     }
   ],
   "palavras": [
     {
       "keyword": "tinnitus",
       "url": "https://brasmed.de/tinnitus-ohrgeraeusche-symptome-behandlung/",
-      "posicao": 7.9,
+      "posicao": 8.2,
       "cliques": 0,
-      "impressoes": 95,
+      "impressoes": 99,
       "ctr": 0,
       "volume": null
     },
     {
       "keyword": "ohrgeräusche",
       "url": "https://brasmed.de/tinnitus-ohrgeraeusche-symptome-behandlung/",
-      "posicao": 62.9,
+      "posicao": 64.7,
       "cliques": 0,
-      "impressoes": 75,
+      "impressoes": 79,
       "ctr": 0,
       "volume": null
     },
     {
       "keyword": "pilates für anfänger",
       "url": "https://brasmed.de/pilates-fur-anfanger-ubungen-und-vorteile/",
-      "posicao": 49.4,
+      "posicao": 49.1,
       "cliques": 0,
-      "impressoes": 58,
+      "impressoes": 60,
       "ctr": 0,
       "volume": null
     },
     {
       "keyword": "tinnitus behandlung",
       "url": "https://brasmed.de/tinnitus-ohrgeraeusche-symptome-behandlung/",
-      "posicao": 20.8,
+      "posicao": 21.1,
       "cliques": 0,
-      "impressoes": 50,
+      "impressoes": 53,
       "ctr": 0,
       "volume": null
     },
@@ -1569,18 +1569,27 @@
     {
       "keyword": "tinitus",
       "url": "https://brasmed.de/tinnitus-ohrgeraeusche-symptome-behandlung/",
-      "posicao": 11.7,
+      "posicao": 13.4,
       "cliques": 0,
-      "impressoes": 39,
+      "impressoes": 40,
       "ctr": 0,
       "volume": null
     },
     {
       "keyword": "tinnitus-behandlung",
       "url": "https://brasmed.de/tinnitus-ohrgeraeusche-symptome-behandlung/",
-      "posicao": 13.1,
+      "posicao": 15.3,
       "cliques": 0,
-      "impressoes": 18,
+      "impressoes": 20,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "höre seit dem tinnitus auch schlechter",
+      "url": "https://brasmed.de/tinnitus-ohrgeraeusche-symptome-behandlung/",
+      "posicao": 4,
+      "cliques": 0,
+      "impressoes": 12,
       "ctr": 0,
       "volume": null
     },
@@ -1594,9 +1603,9 @@
       "volume": null
     },
     {
-      "keyword": "höre seit dem tinnitus auch schlechter",
-      "url": "https://brasmed.de/tinnitus-ohrgeraeusche-symptome-behandlung/",
-      "posicao": 4.2,
+      "keyword": "pilates anfänger",
+      "url": "https://brasmed.de/pilates-fur-anfanger-ubungen-und-vorteile/",
+      "posicao": 10.6,
       "cliques": 0,
       "impressoes": 11,
       "ctr": 0,
@@ -1615,15 +1624,6 @@
       "keyword": "kann tinnitus zu hörverlust führen?",
       "url": "https://brasmed.de/tinnitus-ohrgeraeusche-symptome-behandlung/",
       "posicao": 4.9,
-      "cliques": 0,
-      "impressoes": 9,
-      "ctr": 0,
-      "volume": null
-    },
-    {
-      "keyword": "pilates anfänger",
-      "url": "https://brasmed.de/pilates-fur-anfanger-ubungen-und-vorteile/",
-      "posicao": 10.3,
       "cliques": 0,
       "impressoes": 9,
       "ctr": 0,
@@ -1684,9 +1684,27 @@
       "volume": null
     },
     {
+      "keyword": "geräuschempfindlichkeit",
+      "url": "https://brasmed.de/tag/geraeuschempfindlichkeit/",
+      "posicao": 33,
+      "cliques": 0,
+      "impressoes": 3,
+      "ctr": 0,
+      "volume": null
+    },
+    {
       "keyword": "objektiver tinnitus",
       "url": "https://brasmed.de/tinnitus-ohrgeraeusche-symptome-behandlung/",
       "posicao": 75.3,
+      "cliques": 0,
+      "impressoes": 3,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "ohrgeräusche therapie",
+      "url": "https://brasmed.de/tinnitus-ohrgeraeusche-symptome-behandlung/",
+      "posicao": 31.3,
       "cliques": 0,
       "impressoes": 3,
       "ctr": 0,
@@ -1747,9 +1765,9 @@
       "volume": null
     },
     {
-      "keyword": "geräuschempfindlichkeit",
-      "url": "https://brasmed.de/tag/geraeuschempfindlichkeit/",
-      "posicao": 20,
+      "keyword": "geräusche im ohr",
+      "url": "https://brasmed.de/tinnitus-ohrgeraeusche-symptome-behandlung/",
+      "posicao": 41,
       "cliques": 0,
       "impressoes": 2,
       "ctr": 0,
@@ -1783,6 +1801,15 @@
       "volume": null
     },
     {
+      "keyword": "kurzer tinnitus",
+      "url": "https://brasmed.de/tinnitus-ohrgeraeusche-symptome-behandlung/",
+      "posicao": 4,
+      "cliques": 0,
+      "impressoes": 2,
+      "ctr": 0,
+      "volume": null
+    },
+    {
       "keyword": "ohren rauschen ursache",
       "url": "https://brasmed.de/tinnitus-ohrgeraeusche-symptome-behandlung/",
       "posicao": 18,
@@ -1804,15 +1831,6 @@
       "keyword": "ohrgeräusche behandlung",
       "url": "https://brasmed.de/tinnitus-ohrgeraeusche-symptome-behandlung/",
       "posicao": 51.5,
-      "cliques": 0,
-      "impressoes": 2,
-      "ctr": 0,
-      "volume": null
-    },
-    {
-      "keyword": "ohrgeräusche therapie",
-      "url": "https://brasmed.de/tinnitus-ohrgeraeusche-symptome-behandlung/",
-      "posicao": 43,
       "cliques": 0,
       "impressoes": 2,
       "ctr": 0,
@@ -1927,9 +1945,9 @@
       "volume": null
     },
     {
-      "keyword": "geräusche im ohr",
+      "keyword": "gibt es verschiedene arten von tinnitus?",
       "url": "https://brasmed.de/tinnitus-ohrgeraeusche-symptome-behandlung/",
-      "posicao": 80,
+      "posicao": 9,
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
@@ -1945,9 +1963,27 @@
       "volume": null
     },
     {
+      "keyword": "hörverlust tinnitus",
+      "url": "https://brasmed.de/tinnitus-ohrgeraeusche-symptome-behandlung/",
+      "posicao": 2,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
       "keyword": "kopfrauschen ursachen",
       "url": "https://brasmed.de/tinnitus-ohrgeraeusche-symptome-behandlung/",
       "posicao": 3,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "lärmempfindlichkeit",
+      "url": "https://brasmed.de/tag/geraeuschempfindlichkeit/",
+      "posicao": 6,
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
@@ -2269,8 +2305,8 @@
       "tipo": "quase_topo",
       "keyword": "tinnitus",
       "url": "https://brasmed.de/tinnitus-ohrgeraeusche-symptome-behandlung/",
-      "posicao": 7.9,
-      "impressoes": 95,
+      "posicao": 8.2,
+      "impressoes": 99,
       "volume": null,
       "acao": "Esta em 8o. Melhorar o post com os termos e perguntas que os concorrentes do topo cobrem, resposta direta no inicio e FAQ. Subir para o top 3 pode multiplicar os cliques."
     },
@@ -2278,19 +2314,19 @@
       "tipo": "quase_topo",
       "keyword": "pilates anfänger",
       "url": "https://brasmed.de/pilates-fur-anfanger-ubungen-und-vorteile/",
-      "posicao": 10.3,
-      "impressoes": 9,
+      "posicao": 10.6,
+      "impressoes": 11,
       "volume": null,
-      "acao": "Esta em 10o. Melhorar o post com os termos e perguntas que os concorrentes do topo cobrem, resposta direta no inicio e FAQ. Subir para o top 3 pode multiplicar os cliques."
+      "acao": "Esta em 11o. Melhorar o post com os termos e perguntas que os concorrentes do topo cobrem, resposta direta no inicio e FAQ. Subir para o top 3 pode multiplicar os cliques."
     },
     {
       "tipo": "quase_topo",
-      "keyword": "geräuschempfindlichkeit",
+      "keyword": "lärmempfindlichkeit",
       "url": "https://brasmed.de/tag/geraeuschempfindlichkeit/",
-      "posicao": 20,
-      "impressoes": 2,
+      "posicao": 6,
+      "impressoes": 1,
       "volume": null,
-      "acao": "Esta em 20o. Melhorar o post com os termos e perguntas que os concorrentes do topo cobrem, resposta direta no inicio e FAQ. Subir para o top 3 pode multiplicar os cliques."
+      "acao": "Esta em 6o. Melhorar o post com os termos e perguntas que os concorrentes do topo cobrem, resposta direta no inicio e FAQ. Subir para o top 3 pode multiplicar os cliques."
     },
     {
       "tipo": "sem_trafego",
