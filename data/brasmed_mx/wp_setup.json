@@ -1,0 +1,52 @@
+{
+  "blog": "brasmed_mx",
+  "quando": "2026-12-08T00:02:39",
+  "feito": [
+    "Comentarios e pings desligados por padrao (alterado)",
+    "Comentarios/pings fechados em 0 posts e paginas",
+    "7 categorias criadas/atualizadas; 31 posts organizados",
+    "Categoria padrao: Salud Visual"
+  ],
+  "manual": [
+    "Configuracoes > Leitura: DESMARCAR 'Evitar que mecanismos de busca indexem este site'",
+    "Configuracoes > Links permanentes: usar 'Nome do post' (/%postname%/)",
+    "Configuracoes > Discussao: desmarcar 'Tentar notificar blogs vinculados' (pings de saida)"
+  ],
+  "categorias": [
+    {
+      "name": "Salud Visual",
+      "slug": "salud-visual",
+      "description": "Guías sobre cuidado de los ojos, fatiga visual, nutrición ocular y suplementos para la vista."
+    },
+    {
+      "name": "Diabetes y Azúcar en Sangre",
+      "slug": "diabetes-y-azucar-en-sangre",
+      "description": "Información sobre diabetes, control de la glucemia y alimentación para personas con azúcar alta."
+    },
+    {
+      "name": "Peso y Nutrición",
+      "slug": "peso-y-nutricion",
+      "description": "Consejos de alimentación saludable, recetas y estrategias para bajar de peso con seguridad."
+    },
+    {
+      "name": "Cabello y Piel",
+      "slug": "cabello-y-piel",
+      "description": "Causas, tratamientos y cuidados para la caída del cabello y la salud capilar en México."
+    },
+    {
+      "name": "Salud Mental y Sueño",
+      "slug": "salud-mental-y-sueno",
+      "description": "Ansiedad, estrés, descanso y bienestar emocional explicados con base en la evidencia."
+    },
+    {
+      "name": "Circulación, Articulaciones y Dolor",
+      "slug": "circulacion-articulaciones-y-dolor",
+      "description": "Várices, hemorroides, dolor de articulaciones y remedios para el malestar físico cotidiano."
+    },
+    {
+      "name": "Seguros y Gastos Médicos",
+      "slug": "seguros-y-gastos-medicos",
+      "description": "Guías para elegir seguros de gastos médicos y entender costos de consultas y tratamientos en México."
+    }
+  ]
+}
