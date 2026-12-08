@@ -103,3 +103,13 @@ resultados:
   url: https://thedogbehaviorexpert.com/dog-training-mistakes-beginners-make/
   palavras: 2340
   nota: 85.9
+- blog: thedogbehaviorexpert
+  keyword: how to stop puppy biting
+  produto: cb-brain-training-for-dogs
+  publicar: sim
+  erro: "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\
+    \  File \"/home/runner/work/blog-autopilot/blog-autopilot/autopilot/pipeline.py\"\
+    , line 287, in run_one\n    raise RuntimeError(f\"'{item['keyword']}' tem a mesma\
+    \ intencao de busca do post {canibal}: \"\nRuntimeError: 'how to stop puppy biting'\
+    \ tem a mesma intencao de busca do post https://thedogbehaviorexpert.com/how-to-stop-a-puppy-from-biting/:\
+    \ melhore aquele em vez de criar outro (evita canibalizacao no Google)\n"
