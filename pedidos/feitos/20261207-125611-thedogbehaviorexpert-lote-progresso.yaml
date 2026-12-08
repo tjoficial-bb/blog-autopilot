@@ -120,3 +120,13 @@ resultados:
   url: https://thedogbehaviorexpert.com/signs-of-poor-gut-health-in-dogs/
   palavras: 2088
   nota: 85.1
+- blog: thedogbehaviorexpert
+  keyword: do dogs need probiotics
+  produto: mw-pawbiotix
+  publicar: sim
+  erro: "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\
+    \  File \"/home/runner/work/blog-autopilot/blog-autopilot/autopilot/pipeline.py\"\
+    , line 287, in run_one\n    raise RuntimeError(f\"'{item['keyword']}' tem a mesma\
+    \ intencao de busca do post {canibal}: \"\nRuntimeError: 'do dogs need probiotics'\
+    \ tem a mesma intencao de busca do post https://thedogbehaviorexpert.com/best-probiotics-for-dogs-upset-stomach/:\
+    \ melhore aquele em vez de criar outro (evita canibalizacao no Google)\n"
