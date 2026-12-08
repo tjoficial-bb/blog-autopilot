@@ -1,0 +1,103 @@
+{
+  "atualizado": "2026-12-08T00:02:34",
+  "publicados": 35,
+  "meta": 30,
+  "pct": 57,
+  "pronto": false,
+  "itens": [
+    {
+      "id": "artigos",
+      "rotulo": "30 artigos publicados",
+      "ok": true,
+      "detalhe": "35 no ar",
+      "peso": 3
+    },
+    {
+      "id": "tamanho",
+      "rotulo": "Artigos com conteúdo de verdade (mais de 800 palavras)",
+      "ok": true,
+      "detalhe": "mediana de 2908 palavras; 0 artigo(s) com menos de 600",
+      "peso": 1
+    },
+    {
+      "id": "pg_sobre",
+      "rotulo": "Página: About Us",
+      "ok": false,
+      "detalhe": "falta",
+      "peso": 2,
+      "criavel": true
+    },
+    {
+      "id": "pg_contato",
+      "rotulo": "Página: Contact",
+      "ok": false,
+      "detalhe": "falta",
+      "peso": 2,
+      "criavel": true
+    },
+    {
+      "id": "pg_privacidade",
+      "rotulo": "Página: Privacy Policy",
+      "ok": false,
+      "detalhe": "falta",
+      "peso": 2,
+      "criavel": true
+    },
+    {
+      "id": "pg_termos",
+      "rotulo": "Página: Terms of Use and Disclaimer",
+      "ok": false,
+      "detalhe": "falta",
+      "peso": 2,
+      "criavel": true
+    },
+    {
+      "id": "https",
+      "rotulo": "Site em HTTPS",
+      "ok": true,
+      "detalhe": "https://thedogbehaviorexpert.com",
+      "peso": 1
+    },
+    {
+      "id": "noindex",
+      "rotulo": "Site aberto para o Google (sem noindex)",
+      "ok": true,
+      "detalhe": "ok",
+      "peso": 3
+    },
+    {
+      "id": "menu",
+      "rotulo": "Páginas obrigatórias ligadas no menu ou no rodapé",
+      "ok": false,
+      "detalhe": "0 de 0 aparecem na página inicial; coloque no menu ou rodapé (Aparência > Menus)",
+      "peso": 1
+    },
+    {
+      "id": "robots",
+      "rotulo": "robots.txt não bloqueia o site",
+      "ok": true,
+      "detalhe": "ok",
+      "peso": 2
+    },
+    {
+      "id": "sitemap",
+      "rotulo": "Mapa do site (sitemap) disponível",
+      "ok": true,
+      "detalhe": "https://thedogbehaviorexpert.com/wp-sitemap.xml",
+      "peso": 1
+    },
+    {
+      "id": "autor",
+      "rotulo": "Autor e equipe definidos",
+      "ok": true,
+      "detalhe": "Editorial Team",
+      "peso": 1
+    }
+  ],
+  "lembretes": [
+    "Domínio com alguns meses de vida e tráfego já ajudam na aprovação.",
+    "Depois de aprovado: coloque o arquivo ads.txt na raiz do site (o AdSense mostra a linha).",
+    "Sites que falam de saúde precisam de aviso legal claro e conteúdo sem promessa de cura.",
+    "Para visitantes da Europa e do Reino Unido, use um aviso de cookies com consentimento antes de ligar os anúncios."
+  ]
+}
