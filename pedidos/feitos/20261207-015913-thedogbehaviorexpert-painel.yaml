@@ -1,0 +1,14 @@
+artigos:
+- blog: thedogbehaviorexpert
+  keyword: dog hot spots causes and home care
+  produto: mw-ultrak9-pro
+resultados:
+- blog: thedogbehaviorexpert
+  keyword: dog hot spots causes and home care
+  produto: mw-ultrak9-pro
+  erro: "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\
+    \  File \"/home/runner/work/blog-autopilot/blog-autopilot/autopilot/pipeline.py\"\
+    , line 287, in run_one\n    raise RuntimeError(f\"'{item['keyword']}' tem a mesma\
+    \ intencao de busca do post {canibal}: \"\nRuntimeError: 'dog hot spots causes\
+    \ and home care' tem a mesma intencao de busca do post https://thedogbehaviorexpert.com/dog-diarrhea-causes-and-home-care/:\
+    \ melhore aquele em vez de criar outro (evita canibalizacao no Google)\n"
