@@ -31,3 +31,13 @@ resultados:
     \ intencao de busca do post {canibal}: \"\nRuntimeError: 'how to stop dog barking\
     \ at the door' tem a mesma intencao de busca do post https://thedogbehaviorexpert.com/how-to-stop-dog-barking-at-night/:\
     \ melhore aquele em vez de criar outro (evita canibalizacao no Google)\n"
+- blog: thedogbehaviorexpert
+  keyword: how to teach a dog to stay
+  produto: cb-brain-training-for-dogs
+  publicar: sim
+  erro: "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\
+    \  File \"/home/runner/work/blog-autopilot/blog-autopilot/autopilot/pipeline.py\"\
+    , line 287, in run_one\n    raise RuntimeError(f\"'{item['keyword']}' tem a mesma\
+    \ intencao de busca do post {canibal}: \"\nRuntimeError: 'how to teach a dog to\
+    \ stay' tem a mesma intencao de busca do post https://thedogbehaviorexpert.com/how-to-teach-a-dog-to-sit-and-stay/:\
+    \ melhore aquele em vez de criar outro (evita canibalizacao no Google)\n"
