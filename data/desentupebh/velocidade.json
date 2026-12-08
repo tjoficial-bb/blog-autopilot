@@ -1,33 +1,15 @@
 {
-  "atualizado": "2026-12-04T21:29:05",
+  "atualizado": "2026-12-08T00:52:55",
   "paginas": [
     {
       "url": "https://desentupebh.com.br/",
       "nota": 100,
-      "lcp": "1.2 s",
+      "lcp": "1.4 s",
       "cls": "0",
       "tbt": "0 ms",
-      "fcp": "1.0 s",
+      "fcp": "0.9 s",
       "dicas": [],
       "auditorias": {
-        "font-display-insight": {
-          "titulo": "Font display",
-          "valor": "Est savings of 240 ms",
-          "nota": 0,
-          "itens": [
-            "https://desentupebh.com.br/wp-content/themes/twentytwentyfive/assets/fonts/manrope/Manrope-VariableFont_wght.woff2"
-          ]
-        },
-        "cache-insight": {
-          "titulo": "Use efficient cache lifetimes",
-          "valor": "Est savings of 7 KiB",
-          "nota": 0,
-          "itens": [
-            "https://desentupebh.com.br/wp-content/themes/twentytwentyfive/assets/fonts/manrope/Manrope-VariableFont_wght.woff2",
-            "https://desentupebh.com.br/wp-includes/js/dist/script-modules/interactivity/index.min.js?ver=6a43cba92ed701f32cd9",
-            "https://desentupebh.com.br/wp-includes/js/dist/script-modules/block-library/navigation/view.min.js?ver=1bf28ded04f9f188bdcb"
-          ]
-        },
         "network-dependency-tree-insight": {
           "titulo": "Network dependency tree",
           "valor": null,
@@ -37,15 +19,32 @@
             "",
             ""
           ]
+        },
+        "font-display-insight": {
+          "titulo": "Font display",
+          "valor": "Est savings of 110 ms",
+          "nota": 0,
+          "itens": [
+            "https://desentupebh.com.br/wp-content/themes/twentytwentyfive/assets/fonts/manrope/Manrope-VariableFont_wght.woff2"
+          ]
+        },
+        "cache-insight": {
+          "titulo": "Use efficient cache lifetimes",
+          "valor": "Est savings of 7 KiB",
+          "nota": 0.5,
+          "itens": [
+            "https://desentupebh.com.br/wp-content/themes/twentytwentyfive/assets/fonts/manrope/Manrope-VariableFont_wght.woff2",
+            "https://desentupebh.com.br/wp-includes/js/dist/script-modules/interactivity/index.min.js?ver=6a43cba92ed701f32cd9"
+          ]
         }
       }
     },
     {
-      "url": "https://desentupebh.com.br/desentupidora-pampulha-bh/",
-      "nota": 100,
+      "url": "https://desentupebh.com.br/fossa-negra-belo-horizonte/",
+      "nota": 98,
       "lcp": "1.2 s",
-      "cls": "0.023",
-      "tbt": "60 ms",
+      "cls": "0",
+      "tbt": "90 ms",
       "fcp": "1.2 s",
       "dicas": [
         "Reduce unused JavaScript"
@@ -53,31 +52,10 @@
       "auditorias": {
         "cache-insight": {
           "titulo": "Use efficient cache lifetimes",
-          "valor": "Est savings of 7 KiB",
+          "valor": "Est savings of 5 KiB",
           "nota": 0.5,
           "itens": [
-            "https://desentupebh.com.br/wp-content/themes/twentytwentyfive/assets/fonts/manrope/Manrope-VariableFont_wght.woff2",
-            "https://desentupebh.com.br/wp-includes/js/dist/script-modules/interactivity/index.min.js?ver=6a43cba92ed701f32cd9",
-            "https://desentupebh.com.br/wp-content/plugins/google-site-kit/dist/assets/js/googlesitekit-events-provider-content-events-90bacb156ab34fa090db.js",
-            "https://desentupebh.com.br/wp-includes/js/dist/script-modules/block-library/navigation/view.min.js?ver=1bf28ded04f9f188bdcb"
-          ]
-        },
-        "image-delivery-insight": {
-          "titulo": "Improve image delivery",
-          "valor": "Est savings of 30 KiB",
-          "nota": 0.5,
-          "itens": [
-            "https://desentupebh.com.br/wp-content/uploads/2026/12/desentupebh-logo_site.png",
-            "https://desentupebh.com.br/wp-content/uploads/2026/12/desentupidora-pampulha-bh-1.jpg"
-          ]
-        },
-        "unused-javascript": {
-          "titulo": "Reduce unused JavaScript",
-          "valor": "Est savings of 200 KiB",
-          "nota": 0.5,
-          "itens": [
-            "https://www.googletagmanager.com/gtag/js?id=G-F4XR8YYHSF",
-            "https://www.googletagmanager.com/gtag/js?id=G-F4XR8YYHSF"
+            "https://desentupebh.com.br/wp-content/themes/twentytwentyfive/assets/fonts/manrope/Manrope-VariableFont_wght.woff2"
           ]
         },
         "forced-reflow-insight": {
@@ -86,77 +64,72 @@
           "nota": 0,
           "itens": [
             ""
+          ]
+        },
+        "max-potential-fid": {
+          "titulo": "Max Potential First Input Delay",
+          "valor": "130 ms",
+          "nota": 0.89,
+          "itens": []
+        },
+        "unused-javascript": {
+          "titulo": "Reduce unused JavaScript",
+          "valor": "Est savings of 202 KiB",
+          "nota": 0.5,
+          "itens": [
+            "https://www.googletagmanager.com/gtag/js?id=G-F4XR8YYHSF",
+            "https://www.googletagmanager.com/gtag/js?id=G-F4XR8YYHSF"
+          ]
+        },
+        "speed-index": {
+          "titulo": "Speed Index",
+          "valor": "3.9 s",
+          "nota": 0.82,
+          "itens": []
+        },
+        "image-delivery-insight": {
+          "titulo": "Improve image delivery",
+          "valor": "Est savings of 54 KiB",
+          "nota": 0.5,
+          "itens": [
+            "https://desentupebh.com.br/wp-content/uploads/2026/12/fossa-negra-belo-horizonte-1.jpg",
+            "https://desentupebh.com.br/wp-content/uploads/2026/12/desentupebh-logo_site.png"
           ]
         }
       }
     },
     {
-      "url": "https://desentupebh.com.br/desentupidora-em-venda-nova/",
-      "nota": 80,
-      "lcp": "4.1 s",
+      "url": "https://desentupebh.com.br/fossa-ecologica-belo-horizonte/",
+      "nota": 96,
+      "lcp": "1.6 s",
       "cls": "0",
-      "tbt": "240 ms",
+      "tbt": "140 ms",
       "fcp": "1.2 s",
-      "dicas": [],
+      "dicas": [
+        "Reduce unused JavaScript"
+      ],
       "auditorias": {
+        "max-potential-fid": {
+          "titulo": "Max Potential First Input Delay",
+          "valor": "160 ms",
+          "nota": 0.8,
+          "itens": []
+        },
         "speed-index": {
           "titulo": "Speed Index",
-          "valor": "4.1 s",
-          "nota": 0.79,
+          "valor": "3.9 s",
+          "nota": 0.83,
           "itens": []
         },
         "image-delivery-insight": {
           "titulo": "Improve image delivery",
-          "valor": "Est savings of 30 KiB",
-          "nota": 0.5,
-          "itens": [
-            "https://desentupebh.com.br/wp-content/uploads/2026/12/desentupebh-logo_site.png",
-            "https://desentupebh.com.br/wp-content/uploads/2026/12/desentupidora-em-venda-nova-1.jpg"
-          ]
-        },
-        "total-blocking-time": {
-          "titulo": "Total Blocking Time",
-          "valor": "240 ms",
-          "nota": 0.85,
-          "itens": []
-        },
-        "max-potential-fid": {
-          "titulo": "Max Potential First Input Delay",
-          "valor": "150 ms",
-          "nota": 0.83,
-          "itens": []
-        },
-        "lcp-breakdown-insight": {
-          "titulo": "LCP breakdown",
-          "valor": null,
+          "valor": "Est savings of 72 KiB",
           "nota": 0,
           "itens": [
-            "",
-            ""
+            "https://desentupebh.com.br/wp-content/uploads/2026/12/fossa-ecologica-belo-horizonte-1.jpg",
+            "https://desentupebh.com.br/wp-content/uploads/2026/12/fossa-ecologica-belo-horizonte-cover-768x432.jpg",
+            "https://desentupebh.com.br/wp-content/uploads/2026/12/desentupebh-logo_site.png"
           ]
-        },
-        "cache-insight": {
-          "titulo": "Use efficient cache lifetimes",
-          "valor": "Est savings of 7 KiB",
-          "nota": 0.5,
-          "itens": [
-            "https://desentupebh.com.br/wp-content/themes/twentytwentyfive/assets/fonts/manrope/Manrope-VariableFont_wght.woff2",
-            "https://desentupebh.com.br/wp-includes/js/dist/script-modules/interactivity/index.min.js?ver=6a43cba92ed701f32cd9",
-            "https://desentupebh.com.br/wp-content/plugins/google-site-kit/dist/assets/js/googlesitekit-events-provider-content-events-90bacb156ab34fa090db.js",
-            "https://desentupebh.com.br/wp-includes/js/dist/script-modules/block-library/navigation/view.min.js?ver=1bf28ded04f9f188bdcb"
-          ]
-        },
-        "largest-contentful-paint": {
-          "titulo": "Largest Contentful Paint",
-          "valor": "4.1 s",
-          "nota": 0.46,
-          "itens": []
-        },
-        "interactive": {
-          "titulo": "Time to Interactive",
-          "valor": "4.1 s",
-          "nota": 0.86,
-          "itens": []
         },
         "forced-reflow-insight": {
           "titulo": "Forced reflow",
@@ -168,11 +141,19 @@
         },
         "unused-javascript": {
           "titulo": "Reduce unused JavaScript",
-          "valor": "Est savings of 200 KiB",
-          "nota": 0,
+          "valor": "Est savings of 201 KiB",
+          "nota": 0.5,
           "itens": [
             "https://www.googletagmanager.com/gtag/js?id=G-F4XR8YYHSF",
             "https://www.googletagmanager.com/gtag/js?id=G-F4XR8YYHSF"
+          ]
+        },
+        "cache-insight": {
+          "titulo": "Use efficient cache lifetimes",
+          "valor": "Est savings of 2 KiB",
+          "nota": 0.5,
+          "itens": [
+            "https://desentupebh.com.br/wp-includes/js/dist/script-modules/interactivity/index.min.js?ver=6a43cba92ed701f32cd9"
           ]
         }
       }
@@ -181,15 +162,15 @@
   "antes": [
     {
       "url": "https://desentupebh.com.br/",
-      "nota": 94
+      "nota": 100
     },
     {
       "url": "https://desentupebh.com.br/desentupidora-pampulha-bh/",
-      "nota": 91
+      "nota": 100
     },
     {
       "url": "https://desentupebh.com.br/desentupidora-em-venda-nova/",
-      "nota": 100
+      "nota": 80
     }
   ],
   "correcoes": {
