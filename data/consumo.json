@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-08T00:25:01-03:00",
+  "atualizado": "2026-12-08T01:51:01-03:00",
   "claude": {
     "mes": 22.317,
     "hoje": 0.3888,
@@ -44,10 +44,10 @@
   },
   "dataforseo": {
     "conectado": true,
-    "saldo": 6.95,
+    "saldo": 5.83,
     "depositado_total": 66.0,
-    "gasto_hoje": 0.3018,
-    "gasto_mes": 52.7543,
+    "gasto_hoje": 1.4198,
+    "gasto_mes": 53.8723,
     "controle": {
       "limites": {
         "diario": 3.0,
@@ -55,27 +55,33 @@
       },
       "hoje": {
         "dia": "2026-12-08",
-        "total": 0.1058,
+        "total": 1.2238,
         "pesquisa": 0.1058,
-        "chamadas": 2,
+        "chamadas": 42,
         "por_origem": {
-          "aluguel-ranking": 0.1058
+          "aluguel-ranking": 0.1058,
+          "diario": 1.118
         },
         "por_endpoint": {
           "keywords_data/google_ads/search_volume": 0.09,
-          "dataforseo_labs/google/bulk_keyword_difficulty": 0.0158
+          "dataforseo_labs/google/bulk_keyword_difficulty": 0.3518,
+          "keywords_data/google_ads/keywords_for_keywords": 0.63,
+          "serp/google/organic": 0.152
         }
       },
       "dias": {
         "2026-12-08": {
-          "total": 0.1058,
-          "chamadas": 2,
+          "total": 1.2238,
+          "chamadas": 42,
           "por_origem": {
-            "aluguel-ranking": 0.1058
+            "aluguel-ranking": 0.1058,
+            "diario": 1.118
           },
           "por_endpoint": {
             "keywords_data/google_ads/search_volume": 0.09,
-            "dataforseo_labs/google/bulk_keyword_difficulty": 0.0158
+            "dataforseo_labs/google/bulk_keyword_difficulty": 0.3518,
+            "keywords_data/google_ads/keywords_for_keywords": 0.63,
+            "serp/google/organic": 0.152
           }
         },
         "2026-12-07": {
@@ -102,11 +108,11 @@
     "limite": 75
   },
   "github": {
-    "usados": 4360,
+    "usados": 4362,
     "limite_sistema": 5000,
     "incluidos": 3000,
-    "excedente_min": 1360,
-    "excedente_usd": 8.16,
+    "excedente_min": 1362,
+    "excedente_usd": 8.17,
     "por_acao": {
       "antes do controle": 2750,
       "status": 25,
@@ -161,7 +167,8 @@
       "apagar-post": 2,
       "publicar-post": 2,
       "amazon-links": 30,
-      "amazon-titulos": 4
+      "amazon-titulos": 4,
+      "aluguel-ranking": 2
     }
   },
   "gratis": [
