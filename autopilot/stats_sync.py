@@ -3,9 +3,45 @@ from __future__ import annotations
 
 from datetime import datetime
 
-from . import ga4, seo_data
+from . import ga4, llm, seo_data
 from .config import Blog
 from .wordpress import WordPress
+
+
+def _cpc_palavras(blog: Blog, queries: list[str]) -> dict:
+    """CPC (R$) de cada palavra: dado real do Google Ads (DataForSEO) quando houver; senao estimativa do mercado feita pela IA e guardada em cache."""
+    from .storage import read_json, write_json
+    out: dict = {}
+    try:
+        from .relatorio_aluguel import _cpcs
+        for q, v in _cpcs(blog, queries).items():
+            if v > 0:
+                out[q] = {"cpc": round(v * 5.5, 2), "fonte": "google_ads"}  # DataForSEO devolve dolar
+    except Exception:  # noqa: BLE001
+        pass
+    arq = blog.data_dir / "cpc_estimado.json"
+    cache = read_json(arq, {})
+    faltam = [q for q in queries if q not in out and q not in cache]
+    if faltam:
+        try:
+            lead = (read_json(blog.data_dir / "preferencias.json", {}).get("lead") or {})
+            esq = {"type": "object", "properties": {"itens": {"type": "array", "items": {"type": "object", "properties": {"palavra": {"type": "string"}, "cpc_reais": {"type": "number"}}, "required": ["palavra", "cpc_reais"]}}}, "required": ["itens"]}
+            d = llm.structured(
+                f"Servico: {lead.get('servico') or blog.get('niche') or 'servico local'}; cidade: {lead.get('cidade') or ''}; pais: {blog.country}. "
+                "Estime o custo medio por clique (CPC) no Google Ads, em reais (R$), de cada palavra abaixo para essa cidade. "
+                "Use valores realistas de mercado (servicos de urgencia costumam custar entre R$ 3 e R$ 15 por clique; buscas informativas custam menos). "
+                "Devolva uma linha por palavra, com a palavra exatamente igual a enviada.\n" + "\n".join(faltam),
+                esq, model=blog.model, max_tokens=2500, tag="cpc-estimado")
+            for it in d.get("itens", []):
+                if it.get("palavra") in faltam and 0 < float(it.get("cpc_reais") or 0) < 200:
+                    cache[it["palavra"]] = round(float(it["cpc_reais"]), 2)
+            write_json(arq, cache)
+        except Exception:  # noqa: BLE001
+            pass
+    for q in queries:
+        if q not in out and cache.get(q):
+            out[q] = {"cpc": float(cache[q]), "fonte": "estimativa"}
+    return out
 
 
 def sincronizar(blog: Blog) -> list[str]:
@@ -36,15 +72,15 @@ def sincronizar(blog: Blog) -> list[str]:
             msgs.append(g["erro"][:150])
     except Exception as e:  # noqa: BLE001
         msgs.append(f"Analytics sem dados: {str(e)[:150]}")
-    try:  # CPC real do Google Ads (DataForSEO), em reais; sem ele o painel usa a estimativa do site
-        from .relatorio_aluguel import _cpcs
-        top = [x["query"] for x in (snap["gsc"].get("queries") or [])[:15]]
-        cp = {k: v for k, v in _cpcs(blog, top).items() if v > 0}
+    top = [x["query"] for x in (snap["gsc"].get("queries") or [])[:25]]
+    if top:
+        cp = _cpc_palavras(blog, top)
         if cp:
-            snap["cpc"] = round(sum(cp.values()) / len(cp) * 5.5, 2)  # DataForSEO devolve dolar
-            msgs.append(f"CPC medio estimado: R$ {snap['cpc']}")
-    except Exception:  # noqa: BLE001
-        pass
+            snap["cpc_kw"] = cp
+            vals = [v["cpc"] for v in cp.values() if v["cpc"] > 0]
+            if vals:
+                snap["cpc"] = round(sum(vals) / len(vals), 2)
+            msgs.append(f"CPC por palavra: {sum(1 for v in cp.values() if v['fonte'] == 'google_ads')} do Google Ads, {sum(1 for v in cp.values() if v['fonte'] != 'google_ads')} estimados")
     r = WordPress(blog).session.post(f"{blog.url}/wp-json/autopilot/v1/stats-dados", json=snap, timeout=90)
     msgs.append("dados enviados para /stats" if r.ok else f"falha ao enviar ({r.status_code}): atualize o plugin")
     return msgs
@@ -56,10 +92,14 @@ def definir_acesso(blog: Blog, kw: str) -> list[str]:
     corpo: dict = {}
     if len(p) >= 2 and p[0] and p[1]:
         corpo.update({"usuario": p[0], "senha": p[1]})
+        if p[0].lower() == "admin":
+            corpo["papel"] = "admin"
     if len(p) >= 3 and p[2]:
         corpo["mensalidade"] = float(p[2].replace(",", "."))
     if len(p) >= 4 and p[3]:
         corpo["ticket"] = float(p[3].replace(",", "."))
+    if len(p) >= 5 and p[4]:
+        corpo["margem"] = float(p[4].replace(",", "."))
     if not corpo:
         return ["use: usuario|senha[|mensalidade|ticket]"]
     r = WordPress(blog).session.post(f"{blog.url}/wp-json/autopilot/v1/crm-acesso", json=corpo, timeout=60)
