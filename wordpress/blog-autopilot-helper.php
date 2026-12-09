@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Blog Autopilot Helper
  * Description: Blog Autopilot: campos SEO (Rank Math/Yoast/All in One SEO) pela API, barra de CTA no celular, robots.txt liberado para IAs, /llms.txt e aviso IndexNow (Bing/ChatGPT) ao publicar.
- * Version: 1.39
+ * Version: 1.40
  *
  * Instalacao: envie este arquivo para wp-content/mu-plugins/ (crie a pasta se nao existir).
  * Ou compacte em .zip e instale em Plugins > Adicionar novo > Enviar plugin.
@@ -19,7 +19,7 @@ if (defined('BAP_CARREGADO') || function_exists('bap_indexnow_key')) {
     return;
 }
 define('BAP_CARREGADO', __FILE__);
-defined('BAP_VERSION') || define('BAP_VERSION', '1.39');
+defined('BAP_VERSION') || define('BAP_VERSION', '1.40');
 // Seguranca: se este arquivo causar um erro fatal, volta sozinho para a copia anterior (.bak) no proximo acesso
 register_shutdown_function(function () {
     $e = error_get_last();
@@ -389,7 +389,7 @@ add_action('wp_head', function () {
 add_filter('the_content', function ($c) {
     if (!is_single() || !in_the_loop() || !is_main_query() || !function_exists('bap_lead_cfg')) return $c;
     $l = bap_lead_cfg();
-    if (empty($l['modo_servico']) || empty($l['ativo']) || empty($l['whatsapp'])) return $c;
+    if (empty($l['modo_servico']) || empty($l['ativo']) || empty($l['whatsapp']) || bap_barra_topo_ativa()) return $c;
     $serv = trim((string) (isset($l['servico']) ? $l['servico'] : ''));
     $cid = trim((string) (isset($l['cidade']) ? $l['cidade'] : ''));
     $tit = $serv ? ucfirst($serv) . ($cid ? ' em ' . $cid : '') : 'Atendimento rápido';
@@ -418,7 +418,7 @@ add_action('wp_head', function () {
 add_action('wp_footer', function () {
     if (is_admin() || !function_exists('bap_lead_cfg')) return;
     $l = bap_lead_cfg();
-    if (empty($l['modo_servico']) || empty($l['ativo']) || empty($l['whatsapp']) || empty($l['barra'])) return;
+    if (empty($l['modo_servico']) || empty($l['ativo']) || empty($l['whatsapp']) || empty($l['barra']) || bap_barra_topo_ativa()) return;
     $serv = trim((string) (isset($l['servico']) ? $l['servico'] : ''));
     $cid = trim((string) (isset($l['cidade']) ? $l['cidade'] : ''));
     $txt = $serv ? 'Precisa de ' . $serv . ($cid ? ' em ' . $cid : '') . '?' : 'Precisa de ajuda agora?';
@@ -472,6 +472,7 @@ function bap_lead_receber($r) {
     $corpo = "Nome: $nome\nTelefone/WhatsApp: $tel\nMensagem: $msg\nPágina: $pag\n\nEnviado pelo site " . home_url('/');
     @wp_mail($para, $assunto, $corpo);
     bap_lead_contar('form', $pag);
+    do_action('bap_lead_recebido', array('nome' => $nome, 'telefone' => $tel, 'mensagem' => $msg, 'pagina' => $pag, 'origem' => isset($p['origem']) ? $p['origem'] : array()));
     $u = get_option('bap_lead_ultimos', array());
     if (!is_array($u)) $u = array();
     array_unshift($u, array('quando' => current_time('mysql'), 'nome' => mb_substr($nome, 0, 40), 'pagina' => $pag));
@@ -488,7 +489,7 @@ add_action('rest_api_init', function () {
             foreach (array('empresa', 'whatsapp', 'telefone', 'email', 'mensagem', 'servico', 'cidade') as $k) {
                 if (isset($p[$k])) $c[$k] = $k === 'email' ? sanitize_email($p[$k]) : sanitize_text_field($p[$k]);
             }
-            foreach (array('ativo', 'flutuante', 'barra', 'modo_servico') as $k) {
+            foreach (array('ativo', 'flutuante', 'barra', 'modo_servico', 'barra_topo') as $k) {
                 if (isset($p[$k])) $c[$k] = (bool) $p[$k];
             }
             update_option('bap_lead', $c, false);
@@ -508,6 +509,7 @@ add_action('rest_api_init', function () {
         'callback' => function ($r) {
             $t = sanitize_key((string) $r->get_param('tipo'));
             if (in_array($t, array('whatsapp', 'telefone'), true)) bap_lead_contar($t, esc_url_raw((string) $r->get_param('pagina')));
+            if (function_exists('bap_crm_clique_reg')) bap_crm_clique_reg($r);
             return array('ok' => true);
         },
     ));
@@ -558,15 +560,16 @@ add_action('wp_footer', function () {
     $tel = preg_replace('/[^\d+]+/', '', isset($c['telefone']) ? $c['telefone'] : '');
     $cfg = array('ativo' => !empty($c['ativo']), 'wa' => $wa, 'tel' => $tel ? $tel : $wa,
                  'msg' => isset($c['mensagem']) && $c['mensagem'] !== '' ? $c['mensagem'] : 'Olá! Vi o site e gostaria de um orçamento.',
-                 'flutuante' => !empty($c['flutuante']), 'barra' => !empty($c['barra']), 'home' => esc_url_raw(home_url('/')),
+                 'flutuante' => !empty($c['flutuante']) && !bap_barra_topo_ativa(), 'barra' => !empty($c['barra']) && !bap_barra_topo_ativa(), 'home' => esc_url_raw(home_url('/')),
                  'api' => esc_url_raw(rest_url('autopilot/v1/')));
     echo '<script id="bap-lead">(function(){var C=' . wp_json_encode($cfg) . ';'
        . 'var els=document.querySelectorAll(\'[data-bap-lead],a[href="#bap-wa"],a[href="#bap-tel"]\');'
        . 'if(!C.ativo||!C.wa){els.forEach(function(e){if(e.tagName!=="FORM")e.style.display="none"});}'
-       . 'function hit(t){try{if(window.gtag)gtag("event",t==="whatsapp"?"clique_whatsapp":"clique_telefone",{page_location:location.href})}catch(e){}try{navigator.sendBeacon(C.api+"lead-click",new Blob([JSON.stringify({tipo:t,pagina:location.href})],{type:"application/json"}))}catch(e){}}'
-       . 'document.querySelectorAll(\'a[href="#bap-wa"]\').forEach(function(a){a.href="https://wa.me/"+C.wa+"?text="+encodeURIComponent(C.msg);a.target="_blank";a.rel="noopener";a.addEventListener("click",function(){hit("whatsapp")})});'
-       . 'document.querySelectorAll(\'a[href="#bap-tel"]\').forEach(function(a){a.href="tel:"+C.tel;a.addEventListener("click",function(){hit("telefone")})});'
-       . 'document.querySelectorAll(".bap-lead-form").forEach(function(f){f.addEventListener("submit",function(e){e.preventDefault();var d={};new FormData(f).forEach(function(v,k){d[k]=v});d.pagina=location.href;'
+       . 'function org(){try{var k="bap_org",o=JSON.parse(localStorage.getItem(k)||"null");if(!o){var u=new URLSearchParams(location.search),r=document.referrer||"";var f=u.get("gclid")?"google_ads":(u.get("utm_source")||(/google\\./.test(r)?"google":/bing\\.|duckduckgo|yahoo/.test(r)?"outras_buscas":/facebook|instagram|whatsapp/.test(r)?"redes":r?"outros_sites":"direto"));o={f:f,p:location.pathname,m:u.get("utm_medium")||(f==="google"||f==="outras_buscas"?"organico":""),c:u.get("utm_campaign")||""};localStorage.setItem(k,JSON.stringify(o))}return o}catch(e){return{}}}'
+       . 'window.bapOrg=org;function hit(t,l){var o=org();try{if(window.gtag)gtag("event",t==="whatsapp"?"clique_whatsapp":"clique_telefone",{page_location:location.href,local:l||"outro",origem:o.f||""})}catch(e){}try{navigator.sendBeacon(C.api+"lead-click",new Blob([JSON.stringify({tipo:t,pagina:location.href,local:l||"outro",origem:o})],{type:"application/json"}))}catch(e){}}'
+       . 'document.querySelectorAll(\'a[href="#bap-wa"]\').forEach(function(a){a.href="https://wa.me/"+C.wa+"?text="+encodeURIComponent(C.msg);a.target="_blank";a.rel="noopener";a.addEventListener("click",function(){hit("whatsapp",a.getAttribute("data-local"))})});'
+       . 'document.querySelectorAll(\'a[href="#bap-tel"]\').forEach(function(a){a.href="tel:"+C.tel;a.addEventListener("click",function(){hit("telefone",a.getAttribute("data-local"))})});'
+       . 'document.querySelectorAll(".bap-lead-form").forEach(function(f){f.addEventListener("submit",function(e){e.preventDefault();var d={};new FormData(f).forEach(function(v,k){d[k]=v});d.pagina=location.href;d.origem=org();'
        . 'var b=f.querySelector("button");if(b)b.disabled=true;fetch(C.api+"lead",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(d)}).then(function(r){return r.json()}).then(function(){try{if(window.gtag)gtag("event","generate_lead",{form_id:"orcamento",page_location:location.href})}catch(e){}var ok=f.querySelector(".bap-lead-ok");if(ok)ok.hidden=false;f.querySelectorAll("input,textarea").forEach(function(i){i.value=""})}).catch(function(){if(b)b.disabled=false})})});'
        . 'if(C.ativo&&C.wa&&C.barra){var st=document.createElement("style");st.textContent=".bap-barra{position:fixed;left:0;right:0;bottom:0;z-index:99998;display:none;background:#0b3b5c;box-shadow:0 -4px 16px rgba(0,0,0,.2);padding-bottom:env(safe-area-inset-bottom)}.bap-barra a{flex:1;text-align:center;color:#fff!important;text-decoration:none!important;font:700 15px/1.2 system-ui,sans-serif;padding:14px 6px}.bap-barra .bap-b-wa{background:#25d366}.bap-barra .bap-b-orc{background:#f59e0b;color:#111!important}@media(max-width:820px){.bap-barra{display:flex}body.bap-tem-barra{padding-bottom:58px}}";document.head.appendChild(st);'
        . 'var bb=document.createElement("div");bb.className="bap-barra";var orc=document.getElementById("orcamento")?"#orcamento":C.home+"#orcamento";'
@@ -1203,3 +1206,182 @@ add_filter('aioseo_description', function ($d) {
     $s = get_option('bap_serp');
     return (is_array($s) && !empty($s['descricao']) && is_front_page()) ? $s['descricao'] : $d;
 }, 99);
+
+
+// ---------------------------------------------------------------------------------------------
+// 13. Sites de aluguel: barra fina e fixa no topo (WhatsApp + Ligar) em todas as paginas, com eventos no Google Analytics.
+//     Quando ela esta ligada, saem a faixa grande do inicio do artigo, a barra inferior e o botao flutuante (menos poluicao).
+// ---------------------------------------------------------------------------------------------
+function bap_barra_topo_ativa() {
+    $l = function_exists('bap_lead_cfg') ? bap_lead_cfg() : array();
+    if (empty($l['ativo']) || empty($l['whatsapp'])) return false;
+    if (isset($l['barra_topo'])) return (bool) $l['barra_topo'];
+    return !empty($l['modo_servico']);
+}
+function bap_barra_topo_html() {
+    $l = bap_lead_cfg();
+    $serv = trim((string) ($l['servico'] ?? '')); $cid = trim((string) ($l['cidade'] ?? ''));
+    $txt = $serv ? ucfirst($serv) . ($cid ? ' em ' . $cid : '') : (string) ($l['empresa'] ?? 'Atendimento');
+    return '<div class="bap-tb" id="bap-tb"><span class="bap-tb-t"><b>' . esc_html($txt) . '</b><i> · atendimento rápido</i></span>'
+         . '<span class="bap-tb-b"><a class="w" data-local="topo" href="#bap-wa">💬 WhatsApp</a><a class="t" data-local="topo" href="#bap-tel">📞 Ligar</a></span></div>';
+}
+add_action('wp_head', function () {
+    if (is_admin() || !bap_barra_topo_ativa() || get_query_var('bap_crm')) return;
+    echo '<style id="bap-tb-css">.bap-tb{position:fixed;top:0;left:0;right:0;height:46px;z-index:99999;background:#0b3b5c;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 14px;'
+       . 'font:600 14px/1.1 system-ui,-apple-system,Segoe UI,sans-serif;box-shadow:0 2px 10px rgba(0,0,0,.18)}.bap-tb-t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bap-tb-t i{font-style:normal;color:#cfe8fb;font-weight:500}'
+       . '.bap-tb-b{display:flex;gap:8px;flex:none}.bap-tb-b a{display:inline-flex;align-items:center;text-decoration:none!important;font-weight:800;font-size:13.5px;border-radius:8px;padding:8px 14px;white-space:nowrap;line-height:1}'
+       . '.bap-tb-b .w{background:#25d366;color:#fff!important}.bap-tb-b .t{background:#fff;color:#0b3b5c!important}body{padding-top:46px!important}body.admin-bar .bap-tb{top:32px}'
+       . '@media(max-width:782px){body.admin-bar .bap-tb{top:46px}}@media(max-width:520px){.bap-tb{padding:0 10px}.bap-tb-t i{display:none}.bap-tb-b a{padding:8px 11px}}</style>';
+}, 63);
+add_action('wp_body_open', function () {
+    if (is_admin() || !bap_barra_topo_ativa() || get_query_var('bap_crm')) return;
+    $GLOBALS['bap_tb_feita'] = true;
+    echo bap_barra_topo_html();
+}, 5);
+add_action('wp_footer', function () {   // temas sem wp_body_open: coloca a barra no inicio do body
+    if (is_admin() || !bap_barra_topo_ativa() || get_query_var('bap_crm') || !empty($GLOBALS['bap_tb_feita'])) return;
+    echo '<script>(function(){var d=document.createElement("div");d.innerHTML=' . wp_json_encode(bap_barra_topo_html()) . ';document.body.insertBefore(d.firstChild,document.body.firstChild)})();</script>';
+}, 1);
+
+// ---------------------------------------------------------------------------------------------
+// 14. CRM simples em /crm (so administradores): quem chamou, em que etapa esta e quem fechou venda vindo da busca organica.
+// ---------------------------------------------------------------------------------------------
+function bap_crm_tabela() { global $wpdb; return $wpdb->prefix . 'bap_crm'; }
+add_action('init', function () {
+    global $wpdb;
+    $lc = bap_lead_cfg();
+    if (empty($lc['ativo'])) return;   // CRM so nos sites de aluguel (contato ativo)
+    if (get_option('bap_crm_v') !== '1') {
+        require_once ABSPATH . 'wp-admin/includes/upgrade.php';
+        $t = bap_crm_tabela(); $cs = $wpdb->get_charset_collate();
+        dbDelta("CREATE TABLE $t (
+            id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, criado DATETIME NOT NULL, atualizado DATETIME NOT NULL,
+            nome VARCHAR(120) NOT NULL DEFAULT '', telefone VARCHAR(40) NOT NULL DEFAULT '', canal VARCHAR(20) NOT NULL DEFAULT 'manual',
+            etapa VARCHAR(20) NOT NULL DEFAULT 'novo', origem VARCHAR(40) NOT NULL DEFAULT '', meio VARCHAR(40) NOT NULL DEFAULT '',
+            pagina VARCHAR(255) NOT NULL DEFAULT '', pagina_entrada VARCHAR(255) NOT NULL DEFAULT '', local VARCHAR(20) NOT NULL DEFAULT '',
+            valor DECIMAL(12,2) NOT NULL DEFAULT 0, notas TEXT NULL, fechado_em DATETIME NULL,
+            PRIMARY KEY  (id), KEY etapa (etapa), KEY criado (criado)) $cs;");
+        update_option('bap_crm_v', '1', false);
+    }
+    add_rewrite_tag('%bap_crm%', '([^&]+)');
+    add_rewrite_rule('^crm/?$', 'index.php?bap_crm=1', 'top');
+    if (get_option('bap_crm_rw') !== '1') { flush_rewrite_rules(false); update_option('bap_crm_rw', '1', false); }
+});
+function bap_crm_ip() { return substr(md5((isset($_SERVER['REMOTE_ADDR']) ? $_SERVER['REMOTE_ADDR'] : '') . wp_salt()), 0, 12); }
+function bap_crm_novo($d) {
+    global $wpdb;
+    $o = isset($d['origem']) && is_array($d['origem']) ? $d['origem'] : array();
+    $row = array(
+        'criado' => current_time('mysql'), 'atualizado' => current_time('mysql'),
+        'nome' => mb_substr(sanitize_text_field($d['nome'] ?? ''), 0, 120), 'telefone' => mb_substr(sanitize_text_field($d['telefone'] ?? ''), 0, 40),
+        'canal' => sanitize_key($d['canal'] ?? 'manual'), 'etapa' => sanitize_key($d['etapa'] ?? 'novo'),
+        'origem' => sanitize_key($o['f'] ?? ($d['origem_txt'] ?? '')), 'meio' => sanitize_key($o['m'] ?? ''),
+        'pagina' => mb_substr(esc_url_raw($d['pagina'] ?? ''), 0, 255), 'pagina_entrada' => mb_substr(sanitize_text_field($o['p'] ?? ''), 0, 255),
+        'local' => sanitize_key($d['local'] ?? ''), 'valor' => (float) ($d['valor'] ?? 0), 'notas' => sanitize_textarea_field($d['notas'] ?? ''),
+    );
+    $wpdb->insert(bap_crm_tabela(), $row);
+    return (int) $wpdb->insert_id;
+}
+function bap_crm_clique_reg($r) {
+        $t = sanitize_key((string) $r->get_param('tipo'));
+        if (!in_array($t, array('whatsapp', 'telefone'), true)) return;
+        $ua = isset($_SERVER['HTTP_USER_AGENT']) ? strtolower((string) $_SERVER['HTTP_USER_AGENT']) : '';
+        if ($ua === '' || preg_match('/bot|crawl|spider|headless|curl|wget|python/', $ua)) return;
+        $k = 'bap_crm_c_' . bap_crm_ip();
+        if (get_transient($k)) return;
+        set_transient($k, 1, 1800);
+        bap_crm_novo(array('canal' => $t, 'etapa' => 'clique', 'pagina' => (string) $r->get_param('pagina'), 'local' => (string) $r->get_param('local'), 'origem' => $r->get_param('origem')));
+        return;
+}
+// cada clique em WhatsApp/telefone vira um registro "clique" (1 por visitante a cada 30 min); o formulario vira lead identificado
+add_action('rest_api_init', function () {
+    register_rest_route('autopilot/v1', '/crm-clique', array('methods' => 'POST', 'permission_callback' => '__return_true', 'callback' => function ($r) { bap_crm_clique_reg($r); return array('ok' => true); }));
+    $adm = function () { return current_user_can('manage_options'); };
+    register_rest_route('autopilot/v1', '/crm', array('methods' => 'GET', 'permission_callback' => $adm, 'callback' => function () {
+        global $wpdb; $t = bap_crm_tabela();
+        return array('leads' => $wpdb->get_results("SELECT * FROM $t ORDER BY id DESC LIMIT 1500", ARRAY_A), 'agora' => current_time('mysql'));
+    }));
+    register_rest_route('autopilot/v1', '/crm', array('methods' => 'POST', 'permission_callback' => $adm, 'callback' => function ($r) {
+        global $wpdb; $t = bap_crm_tabela(); $d = $r->get_json_params(); $id = (int) ($d['id'] ?? 0);
+        $etapas = array('clique', 'novo', 'contatado', 'orcamento', 'fechado', 'perdido');
+        if (!$id) { $d['canal'] = sanitize_key($d['canal'] ?? 'manual'); $d['origem'] = array('f' => sanitize_key($d['origem_txt'] ?? 'manual'), 'm' => sanitize_key($d['meio'] ?? '')); $id = bap_crm_novo($d); }
+        else {
+            $upd = array('atualizado' => current_time('mysql'));
+            foreach (array('nome', 'telefone', 'notas') as $k) if (isset($d[$k])) $upd[$k] = $k === 'notas' ? sanitize_textarea_field($d[$k]) : sanitize_text_field($d[$k]);
+            foreach (array('origem', 'canal') as $k) if (isset($d[$k])) $upd[$k] = sanitize_key($d[$k]);
+            if (isset($d['valor'])) $upd['valor'] = (float) $d['valor'];
+            if (isset($d['etapa']) && in_array($d['etapa'], $etapas, true)) {
+                $upd['etapa'] = $d['etapa'];
+                $upd['fechado_em'] = $d['etapa'] === 'fechado' ? current_time('mysql') : null;
+            }
+            $wpdb->update($t, $upd, array('id' => $id));
+        }
+        return array('ok' => true, 'id' => $id);
+    }));
+    register_rest_route('autopilot/v1', '/crm-apagar', array('methods' => 'POST', 'permission_callback' => $adm, 'callback' => function ($r) {
+        global $wpdb; $wpdb->delete(bap_crm_tabela(), array('id' => (int) $r->get_param('id'))); return array('ok' => true);
+    }));
+});
+// formulario de orcamento do site -> entra como lead identificado
+add_action('bap_lead_recebido', function ($d) { bap_crm_novo(array('nome' => $d['nome'] ?? '', 'telefone' => $d['telefone'] ?? '', 'canal' => 'formulario', 'etapa' => 'novo',
+    'pagina' => $d['pagina'] ?? '', 'origem' => $d['origem'] ?? array(), 'notas' => $d['mensagem'] ?? '')); });
+add_filter('query_vars', function ($v) { $v[] = 'bap_crm'; return $v; });
+add_action('template_redirect', function () {
+    if (!get_query_var('bap_crm')) return;
+    if (!is_user_logged_in() || !current_user_can('manage_options')) { wp_safe_redirect(wp_login_url(home_url('/crm/'))); exit; }
+    nocache_headers(); header('X-Robots-Tag: noindex, nofollow');
+    $ga = (string) get_option('bap_ga4', ''); $l = bap_lead_cfg();
+    $cfg = array('api' => esc_url_raw(rest_url('autopilot/v1/crm')), 'del' => esc_url_raw(rest_url('autopilot/v1/crm-apagar')), 'nonce' => wp_create_nonce('wp_rest'),
+                 'site' => (string) ($l['empresa'] ?? get_bloginfo('name')), 'ga' => preg_match('/^G-[A-Z0-9]{4,16}$/', $ga) ? $ga : '', 'wa' => preg_replace('/\D+/', '', (string) ($l['whatsapp'] ?? '')));
+    echo bap_crm_pagina($cfg); exit;
+});
+function bap_crm_pagina($cfg) {
+    $j = wp_json_encode($cfg);
+    return '<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>CRM</title>'
+    . '<style>*{box-sizing:border-box}body{margin:0;font:15px/1.4 system-ui,-apple-system,Segoe UI,sans-serif;background:#f3f6f8;color:#14212b}header{background:#0b3b5c;color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}'
+    . 'header h1{font-size:18px;margin:0}header select,header button{font:inherit;border-radius:8px;border:0;padding:8px 12px}.btn{background:#25d366;color:#fff;font-weight:800;cursor:pointer}main{padding:14px;max-width:1300px;margin:0 auto}'
+    . '.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}.k{background:#fff;border-radius:12px;padding:12px 14px;box-shadow:0 1px 3px rgba(0,0,0,.06)}.k b{display:block;font-size:22px}.k span{color:#5b6b78;font-size:12.5px}'
+    . '.pipe{display:grid;grid-template-columns:repeat(5,minmax(230px,1fr));gap:10px;overflow-x:auto;padding-bottom:8px}.col{background:#e8eef2;border-radius:12px;padding:8px;min-height:120px}.col h3{margin:4px 6px 8px;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:#41525f;display:flex;justify-content:space-between}'
+    . '.c{background:#fff;border-radius:10px;padding:10px;margin-bottom:8px;box-shadow:0 1px 2px rgba(0,0,0,.08)}.c b{display:block}.c small{color:#5b6b78;display:block;word-break:break-all}.tag{display:inline-block;background:#e6f2ff;color:#0b3b5c;border-radius:6px;padding:1px 7px;font-size:11.5px;margin:3px 3px 0 0}.tag.org{background:#e3f8e9;color:#146c34}'
+    . '.c select,.c input,.c textarea{width:100%;margin-top:6px;font:inherit;padding:6px;border:1px solid #cdd8df;border-radius:6px}.row{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.row a,.row button{font:600 12.5px system-ui;border:0;border-radius:6px;padding:6px 9px;text-decoration:none;cursor:pointer;background:#eef2f5;color:#14212b}.row .wa{background:#25d366;color:#fff}'
+    . 'h2{font-size:16px;margin:20px 0 8px}table{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden}td,th{padding:8px 10px;border-bottom:1px solid #edf1f4;text-align:left;font-size:13.5px}th{background:#f7f9fa}'
+    . '#m{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;padding:14px;z-index:9}#m div{background:#fff;border-radius:14px;padding:16px;width:100%;max-width:420px}#m input,#m select,#m textarea{width:100%;margin:5px 0;font:inherit;padding:9px;border:1px solid #cdd8df;border-radius:8px}</style></head><body>'
+    . '<header><h1>CRM · <span id="s"></span></h1><div><select id="per"><option value="7">7 dias</option><option value="30" selected>30 dias</option><option value="90">90 dias</option><option value="0">Tudo</option></select> <button class="btn" id="add">+ Novo contato</button></div></header>'
+    . '<main><div class="kp" id="kp"></div><div class="pipe" id="pipe"></div><h2>Cliques ainda sem identificação</h2><div id="cl"></div><h2>Vendas por origem</h2><div id="po"></div><h2>Vendas por página de entrada</h2><div id="pp"></div></main>'
+    . '<div id="m"><div><b>Novo contato</b><input id="n" placeholder="Nome"><input id="t" placeholder="Telefone / WhatsApp" inputmode="tel"><select id="o"><option value="google">Google (busca orgânica)</option><option value="google_ads">Google Ads</option><option value="outras_buscas">Bing / outras buscas</option><option value="indicacao">Indicação</option><option value="outro">Outro</option></select>'
+    . '<input id="v" placeholder="Valor (R$)" inputmode="decimal"><textarea id="x" placeholder="Observações" rows="2"></textarea><div class="row"><button class="btn" id="sv">Salvar</button><button id="cn">Cancelar</button></div></div></div>'
+    . ($cfg['ga'] ? '<script async src="https://www.googletagmanager.com/gtag/js?id=' . esc_attr($cfg['ga']) . '"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config",' . wp_json_encode($cfg['ga']) . ',{send_page_view:false});</script>' : '<script>function gtag(){}</script>')
+    . '<script>var C=' . $j . ';' . bap_crm_js() . '</script></body></html>';
+}
+function bap_crm_js() {
+    return <<<'JS'
+var E=[["novo","Novos"],["contatado","Contatados"],["orcamento","Orçamento enviado"],["fechado","Fechados"],["perdido","Perdidos"]],L=[],H={"X-WP-Nonce":C.nonce,"Content-Type":"application/json"};
+var OR={google:"Google orgânico",google_ads:"Google Ads",outras_buscas:"Bing/outras buscas",redes:"Redes sociais",direto:"Direto",outros_sites:"Outros sites",indicacao:"Indicação",manual:"Manual",outro:"Outro","":"Não identificada"};
+var $=function(i){return document.getElementById(i)},R=function(v){return "R$ "+Number(v||0).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2})};
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function api(b,u){return fetch(u||C.api,{method:"POST",headers:H,body:JSON.stringify(b)}).then(function(r){return r.json()})}
+function carregar(){fetch(C.api,{headers:H}).then(function(r){return r.json()}).then(function(d){L=d.leads||[];desenhar()})}
+function path(u){try{return new URL(u).pathname}catch(e){return u||"-"}}
+function desenhar(){var d=+$("per").value,lim=d?Date.now()-d*864e5:0,v=L.filter(function(x){return !lim||new Date(x.criado.replace(" ","T")).getTime()>=lim});
+ var cl=v.filter(function(x){return x.etapa==="clique"}),ld=v.filter(function(x){return x.etapa!=="clique"}),fe=ld.filter(function(x){return x.etapa==="fechado"}),and=ld.filter(function(x){return x.etapa==="contatado"||x.etapa==="orcamento"});
+ var rec=fe.reduce(function(a,x){return a+ +x.valor},0),org=fe.filter(function(x){return x.origem==="google"||x.origem==="outras_buscas"});
+ $("kp").innerHTML=[[cl.length+ld.filter(function(x){return x.canal!=="manual"}).length,"Contatos pelo site"],[ld.length,"Leads registrados"],[and.length,"Em andamento"],[fe.length,"Vendas fechadas"],[R(rec),"Receita fechada"],[org.length+" · "+R(org.reduce(function(a,x){return a+ +x.valor},0)),"Vendas da busca orgânica"],
+  [(cl.length+ld.length?Math.round(fe.length/(cl.length+ld.length)*1000)/10:0)+"%","Contato → venda"]].map(function(k){return'<div class="k"><b>'+esc(k[0])+'</b><span>'+k[1]+'</span></div>'}).join("");
+ $("pipe").innerHTML=E.map(function(e){var it=ld.filter(function(x){return x.etapa===e[0]});return'<div class="col"><h3><span>'+e[1]+'</span><span>'+it.length+(e[0]==="fechado"?" · "+R(it.reduce(function(a,x){return a+ +x.valor},0)):"")+'</span></h3>'+it.map(card).join("")+'</div>'}).join("");
+ $("cl").innerHTML=cl.length?'<table><tr><th>Quando</th><th>Canal</th><th>Origem</th><th>Página</th><th></th></tr>'+cl.slice(0,40).map(function(x){return'<tr><td>'+esc(x.criado.slice(5,16))+'</td><td>'+esc(x.canal)+(x.local?" ("+esc(x.local)+")":"")+'</td><td>'+esc(OR[x.origem]||x.origem)+'</td><td>'+esc(path(x.pagina))+'</td><td><button onclick="ident('+x.id+')">Identificar</button> <button onclick="apagar('+x.id+')">×</button></td></tr>'}).join("")+'</table>':'<div class="k">Nenhum clique no período.</div>';
+ function agrup(ch){var m={};fe.forEach(function(x){var k=ch(x);m[k]=m[k]||{n:0,v:0};m[k].n++;m[k].v+=+x.valor});var a=Object.keys(m).sort(function(p,q){return m[q].v-m[p].v||m[q].n-m[p].n});return a.length?'<table><tr><th>'+"</th><th>Vendas</th><th>Receita</th></tr>"+a.map(function(k){return'<tr><td>'+esc(k)+'</td><td>'+m[k].n+'</td><td>'+R(m[k].v)+'</td></tr>'}).join("")+'</table>':'<div class="k">Ainda sem vendas fechadas no período.</div>'}
+ $("po").innerHTML=agrup(function(x){return OR[x.origem]||x.origem||"Não identificada"});$("pp").innerHTML=agrup(function(x){return x.pagina_entrada||path(x.pagina)})}
+function card(x){var tel=(x.telefone||"").replace(/\D/g,""),h='<div class="c"><b>'+esc(x.nome||"(sem nome)")+'</b>';if(x.telefone)h+='<small>'+esc(x.telefone)+'</small>';
+ h+='<span class="tag org">'+esc(OR[x.origem]||x.origem||"—")+'</span><span class="tag">'+esc(x.canal)+'</span>';if(+x.valor)h+='<span class="tag">'+R(x.valor)+'</span>';if(x.pagina)h+='<small>'+esc(path(x.pagina))+'</small>';if(x.notas)h+='<small>'+esc(x.notas)+'</small>';
+ h+='<select onchange="mover('+x.id+',this.value)">'+E.map(function(e){return'<option value="'+e[0]+'"'+(e[0]===x.etapa?" selected":"")+'>'+e[1]+'</option>'}).join("")+'</select><div class="row">'+(tel?'<a class="wa" target="_blank" href="https://wa.me/'+(tel.length<=11?"55"+tel:tel)+'">WhatsApp</a><a href="tel:'+tel+'">Ligar</a>':"")+'<button onclick="editar('+x.id+')">Editar</button><button onclick="apagar('+x.id+')">×</button></div></div>'; return h}
+function mover(id,e){var x=L.filter(function(i){return i.id==id})[0],b={id:id,etapa:e};
+ if(e==="fechado"){var v=prompt("Valor da venda (R$):",+x.valor||"");if(v===null){desenhar();return}b.valor=parseFloat(String(v).replace(/\./g,"").replace(",","."))||0;try{gtag("event","venda_fechada",{value:b.valor,currency:"BRL",origem:x.origem||"",pagina_entrada:x.pagina_entrada||path(x.pagina)})}catch(er){}}
+ api(b).then(carregar)}
+function editar(id){var x=L.filter(function(i){return i.id==id})[0],n=prompt("Nome:",x.nome);if(n===null)return;var t=prompt("Telefone:",x.telefone);if(t===null)return;var o=prompt("Observações:",x.notas||"");if(o===null)return;var v=prompt("Valor (R$):",+x.valor||"");api({id:id,nome:n,telefone:t,notas:o,valor:parseFloat(String(v||0).replace(",","."))||0}).then(carregar)}
+function ident(id){var n=prompt("Nome do contato:");if(n===null)return;var t=prompt("Telefone / WhatsApp:")||"";api({id:id,nome:n,telefone:t,etapa:"contatado"}).then(carregar)}
+function apagar(id){if(confirm("Apagar este registro?"))api({id:id},C.del).then(carregar)}
+$("s").textContent=C.site;$("per").onchange=desenhar;$("add").onclick=function(){$("m").style.display="flex"};$("cn").onclick=function(){$("m").style.display="none"};
+$("sv").onclick=function(){api({nome:$("n").value,telefone:$("t").value,origem_txt:$("o").value,valor:parseFloat(($("v").value||"0").replace(",","."))||0,notas:$("x").value,canal:"manual",etapa:"contatado"}).then(function(){["n","t","v","x"].forEach(function(i){$(i).value=""});$("m").style.display="none";carregar()})};
+carregar();
+JS;
+}
