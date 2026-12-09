@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Blog Autopilot Helper
  * Description: Blog Autopilot: campos SEO (Rank Math/Yoast/All in One SEO) pela API, barra de CTA no celular, robots.txt liberado para IAs, /llms.txt e aviso IndexNow (Bing/ChatGPT) ao publicar.
- * Version: 1.36
+ * Version: 1.37
  *
  * Instalacao: envie este arquivo para wp-content/mu-plugins/ (crie a pasta se nao existir).
  * Ou compacte em .zip e instale em Plugins > Adicionar novo > Enviar plugin.
@@ -19,7 +19,7 @@ if (defined('BAP_CARREGADO') || function_exists('bap_indexnow_key')) {
     return;
 }
 define('BAP_CARREGADO', __FILE__);
-defined('BAP_VERSION') || define('BAP_VERSION', '1.36');
+defined('BAP_VERSION') || define('BAP_VERSION', '1.37');
 // Seguranca: se este arquivo causar um erro fatal, volta sozinho para a copia anterior (.bak) no proximo acesso
 register_shutdown_function(function () {
     $e = error_get_last();
@@ -1068,8 +1068,108 @@ add_action('wp_head', function () {
         $org = array('@type' => 'Organization', 'name' => get_bloginfo('name'), 'url' => home_url('/'));
         if ($logo) $org['logo'] = $logo;
         echo '<script type="application/ld+json">' . wp_json_encode(array('@context' => 'https://schema.org', '@graph' => array(
-            array('@type' => 'WebSite', 'name' => get_bloginfo('name'), 'url' => home_url('/'), 'inLanguage' => get_bloginfo('language'),
-                  'potentialAction' => array('@type' => 'SearchAction', 'target' => home_url('/?s={q}'), 'query-input' => 'required name=q')),
+            apply_filters('bap_website_schema', array('@type' => 'WebSite', 'name' => get_bloginfo('name'), 'url' => home_url('/'), 'inLanguage' => get_bloginfo('language'),
+                  'potentialAction' => array('@type' => 'SearchAction', 'target' => home_url('/?s={q}'), 'query-input' => 'required name=q'))),
             $org)), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . "</script>\n";
     }
 }, 20);
+
+// ---------------------------------------------------------------------------------------------
+// 12. Aparencia nos buscadores (Google/Bing): titulo e descricao da home, imagem de compartilhamento (miniatura),
+//     Open Graph/Twitter quando nenhum plugin de SEO cuida disso, e nome do site no schema.
+// ---------------------------------------------------------------------------------------------
+add_action('rest_api_init', function () {
+    register_rest_route('autopilot/v1', '/serp', array(
+        'methods' => 'POST', 'permission_callback' => function () { return current_user_can('manage_options'); },
+        'callback' => function ($req) {
+            $b = $req->get_json_params();
+            $dados = array(
+                'titulo' => sanitize_text_field($b['titulo'] ?? ''), 'descricao' => sanitize_text_field($b['descricao'] ?? ''),
+                'og_id' => (int) ($b['og_id'] ?? 0), 'nome' => sanitize_text_field($b['nome'] ?? ''),
+            );
+            update_option('bap_serp', $dados, false);
+            $passos = array('dados salvos');
+            $og = $dados['og_id'] ? wp_get_attachment_image_url($dados['og_id'], 'full') : '';
+            if (defined('RANK_MATH_VERSION') || class_exists('RankMath')) {
+                $o = get_option('rank-math-options-titles', array());
+                if (!is_array($o)) $o = array();
+                if ($dados['titulo']) $o['homepage_title'] = $dados['titulo'];
+                if ($dados['descricao']) $o['homepage_description'] = $dados['descricao'];
+                if ($og) { $o['open_graph_image'] = $og; $o['open_graph_image_id'] = $dados['og_id']; }
+                update_option('rank-math-options-titles', $o);
+                $g = get_option('rank-math-options-general', array());
+                if (is_array($g)) { $g['twitter_card_type'] = 'summary_large_image'; update_option('rank-math-options-general', $g); }
+                $passos[] = 'Rank Math: titulo, descricao e imagem da home definidos';
+            }
+            if ($dados['descricao'] && (get_option('blogdescription') === '' || get_option('blogdescription') === 'Just another WordPress site')) {
+                update_option('blogdescription', mb_substr($dados['descricao'], 0, 90)); $passos[] = 'slogan do site definido';
+            }
+            return array('ok' => true, 'passos' => $passos);
+        },
+    ));
+});
+
+function bap_serp_tem_plugin_seo() {
+    return defined('RANK_MATH_VERSION') || defined('WPSEO_VERSION') || defined('AIOSEO_VERSION') || class_exists('RankMath');
+}
+
+add_filter('pre_get_document_title', function ($t) {
+    $s = get_option('bap_serp');
+    if (is_array($s) && !empty($s['titulo']) && is_front_page() && !bap_serp_tem_plugin_seo()) return $s['titulo'];
+    return $t;
+}, 20);
+
+add_action('wp_head', function () {
+    if (bap_serp_tem_plugin_seo()) return;
+    $s = get_option('bap_serp');
+    if (!is_array($s)) $s = array();
+    $titulo = wp_get_document_title();
+    $desc = '';
+    $img = '';
+    $tipo = 'website';
+    $url = home_url('/');
+    if (is_front_page()) {
+        $desc = $s['descricao'] ?? get_bloginfo('description');
+    } elseif (is_singular()) {
+        $p = get_queried_object();
+        $desc = has_excerpt($p) ? get_the_excerpt($p) : wp_trim_words(wp_strip_all_tags(strip_shortcodes($p->post_content)), 28, '');
+        $tipo = 'article';
+        $url = get_permalink($p);
+        if (has_post_thumbnail($p)) $img = get_the_post_thumbnail_url($p, 'full');
+    }
+    if (!$img && !empty($s['og_id'])) $img = wp_get_attachment_image_url((int) $s['og_id'], 'full');
+    $desc = trim(preg_replace('/\s+/', ' ', (string) $desc));
+    if ($desc && mb_strlen($desc) > 158) $desc = mb_substr($desc, 0, 155) . '...';
+    if ($desc && !is_singular()) echo '<meta name="description" content="' . esc_attr($desc) . '">' . "\n";
+    echo '<meta property="og:locale" content="' . esc_attr(get_locale()) . '">' . "\n";
+    echo '<meta property="og:type" content="' . esc_attr($tipo) . '">' . "\n";
+    echo '<meta property="og:title" content="' . esc_attr($titulo) . '">' . "\n";
+    if ($desc) echo '<meta property="og:description" content="' . esc_attr($desc) . '">' . "\n";
+    echo '<meta property="og:url" content="' . esc_url($url) . '">' . "\n";
+    echo '<meta property="og:site_name" content="' . esc_attr(get_bloginfo('name')) . '">' . "\n";
+    if ($img) {
+        echo '<meta property="og:image" content="' . esc_url($img) . '">' . "\n";
+        echo '<meta name="twitter:card" content="summary_large_image">' . "\n";
+        echo '<meta name="twitter:image" content="' . esc_url($img) . '">' . "\n";
+    }
+}, 3);
+
+// descricao dos posts sem plugin de SEO e sem a descricao preenchida
+add_action('wp_head', function () {
+    if (bap_serp_tem_plugin_seo() || !is_singular('post')) return;
+    $p = get_queried_object();
+    $d = get_post_meta($p->ID, 'rank_math_description', true);
+    if (!$d) $d = has_excerpt($p) ? get_the_excerpt($p) : wp_trim_words(wp_strip_all_tags(strip_shortcodes($p->post_content)), 28, '');
+    $d = trim(preg_replace('/\s+/', ' ', (string) $d));
+    if ($d) echo '<meta name="description" content="' . esc_attr(mb_substr($d, 0, 158)) . '">' . "\n";
+}, 4);
+
+// favicon em varios tamanhos e Apple touch icon a partir do icone do site (o Google pede multiplo de 48 px)
+add_filter('site_icon_image_sizes', function ($s) { return array_unique(array_merge((array) $s, array(48, 96, 144, 192, 512))); });
+
+// o nome do site e o nome alternativo no schema WebSite (o Google mostra o nome ao lado do icone)
+add_filter('bap_website_schema', function ($w) {
+    $s = get_option('bap_serp');
+    if (is_array($s) && !empty($s['nome'])) { $w['name'] = $s['nome']; $w['alternateName'] = preg_replace('#^https?://(www\.)?#', '', untrailingslashit(home_url('/'))); }
+    return $w;
+});
