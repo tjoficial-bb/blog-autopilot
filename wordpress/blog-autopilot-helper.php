@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Blog Autopilot Helper
  * Description: Blog Autopilot: campos SEO (Rank Math/Yoast/All in One SEO) pela API, barra de CTA no celular, robots.txt liberado para IAs, /llms.txt e aviso IndexNow (Bing/ChatGPT) ao publicar.
- * Version: 1.49
+ * Version: 1.50
  *
  * Instalacao: envie este arquivo para wp-content/mu-plugins/ (crie a pasta se nao existir).
  * Ou compacte em .zip e instale em Plugins > Adicionar novo > Enviar plugin.
@@ -19,7 +19,7 @@ if (defined('BAP_CARREGADO') || function_exists('bap_indexnow_key')) {
     return;
 }
 define('BAP_CARREGADO', __FILE__);
-defined('BAP_VERSION') || define('BAP_VERSION', '1.49');
+defined('BAP_VERSION') || define('BAP_VERSION', '1.50');
 // Seguranca: se este arquivo causar um erro fatal, volta sozinho para a copia anterior (.bak) no proximo acesso
 register_shutdown_function(function () {
     $e = error_get_last();
@@ -1794,8 +1794,9 @@ function desenhar(){var pp=periodo(),n=pp.n,dias=pp.dias,lim=dias[0],fim=dias[di
  var po=agr(fe,function(x){return OR[x.origem]||x.origem||"Não identificada"}),vo={};fe.forEach(function(x){var k=OR[x.origem]||x.origem||"Não identificada";vo[k]=(vo[k]||0)+ +x.valor});
  $("vd").innerHTML=tab(["Origem das vendas","Vendas","Receita"],po.map(function(x){return[esc(x[0]),x[1],R(vo[x[0]])]}));
  var tk=fe.length?rec/fe.length:(+D.cfg.ticket||250),tc=cont.length&&vis?cont.length/vis:0.03,tf=cto.length?fe.length/Math.max(cto.length,1):0.3;
- $("st").max=Math.max(3000,Math.round(tk*2));$("sv").value=Math.round(n===30?vis:vis/n*30)||300;$("sc").value=(tc*100).toFixed(1);$("sf").value=Math.round(tf*100)||30;$("st").value=Math.round(tk);$("sk").value=Math.max(1,Math.round(cpcMed()*2)/2);$("sj").value=(tc*100).toFixed(1);var f30=30/n,r30={v:vis*f30,wa:wa*f30,tl:tl*f30,fo:fo*f30,x:fe.length*f30};window._real=r30;$("sw").max=Math.max(200,Math.ceil(r30.wa*3));$("sx").max=Math.max(30,Math.ceil(r30.x*3));$("sy").max=Math.max(3000,Math.round(tk*2));
- $("sw").value=Math.round(r30.wa);$("sx").value=Math.round(r30.x);$("sy").value=Math.round(tk);$("sz").value=Math.max(1,Math.round(cpcMed()*2)/2);sim1();sim();kc(n,tc);
+ $("st").max=Math.max(3000,Math.round(tk*2));$("sv").value=Math.round(n===30?vis:vis/n*30)||300;$("sc").value=(tc*100).toFixed(1);$("sf").value=Math.round(tf*100)||30;$("st").value=Math.round(tk);$("sk").value=Math.max(1,Math.round(cpcMed()*2)/2);$("sj").value=8;var f30=30/n,r30={v:vis*f30,wa:wa*f30,tl:tl*f30,fo:fo*f30,x:fe.length*f30};window._real=r30;$("sw").max=Math.max(200,Math.ceil(r30.wa*3));$("sx").max=Math.max(30,Math.ceil(r30.x*3));$("sy").max=Math.max(3000,Math.round(tk*2));
+ var c30=r30.wa+r30.tl+r30.fo,pw0=8,pv0=c30>0?Math.min(90,Math.max(5,Math.round(r30.x/c30*100/5)*5)):30,cl0=Math.max(10,Math.ceil(Math.max(c30,1)/(pw0/100)/10)*10);r30.rec=rec*f30;r30.tk=tk;
+ $("sw").max=Math.max(2000,cl0*3);$("sw").value=cl0;$("sx").value=pw0;$("sy").value=pv0;$("sq").max=Math.max(3000,Math.round(tk*2));$("sq").value=Math.round(tk);$("sz").value=Math.max(1,Math.round(cpcMed()*2)/2);sim1();sim();kc(n,tc);
 roi();
  $("fim").textContent="Atualizado em "+D.agora.replace(" "," às ")+" · dados do próprio site, Google Analytics e Google Search Console";}
 function roi(){if(!P.valores){$("roi").innerHTML="";return}var mens=+(D.cfg.mensalidade||0);
@@ -1819,31 +1820,42 @@ function kc(n,tc){var q=(((D.snap||{}).gsc||{}).queries||[]).slice(0,15),mens=+(
   +'<p class="s" style="margin-top:8px">Cliques e posições: Google Search Console. Custo por clique: '+(P.valores?'edite o valor se souber o seu; ':'')+'"estimado" é uma média do mercado para a sua cidade e serviço. Contatos estimados usam a taxa de contato do seu site.</p>';
  [].slice.call(document.querySelectorAll(".kci")).forEach(function(i){i.onchange=function(){var m=Object.assign({},D.cfg.cpc_kw||{});m[this.getAttribute("data-q")]=+this.value||0;salvaCfg({cpc_kw:m})}})}
 function funil(it){var w=[100,84,68,56,46,38];return'<div class="fu">'+it.map(function(x,i){return'<div class="fs" style="width:'+w[i]+'%;background:'+x.c+'"><b>'+x.t+'</b><span>'+x.l+'</span></div>'+(i<it.length-1?'<div class="fc">↓ '+x.n+'</div>':'')}).join("")+'</div>'}
-function sim1(){var Rl=window._real||{},v=Rl.v||0,w=+$("sw").value,x=+$("sx").value,t=+$("sy").value,cp=+$("sz").value,m=+(D.cfg.mensalidade||0),rec=x*t,pago=v*cp,gan=rec-m,roi=m?gan/m*100:null;
- $("l1").textContent=N(w);$("l2").textContent=N(x);$("l3").textContent=R(t);$("l4").textContent=R(cp);
- var pw=v?w/v*100:0,pv=w?x/w*100:0,outros=Math.round((Rl.tl||0)+(Rl.fo||0));
- $("s1o").innerHTML=funil([{t:N(v),l:"visitas no site",c:"#0f5e8c",n:v?fmt1(pw)+"% das visitas chamaram no WhatsApp":""},{t:N(w),l:"chamaram no WhatsApp"+(outros?" (+ "+outros+" por telefone e orçamento)":""),c:"#128c4a",n:w?fmt1(pv)+"% fecharam venda":"vendas do período"},{t:fmt1(x),l:"vendas fechadas",c:"#d97706",n:"valor médio "+R(t)},{t:R(rec),l:"em vendas",c:"#7c3aed"}])
- +'<div class="rg2"><div class="bx"><h3>Seu investimento</h3><b>'+R(m)+'</b><small>aluguel do site por mês</small></div>'
- +'<div class="bx p"><h3>Mesmas visitas com anúncios</h3><b>'+R(pago)+'</b><small>'+N(v)+' cliques × '+R(cp)+'</small></div>'
- +'<div class="bx '+(gan>=0?"v":"n")+'"><h3>Retorno em reais</h3><b>'+(gan>=0?"+":"")+R(gan)+'</b><small>vendas − aluguel</small></div>'
- +'<div class="bx '+(gan>=0?"v":"n")+'"><h3>Retorno em %</h3><b>'+(roi==null?"—":(roi>=0?"+":"")+Math.round(roi).toLocaleString("pt-BR")+"%")+'</b><small>'+(m&&x?"Cada R$ 1 investido virou R$ "+(rec/m).toFixed(2).replace(".",","):"")+'</small></div></div>'
- +(pago>m?'<div class="rs">Para ter as mesmas visitas com anúncios você gastaria <b>'+R(pago)+'</b> — o site custa <b>'+R(m)+'</b>. Economia de <b>'+R(pago-m)+'</b> por mês.</div>':"")}
+function sim1(){var Rl=window._real||{},cl=+$("sw").value,pw=+$("sx").value/100,pv=+$("sy").value/100,t=+$("sq").value,cp=+$("sz").value,m=+(D.cfg.mensalidade||0);
+ var wa=cl*pw,vd=wa*pv,rec=vd*t,custo=cl*cp,gan=rec-custo,roi=custo?gan/custo*100:null;
+ var c30=(Rl.wa||0)+(Rl.tl||0)+(Rl.fo||0),rs=Rl.rec||0,gs=rs-m,rois=m?gs/m*100:null,x30=Rl.x||0;
+ $("l1").textContent=N(cl);$("l2").textContent=$("sx").value.replace(".",",")+"%";$("l5").textContent=$("sy").value+"%";$("l3").textContent=R(t);$("l4").textContent=R(cp);
+ var pc=function(x){return x==null?"—":(x>=0?"+":"")+Math.round(x).toLocaleString("pt-BR")+"%"},sg=function(x){return(x>=0?"+":"")+R(x)};
+ function lin(nome,a,b,melhor,cl_){var ca_="",cb="";if(melhor&&a.v!=null&&b.v!=null){var g=melhor>0?a.v>=b.v:a.v<=b.v;ca_=g?"w":"l";cb=g?"l":"w"}return'<tr'+(cl_?' class="'+cl_+'"':"")+'><td>'+nome+'</td><td class="'+ca_+'">'+a.t+'</td><td class="'+cb+'">'+b.t+'</td></tr>'}
+ var o=function(v,t){return{v:v,t:t}};
+ var precisa=pw?Math.ceil((c30||0)/pw):0;
+ $("s1o").innerHTML=funil([{t:N(cl),l:"cliques pagos no Google Ads",c:"#0f5e8c",n:fmt1(pw*100)+"% chamam no WhatsApp"},{t:fmt1(wa),l:"chamam no WhatsApp",c:"#128c4a",n:fmt1(pv*100)+"% fecham venda"},{t:fmt1(vd),l:"vendas fechadas",c:"#d97706",n:"valor médio "+R(t)},{t:R(rec),l:"em vendas",c:"#7c3aed"}])
+ +'<table class="cmp" style="margin-top:14px"><tr><th></th><th>Seu site<br><small>resultado real do mês</small></th><th>Anúncios<br><small>simulação ao lado</small></th></tr>'
+ +lin("Visitas / cliques",o(null,N(Rl.v||0)),o(null,N(cl)))
+ +lin("Chamaram no WhatsApp",o(Rl.wa||0,fmt1(Rl.wa||0)),o(wa,fmt1(wa)),1)
+ +lin("Vendas fechadas",o(x30,fmt1(x30)),o(vd,fmt1(vd)),1)
+ +lin("Receita",o(rs,R(rs)),o(rec,R(rec)),1)
+ +lin("Investimento",o(m,R(m)),o(custo,R(custo)),-1)
+ +lin("Retorno em reais",o(gs,sg(gs)),o(gan,sg(gan)),1,"t")
+ +lin("Retorno em %",o(rois,pc(rois)),o(roi,pc(roi)),1)
+ +lin("Custo por venda",o(x30?m/x30:null,x30?R(m/x30):"—"),o(vd?custo/vd:null,vd?R(custo/vd):"—"),-1)+'</table>'
+ +(c30>0&&pw?'<div class="rs">Para trazer os seus <b>'+fmt1(c30)+' contatos</b> do mês com anúncios (com '+fmt1(pw*100)+'% dos cliques chamando), você precisaria de cerca de <b>'+N(precisa)+' cliques</b> — isso custaria <b>'+R(precisa*cp)+'</b> contra <b>'+R(m)+'</b> do aluguel.</div>':'')
+ +'<p class="s" style="margin-top:8px">A taxa de cliques que chamam no WhatsApp (8% de partida) é uma estimativa de mercado: ajuste conforme a sua realidade.</p>'}
 function abas(a){$("s1").style.display=a===1?"":"none";$("s2").style.display=a===2?"":"none";$("t1").className=a===1?"on":"";$("t2").className=a===2?"on":""}
 function sim(){var v=+$("sv").value,c=+$("sc").value/100,f=+$("sf").value/100,t=+$("st").value,mg=1,cp=+$("sk").value,ca=+$("sj").value/100,m=+(D.cfg.mensalidade||0);
  $("lv").textContent=N(v);$("lc").textContent=$("sc").value.replace(".",",")+"%";$("lf").textContent=$("sf").value+"%";$("lt").textContent=R(t);$("lk").textContent=R(cp);$("lj").textContent=$("sj").value.replace(".",",")+"%";
  function cen(inv,ct){var vd=ct*f,rc=vd*t,lb=rc*mg,lq=lb-inv;return{ct:ct,vd:vd,rc:rc,lb:lb,inv:inv,lq:lq,roi:inv?lq/inv*100:null,cpc:ct?inv/ct:0,cpv:vd?inv/vd:0,be:t*mg?inv/(t*mg):0}}
- var a=cen(m,v*c),b=cen(v*cp,v*ca),pc=function(x){return x==null?"—":Math.round(x).toLocaleString("pt-BR")+"%"};
+ var a=cen(m,v*c),cn=ca?a.ct/ca:0,b=cen(cn*cp,a.ct),pc=function(x){return x==null?"—":Math.round(x).toLocaleString("pt-BR")+"%"};
  function lin(nome,fa,fb,fm,melhor,cl){var x=fa(a),y=fb(b),ca_="",cb="";if(melhor){var ga=melhor>0?x>=y:x<=y;ca_=ga?"w":"l";cb=ga?"l":"w"}return'<tr'+(cl?' class="'+cl+'"':"")+'><td>'+nome+'</td><td class="'+ca_+'">'+fm(x)+'</td><td class="'+cb+'">'+fm(y)+'</td></tr>'}
  var id=function(o){return o},o1=function(k){return function(o){return o[k]}};
- $("so").innerHTML='<table class="cmp"><tr><th></th><th>Com o seu site<br><small>aluguel '+R(m)+'/mês</small></th><th>Com anúncios pagos<br><small>mesmas visitas</small></th></tr>'
-  +lin("Visitas",function(){return v},function(){return v},N,0)+lin("Contatos por mês",o1("ct"),o1("ct"),fmt1,1)+lin("Vendas por mês",o1("vd"),o1("vd"),fmt1,1)
+ $("so").innerHTML='<table class="cmp"><tr><th></th><th>Com o seu site<br><small>aluguel '+R(m)+'/mês</small></th><th>Com anúncios pagos<br><small>mesmos contatos</small></th></tr>'
+  +lin("Visitas / cliques",function(){return v},function(){return cn},N,0)+lin("Contatos por mês",o1("ct"),o1("ct"),fmt1,1)+lin("Vendas por mês",o1("vd"),o1("vd"),fmt1,1)
   +lin("Receita",o1("rc"),o1("rc"),R,1)+lin("Investimento do mês",o1("inv"),o1("inv"),R,-1)
   +lin("Resultado (receita − investimento)",o1("lq"),o1("lq"),R,1,"t")+lin("Retorno sobre o investimento",function(o){return o.roi},function(o){return o.roi},pc,1)
   +lin("Custo por contato",o1("cpc"),o1("cpc"),R,-1)+lin("Custo por venda",o1("cpv"),o1("cpv"),R,-1)+'</table>'
   +'<div class="rs">Diferença a favor do site: <b>'+R(a.lq-b.lq)+' por mês</b> · <b>'+R((a.lq-b.lq)*12)+' em 12 meses</b>.</div>'
   +(m&&a.be?'<div class="rs al">Para o aluguel se pagar você precisa de cerca de <b>'+fmt1(a.be)+' venda'+(a.be>1.05?"s":"")+' por mês</b> (≈ <b>'+fmt1(f?a.be/f:0)+' contatos</b>). Nesta simulação você faz <b>'+fmt1(a.vd)+'</b> — '+(a.vd>=a.be?"o aluguel se paga e ainda sobra lucro.":"ainda abaixo do ponto de equilíbrio.")+'</div>':'')
   +'<p class="s" style="margin-top:8px">Valores são uma projeção feita com os números ao lado, não uma garantia.</p>'}
-$("t1").onclick=function(){abas(1)};$("t2").onclick=function(){abas(2)};["sw","sx","sy","sz"].forEach(function(i){$(i).oninput=sim1});$("per").onchange=function(){var c=this.value==="custom";$("pc").style.display=c?"":"none";if(c&&!$("de").value){$("de").value=(D.cfg.inicio||iso(new Date(Date.now()-29*864e5)));$("ate").value=iso(new Date())}desenhar()};$("de").onchange=desenhar;$("ate").onchange=desenhar;["sv","sc","sf","st","sk","sj"].forEach(function(i){$(i).oninput=sim});$("pr").onclick=function(){window.print()};carregar();
+$("t1").onclick=function(){abas(1)};$("t2").onclick=function(){abas(2)};["sw","sx","sy","sq","sz"].forEach(function(i){$(i).oninput=sim1});$("per").onchange=function(){var c=this.value==="custom";$("pc").style.display=c?"":"none";if(c&&!$("de").value){$("de").value=(D.cfg.inicio||iso(new Date(Date.now()-29*864e5)));$("ate").value=iso(new Date())}desenhar()};$("de").onchange=desenhar;$("ate").onchange=desenhar;["sv","sc","sf","st","sk","sj"].forEach(function(i){$(i).oninput=sim});$("pr").onclick=function(){window.print()};carregar();
 JS;
     $html = '<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Resultados</title><style>' . $css . '</style></head><body>'
       . '<div class="top"><div class="in"><div><h1 id="emp">Resultados</h1><p id="sub"></p></div><div class="ctl"><a class="bk" href="' . esc_url($cfg['u_crm']) . '">← Voltar ao CRM</a>' . ($cfg['papel'] === 'admin' ? '<a class="bk" href="' . esc_url($cfg['u_admin']) . '">⚙ Administração</a>' : '') . '<select id="per"><option value="7">7 dias</option><option value="30" selected>30 dias</option><option value="90">90 dias</option><option value="ini" id="oi">Desde o início do aluguel</option><option value="custom">Personalizado…</option></select><span id="pc" style="display:none"> <input type="date" id="de"> até <input type="date" id="ate"></span><button id="pr">Imprimir / PDF</button>'
@@ -1851,10 +1863,11 @@ JS;
       . '<p class="s" id="pt" style="margin:0 0 10px;color:#41525f"></p><div class="kp" id="kp"></div>'
       . '<div class="g2"><div class="card"><h2>Seu funil em números reais</h2><p class="s">O caminho de quem visitou o site no período escolhido.</p><div id="fn"></div></div><div class="card"><h2>De onde vêm as visitas</h2><p class="s">Canais que trazem clientes.</p><div id="or"></div></div></div>'
       . '<div class="card sm2" style="margin-top:14px"><div class="tabs"><button id="t1" class="on">Simulação 1 · Resumo</button><button id="t2">Simulação 2 · Completa</button></div>'
-      . '<div id="s1"><h2>Quanto o seu site está rendendo</h2><p class="s">Dados do último mês. Mexa nos números para ver outros cenários.</p><div class="sg"><div class="si">'
-      . '<label>Chamadas no WhatsApp por mês: <b id="l1"></b></label><input id="sw" type="range" min="0" max="200" step="1"><label>Vendas fechadas por mês: <b id="l2"></b></label><input id="sx" type="range" min="0" max="60" step="1">'
-      . '<label>Valor médio de cada venda: <b id="l3"></b></label><input id="sy" type="range" min="50" max="3000" step="10"><label>Custo por clique no Google Ads: <b id="l4"></b></label><input id="sz" type="range" min="1" max="40" step="0.5"></div><div id="s1o"></div></div></div>'
-      . '<div id="s2" style="display:none"><h2>Simulação completa em reais</h2><p class="s">Compare o seu site com anúncios pagos, passo a passo.</p><div class="sg"><div class="si">'
+      . '<div id="s1"><h2>Seu site x anúncios pagos</h2><p class="s">À esquerda, o que você teria de comprar em anúncios: cliques, quantos chamam no WhatsApp e quantos fecham. À direita, o resultado real do seu site no último mês.</p><div class="sg"><div class="si">'
+      . '<label>Cliques comprados no Google Ads por mês: <b id="l1"></b></label><input id="sw" type="range" min="10" max="2000" step="10"><label>Desses cliques, quantos chamam no WhatsApp: <b id="l2"></b></label><input id="sx" type="range" min="0.5" max="40" step="0.5">'
+      . '<label>Dos que chamam, quantos fecham venda: <b id="l5"></b></label><input id="sy" type="range" min="5" max="90" step="5"><label>Valor médio de cada venda: <b id="l3"></b></label><input id="sq" type="range" min="50" max="3000" step="10">'
+      . '<label>Custo por clique no Google Ads: <b id="l4"></b></label><input id="sz" type="range" min="1" max="40" step="0.5"></div><div id="s1o"></div></div></div>'
+      . '<div id="s2" style="display:none"><h2>Simulação completa em reais</h2><p class="s">Compare o seu site com anúncios pagos: quantos cliques você teria de comprar para trazer os mesmos contatos.</p><div class="sg"><div class="si">'
       . '<label>Visitas por mês: <b id="lv"></b></label><input id="sv" type="range" min="50" max="10000" step="50"><label>Visitas que viram contato: <b id="lc"></b></label><input id="sc" type="range" min="0.5" max="15" step="0.5">'
       . '<label>Contatos que viram venda: <b id="lf"></b></label><input id="sf" type="range" min="5" max="90" step="5"><label>Valor médio de cada serviço: <b id="lt"></b></label><input id="st" type="range" min="50" max="3000" step="10">'
       . '<label>Custo por clique nos anúncios: <b id="lk"></b></label><input id="sk" type="range" min="1" max="40" step="0.5">'
