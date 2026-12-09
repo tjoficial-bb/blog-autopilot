@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Blog Autopilot Helper
  * Description: Blog Autopilot: campos SEO (Rank Math/Yoast/All in One SEO) pela API, barra de CTA no celular, robots.txt liberado para IAs, /llms.txt e aviso IndexNow (Bing/ChatGPT) ao publicar.
- * Version: 1.43
+ * Version: 1.44
  *
  * Instalacao: envie este arquivo para wp-content/mu-plugins/ (crie a pasta se nao existir).
  * Ou compacte em .zip e instale em Plugins > Adicionar novo > Enviar plugin.
@@ -19,7 +19,7 @@ if (defined('BAP_CARREGADO') || function_exists('bap_indexnow_key')) {
     return;
 }
 define('BAP_CARREGADO', __FILE__);
-defined('BAP_VERSION') || define('BAP_VERSION', '1.43');
+defined('BAP_VERSION') || define('BAP_VERSION', '1.44');
 // Seguranca: se este arquivo causar um erro fatal, volta sozinho para a copia anterior (.bak) no proximo acesso
 register_shutdown_function(function () {
     $e = error_get_last();
@@ -1389,7 +1389,7 @@ add_action('template_redirect', function () {
         wp_safe_redirect(wp_login_url(home_url('/' . ($q === 'stats' ? 'stats' : 'crm') . '/'))); exit;
     }
     $ga = (string) get_option('bap_ga4', ''); $l = bap_lead_cfg();
-    $cfg = array('api' => esc_url_raw(rest_url('autopilot/v1/crm')), 'del' => esc_url_raw(rest_url('autopilot/v1/crm-apagar')), 'dados' => esc_url_raw(rest_url('autopilot/v1/stats-dados')), 'nonce' => wp_create_nonce('wp_rest'),
+    $cfg = array('api' => esc_url_raw(rest_url('autopilot/v1/crm')), 'del' => esc_url_raw(rest_url('autopilot/v1/crm-apagar')), 'dados' => esc_url_raw(rest_url('autopilot/v1/stats-dados')), 'salvar' => esc_url_raw(rest_url('autopilot/v1/stats-cfg')), 'nonce' => wp_create_nonce('wp_rest'),
                  'site' => (string) ($l['empresa'] ?? get_bloginfo('name')), 'ga' => preg_match('/^G-[A-Z0-9]{4,16}$/', $ga) ? $ga : '', 'mp' => (bool) get_option('bap_ga4_secret', ''),
                  'wa' => preg_replace('/\D+/', '', (string) ($l['whatsapp'] ?? '')), 'sair' => (bool) $a);
     echo $q === 'stats' ? bap_stats_pagina($cfg) : bap_crm_pagina($cfg); exit;
@@ -1403,6 +1403,11 @@ add_action('rest_api_init', function () {
         foreach (array('mensalidade', 'ticket', 'cpc') as $k) if ($r->get_param($k) !== null) $c[$k] = (float) $r->get_param($k);
         update_option('bap_stats_cfg', $c, false);
         return array('ok' => true, 'usuario' => $u ?: (bap_crm_auth()['u'] ?? ''), 'cfg' => $c);
+    }));
+    register_rest_route('autopilot/v1', '/stats-cfg', array('methods' => 'POST', 'permission_callback' => function () { return bap_crm_autorizado(); }, 'callback' => function ($r) {
+        $c = get_option('bap_stats_cfg', array()); if (!is_array($c)) $c = array();
+        foreach (array('mensalidade', 'ticket', 'cpc') as $k) if ($r->get_param($k) !== null) $c[$k] = max(0, min(1000000, (float) $r->get_param($k)));
+        update_option('bap_stats_cfg', $c, false); return array('ok' => true, 'cfg' => $c);
     }));
     register_rest_route('autopilot/v1', '/stats-dados', array('methods' => 'POST', 'permission_callback' => $adm, 'callback' => function ($r) {
         $d = $r->get_json_params(); if (is_array($d)) update_option('bap_stats_snap', $d, false); return array('ok' => true);
@@ -1482,7 +1487,7 @@ main{max-width:1200px;margin:0 auto;padding:16px}.kp{display:grid;grid-template-
 .sim label{display:block;margin:10px 0 2px;font-size:13px;color:#41525f}.sim input[type=range]{width:100%}.sim .out{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px}.sim .out div{background:#f1f7fb;border-radius:10px;padding:10px}.sim .out b{display:block;font-size:20px;color:#0b3b5c}
 svg text{font:11px system-ui;fill:#5b6b78}.roi h2{font-size:18px}.roi .rg{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:10px}.roi .bx{border-radius:12px;padding:14px;background:#f1f7fb}.roi .bx.v{background:#e8f8ee}.roi .bx.p{background:#fff4e5}
 .roi .bx h3{margin:0 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:#41525f}.roi .bx b{display:block;font-size:26px;color:#0b3b5c}.roi .bx.v b{color:#128c4a}.roi .bx.p b{color:#b45309}.roi .bx small{display:block;color:#5b6b78;margin-top:4px}
-.roi .eco{margin-top:12px;padding:12px 14px;border-radius:12px;background:#0b3b5c;color:#fff;font-size:15px}.roi .eco b{color:#7dffb0}.roi label{font-size:13px;color:#41525f}.roi input[type=range]{width:100%}.foot{text-align:center;color:#7b8b98;font-size:12.5px;margin:22px 0}.pill{display:inline-block;background:#e3f8e9;color:#146c34;border-radius:6px;padding:1px 7px;font-size:12px}
+.aj{margin-top:12px;background:#f1f7fb;border-radius:12px;padding:10px 14px}.aj summary{cursor:pointer;font-weight:700;color:#0b3b5c}.ajg{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:10px 0;align-items:end}.ajg label{font-size:13px;color:#41525f;display:block}.ajg input{display:block;width:100%;margin-top:4px;padding:8px;border:1px solid #c9d6df;border-radius:8px;font:inherit}.ajg button{padding:10px;border:0;border-radius:8px;background:#0b3b5c;color:#fff;font-weight:700;cursor:pointer}.aj small{color:#5b6b78}.roi .eco{margin-top:12px;padding:12px 14px;border-radius:12px;background:#0b3b5c;color:#fff;font-size:15px}.roi .eco b{color:#7dffb0}.roi label{font-size:13px;color:#41525f}.roi input[type=range]{width:100%}.foot{text-align:center;color:#7b8b98;font-size:12.5px;margin:22px 0}.pill{display:inline-block;background:#e3f8e9;color:#146c34;border-radius:6px;padding:1px 7px;font-size:12px}
 @media print{.ctl{display:none}body{background:#fff}.card,.k{box-shadow:none;border:1px solid #e3e8ec}}
 CSS;
     $js = <<<'JS'
@@ -1526,7 +1531,8 @@ function desenhar(){var n=+$("per").value,dias=ds(n),lim=dias[0],V=(D.visitas&&D
  $("sv").value=Math.round(n===30?vis:vis/n*30)||300;$("sc").value=(tc*100).toFixed(1);$("sf").value=Math.round(tf*100)||30;$("st").value=Math.round(tk);sim();
 roi(n,lim,vis,cont.length,fe.length,rec);
  $("fim").textContent="Atualizado em "+D.agora.replace(" "," às ")+" · dados do próprio site, Google Analytics e Google Search Console";}
-function roi(n,lim,vis,nc,nv,rec){var S=D.snap||{},g=(S.gsc&&S.gsc.dia)||[],mens=+(D.cfg.mensalidade||0);if(!mens){$("roi").style.display="none";return}
+function roi(n,lim,vis,nc,nv,rec){var S=D.snap||{},g=(S.gsc&&S.gsc.dia)||[],mens=+(D.cfg.mensalidade||0);var aj='<details class="aj"'+(mens?'':' open')+'><summary>Ajustar valores</summary><div class="ajg"><label>Aluguel do site por mês (R$)<input id="ajm" type="number" min="0" step="10" value="'+mens+'"></label><label>Custo por clique no Google Ads (R$)<input id="ajc" type="number" min="0" step="0.1" value="'+(window._cpc||+(D.cfg.cpc||S.cpc||5))+'"></label><label>Valor médio de uma venda (R$)<input id="ajt" type="number" min="0" step="10" value="'+(+D.cfg.ticket||"")+'"></label><button id="ajs">Salvar</button><span id="ajo"></span></div><small>Visitas, contatos e vendas vêm automaticamente do Google Analytics e do CRM e não podem ser editados.</small></details>';
+ if(!mens){$("roi").innerHTML='<h2>Seu investimento e o retorno</h2><p class="s">Informe o valor do aluguel para ver o retorno e a comparação com anúncios.</p>'+aj;bindAj(n,lim,vis,nc,nv,rec);return}
  var cm=g.filter(function(x){return String(x.date)>=lim}).reduce(function(a,x){return a+x.cliques},0),cl=cm||vis,cp=window._cpc||+(D.cfg.cpc||S.cpc||5),m=mens*n/30,pago=cl*cp,ganho=rec-m,roiP=m?ganho/m*100:0,eco=pago-m;
  $("roi").innerHTML='<h2>Seu investimento e o retorno</h2><p class="s">Quanto você paga pelo site, o que ele trouxe e quanto custaria conseguir o mesmo com anúncios.</p><div class="rg">'
  +'<div class="bx"><h3>Você investiu</h3><b>'+R(m)+'</b><small>aluguel do site ('+R(mens)+' por mês)</small></div>'
@@ -1537,8 +1543,9 @@ function roi(n,lim,vis,nc,nv,rec){var S=D.snap||{},g=(S.gsc&&S.gsc.dia)||[],mens
  +'<div class="bx p"><h3>Custo por contato / venda em anúncios</h3><b>'+(nc?R(pago/nc):"—")+'</b><small>'+(nv?"Por venda: "+R(pago/nv):"")+'</small></div>'
  +'<div class="bx"><label>Custo por clique no Google Ads (R$): <b style="display:inline;font-size:15px" id="cpv">'+cp.toFixed(2).replace(".",",")+'</b></label><input id="cps" type="range" min="1" max="20" step="0.5" value="'+cp+'"><small>Ajuste para o valor que você paga ou pagaria.</small></div></div>'
  +(eco>0?'<div class="eco">Com o aluguel você <b>economizou cerca de '+R(eco)+'</b> neste período em comparação com anúncios, e as visitas continuam chegando sem pagar por clique.</div>':'<div class="eco">Os anúncios para o mesmo volume de visitas custariam cerca de '+R(pago)+', e o site continua trazendo visitas sem pagar por clique.</div>');
- $("cps").oninput=function(){window._cpc=+this.value;roi(n,lim,vis,nc,nv,rec)}}
-function sim(){var v=+$("sv").value,c=+$("sc").value/100,f=+$("sf").value/100,t=+$("st").value,ct=v*c,vd=ct*f,rc=vd*t,m=+(D.cfg.mensalidade||0);
+ $("roi").insertAdjacentHTML("beforeend",aj);$("cps").oninput=function(){window._cpc=+this.value;roi(n,lim,vis,nc,nv,rec)};bindAj(n,lim,vis,nc,nv,rec)}
+function bindAj(n,lim,vis,nc,nv,rec){$("ajs").onclick=function(){var b={mensalidade:+$("ajm").value||0,cpc:+$("ajc").value||0,ticket:+$("ajt").value||0};$("ajo").textContent="Salvando...";fetch(C.salvar,{method:"POST",headers:{"X-WP-Nonce":C.nonce,"Content-Type":"application/json"},body:JSON.stringify(b)}).then(function(r){return r.json()}).then(function(r){if(r&&r.ok){D.cfg=Object.assign(D.cfg,r.cfg);window._cpc=null;desenhar()}else $("ajo").textContent="Não foi possível salvar."}).catch(function(){$("ajo").textContent="Não foi possível salvar."})}}
+function sim(){if(D.cfg.ticket&&!window._tk){window._tk=1;$("st").value=D.cfg.ticket}var v=+$("sv").value,c=+$("sc").value/100,f=+$("sf").value/100,t=+$("st").value,ct=v*c,vd=ct*f,rc=vd*t,m=+(D.cfg.mensalidade||0);
  $("lv").textContent=N(v);$("lc").textContent=$("sc").value.replace(".",",")+"%";$("lf").textContent=$("sf").value+"%";$("lt").textContent=R(t);
  $("so").innerHTML='<div><b>'+N(Math.round(ct))+'</b>contatos por mês</div><div><b>'+(Math.round(vd*10)/10).toString().replace(".",",")+'</b>vendas por mês</div><div><b>'+R(rc)+'</b>receita por mês</div><div><b>'+(m?(rc/m).toFixed(1).replace(".",",")+"x":R(rc*12))+'</b>'+(m?"retorno sobre o investimento":"receita em 12 meses")+'</div>'}
 $("per").onchange=desenhar;["sv","sc","sf","st"].forEach(function(i){$(i).oninput=sim});$("pr").onclick=function(){window.print()};carregar();
