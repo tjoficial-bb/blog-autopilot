@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Blog Autopilot Helper
  * Description: Blog Autopilot: campos SEO (Rank Math/Yoast/All in One SEO) pela API, barra de CTA no celular, robots.txt liberado para IAs, /llms.txt e aviso IndexNow (Bing/ChatGPT) ao publicar.
- * Version: 1.50
+ * Version: 1.51
  *
  * Instalacao: envie este arquivo para wp-content/mu-plugins/ (crie a pasta se nao existir).
  * Ou compacte em .zip e instale em Plugins > Adicionar novo > Enviar plugin.
@@ -19,7 +19,7 @@ if (defined('BAP_CARREGADO') || function_exists('bap_indexnow_key')) {
     return;
 }
 define('BAP_CARREGADO', __FILE__);
-defined('BAP_VERSION') || define('BAP_VERSION', '1.50');
+defined('BAP_VERSION') || define('BAP_VERSION', '1.51');
 // Seguranca: se este arquivo causar um erro fatal, volta sozinho para a copia anterior (.bak) no proximo acesso
 register_shutdown_function(function () {
     $e = error_get_last();
@@ -1405,8 +1405,8 @@ add_action('rest_api_init', function () {
             if (mb_strlen((string) $d['admin_senha']) < 8) return bap_crm_nao('A senha do administrador precisa ter ao menos 8 caracteres.');
             $ad = is_array($ad) ? $ad : array('u' => 'admin'); $ad['h'] = wp_hash_password((string) $d['admin_senha']); update_option('bap_crm_admin', $ad, false); bap_crm_audit('senha do admin alterada'); $msg[] = 'Senha do administrador alterada.'; $reemitir = $ad; $reemitir['papel'] = 'admin';
         }
-        if (isset($d['cfg']) && is_array($d['cfg'])) { $c = (array) get_option('bap_stats_cfg', array()); foreach (array('mensalidade', 'ticket', 'cpc_padrao', 'margem') as $k) if (isset($d['cfg'][$k])) $c[$k] = max(0, min(1000000, (float) $d['cfg'][$k])); if (isset($d['cfg']['inicio'])) { $i = (string) $d['cfg']['inicio']; $c['inicio'] = preg_match('/^\d{4}-\d{2}-\d{2}$/', $i) ? $i : ''; }
- update_option('bap_stats_cfg', $c, false); bap_crm_audit('valores (admin)', wp_json_encode(array_intersect_key($c, array_flip(array('mensalidade', 'ticket', 'cpc_padrao', 'inicio'))))); $msg[] = 'Valores salvos.'; }
+        if (isset($d['cfg']) && is_array($d['cfg'])) { $c = (array) get_option('bap_stats_cfg', array()); foreach (array('mensalidade', 'ticket', 'cpc_padrao', 'margem', 'gestor') as $k) if (isset($d['cfg'][$k])) $c[$k] = max(0, min(1000000, (float) $d['cfg'][$k])); if (isset($d['cfg']['inicio'])) { $i = (string) $d['cfg']['inicio']; $c['inicio'] = preg_match('/^\d{4}-\d{2}-\d{2}$/', $i) ? $i : ''; }
+ update_option('bap_stats_cfg', $c, false); bap_crm_audit('valores (admin)', wp_json_encode(array_intersect_key($c, array_flip(array('mensalidade', 'ticket', 'cpc_padrao', 'inicio', 'gestor'))))); $msg[] = 'Valores salvos.'; }
         $acao = (string) ($d['acao'] ?? '');
         if ($acao === 'sair_todos') { update_option('bap_crm_salt', wp_generate_password(20, false), false); bap_crm_audit('encerrou todas as sessoes'); $msg[] = 'Todas as sessões foram encerradas (o cliente precisará entrar de novo).'; $reemitir = array('u' => $atual['u'] ?? '', 'papel' => 'x'); }
         if ($acao === 'limpar_audit') { update_option('bap_crm_audit', array(), false); bap_crm_audit('limpou o registro'); $msg[] = 'Registro limpo.'; }
@@ -1518,7 +1518,7 @@ add_action('rest_api_init', function () {
     register_rest_route('autopilot/v1', '/stats-cfg', array('methods' => 'POST', 'permission_callback' => function () { return bap_crm_autorizado(); }, 'callback' => function ($r) {
         if (!bap_crm_pode('valores')) return bap_crm_nao();
         $c = get_option('bap_stats_cfg', array()); if (!is_array($c)) $c = array(); $mud = array();
-        foreach (array('mensalidade', 'ticket', 'cpc_padrao', 'margem') as $k) if ($r->get_param($k) !== null) { $v = max(0, min(1000000, (float) $r->get_param($k))); if (!isset($c[$k]) || (float) $c[$k] !== $v) $mud[] = $k . '=' . $v; $c[$k] = $v; }
+        foreach (array('mensalidade', 'ticket', 'cpc_padrao', 'margem', 'gestor') as $k) if ($r->get_param($k) !== null) { $v = max(0, min(1000000, (float) $r->get_param($k))); if (!isset($c[$k]) || (float) $c[$k] !== $v) $mud[] = $k . '=' . $v; $c[$k] = $v; }
         if ($r->get_param('inicio') !== null) { $i = (string) $r->get_param('inicio'); $i = preg_match('/^\d{4}-\d{2}-\d{2}$/', $i) ? $i : ''; if (($c['inicio'] ?? '') !== $i) $mud[] = 'inicio=' . $i; $c['inicio'] = $i; }
         if (is_array($r->get_param('cpc_kw'))) { $m = array(); foreach ($r->get_param('cpc_kw') as $q => $v) { $q = mb_substr(sanitize_text_field((string) $q), 0, 120); $v = max(0, min(500, (float) $v)); if ($q !== '' && $v > 0) $m[$q] = $v; } if ($m != ($c['cpc_kw'] ?? array())) $mud[] = 'cpc por palavra'; $c['cpc_kw'] = $m; }
         update_option('bap_stats_cfg', $c, false); if ($mud) bap_crm_audit('valores', implode(', ', $mud)); return array('ok' => true, 'cfg' => $c);
@@ -1670,7 +1670,7 @@ function bap_crm_admin_pagina($cfg) {
     . '<div class="g"><label class="f">Usuário do cliente<input class="t" id="cu" autocomplete="off"></label><label class="f">Nova senha (deixe em branco para manter)<input class="t" id="cs" type="password" autocomplete="new-password"></label></div><button class="pr" onclick="salvaCli()">Salvar acesso do cliente</button>'
     . '<button onclick="acao(\'sair_todos\',\'Encerrar todas as sessões abertas? Todos precisarão entrar de novo.\')">Encerrar todas as sessões</button></div>'
     . '<div class="card"><h2>O que o cliente pode fazer</h2><p class="s">Você (administrador) sempre pode tudo. As regras valem no servidor, não só na tela.</p><div id="pm"></div><button class="pr" onclick="salvaPerm()">Salvar permissões</button></div>'
-    . '<div class="card"><h2>Valores usados no painel de resultados</h2><p class="s">O cliente só consegue alterar se a permissão acima estiver ligada.</p><div class="g"><label class="f">Aluguel por mês (R$)<input class="t" id="vm" type="number" min="0" step="10"></label><label class="f">Valor médio de uma venda (R$)<input class="t" id="vt" type="number" min="0" step="10"></label><label class="f">Início do aluguel (data)<input class="t" id="vi" type="date"></label><label class="f">Custo por clique padrão, para palavras sem valor (R$)<input class="t" id="vc" type="number" min="0" step="0.1"></label></div><button class="pr" onclick="salvaVal()">Salvar valores</button></div>'
+    . '<div class="card"><h2>Valores usados no painel de resultados</h2><p class="s">O cliente só consegue alterar se a permissão acima estiver ligada.</p><div class="g"><label class="f">Aluguel por mês (R$)<input class="t" id="vm" type="number" min="0" step="10"></label><label class="f">Valor médio de uma venda (R$)<input class="t" id="vt" type="number" min="0" step="10"></label><label class="f">Gestor de tráfego pago por mês, na simulação (R$)<input class="t" id="vgp" type="number" min="0" step="50"></label><label class="f">Início do aluguel (data)<input class="t" id="vi" type="date"></label><label class="f">Custo por clique padrão, para palavras sem valor (R$)<input class="t" id="vc" type="number" min="0" step="0.1"></label></div><button class="pr" onclick="salvaVal()">Salvar valores</button></div>'
     . '<div class="card"><h2>Lixeira</h2><p class="s">Contatos apagados pelo cliente ficam aqui até você restaurar ou apagar de vez.</p><div id="lx"></div><button class="pg" onclick="acao(\'esvaziar_lixeira\',\'Apagar de vez tudo o que está na lixeira?\')">Esvaziar lixeira</button></div>'
     . '<div class="card"><h2>Registro de atividades</h2><p class="s">Quem entrou, o que mudou, apagou ou moveu (últimas 300 ações). Tentativas de login com erro aparecem em vermelho.</p><input class="t" id="fa" placeholder="Filtrar por pessoa, ação ou detalhe"><div id="au2" style="margin-top:8px"></div><button onclick="acao(\'limpar_audit\',\'Limpar o registro de atividades?\')">Limpar registro</button></div>'
     . '<div class="card"><h2>Minha conta (administrador)</h2><p class="s">Usuário: <b id="au"></b>. Troque a senha aqui sempre que quiser.</p><div class="g"><label class="f">Nova senha<input class="t" id="as" type="password" autocomplete="new-password"></label><label class="f">Repita a nova senha<input class="t" id="as2" type="password" autocomplete="new-password"></label></div><button class="pr" onclick="salvaAdm()">Alterar minha senha</button></div>'
@@ -1700,7 +1700,7 @@ function desenhar(){var p=A.perm||{},c=A.cfg||{};
  $("pm").innerHTML=PM.map(function(x){return'<label class="sw"><input type="checkbox" data-k="'+x[0]+'"'+(p[x[0]]?" checked":"")+'><span><b>'+x[1]+'</b><small>'+x[2]+'</small></span></label>'}).join("");
  $("st").innerHTML=p.acesso?'<span class="pill on">Acesso do cliente ATIVO</span>':'<span class="pill off">Acesso do cliente SUSPENSO</span>';
  $("cu").value=A.cliente||"";$("au").textContent=A.admin||"admin";
- $("vm").value=+c.mensalidade||"";$("vt").value=+c.ticket||"";$("vi").value=c.inicio||"";$("vc").value=+c.cpc_padrao||"";
+ $("vm").value=+c.mensalidade||"";$("vt").value=+c.ticket||"";$("vi").value=c.inicio||"";$("vgp").value=c.gestor!=null?+c.gestor:1000;$("vc").value=+c.cpc_padrao||"";
  $("inf").innerHTML='Versão do plugin <b>'+esc(A.versao)+'</b> · '+A.total+' contatos no CRM · envio de vendas ao Analytics: <b>'+(A.mp?"ligado":"desligado")+'</b>';
  var lx=A.lixeira||[];$("lx").innerHTML=lx.length?'<div class="tw"><table><tr><th>Contato</th><th>Telefone</th><th>Etapa antes</th><th>Valor</th><th>Apagado em</th><th></th></tr>'+lx.map(function(x){return'<tr><td>'+esc(x.nome||"(sem nome)")+'</td><td>'+esc(x.telefone)+'</td><td>'+esc(x.etapa_ant)+'</td><td>'+(+x.valor?R(x.valor):"")+'</td><td>'+esc((x.atualizado||"").slice(0,16))+'</td><td><button onclick="rest('+x.id+')">Restaurar</button> <button class="pg" onclick="defin('+x.id+')">Apagar de vez</button></td></tr>'}).join("")+'</table></div>':'<p class="s">A lixeira está vazia.</p>';
  var q=($("fa").value||"").toLowerCase(),au=(A.audit||[]).filter(function(x){return !q||(x.u+" "+x.a+" "+x.d+" "+x.p).toLowerCase().indexOf(q)>=0});
@@ -1710,7 +1710,7 @@ function defin(id){if(confirm("Apagar de vez? Não dá para desfazer."))fetch(C.
 function salvaPerm(){var p={};[].slice.call(document.querySelectorAll("#pm input")).forEach(function(i){p[i.getAttribute("data-k")]=i.checked});if(!p.acesso&&!confirm("Isso suspende o acesso do cliente ao CRM e aos resultados. Continuar?"))return;post({perm:p}).then(carregar)}
 function salvaCli(){var b={cliente_usuario:$("cu").value.trim()};if($("cs").value)b.cliente_senha=$("cs").value;post(b).then(function(d){if(d){$("cs").value="";carregar()}})}
 function salvaAdm(){var a=$("as").value,b=$("as2").value;if(a!==b){msg("As senhas não conferem.",false);return}if(a.length<8){msg("Use ao menos 8 caracteres.",false);return}post({admin_senha:a}).then(function(d){if(d){$("as").value="";$("as2").value=""}})}
-function salvaVal(){post({cfg:{mensalidade:+$("vm").value||0,ticket:+$("vt").value||0,cpc_padrao:+$("vc").value||0,inicio:$("vi").value||""}}).then(carregar)}
+function salvaVal(){post({cfg:{mensalidade:+$("vm").value||0,ticket:+$("vt").value||0,cpc_padrao:+$("vc").value||0,gestor:+$("vgp").value||0,inicio:$("vi").value||""}}).then(carregar)}
 function acao(a,t){if(t&&!confirm(t))return;post({acao:a}).then(carregar)}
 function backup(){fetch(C.api,{headers:H}).then(function(r){return r.json()}).then(function(d){var q=function(s){return'"'+String(s==null?"":s).replace(/"/g,'""')+'"'},h=["id","criado","nome","telefone","email","servico","etapa","prioridade","origem","canal","tags","valor","proximo","motivo","pagina","notas"];
  var l=[h.join(";")].concat((d.leads||[]).map(function(x){return h.map(function(k){return q(x[k])}).join(";")}));var a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["﻿"+l.join("\n")],{type:"text/csv;charset=utf-8"}));a.download="backup-crm-"+(d.agora||"").slice(0,10)+".csv";a.click()})}
@@ -1796,12 +1796,12 @@ function desenhar(){var pp=periodo(),n=pp.n,dias=pp.dias,lim=dias[0],fim=dias[di
  var tk=fe.length?rec/fe.length:(+D.cfg.ticket||250),tc=cont.length&&vis?cont.length/vis:0.03,tf=cto.length?fe.length/Math.max(cto.length,1):0.3;
  $("st").max=Math.max(3000,Math.round(tk*2));$("sv").value=Math.round(n===30?vis:vis/n*30)||300;$("sc").value=(tc*100).toFixed(1);$("sf").value=Math.round(tf*100)||30;$("st").value=Math.round(tk);$("sk").value=Math.max(1,Math.round(cpcMed()*2)/2);$("sj").value=8;var f30=30/n,r30={v:vis*f30,wa:wa*f30,tl:tl*f30,fo:fo*f30,x:fe.length*f30};window._real=r30;$("sw").max=Math.max(200,Math.ceil(r30.wa*3));$("sx").max=Math.max(30,Math.ceil(r30.x*3));$("sy").max=Math.max(3000,Math.round(tk*2));
  var c30=r30.wa+r30.tl+r30.fo,pw0=8,pv0=c30>0?Math.min(90,Math.max(5,Math.round(r30.x/c30*100/5)*5)):30,cl0=Math.max(10,Math.ceil(Math.max(c30,1)/(pw0/100)/10)*10);r30.rec=rec*f30;r30.tk=tk;
- $("sw").max=Math.max(2000,cl0*3);$("sw").value=cl0;$("sx").value=pw0;$("sy").value=pv0;$("sq").max=Math.max(3000,Math.round(tk*2));$("sq").value=Math.round(tk);$("sz").value=Math.max(1,Math.round(cpcMed()*2)/2);sim1();sim();kc(n,tc);
+ $("sw").max=Math.max(2000,cl0*3);$("sw").value=cl0;$("sx").value=pw0;$("sy").value=pv0;$("sq").max=Math.max(3000,Math.round(tk*2));$("sq").value=Math.round(tk);$("sz").value=Math.max(1,Math.round(cpcMed()*2)/2);var gs0=D.cfg.gestor!=null?+D.cfg.gestor:1000;$("sg").value=gs0;$("sh").value=gs0;sim1();sim();kc(n,tc);
 roi();
  $("fim").textContent="Atualizado em "+D.agora.replace(" "," às ")+" · dados do próprio site, Google Analytics e Google Search Console";}
 function roi(){if(!P.valores){$("roi").innerHTML="";return}var mens=+(D.cfg.mensalidade||0);
- $("roi").innerHTML='<details class="aj"'+(mens?'':' open')+'><summary>Ajustar valores</summary><div class="ajg"><label>Aluguel do site por mês (R$)<input id="ajm" type="number" min="0" step="10" value="'+mens+'"></label><label>Valor médio de uma venda (R$)<input id="ajt" type="number" min="0" step="10" value="'+(+D.cfg.ticket||"")+'"></label><label>Início do aluguel (data)<input id="ajd" type="date" value="'+(D.cfg.inicio||"")+'"></label><button id="ajs">Salvar</button><span id="ajo"></span></div><small>Visitas, contatos e vendas vêm do Google Analytics e do CRM e não podem ser editados. O custo por clique de cada palavra se edita na tabela "Quanto custaria cada palavra no Google Ads".</small></details>';
- $("ajs").onclick=function(){$("ajo").textContent="Salvando...";salvaCfg({mensalidade:+$("ajm").value||0,ticket:+$("ajt").value||0,inicio:$("ajd").value||""})}}
+ $("roi").innerHTML='<details class="aj"'+(mens?'':' open')+'><summary>Ajustar valores</summary><div class="ajg"><label>Aluguel do site por mês (R$)<input id="ajm" type="number" min="0" step="10" value="'+mens+'"></label><label>Valor médio de uma venda (R$)<input id="ajt" type="number" min="0" step="10" value="'+(+D.cfg.ticket||"")+'"></label><label>Gestor de tráfego pago por mês, na simulação (R$)<input id="ajg" type="number" min="0" step="50" value="'+(D.cfg.gestor!=null?+D.cfg.gestor:1000)+'"></label><label>Início do aluguel (data)<input id="ajd" type="date" value="'+(D.cfg.inicio||"")+'"></label><button id="ajs">Salvar</button><span id="ajo"></span></div><small>Visitas, contatos e vendas vêm do Google Analytics e do CRM e não podem ser editados. O custo por clique de cada palavra se edita na tabela "Quanto custaria cada palavra no Google Ads".</small></details>';
+ $("ajs").onclick=function(){$("ajo").textContent="Salvando...";salvaCfg({mensalidade:+$("ajm").value||0,ticket:+$("ajt").value||0,gestor:+$("ajg").value||0,inicio:$("ajd").value||""})}}
 var P=C.perm||{},fmt1=function(x){return (Math.round(x*10)/10).toString().replace(".",",")};
 function cpcBase(){return +(D.cfg.cpc_padrao||(D.snap||{}).cpc||5)}
 function cpcKw(q){var o=+((D.cfg.cpc_kw||{})[q]||0);if(o>0)return o;var e=((D.snap||{}).cpc_kw||{})[q];return e&&+e.cpc>0?+e.cpc:cpcBase()}
@@ -1821,41 +1821,44 @@ function kc(n,tc){var q=(((D.snap||{}).gsc||{}).queries||[]).slice(0,15),mens=+(
  [].slice.call(document.querySelectorAll(".kci")).forEach(function(i){i.onchange=function(){var m=Object.assign({},D.cfg.cpc_kw||{});m[this.getAttribute("data-q")]=+this.value||0;salvaCfg({cpc_kw:m})}})}
 function funil(it){var w=[100,84,68,56,46,38];return'<div class="fu">'+it.map(function(x,i){return'<div class="fs" style="width:'+w[i]+'%;background:'+x.c+'"><b>'+x.t+'</b><span>'+x.l+'</span></div>'+(i<it.length-1?'<div class="fc">↓ '+x.n+'</div>':'')}).join("")+'</div>'}
 function sim1(){var Rl=window._real||{},cl=+$("sw").value,pw=+$("sx").value/100,pv=+$("sy").value/100,t=+$("sq").value,cp=+$("sz").value,m=+(D.cfg.mensalidade||0);
- var wa=cl*pw,vd=wa*pv,rec=vd*t,custo=cl*cp,gan=rec-custo,roi=custo?gan/custo*100:null;
+ var g=+$("sg").value,wa=cl*pw,vd=wa*pv,rec=vd*t,cliq=cl*cp,custo=cliq+g,gan=rec-custo,roi=custo?gan/custo*100:null;
  var c30=(Rl.wa||0)+(Rl.tl||0)+(Rl.fo||0),rs=Rl.rec||0,gs=rs-m,rois=m?gs/m*100:null,x30=Rl.x||0;
- $("l1").textContent=N(cl);$("l2").textContent=$("sx").value.replace(".",",")+"%";$("l5").textContent=$("sy").value+"%";$("l3").textContent=R(t);$("l4").textContent=R(cp);
+ $("l1").textContent=N(cl);$("l2").textContent=$("sx").value.replace(".",",")+"%";$("l5").textContent=$("sy").value+"%";$("l3").textContent=R(t);$("l4").textContent=R(cp);$("l6").textContent=R(g);
  var pc=function(x){return x==null?"—":(x>=0?"+":"")+Math.round(x).toLocaleString("pt-BR")+"%"},sg=function(x){return(x>=0?"+":"")+R(x)};
  function lin(nome,a,b,melhor,cl_){var ca_="",cb="";if(melhor&&a.v!=null&&b.v!=null){var g=melhor>0?a.v>=b.v:a.v<=b.v;ca_=g?"w":"l";cb=g?"l":"w"}return'<tr'+(cl_?' class="'+cl_+'"':"")+'><td>'+nome+'</td><td class="'+ca_+'">'+a.t+'</td><td class="'+cb+'">'+b.t+'</td></tr>'}
  var o=function(v,t){return{v:v,t:t}};
  var precisa=pw?Math.ceil((c30||0)/pw):0;
- $("s1o").innerHTML=funil([{t:N(cl),l:"cliques pagos no Google Ads",c:"#0f5e8c",n:fmt1(pw*100)+"% chamam no WhatsApp"},{t:fmt1(wa),l:"chamam no WhatsApp",c:"#128c4a",n:fmt1(pv*100)+"% fecham venda"},{t:fmt1(vd),l:"vendas fechadas",c:"#d97706",n:"valor médio "+R(t)},{t:R(rec),l:"em vendas",c:"#7c3aed"}])
+ $("s1o").innerHTML=funil([{t:N(cl),l:"cliques no anúncio · você paga por cada um, chame ou não",c:"#0f5e8c",n:"chegam ao site e "+fmt1(pw*100)+"% clicam no WhatsApp"},{t:fmt1(wa),l:"clicam no WhatsApp",c:"#128c4a",n:fmt1(pv*100)+"% fecham venda"},{t:fmt1(vd),l:"vendas fechadas",c:"#d97706",n:"valor médio "+R(t)},{t:R(rec),l:"em vendas",c:"#7c3aed"}])
  +'<table class="cmp" style="margin-top:14px"><tr><th></th><th>Seu site<br><small>resultado real do mês</small></th><th>Anúncios<br><small>simulação ao lado</small></th></tr>'
  +lin("Visitas / cliques",o(null,N(Rl.v||0)),o(null,N(cl)))
  +lin("Chamaram no WhatsApp",o(Rl.wa||0,fmt1(Rl.wa||0)),o(wa,fmt1(wa)),1)
  +lin("Vendas fechadas",o(x30,fmt1(x30)),o(vd,fmt1(vd)),1)
  +lin("Receita",o(rs,R(rs)),o(rec,R(rec)),1)
- +lin("Investimento",o(m,R(m)),o(custo,R(custo)),-1)
+ +lin("Custo dos cliques ("+N(cl)+" × "+R(cp)+")",o(null,"—"),o(cliq,R(cliq)))
+ +lin("Gestor de tráfego pago",o(null,"—"),o(g,R(g)))
+ +lin("Investimento total",o(m,R(m)),o(custo,R(custo)),-1,"t")
  +lin("Retorno em reais",o(gs,sg(gs)),o(gan,sg(gan)),1,"t")
  +lin("Retorno em %",o(rois,pc(rois)),o(roi,pc(roi)),1)
+ +lin("Custo por clique no WhatsApp",o((Rl.wa||0)?m/Rl.wa:null,(Rl.wa||0)?R(m/Rl.wa):"—"),o(wa?custo/wa:null,wa?R(custo/wa):"—"),-1)
  +lin("Custo por venda",o(x30?m/x30:null,x30?R(m/x30):"—"),o(vd?custo/vd:null,vd?R(custo/vd):"—"),-1)+'</table>'
- +(c30>0&&pw?'<div class="rs">Para trazer os seus <b>'+fmt1(c30)+' contatos</b> do mês com anúncios (com '+fmt1(pw*100)+'% dos cliques chamando), você precisaria de cerca de <b>'+N(precisa)+' cliques</b> — isso custaria <b>'+R(precisa*cp)+'</b> contra <b>'+R(m)+'</b> do aluguel.</div>':'')
- +'<p class="s" style="margin-top:8px">A taxa de cliques que chamam no WhatsApp (8% de partida) é uma estimativa de mercado: ajuste conforme a sua realidade.</p>'}
+ +(c30>0&&pw?'<div class="rs">Para trazer os seus <b>'+fmt1(c30)+' contatos</b> do mês com anúncios (com '+fmt1(pw*100)+'% dos cliques chamando), você precisaria de cerca de <b>'+N(precisa)+' cliques</b> — isso custaria <b>'+R(precisa*cp+g)+'</b> (cliques + gestor) contra <b>'+R(m)+'</b> do aluguel.</div>':'')
+ +'<p class="s" style="margin-top:8px">Nos anúncios você paga por clique, e não por quem chama no WhatsApp: os cliques que não chamam também custam. A taxa de 8% e o valor do gestor são estimativas de mercado; ajuste conforme a sua realidade.</p>'}
 function abas(a){$("s1").style.display=a===1?"":"none";$("s2").style.display=a===2?"":"none";$("t1").className=a===1?"on":"";$("t2").className=a===2?"on":""}
 function sim(){var v=+$("sv").value,c=+$("sc").value/100,f=+$("sf").value/100,t=+$("st").value,mg=1,cp=+$("sk").value,ca=+$("sj").value/100,m=+(D.cfg.mensalidade||0);
- $("lv").textContent=N(v);$("lc").textContent=$("sc").value.replace(".",",")+"%";$("lf").textContent=$("sf").value+"%";$("lt").textContent=R(t);$("lk").textContent=R(cp);$("lj").textContent=$("sj").value.replace(".",",")+"%";
+ $("lv").textContent=N(v);$("lc").textContent=$("sc").value.replace(".",",")+"%";$("lf").textContent=$("sf").value+"%";$("lt").textContent=R(t);$("lk").textContent=R(cp);$("lj").textContent=$("sj").value.replace(".",",")+"%";$("lg").textContent=R(+$("sh").value);
  function cen(inv,ct){var vd=ct*f,rc=vd*t,lb=rc*mg,lq=lb-inv;return{ct:ct,vd:vd,rc:rc,lb:lb,inv:inv,lq:lq,roi:inv?lq/inv*100:null,cpc:ct?inv/ct:0,cpv:vd?inv/vd:0,be:t*mg?inv/(t*mg):0}}
- var a=cen(m,v*c),cn=ca?a.ct/ca:0,b=cen(cn*cp,a.ct),pc=function(x){return x==null?"—":Math.round(x).toLocaleString("pt-BR")+"%"};
+ var a=cen(m,v*c),cn=ca?a.ct/ca:0,b=cen(cn*cp+(+$("sh").value),a.ct),pc=function(x){return x==null?"—":Math.round(x).toLocaleString("pt-BR")+"%"};
  function lin(nome,fa,fb,fm,melhor,cl){var x=fa(a),y=fb(b),ca_="",cb="";if(melhor){var ga=melhor>0?x>=y:x<=y;ca_=ga?"w":"l";cb=ga?"l":"w"}return'<tr'+(cl?' class="'+cl+'"':"")+'><td>'+nome+'</td><td class="'+ca_+'">'+fm(x)+'</td><td class="'+cb+'">'+fm(y)+'</td></tr>'}
  var id=function(o){return o},o1=function(k){return function(o){return o[k]}};
  $("so").innerHTML='<table class="cmp"><tr><th></th><th>Com o seu site<br><small>aluguel '+R(m)+'/mês</small></th><th>Com anúncios pagos<br><small>mesmos contatos</small></th></tr>'
   +lin("Visitas / cliques",function(){return v},function(){return cn},N,0)+lin("Contatos por mês",o1("ct"),o1("ct"),fmt1,1)+lin("Vendas por mês",o1("vd"),o1("vd"),fmt1,1)
-  +lin("Receita",o1("rc"),o1("rc"),R,1)+lin("Investimento do mês",o1("inv"),o1("inv"),R,-1)
+  +lin("Receita",o1("rc"),o1("rc"),R,1)+lin("Custo dos cliques",function(){return 0},function(){return cn*cp},R,-1)+lin("Gestor de tráfego pago",function(){return 0},function(){return +$("sh").value},R,-1)+lin("Investimento do mês",o1("inv"),o1("inv"),R,-1)
   +lin("Resultado (receita − investimento)",o1("lq"),o1("lq"),R,1,"t")+lin("Retorno sobre o investimento",function(o){return o.roi},function(o){return o.roi},pc,1)
   +lin("Custo por contato",o1("cpc"),o1("cpc"),R,-1)+lin("Custo por venda",o1("cpv"),o1("cpv"),R,-1)+'</table>'
   +'<div class="rs">Diferença a favor do site: <b>'+R(a.lq-b.lq)+' por mês</b> · <b>'+R((a.lq-b.lq)*12)+' em 12 meses</b>.</div>'
   +(m&&a.be?'<div class="rs al">Para o aluguel se pagar você precisa de cerca de <b>'+fmt1(a.be)+' venda'+(a.be>1.05?"s":"")+' por mês</b> (≈ <b>'+fmt1(f?a.be/f:0)+' contatos</b>). Nesta simulação você faz <b>'+fmt1(a.vd)+'</b> — '+(a.vd>=a.be?"o aluguel se paga e ainda sobra lucro.":"ainda abaixo do ponto de equilíbrio.")+'</div>':'')
   +'<p class="s" style="margin-top:8px">Valores são uma projeção feita com os números ao lado, não uma garantia.</p>'}
-$("t1").onclick=function(){abas(1)};$("t2").onclick=function(){abas(2)};["sw","sx","sy","sq","sz"].forEach(function(i){$(i).oninput=sim1});$("per").onchange=function(){var c=this.value==="custom";$("pc").style.display=c?"":"none";if(c&&!$("de").value){$("de").value=(D.cfg.inicio||iso(new Date(Date.now()-29*864e5)));$("ate").value=iso(new Date())}desenhar()};$("de").onchange=desenhar;$("ate").onchange=desenhar;["sv","sc","sf","st","sk","sj"].forEach(function(i){$(i).oninput=sim});$("pr").onclick=function(){window.print()};carregar();
+$("t1").onclick=function(){abas(1)};$("t2").onclick=function(){abas(2)};["sw","sx","sy","sq","sz","sg"].forEach(function(i){$(i).oninput=sim1});$("per").onchange=function(){var c=this.value==="custom";$("pc").style.display=c?"":"none";if(c&&!$("de").value){$("de").value=(D.cfg.inicio||iso(new Date(Date.now()-29*864e5)));$("ate").value=iso(new Date())}desenhar()};$("de").onchange=desenhar;$("ate").onchange=desenhar;["sv","sc","sf","st","sk","sj","sh"].forEach(function(i){$(i).oninput=sim});$("pr").onclick=function(){window.print()};carregar();
 JS;
     $html = '<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Resultados</title><style>' . $css . '</style></head><body>'
       . '<div class="top"><div class="in"><div><h1 id="emp">Resultados</h1><p id="sub"></p></div><div class="ctl"><a class="bk" href="' . esc_url($cfg['u_crm']) . '">← Voltar ao CRM</a>' . ($cfg['papel'] === 'admin' ? '<a class="bk" href="' . esc_url($cfg['u_admin']) . '">⚙ Administração</a>' : '') . '<select id="per"><option value="7">7 dias</option><option value="30" selected>30 dias</option><option value="90">90 dias</option><option value="ini" id="oi">Desde o início do aluguel</option><option value="custom">Personalizado…</option></select><span id="pc" style="display:none"> <input type="date" id="de"> até <input type="date" id="ate"></span><button id="pr">Imprimir / PDF</button>'
@@ -1866,12 +1869,12 @@ JS;
       . '<div id="s1"><h2>Seu site x anúncios pagos</h2><p class="s">À esquerda, o que você teria de comprar em anúncios: cliques, quantos chamam no WhatsApp e quantos fecham. À direita, o resultado real do seu site no último mês.</p><div class="sg"><div class="si">'
       . '<label>Cliques comprados no Google Ads por mês: <b id="l1"></b></label><input id="sw" type="range" min="10" max="2000" step="10"><label>Desses cliques, quantos chamam no WhatsApp: <b id="l2"></b></label><input id="sx" type="range" min="0.5" max="40" step="0.5">'
       . '<label>Dos que chamam, quantos fecham venda: <b id="l5"></b></label><input id="sy" type="range" min="5" max="90" step="5"><label>Valor médio de cada venda: <b id="l3"></b></label><input id="sq" type="range" min="50" max="3000" step="10">'
-      . '<label>Custo por clique no Google Ads: <b id="l4"></b></label><input id="sz" type="range" min="1" max="40" step="0.5"></div><div id="s1o"></div></div></div>'
+      . '<label>Custo por clique no Google Ads: <b id="l4"></b></label><input id="sz" type="range" min="1" max="40" step="0.5"><label>Gestor de tráfego pago por mês: <b id="l6"></b></label><input id="sg" type="range" min="0" max="5000" step="50"></div><div id="s1o"></div></div></div>'
       . '<div id="s2" style="display:none"><h2>Simulação completa em reais</h2><p class="s">Compare o seu site com anúncios pagos: quantos cliques você teria de comprar para trazer os mesmos contatos.</p><div class="sg"><div class="si">'
       . '<label>Visitas por mês: <b id="lv"></b></label><input id="sv" type="range" min="50" max="10000" step="50"><label>Visitas que viram contato: <b id="lc"></b></label><input id="sc" type="range" min="0.5" max="15" step="0.5">'
       . '<label>Contatos que viram venda: <b id="lf"></b></label><input id="sf" type="range" min="5" max="90" step="5"><label>Valor médio de cada serviço: <b id="lt"></b></label><input id="st" type="range" min="50" max="3000" step="10">'
       . '<label>Custo por clique nos anúncios: <b id="lk"></b></label><input id="sk" type="range" min="1" max="40" step="0.5">'
-      . '<label>Cliques dos anúncios que viram contato: <b id="lj"></b></label><input id="sj" type="range" min="0.5" max="15" step="0.5"></div><div id="so"></div></div></div></div>'
+      . '<label>Cliques dos anúncios que viram contato: <b id="lj"></b></label><input id="sj" type="range" min="0.5" max="15" step="0.5"><label>Gestor de tráfego pago por mês: <b id="lg"></b></label><input id="sh" type="range" min="0" max="5000" step="50"></div><div id="so"></div></div></div></div>'
       . '<div id="roi"></div>'
       . '<div class="g2"><div class="card"><h2>Visitas por dia</h2><p class="s">Pessoas que chegaram ao seu site.</p><div id="g1"></div></div><div class="card"><h2>Contatos por dia</h2><p class="s">Cliques no WhatsApp, no telefone e pedidos de orçamento.</p><div id="g2"></div></div></div>'
       . '<div class="g2"><div class="card"><h2>Palavras que trazem clientes</h2><p class="s">O que as pessoas digitam no Google e encontram o seu site.</p><div id="kw"></div></div><div class="card"><h2>Páginas que geram contato</h2><p class="s">E as palavras que levam a cada uma.</p><div id="cl"></div></div></div>'
