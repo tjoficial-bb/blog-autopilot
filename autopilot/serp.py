@@ -112,8 +112,13 @@ def auditar(blog: Blog) -> list[str]:
         ic = re.search(r'<link[^>]+rel="(?:shortcut )?icon"[^>]+href="([^"]*)"', h)
         out.append(f"{rot}: titulo={len((t.group(1) if t else '').strip())}c descricao={len(d.group(1)) if d else 0}c "
                    f"og:image={'sim' if og else 'NAO'} icone={'sim' if ic else 'NAO'} twitter={'sim' if 'twitter:card' in h else 'NAO'} "
-                   f"schema={'sim' if 'application/ld+json' in h else 'NAO'} max-image-preview={'sim' if 'max-image-preview' in h else 'NAO'}")
+                   f"barra_topo={'sim' if 'bap-tb' in h else 'nao'} schema={'sim' if 'application/ld+json' in h else 'NAO'} max-image-preview={'sim' if 'max-image-preview' in h else 'NAO'}")
     conf(blog.url + "/", "home")
+    try:
+        r = wp.session.get(blog.url + "/crm/", timeout=30, allow_redirects=True)
+        out.append(f"/crm: final={r.url.split('?')[0][-40:]} status={r.status_code} login={'sim' if 'wp-login' in r.url else 'nao'}")
+    except Exception as e:  # noqa: BLE001
+        out.append(f"/crm: {str(e)[:80]}")
     try:
         p = wp.session.get(f"{blog.url}/wp-json/wp/v2/posts", params={"per_page": 1, "_fields": "link"}, timeout=30).json()
         if p:
