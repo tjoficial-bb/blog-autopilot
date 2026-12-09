@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Blog Autopilot Helper
  * Description: Blog Autopilot: campos SEO (Rank Math/Yoast/All in One SEO) pela API, barra de CTA no celular, robots.txt liberado para IAs, /llms.txt e aviso IndexNow (Bing/ChatGPT) ao publicar.
- * Version: 1.51
+ * Version: 1.52
  *
  * Instalacao: envie este arquivo para wp-content/mu-plugins/ (crie a pasta se nao existir).
  * Ou compacte em .zip e instale em Plugins > Adicionar novo > Enviar plugin.
@@ -19,7 +19,7 @@ if (defined('BAP_CARREGADO') || function_exists('bap_indexnow_key')) {
     return;
 }
 define('BAP_CARREGADO', __FILE__);
-defined('BAP_VERSION') || define('BAP_VERSION', '1.51');
+defined('BAP_VERSION') || define('BAP_VERSION', '1.52');
 // Seguranca: se este arquivo causar um erro fatal, volta sozinho para a copia anterior (.bak) no proximo acesso
 register_shutdown_function(function () {
     $e = error_get_last();
@@ -1735,7 +1735,7 @@ svg text{font:11px system-ui;fill:#5b6b78}.roi h2{font-size:18px}.roi .rg{displa
 .roi .bx h3{margin:0 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:#41525f}.roi .bx b{display:block;font-size:26px;color:#0b3b5c}.roi .bx.v b{color:#128c4a}.roi .bx.p b{color:#b45309}.roi .bx small{display:block;color:#5b6b78;margin-top:4px}
 .aj{margin-top:12px;background:#f1f7fb;border-radius:12px;padding:10px 14px}.aj summary{cursor:pointer;font-weight:700;color:#0b3b5c}.ajg{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:10px 0;align-items:end}.ajg label{font-size:13px;color:#41525f;display:block}.ajg input{display:block;width:100%;margin-top:4px;padding:8px;border:1px solid #c9d6df;border-radius:8px;font:inherit}.ajg button{padding:10px;border:0;border-radius:8px;background:#0b3b5c;color:#fff;font-weight:700;cursor:pointer}.aj small{color:#5b6b78}.roi .eco{margin-top:12px;padding:12px 14px;border-radius:12px;background:#0b3b5c;color:#fff;font-size:15px}.roi .eco b{color:#7dffb0}.roi label{font-size:13px;color:#41525f}.roi input[type=range]{width:100%}.foot{text-align:center;color:#7b8b98;font-size:12.5px;margin:22px 0}.pill{display:inline-block;background:#e3f8e9;color:#146c34;border-radius:6px;padding:1px 7px;font-size:12px}
 .sm2 .sg{display:grid;grid-template-columns:minmax(250px,1fr) 2fr;gap:22px}.sm2 label{display:block;margin:10px 0 2px;font-size:13px;color:#41525f}.sm2 input[type=range]{width:100%}.cmp{width:100%;border-collapse:collapse}.cmp th,.cmp td{padding:9px 10px;border-bottom:1px solid #edf1f4;text-align:right}.cmp th:first-child,.cmp td:first-child{text-align:left;color:#41525f}.cmp th{background:#f7f9fa;font-size:13px}.cmp td.w{background:#e8f8ee;font-weight:700;color:#128c4a}.cmp td.l{color:#b45309}.cmp tr.t td{font-weight:800;font-size:16px}
-.tabs{display:flex;gap:8px;margin-bottom:12px}.tabs button{flex:1;padding:11px;border:0;border-radius:10px;background:#e8eef2;font:700 14px system-ui;cursor:pointer;color:#41525f}.tabs button.on{background:#0b3b5c;color:#fff}
+.si .gr{display:block;margin-top:14px;padding-top:8px;border-top:1px solid #e3e8ec;color:#0b3b5c}.si .gr:first-child{margin-top:0;border-top:0;padding-top:0}.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px}.duo h3{margin:0 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:#41525f;text-align:center}.duo .fs{min-width:0}.duo .fs b{font-size:19px}@media(max-width:600px){.duo{grid-template-columns:1fr}}.tabs{display:flex;gap:8px;margin-bottom:12px}.tabs button{flex:1;padding:11px;border:0;border-radius:10px;background:#e8eef2;font:700 14px system-ui;cursor:pointer;color:#41525f}.tabs button.on{background:#0b3b5c;color:#fff}
 .fu{display:flex;flex-direction:column;align-items:center;gap:2px}.fs{border-radius:10px;padding:11px 14px;color:#fff;text-align:center;min-width:170px}.fs b{display:block;font-size:22px;line-height:1.15}.fs span{font-size:12.5px;opacity:.92}.fc{font-size:12px;color:#5b6b78;margin:1px 0}
 .rg2{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:14px}.rg2 .bx{border-radius:12px;padding:13px;background:#f1f7fb}.rg2 .bx.v{background:#e8f8ee}.rg2 .bx.p{background:#fff4e5}.rg2 .bx h3{margin:0 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:#41525f}.rg2 .bx b{display:block;font-size:24px;color:#0b3b5c}.rg2 .bx.v b{color:#128c4a}.rg2 .bx.p b{color:#b45309}.rg2 .bx.n b{color:#b00020}.rg2 .bx small{display:block;color:#5b6b78;margin-top:3px}
 .rs{margin-top:12px;padding:13px 15px;border-radius:12px;background:#0b3b5c;color:#fff}.rs b{color:#7dffb0}.rs.al{background:#fff4e5;color:#7a4a05}.rs.al b{color:#b45309}.kci{width:84px;padding:6px;border:1px solid #cdd8df;border-radius:7px;font:inherit;text-align:right}.fon{font-size:11.5px;color:#7b8a96;display:block}.twx{overflow-x:auto}
@@ -1795,7 +1795,8 @@ function desenhar(){var pp=periodo(),n=pp.n,dias=pp.dias,lim=dias[0],fim=dias[di
  $("vd").innerHTML=tab(["Origem das vendas","Vendas","Receita"],po.map(function(x){return[esc(x[0]),x[1],R(vo[x[0]])]}));
  var tk=fe.length?rec/fe.length:(+D.cfg.ticket||250),tc=cont.length&&vis?cont.length/vis:0.03,tf=cto.length?fe.length/Math.max(cto.length,1):0.3;
  $("st").max=Math.max(3000,Math.round(tk*2));$("sv").value=Math.round(n===30?vis:vis/n*30)||300;$("sc").value=(tc*100).toFixed(1);$("sf").value=Math.round(tf*100)||30;$("st").value=Math.round(tk);$("sk").value=Math.max(1,Math.round(cpcMed()*2)/2);$("sj").value=8;var f30=30/n,r30={v:vis*f30,wa:wa*f30,tl:tl*f30,fo:fo*f30,x:fe.length*f30};window._real=r30;$("sw").max=Math.max(200,Math.ceil(r30.wa*3));$("sx").max=Math.max(30,Math.ceil(r30.x*3));$("sy").max=Math.max(3000,Math.round(tk*2));
- var c30=r30.wa+r30.tl+r30.fo,pw0=8,pv0=c30>0?Math.min(90,Math.max(5,Math.round(r30.x/c30*100/5)*5)):30,cl0=Math.max(10,Math.ceil(Math.max(c30,1)/(pw0/100)/10)*10);r30.rec=rec*f30;r30.tk=tk;
+ var c30=r30.wa+r30.tl+r30.fo,pw0=8,ps0=r30.v>0&&c30>0?Math.min(40,Math.max(0.5,Math.round(c30/r30.v*200)/2)):1,pv0=c30>0?Math.min(90,Math.max(5,Math.round(r30.x/c30*100/5)*5)):30,cs0=Math.max(r30.v*ps0/100,1),cl0=Math.max(10,Math.ceil(cs0/(pw0/100)/10)*10);r30.rec=rec*f30;r30.tk=tk;
+ var v0=Math.max(10,Math.round(r30.v/10)*10);$("sv1").max=Math.max(2000,v0*3);$("sv1").value=v0;$("sp1").value=ps0;
  $("sw").max=Math.max(2000,cl0*3);$("sw").value=cl0;$("sx").value=pw0;$("sy").value=pv0;$("sq").max=Math.max(3000,Math.round(tk*2));$("sq").value=Math.round(tk);$("sz").value=Math.max(1,Math.round(cpcMed()*2)/2);var gs0=D.cfg.gestor!=null?+D.cfg.gestor:1000;$("sg").value=gs0;$("sh").value=gs0;sim1();sim();kc(n,tc);
 roi();
  $("fim").textContent="Atualizado em "+D.agora.replace(" "," às ")+" · dados do próprio site, Google Analytics e Google Search Console";}
@@ -1806,42 +1807,43 @@ var P=C.perm||{},fmt1=function(x){return (Math.round(x*10)/10).toString().replac
 function cpcBase(){return +(D.cfg.cpc_padrao||(D.snap||{}).cpc||5)}
 function cpcKw(q){var o=+((D.cfg.cpc_kw||{})[q]||0);if(o>0)return o;var e=((D.snap||{}).cpc_kw||{})[q];return e&&+e.cpc>0?+e.cpc:cpcBase()}
 function srcKw(q){if(+((D.cfg.cpc_kw||{})[q]||0)>0)return"ajustado por você";var e=((D.snap||{}).cpc_kw||{})[q];return e?(e.fonte==="google_ads"?"dado do Google Ads":"estimado"):"valor padrão"}
-function cpcMed(){var q=(((D.snap||{}).gsc||{}).queries||[]).slice(0,25),c=0,t=0,n=0,u=0;q.forEach(function(x){c+=x.cliques;t+=x.cliques*cpcKw(x.query);n++;u+=cpcKw(x.query)});return c?t/c:(n?u/n:cpcBase())}
+function cpcMed(){var q=(((D.snap||{}).gsc||{}).queries||[]).slice(0,25),c=0,t=0,n=0,u=0;q.forEach(function(x){var tem=+((D.cfg.cpc_kw||{})[x.query]||0)>0||(((D.snap||{}).cpc_kw||{})[x.query]);if(tem){c+=x.cliques;t+=x.cliques*cpcKw(x.query);n++;u+=cpcKw(x.query)}});return c?t/c:(n?u/n:cpcBase())}
 function salvaCfg(b){return fetch(C.salvar,{method:"POST",headers:{"X-WP-Nonce":C.nonce,"Content-Type":"application/json"},body:JSON.stringify(b)}).then(function(r){return r.json()}).then(function(r){if(r&&r.ok){D.cfg=Object.assign(D.cfg,r.cfg);desenhar()}else alert((r&&r.message)||"Não foi possível salvar.")})}
 function kc(n,tc){var q=(((D.snap||{}).gsc||{}).queries||[]).slice(0,15),mens=+(D.cfg.mensalidade||0);if(!q.length){$("kc").innerHTML='<p class="s">Aguardando os dados do Google Search Console.</p>';return}
  var tcl=0,tcu=0,tct=0;
  var rows=q.map(function(x){var cp=cpcKw(x.query),cu=x.cliques*cp,ct=x.cliques*tc;tcl+=x.cliques;tcu+=cu;tct+=ct;
-  return'<tr><td>'+esc(x.query)+'</td><td>'+N(x.cliques)+'</td><td>'+String(x.posicao).replace(".",",")+'</td><td>'+(P.valores?'<input class="kci" type="number" min="0" step="0.1" value="'+cp.toFixed(2)+'" data-q="'+esc(x.query)+'">':R(cp))+'<span class="fon">'+srcKw(x.query)+'</span></td><td>'+R(cu)+'</td><td>'+fmt1(ct)+'</td><td>'+(ct>0.05?R(cu/ct):"—")+'</td></tr>'}).join("");
- var med=tcl?tcu/tcl:0,alug=mens*3;
- $("kc").innerHTML='<div class="twx"><table class="cmp"><tr><th>Palavra pesquisada</th><th>Cliques (90 dias)</th><th>Posição</th><th>Custo por clique</th><th>Custo em anúncios</th><th>Contatos estimados</th><th>Custo por contato</th></tr>'+rows
-  +'<tr class="t"><td>Total das palavras</td><td>'+N(tcl)+'</td><td></td><td>'+R(med)+' <span class="fon">média</span></td><td>'+R(tcu)+'</td><td>'+fmt1(tct)+'</td><td>'+(tct>0.05?R(tcu/tct):"—")+'</td></tr></table></div>'
+  return'<tr><td>'+esc(x.query)+'</td><td>'+N(x.cliques)+'</td><td>'+N(x.impressoes||0)+'</td><td>'+String(x.posicao).replace(".",",")+'</td><td>'+(P.valores?'<input class="kci" type="number" min="0" step="0.1" value="'+cp.toFixed(2)+'" data-q="'+esc(x.query)+'">':R(cp))+'<span class="fon">'+srcKw(x.query)+'</span></td><td>'+R(cp*100)+'</td><td>'+R(cu)+'</td><td>'+fmt1(ct)+'</td><td>'+(ct>0.05?R(cu/ct):"—")+'</td></tr>'}).join("");
+ var cps=q.map(function(x){return cpcKw(x.query)}),med=tcl?tcu/tcl:cps.reduce(function(a,b){return a+b},0)/cps.length,alug=mens*3;
+ $("kc").innerHTML='<div class="twx"><table class="cmp"><tr><th>Palavra pesquisada</th><th>Cliques (90 dias)</th><th>Aparições</th><th>Posição</th><th>Custo por clique</th><th>Custo de 100 cliques</th><th>Custo em anúncios</th><th>Contatos estimados</th><th>Custo por contato</th></tr>'+rows
+  +'<tr class="t"><td>Total / média das palavras</td><td>'+N(tcl)+'</td><td></td><td></td><td>'+R(med)+' <span class="fon">média</span></td><td>'+R(med*100)+'</td><td>'+R(tcu)+'</td><td>'+fmt1(tct)+'</td><td>'+(tct>0.05?R(tcu/tct):"—")+'</td></tr></table></div>'
   +(tcl?"":'<div class="rs al">Ainda não houve cliques do Google nestas palavras nos últimos 90 dias. Conforme o site subir nas posições, o custo equivalente em anúncios passa a aparecer aqui. O custo por clique de cada palavra já está acima.</div>')
   +(tcl?'<div class="rs">Para trazer esses <b>'+N(tcl)+' cliques</b> com anúncios, você pagaria cerca de <b>'+R(tcu)+'</b> em 90 dias.'+(mens?' O aluguel do site no mesmo período é <b>'+R(alug)+'</b>'+(tcu>alug?', uma economia de <b>'+R(tcu-alug)+'</b> — e os cliques continuam chegando.':'.'):'')+'</div>':'')
   +'<p class="s" style="margin-top:8px">Cliques e posições: Google Search Console. Custo por clique: '+(P.valores?'edite o valor se souber o seu; ':'')+'"estimado" é uma média do mercado para a sua cidade e serviço. Contatos estimados usam a taxa de contato do seu site.</p>';
  [].slice.call(document.querySelectorAll(".kci")).forEach(function(i){i.onchange=function(){var m=Object.assign({},D.cfg.cpc_kw||{});m[this.getAttribute("data-q")]=+this.value||0;salvaCfg({cpc_kw:m})}})}
 function funil(it){var w=[100,84,68,56,46,38];return'<div class="fu">'+it.map(function(x,i){return'<div class="fs" style="width:'+w[i]+'%;background:'+x.c+'"><b>'+x.t+'</b><span>'+x.l+'</span></div>'+(i<it.length-1?'<div class="fc">↓ '+x.n+'</div>':'')}).join("")+'</div>'}
-function sim1(){var Rl=window._real||{},cl=+$("sw").value,pw=+$("sx").value/100,pv=+$("sy").value/100,t=+$("sq").value,cp=+$("sz").value,m=+(D.cfg.mensalidade||0);
- var g=+$("sg").value,wa=cl*pw,vd=wa*pv,rec=vd*t,cliq=cl*cp,custo=cliq+g,gan=rec-custo,roi=custo?gan/custo*100:null;
- var c30=(Rl.wa||0)+(Rl.tl||0)+(Rl.fo||0),rs=Rl.rec||0,gs=rs-m,rois=m?gs/m*100:null,x30=Rl.x||0;
- $("l1").textContent=N(cl);$("l2").textContent=$("sx").value.replace(".",",")+"%";$("l5").textContent=$("sy").value+"%";$("l3").textContent=R(t);$("l4").textContent=R(cp);$("l6").textContent=R(g);
+function sim1(){var vs=+$("sv1").value,ps=+$("sp1").value/100,cl=+$("sw").value,pw=+$("sx").value/100,pv=+$("sy").value/100,t=+$("sq").value,cp=+$("sz").value,g=+$("sg").value,m=+(D.cfg.mensalidade||0);
+ var cs=vs*ps,vds=cs*pv,recs=vds*t,gs=recs-m,rois=m?gs/m*100:null;
+ var wa=cl*pw,vd=wa*pv,rec=vd*t,cliq=cl*cp,custo=cliq+g,gan=rec-custo,roi=custo?gan/custo*100:null;
+ $("l7").textContent=N(vs);$("l8").textContent=$("sp1").value.replace(".",",")+"%";$("l1").textContent=N(cl);$("l2").textContent=$("sx").value.replace(".",",")+"%";$("l5").textContent=$("sy").value+"%";$("l3").textContent=R(t);$("l4").textContent=R(cp);$("l6").textContent=R(g);
  var pc=function(x){return x==null?"—":(x>=0?"+":"")+Math.round(x).toLocaleString("pt-BR")+"%"},sg=function(x){return(x>=0?"+":"")+R(x)};
- function lin(nome,a,b,melhor,cl_){var ca_="",cb="";if(melhor&&a.v!=null&&b.v!=null){var g=melhor>0?a.v>=b.v:a.v<=b.v;ca_=g?"w":"l";cb=g?"l":"w"}return'<tr'+(cl_?' class="'+cl_+'"':"")+'><td>'+nome+'</td><td class="'+ca_+'">'+a.t+'</td><td class="'+cb+'">'+b.t+'</td></tr>'}
- var o=function(v,t){return{v:v,t:t}};
- var precisa=pw?Math.ceil((c30||0)/pw):0;
- $("s1o").innerHTML=funil([{t:N(cl),l:"cliques no anúncio · você paga por cada um, chame ou não",c:"#0f5e8c",n:"chegam ao site e "+fmt1(pw*100)+"% clicam no WhatsApp"},{t:fmt1(wa),l:"clicam no WhatsApp",c:"#128c4a",n:fmt1(pv*100)+"% fecham venda"},{t:fmt1(vd),l:"vendas fechadas",c:"#d97706",n:"valor médio "+R(t)},{t:R(rec),l:"em vendas",c:"#7c3aed"}])
- +'<table class="cmp" style="margin-top:14px"><tr><th></th><th>Seu site<br><small>resultado real do mês</small></th><th>Anúncios<br><small>simulação ao lado</small></th></tr>'
- +lin("Visitas / cliques",o(null,N(Rl.v||0)),o(null,N(cl)))
- +lin("Chamaram no WhatsApp",o(Rl.wa||0,fmt1(Rl.wa||0)),o(wa,fmt1(wa)),1)
- +lin("Vendas fechadas",o(x30,fmt1(x30)),o(vd,fmt1(vd)),1)
- +lin("Receita",o(rs,R(rs)),o(rec,R(rec)),1)
+ var win=gs>=gan?1:-1;
+ function lin(nome,a,b,melhor,cl_,fx){var ca_="",cb="";if(melhor||fx){var g_=fx?fx>0:(melhor>0?a.v>=b.v:a.v<=b.v);ca_=g_?"w":"l";cb=g_?"l":"w"}return'<tr'+(cl_?' class="'+cl_+'"':"")+'><td>'+nome+'</td><td class="'+ca_+'">'+a.t+'</td><td class="'+cb+'">'+b.t+'</td></tr>'}
+ var o=function(v,t){return{v:v,t:t}},precisa=pw?Math.ceil(cs/pw):0;
+ $("s1o").innerHTML='<div class="duo"><div><h3>Seu site</h3>'+funil([{t:N(vs),l:"visitas no site",c:"#0f5e8c",n:fmt1(ps*100)+"% chamam"},{t:fmt1(cs),l:"chamam (WhatsApp, telefone, formulário)",c:"#128c4a",n:fmt1(pv*100)+"% fecham venda"},{t:fmt1(vds),l:"vendas fechadas",c:"#d97706",n:"valor médio "+R(t)},{t:R(recs),l:"em vendas",c:"#7c3aed"}])
+ +'</div><div><h3>Anúncios</h3>'+funil([{t:N(cl),l:"cliques · você paga por cada um",c:"#0f5e8c",n:"chegam ao site e "+fmt1(pw*100)+"% clicam no WhatsApp"},{t:fmt1(wa),l:"clicam no WhatsApp",c:"#128c4a",n:fmt1(pv*100)+"% fecham venda"},{t:fmt1(vd),l:"vendas fechadas",c:"#d97706",n:"valor médio "+R(t)},{t:R(rec),l:"em vendas",c:"#7c3aed"}])+'</div></div>'
+ +'<table class="cmp" style="margin-top:14px"><tr><th></th><th>Seu site<br><small>simulação</small></th><th>Anúncios<br><small>simulação</small></th></tr>'
+ +lin("Visitas / cliques",o(null,N(vs)),o(null,N(cl)))
+ +lin("Contatos (chamam no WhatsApp, telefone ou formulário)",o(cs,fmt1(cs)),o(wa,fmt1(wa)),1)
+ +lin("Vendas fechadas",o(vds,fmt1(vds)),o(vd,fmt1(vd)),1)
+ +lin("Receita",o(recs,R(recs)),o(rec,R(rec)),1)
  +lin("Custo dos cliques ("+N(cl)+" × "+R(cp)+")",o(null,"—"),o(cliq,R(cliq)))
  +lin("Gestor de tráfego pago",o(null,"—"),o(g,R(g)))
  +lin("Investimento total",o(m,R(m)),o(custo,R(custo)),-1,"t")
  +lin("Retorno em reais",o(gs,sg(gs)),o(gan,sg(gan)),1,"t")
- +lin("Retorno em %",o(rois,pc(rois)),o(roi,pc(roi)),1)
- +lin("Custo por clique no WhatsApp",o((Rl.wa||0)?m/Rl.wa:null,(Rl.wa||0)?R(m/Rl.wa):"—"),o(wa?custo/wa:null,wa?R(custo/wa):"—"),-1)
- +lin("Custo por venda",o(x30?m/x30:null,x30?R(m/x30):"—"),o(vd?custo/vd:null,vd?R(custo/vd):"—"),-1)+'</table>'
- +(c30>0&&pw?'<div class="rs">Para trazer os seus <b>'+fmt1(c30)+' contatos</b> do mês com anúncios (com '+fmt1(pw*100)+'% dos cliques chamando), você precisaria de cerca de <b>'+N(precisa)+' cliques</b> — isso custaria <b>'+R(precisa*cp+g)+'</b> (cliques + gestor) contra <b>'+R(m)+'</b> do aluguel.</div>':'')
+ +lin("Retorno em %",o(rois,pc(rois)),o(roi,pc(roi)),0,"",win)
+ +lin("Custo por contato",o(cs?m/cs:null,cs?R(m/cs):"—"),o(wa?custo/wa:null,wa?R(custo/wa):"—"),-1)
+ +lin("Custo por venda",o(vds?m/vds:null,vds?R(m/vds):"—"),o(vd?custo/vd:null,vd?R(custo/vd):"—"),-1)+'</table>'
+ +(cs>0&&pw?'<div class="rs">Para trazer os mesmos <b>'+fmt1(cs)+' contatos</b> com anúncios (com '+fmt1(pw*100)+'% dos cliques chamando), você precisaria de cerca de <b>'+N(precisa)+' cliques</b> — isso custaria <b>'+R(precisa*cp+g)+'</b> (cliques + gestor) contra <b>'+R(m)+'</b> do aluguel.</div>':'')
  +'<p class="s" style="margin-top:8px">Nos anúncios você paga por clique, e não por quem chama no WhatsApp: os cliques que não chamam também custam. A taxa de 8% e o valor do gestor são estimativas de mercado; ajuste conforme a sua realidade.</p>'}
 function abas(a){$("s1").style.display=a===1?"":"none";$("s2").style.display=a===2?"":"none";$("t1").className=a===1?"on":"";$("t2").className=a===2?"on":""}
 function sim(){var v=+$("sv").value,c=+$("sc").value/100,f=+$("sf").value/100,t=+$("st").value,mg=1,cp=+$("sk").value,ca=+$("sj").value/100,m=+(D.cfg.mensalidade||0);
@@ -1858,7 +1860,7 @@ function sim(){var v=+$("sv").value,c=+$("sc").value/100,f=+$("sf").value/100,t=
   +'<div class="rs">Diferença a favor do site: <b>'+R(a.lq-b.lq)+' por mês</b> · <b>'+R((a.lq-b.lq)*12)+' em 12 meses</b>.</div>'
   +(m&&a.be?'<div class="rs al">Para o aluguel se pagar você precisa de cerca de <b>'+fmt1(a.be)+' venda'+(a.be>1.05?"s":"")+' por mês</b> (≈ <b>'+fmt1(f?a.be/f:0)+' contatos</b>). Nesta simulação você faz <b>'+fmt1(a.vd)+'</b> — '+(a.vd>=a.be?"o aluguel se paga e ainda sobra lucro.":"ainda abaixo do ponto de equilíbrio.")+'</div>':'')
   +'<p class="s" style="margin-top:8px">Valores são uma projeção feita com os números ao lado, não uma garantia.</p>'}
-$("t1").onclick=function(){abas(1)};$("t2").onclick=function(){abas(2)};["sw","sx","sy","sq","sz","sg"].forEach(function(i){$(i).oninput=sim1});$("per").onchange=function(){var c=this.value==="custom";$("pc").style.display=c?"":"none";if(c&&!$("de").value){$("de").value=(D.cfg.inicio||iso(new Date(Date.now()-29*864e5)));$("ate").value=iso(new Date())}desenhar()};$("de").onchange=desenhar;$("ate").onchange=desenhar;["sv","sc","sf","st","sk","sj","sh"].forEach(function(i){$(i).oninput=sim});$("pr").onclick=function(){window.print()};carregar();
+$("t1").onclick=function(){abas(1)};$("t2").onclick=function(){abas(2)};["sv1","sp1","sw","sx","sy","sq","sz","sg"].forEach(function(i){$(i).oninput=sim1});$("per").onchange=function(){var c=this.value==="custom";$("pc").style.display=c?"":"none";if(c&&!$("de").value){$("de").value=(D.cfg.inicio||iso(new Date(Date.now()-29*864e5)));$("ate").value=iso(new Date())}desenhar()};$("de").onchange=desenhar;$("ate").onchange=desenhar;["sv","sc","sf","st","sk","sj","sh"].forEach(function(i){$(i).oninput=sim});$("pr").onclick=function(){window.print()};carregar();
 JS;
     $html = '<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Resultados</title><style>' . $css . '</style></head><body>'
       . '<div class="top"><div class="in"><div><h1 id="emp">Resultados</h1><p id="sub"></p></div><div class="ctl"><a class="bk" href="' . esc_url($cfg['u_crm']) . '">← Voltar ao CRM</a>' . ($cfg['papel'] === 'admin' ? '<a class="bk" href="' . esc_url($cfg['u_admin']) . '">⚙ Administração</a>' : '') . '<select id="per"><option value="7">7 dias</option><option value="30" selected>30 dias</option><option value="90">90 dias</option><option value="ini" id="oi">Desde o início do aluguel</option><option value="custom">Personalizado…</option></select><span id="pc" style="display:none"> <input type="date" id="de"> até <input type="date" id="ate"></span><button id="pr">Imprimir / PDF</button>'
@@ -1866,10 +1868,11 @@ JS;
       . '<p class="s" id="pt" style="margin:0 0 10px;color:#41525f"></p><div class="kp" id="kp"></div>'
       . '<div class="g2"><div class="card"><h2>Seu funil em números reais</h2><p class="s">O caminho de quem visitou o site no período escolhido.</p><div id="fn"></div></div><div class="card"><h2>De onde vêm as visitas</h2><p class="s">Canais que trazem clientes.</p><div id="or"></div></div></div>'
       . '<div class="card sm2" style="margin-top:14px"><div class="tabs"><button id="t1" class="on">Simulação 1 · Resumo</button><button id="t2">Simulação 2 · Completa</button></div>'
-      . '<div id="s1"><h2>Seu site x anúncios pagos</h2><p class="s">À esquerda, o que você teria de comprar em anúncios: cliques, quantos chamam no WhatsApp e quantos fecham. À direita, o resultado real do seu site no último mês.</p><div class="sg"><div class="si">'
-      . '<label>Cliques comprados no Google Ads por mês: <b id="l1"></b></label><input id="sw" type="range" min="10" max="2000" step="10"><label>Desses cliques, quantos chamam no WhatsApp: <b id="l2"></b></label><input id="sx" type="range" min="0.5" max="40" step="0.5">'
-      . '<label>Dos que chamam, quantos fecham venda: <b id="l5"></b></label><input id="sy" type="range" min="5" max="90" step="5"><label>Valor médio de cada venda: <b id="l3"></b></label><input id="sq" type="range" min="50" max="3000" step="10">'
-      . '<label>Custo por clique no Google Ads: <b id="l4"></b></label><input id="sz" type="range" min="1" max="40" step="0.5"><label>Gestor de tráfego pago por mês: <b id="l6"></b></label><input id="sg" type="range" min="0" max="5000" step="50"></div><div id="s1o"></div></div></div>'
+      . '<div id="s1"><h2>Seu site x anúncios pagos</h2><p class="s">Mexa nos números: tudo é simulação. O site parte dos seus números reais do último mês; os anúncios mostram o que você teria de comprar para chegar lá.</p><div class="sg"><div class="si">'
+      . '<b class="gr">Seu site</b><label>Visitas por mês: <b id="l7"></b></label><input id="sv1" type="range" min="10" max="2000" step="10"><label>Dessas visitas, quantas chamam (WhatsApp, telefone ou formulário): <b id="l8"></b></label><input id="sp1" type="range" min="0.5" max="40" step="0.5">'
+      . '<b class="gr">Anúncios no Google Ads</b><label>Cliques comprados por mês: <b id="l1"></b></label><input id="sw" type="range" min="10" max="2000" step="10"><label>Desses cliques, quantos chamam no WhatsApp: <b id="l2"></b></label><input id="sx" type="range" min="0.5" max="40" step="0.5">'
+      . '<label>Custo por clique: <b id="l4"></b></label><input id="sz" type="range" min="1" max="40" step="0.5"><label>Gestor de tráfego pago por mês: <b id="l6"></b></label><input id="sg" type="range" min="0" max="5000" step="50">'
+      . '<b class="gr">Valem para os dois</b><label>Dos que chamam, quantos fecham venda: <b id="l5"></b></label><input id="sy" type="range" min="5" max="90" step="5"><label>Valor médio de cada venda: <b id="l3"></b></label><input id="sq" type="range" min="50" max="3000" step="10"></div><div id="s1o"></div></div></div>'
       . '<div id="s2" style="display:none"><h2>Simulação completa em reais</h2><p class="s">Compare o seu site com anúncios pagos: quantos cliques você teria de comprar para trazer os mesmos contatos.</p><div class="sg"><div class="si">'
       . '<label>Visitas por mês: <b id="lv"></b></label><input id="sv" type="range" min="50" max="10000" step="50"><label>Visitas que viram contato: <b id="lc"></b></label><input id="sc" type="range" min="0.5" max="15" step="0.5">'
       . '<label>Contatos que viram venda: <b id="lf"></b></label><input id="sf" type="range" min="5" max="90" step="5"><label>Valor médio de cada serviço: <b id="lt"></b></label><input id="st" type="range" min="50" max="3000" step="10">'
