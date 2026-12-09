@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Blog Autopilot Helper
  * Description: Blog Autopilot: campos SEO (Rank Math/Yoast/All in One SEO) pela API, barra de CTA no celular, robots.txt liberado para IAs, /llms.txt e aviso IndexNow (Bing/ChatGPT) ao publicar.
- * Version: 1.38
+ * Version: 1.39
  *
  * Instalacao: envie este arquivo para wp-content/mu-plugins/ (crie a pasta se nao existir).
  * Ou compacte em .zip e instale em Plugins > Adicionar novo > Enviar plugin.
@@ -19,7 +19,7 @@ if (defined('BAP_CARREGADO') || function_exists('bap_indexnow_key')) {
     return;
 }
 define('BAP_CARREGADO', __FILE__);
-defined('BAP_VERSION') || define('BAP_VERSION', '1.38');
+defined('BAP_VERSION') || define('BAP_VERSION', '1.39');
 // Seguranca: se este arquivo causar um erro fatal, volta sozinho para a copia anterior (.bak) no proximo acesso
 register_shutdown_function(function () {
     $e = error_get_last();
@@ -1101,6 +1101,20 @@ add_action('rest_api_init', function () {
                 if (is_array($g)) { $g['twitter_card_type'] = 'summary_large_image'; update_option('rank-math-options-general', $g); }
                 $passos[] = 'Rank Math: titulo, descricao e imagem da home definidos';
             }
+            if (function_exists('aioseo')) {
+                try {
+                    $a = aioseo();
+                    if ($dados['titulo']) $a->options->searchAppearance->global->siteTitle = $dados['titulo'];
+                    if ($dados['descricao']) $a->options->searchAppearance->global->metaDescription = $dados['descricao'];
+                    if ($og) {
+                        $a->options->social->facebook->general->defaultImagePosts = $og;
+                        $a->options->social->twitter->general->defaultImagePosts = $og;
+                        $a->options->social->twitter->general->defaultCardType = 'summary_large_image';
+                    }
+                    $a->options->save();
+                    $passos[] = 'All in One SEO: titulo, descricao e imagem da home definidos';
+                } catch (\Throwable $e) { $passos[] = 'All in One SEO: ' . substr($e->getMessage(), 0, 120); }
+            }
             $pf = (get_option('show_on_front') === 'page') ? (int) get_option('page_on_front') : 0;
             if ($pf) {
                 foreach (array('rank_math_title' => $dados['titulo'], 'rank_math_description' => $dados['descricao'], '_yoast_wpseo_title' => $dados['titulo'], '_yoast_wpseo_metadesc' => $dados['descricao']) as $k => $v) { if ($v) update_post_meta($pf, $k, $v); }
@@ -1179,3 +1193,13 @@ add_filter('bap_website_schema', function ($w) {
     if (is_array($s) && !empty($s['nome'])) { $w['name'] = $s['nome']; $w['alternateName'] = preg_replace('#^https?://(www\.)?#', '', untrailingslashit(home_url('/'))); }
     return $w;
 });
+
+// All in One SEO: garante titulo/descricao da home mesmo se as opcoes dele nao pegarem
+add_filter('aioseo_title', function ($t) {
+    $s = get_option('bap_serp');
+    return (is_array($s) && !empty($s['titulo']) && is_front_page()) ? $s['titulo'] : $t;
+}, 99);
+add_filter('aioseo_description', function ($d) {
+    $s = get_option('bap_serp');
+    return (is_array($s) && !empty($s['descricao']) && is_front_page()) ? $s['descricao'] : $d;
+}, 99);
