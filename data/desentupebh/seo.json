@@ -1,6 +1,6 @@
 {
   "blog": "desentupebh",
-  "atualizado": "2026-12-08T12:08:17",
+  "atualizado": "2026-12-09T20:25:46",
   "fonte": "search_console",
   "avisos": [
     "DataForSEO Bing: DataForSEO: 40501 Invalid Field: 'location_code'."
@@ -11,8 +11,8 @@
     "sitemaps": [
       {
         "url": "https://desentupebh.com.br/wp-sitemap.xml",
-        "enviado": "2026-12-08T04:45:56.401Z",
-        "lido": "2026-12-08T04:45:56.870Z",
+        "enviado": "2026-12-09T14:28:42.969Z",
+        "lido": "2026-12-09T14:28:44.342Z",
         "erros": 0,
         "avisos": 0
       }
@@ -45,7 +45,7 @@
       {
         "url": "https://desentupebh.com.br/desentupidora-de-ralo/",
         "veredito": "NEUTRAL",
-        "estado": "URL is unknown to Google",
+        "estado": "Discovered - currently not indexed",
         "ultimo_rastreio": null
       },
       {
@@ -209,7 +209,7 @@
     {
       "nome": "Blog Autopilot Helper",
       "ativo": true,
-      "versao": "1.36"
+      "versao": "1.55"
     },
     {
       "nome": "Site Kit por Google",
@@ -217,12 +217,12 @@
       "versao": "1.193.0"
     }
   ],
-  "helper_instalado": false,
+  "helper_instalado": true,
   "totais": {
     "cliques": 0,
-    "impressoes": 27,
+    "impressoes": 52,
     "ctr": 0.0,
-    "posicao": 16.4,
+    "posicao": 15.6,
     "periodo": "ultimos 28 dias",
     "anterior": {
       "cliques": 0,
@@ -249,15 +249,27 @@
       "data": "2026-12-06",
       "cliques": 0,
       "impressoes": 17
+    },
+    {
+      "data": "2026-12-07",
+      "cliques": 0,
+      "impressoes": 25
     }
   ],
   "paginas": [
     {
       "page": "https://desentupebh.com.br/desentupidora-de-esgoto/",
       "cliques": 0,
-      "impressoes": 23,
+      "impressoes": 37,
       "ctr": 0,
       "posicao": 15.0
+    },
+    {
+      "page": "https://desentupebh.com.br/desentupidora-em-belo-horizonte/",
+      "cliques": 0,
+      "impressoes": 6,
+      "ctr": 0,
+      "posicao": 18.7
     },
     {
       "page": "https://desentupebh.com.br/limpa-fossa/",
@@ -265,17 +277,47 @@
       "impressoes": 4,
       "ctr": 0,
       "posicao": 24.2
+    },
+    {
+      "page": "https://desentupebh.com.br/fossa-ecologica-belo-horizonte/",
+      "cliques": 0,
+      "impressoes": 3,
+      "ctr": 0,
+      "posicao": 6
+    },
+    {
+      "page": "https://desentupebh.com.br/desentupidora-pampulha-bh/",
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "posicao": 4
+    },
+    {
+      "page": "https://desentupebh.com.br/tag/limpeza-de-fossa/",
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "posicao": 27
     }
   ],
   "palavras": [
     {
       "keyword": "desentupidora de esgoto",
       "url": "https://desentupebh.com.br/desentupidora-de-esgoto/",
-      "posicao": 13.9,
+      "posicao": 13.4,
       "cliques": 0,
-      "impressoes": 18,
+      "impressoes": 31,
       "ctr": 0,
       "volume": 22200
+    },
+    {
+      "keyword": "desentupidora",
+      "url": "https://desentupebh.com.br/desentupidora-em-belo-horizonte/",
+      "posicao": 8.5,
+      "cliques": 0,
+      "impressoes": 4,
+      "ctr": 0,
+      "volume": 90500
     },
     {
       "keyword": "desentupidora esgoto",
@@ -289,11 +331,38 @@
     {
       "keyword": "desentupimento de esgoto",
       "url": "https://desentupebh.com.br/desentupidora-de-esgoto/",
-      "posicao": 52,
+      "posicao": 49,
+      "cliques": 0,
+      "impressoes": 2,
+      "ctr": 0,
+      "volume": 22200
+    },
+    {
+      "keyword": "desentupidor",
+      "url": "https://desentupebh.com.br/desentupidora-em-belo-horizonte/",
+      "posicao": 13,
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": 22200
+      "volume": 90500
+    },
+    {
+      "keyword": "desentupidora bh",
+      "url": "https://desentupebh.com.br/desentupidora-em-belo-horizonte/",
+      "posicao": 65,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": 1000
+    },
+    {
+      "keyword": "desentupidora pampulha",
+      "url": "https://desentupebh.com.br/desentupidora-pampulha-bh/",
+      "posicao": 4,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": 210
     },
     {
       "keyword": "quanto custa limpar fossa",
@@ -371,67 +440,222 @@
   "oportunidades": [
     {
       "tipo": "quase_topo",
-      "keyword": "desentupidora de esgoto",
-      "url": "https://desentupebh.com.br/desentupidora-de-esgoto/",
-      "posicao": 13.9,
-      "impressoes": 18,
-      "volume": 22200,
-      "acao": "Esta em 14o. Melhorar o post com os termos e perguntas que os concorrentes do topo cobrem, resposta direta no inicio e FAQ. Subir para o top 3 pode multiplicar os cliques.",
+      "keyword": "desentupidora",
+      "url": "https://desentupebh.com.br/desentupidora-em-belo-horizonte/",
+      "posicao": 8.5,
+      "impressoes": 4,
+      "volume": 90500,
+      "acao": "Esta em 8o. Melhorar o post com os termos e perguntas que os concorrentes do topo cobrem, resposta direta no inicio e FAQ. Subir para o top 3 pode multiplicar os cliques.",
       "concorrentes": [
         {
           "posicao": 1,
-          "dominio": "shopee.com.br",
-          "titulo": "Shopee Brasil | Ofertas incríveis. Melhores preços do ...",
-          "url": "https://shopee.com.br",
+          "dominio": "desentop24h.com.br",
+          "titulo": "Desentupidora em Florianópolis — (48) 99652 -2222",
+          "url": "https://desentop24h.com.br",
           "meu": false
         },
         {
           "posicao": 2,
-          "dominio": "shopee.com.br",
-          "titulo": "Shopee Brasil | Ofertas incríveis. Melhores preços do ...",
-          "url": "https://shopee.com.br",
+          "dominio": "desentupidorasos.tech",
+          "titulo": "Vila Velha - SOS Desentupidora 24h",
+          "url": "https://desentupidorasos.tech",
           "meu": false
         },
         {
           "posicao": 3,
-          "dominio": "mercadolivre.com.br",
-          "titulo": "https://www.mercadolivre.com.br/desentupidor-ralo-...",
-          "url": "https://mercadolivre.com.br",
+          "dominio": "desentupidoranobairro.com",
+          "titulo": "Desentupidora Fortaleza",
+          "url": "https://desentupidoranobairro.com",
           "meu": false
         },
         {
           "posicao": 4,
-          "dominio": "desentupebh.com.br",
-          "titulo": "Desentupidora de esgoto: quanto custa, como funciona e ...",
-          "url": "https://desentupebh.com.br",
-          "meu": true
+          "dominio": "abertaagora.com.br",
+          "titulo": "Desentupidoras em Salvador — Aberta Agora",
+          "url": "https://abertaagora.com.br",
+          "meu": false
         },
         {
           "posicao": 5,
-          "dominio": "shopee.com.br",
-          "titulo": "Shopee Brasil | Ofertas incríveis. Melhores preços do ...",
-          "url": "https://shopee.com.br",
+          "dominio": "pedegas.com",
+          "titulo": "Desentupidora 24h em Belo Horizonte - Orçamento - PedeGás",
+          "url": "https://pedegas.com",
           "meu": false
         },
         {
           "posicao": 6,
-          "dominio": "shopee.com.br",
-          "titulo": "Shopee Brasil | Ofertas incríveis. Melhores preços do ...",
-          "url": "https://shopee.com.br",
+          "dominio": "cronoshare.com.br",
+          "titulo": "Desentupidoras em Recife | Resultados eficientes - Cronoshare",
+          "url": "https://cronoshare.com.br",
           "meu": false
         },
         {
           "posicao": 7,
-          "dominio": "shopee.com.br",
-          "titulo": "Shopee Brasil | Ofertas incríveis. Melhores preços do ...",
-          "url": "https://shopee.com.br",
+          "dominio": "socorrodesentupidor.com.br",
+          "titulo": "desentupimento em Salvador - Ligue 0800 333 3006",
+          "url": "https://socorrodesentupidor.com.br",
           "meu": false
         },
         {
           "posicao": 8,
-          "dominio": "solucoesindustriais.com.br",
-          "titulo": "Máquina Desentupidora",
-          "url": "https://solucoesindustriais.com.br",
+          "dominio": "guiafix.com.br",
+          "titulo": "Melhores Serviços de Desentupidora em Belo Horizonte, MG",
+          "url": "https://guiafix.com.br",
+          "meu": false
+        },
+        {
+          "posicao": 9,
+          "dominio": "ohub.com.br",
+          "titulo": "Desentupimento em Vila Velha - ES",
+          "url": "https://ohub.com.br",
+          "meu": false
+        },
+        {
+          "posicao": 10,
+          "dominio": "guiafix.com.br",
+          "titulo": "Melhores Serviços de Desentupidora em Criciúma, SC",
+          "url": "https://guiafix.com.br",
+          "meu": false
+        }
+      ]
+    },
+    {
+      "tipo": "quase_topo",
+      "keyword": "desentupidora de esgoto",
+      "url": "https://desentupebh.com.br/desentupidora-de-esgoto/",
+      "posicao": 13.4,
+      "impressoes": 31,
+      "volume": 22200,
+      "acao": "Esta em 13o. Melhorar o post com os termos e perguntas que os concorrentes do topo cobrem, resposta direta no inicio e FAQ. Subir para o top 3 pode multiplicar os cliques.",
+      "concorrentes": [
+        {
+          "posicao": 1,
+          "dominio": "youtube.com",
+          "titulo": "Como Desentupir Esgoto Corretamente Confira as Melhores ...",
+          "url": "https://youtube.com",
+          "meu": false
+        },
+        {
+          "posicao": 2,
+          "dominio": "youtube.com",
+          "titulo": "How to choose the right head for drain cleaning.",
+          "url": "https://youtube.com",
+          "meu": false
+        },
+        {
+          "posicao": 3,
+          "dominio": "socorrodesentupidora.com.br",
+          "titulo": "Desentupidor de Esgoto: Solução Rápida e Eficiente para você",
+          "url": "https://socorrodesentupidora.com.br",
+          "meu": false
+        },
+        {
+          "posicao": 4,
+          "dominio": "pinterest.com",
+          "titulo": "More to explore",
+          "url": "https://pinterest.com",
+          "meu": false
+        },
+        {
+          "posicao": 5,
+          "dominio": "casatacado.com.br",
+          "titulo": "https://casatacado.com.br/products/desentupidor-ar...",
+          "url": "https://casatacado.com.br",
+          "meu": false
+        },
+        {
+          "posicao": 6,
+          "dominio": "carmoambientes.com",
+          "titulo": "https://carmoambientes.com/products/desentupidor-p...",
+          "url": "https://carmoambientes.com",
+          "meu": false
+        },
+        {
+          "posicao": 7,
+          "dominio": "youtube.com",
+          "titulo": "esgoto #desentupidora #shorts",
+          "url": "https://youtube.com",
+          "meu": false
+        },
+        {
+          "posicao": 8,
+          "dominio": "mercadolivre.com.br",
+          "titulo": "https://www.mercadolivre.com.br/registration?confi...",
+          "url": "https://mercadolivre.com.br",
+          "meu": false
+        }
+      ]
+    },
+    {
+      "tipo": "quase_topo",
+      "keyword": "desentupidora pampulha",
+      "url": "https://desentupebh.com.br/desentupidora-pampulha-bh/",
+      "posicao": 4,
+      "impressoes": 1,
+      "volume": 210,
+      "acao": "Esta em 4o. Melhorar o post com os termos e perguntas que os concorrentes do topo cobrem, resposta direta no inicio e FAQ. Subir para o top 3 pode multiplicar os cliques.",
+      "concorrentes": [
+        {
+          "posicao": 1,
+          "dominio": "21978-br.all.biz",
+          "titulo": "Desentupidora Acqualimp, Ltda - ME in Belo Horizonte ...",
+          "url": "https://21978-br.all.biz",
+          "meu": false
+        },
+        {
+          "posicao": 2,
+          "dominio": "encontrabelohorizonte.com.br",
+          "titulo": "Desentupidoras na Cidade Belo Horizonte",
+          "url": "https://encontrabelohorizonte.com.br",
+          "meu": false
+        },
+        {
+          "posicao": 3,
+          "dominio": "cylex.com.br",
+          "titulo": "Desentupimento em Belo Horizonte, MG",
+          "url": "https://cylex.com.br",
+          "meu": false
+        },
+        {
+          "posicao": 4,
+          "dominio": "desentupidoraembh.app.br",
+          "titulo": "DMCA - Desentupidora BH",
+          "url": "https://desentupidoraembh.app.br",
+          "meu": false
+        },
+        {
+          "posicao": 5,
+          "dominio": "instagram.com",
+          "titulo": "(@desentupidora_rotomaster) • Instagram photos and videos",
+          "url": "https://instagram.com",
+          "meu": false
+        },
+        {
+          "posicao": 6,
+          "dominio": "aiyellow.com",
+          "titulo": "DESENTUPIDORA E DEDETIZADORA JARAGUÁ",
+          "url": "https://aiyellow.com",
+          "meu": false
+        },
+        {
+          "posicao": 7,
+          "dominio": "desentupimentosbh.com.br",
+          "titulo": "https://www.desentupimentosbh.com.br/",
+          "url": "https://desentupimentosbh.com.br",
+          "meu": false
+        },
+        {
+          "posicao": 8,
+          "dominio": "desentupidoraembh.app.br",
+          "titulo": "Quem Somos - Desentupidora BH",
+          "url": "https://desentupidoraembh.app.br",
+          "meu": false
+        },
+        {
+          "posicao": 9,
+          "dominio": "instagram.com",
+          "titulo": "Limpeza da caixa de gordura in São Luiz - Pampulha - MG",
+          "url": "https://instagram.com",
           "meu": false
         }
       ]
@@ -446,65 +670,65 @@
       "concorrentes": [
         {
           "posicao": 1,
-          "dominio": "desentupidoraabsoluta.com.br",
-          "titulo": "Valor para esgotar fossa – Desentupidora Curitiba",
-          "url": "https://desentupidoraabsoluta.com.br",
+          "dominio": "mail.desentupidoragiracano.com.br",
+          "titulo": "Serviço de limpa fossa: entenda como funciona e quando ...",
+          "url": "https://mail.desentupidoragiracano.com.br",
           "meu": false
         },
         {
           "posicao": 2,
-          "dominio": "atlasdesentupidora.com.br",
-          "titulo": "Limpeza e esgotamento de fossa em São Paulo 24h | Atlas",
-          "url": "https://atlasdesentupidora.com.br",
+          "dominio": "santaisabeldesentupidora.24horas.app.br",
+          "titulo": "ORÇAMENTO - Ligue: (11) 5166-0127 ☎️ - Melhor Preço",
+          "url": "https://santaisabeldesentupidora.24horas.app.br",
           "meu": false
         },
         {
           "posicao": 3,
-          "dominio": "pedegas.com",
-          "titulo": "Quanto custa limpa fossa em Brasília (Distrito Federal)",
-          "url": "https://pedegas.com",
+          "dominio": "ernesto.me",
+          "titulo": "Encontre Profissionais Online e Peça Orçamentos Grátis",
+          "url": "https://ernesto.me",
           "meu": false
         },
         {
           "posicao": 4,
           "dominio": "pedegas.com",
-          "titulo": "Quanto custa limpa fossa em Maringá (Paraná) - PedeGás",
+          "titulo": "Como escolher limpa fossa em São Paulo (São ... - PedeGás",
           "url": "https://pedegas.com",
           "meu": false
         },
         {
           "posicao": 5,
-          "dominio": "pedegas.com",
-          "titulo": "Quanto custa limpa fossa em Belém (Pará) - PedeGás",
-          "url": "https://pedegas.com",
+          "dominio": "limpafossaguaiba.24horas.app.br",
+          "titulo": "ORÇAMENTO - Melhor Preço (51) 2181-0281",
+          "url": "https://limpafossaguaiba.24horas.app.br",
           "meu": false
         },
         {
           "posicao": 6,
-          "dominio": "pedegas.com",
-          "titulo": "Melhor preço de limpa fossa em Florianópolis (SC) - PedeGás",
-          "url": "https://pedegas.com",
+          "dominio": "instagram.com",
+          "titulo": "Não sabe quanto vai pagar na limpeza de fossa? Isso ...",
+          "url": "https://instagram.com",
           "meu": false
         },
         {
           "posicao": 7,
           "dominio": "pedegas.com",
-          "titulo": "Quanto custa limpa fossa em São Vicente (São Paulo)",
+          "titulo": "Quanto custa limpa fossa em Porto Alegre (Rio Grande do Sul)",
           "url": "https://pedegas.com",
           "meu": false
         },
         {
           "posicao": 8,
           "dominio": "pedegas.com",
-          "titulo": "Quanto custa limpa fossa em Jundiaí (São Paulo) - PedeGás",
+          "titulo": "Quanto custa limpa fossa em Carapicuíba (São Paulo)",
           "url": "https://pedegas.com",
           "meu": false
         },
         {
           "posicao": 9,
-          "dominio": "limpafossaedesentupidora.com.br",
-          "titulo": "Preço de limpa fossa: Entenda os fatores que influenciam o ...",
-          "url": "https://limpafossaedesentupidora.com.br",
+          "dominio": "desentupidoraemportoalegre.net",
+          "titulo": "Serviço Limpa Fossa: o que é e qual o preço? - Hidroclean",
+          "url": "https://desentupidoraemportoalegre.net",
           "meu": false
         }
       ]
@@ -519,13 +743,6 @@
     {
       "tipo": "sem_trafego",
       "keyword": null,
-      "url": "https://desentupebh.com.br/fossa-ecologica-belo-horizonte/",
-      "posicao": null,
-      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
-    },
-    {
-      "tipo": "sem_trafego",
-      "keyword": null,
       "url": "https://desentupebh.com.br/fossa-para-esgoto/",
       "posicao": null,
       "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
@@ -533,21 +750,7 @@
     {
       "tipo": "sem_trafego",
       "keyword": null,
-      "url": "https://desentupebh.com.br/desentupidora-em-belo-horizonte/",
-      "posicao": null,
-      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
-    },
-    {
-      "tipo": "sem_trafego",
-      "keyword": null,
       "url": "https://desentupebh.com.br/desentupidora-barreiro-bh/",
-      "posicao": null,
-      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
-    },
-    {
-      "tipo": "sem_trafego",
-      "keyword": null,
-      "url": "https://desentupebh.com.br/desentupidora-pampulha-bh/",
       "posicao": null,
       "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
     },

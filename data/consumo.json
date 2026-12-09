@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-09T15:23:44-03:00",
+  "atualizado": "2026-12-09T17:28:27-03:00",
   "claude": {
     "mes": 22.317,
     "hoje": 0,
@@ -44,10 +44,10 @@
   },
   "dataforseo": {
     "conectado": true,
-    "saldo": 4.82,
+    "saldo": 4.62,
     "depositado_total": 66.0,
-    "gasto_hoje": 0.09,
-    "gasto_mes": 54.886,
+    "gasto_hoje": 0.29,
+    "gasto_mes": 55.086,
     "controle": {
       "limites": {
         "diario": 3.0,
@@ -55,25 +55,31 @@
       },
       "hoje": {
         "dia": "2026-12-09",
-        "total": 0.09,
+        "total": 0.29,
         "pesquisa": 0.0,
-        "chamadas": 1,
+        "chamadas": 8,
         "por_origem": {
-          "stats": 0.09
+          "stats": 0.09,
+          "seo": 0.2
         },
         "por_endpoint": {
-          "keywords_data/google_ads/search_volume": 0.09
+          "keywords_data/google_ads/search_volume": 0.27,
+          "dataforseo_labs/google/ranked_keywords": 0.012,
+          "serp/google/organic": 0.008
         }
       },
       "dias": {
         "2026-12-09": {
-          "total": 0.09,
-          "chamadas": 1,
+          "total": 0.29,
+          "chamadas": 8,
           "por_origem": {
-            "stats": 0.09
+            "stats": 0.09,
+            "seo": 0.2
           },
           "por_endpoint": {
-            "keywords_data/google_ads/search_volume": 0.09
+            "keywords_data/google_ads/search_volume": 0.27,
+            "dataforseo_labs/google/ranked_keywords": 0.012,
+            "serp/google/organic": 0.008
           }
         },
         "2026-12-08": {
@@ -117,11 +123,11 @@
     "limite": 75
   },
   "github": {
-    "usados": 4527,
+    "usados": 4530,
     "limite_sistema": 5000,
     "incluidos": 3000,
-    "excedente_min": 1527,
-    "excedente_usd": 9.16,
+    "excedente_min": 1530,
+    "excedente_usd": 9.18,
     "por_acao": {
       "antes do controle": 2750,
       "status": 25,
@@ -148,7 +154,7 @@
       "refazer-layout": 89,
       "rascunhos": 10,
       "remover-trechos": 7,
-      "plugin": 99,
+      "plugin": 102,
       "ga4": 12,
       "capas": 2,
       "conteudo-auto": 4,
