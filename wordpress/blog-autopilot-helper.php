@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Blog Autopilot Helper
  * Description: Blog Autopilot: campos SEO (Rank Math/Yoast/All in One SEO) pela API, barra de CTA no celular, robots.txt liberado para IAs, /llms.txt e aviso IndexNow (Bing/ChatGPT) ao publicar.
- * Version: 1.42
+ * Version: 1.43
  *
  * Instalacao: envie este arquivo para wp-content/mu-plugins/ (crie a pasta se nao existir).
  * Ou compacte em .zip e instale em Plugins > Adicionar novo > Enviar plugin.
@@ -19,7 +19,7 @@ if (defined('BAP_CARREGADO') || function_exists('bap_indexnow_key')) {
     return;
 }
 define('BAP_CARREGADO', __FILE__);
-defined('BAP_VERSION') || define('BAP_VERSION', '1.42');
+defined('BAP_VERSION') || define('BAP_VERSION', '1.43');
 // Seguranca: se este arquivo causar um erro fatal, volta sozinho para a copia anterior (.bak) no proximo acesso
 register_shutdown_function(function () {
     $e = error_get_last();
@@ -1400,7 +1400,7 @@ add_action('rest_api_init', function () {
         $u = sanitize_text_field((string) $r->get_param('usuario')); $pw = (string) $r->get_param('senha');
         if ($u && $pw) update_option('bap_crm_auth', array('u' => $u, 'h' => wp_hash_password($pw)), false);
         $c = get_option('bap_stats_cfg', array()); if (!is_array($c)) $c = array();
-        foreach (array('mensalidade', 'ticket') as $k) if ($r->get_param($k) !== null) $c[$k] = (float) $r->get_param($k);
+        foreach (array('mensalidade', 'ticket', 'cpc') as $k) if ($r->get_param($k) !== null) $c[$k] = (float) $r->get_param($k);
         update_option('bap_stats_cfg', $c, false);
         return array('ok' => true, 'usuario' => $u ?: (bap_crm_auth()['u'] ?? ''), 'cfg' => $c);
     }));
@@ -1480,7 +1480,9 @@ main{max-width:1200px;margin:0 auto;padding:16px}.kp{display:grid;grid-template-
 .card h2{margin:0 0 4px;font-size:16px}.card p.s{margin:0 0 10px;color:#5b6b78;font-size:13px}table{width:100%;border-collapse:collapse;font-size:13.5px}td,th{padding:7px 6px;border-bottom:1px solid #eef2f5;text-align:left}th{color:#5b6b78;font-weight:600;font-size:12px}td.n,th.n{text-align:right}
 .bar{height:9px;border-radius:5px;background:#e3edf3;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#0f5e8c,#25d366)}.fn{display:flex;align-items:center;gap:10px;margin:8px 0;font-size:14px}.fn .l{width:130px;flex:none}.fn .bar{flex:1;height:22px;border-radius:7px}.fn .v{width:60px;text-align:right;font-weight:700}
 .sim label{display:block;margin:10px 0 2px;font-size:13px;color:#41525f}.sim input[type=range]{width:100%}.sim .out{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px}.sim .out div{background:#f1f7fb;border-radius:10px;padding:10px}.sim .out b{display:block;font-size:20px;color:#0b3b5c}
-svg text{font:11px system-ui;fill:#5b6b78}.foot{text-align:center;color:#7b8b98;font-size:12.5px;margin:22px 0}.pill{display:inline-block;background:#e3f8e9;color:#146c34;border-radius:6px;padding:1px 7px;font-size:12px}
+svg text{font:11px system-ui;fill:#5b6b78}.roi h2{font-size:18px}.roi .rg{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:10px}.roi .bx{border-radius:12px;padding:14px;background:#f1f7fb}.roi .bx.v{background:#e8f8ee}.roi .bx.p{background:#fff4e5}
+.roi .bx h3{margin:0 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:#41525f}.roi .bx b{display:block;font-size:26px;color:#0b3b5c}.roi .bx.v b{color:#128c4a}.roi .bx.p b{color:#b45309}.roi .bx small{display:block;color:#5b6b78;margin-top:4px}
+.roi .eco{margin-top:12px;padding:12px 14px;border-radius:12px;background:#0b3b5c;color:#fff;font-size:15px}.roi .eco b{color:#7dffb0}.roi label{font-size:13px;color:#41525f}.roi input[type=range]{width:100%}.foot{text-align:center;color:#7b8b98;font-size:12.5px;margin:22px 0}.pill{display:inline-block;background:#e3f8e9;color:#146c34;border-radius:6px;padding:1px 7px;font-size:12px}
 @media print{.ctl{display:none}body{background:#fff}.card,.k{box-shadow:none;border:1px solid #e3e8ec}}
 CSS;
     $js = <<<'JS'
@@ -1522,7 +1524,20 @@ function desenhar(){var n=+$("per").value,dias=ds(n),lim=dias[0],V=(D.visitas&&D
  $("vd").innerHTML=tab(["Origem das vendas","Vendas","Receita"],po.map(function(x){return[esc(x[0]),x[1],R(vo[x[0]])]}));
  var tk=fe.length?rec/fe.length:(+D.cfg.ticket||250),tc=cont.length&&vis?cont.length/vis:0.03,tf=cto.length?fe.length/Math.max(cto.length,1):0.3;
  $("sv").value=Math.round(n===30?vis:vis/n*30)||300;$("sc").value=(tc*100).toFixed(1);$("sf").value=Math.round(tf*100)||30;$("st").value=Math.round(tk);sim();
+roi(n,lim,vis,cont.length,fe.length,rec);
  $("fim").textContent="Atualizado em "+D.agora.replace(" "," às ")+" · dados do próprio site, Google Analytics e Google Search Console";}
+function roi(n,lim,vis,nc,nv,rec){var S=D.snap||{},g=(S.gsc&&S.gsc.dia)||[],mens=+(D.cfg.mensalidade||0);if(!mens){$("roi").style.display="none";return}
+ var cm=g.filter(function(x){return String(x.date)>=lim}).reduce(function(a,x){return a+x.cliques},0),cl=cm||vis,cp=window._cpc||+(D.cfg.cpc||S.cpc||5),m=mens*n/30,pago=cl*cp,ganho=rec-m,roiP=m?ganho/m*100:0,eco=pago-m;
+ $("roi").innerHTML='<h2>Seu investimento e o retorno</h2><p class="s">Quanto você paga pelo site, o que ele trouxe e quanto custaria conseguir o mesmo com anúncios.</p><div class="rg">'
+ +'<div class="bx"><h3>Você investiu</h3><b>'+R(m)+'</b><small>aluguel do site ('+R(mens)+' por mês)</small></div>'
+ +'<div class="bx v"><h3>Vendas registradas</h3><b>'+R(rec)+'</b><small>'+nv+' venda'+(nv===1?"":"s")+' · '+nc+' contato'+(nc===1?"":"s")+' recebido'+(nc===1?"":"s")+'</small></div>'
+ +'<div class="bx v"><h3>Resultado após o aluguel</h3><b>'+(ganho>=0?"+":"")+R(ganho)+'</b><small>'+(nv?"Cada R$ 1 investido trouxe R$ "+(rec/m).toFixed(2).replace(".",","):"Ainda sem vendas registradas neste período")+'</small></div>'
+ +'<div class="bx"><h3>Custo por contato</h3><b>'+(nc?R(m/nc):"—")+'</b><small>'+(nv?"Custo por venda: "+R(m/nv):"")+'</small></div></div>'
+ +'<div class="rg"><div class="bx p"><h3>Para ter as mesmas visitas com anúncios</h3><b>'+R(pago)+'</b><small>'+N(cl)+' visitas vindas do Google × R$ '+cp.toFixed(2).replace(".",",")+' por clique (estimativa)</small></div>'
+ +'<div class="bx p"><h3>Custo por contato / venda em anúncios</h3><b>'+(nc?R(pago/nc):"—")+'</b><small>'+(nv?"Por venda: "+R(pago/nv):"")+'</small></div>'
+ +'<div class="bx"><label>Custo por clique no Google Ads (R$): <b style="display:inline;font-size:15px" id="cpv">'+cp.toFixed(2).replace(".",",")+'</b></label><input id="cps" type="range" min="1" max="20" step="0.5" value="'+cp+'"><small>Ajuste para o valor que você paga ou pagaria.</small></div></div>'
+ +(eco>0?'<div class="eco">Com o aluguel você <b>economizou cerca de '+R(eco)+'</b> neste período em comparação com anúncios, e as visitas continuam chegando sem pagar por clique.</div>':'<div class="eco">Os anúncios para o mesmo volume de visitas custariam cerca de '+R(pago)+', e o site continua trazendo visitas sem pagar por clique.</div>');
+ $("cps").oninput=function(){window._cpc=+this.value;roi(n,lim,vis,nc,nv,rec)}}
 function sim(){var v=+$("sv").value,c=+$("sc").value/100,f=+$("sf").value/100,t=+$("st").value,ct=v*c,vd=ct*f,rc=vd*t,m=+(D.cfg.mensalidade||0);
  $("lv").textContent=N(v);$("lc").textContent=$("sc").value.replace(".",",")+"%";$("lf").textContent=$("sf").value+"%";$("lt").textContent=R(t);
  $("so").innerHTML='<div><b>'+N(Math.round(ct))+'</b>contatos por mês</div><div><b>'+(Math.round(vd*10)/10).toString().replace(".",",")+'</b>vendas por mês</div><div><b>'+R(rc)+'</b>receita por mês</div><div><b>'+(m?(rc/m).toFixed(1).replace(".",",")+"x":R(rc*12))+'</b>'+(m?"retorno sobre o investimento":"receita em 12 meses")+'</div>'}
@@ -1531,7 +1546,7 @@ JS;
     $html = '<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Resultados</title><style>' . $css . '</style></head><body>'
       . '<div class="top"><div class="in"><div><h1 id="emp">Resultados</h1><p id="sub"></p></div><div class="ctl"><select id="per"><option value="7">7 dias</option><option value="30" selected>30 dias</option><option value="90">90 dias</option></select><button id="pr">Imprimir / PDF</button>'
       . (!empty($cfg['sair']) ? ' <a href="?sair=1" style="color:#cfe8fb;margin-left:10px;font-size:13px">sair</a>' : '') . '</div></div></div><main>'
-      . '<div class="kp" id="kp"></div><div class="g2"><div class="card"><h2>Visitas por dia</h2><p class="s">Pessoas que chegaram ao seu site.</p><div id="g1"></div></div><div class="card"><h2>Contatos por dia</h2><p class="s">Cliques no WhatsApp, no telefone e pedidos de orçamento.</p><div id="g2"></div></div></div>'
+      . '<div class="kp" id="kp"></div><div class="card roi" id="roi" style="margin-top:14px"></div><div class="g2"><div class="card"><h2>Visitas por dia</h2><p class="s">Pessoas que chegaram ao seu site.</p><div id="g1"></div></div><div class="card"><h2>Contatos por dia</h2><p class="s">Cliques no WhatsApp, no telefone e pedidos de orçamento.</p><div id="g2"></div></div></div>'
       . '<div class="g2"><div class="card"><h2>Do clique à venda</h2><p class="s">O caminho de quem visitou o site.</p><div id="fn"></div></div><div class="card"><h2>De onde vêm as visitas</h2><p class="s">Canais que trazem clientes.</p><div id="or"></div></div></div>'
       . '<div class="g2"><div class="card"><h2>Palavras que trazem clientes</h2><p class="s">O que as pessoas digitam no Google e encontram o seu site.</p><div id="kw"></div></div><div class="card"><h2>Páginas que geram contato</h2><p class="s">E as palavras que levam a cada uma.</p><div id="cl"></div></div></div>'
       . '<div class="g2"><div class="card"><h2>Vendas fechadas</h2><p class="s">Vendas registradas que vieram do site, por origem.</p><div id="vd"></div></div>'

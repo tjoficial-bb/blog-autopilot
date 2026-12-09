@@ -36,6 +36,15 @@ def sincronizar(blog: Blog) -> list[str]:
             msgs.append(g["erro"][:150])
     except Exception as e:  # noqa: BLE001
         msgs.append(f"Analytics sem dados: {str(e)[:150]}")
+    try:  # CPC real do Google Ads (DataForSEO), em reais; sem ele o painel usa a estimativa do site
+        from .relatorio_aluguel import _cpcs
+        top = [x["query"] for x in (snap["gsc"].get("queries") or [])[:15]]
+        cp = {k: v for k, v in _cpcs(blog, top).items() if v > 0}
+        if cp:
+            snap["cpc"] = round(sum(cp.values()) / len(cp) * 5.5, 2)  # DataForSEO devolve dolar
+            msgs.append(f"CPC medio estimado: R$ {snap['cpc']}")
+    except Exception:  # noqa: BLE001
+        pass
     r = WordPress(blog).session.post(f"{blog.url}/wp-json/autopilot/v1/stats-dados", json=snap, timeout=90)
     msgs.append("dados enviados para /stats" if r.ok else f"falha ao enviar ({r.status_code}): atualize o plugin")
     return msgs
