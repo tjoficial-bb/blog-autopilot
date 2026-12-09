@@ -87,6 +87,13 @@ def sincronizar(blog: Blog) -> list[str]:
             msgs.append(f"CPC por palavra: {sum(1 for v in cp.values() if v['fonte'] == 'google_ads')} do Google Ads, {sum(1 for v in cp.values() if v['fonte'] != 'google_ads')} estimados")
     r = WordPress(blog).session.post(f"{blog.url}/wp-json/autopilot/v1/stats-dados", json=snap, timeout=90)
     msgs.append("dados enviados para /stats" if r.ok else f"falha ao enviar ({r.status_code}): atualize o plugin")
+    try:  # confere o que o site guardou
+        g = WordPress(blog).session.get(f"{blog.url}/wp-json/autopilot/v1/stats-dados", timeout=60).json()
+        sn = g.get("snap") or {}
+        ck = sn.get("cpc_kw")
+        msgs.append(f"conferencia: cpc_kw guardado = {type(ck).__name__} com {len(ck) if ck else 0} itens; cpc medio {sn.get('cpc')}; 1a palavra do GSC: {((sn.get('gsc') or {}).get('queries') or [{}])[0].get('query')!r}")
+    except Exception as e:  # noqa: BLE001
+        msgs.append(f"conferencia falhou: {str(e)[:100]}")
     return msgs
 
 
