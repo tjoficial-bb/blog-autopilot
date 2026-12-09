@@ -272,6 +272,12 @@ def rodar_agenda(blog: Blog, hoje: int) -> list[str]:
     out = []
     if hoje_e_dia(p, "indexar", hoje):
         out += ["indexação: " + m for m in indexar_pendentes(blog)]
+    if (p.get("lead") or {}).get("ativo"):  # site de aluguel: atualiza todo dia os dados do Google para a pagina /stats do cliente
+        try:
+            from . import stats_sync
+            out += ["stats: " + m for m in stats_sync.sincronizar(blog)]
+        except Exception as e:  # noqa: BLE001
+            out.append(f"stats: {str(e)[:100]}")
     if hoje_e_dia(p, "palavras", hoje) or hoje_e_dia(p, "produtos", hoje):
         out += ["fila: " + m for m in encher_fila(blog, palavras=hoje_e_dia(p, "palavras", hoje), produtos=hoje_e_dia(p, "produtos", hoje))]
     else:  # mantem a lista do painel em dia

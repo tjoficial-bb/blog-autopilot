@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Blog Autopilot Helper
  * Description: Blog Autopilot: campos SEO (Rank Math/Yoast/All in One SEO) pela API, barra de CTA no celular, robots.txt liberado para IAs, /llms.txt e aviso IndexNow (Bing/ChatGPT) ao publicar.
- * Version: 1.41
+ * Version: 1.42
  *
  * Instalacao: envie este arquivo para wp-content/mu-plugins/ (crie a pasta se nao existir).
  * Ou compacte em .zip e instale em Plugins > Adicionar novo > Enviar plugin.
@@ -19,7 +19,7 @@ if (defined('BAP_CARREGADO') || function_exists('bap_indexnow_key')) {
     return;
 }
 define('BAP_CARREGADO', __FILE__);
-defined('BAP_VERSION') || define('BAP_VERSION', '1.41');
+defined('BAP_VERSION') || define('BAP_VERSION', '1.42');
 // Seguranca: se este arquivo causar um erro fatal, volta sozinho para a copia anterior (.bak) no proximo acesso
 register_shutdown_function(function () {
     $e = error_get_last();
@@ -1267,7 +1267,8 @@ add_action('init', function () {
     }
     add_rewrite_tag('%bap_crm%', '([^&]+)');
     add_rewrite_rule('^crm/?$', 'index.php?bap_crm=1', 'top');
-    if (get_option('bap_crm_rw') !== '1') { flush_rewrite_rules(false); update_option('bap_crm_rw', '1', false); }
+    add_rewrite_rule('^stats/?$', 'index.php?bap_crm=stats', 'top');
+    if (get_option('bap_crm_rw') !== '2') { flush_rewrite_rules(false); update_option('bap_crm_rw', '2', false); }
 });
 function bap_ga4_venda($row) {
     $mid = (string) get_option('bap_ga4', ''); $sec = (string) get_option('bap_ga4_secret', '');
@@ -1312,7 +1313,7 @@ function bap_crm_clique_reg($r) {
 // cada clique em WhatsApp/telefone vira um registro "clique" (1 por visitante a cada 30 min); o formulario vira lead identificado
 add_action('rest_api_init', function () {
     register_rest_route('autopilot/v1', '/crm-clique', array('methods' => 'POST', 'permission_callback' => '__return_true', 'callback' => function ($r) { bap_crm_clique_reg($r); return array('ok' => true); }));
-    $adm = function () { return current_user_can('manage_options'); };
+    $adm = function () { return bap_crm_autorizado(); };
     register_rest_route('autopilot/v1', '/crm', array('methods' => 'GET', 'permission_callback' => $adm, 'callback' => function () {
         global $wpdb; $t = bap_crm_tabela();
         return array('leads' => $wpdb->get_results("SELECT * FROM $t ORDER BY id DESC LIMIT 1500", ARRAY_A), 'agora' => current_time('mysql'));
@@ -1348,14 +1349,71 @@ add_action('rest_api_init', function () {
 add_action('bap_lead_recebido', function ($d) { bap_crm_novo(array('nome' => $d['nome'] ?? '', 'telefone' => $d['telefone'] ?? '', 'canal' => 'formulario', 'etapa' => 'novo',
     'pagina' => $d['pagina'] ?? '', 'origem' => $d['origem'] ?? array(), 'notas' => $d['mensagem'] ?? '', 'cid' => $d['cid'] ?? '')); });
 add_filter('query_vars', function ($v) { $v[] = 'bap_crm'; return $v; });
+function bap_crm_auth() { $a = get_option('bap_crm_auth'); return is_array($a) && !empty($a['u']) && !empty($a['h']) ? $a : null; }
+function bap_crm_token($a, $exp) { return hash_hmac('sha256', $a['u'] . '|' . $exp . '|' . substr($a['h'], -16), wp_salt('auth')); }
+function bap_crm_cookie_ok() {
+    $a = bap_crm_auth(); if (!$a || empty($_COOKIE['bap_crm_s'])) return false;
+    $p = explode('|', (string) $_COOKIE['bap_crm_s']);
+    if (count($p) !== 3 || (int) $p[1] < time() || !hash_equals($a['u'], $p[0])) return false;
+    return hash_equals(bap_crm_token($a, (int) $p[1]), $p[2]);
+}
+function bap_crm_autorizado() { return current_user_can('manage_options') || bap_crm_cookie_ok(); }
+function bap_crm_login_html($erro = '') {
+    $l = bap_lead_cfg(); $nome = esc_html((string) ($l['empresa'] ?? get_bloginfo('name')));
+    return '<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Acesso</title>'
+    . '<style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#0b3b5c,#0f5e8c);font:16px system-ui,sans-serif}form{background:#fff;border-radius:16px;padding:26px;width:100%;max-width:340px;box-shadow:0 20px 50px rgba(0,0,0,.3)}'
+    . 'h1{margin:0 0 4px;font-size:20px;color:#0b3b5c}p{margin:0 0 16px;color:#5b6b78;font-size:14px}input{width:100%;box-sizing:border-box;padding:12px;margin:5px 0;border:1px solid #cdd8df;border-radius:10px;font:inherit}button{width:100%;padding:13px;margin-top:8px;border:0;border-radius:10px;background:#25d366;color:#fff;font:800 16px system-ui;cursor:pointer}.e{color:#c0392b;font-size:14px;margin:6px 0}</style></head><body>'
+    . '<form method="post"><h1>' . $nome . '</h1><p>Entre para ver os resultados.</p>' . ($erro ? '<div class="e">' . esc_html($erro) . '</div>' : '')
+    . '<input name="bap_u" placeholder="Usuário" autocomplete="username" autofocus><input name="bap_p" type="password" placeholder="Senha" autocomplete="current-password"><button>Entrar</button></form></body></html>';
+}
 add_action('template_redirect', function () {
-    if (!get_query_var('bap_crm')) return;
-    if (!is_user_logged_in() || !current_user_can('manage_options')) { wp_safe_redirect(wp_login_url(home_url('/crm/'))); exit; }
-    nocache_headers(); header('X-Robots-Tag: noindex, nofollow');
+    $q = get_query_var('bap_crm');
+    if (!$q) return;
+    if (!defined('DONOTCACHEPAGE')) define('DONOTCACHEPAGE', true);
+    nocache_headers(); header('X-Robots-Tag: noindex, nofollow'); header('X-LiteSpeed-Cache-Control: no-cache');
+    $a = bap_crm_auth();
+    if (isset($_GET['sair'])) { setcookie('bap_crm_s', '', array('expires' => time() - 3600, 'path' => '/')); wp_safe_redirect(home_url('/' . ($q === 'stats' ? 'stats' : 'crm') . '/')); exit; }
+    if ($a && isset($_POST['bap_u'])) {
+        $ip = bap_crm_ip(); $k = 'bap_crm_f_' . $ip; $n = (int) get_transient($k);
+        if ($n >= 6) { status_header(429); echo bap_crm_login_html('Muitas tentativas. Aguarde 15 minutos.'); exit; }
+        if (hash_equals($a['u'], sanitize_text_field(wp_unslash($_POST['bap_u']))) && wp_check_password((string) wp_unslash($_POST['bap_p'] ?? ''), $a['h'])) {
+            $exp = time() + 30 * DAY_IN_SECONDS;
+            setcookie('bap_crm_s', $a['u'] . '|' . $exp . '|' . bap_crm_token($a, $exp), array('expires' => $exp, 'path' => '/', 'secure' => is_ssl(), 'httponly' => true, 'samesite' => 'Strict'));
+            delete_transient($k); wp_safe_redirect(home_url('/' . ($q === 'stats' ? 'stats' : 'crm') . '/')); exit;
+        }
+        set_transient($k, $n + 1, 900);
+        echo bap_crm_login_html('Usuário ou senha incorretos.'); exit;
+    }
+    if (!bap_crm_autorizado()) {
+        if ($a) { echo bap_crm_login_html(); exit; }
+        wp_safe_redirect(wp_login_url(home_url('/' . ($q === 'stats' ? 'stats' : 'crm') . '/'))); exit;
+    }
     $ga = (string) get_option('bap_ga4', ''); $l = bap_lead_cfg();
-    $cfg = array('api' => esc_url_raw(rest_url('autopilot/v1/crm')), 'del' => esc_url_raw(rest_url('autopilot/v1/crm-apagar')), 'nonce' => wp_create_nonce('wp_rest'),
-                 'site' => (string) ($l['empresa'] ?? get_bloginfo('name')), 'ga' => preg_match('/^G-[A-Z0-9]{4,16}$/', $ga) ? $ga : '', 'mp' => (bool) get_option('bap_ga4_secret', ''), 'wa' => preg_replace('/\D+/', '', (string) ($l['whatsapp'] ?? '')));
-    echo bap_crm_pagina($cfg); exit;
+    $cfg = array('api' => esc_url_raw(rest_url('autopilot/v1/crm')), 'del' => esc_url_raw(rest_url('autopilot/v1/crm-apagar')), 'dados' => esc_url_raw(rest_url('autopilot/v1/stats-dados')), 'nonce' => wp_create_nonce('wp_rest'),
+                 'site' => (string) ($l['empresa'] ?? get_bloginfo('name')), 'ga' => preg_match('/^G-[A-Z0-9]{4,16}$/', $ga) ? $ga : '', 'mp' => (bool) get_option('bap_ga4_secret', ''),
+                 'wa' => preg_replace('/\D+/', '', (string) ($l['whatsapp'] ?? '')), 'sair' => (bool) $a);
+    echo $q === 'stats' ? bap_stats_pagina($cfg) : bap_crm_pagina($cfg); exit;
+});
+add_action('rest_api_init', function () {
+    $adm = function () { return current_user_can('manage_options'); };
+    register_rest_route('autopilot/v1', '/crm-acesso', array('methods' => 'POST', 'permission_callback' => $adm, 'callback' => function ($r) {
+        $u = sanitize_text_field((string) $r->get_param('usuario')); $pw = (string) $r->get_param('senha');
+        if ($u && $pw) update_option('bap_crm_auth', array('u' => $u, 'h' => wp_hash_password($pw)), false);
+        $c = get_option('bap_stats_cfg', array()); if (!is_array($c)) $c = array();
+        foreach (array('mensalidade', 'ticket') as $k) if ($r->get_param($k) !== null) $c[$k] = (float) $r->get_param($k);
+        update_option('bap_stats_cfg', $c, false);
+        return array('ok' => true, 'usuario' => $u ?: (bap_crm_auth()['u'] ?? ''), 'cfg' => $c);
+    }));
+    register_rest_route('autopilot/v1', '/stats-dados', array('methods' => 'POST', 'permission_callback' => $adm, 'callback' => function ($r) {
+        $d = $r->get_json_params(); if (is_array($d)) update_option('bap_stats_snap', $d, false); return array('ok' => true);
+    }));
+    register_rest_route('autopilot/v1', '/stats-dados', array('methods' => 'GET', 'permission_callback' => function () { return bap_crm_autorizado(); }, 'callback' => function () {
+        global $wpdb; $t = bap_crm_tabela(); $l = bap_lead_cfg(); $v = get_option('bap_visitas', array());
+        return array('cfg' => array_merge(array('empresa' => (string) ($l['empresa'] ?? get_bloginfo('name')), 'servico' => (string) ($l['servico'] ?? ''), 'cidade' => (string) ($l['cidade'] ?? ''),
+                       'url' => home_url('/')), (array) get_option('bap_stats_cfg', array())),
+                     'visitas' => $v, 'snap' => get_option('bap_stats_snap', array()), 'agora' => current_time('mysql'),
+                     'leads' => $wpdb->get_results("SELECT id,criado,canal,etapa,origem,meio,pagina,pagina_entrada,local,valor,fechado_em FROM $t ORDER BY id DESC LIMIT 4000", ARRAY_A));
+    }));
 });
 function bap_crm_pagina($cfg) {
     $j = wp_json_encode($cfg);
@@ -1368,7 +1426,7 @@ function bap_crm_pagina($cfg) {
     . '.c select,.c input,.c textarea{width:100%;margin-top:6px;font:inherit;padding:6px;border:1px solid #cdd8df;border-radius:6px}.row{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.row a,.row button{font:600 12.5px system-ui;border:0;border-radius:6px;padding:6px 9px;text-decoration:none;cursor:pointer;background:#eef2f5;color:#14212b}.row .wa{background:#25d366;color:#fff}'
     . 'h2{font-size:16px;margin:20px 0 8px}table{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden}td,th{padding:8px 10px;border-bottom:1px solid #edf1f4;text-align:left;font-size:13.5px}th{background:#f7f9fa}'
     . '#m{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;padding:14px;z-index:9}#m div{background:#fff;border-radius:14px;padding:16px;width:100%;max-width:420px}#m input,#m select,#m textarea{width:100%;margin:5px 0;font:inherit;padding:9px;border:1px solid #cdd8df;border-radius:8px}</style></head><body>'
-    . '<header><h1>CRM · <span id="s"></span></h1><div><select id="per"><option value="7">7 dias</option><option value="30" selected>30 dias</option><option value="90">90 dias</option><option value="0">Tudo</option></select> <button class="btn" id="add">+ Novo contato</button></div></header>'
+    . '<header><h1>CRM · <span id="s"></span></h1><div><a href="/stats/" style="color:#cfe8fb;margin-right:10px">Resultados</a><select id="per"><option value="7">7 dias</option><option value="30" selected>30 dias</option><option value="90">90 dias</option><option value="0">Tudo</option></select> <button class="btn" id="add">+ Novo contato</button></div></header>'
     . '<main><div class="kp" id="kp"></div><div class="pipe" id="pipe"></div><h2>Cliques ainda sem identificação</h2><div id="cl"></div><h2>Vendas por origem</h2><div id="po"></div><h2>Vendas por página de entrada</h2><div id="pp"></div></main>'
     . '<div id="m"><div><b>Novo contato</b><input id="n" placeholder="Nome"><input id="t" placeholder="Telefone / WhatsApp" inputmode="tel"><select id="o"><option value="google">Google (busca orgânica)</option><option value="google_ads">Google Ads</option><option value="outras_buscas">Bing / outras buscas</option><option value="indicacao">Indicação</option><option value="outro">Outro</option></select>'
     . '<input id="v" placeholder="Valor (R$)" inputmode="decimal"><textarea id="x" placeholder="Observações" rows="2"></textarea><div class="row"><button class="btn" id="sv">Salvar</button><button id="cn">Cancelar</button></div></div></div>'
@@ -1406,4 +1464,80 @@ $("s").textContent=C.site;$("per").onchange=desenhar;$("add").onclick=function()
 $("sv").onclick=function(){api({nome:$("n").value,telefone:$("t").value,origem_txt:$("o").value,valor:parseFloat(($("v").value||"0").replace(",","."))||0,notas:$("x").value,canal:"manual",etapa:"contatado"}).then(function(){["n","t","v","x"].forEach(function(i){$(i).value=""});$("m").style.display="none";carregar()})};
 carregar();
 JS;
+}
+
+// ---------------------------------------------------------------------------------------------
+// 15. /stats: painel de resultados para o cliente (visitas, cliques, contatos, vendas, palavras-chave, simulador)
+// ---------------------------------------------------------------------------------------------
+function bap_stats_pagina($cfg) {
+    $css = <<<'CSS'
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;background:#f1f5f8;color:#14212b}a{color:inherit}
+.top{background:linear-gradient(135deg,#0b3b5c,#0f5e8c);color:#fff;padding:22px 18px}.top .in{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.top h1{margin:0;font-size:24px}.top p{margin:4px 0 0;color:#cfe8fb}.ctl select,.ctl button{font:inherit;border:0;border-radius:9px;padding:9px 13px;margin-left:6px;cursor:pointer}.ctl button{background:#25d366;color:#fff;font-weight:800}
+main{max-width:1200px;margin:0 auto;padding:16px}.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}.k{background:#fff;border-radius:14px;padding:15px;box-shadow:0 1px 3px rgba(0,0,0,.07)}
+.k b{display:block;font-size:27px;line-height:1.1;color:#0b3b5c}.k span{color:#5b6b78;font-size:13px}.k.g b{color:#128c4a}.k.o b{color:#d97706}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:14px;margin-top:14px}.card{background:#fff;border-radius:14px;padding:16px;box-shadow:0 1px 3px rgba(0,0,0,.07)}
+.card h2{margin:0 0 4px;font-size:16px}.card p.s{margin:0 0 10px;color:#5b6b78;font-size:13px}table{width:100%;border-collapse:collapse;font-size:13.5px}td,th{padding:7px 6px;border-bottom:1px solid #eef2f5;text-align:left}th{color:#5b6b78;font-weight:600;font-size:12px}td.n,th.n{text-align:right}
+.bar{height:9px;border-radius:5px;background:#e3edf3;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#0f5e8c,#25d366)}.fn{display:flex;align-items:center;gap:10px;margin:8px 0;font-size:14px}.fn .l{width:130px;flex:none}.fn .bar{flex:1;height:22px;border-radius:7px}.fn .v{width:60px;text-align:right;font-weight:700}
+.sim label{display:block;margin:10px 0 2px;font-size:13px;color:#41525f}.sim input[type=range]{width:100%}.sim .out{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px}.sim .out div{background:#f1f7fb;border-radius:10px;padding:10px}.sim .out b{display:block;font-size:20px;color:#0b3b5c}
+svg text{font:11px system-ui;fill:#5b6b78}.foot{text-align:center;color:#7b8b98;font-size:12.5px;margin:22px 0}.pill{display:inline-block;background:#e3f8e9;color:#146c34;border-radius:6px;padding:1px 7px;font-size:12px}
+@media print{.ctl{display:none}body{background:#fff}.card,.k{box-shadow:none;border:1px solid #e3e8ec}}
+CSS;
+    $js = <<<'JS'
+var $=function(i){return document.getElementById(i)},R=function(v){return "R$ "+Number(v||0).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2})},N=function(v){return Number(v||0).toLocaleString("pt-BR")};
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+var OR={google:"Google (busca orgânica)",google_ads:"Google Ads",outras_buscas:"Bing e outras buscas",redes:"Redes sociais",direto:"Acesso direto",outros_sites:"Outros sites",indicacao:"Indicação",manual:"Registro manual",outro:"Outros","":"Não identificada"};
+var D=null;
+function path(u){try{return new URL(u,"http://x").pathname}catch(e){return u||"/"}}
+function dia(s){return String(s).slice(0,10)}
+function ds(n){var o=[],t=new Date();for(var i=n-1;i>=0;i--){var d=new Date(t.getTime()-i*864e5);o.push(d.toISOString().slice(0,10))}return o}
+function linha(vals,labs,cor){var W=520,H=170,p=26,m=Math.max.apply(null,vals.concat([1])),x=function(i){return p+i*(W-2*p)/Math.max(vals.length-1,1)},y=function(v){return H-22-(v/m)*(H-40)};
+ var pts=vals.map(function(v,i){return x(i)+","+y(v)}).join(" "),a=p+","+(H-22)+" "+pts+" "+x(vals.length-1)+","+(H-22);
+ var g="";for(var k=0;k<=3;k++){var yy=H-22-k*(H-40)/3;g+='<line x1="'+p+'" x2="'+(W-p)+'" y1="'+yy+'" y2="'+yy+'" stroke="#eef2f5"/><text x="2" y="'+(yy+4)+'">'+Math.round(m*k/3)+'</text>'}
+ return'<svg viewBox="0 0 '+W+' '+H+'" width="100%">'+g+'<polygon points="'+a+'" fill="'+cor+'" opacity=".12"/><polyline points="'+pts+'" fill="none" stroke="'+cor+'" stroke-width="2.4" stroke-linejoin="round"/><text x="'+p+'" y="'+(H-6)+'">'+labs[0].slice(5)+'</text><text x="'+(W-p-28)+'" y="'+(H-6)+'">'+labs[labs.length-1].slice(5)+'</text></svg>'}
+function barras(vals,labs,cor){var W=520,H=170,p=26,m=Math.max.apply(null,vals.concat([1])),bw=(W-2*p)/vals.length;
+ var b=vals.map(function(v,i){var h=(v/m)*(H-40);return'<rect x="'+(p+i*bw+1)+'" y="'+(H-22-h)+'" width="'+Math.max(bw-2,1)+'" height="'+h+'" rx="2" fill="'+cor+'"/>'}).join("");
+ return'<svg viewBox="0 0 '+W+' '+H+'" width="100%"><text x="2" y="14">'+m+'</text>'+b+'<text x="'+p+'" y="'+(H-6)+'">'+labs[0].slice(5)+'</text><text x="'+(W-p-28)+'" y="'+(H-6)+'">'+labs[labs.length-1].slice(5)+'</text></svg>'}
+function tab(cab,rows){return'<table><tr>'+cab.map(function(c,i){return'<th'+(i?' class="n"':'')+'>'+c+'</th>'}).join("")+'</tr>'+(rows.length?rows.map(function(r){return'<tr>'+r.map(function(c,i){return'<td'+(i?' class="n"':'')+'>'+c+'</td>'}).join("")+'</tr>'}).join(""):'<tr><td colspan="'+cab.length+'" style="color:#7b8b98">Ainda sem dados neste período.</td></tr>')+'</table>'}
+function agr(arr,fn){var m={};arr.forEach(function(x){var k=fn(x);m[k]=(m[k]||0)+1});return Object.keys(m).map(function(k){return[k,m[k]]}).sort(function(a,b){return b[1]-a[1]})}
+function carregar(){fetch(C.dados,{headers:{"X-WP-Nonce":C.nonce}}).then(function(r){return r.json()}).then(function(d){D=d;$("emp").textContent=d.cfg.empresa;$("sub").textContent=(d.cfg.servico?d.cfg.servico.charAt(0).toUpperCase()+d.cfg.servico.slice(1)+(d.cfg.cidade?" em "+d.cfg.cidade:""):"")+" · resultados do site";desenhar()})}
+function desenhar(){var n=+$("per").value,dias=ds(n),lim=dias[0],V=(D.visitas&&D.visitas.dias)||{},L=D.leads||[],S=D.snap||{};
+ var lp=L.filter(function(x){return dia(x.criado)>=lim}),cont=lp.filter(function(x){return x.canal==="whatsapp"||x.canal==="telefone"||x.canal==="formulario"}),wa=lp.filter(function(x){return x.canal==="whatsapp"}).length,tl=lp.filter(function(x){return x.canal==="telefone"}).length,fo=lp.filter(function(x){return x.canal==="formulario"}).length;
+ var leads=lp.filter(function(x){return x.etapa!=="clique"}),fe=lp.filter(function(x){return x.etapa==="fechado"}),orc=lp.filter(function(x){return x.etapa==="orcamento"||x.etapa==="fechado"}),cto=lp.filter(function(x){return ["contatado","orcamento","fechado"].indexOf(x.etapa)>=0}),rec=fe.reduce(function(a,x){return a+ +x.valor},0);
+ var vis=dias.reduce(function(a,d){return a+(+V[d]||0)},0),mens=+(D.cfg.mensalidade||0)*n/30,ret=mens?rec/mens:0,tx=vis?cont.length/vis*100:0;
+ $("kp").innerHTML=[["",N(vis),"Visitas no site"],["g",N(wa),"Cliques no WhatsApp"],["g",N(tl),"Cliques no telefone"],["",N(fo),"Pedidos de orçamento (formulário)"],["g",N(cont.length),"Contatos recebidos"],["",tx.toFixed(1).replace(".",",")+"%","Visitas que viraram contato"],["o",N(fe.length),"Vendas fechadas"],["o",R(rec),"Receita das vendas"]].concat(mens?[["o",ret.toFixed(1).replace(".",",")+"x","Retorno sobre o investimento"]]:[]).map(function(k){return'<div class="k '+k[0]+'"><b>'+k[1]+'</b><span>'+k[2]+'</span></div>'}).join("");
+ var cd=dias.map(function(d){return cont.filter(function(x){return dia(x.criado)===d}).length});
+ $("g1").innerHTML=linha(dias.map(function(d){return +V[d]||0}),dias,"#0f5e8c");$("g2").innerHTML=barras(cd,dias,"#25d366");
+ var f=[["Visitas",vis],["Contatos (WhatsApp, telefone, formulário)",cont.length],["Atendidos",cto.length],["Orçamento enviado",orc.length],["Venda fechada",fe.length]],mx=Math.max(f[0][1],1);
+ $("fn").innerHTML=f.map(function(x){return'<div class="fn"><div class="l">'+x[0]+'</div><div class="bar"><i style="width:'+Math.max(x[1]/mx*100,x[1]?2:0)+'%"></i></div><div class="v">'+N(x[1])+'</div></div>'}).join("");
+ var ga=S.ga||{},canais=ga.canais||{},ct=Object.keys(canais).map(function(k){return[k,canais[k]]}).sort(function(a,b){return b[1]-a[1]}),tt=ct.reduce(function(a,x){return a+x[1]},0)||1;
+ $("or").innerHTML=ct.length?ct.map(function(x){return'<div class="fn"><div class="l" style="width:170px">'+esc(({"Organic Search":"Busca orgânica (Google/Bing)","Direct":"Acesso direto","Paid Search":"Anúncios pagos","Organic Social":"Redes sociais","Referral":"Outros sites","Unassigned":"Não identificado"})[x[0]]||x[0])+'</div><div class="bar"><i style="width:'+(x[1]/tt*100)+'%"></i></div><div class="v">'+Math.round(x[1]/tt*100)+'%</div></div>'}).join("")+'<p class="s">Fonte: Google Analytics, últimos '+(ga.periodo_dias||28)+' dias.</p>':
+  (function(){var o=agr(lp,function(x){return OR[x.origem]||x.origem||"Não identificada"});return o.length?o.map(function(x){return'<div class="fn"><div class="l" style="width:170px">'+esc(x[0])+'</div><div class="bar"><i style="width:'+(x[1]/lp.length*100)+'%"></i></div><div class="v">'+x[1]+'</div></div>'}).join(""):"<p class=s>Aguardando os primeiros contatos.</p>"})();
+ var g=S.gsc||{},q=(g.queries||[]).slice(0,12);
+ $("kw").innerHTML=tab(["Palavra pesquisada no Google","Cliques","Aparições","Posição"],q.map(function(x){return[esc(x.query),N(x.cliques),N(x.impressoes),String(x.posicao).replace(".",",")]}))+'<p class="s" style="margin-top:8px">Fonte: Google Search Console, últimos 90 dias.</p>';
+ var pq={};(g.pagina_query||[]).forEach(function(x){var p=path(x.page);(pq[p]=pq[p]||[]).push(x)});
+ var pg=agr(lp.filter(function(x){return x.pagina||x.pagina_entrada}),function(x){return x.pagina_entrada||path(x.pagina)}).slice(0,8),vp={};fe.forEach(function(x){var k=x.pagina_entrada||path(x.pagina);vp[k]=(vp[k]||0)+ +x.valor});
+ $("cl").innerHTML=tab(["Página que gerou contato","Contatos","Vendas (R$)","Palavras que levam a ela"],pg.map(function(x){var ws=(pq[x[0]]||[]).sort(function(a,b){return b.cliques-a.cliques}).slice(0,3).map(function(w){return esc(w.query)}).join(", ");return[esc(x[0]),x[1],vp[x[0]]?R(vp[x[0]]):"—",'<span style="font-size:12.5px;color:#41525f">'+(ws||"—")+'</span>']}));
+ var po=agr(fe,function(x){return OR[x.origem]||x.origem||"Não identificada"}),vo={};fe.forEach(function(x){var k=OR[x.origem]||x.origem||"Não identificada";vo[k]=(vo[k]||0)+ +x.valor});
+ $("vd").innerHTML=tab(["Origem das vendas","Vendas","Receita"],po.map(function(x){return[esc(x[0]),x[1],R(vo[x[0]])]}));
+ var tk=fe.length?rec/fe.length:(+D.cfg.ticket||250),tc=cont.length&&vis?cont.length/vis:0.03,tf=cto.length?fe.length/Math.max(cto.length,1):0.3;
+ $("sv").value=Math.round(n===30?vis:vis/n*30)||300;$("sc").value=(tc*100).toFixed(1);$("sf").value=Math.round(tf*100)||30;$("st").value=Math.round(tk);sim();
+ $("fim").textContent="Atualizado em "+D.agora.replace(" "," às ")+" · dados do próprio site, Google Analytics e Google Search Console";}
+function sim(){var v=+$("sv").value,c=+$("sc").value/100,f=+$("sf").value/100,t=+$("st").value,ct=v*c,vd=ct*f,rc=vd*t,m=+(D.cfg.mensalidade||0);
+ $("lv").textContent=N(v);$("lc").textContent=$("sc").value.replace(".",",")+"%";$("lf").textContent=$("sf").value+"%";$("lt").textContent=R(t);
+ $("so").innerHTML='<div><b>'+N(Math.round(ct))+'</b>contatos por mês</div><div><b>'+(Math.round(vd*10)/10).toString().replace(".",",")+'</b>vendas por mês</div><div><b>'+R(rc)+'</b>receita por mês</div><div><b>'+(m?(rc/m).toFixed(1).replace(".",",")+"x":R(rc*12))+'</b>'+(m?"retorno sobre o investimento":"receita em 12 meses")+'</div>'}
+$("per").onchange=desenhar;["sv","sc","sf","st"].forEach(function(i){$(i).oninput=sim});$("pr").onclick=function(){window.print()};carregar();
+JS;
+    $html = '<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Resultados</title><style>' . $css . '</style></head><body>'
+      . '<div class="top"><div class="in"><div><h1 id="emp">Resultados</h1><p id="sub"></p></div><div class="ctl"><select id="per"><option value="7">7 dias</option><option value="30" selected>30 dias</option><option value="90">90 dias</option></select><button id="pr">Imprimir / PDF</button>'
+      . (!empty($cfg['sair']) ? ' <a href="?sair=1" style="color:#cfe8fb;margin-left:10px;font-size:13px">sair</a>' : '') . '</div></div></div><main>'
+      . '<div class="kp" id="kp"></div><div class="g2"><div class="card"><h2>Visitas por dia</h2><p class="s">Pessoas que chegaram ao seu site.</p><div id="g1"></div></div><div class="card"><h2>Contatos por dia</h2><p class="s">Cliques no WhatsApp, no telefone e pedidos de orçamento.</p><div id="g2"></div></div></div>'
+      . '<div class="g2"><div class="card"><h2>Do clique à venda</h2><p class="s">O caminho de quem visitou o site.</p><div id="fn"></div></div><div class="card"><h2>De onde vêm as visitas</h2><p class="s">Canais que trazem clientes.</p><div id="or"></div></div></div>'
+      . '<div class="g2"><div class="card"><h2>Palavras que trazem clientes</h2><p class="s">O que as pessoas digitam no Google e encontram o seu site.</p><div id="kw"></div></div><div class="card"><h2>Páginas que geram contato</h2><p class="s">E as palavras que levam a cada uma.</p><div id="cl"></div></div></div>'
+      . '<div class="g2"><div class="card"><h2>Vendas fechadas</h2><p class="s">Vendas registradas que vieram do site, por origem.</p><div id="vd"></div></div>'
+      . '<div class="card sim"><h2>Simulador de retorno</h2><p class="s">Mexa nos números e veja o que o site pode render por mês.</p>'
+      . '<label>Visitas por mês: <b id="lv"></b></label><input id="sv" type="range" min="50" max="5000" step="50"><label>Visitas que viram contato: <b id="lc"></b></label><input id="sc" type="range" min="0.5" max="12" step="0.5">'
+      . '<label>Contatos que viram venda: <b id="lf"></b></label><input id="sf" type="range" min="5" max="80" step="5"><label>Valor médio de cada serviço: <b id="lt"></b></label><input id="st" type="range" min="50" max="3000" step="10"><div class="out" id="so"></div></div></div>'
+      . '<div class="foot" id="fim"></div></main><script>var C=' . wp_json_encode($cfg) . ';' . $js . '</script></body></html>';
+    return $html;
 }
