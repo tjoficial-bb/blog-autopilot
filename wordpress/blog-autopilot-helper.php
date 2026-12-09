@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Blog Autopilot Helper
  * Description: Blog Autopilot: campos SEO (Rank Math/Yoast/All in One SEO) pela API, barra de CTA no celular, robots.txt liberado para IAs, /llms.txt e aviso IndexNow (Bing/ChatGPT) ao publicar.
- * Version: 1.53
+ * Version: 1.54
  *
  * Instalacao: envie este arquivo para wp-content/mu-plugins/ (crie a pasta se nao existir).
  * Ou compacte em .zip e instale em Plugins > Adicionar novo > Enviar plugin.
@@ -19,7 +19,7 @@ if (defined('BAP_CARREGADO') || function_exists('bap_indexnow_key')) {
     return;
 }
 define('BAP_CARREGADO', __FILE__);
-defined('BAP_VERSION') || define('BAP_VERSION', '1.53');
+defined('BAP_VERSION') || define('BAP_VERSION', '1.54');
 // Seguranca: se este arquivo causar um erro fatal, volta sozinho para a copia anterior (.bak) no proximo acesso
 register_shutdown_function(function () {
     $e = error_get_last();
@@ -1727,7 +1727,7 @@ function bap_stats_pagina($cfg) {
 .top h1{margin:0;font-size:24px}.top p{margin:4px 0 0;color:#cfe8fb}.ctl input[type=date]{font:inherit;border:0;border-radius:9px;padding:8px 10px}.bk{color:#cfe8fb;text-decoration:none;font-size:14px;margin-right:10px;border:1px solid rgba(255,255,255,.35);padding:8px 12px;border-radius:9px}.bk:hover{background:rgba(255,255,255,.12)}.ctl select,.ctl button{font:inherit;border:0;border-radius:9px;padding:9px 13px;margin-left:6px;cursor:pointer}.ctl button{background:#25d366;color:#fff;font-weight:800}
 main{max-width:1200px;margin:0 auto;padding:16px}.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}.k{background:#fff;border-radius:14px;padding:15px;box-shadow:0 1px 3px rgba(0,0,0,.07)}
 .k b{display:block;font-size:27px;line-height:1.1;color:#0b3b5c}.k span{color:#5b6b78;font-size:13px}.k.g b{color:#128c4a}.k.o b{color:#d97706}
-.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:14px;margin-top:14px}.card{background:#fff;border-radius:14px;padding:16px;box-shadow:0 1px 3px rgba(0,0,0,.07)}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:14px;margin-top:14px;align-items:start}.card{background:#fff;border-radius:14px;padding:16px;box-shadow:0 1px 3px rgba(0,0,0,.07)}
 .card h2{margin:0 0 4px;font-size:16px}.card p.s{margin:0 0 10px;color:#5b6b78;font-size:13px}table{width:100%;border-collapse:collapse;font-size:13.5px}td,th{padding:7px 6px;border-bottom:1px solid #eef2f5;text-align:left}th{color:#5b6b78;font-weight:600;font-size:12px}td.n,th.n{text-align:right}
 .bar{height:9px;border-radius:5px;background:#e3edf3;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#0f5e8c,#25d366)}.fn{display:flex;align-items:center;gap:10px;margin:8px 0;font-size:14px}.fn .l{width:130px;flex:none}.fn .bar{flex:1;height:22px;border-radius:7px}.fn .v{width:60px;text-align:right;font-weight:700}
 .sim label{display:block;margin:10px 0 2px;font-size:13px;color:#41525f}.sim input[type=range]{width:100%}.sim .out{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px}.sim .out div{background:#f1f7fb;border-radius:10px;padding:10px}.sim .out b{display:block;font-size:20px;color:#0b3b5c}
