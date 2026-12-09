@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Blog Autopilot Helper
  * Description: Blog Autopilot: campos SEO (Rank Math/Yoast/All in One SEO) pela API, barra de CTA no celular, robots.txt liberado para IAs, /llms.txt e aviso IndexNow (Bing/ChatGPT) ao publicar.
- * Version: 1.37
+ * Version: 1.38
  *
  * Instalacao: envie este arquivo para wp-content/mu-plugins/ (crie a pasta se nao existir).
  * Ou compacte em .zip e instale em Plugins > Adicionar novo > Enviar plugin.
@@ -19,7 +19,7 @@ if (defined('BAP_CARREGADO') || function_exists('bap_indexnow_key')) {
     return;
 }
 define('BAP_CARREGADO', __FILE__);
-defined('BAP_VERSION') || define('BAP_VERSION', '1.37');
+defined('BAP_VERSION') || define('BAP_VERSION', '1.38');
 // Seguranca: se este arquivo causar um erro fatal, volta sozinho para a copia anterior (.bak) no proximo acesso
 register_shutdown_function(function () {
     $e = error_get_last();
@@ -1101,6 +1101,12 @@ add_action('rest_api_init', function () {
                 if (is_array($g)) { $g['twitter_card_type'] = 'summary_large_image'; update_option('rank-math-options-general', $g); }
                 $passos[] = 'Rank Math: titulo, descricao e imagem da home definidos';
             }
+            $pf = (get_option('show_on_front') === 'page') ? (int) get_option('page_on_front') : 0;
+            if ($pf) {
+                foreach (array('rank_math_title' => $dados['titulo'], 'rank_math_description' => $dados['descricao'], '_yoast_wpseo_title' => $dados['titulo'], '_yoast_wpseo_metadesc' => $dados['descricao']) as $k => $v) { if ($v) update_post_meta($pf, $k, $v); }
+                $passos[] = 'pagina inicial estatica: titulo e descricao definidos';
+            }
+            if (function_exists('bap_limpar_cache')) { bap_limpar_cache(); $passos[] = 'cache limpo'; }
             if ($dados['descricao'] && (get_option('blogdescription') === '' || get_option('blogdescription') === 'Just another WordPress site')) {
                 update_option('blogdescription', mb_substr($dados['descricao'], 0, 90)); $passos[] = 'slogan do site definido';
             }
