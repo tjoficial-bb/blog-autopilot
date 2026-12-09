@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Blog Autopilot Helper
  * Description: Blog Autopilot: campos SEO (Rank Math/Yoast/All in One SEO) pela API, barra de CTA no celular, robots.txt liberado para IAs, /llms.txt e aviso IndexNow (Bing/ChatGPT) ao publicar.
- * Version: 1.54
+ * Version: 1.55
  *
  * Instalacao: envie este arquivo para wp-content/mu-plugins/ (crie a pasta se nao existir).
  * Ou compacte em .zip e instale em Plugins > Adicionar novo > Enviar plugin.
@@ -19,7 +19,7 @@ if (defined('BAP_CARREGADO') || function_exists('bap_indexnow_key')) {
     return;
 }
 define('BAP_CARREGADO', __FILE__);
-defined('BAP_VERSION') || define('BAP_VERSION', '1.54');
+defined('BAP_VERSION') || define('BAP_VERSION', '1.55');
 // Seguranca: se este arquivo causar um erro fatal, volta sozinho para a copia anterior (.bak) no proximo acesso
 register_shutdown_function(function () {
     $e = error_get_last();
@@ -1786,6 +1786,12 @@ function desenhar(){var pp=periodo(),n=pp.n,dias=pp.dias,lim=dias[0],fim=dias[di
  var ga=S.ga||{},canais=ga.canais||{},ct=Object.keys(canais).map(function(k){return[k,canais[k]]}).sort(function(a,b){return b[1]-a[1]}),tt=ct.reduce(function(a,x){return a+x[1]},0)||1;
  $("or").innerHTML=ct.length?ct.map(function(x){return'<div class="fn"><div class="l" style="width:170px">'+esc(({"Organic Search":"Busca orgânica (Google/Bing)","Direct":"Acesso direto","Paid Search":"Anúncios pagos","Organic Social":"Redes sociais","Referral":"Outros sites","Unassigned":"Não identificado"})[x[0]]||x[0])+'</div><div class="bar"><i style="width:'+(x[1]/tt*100)+'%"></i></div><div class="v">'+Math.round(x[1]/tt*100)+'%</div></div>'}).join("")+'<p class="s">Fonte: Google Analytics, últimos '+(ga.periodo_dias||28)+' dias.</p>':
   (function(){var o=agr(lp,function(x){return OR[x.origem]||x.origem||"Não identificada"});return o.length?o.map(function(x){return'<div class="fn"><div class="l" style="width:170px">'+esc(x[0])+'</div><div class="bar"><i style="width:'+(x[1]/lp.length*100)+'%"></i></div><div class="v">'+x[1]+'</div></div>'}).join(""):"<p class=s>Aguardando os primeiros contatos.</p>"})();
+ var tm=wa+tl+fo,brs=function(it,mx){return it.map(function(x){return'<div class="fn"><div class="l" style="width:150px">'+x[0]+'</div><div class="bar"><i style="width:'+(mx?x[1]/mx*100:0)+'%;'+(x[2]?'background:'+x[2]:'')+'"></i></div><div class="v">'+x[1]+'</div></div>'}).join("")};
+ $("cc").innerHTML=tm?brs([["WhatsApp",wa,"#25d366"],["Telefone",tl,"#0f5e8c"],["Formulário de orçamento",fo,"#d97706"]],Math.max(wa,tl,fo,1)):"<p class=s>Aguardando os primeiros contatos.</p>";
+ var dn=["Domingo","Segunda","Terça","Quarta","Quinta","Sexta","Sábado"],dc=[0,0,0,0,0,0,0],pc=[0,0,0,0],pn=["Manhã (6h–12h)","Tarde (12h–18h)","Noite (18h–24h)","Madrugada (0h–6h)"];
+ cont.forEach(function(x){var t=new Date(String(x.criado).replace(" ","T"));if(isNaN(t))return;dc[t.getDay()]++;var h=t.getHours();pc[h<6?3:h<12?0:h<18?1:2]++});
+ var md=Math.max.apply(null,dc),mp=Math.max.apply(null,pc);
+ $("dh").innerHTML=tm?brs(dn.map(function(d,i){return[d,dc[i],dc[i]===md?"#128c4a":""]}),md)+'<div style="height:8px"></div>'+brs(pn.map(function(d,i){return[d,pc[i],pc[i]===mp?"#d97706":""]}),mp)+'<p class="s" style="margin-top:6px">Mais contatos: <b>'+dn[dc.indexOf(md)]+'</b> e <b>'+pn[pc.indexOf(mp)].split(" (")[0].toLowerCase()+'</b>.</p>':"<p class=s>Aguardando os primeiros contatos.</p>";
  var g=S.gsc||{},q=(g.queries||[]).slice(0,12);
  $("kw").innerHTML=tab(["Palavra pesquisada no Google","Cliques","Aparições","Posição"],q.map(function(x){return[esc(x.query),N(x.cliques),N(x.impressoes),String(x.posicao).replace(".",",")]}))+'<p class="s" style="margin-top:8px">Fonte: Google Search Console, últimos 90 dias.</p>';
  var pq={};(g.pagina_query||[]).forEach(function(x){var p=path(x.page);(pq[p]=pq[p]||[]).push(x)});
@@ -1866,7 +1872,7 @@ JS;
       . '<div class="top"><div class="in"><div><h1 id="emp">Resultados</h1><p id="sub"></p></div><div class="ctl"><a class="bk" href="' . esc_url($cfg['u_crm']) . '">← Voltar ao CRM</a>' . ($cfg['papel'] === 'admin' ? '<a class="bk" href="' . esc_url($cfg['u_admin']) . '">⚙ Administração</a>' : '') . '<select id="per"><option value="7">7 dias</option><option value="30" selected>30 dias</option><option value="90">90 dias</option><option value="ini" id="oi">Desde o início do aluguel</option><option value="custom">Personalizado…</option></select><span id="pc" style="display:none"> <input type="date" id="de"> até <input type="date" id="ate"></span><button id="pr">Imprimir / PDF</button>'
       . (!empty($cfg['sair']) ? ' <a href="?sair=1" style="color:#cfe8fb;margin-left:10px;font-size:13px">sair</a>' : '') . '</div></div></div><main>'
       . '<p class="s" id="pt" style="margin:0 0 10px;color:#41525f"></p><div class="kp" id="kp"></div>'
-      . '<div class="g2"><div class="card"><h2>Seu funil em números reais</h2><p class="s">O caminho de quem visitou o site no período escolhido.</p><div id="fn"></div></div><div class="card"><h2>De onde vêm as visitas</h2><p class="s">Canais que trazem clientes.</p><div id="or"></div></div></div>'
+      . '<div class="g2"><div class="card"><h2>Seu funil em números reais</h2><p class="s">O caminho de quem visitou o site no período escolhido.</p><div id="fn"></div></div><div style="display:grid;gap:14px"><div class="card"><h2>De onde vêm as visitas</h2><p class="s">Canais que trazem clientes.</p><div id="or"></div></div><div class="card"><h2>Como as pessoas entram em contato</h2><p class="s">Canal escolhido por quem decidiu falar com você.</p><div id="cc"></div></div><div class="card"><h2>Dias e horários com mais contatos</h2><p class="s">Útil para saber quando ter alguém atendendo.</p><div id="dh"></div></div></div></div>'
       . '<div class="card sm2" style="margin-top:14px"><div class="tabs"><button id="t1" class="on">Simulação 1 · Resumo</button><button id="t2">Simulação 2 · Completa</button></div>'
       . '<div id="s1"><h2>Seu site x anúncios pagos</h2><p class="s">Mexa nos números: os dois lados mudam juntos. É o mesmo tráfego e a mesma taxa de resultado; a diferença está no que cada um custa.</p><div class="sg"><div class="si">'
       . '<b class="gr">Tráfego e resultado (valem para os dois)</b><label>Visitas por mês no site (e cliques nos anúncios): <b id="l7"></b></label><input id="sv1" type="range" min="10" max="2000" step="10"><label>Dessas visitas, quantas chamam (WhatsApp, telefone ou formulário): <b id="l8"></b></label><input id="sp1" type="range" min="0.5" max="40" step="0.5">'
