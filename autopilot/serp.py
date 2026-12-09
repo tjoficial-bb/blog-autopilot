@@ -102,7 +102,10 @@ def auditar(blog: Blog) -> list[str]:
     wp = WordPress(blog)
     out: list[str] = []
     def conf(url: str, rot: str) -> None:
-        h = wp.session.get(url, timeout=60, headers={"Cache-Control": "no-cache"}).text
+        import time as _t
+        h = wp.session.get(url + ("&" if "?" in url else "?") + f"bap={int(_t.time())}", timeout=60, headers={"Cache-Control": "no-cache"}).text
+        tag = re.search(r'<meta name="generator" content="([^"]*)"', h)
+        out.append(f"{rot}: seo={'RankMath' if 'rank-math' in h.lower() or 'Rank Math' in h else 'Yoast' if 'Yoast' in h else 'AIOSEO' if 'All in One SEO' in h else 'nenhum'}")
         t = re.search(r"<title>(.*?)</title>", h, re.S)
         d = re.search(r'<meta[^>]+name="description"[^>]+content="([^"]*)"', h) or re.search(r'<meta[^>]+content="([^"]*)"[^>]+name="description"', h)
         og = re.search(r'<meta[^>]+property="og:image"[^>]+content="([^"]*)"', h)
