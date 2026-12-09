@@ -1352,7 +1352,7 @@ def main() -> None:
     if args.acao in ("seo", "indexar"):
         from autopilot import seo_data
         for key, b in blogs.items():
-            if (args.blog and key != args.blog) or "TODO" in str(b.get("wp_user")) or not os.getenv(b.get("wp_password_env") or "", ""):
+            if (args.blog and args.blog != "todos" and key != args.blog) or "TODO" in str(b.get("wp_user")) or not os.getenv(b.get("wp_password_env") or "", ""):
                 continue
             try:
                 if args.acao == "indexar":
