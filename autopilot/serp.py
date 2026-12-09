@@ -40,8 +40,7 @@ def _textos(blog: Blog, nome: str, prefs: dict) -> tuple[str, str]:
             return t, ds
     except Exception:  # noqa: BLE001
         pass
-    desc = (str(perfil.get("niche_summary") or "") or nome)[:155]
-    return f"{nome}"[:60], desc
+    raise RuntimeError("sem IA agora (credito?) e sem titulo/descricao em preferencias.serp: nada foi alterado")
 
 
 def cartao_social(blog: Blog, nome: str, slogan: str, destino: Path) -> Path:
