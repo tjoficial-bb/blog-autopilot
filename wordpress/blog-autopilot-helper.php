@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Blog Autopilot Helper
  * Description: Blog Autopilot: campos SEO (Rank Math/Yoast/All in One SEO) pela API, barra de CTA no celular, robots.txt liberado para IAs, /llms.txt e aviso IndexNow (Bing/ChatGPT) ao publicar.
- * Version: 1.40
+ * Version: 1.41
  *
  * Instalacao: envie este arquivo para wp-content/mu-plugins/ (crie a pasta se nao existir).
  * Ou compacte em .zip e instale em Plugins > Adicionar novo > Enviar plugin.
@@ -19,7 +19,7 @@ if (defined('BAP_CARREGADO') || function_exists('bap_indexnow_key')) {
     return;
 }
 define('BAP_CARREGADO', __FILE__);
-defined('BAP_VERSION') || define('BAP_VERSION', '1.40');
+defined('BAP_VERSION') || define('BAP_VERSION', '1.41');
 // Seguranca: se este arquivo causar um erro fatal, volta sozinho para a copia anterior (.bak) no proximo acesso
 register_shutdown_function(function () {
     $e = error_get_last();
@@ -472,7 +472,7 @@ function bap_lead_receber($r) {
     $corpo = "Nome: $nome\nTelefone/WhatsApp: $tel\nMensagem: $msg\nPágina: $pag\n\nEnviado pelo site " . home_url('/');
     @wp_mail($para, $assunto, $corpo);
     bap_lead_contar('form', $pag);
-    do_action('bap_lead_recebido', array('nome' => $nome, 'telefone' => $tel, 'mensagem' => $msg, 'pagina' => $pag, 'origem' => isset($p['origem']) ? $p['origem'] : array()));
+    do_action('bap_lead_recebido', array('nome' => $nome, 'telefone' => $tel, 'mensagem' => $msg, 'pagina' => $pag, 'origem' => isset($p['origem']) ? $p['origem'] : array(), 'cid' => isset($p['cid']) ? $p['cid'] : ''));
     $u = get_option('bap_lead_ultimos', array());
     if (!is_array($u)) $u = array();
     array_unshift($u, array('quando' => current_time('mysql'), 'nome' => mb_substr($nome, 0, 40), 'pagina' => $pag));
@@ -566,10 +566,10 @@ add_action('wp_footer', function () {
        . 'var els=document.querySelectorAll(\'[data-bap-lead],a[href="#bap-wa"],a[href="#bap-tel"]\');'
        . 'if(!C.ativo||!C.wa){els.forEach(function(e){if(e.tagName!=="FORM")e.style.display="none"});}'
        . 'function org(){try{var k="bap_org",o=JSON.parse(localStorage.getItem(k)||"null");if(!o){var u=new URLSearchParams(location.search),r=document.referrer||"";var f=u.get("gclid")?"google_ads":(u.get("utm_source")||(/google\\./.test(r)?"google":/bing\\.|duckduckgo|yahoo/.test(r)?"outras_buscas":/facebook|instagram|whatsapp/.test(r)?"redes":r?"outros_sites":"direto"));o={f:f,p:location.pathname,m:u.get("utm_medium")||(f==="google"||f==="outras_buscas"?"organico":""),c:u.get("utm_campaign")||""};localStorage.setItem(k,JSON.stringify(o))}return o}catch(e){return{}}}'
-       . 'window.bapOrg=org;function hit(t,l){var o=org();try{if(window.gtag)gtag("event",t==="whatsapp"?"clique_whatsapp":"clique_telefone",{page_location:location.href,local:l||"outro",origem:o.f||""})}catch(e){}try{navigator.sendBeacon(C.api+"lead-click",new Blob([JSON.stringify({tipo:t,pagina:location.href,local:l||"outro",origem:o})],{type:"application/json"}))}catch(e){}}'
+       . 'window.bapOrg=org;function cid(){var m=document.cookie.match(/(?:^|; )_ga=GA\\d\\.\\d\\.([^;]+)/);return m?m[1]:""}function hit(t,l){var o=org();try{if(window.gtag)gtag("event",t==="whatsapp"?"clique_whatsapp":"clique_telefone",{page_location:location.href,local:l||"outro",origem:o.f||""})}catch(e){}try{navigator.sendBeacon(C.api+"lead-click",new Blob([JSON.stringify({tipo:t,pagina:location.href,local:l||"outro",origem:o,cid:cid()})],{type:"application/json"}))}catch(e){}}'
        . 'document.querySelectorAll(\'a[href="#bap-wa"]\').forEach(function(a){a.href="https://wa.me/"+C.wa+"?text="+encodeURIComponent(C.msg);a.target="_blank";a.rel="noopener";a.addEventListener("click",function(){hit("whatsapp",a.getAttribute("data-local"))})});'
        . 'document.querySelectorAll(\'a[href="#bap-tel"]\').forEach(function(a){a.href="tel:"+C.tel;a.addEventListener("click",function(){hit("telefone",a.getAttribute("data-local"))})});'
-       . 'document.querySelectorAll(".bap-lead-form").forEach(function(f){f.addEventListener("submit",function(e){e.preventDefault();var d={};new FormData(f).forEach(function(v,k){d[k]=v});d.pagina=location.href;d.origem=org();'
+       . 'document.querySelectorAll(".bap-lead-form").forEach(function(f){f.addEventListener("submit",function(e){e.preventDefault();var d={};new FormData(f).forEach(function(v,k){d[k]=v});d.pagina=location.href;d.origem=org();d.cid=cid();'
        . 'var b=f.querySelector("button");if(b)b.disabled=true;fetch(C.api+"lead",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(d)}).then(function(r){return r.json()}).then(function(){try{if(window.gtag)gtag("event","generate_lead",{form_id:"orcamento",page_location:location.href})}catch(e){}var ok=f.querySelector(".bap-lead-ok");if(ok)ok.hidden=false;f.querySelectorAll("input,textarea").forEach(function(i){i.value=""})}).catch(function(){if(b)b.disabled=false})})});'
        . 'if(C.ativo&&C.wa&&C.barra){var st=document.createElement("style");st.textContent=".bap-barra{position:fixed;left:0;right:0;bottom:0;z-index:99998;display:none;background:#0b3b5c;box-shadow:0 -4px 16px rgba(0,0,0,.2);padding-bottom:env(safe-area-inset-bottom)}.bap-barra a{flex:1;text-align:center;color:#fff!important;text-decoration:none!important;font:700 15px/1.2 system-ui,sans-serif;padding:14px 6px}.bap-barra .bap-b-wa{background:#25d366}.bap-barra .bap-b-orc{background:#f59e0b;color:#111!important}@media(max-width:820px){.bap-barra{display:flex}body.bap-tem-barra{padding-bottom:58px}}";document.head.appendChild(st);'
        . 'var bb=document.createElement("div");bb.className="bap-barra";var orc=document.getElementById("orcamento")?"#orcamento":C.home+"#orcamento";'
@@ -580,6 +580,8 @@ add_action('wp_footer', function () {
        . 'w.style.cssText="position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));width:58px;height:58px;border-radius:50%;background:#25d366;box-shadow:0 6px 18px rgba(0,0,0,.25);z-index:99999;display:flex;align-items:center;justify-content:center";'
        . 'w.innerHTML=\'<svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3.1.2.1.7-.1 1.3z"/></svg>\';'
        . 'w.addEventListener("click",function(){hit("whatsapp")});document.body.appendChild(w);}'
+       . 'if(!/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)){function fm(n){var d=n.replace(/\\D/g,"");if(d.indexOf("55")===0&&d.length>11)d=d.slice(2);return d.length===11?"("+d.slice(0,2)+") "+d.slice(2,7)+"-"+d.slice(7):d.length===10?"("+d.slice(0,2)+") "+d.slice(2,6)+"-"+d.slice(6):n}'
+       . 'document.querySelectorAll(\'a[href^="tel:"]\').forEach(function(a){var n=a.getAttribute("href").slice(4),o=a.innerHTML;a.title="Número: "+fm(n);a.addEventListener("click",function(e){e.preventDefault();try{navigator.clipboard.writeText(fm(n))}catch(x){}a.innerHTML="📞 "+fm(n)+" (copiado)";setTimeout(function(){a.innerHTML=o},5000)})})}'
        . '})();</script>';
 }, 30);
 
@@ -1163,7 +1165,7 @@ add_action('wp_head', function () {
     if (!$img && !empty($s['og_id'])) $img = wp_get_attachment_image_url((int) $s['og_id'], 'full');
     $desc = trim(preg_replace('/\s+/', ' ', (string) $desc));
     if ($desc && mb_strlen($desc) > 158) $desc = mb_substr($desc, 0, 155) . '...';
-    if ($desc && !is_singular()) echo '<meta name="description" content="' . esc_attr($desc) . '">' . "\n";
+    if ($desc && (!is_singular() || is_front_page())) echo '<meta name="description" content="' . esc_attr($desc) . '">' . "\n";
     echo '<meta property="og:locale" content="' . esc_attr(get_locale()) . '">' . "\n";
     echo '<meta property="og:type" content="' . esc_attr($tipo) . '">' . "\n";
     echo '<meta property="og:title" content="' . esc_attr($titulo) . '">' . "\n";
@@ -1251,7 +1253,7 @@ add_action('init', function () {
     global $wpdb;
     $lc = bap_lead_cfg();
     if (empty($lc['ativo'])) return;   // CRM so nos sites de aluguel (contato ativo)
-    if (get_option('bap_crm_v') !== '1') {
+    if (get_option('bap_crm_v') !== '2') {
         require_once ABSPATH . 'wp-admin/includes/upgrade.php';
         $t = bap_crm_tabela(); $cs = $wpdb->get_charset_collate();
         dbDelta("CREATE TABLE $t (
@@ -1259,13 +1261,27 @@ add_action('init', function () {
             nome VARCHAR(120) NOT NULL DEFAULT '', telefone VARCHAR(40) NOT NULL DEFAULT '', canal VARCHAR(20) NOT NULL DEFAULT 'manual',
             etapa VARCHAR(20) NOT NULL DEFAULT 'novo', origem VARCHAR(40) NOT NULL DEFAULT '', meio VARCHAR(40) NOT NULL DEFAULT '',
             pagina VARCHAR(255) NOT NULL DEFAULT '', pagina_entrada VARCHAR(255) NOT NULL DEFAULT '', local VARCHAR(20) NOT NULL DEFAULT '',
-            valor DECIMAL(12,2) NOT NULL DEFAULT 0, notas TEXT NULL, fechado_em DATETIME NULL,
+            valor DECIMAL(12,2) NOT NULL DEFAULT 0, notas TEXT NULL, fechado_em DATETIME NULL, cid VARCHAR(40) NOT NULL DEFAULT '',
             PRIMARY KEY  (id), KEY etapa (etapa), KEY criado (criado)) $cs;");
-        update_option('bap_crm_v', '1', false);
+        update_option('bap_crm_v', '2', false);
     }
     add_rewrite_tag('%bap_crm%', '([^&]+)');
     add_rewrite_rule('^crm/?$', 'index.php?bap_crm=1', 'top');
     if (get_option('bap_crm_rw') !== '1') { flush_rewrite_rules(false); update_option('bap_crm_rw', '1', false); }
+});
+function bap_ga4_venda($row) {
+    $mid = (string) get_option('bap_ga4', ''); $sec = (string) get_option('bap_ga4_secret', '');
+    if (!$mid || !$sec) return 'sem_secret';
+    $cid = !empty($row['cid']) ? $row['cid'] : ('crm.' . (int) $row['id']);
+    $body = array('client_id' => $cid, 'events' => array(array('name' => 'venda_fechada', 'params' => array(
+        'value' => (float) $row['valor'], 'currency' => 'BRL', 'origem' => (string) $row['origem'], 'pagina_entrada' => (string) ($row['pagina_entrada'] ?: wp_parse_url($row['pagina'], PHP_URL_PATH)),
+        'engagement_time_msec' => 100))));
+    $r = wp_remote_post('https://www.google-analytics.com/mp/collect?measurement_id=' . rawurlencode($mid) . '&api_secret=' . rawurlencode($sec), array('timeout' => 10, 'body' => wp_json_encode($body), 'headers' => array('Content-Type' => 'application/json')));
+    return is_wp_error($r) ? 'erro' : (wp_remote_retrieve_response_code($r) < 300 ? 'enviado' : 'recusado');
+}
+add_action('rest_api_init', function () {
+    register_rest_route('autopilot/v1', '/ga4-secret', array('methods' => 'POST', 'permission_callback' => function () { return current_user_can('manage_options'); },
+        'callback' => function ($r) { $v = preg_replace('/[^A-Za-z0-9_\-]/', '', (string) $r->get_param('secret')); update_option('bap_ga4_secret', $v, false); return array('ok' => (bool) $v); }));
 });
 function bap_crm_ip() { return substr(md5((isset($_SERVER['REMOTE_ADDR']) ? $_SERVER['REMOTE_ADDR'] : '') . wp_salt()), 0, 12); }
 function bap_crm_novo($d) {
@@ -1277,7 +1293,7 @@ function bap_crm_novo($d) {
         'canal' => sanitize_key($d['canal'] ?? 'manual'), 'etapa' => sanitize_key($d['etapa'] ?? 'novo'),
         'origem' => sanitize_key($o['f'] ?? ($d['origem_txt'] ?? '')), 'meio' => sanitize_key($o['m'] ?? ''),
         'pagina' => mb_substr(esc_url_raw($d['pagina'] ?? ''), 0, 255), 'pagina_entrada' => mb_substr(sanitize_text_field($o['p'] ?? ''), 0, 255),
-        'local' => sanitize_key($d['local'] ?? ''), 'valor' => (float) ($d['valor'] ?? 0), 'notas' => sanitize_textarea_field($d['notas'] ?? ''),
+        'local' => sanitize_key($d['local'] ?? ''), 'cid' => preg_replace('/[^0-9.]/', '', (string) ($d['cid'] ?? '')), 'valor' => (float) ($d['valor'] ?? 0), 'notas' => sanitize_textarea_field($d['notas'] ?? ''),
     );
     $wpdb->insert(bap_crm_tabela(), $row);
     return (int) $wpdb->insert_id;
@@ -1290,7 +1306,7 @@ function bap_crm_clique_reg($r) {
         $k = 'bap_crm_c_' . bap_crm_ip();
         if (get_transient($k)) return;
         set_transient($k, 1, 1800);
-        bap_crm_novo(array('canal' => $t, 'etapa' => 'clique', 'pagina' => (string) $r->get_param('pagina'), 'local' => (string) $r->get_param('local'), 'origem' => $r->get_param('origem')));
+        bap_crm_novo(array('canal' => $t, 'etapa' => 'clique', 'pagina' => (string) $r->get_param('pagina'), 'local' => (string) $r->get_param('local'), 'origem' => $r->get_param('origem'), 'cid' => (string) $r->get_param('cid')));
         return;
 }
 // cada clique em WhatsApp/telefone vira um registro "clique" (1 por visitante a cada 30 min); o formulario vira lead identificado
@@ -1314,7 +1330,13 @@ add_action('rest_api_init', function () {
                 $upd['etapa'] = $d['etapa'];
                 $upd['fechado_em'] = $d['etapa'] === 'fechado' ? current_time('mysql') : null;
             }
+            $antes = $wpdb->get_row($wpdb->prepare("SELECT etapa FROM $t WHERE id=%d", $id), ARRAY_A);
             $wpdb->update($t, $upd, array('id' => $id));
+            if (isset($upd['etapa']) && $upd['etapa'] === 'fechado' && (!$antes || $antes['etapa'] !== 'fechado')) {
+                $row = $wpdb->get_row($wpdb->prepare("SELECT * FROM $t WHERE id=%d", $id), ARRAY_A);
+                $mp = bap_ga4_venda($row);
+                return array('ok' => true, 'id' => $id, 'ga4' => $mp);
+            }
         }
         return array('ok' => true, 'id' => $id);
     }));
@@ -1324,7 +1346,7 @@ add_action('rest_api_init', function () {
 });
 // formulario de orcamento do site -> entra como lead identificado
 add_action('bap_lead_recebido', function ($d) { bap_crm_novo(array('nome' => $d['nome'] ?? '', 'telefone' => $d['telefone'] ?? '', 'canal' => 'formulario', 'etapa' => 'novo',
-    'pagina' => $d['pagina'] ?? '', 'origem' => $d['origem'] ?? array(), 'notas' => $d['mensagem'] ?? '')); });
+    'pagina' => $d['pagina'] ?? '', 'origem' => $d['origem'] ?? array(), 'notas' => $d['mensagem'] ?? '', 'cid' => $d['cid'] ?? '')); });
 add_filter('query_vars', function ($v) { $v[] = 'bap_crm'; return $v; });
 add_action('template_redirect', function () {
     if (!get_query_var('bap_crm')) return;
@@ -1332,7 +1354,7 @@ add_action('template_redirect', function () {
     nocache_headers(); header('X-Robots-Tag: noindex, nofollow');
     $ga = (string) get_option('bap_ga4', ''); $l = bap_lead_cfg();
     $cfg = array('api' => esc_url_raw(rest_url('autopilot/v1/crm')), 'del' => esc_url_raw(rest_url('autopilot/v1/crm-apagar')), 'nonce' => wp_create_nonce('wp_rest'),
-                 'site' => (string) ($l['empresa'] ?? get_bloginfo('name')), 'ga' => preg_match('/^G-[A-Z0-9]{4,16}$/', $ga) ? $ga : '', 'wa' => preg_replace('/\D+/', '', (string) ($l['whatsapp'] ?? '')));
+                 'site' => (string) ($l['empresa'] ?? get_bloginfo('name')), 'ga' => preg_match('/^G-[A-Z0-9]{4,16}$/', $ga) ? $ga : '', 'mp' => (bool) get_option('bap_ga4_secret', ''), 'wa' => preg_replace('/\D+/', '', (string) ($l['whatsapp'] ?? '')));
     echo bap_crm_pagina($cfg); exit;
 });
 function bap_crm_pagina($cfg) {
@@ -1375,7 +1397,7 @@ function card(x){var tel=(x.telefone||"").replace(/\D/g,""),h='<div class="c"><b
  h+='<span class="tag org">'+esc(OR[x.origem]||x.origem||"—")+'</span><span class="tag">'+esc(x.canal)+'</span>';if(+x.valor)h+='<span class="tag">'+R(x.valor)+'</span>';if(x.pagina)h+='<small>'+esc(path(x.pagina))+'</small>';if(x.notas)h+='<small>'+esc(x.notas)+'</small>';
  h+='<select onchange="mover('+x.id+',this.value)">'+E.map(function(e){return'<option value="'+e[0]+'"'+(e[0]===x.etapa?" selected":"")+'>'+e[1]+'</option>'}).join("")+'</select><div class="row">'+(tel?'<a class="wa" target="_blank" href="https://wa.me/'+(tel.length<=11?"55"+tel:tel)+'">WhatsApp</a><a href="tel:'+tel+'">Ligar</a>':"")+'<button onclick="editar('+x.id+')">Editar</button><button onclick="apagar('+x.id+')">×</button></div></div>'; return h}
 function mover(id,e){var x=L.filter(function(i){return i.id==id})[0],b={id:id,etapa:e};
- if(e==="fechado"){var v=prompt("Valor da venda (R$):",+x.valor||"");if(v===null){desenhar();return}b.valor=parseFloat(String(v).replace(/\./g,"").replace(",","."))||0;try{gtag("event","venda_fechada",{value:b.valor,currency:"BRL",origem:x.origem||"",pagina_entrada:x.pagina_entrada||path(x.pagina)})}catch(er){}}
+ if(e==="fechado"){var v=prompt("Valor da venda (R$):",+x.valor||"");if(v===null){desenhar();return}b.valor=parseFloat(String(v).replace(/\./g,"").replace(",","."))||0;if(!C.mp)try{gtag("event","venda_fechada",{value:b.valor,currency:"BRL",origem:x.origem||"",pagina_entrada:x.pagina_entrada||path(x.pagina)})}catch(er){}}
  api(b).then(carregar)}
 function editar(id){var x=L.filter(function(i){return i.id==id})[0],n=prompt("Nome:",x.nome);if(n===null)return;var t=prompt("Telefone:",x.telefone);if(t===null)return;var o=prompt("Observações:",x.notas||"");if(o===null)return;var v=prompt("Valor (R$):",+x.valor||"");api({id:id,nome:n,telefone:t,notas:o,valor:parseFloat(String(v||0).replace(",","."))||0}).then(carregar)}
 function ident(id){var n=prompt("Nome do contato:");if(n===null)return;var t=prompt("Telefone / WhatsApp:")||"";api({id:id,nome:n,telefone:t,etapa:"contatado"}).then(carregar)}

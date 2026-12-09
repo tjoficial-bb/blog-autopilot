@@ -21,7 +21,7 @@ from .wordpress import WordPress
 
 ADMIN = "https://analyticsadmin.googleapis.com/v1beta"
 DATA = "https://analyticsdata.googleapis.com/v1beta"
-EVENTOS = ["generate_lead", "clique_whatsapp", "clique_telefone"]
+EVENTOS = ["generate_lead", "clique_whatsapp", "clique_telefone", "venda_fechada"]
 
 
 def _sessao(editar: bool = False):
@@ -126,6 +126,21 @@ def configurar(blog: Blog, kw: str = "") -> list[str]:
             if rr.ok:
                 msgs.append(f"Evento-chave criado: {ev}")
     salvo.update({"measurement_id": mid, "property_id": prop_id, "account_id": conta.split("/")[-1]})
+    # chave do Measurement Protocol: deixa o servidor mandar a venda fechada ao Analytics, ligada ao visitante que veio da busca
+    try:
+        fl = fluxos[0]["name"]
+        r = s.get(f"{ADMIN}/{fl}/measurementProtocolSecrets", timeout=60)
+        seg = (r.json().get("measurementProtocolSecrets") or []) if r.ok else []
+        if not seg:
+            r = s.post(f"{ADMIN}/{fl}/measurementProtocolSecrets", timeout=60, json={"displayName": "crm"})
+            seg = [r.json()] if r.ok else []
+            if not r.ok:
+                msgs.append(f"chave de envio de vendas nao criada: {_erro(r)}")
+        if seg:
+            rp = WordPress(blog).session.post(f"{blog.url}/wp-json/autopilot/v1/ga4-secret", json={"secret": seg[0]["secretValue"]}, timeout=60)
+            msgs.append("vendas fechadas passam a ser enviadas ao Analytics pelo servidor" if rp.ok else "atualize o plugin para enviar vendas ao Analytics")
+    except Exception as e:  # noqa: BLE001
+        msgs.append(f"chave de envio de vendas: {str(e)[:100]}")
     write_json(_arquivo(blog), salvo)
     msgs.append(f"ID de medicao: {mid}")
     msgs.append(_instalar_tag(blog, mid))
