@@ -91,6 +91,10 @@ def sincronizar(blog: Blog) -> list[str]:
         g = WordPress(blog).session.get(f"{blog.url}/wp-json/autopilot/v1/stats-dados", timeout=60).json()
         sn = g.get("snap") or {}
         ck = sn.get("cpc_kw")
+        cf = g.get("cfg") or {}
+        msgs.append("conferencia cfg: " + ", ".join(f"{k}={cf.get(k)}" for k in ("cpc", "cpc_padrao", "mensalidade", "ticket", "gestor", "inicio")) + f"; cpc_kw manual: {cf.get('cpc_kw')}")
+        qs = ((sn.get("gsc") or {}).get("queries") or [])[:6]
+        msgs.append("conferencia palavras: " + " | ".join(f"{x.get('query')}: cliques {x.get('cliques')} cpc_kw={(ck or {}).get(x.get('query'))}" for x in qs))
         msgs.append(f"conferencia: cpc_kw guardado = {type(ck).__name__} com {len(ck) if ck else 0} itens; cpc medio {sn.get('cpc')}; 1a palavra do GSC: {((sn.get('gsc') or {}).get('queries') or [{}])[0].get('query')!r}")
     except Exception as e:  # noqa: BLE001
         msgs.append(f"conferencia falhou: {str(e)[:100]}")
