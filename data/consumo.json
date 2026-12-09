@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-09T13:09:09-03:00",
+  "atualizado": "2026-12-09T13:10:55-03:00",
   "claude": {
     "mes": 22.317,
     "hoje": 0,
@@ -44,10 +44,10 @@
   },
   "dataforseo": {
     "conectado": true,
-    "saldo": 4.91,
+    "saldo": 4.82,
     "depositado_total": 66.0,
-    "gasto_hoje": 0.0,
-    "gasto_mes": 54.796,
+    "gasto_hoje": 0.09,
+    "gasto_mes": 54.886,
     "controle": {
       "limites": {
         "diario": 3.0,
@@ -55,13 +55,27 @@
       },
       "hoje": {
         "dia": "2026-12-09",
-        "total": 0.0,
+        "total": 0.09,
         "pesquisa": 0.0,
-        "chamadas": 0,
-        "por_origem": {},
-        "por_endpoint": {}
+        "chamadas": 1,
+        "por_origem": {
+          "stats": 0.09
+        },
+        "por_endpoint": {
+          "keywords_data/google_ads/search_volume": 0.09
+        }
       },
       "dias": {
+        "2026-12-09": {
+          "total": 0.09,
+          "chamadas": 1,
+          "por_origem": {
+            "stats": 0.09
+          },
+          "por_endpoint": {
+            "keywords_data/google_ads/search_volume": 0.09
+          }
+        },
         "2026-12-08": {
           "total": 2.1476,
           "chamadas": 71,
@@ -103,11 +117,11 @@
     "limite": 75
   },
   "github": {
-    "usados": 4473,
+    "usados": 4476,
     "limite_sistema": 5000,
     "incluidos": 3000,
-    "excedente_min": 1473,
-    "excedente_usd": 8.84,
+    "excedente_min": 1476,
+    "excedente_usd": 8.86,
     "por_acao": {
       "antes do controle": 2750,
       "status": 25,
@@ -166,7 +180,7 @@
       "aluguel-ranking": 2,
       "serp": 25,
       "indexar": 7,
-      "crm-acesso": 2,
+      "crm-acesso": 5,
       "stats": 2
     }
   },
