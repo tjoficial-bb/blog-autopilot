@@ -11,12 +11,15 @@ from .wordpress import WordPress
 def _cpc_palavras(blog: Blog, queries: list[str]) -> dict:
     """CPC (R$) de cada palavra: dado real do Google Ads (DataForSEO) quando houver; senao estimativa do mercado feita pela IA e guardada em cache."""
     from .storage import read_json, write_json
+    from .storage import read_json as _rj
+    # O Planejador do Google Ads devolve o CPC na moeda da busca (reais, no Brasil): cambio 1. Ajustavel em preferencias.json ("cpc_cambio").
+    cambio = float(_rj(blog.data_dir / "preferencias.json", {}).get("cpc_cambio") or 1)
     out: dict = {}
     try:
         from .relatorio_aluguel import _cpcs
         for q, v in _cpcs(blog, queries).items():
             if v > 0:
-                out[q] = {"cpc": round(v * 5.5, 2), "fonte": "google_ads"}  # DataForSEO devolve dolar
+                out[q] = {"cpc": round(v * cambio, 2), "fonte": "google_ads"}
     except Exception:  # noqa: BLE001
         pass
     arq = blog.data_dir / "cpc_estimado.json"
@@ -80,6 +83,7 @@ def sincronizar(blog: Blog) -> list[str]:
             vals = [v["cpc"] for v in cp.values() if v["cpc"] > 0]
             if vals:
                 snap["cpc"] = round(sum(vals) / len(vals), 2)
+            msgs.append("amostra CPC: " + ", ".join(f"{k}={v['cpc']}" for k, v in list(cp.items())[:3]))
             msgs.append(f"CPC por palavra: {sum(1 for v in cp.values() if v['fonte'] == 'google_ads')} do Google Ads, {sum(1 for v in cp.values() if v['fonte'] != 'google_ads')} estimados")
     r = WordPress(blog).session.post(f"{blog.url}/wp-json/autopilot/v1/stats-dados", json=snap, timeout=90)
     msgs.append("dados enviados para /stats" if r.ok else f"falha ao enviar ({r.status_code}): atualize o plugin")
