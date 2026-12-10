@@ -92,6 +92,12 @@ def sincronizar(blog: Blog) -> list[str]:
                 snap["cpc"] = round(sum(vals) / len(vals), 2)
             msgs.append("amostra CPC: " + ", ".join(f"{k}={v['cpc']}" for k, v in list(cp.items())[:3]))
             msgs.append(f"CPC por palavra: {sum(1 for v in cp.values() if v['fonte'] == 'google_ads')} do Google Ads, {sum(1 for v in cp.values() if v['fonte'] != 'google_ads')} estimados")
+    g = snap.get("gsc") or {}
+    if g.get("dia") or g.get("hora"):  # copia leve dos dados recentes (inclui hoje) para o Painel mostrar os mesmos cliques do Search Console
+        from .storage import write_json as _wj
+        _wj(blog.data_dir / "gsc_recente.json", {"atualizado": snap["atualizado"],
+            "dia": [{"date": x["date"], "cliques": x["cliques"], "impressoes": x["impressoes"]} for x in g.get("dia", [])],
+            "hora": g.get("hora", []), "queries_24h": g.get("queries_24h", [])})
     r = WordPress(blog).session.post(f"{blog.url}/wp-json/autopilot/v1/stats-dados", json=snap, timeout=90)
     msgs.append("dados enviados para /stats" if r.ok else f"falha ao enviar ({r.status_code}): atualize o plugin")
     try:  # confere o que o site guardou
