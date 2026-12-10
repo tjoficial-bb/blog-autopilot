@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Blog Autopilot Helper
  * Description: Blog Autopilot: campos SEO (Rank Math/Yoast/All in One SEO) pela API, barra de CTA no celular, robots.txt liberado para IAs, /llms.txt e aviso IndexNow (Bing/ChatGPT) ao publicar.
- * Version: 1.58
+ * Version: 1.59
  *
  * Instalacao: envie este arquivo para wp-content/mu-plugins/ (crie a pasta se nao existir).
  * Ou compacte em .zip e instale em Plugins > Adicionar novo > Enviar plugin.
@@ -19,7 +19,7 @@ if (defined('BAP_CARREGADO') || function_exists('bap_indexnow_key')) {
     return;
 }
 define('BAP_CARREGADO', __FILE__);
-defined('BAP_VERSION') || define('BAP_VERSION', '1.58');
+defined('BAP_VERSION') || define('BAP_VERSION', '1.59');
 // Seguranca: se este arquivo causar um erro fatal, volta sozinho para a copia anterior (.bak) no proximo acesso
 register_shutdown_function(function () {
     $e = error_get_last();
@@ -541,7 +541,22 @@ function bap_visita_registrar($r) {
     return array('ok' => true);
 }
 }
+if (!function_exists('bap_online_ping')) {
+function bap_online_ping($r) {
+    $ua = isset($_SERVER['HTTP_USER_AGENT']) ? strtolower((string) $_SERVER['HTTP_USER_AGENT']) : '';
+    if ($ua === '' || preg_match('/bot|crawl|spider|slurp|preview|headless|lighthouse|pingdom|uptime|monitor|curl|wget|python|facebookexternalhit/', $ua)) return array('ok' => true);
+    $id = substr(preg_replace('/[^a-z0-9]/', '', strtolower((string) $r->get_param('i'))), 0, 16);
+    if ($id === '') return array('ok' => true);
+    $path = substr((string) parse_url(esc_url_raw((string) $r->get_param('p')), PHP_URL_PATH), 0, 120);
+    $o = get_transient('bap_online'); if (!is_array($o)) $o = array();
+    $t = time(); foreach ($o as $k => $x) { if ($t - (int) $x[0] > 75) unset($o[$k]); }
+    if (count($o) < 500 || isset($o[$id])) $o[$id] = array($t, $path);
+    set_transient('bap_online', $o, 300);
+    return array('ok' => true);
+}
+}
 add_action('rest_api_init', function () {
+    register_rest_route('autopilot/v1', '/agora', array('methods' => 'POST', 'permission_callback' => '__return_true', 'callback' => 'bap_online_ping'));
     register_rest_route('autopilot/v1', '/visita', array('methods' => 'POST', 'permission_callback' => '__return_true', 'callback' => 'bap_visita_registrar'));
     register_rest_route('autopilot/v1', '/visitas', array('methods' => 'GET', 'permission_callback' => function () { return current_user_can('manage_options'); },
         'callback' => function () { return get_option('bap_visitas', array()); }));
@@ -550,7 +565,8 @@ add_action('wp_footer', function () {
     if (is_admin() || is_user_logged_in() || is_preview()) return;
     echo '<script id="bap-visita">(function(){try{if(navigator.webdriver)return;var u=' . wp_json_encode(esc_url_raw(rest_url('autopilot/v1/visita'))) . ';'
        . 'var d=JSON.stringify({p:location.pathname,r:document.referrer||""});'
-       . 'if(!(navigator.sendBeacon&&navigator.sendBeacon(u,new Blob([d],{type:"application/json"}))))fetch(u,{method:"POST",headers:{"Content-Type":"application/json"},body:d,keepalive:true})}catch(e){}})();</script>';
+       . 'if(!(navigator.sendBeacon&&navigator.sendBeacon(u,new Blob([d],{type:"application/json"}))))fetch(u,{method:"POST",headers:{"Content-Type":"application/json"},body:d,keepalive:true});'
+       . 'var a=' . wp_json_encode(esc_url_raw(rest_url('autopilot/v1/agora'))) . ',i=Math.random().toString(36).slice(2,12);function pg(){if(document.hidden)return;var b=JSON.stringify({i:i,p:location.pathname});try{if(!(navigator.sendBeacon&&navigator.sendBeacon(a,new Blob([b],{type:"application/json"}))))fetch(a,{method:"POST",headers:{"Content-Type":"application/json"},body:b,keepalive:true})}catch(e){}}pg();setInterval(pg,30000);document.addEventListener("visibilitychange",pg)}catch(e){}})();</script>';
 }, 40);
 
 add_action('wp_footer', function () {
@@ -1526,6 +1542,11 @@ add_action('rest_api_init', function () {
     register_rest_route('autopilot/v1', '/stats-dados', array('methods' => 'POST', 'permission_callback' => $adm, 'callback' => function ($r) {
         $d = $r->get_json_params(); if (is_array($d)) update_option('bap_stats_snap', $d, false); return array('ok' => true);
     }));
+    register_rest_route('autopilot/v1', '/stats-agora', array('methods' => 'GET', 'permission_callback' => function () { return bap_crm_autorizado(); }, 'callback' => function () {
+        $o = get_transient('bap_online'); if (!is_array($o)) $o = array(); $t = time(); $n = 0; $pg = array();
+        foreach ($o as $x) { if ($t - (int) $x[0] <= 75) { $n++; $pg[$x[1] ?: '/'] = (isset($pg[$x[1] ?: '/']) ? $pg[$x[1] ?: '/'] : 0) + 1; } }
+        arsort($pg); return array('agora' => $n, 'paginas' => array_slice($pg, 0, 5, true));
+    }));
     register_rest_route('autopilot/v1', '/stats-dados', array('methods' => 'GET', 'permission_callback' => function () { return bap_crm_autorizado(); }, 'callback' => function () {
         global $wpdb; $t = bap_crm_tabela(); $l = bap_lead_cfg(); $v = get_option('bap_visitas', array());
         return array('cfg' => array_merge(array('empresa' => (string) ($l['empresa'] ?? get_bloginfo('name')), 'servico' => (string) ($l['servico'] ?? ''), 'cidade' => (string) ($l['cidade'] ?? ''),
@@ -1768,7 +1789,8 @@ function barras(vals,labs,cor){var W=520,H=170,p=26,m=Math.max.apply(null,vals.c
  return'<svg viewBox="0 0 '+W+' '+H+'" width="100%"><text x="2" y="14">'+m+'</text>'+b+'<text x="'+p+'" y="'+(H-6)+'">'+labs[0].slice(5)+'</text><text x="'+(W-p-28)+'" y="'+(H-6)+'">'+labs[labs.length-1].slice(5)+'</text></svg>'}
 function tab(cab,rows){return'<table><tr>'+cab.map(function(c,i){return'<th'+(i?' class="n"':'')+'>'+c+'</th>'}).join("")+'</tr>'+(rows.length?rows.map(function(r){return'<tr>'+r.map(function(c,i){return'<td'+(i?' class="n"':'')+'>'+c+'</td>'}).join("")+'</tr>'}).join(""):'<tr><td colspan="'+cab.length+'" style="color:#7b8b98">Ainda sem dados neste período.</td></tr>')+'</table>'}
 function agr(arr,fn){var m={};arr.forEach(function(x){var k=fn(x);m[k]=(m[k]||0)+1});return Object.keys(m).map(function(k){return[k,m[k]]}).sort(function(a,b){return b[1]-a[1]})}
-function carregar(){fetch(C.dados,{headers:{"X-WP-Nonce":C.nonce}}).then(function(r){return r.json()}).then(function(d){D=d;$("emp").textContent=d.cfg.empresa;$("sub").textContent=(d.cfg.servico?d.cfg.servico.charAt(0).toUpperCase()+d.cfg.servico.slice(1)+(d.cfg.cidade?" em "+d.cfg.cidade:""):"")+" · resultados do site";desenhar()})}
+function agora(){fetch(C.dados.replace("stats-dados","stats-agora"),{headers:{"X-WP-Nonce":C.nonce}}).then(function(r){return r.json()}).then(function(d){var n=+d.agora||0,pg=Object.keys(d.paginas||{}).map(function(k){return k+" ("+d.paginas[k]+")"}).join(" · ");$("ag").innerHTML='<span style="width:10px;height:10px;border-radius:50%;background:'+(n?"#16a34a":"#94a3b8")+(n?";box-shadow:0 0 0 4px #bbf7d0":"")+'"></span><b style="font-size:18px">'+n+'</b><span>'+(n===1?"pessoa":"pessoas")+' no site agora</span>'+(pg?'<span style="color:#5b6b78;font-size:13px">· vendo: '+pg.replace(/&/g,"&amp;").replace(/</g,"&lt;")+'</span>':'')+'<span style="margin-left:auto;color:#94a3b8;font-size:12px">atualiza sozinho</span>'}).catch(function(){})}
+function carregar(){agora();fetch(C.dados,{headers:{"X-WP-Nonce":C.nonce}}).then(function(r){return r.json()}).then(function(d){D=d;$("emp").textContent=d.cfg.empresa;$("sub").textContent=(d.cfg.servico?d.cfg.servico.charAt(0).toUpperCase()+d.cfg.servico.slice(1)+(d.cfg.cidade?" em "+d.cfg.cidade:""):"")+" · resultados do site";desenhar()})}
 function desenhar(){var pp=periodo(),n=pp.n,dias=pp.dias,lim=dias[0],fim=dias[dias.length-1],V=(D.visitas&&D.visitas.dias)||{},L=D.leads||[],S=D.snap||{};
  $("pt").textContent="Período: "+pp.txt+" · visitas guardadas apenas a partir de quando o contador foi instalado.";$("oi").style.display=D.cfg.inicio?"":"none";
  var lp=L.filter(function(x){return dia(x.criado)>=lim&&dia(x.criado)<=fim}),cont=lp.filter(function(x){return x.canal==="whatsapp"||x.canal==="telefone"||x.canal==="formulario"}),wa=lp.filter(function(x){return x.canal==="whatsapp"}).length,tl=lp.filter(function(x){return x.canal==="telefone"}).length,fo=lp.filter(function(x){return x.canal==="formulario"}).length;
@@ -1868,12 +1890,12 @@ function sim(){var v=+$("sv").value,c=+$("sc").value/100,f=+$("sf").value/100,t=
   +'<div class="rs">Diferença a favor do site: <b>'+R(a.lq-b.lq)+' por mês</b> · <b>'+R((a.lq-b.lq)*12)+' em 12 meses</b>.</div>'
   +(m&&a.be?'<div class="rs al">Para o aluguel se pagar você precisa de cerca de <b>'+fmt1(a.be)+' venda'+(a.be>1.05?"s":"")+' por mês</b> (≈ <b>'+fmt1(f?a.be/f:0)+' contatos</b>). Nesta simulação você faz <b>'+fmt1(a.vd)+'</b> — '+(a.vd>=a.be?"o aluguel se paga e ainda sobra lucro.":"ainda abaixo do ponto de equilíbrio.")+'</div>':'')
   +'<p class="s" style="margin-top:8px">Valores são uma projeção feita com os números ao lado, não uma garantia.</p>'}
-$("t1").onclick=function(){abas(1)};$("t2").onclick=function(){abas(2)};PARES.forEach(function(q){$(q[0]).oninput=sinc;$(q[1]).oninput=sinc});$("per").onchange=function(){var c=this.value==="custom";$("pc").style.display=c?"":"none";if(c&&!$("de").value){$("de").value=(D.cfg.inicio||iso(new Date(Date.now()-29*864e5)));$("ate").value=iso(new Date())}desenhar()};$("de").onchange=desenhar;$("ate").onchange=desenhar;$("pr").onclick=function(){window.print()};carregar();
+$("t1").onclick=function(){abas(1)};$("t2").onclick=function(){abas(2)};PARES.forEach(function(q){$(q[0]).oninput=sinc;$(q[1]).oninput=sinc});$("per").onchange=function(){var c=this.value==="custom";$("pc").style.display=c?"":"none";if(c&&!$("de").value){$("de").value=(D.cfg.inicio||iso(new Date(Date.now()-29*864e5)));$("ate").value=iso(new Date())}desenhar()};$("de").onchange=desenhar;$("ate").onchange=desenhar;$("pr").onclick=function(){window.print()};carregar();setInterval(agora,20000);
 JS;
     $html = '<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Resultados</title><style>' . $css . '</style></head><body>'
       . '<div class="top"><div class="in"><div><h1 id="emp">Resultados</h1><p id="sub"></p></div><div class="ctl"><a class="bk" href="' . esc_url($cfg['u_crm']) . '">← Voltar ao CRM</a>' . ($cfg['papel'] === 'admin' ? '<a class="bk" href="' . esc_url($cfg['u_admin']) . '">⚙ Administração</a>' : '') . '<select id="per"><option value="7">7 dias</option><option value="30" selected>30 dias</option><option value="90">90 dias</option><option value="ini" id="oi">Desde o início do aluguel</option><option value="custom">Personalizado…</option></select><span id="pc" style="display:none"> <input type="date" id="de"> até <input type="date" id="ate"></span><button id="pr">Imprimir / PDF</button>'
       . (!empty($cfg['sair']) ? ' <a href="?sair=1" style="color:#cfe8fb;margin-left:10px;font-size:13px">sair</a>' : '') . '</div></div></div><main>'
-      . '<p class="s" id="pt" style="margin:0 0 10px;color:#41525f"></p><div class="kp" id="kp"></div>'
+      . '<p class="s" id="pt" style="margin:0 0 10px;color:#41525f"></p><div id="ag" style="margin:0 0 12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:#fff;border:1px solid #dbe3ea;border-radius:12px;padding:10px 14px;font-size:14px"><span style="width:10px;height:10px;border-radius:50%;background:#94a3b8"></span><span>Pessoas no site agora: carregando…</span></div><div class="kp" id="kp"></div>'
       . '<div class="g2"><div class="card"><h2>Seu funil em números reais</h2><p class="s">O caminho de quem visitou o site no período escolhido.</p><div id="fn"></div></div><div style="display:grid;gap:14px"><div class="card"><h2>De onde vêm as visitas</h2><p class="s">Canais que trazem clientes.</p><div id="or"></div></div><div class="card"><h2>Como as pessoas entram em contato</h2><p class="s">Canal escolhido por quem decidiu falar com você.</p><div id="cc"></div></div><div class="card"><h2>Dias e horários com mais contatos</h2><p class="s">Útil para saber quando ter alguém atendendo.</p><div id="dh"></div></div></div></div>'
       . '<div class="card sm2" style="margin-top:14px"><div class="tabs"><button id="t1" class="on">Simulação 1 · Resumo</button><button id="t2">Simulação 2 · Completa</button></div>'
       . '<div id="s1"><h2>Seu site x anúncios pagos</h2><p class="s">Mexa nos números: os dois lados mudam juntos. É o mesmo tráfego e a mesma taxa de resultado; a diferença está no que cada um custa.</p><div class="sg"><div class="si">'

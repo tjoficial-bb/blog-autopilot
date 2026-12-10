@@ -687,6 +687,13 @@ def main() -> None:
                 continue
             try:
                 res = stats_sync.definir_acesso(b, args.kw or "") if args.acao == "crm-acesso" else stats_sync.sincronizar(b)
+                if args.acao == "stats":
+                    try:
+                        from autopilot import ga4 as _g4
+                        if _g4.dados(b).get("property_id"):
+                            _g4.resumo(b)
+                    except Exception as e:  # noqa: BLE001
+                        print(f"[{key}] ga4 resumo: {str(e)[:200]}")
                 print(f"[{key}] {args.acao.upper()}:", *res, sep="\n  - ", flush=True)
             except Exception as e:  # noqa: BLE001
                 print(f"[{key}] {args.acao.upper()} erro: {str(e)[:200]}", flush=True)
@@ -696,6 +703,11 @@ def main() -> None:
         # --kw "G-XXXX|123456789" (id de medicao | id da propriedade) ou vazio para criar sozinho pela conta de servico
         from autopilot import ga4
         print(f"[{args.blog}] GA4:", *ga4.configurar(blogs[args.blog], args.kw or ""), sep="\n  - ")
+        try:
+            rs = ga4.resumo(blogs[args.blog])
+            print(f"[{args.blog}] GA4 resumo:", {k: rs.get(k) for k in ("d7", "tempo_real", "erro")})
+        except Exception as e:  # noqa: BLE001
+            print(f"[{args.blog}] GA4 resumo: {str(e)[:200]}")
         return
 
     if args.acao == "corrigir-textos":
@@ -1441,6 +1453,12 @@ def main() -> None:
                     seo_data.gsc_diario(blog)
                 except Exception as e:  # noqa: BLE001
                     print(f"[{key}] gsc diario: {str(e)[:200]}")
+                try:
+                    from autopilot import ga4 as _ga4
+                    if _ga4.dados(blog).get("property_id"):
+                        _ga4.resumo(blog)
+                except Exception as e:  # noqa: BLE001
+                    print(f"[{key}] ga4 resumo: {str(e)[:200]}")
                 try:
                     from autopilot import bing as _bg
                     if _bg.enabled():

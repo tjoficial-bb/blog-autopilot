@@ -12,7 +12,7 @@ from __future__ import annotations
 
 import json
 import os
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 from typing import Any
 
 from .config import ROOT, Blog
@@ -147,8 +147,8 @@ def configurar(blog: Blog, kw: str = "") -> list[str]:
     return msgs
 
 
-def _relatorio(s, prop: str, corpo: dict) -> list[dict]:
-    r = s.post(f"{DATA}/properties/{prop}:runReport", json=corpo, timeout=60)
+def _relatorio(s, prop: str, corpo: dict, metodo: str = "runReport") -> list[dict]:
+    r = s.post(f"{DATA}/properties/{prop}:{metodo}", json=corpo, timeout=60)
     if not r.ok:
         raise RuntimeError(_erro(r))
     j = r.json()
@@ -216,4 +216,42 @@ def link_looker(blog: Blog) -> dict[str, str]:
         out["search_console"] = ("https://lookerstudio.google.com/reporting/create?r.reportName=" + quote(f"{dom} - Search Console")
                                  + "&ds.ds0.connector=searchConsole&ds.ds0.siteUrl=" + quote(gp, safe="")
                                  + "&ds.ds0.tableType=SITE_IMPRESSION&ds.ds0.searchType=WEB")
+    return out
+
+
+def tempo_real(blog: Blog) -> dict[str, Any]:
+    """Pessoas no site agora (ultimos 30 min do GA4 em tempo real) e paginas que estao vendo."""
+    d = dados(blog)
+    prop = d.get("property_id")
+    s, _ = _sessao()
+    if not prop or not s:
+        return {}
+    try:
+        tot = _relatorio(s, prop.replace("properties/", ""), {"metrics": [{"name": "activeUsers"}]}, "runRealtimeReport")
+        pg = _relatorio(s, prop.replace("properties/", ""), {"dimensions": [{"name": "unifiedScreenName"}], "metrics": [{"name": "activeUsers"}],
+                                                              "orderBys": [{"metric": {"metricName": "activeUsers"}, "desc": True}], "limit": 5}, "runRealtimeReport")
+    except Exception as e:  # noqa: BLE001
+        return {"erro": str(e)[:200]}
+    return {"agora": (tot[0].get("activeUsers", 0) if tot else 0),
+            "paginas": [{"pagina": x.get("unifiedScreenName", ""), "usuarios": x.get("activeUsers", 0)} for x in pg]}
+
+
+def resumo(blog: Blog) -> dict[str, Any]:
+    """Resumo do GA4 para o painel: 7 e 28 dias de visitas e cliques (WhatsApp, telefone, formulario) + gente online agora."""
+    d = dados(blog)
+    prop = d.get("property_id")
+    if not prop:
+        return {}
+    r7, r28 = relatorio(blog, 7), relatorio(blog, 28)
+    if not r28 or r28.get("erro"):
+        return {"erro": (r28 or {}).get("erro", "sem dados")}
+
+    def cut(r):
+        c = r.get("contatos") or {}
+        return {"usuarios": r.get("usuarios", 0), "sessoes": r.get("sessoes", 0), "paginas_vistas": r.get("visualizacoes", 0),
+                "cliques_whatsapp": c.get("clique_whatsapp", 0), "cliques_telefone": c.get("clique_telefone", 0),
+                "formularios": c.get("generate_lead", 0), "vendas": c.get("venda_fechada", 0)}
+    out = {"atualizado": datetime.now().isoformat(timespec="minutes"), "d7": cut(r7 or {}), "d28": cut(r28), "canais": r28.get("canais", {}),
+           "paginas": r28.get("paginas", {}), "tempo_real": tempo_real(blog)}
+    write_json(blog.data_dir / "ga4_resumo.json", out)
     return out
