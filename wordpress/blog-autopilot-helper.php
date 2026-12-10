@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Blog Autopilot Helper
  * Description: Blog Autopilot: campos SEO (Rank Math/Yoast/All in One SEO) pela API, barra de CTA no celular, robots.txt liberado para IAs, /llms.txt e aviso IndexNow (Bing/ChatGPT) ao publicar.
- * Version: 1.55
+ * Version: 1.56
  *
  * Instalacao: envie este arquivo para wp-content/mu-plugins/ (crie a pasta se nao existir).
  * Ou compacte em .zip e instale em Plugins > Adicionar novo > Enviar plugin.
@@ -19,7 +19,7 @@ if (defined('BAP_CARREGADO') || function_exists('bap_indexnow_key')) {
     return;
 }
 define('BAP_CARREGADO', __FILE__);
-defined('BAP_VERSION') || define('BAP_VERSION', '1.55');
+defined('BAP_VERSION') || define('BAP_VERSION', '1.56');
 // Seguranca: se este arquivo causar um erro fatal, volta sozinho para a copia anterior (.bak) no proximo acesso
 register_shutdown_function(function () {
     $e = error_get_last();
@@ -1855,11 +1855,11 @@ function abas(a){$("s1").style.display=a===1?"":"none";$("s2").style.display=a==
 function sim(){var v=+$("sv").value,c=+$("sc").value/100,f=+$("sf").value/100,t=+$("st").value,mg=1,cp=+$("sk").value,ca=+$("sj").value/100,m=+(D.cfg.mensalidade||0);
  $("lv").textContent=N(v);$("lc").textContent=$("sc").value.replace(".",",")+"%";$("lf").textContent=$("sf").value+"%";$("lt").textContent=R(t);$("lk").textContent=R(cp);$("lj").textContent=$("sj").value.replace(".",",")+"%";$("lg").textContent=R(+$("sh").value);
  function cen(inv,ct){var vd=ct*f,rc=vd*t,lb=rc*mg,lq=lb-inv;return{ct:ct,vd:vd,rc:rc,lb:lb,inv:inv,lq:lq,roi:inv?lq/inv*100:null,cpc:ct?inv/ct:0,cpv:vd?inv/vd:0,be:t*mg?inv/(t*mg):0}}
- var a=cen(m,v*c),cn=ca?a.ct/ca:0,b=cen(cn*cp+(+$("sh").value),a.ct),pc=function(x){return x==null?"—":Math.round(x).toLocaleString("pt-BR")+"%"};
+ var a=cen(m,v*c),cn=v,b=cen(cn*cp+(+$("sh").value),v*ca),pc=function(x){return x==null?"—":Math.round(x).toLocaleString("pt-BR")+"%"};
  function lin(nome,fa,fb,fm,melhor,cl){var x=fa(a),y=fb(b),ca_="",cb="";if(melhor){var ga=melhor>0?x>=y:x<=y;ca_=ga?"w":"l";cb=ga?"l":"w"}return'<tr'+(cl?' class="'+cl+'"':"")+'><td>'+nome+'</td><td class="'+ca_+'">'+fm(x)+'</td><td class="'+cb+'">'+fm(y)+'</td></tr>'}
  var id=function(o){return o},o1=function(k){return function(o){return o[k]}};
- $("so").innerHTML='<table class="cmp"><tr><th></th><th>Com o seu site<br><small>aluguel '+R(m)+'/mês</small></th><th>Com anúncios pagos<br><small>mesmos contatos</small></th></tr>'
-  +lin("Visitas / cliques",function(){return v},function(){return cn},N,0)+lin("Contatos por mês",o1("ct"),o1("ct"),fmt1,1)+lin("Vendas por mês",o1("vd"),o1("vd"),fmt1,1)
+ $("so").innerHTML='<table class="cmp"><tr><th></th><th>Com o seu site<br><small>aluguel '+R(m)+'/mês</small></th><th>Com anúncios pagos<br><small>mesmo tráfego</small></th></tr>'
+  +lin("Visitas / cliques",function(){return v},function(){return v},N,0)+lin("Contatos por mês",o1("ct"),o1("ct"),fmt1,1)+lin("Vendas por mês",o1("vd"),o1("vd"),fmt1,1)
   +lin("Receita",o1("rc"),o1("rc"),R,1)+lin("Custo dos cliques",function(){return 0},function(){return cn*cp},R,-1)+lin("Gestor de tráfego pago",function(){return 0},function(){return +$("sh").value},R,-1)+lin("Investimento do mês",o1("inv"),o1("inv"),R,-1)
   +lin("Resultado (receita − investimento)",o1("lq"),o1("lq"),R,1,"t")+lin("Retorno sobre o investimento",function(o){return o.roi},function(o){return o.roi},pc,1)
   +lin("Custo por contato",o1("cpc"),o1("cpc"),R,-1)+lin("Custo por venda",o1("cpv"),o1("cpv"),R,-1)+'</table>'
@@ -1878,7 +1878,7 @@ JS;
       . '<b class="gr">Tráfego e resultado (valem para os dois)</b><label>Visitas por mês no site (e cliques nos anúncios): <b id="l7"></b></label><input id="sv1" type="range" min="10" max="2000" step="10"><label>Dessas visitas, quantas chamam (WhatsApp, telefone ou formulário): <b id="l8"></b></label><input id="sp1" type="range" min="0.5" max="40" step="0.5">'
       . '<label>Dos que chamam, quantos fecham venda: <b id="l5"></b></label><input id="sy" type="range" min="5" max="90" step="5"><label>Valor médio de cada venda: <b id="l3"></b></label><input id="sq" type="range" min="50" max="3000" step="10">'
       . '<b class="gr">Custos</b><label>Aluguel do site por mês: <b id="l9"></b></label><input id="sm1" type="range" min="0" max="5000" step="50"><label>Custo por clique no Google Ads: <b id="l4"></b></label><input id="sz" type="range" min="1" max="40" step="0.5"><label>Gestor de tráfego pago por mês: <b id="l6"></b></label><input id="sg" type="range" min="0" max="5000" step="50"></div><div id="s1o"></div></div></div>'
-      . '<div id="s2" style="display:none"><h2>Simulação completa em reais</h2><p class="s">Compare o seu site com anúncios pagos: quantos cliques você teria de comprar para trazer os mesmos contatos.</p><div class="sg"><div class="si">'
+      . '<div id="s2" style="display:none"><h2>Simulação completa em reais</h2><p class="s">Compare o seu site com anúncios pagos usando o mesmo tráfego: as visitas do site e os cliques comprados são iguais; cada lado converte com a sua própria taxa.</p><div class="sg"><div class="si">'
       . '<label>Visitas por mês: <b id="lv"></b></label><input id="sv" type="range" min="50" max="10000" step="50"><label>Visitas que viram contato: <b id="lc"></b></label><input id="sc" type="range" min="0.5" max="15" step="0.5">'
       . '<label>Contatos que viram venda: <b id="lf"></b></label><input id="sf" type="range" min="5" max="90" step="5"><label>Valor médio de cada serviço: <b id="lt"></b></label><input id="st" type="range" min="50" max="3000" step="10">'
       . '<label>Custo por clique nos anúncios: <b id="lk"></b></label><input id="sk" type="range" min="1" max="40" step="0.5">'
