@@ -885,10 +885,12 @@ def main() -> None:
             if (args.blog and key != args.blog) or (not args.blog and _pf(b).get("tipo_site") != "aluguel"):
                 continue
             try:
+                from autopilot import aluguel as _alu
+                print(f"[{key}] BUSCAS DA CIDADE: {_alu.atualizar_ideias(b, forcar=(args.kw or '') in ('atualizar', 'tudo'))}")
                 c = cobertura.calcular(b)
                 r = c.get("resumo") or {}
                 print(f"[{key}] COBERTURA: {r.get('pct_coberta')}% do volume tem pagina; {r.get('n_lacuna')} buscas ({r.get('lacuna')}/mes) sem pagina")
-                if (args.kw or "") in ("", "completar", "tudo"):
+                if (args.kw or "") in ("", "completar", "atualizar", "tudo"):
                     for m in cobertura.completar(b):
                         print(f"[{key}] FILA: {m}")
                 if (args.kw or "") in ("enriquecer", "tudo"):

@@ -164,6 +164,70 @@ def estrategia(nicho: str, cidade: str) -> dict:
     return res
 
 
+def atualizar_ideias(blog, forcar: bool = False, max_dias: int = 7) -> str:
+    """Renova as buscas reais da cidade (Google Ads, filtradas pela cidade) que alimentam a cobertura e as pautas.
+    Pesquisa o servico e os subservicos (pia, ralo, esgoto...), junta com o que ja havia e guarda so o que tem a ver com o nicho."""
+    from .pipeline import preferencias
+    lead = preferencias(blog).get("lead") or {}
+    servico, cidade, uf = (lead.get("servico") or "").strip(), (lead.get("cidade") or "").strip(), (lead.get("uf") or "").strip().upper()
+    if not servico or not cidade:
+        return "sem servico/cidade configurados"
+    arq = DATA_DIR / "aluguel" / f"{slug(servico)}-{slug(cidade)}.json"
+    est = read_json(arq, {})
+    if not est:
+        return "sem estrategia guardada (monte a estrategia primeiro)"
+    if not forcar and est.get("ideias_atualizadas"):
+        try:
+            if (datetime.now() - datetime.fromisoformat(est["ideias_atualizadas"])).days < max_dias:
+                return "buscas da cidade ja atualizadas esta semana"
+        except ValueError:
+            pass
+    nome, uf2, sigla = _cidade(f"{cidade}, {uf}")
+    loc = _local(nome, uf2)
+    antigas = [i for i in est.get("ideias") or [] if i.get("keyword")]
+    base = [servico, f"{servico} 24 horas", f"{servico} preço", f"{servico} perto de mim", f"{servico} {nome.lower()}"] + ([f"{servico} {sigla}"] if sigla else [])
+    subs = [str(x.get("keyword")) for x in est.get("servicos") or [] if x.get("keyword")] + [str(x.get("keyword")) for x in est.get("regioes") or [] if x.get("keyword")]
+    topo = [i["keyword"] for i in sorted(antigas, key=lambda i: -(i.get("volume") or 0))[:20]]
+    sementes = list(dict.fromkeys(dataforseo._limpa_kw(k) for k in base + subs + topo if k))
+    novas: dict[str, dict] = {}
+    erros = []
+    for i in range(0, min(len(sementes), 40), 20):
+        try:
+            rows = dataforseo._post("keywords_data/google_ads/keywords_for_keywords/live",
+                                    [{"keywords": sementes[i:i + 20], **loc, "sort_by": "search_volume"}])
+        except Exception as e:  # noqa: BLE001
+            erros.append(str(e)[:120])
+            continue
+        for r in rows:
+            k = str(r.get("keyword") or "").strip().lower()
+            if k and (r.get("search_volume") or 0) >= 10:
+                novas[k] = {"keyword": k, "volume": r.get("search_volume") or 0, "cpc": r.get("cpc") or 0}
+    if not novas:
+        return "nenhuma busca nova (" + (erros[0] if erros else "sem resultado") + ")"
+    # so o que tem a ver com o nicho: radical do servico ou termos dos subservicos (pia, ralo, esgoto...)
+    cidade_tok = set(slug(nome).split("-")) | {"bh", "mg", "minas", "gerais", "belo", "horizonte"}
+    generico = {"de", "do", "da", "em", "para", "com", "por", "24", "horas", "hora", "preco", "perto", "mim", "melhor", "barato", "orcamento"} | cidade_tok
+    termos = {t[:6] for k in [servico] + subs for t in slug(k).split("-") if len(t) >= 4 and t not in generico}
+    def relevante(k: str) -> bool:
+        return any(t[:6] in termos for t in slug(k).split("-") if len(t) >= 4)
+    uniao = {i["keyword"].lower(): i for i in antigas}
+    uniao.update({k: v for k, v in novas.items() if relevante(k)})
+    ideias = sorted(uniao.values(), key=lambda x: -(x.get("volume") or 0))[:300]
+    est.update({"ideias": ideias, "buscas_mes": sum(i.get("volume") or 0 for i in ideias),
+                "valor_cliques_usd": round(sum((i.get("volume") or 0) * (i.get("cpc") or 0) for i in ideias)),
+                "ideias_atualizadas": datetime.now().isoformat(timespec="seconds"), "ideias_fonte": "google_ads" if google_ads_ativo() else "dataforseo"})
+    write_json(arq, est)
+    return f"{len(ideias)} buscas da cidade ({len(ideias) - len(antigas)} novas), {est['buscas_mes']} buscas/mes"
+
+
+def google_ads_ativo() -> bool:
+    try:
+        from . import google_ads
+        return google_ads.enabled()
+    except Exception:  # noqa: BLE001
+        return False
+
+
 def pautas_do_site(estrat: dict) -> list[dict]:
     """Transforma a estrategia na fila do site novo: servicos primeiro, depois regioes, depois artigos."""
     vol = {i["keyword"].lower(): i for i in estrat.get("ideias") or []}

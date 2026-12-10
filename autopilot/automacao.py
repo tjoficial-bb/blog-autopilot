@@ -307,9 +307,12 @@ def rodar_agenda(blog: Blog, hoje: int) -> list[str]:
             out.append(f"concorrentes: erro {str(e)[:150]}")
     if p.get("tipo_site") == "aluguel":  # buscas reais da cidade: paginas que faltam (semanal) e paginas que melhorar (diario)
         try:
-            from . import cobertura
+            from . import aluguel as _alu, cobertura
+            out.append("buscas da cidade: " + _alu.atualizar_ideias(blog))   # Google Ads por cidade, 1x por semana
             cobertura.calcular(blog)
-            if hoje_e_dia(p, "palavras", hoje) and len(read_json(blog.data_dir / "queue.json", [])) < 8:
+            # pautas vindas da demanda real da cidade: repoe sempre que acabam (a fila geral pode ter outros temas)
+            demanda = [q for q in read_json(blog.data_dir / "queue.json", []) if str(q.get("origem", "")).startswith("aluguel")]
+            if hoje_e_dia(p, "palavras", hoje) and len(demanda) < 8:
                 out += ["cobertura: " + m for m in cobertura.completar(blog)]
             if hoje_e_dia(p, "melhorar", hoje):
                 out += ["cobertura: " + m for m in cobertura.enriquecer(blog, max_por_dia=1)]
