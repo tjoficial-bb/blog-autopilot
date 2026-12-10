@@ -1316,7 +1316,10 @@ def main() -> None:
                 continue
             if args.acao == "confianca":
                 from autopilot import legal
-                print(f"[{key}]", *legal.paginas_confianca(b, "JM DIGITAL", "jadermourabh@gmail.com"), sep="\n  - ")
+                if (args.kw or "") == "google":   # privacidade e termos para a verificacao de marca do Google Cloud
+                    print(f"[{key}]", *legal.paginas_google(b, "JM DIGITAL", "jadermourabh@gmail.com"), sep="\n  - ")
+                else:
+                    print(f"[{key}]", *legal.paginas_confianca(b, "JM DIGITAL", "jadermourabh@gmail.com"), sep="\n  - ")
             else:
                 from autopilot import links_internos
                 print(f"[{key}]", *links_internos.run(b), sep="\n  - ")

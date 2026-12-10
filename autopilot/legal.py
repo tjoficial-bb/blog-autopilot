@@ -149,3 +149,60 @@ def paginas_confianca(blog: Blog, empresa: str, email: str) -> list[str]:
             feitos.append(f"Link no rodape de '{titulo}': {str(e)[:100]}")
     registrar(blog.data_dir, "pagina legal", "Über uns e Redaktionsrichtlinien", blog.url, feitos)
     return feitos
+
+
+PRIVACIDADE_GOOGLE = """<h2>Privacy Policy</h2>
+<p><em>Last updated: December 10, 2026</em></p>
+<p>This Privacy Policy describes how <strong>Blog Autopilot</strong>, an internal publishing and keyword-research tool operated by {empresa}
+(<a href="{base}">{site}</a>), handles information. Contact: <a href="mailto:{email}">{email}</a>.</p>
+<h2>What Blog Autopilot does</h2>
+<p>Blog Autopilot helps the operator research keywords and manage the content of the websites it owns. For keyword research it uses the
+Google Ads API (Keyword Planner) through a service account that the operator authorised on the operator's own Google Ads manager account.</p>
+<h2>Google user data</h2>
+<ul>
+<li><strong>Access:</strong> the tool reads keyword ideas, search-volume estimates, cost-per-click estimates and ad-competition levels returned by the Google Ads API. It does not read, create or change campaigns, ads, billing data or personal data of any third party.</li>
+<li><strong>Use:</strong> this information is used only to decide which topics to write about on the operator's websites.</li>
+<li><strong>Storage:</strong> keyword results are cached on the operator's private systems for up to one month to avoid repeated requests. No Google user data of other people is collected.</li>
+<li><strong>Sharing:</strong> we do not sell, rent or share this data with third parties, and we do not use it for advertising or to train generalised machine-learning models. Use of information received from Google APIs adheres to the Google API Services User Data Policy, including the Limited Use requirements.</li>
+</ul>
+<h2>Visitors of our websites</h2>
+<p>Our websites may use analytics and contact forms. If you contact us, we use your message and email address only to reply to you. You may ask us to access or delete your data at any time by writing to <a href="mailto:{email}">{email}</a>.</p>
+<h2>Security and changes</h2>
+<p>Access keys are stored as encrypted secrets and are not published. We may update this policy; the date above shows the latest revision.</p>"""
+
+TERMOS_GOOGLE = """<h2>Terms of Service</h2>
+<p><em>Last updated: December 10, 2026</em></p>
+<p>These Terms apply to the use of <a href="{base}">{site}</a> and of <strong>Blog Autopilot</strong>, an internal tool operated by {empresa}.
+By using the website you agree to them.</p>
+<h2>1. The tool</h2>
+<p>Blog Autopilot is operated for the owner's own websites. It is not offered to the public, and no account or sign-in is available to visitors.</p>
+<h2>2. Website content</h2>
+<p>Content is provided for general information only and is not professional advice. Some pages contain affiliate links; we may earn a commission at no extra cost to you.</p>
+<h2>3. Third-party services</h2>
+<p>The tool relies on third-party services, including the Google Ads API. Their own terms and policies apply to those services.</p>
+<h2>4. Liability</h2>
+<p>The website and the tool are provided "as is", without warranties of any kind. To the extent permitted by law, we are not liable for losses resulting from their use.</p>
+<h2>5. Contact and changes</h2>
+<p>Questions: <a href="mailto:{email}">{email}</a>. We may update these Terms at any time; the date above shows the latest revision.</p>"""
+
+
+def paginas_google(blog: Blog, empresa: str, email: str) -> list[str]:
+    """Privacidade e termos genericos (ingles) para a verificacao de marca do Google Cloud; linka no rodape."""
+    import re
+    wp = WordPress(blog)
+    site = blog.url.split("//")[-1].strip("/")
+    feitos = []
+    for titulo, slug, modelo in (("Privacy Policy", "privacy-policy", PRIVACIDADE_GOOGLE), ("Terms of Service", "terms-of-service", TERMOS_GOOGLE)):
+        conteudo = re.sub(r"\s*\n\s*", " ", modelo.format(site=site, empresa=h.escape(empresa), email=h.escape(email), base=blog.url))
+        data = {"title": titulo, "slug": slug, "content": conteudo, "status": "publish", "comment_status": "closed", "ping_status": "closed"}
+        atual = _page(wp, slug)
+        r = wp.session.post(f"{wp.base}/pages/{atual['id']}" if atual else f"{wp.base}/pages", json=data, timeout=60)
+        r.raise_for_status()
+        page = r.json()
+        feitos.append(f"Pagina '{titulo}' {'atualizada' if atual else 'criada'}: {page.get('link')}")
+        try:
+            feitos.append(link_rodape(wp, page, titulo))
+        except Exception as e:  # noqa: BLE001
+            feitos.append(f"Link no rodape de '{titulo}': {str(e)[:100]}")
+    registrar(blog.data_dir, "pagina legal", "Privacy Policy e Terms of Service", blog.url, feitos)
+    return feitos
