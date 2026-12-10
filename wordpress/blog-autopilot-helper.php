@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Blog Autopilot Helper
  * Description: Blog Autopilot: campos SEO (Rank Math/Yoast/All in One SEO) pela API, barra de CTA no celular, robots.txt liberado para IAs, /llms.txt e aviso IndexNow (Bing/ChatGPT) ao publicar.
- * Version: 1.59
+ * Version: 1.60
  *
  * Instalacao: envie este arquivo para wp-content/mu-plugins/ (crie a pasta se nao existir).
  * Ou compacte em .zip e instale em Plugins > Adicionar novo > Enviar plugin.
@@ -19,7 +19,7 @@ if (defined('BAP_CARREGADO') || function_exists('bap_indexnow_key')) {
     return;
 }
 define('BAP_CARREGADO', __FILE__);
-defined('BAP_VERSION') || define('BAP_VERSION', '1.59');
+defined('BAP_VERSION') || define('BAP_VERSION', '1.60');
 // Seguranca: se este arquivo causar um erro fatal, volta sozinho para a copia anterior (.bak) no proximo acesso
 register_shutdown_function(function () {
     $e = error_get_last();
@@ -556,6 +556,11 @@ function bap_online_ping($r) {
 }
 }
 add_action('rest_api_init', function () {
+    register_rest_route('autopilot/v1', '/agora-n', array('methods' => 'GET', 'permission_callback' => '__return_true', 'callback' => function () {
+        $o = get_transient('bap_online'); $n = 0; $t = time();
+        if (is_array($o)) foreach ($o as $x) { if ($t - (int) $x[0] <= 75) $n++; }
+        return array('agora' => $n);
+    }));
     register_rest_route('autopilot/v1', '/agora', array('methods' => 'POST', 'permission_callback' => '__return_true', 'callback' => 'bap_online_ping'));
     register_rest_route('autopilot/v1', '/visita', array('methods' => 'POST', 'permission_callback' => '__return_true', 'callback' => 'bap_visita_registrar'));
     register_rest_route('autopilot/v1', '/visitas', array('methods' => 'GET', 'permission_callback' => function () { return current_user_can('manage_options'); },
