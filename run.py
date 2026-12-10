@@ -1318,6 +1318,8 @@ def main() -> None:
                 from autopilot import legal
                 if (args.kw or "") == "google-rodape":
                     print(f"[{key}]", *legal.achar_rodape(b), sep="\n  - ")
+                elif (args.kw or "") == "google-links":
+                    print(f"[{key}]", legal.rodape_google(b, [("Privacy Policy", b.url.rstrip("/") + "/privacy-policy/"), ("Terms of Service", b.url.rstrip("/") + "/terms-of-service/")]))
                 elif (args.kw or "") == "google":   # privacidade e termos para a verificacao de marca do Google Cloud
                     print(f"[{key}]", *legal.paginas_google(b, "JM DIGITAL", "jadermourabh@gmail.com"), sep="\n  - ")
                 else:

@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Blog Autopilot Helper
  * Description: Blog Autopilot: campos SEO (Rank Math/Yoast/All in One SEO) pela API, barra de CTA no celular, robots.txt liberado para IAs, /llms.txt e aviso IndexNow (Bing/ChatGPT) ao publicar.
- * Version: 1.69
+ * Version: 1.70
  *
  * Instalacao: envie este arquivo para wp-content/mu-plugins/ (crie a pasta se nao existir).
  * Ou compacte em .zip e instale em Plugins > Adicionar novo > Enviar plugin.
@@ -19,7 +19,7 @@ if (defined('BAP_CARREGADO') || function_exists('bap_indexnow_key')) {
     return;
 }
 define('BAP_CARREGADO', __FILE__);
-defined('BAP_VERSION') || define('BAP_VERSION', '1.69');
+defined('BAP_VERSION') || define('BAP_VERSION', '1.70');
 // Seguranca: se este arquivo causar um erro fatal, volta sozinho para a copia anterior (.bak) no proximo acesso
 register_shutdown_function(function () {
     $e = error_get_last();
@@ -202,10 +202,26 @@ add_action('rest_api_init', function () {
         'callback' => function ($req) {
             $e = sanitize_key($req->get_param('cta_estilo'));
             if (in_array($e, array('barra', 'flutuante', 'ambos', 'nenhum'), true)) update_option('bap_cta_estilo', $e);
-            return array('cta_estilo' => get_option('bap_cta_estilo', 'ambos'));
+            $rl = $req->get_param('rodape_legal');   // links fixos no fim de todas as paginas (ex.: privacidade e termos)
+            if (is_array($rl)) {
+                $lim = array();
+                foreach (array_slice($rl, 0, 6) as $i) {
+                    if (!empty($i['t']) && !empty($i['u'])) $lim[] = array('t' => sanitize_text_field($i['t']), 'u' => esc_url_raw($i['u']));
+                }
+                update_option('bap_rodape_legal', $lim);
+            }
+            return array('cta_estilo' => get_option('bap_cta_estilo', 'ambos'), 'rodape_legal' => get_option('bap_rodape_legal', array()));
         },
     ));
 });
+add_action('wp_footer', function () {
+    $l = get_option('bap_rodape_legal', array());
+    if (!is_array($l) || !$l) return;
+    echo '<p class="bap-legal" style="text-align:center;font-size:13px;margin:0;padding:14px 12px;position:relative;z-index:2;background:inherit">';
+    $x = array();
+    foreach ($l as $i) $x[] = '<a href="' . esc_url($i['u']) . '">' . esc_html($i['t']) . '</a>';
+    echo implode(' &middot; ', $x) . '</p>';
+}, 5);
 add_action('wp_head', function () {
     if (!is_singular('post')) return;
     ?>

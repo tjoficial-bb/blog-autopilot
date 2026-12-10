@@ -222,3 +222,12 @@ def achar_rodape(blog: Blog, slug_ref: str = "terms-of-use-and-disclaimer") -> l
             if slug_ref in txt:
                 out.append(f"{rota}: id={it.get('id')} sidebar={it.get('sidebar')} slug={it.get('slug')} tamanho={len(txt)}")
     return out or ["nada encontrado nas rotas widgets/template-parts/templates"]
+
+
+def rodape_google(blog: Blog, links: list[tuple[str, str]]) -> str:
+    """Grava os links de privacidade/termos no rodape de todas as paginas (via plugin helper >= 1.70)."""
+    wp = WordPress(blog)
+    r = wp.session.post(f"{blog.url.rstrip('/')}/?rest_route=/autopilot/v1/config",
+                        json={"rodape_legal": [{"t": t, "u": u} for t, u in links]}, timeout=60)
+    r.raise_for_status()
+    return f"Rodape legal gravado: {r.json().get('rodape_legal')}"
