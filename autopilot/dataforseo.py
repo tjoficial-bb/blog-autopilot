@@ -133,6 +133,10 @@ def _espera_vez(path: str) -> None:
 
 
 def _post(path: str, payload: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    from . import google_ads                      # palavras-chave: Google primeiro; sobra para o DataForSEO o que o Google nao entrega
+    _g = google_ads.como_dataforseo(path, payload)
+    if _g is not None:
+        return _g
     for tentativa in range(6):
         _checar_limite(path)
         _espera_vez(path)
@@ -160,6 +164,12 @@ def _post(path: str, payload: list[dict[str, Any]]) -> list[dict[str, Any]]:
 
 def keyword_ideas(seeds: list[str], country: str, lang: str, limit: int = 300) -> list[dict[str, Any]]:
     """Ideias de palavras-chave a partir de ate 20 sementes (como o Planejador do Google)."""
+    from . import google_ads                      # Google primeiro (gratis); DataForSEO so se o Google falhar
+    if google_ads.enabled():
+        try:
+            return google_ads.keyword_ideas(seeds, country, lang, limit)
+        except Exception as e:  # noqa: BLE001
+            print(f"Google Ads indisponivel ({str(e)[:160]}); usando DataForSEO")
     rows = _post("keywords_data/google_ads/keywords_for_keywords/live", [{
         "keywords": [s[:80] for s in seeds[:20]],
         "location_code": LOCATIONS.get(country.upper(), 2840),
@@ -187,6 +197,12 @@ def _limpa_kw(k: str) -> str:
 
 
 def search_volume(keywords: list[str], country: str, lang: str) -> dict[str, int]:
+    from . import google_ads                      # Google primeiro (gratis); DataForSEO so se o Google falhar
+    if google_ads.enabled():
+        try:
+            return google_ads.search_volume(keywords, country, lang, _limpa_kw)
+        except Exception as e:  # noqa: BLE001
+            print(f"Google Ads indisponivel ({str(e)[:160]}); usando DataForSEO")
     limpos = {}
     for k in keywords[:1000]:
         c = _limpa_kw(k)

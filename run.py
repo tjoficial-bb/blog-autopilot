@@ -63,6 +63,11 @@ def cmd_check(blogs) -> None:
     except Exception as e:  # noqa: BLE001
         print("✘ DataForSEO:", e)
     try:
+        from autopilot import google_ads
+        print("Google Ads (palavras-chave):", google_ads.testar(), "| ligado:", "sim" if google_ads.enabled() else "nao")
+    except Exception as e:  # noqa: BLE001
+        print("✘ Google Ads:", e)
+    try:
         from autopilot import bing
         if bing.enabled():
             sites = [s.get("Url") for s in (bing._get("GetUserSites") or [])]

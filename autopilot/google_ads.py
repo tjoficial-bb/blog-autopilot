@@ -1,0 +1,194 @@
+"""Google Ads API (Planejador de Palavras-chave): ideias, volume, CPC e concorrencia de anuncios.
+
+E o "carro-chefe" da pesquisa de palavras: gratis, e o mesmo dado que o DataForSEO revende.
+O DataForSEO fica so para o que o Google nao entrega (dificuldade de SEO e SERP).
+
+Entra com a MESMA conta de servico do Search Console (GSC_SERVICE_ACCOUNT_JSON), que precisa:
+  1) estar como usuario na conta de gerente do Google Ads (Admin > Acesso e seguranca);
+  2) ter a API do Google Ads ativada no projeto do Cloud, com acesso "Exploracao" ou melhor.
+Configuracao (sem segredos): config/google_ads.json
+  {"ativo": true, "customer_id": "9342372527", "login_customer_id": "9342372527", "versao": "v26"}
+Enquanto "ativo" for falso ou algo der errado, quem chama volta para o DataForSEO.
+"""
+from __future__ import annotations
+
+import json
+import os
+import time
+from datetime import date
+from typing import Any
+
+import requests
+
+from .config import DATA_DIR, ROOT
+
+CFG = ROOT / "config" / "google_ads.json"
+CACHE = DATA_DIR / "google_ads_cache.json"
+SCOPE = "https://www.googleapis.com/auth/adwords"
+
+# Codigos do Google (os mesmos "location_code" do DataForSEO) e idiomas do Google Ads
+LOCATIONS = {"DE": 2276, "FR": 2250, "MX": 2484, "US": 2840, "BR": 2076, "ES": 2724, "GB": 2826}
+IDIOMAS = {"en": 1000, "de": 1001, "fr": 1002, "es": 1003, "pt": 1014}
+
+
+class GoogleAdsIndisponivel(RuntimeError):
+    """Nao configurado ou o Google recusou: quem chama deve usar o DataForSEO."""
+
+
+def _cfg() -> dict[str, Any]:
+    try:
+        return json.loads(CFG.read_text(encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        return {}
+
+
+_off = {"v": False}
+
+
+def enabled() -> bool:
+    """Falso se nao configurado ou se o Google ja falhou nesta execucao (ai vai direto para o DataForSEO)."""
+    c = _cfg()
+    return bool(not _off["v"] and c.get("ativo") and c.get("customer_id") and os.getenv("GSC_SERVICE_ACCOUNT_JSON"))
+
+
+_tok: dict[str, Any] = {"t": None, "exp": 0}
+
+
+def _token() -> str:
+    if _tok["t"] and time.time() < _tok["exp"] - 60:
+        return _tok["t"]
+    key_path = os.getenv("GSC_SERVICE_ACCOUNT_JSON", "")
+    path = key_path if os.path.isabs(key_path) else str(ROOT / key_path)
+    if not key_path or not os.path.exists(path):
+        raise GoogleAdsIndisponivel("chave da conta de servico nao encontrada")
+    from google.auth.transport.requests import Request
+    from google.oauth2 import service_account
+    cr = service_account.Credentials.from_service_account_file(path, scopes=[SCOPE])
+    cr.refresh(Request())
+    _tok.update({"t": cr.token, "exp": cr.expiry.timestamp() if cr.expiry else time.time() + 1800})
+    return cr.token
+
+
+def _post(metodo: str, corpo: dict[str, Any]) -> dict[str, Any]:
+    c = _cfg()
+    cid = str(c["customer_id"]).replace("-", "")
+    headers = {"Authorization": f"Bearer {_token()}", "Content-Type": "application/json"}
+    if c.get("login_customer_id"):
+        headers["login-customer-id"] = str(c["login_customer_id"]).replace("-", "")
+    if os.getenv("GOOGLE_ADS_DEVELOPER_TOKEN"):          # so se o Google ainda pedir
+        headers["developer-token"] = os.environ["GOOGLE_ADS_DEVELOPER_TOKEN"]
+    url = f"https://googleads.googleapis.com/{c.get('versao', 'v26')}/customers/{cid}:{metodo}"
+    for tentativa in range(3):
+        r = requests.post(url, headers=headers, json=corpo, timeout=90)
+        if r.status_code == 429 and tentativa < 2:       # limite de requisicoes do Planejador
+            time.sleep(5 * (tentativa + 1))
+            continue
+        break
+    if not r.ok:
+        if r.status_code in (401, 403, 404):               # sem acesso/permissao: nao insiste nesta execucao
+            _off["v"] = True
+        raise GoogleAdsIndisponivel(f"Google Ads {r.status_code}: {r.text[:300]}")
+    return r.json()
+
+
+def _alvo(country: str, lang: str) -> dict[str, Any]:
+    return {"geoTargetConstants": [f"geoTargetConstants/{LOCATIONS.get(country.upper(), 2840)}"],
+            "language": f"languageConstants/{IDIOMAS.get(lang.lower()[:2], 1000)}",
+            "keywordPlanNetwork": "GOOGLE_SEARCH"}
+
+
+def _cpc(m: dict[str, Any]) -> float | None:
+    """CPC estimado: media do lance de topo de pagina (micros -> moeda da conta)."""
+    lo, hi = m.get("lowTopOfPageBidMicros"), m.get("highTopOfPageBidMicros")
+    v = [int(x) for x in (lo, hi) if x]
+    return round(sum(v) / len(v) / 1e6, 2) if v else None
+
+
+def keyword_ideas(seeds: list[str], country: str, lang: str, limit: int = 300) -> list[dict[str, Any]]:
+    """Mesmo formato do dataforseo.keyword_ideas: keyword, volume, competition, cpc."""
+    corpo = {"keywordSeed": {"keywords": [s[:80] for s in seeds[:20]]}, "pageSize": min(max(limit, 50), 1000),
+             "keywordAnnotation": [], **_alvo(country, lang)}
+    d = _post("generateKeywordIdeas", corpo)
+    out = []
+    for r in d.get("results", []):
+        m = r.get("keywordIdeaMetrics") or {}
+        if r.get("text"):
+            out.append({"keyword": r["text"], "volume": int(m.get("avgMonthlySearches") or 0),
+                        "competition": m.get("competition"), "cpc": _cpc(m)})
+    out.sort(key=lambda x: x["volume"], reverse=True)
+    return out[:limit]
+
+
+def _cache() -> dict[str, Any]:
+    try:
+        return json.loads(CACHE.read_text(encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        return {}
+
+
+def search_volume(keywords: list[str], country: str, lang: str, limpar=lambda k: k) -> dict[str, int]:
+    """Mesmo formato do dataforseo.search_volume. O volume muda 1x por mes: guarda em cache ate virar o mes."""
+    mes = date.today().strftime("%Y-%m")
+    cache = _cache()
+    if cache.get("mes") != mes:
+        cache = {"mes": mes, "v": {}}
+    chave = f"{country.upper()}|{lang.lower()[:2]}|"
+    limpos: dict[str, list[str]] = {}
+    for k in keywords[:10000]:
+        c = limpar(k)
+        if c:
+            limpos.setdefault(c.lower(), []).append(k)
+    faltam = [k for k in limpos if chave + k not in cache["v"]]
+    for i in range(0, len(faltam), 700):
+        d = _post("generateKeywordHistoricalMetrics", {"keywords": faltam[i:i + 700], **_alvo(country, lang)})
+        for r in d.get("results", []):
+            m = r.get("keywordMetrics") or {}
+            cache["v"][chave + str(r.get("text", "")).lower()] = int(m.get("avgMonthlySearches") or 0)
+        for k in faltam[i:i + 700]:                      # palavra sem dado = 0 (nao consulta de novo no mes)
+            cache["v"].setdefault(chave + k, 0)
+    if faltam:
+        try:
+            CACHE.parent.mkdir(parents=True, exist_ok=True)
+            CACHE.write_text(json.dumps(cache, ensure_ascii=False), encoding="utf-8")
+        except Exception:  # noqa: BLE001
+            pass
+    return {orig: cache["v"].get(chave + k, 0) for k, origs in limpos.items() for orig in origs}
+
+
+def como_dataforseo(path: str, payload: list[dict[str, Any]]) -> list[dict[str, Any]] | None:
+    """Atende, no formato de linhas do DataForSEO, as duas chamadas de palavras-chave do Google Ads.
+    Devolve None quando nao cabe (cidade por nome, outro endpoint, desligado): ai o DataForSEO responde."""
+    if not enabled() or not payload:
+        return None
+    p = payload[0]
+    if "location_code" not in p or "language_code" not in p:
+        return None
+    pais = next((k for k, v in LOCATIONS.items() if v == p["location_code"]), None)
+    if not pais:
+        return None
+    try:
+        if path.endswith("keywords_data/google_ads/keywords_for_keywords/live"):
+            ideias = keyword_ideas(p.get("keywords") or [], pais, p["language_code"], 1000)
+            return [{"keyword": i["keyword"], "search_volume": i["volume"], "competition": i["competition"], "cpc": i["cpc"]} for i in ideias]
+        if path.endswith("keywords_data/google_ads/search_volume/live"):
+            kws = [k for k in (p.get("keywords") or []) if k]
+            vol = search_volume(kws, pais, p["language_code"])
+            return [{"keyword": k, "search_volume": vol.get(k, 0), "competition": None, "cpc": None} for k in kws]
+    except Exception as e:  # noqa: BLE001
+        print(f"Google Ads indisponivel ({str(e)[:160]}); usando DataForSEO")
+    return None
+
+
+def testar() -> str:
+    """Teste de ligacao (ignora o interruptor "ativo"): pede ideias de uma palavra. Usado por `run.py check`."""
+    c = _cfg()
+    if not c.get("customer_id") or not os.getenv("GSC_SERVICE_ACCOUNT_JSON"):
+        return "nao configurado (config/google_ads.json ou chave da conta de servico)"
+    ligado = _off["v"]
+    try:
+        ideias = keyword_ideas(["desentupidora"], "BR", "pt", 5)
+        return f"OK: {len(ideias)} ideias, ex.: {ideias[0]['keyword']} ({ideias[0]['volume']}/mes)" if ideias else "OK, mas sem ideias"
+    except Exception as e:  # noqa: BLE001
+        return f"ERRO: {str(e)[:400]}"
+    finally:
+        _off["v"] = ligado
