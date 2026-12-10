@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Blog Autopilot Helper
  * Description: Blog Autopilot: campos SEO (Rank Math/Yoast/All in One SEO) pela API, barra de CTA no celular, robots.txt liberado para IAs, /llms.txt e aviso IndexNow (Bing/ChatGPT) ao publicar.
- * Version: 1.60
+ * Version: 1.61
  *
  * Instalacao: envie este arquivo para wp-content/mu-plugins/ (crie a pasta se nao existir).
  * Ou compacte em .zip e instale em Plugins > Adicionar novo > Enviar plugin.
@@ -19,7 +19,7 @@ if (defined('BAP_CARREGADO') || function_exists('bap_indexnow_key')) {
     return;
 }
 define('BAP_CARREGADO', __FILE__);
-defined('BAP_VERSION') || define('BAP_VERSION', '1.60');
+defined('BAP_VERSION') || define('BAP_VERSION', '1.61');
 // Seguranca: se este arquivo causar um erro fatal, volta sozinho para a copia anterior (.bak) no proximo acesso
 register_shutdown_function(function () {
     $e = error_get_last();
@@ -541,6 +541,16 @@ function bap_visita_registrar($r) {
     return array('ok' => true);
 }
 }
+// ao atualizar o plugin, limpa o cache de paginas para que as paginas guardadas ganhem o codigo novo (ex.: pessoas online agora)
+add_action('init', function () {
+    if (get_option('bap_ver_purge') === BAP_VERSION) return;
+    update_option('bap_ver_purge', BAP_VERSION, false);
+    foreach (array('wp_cache_flush', 'rocket_clean_domain', 'w3tc_flush_all', 'wp_cache_clear_cache', 'sg_cachepress_purge_cache', 'autoptimizeCache::clearall', 'breeze_cache_flush', 'hummingbird_clear_cache') as $f) {
+        if (strpos($f, '::') !== false) { list($c, $m) = explode('::', $f); if (class_exists($c) && is_callable(array($c, $m))) { try { call_user_func(array($c, $m)); } catch (Throwable $e) {} } }
+        elseif (function_exists($f)) { try { call_user_func($f); } catch (Throwable $e) {} }
+    }
+    do_action('litespeed_purge_all'); do_action('wpfc_clear_all_cache'); do_action('cachify_flush_cache'); do_action('swcfpc_purge_cache');
+}, 99);
 if (!function_exists('bap_online_ping')) {
 function bap_online_ping($r) {
     $ua = isset($_SERVER['HTTP_USER_AGENT']) ? strtolower((string) $_SERVER['HTTP_USER_AGENT']) : '';
@@ -549,7 +559,7 @@ function bap_online_ping($r) {
     if ($id === '') return array('ok' => true);
     $path = substr((string) parse_url(esc_url_raw((string) $r->get_param('p')), PHP_URL_PATH), 0, 120);
     $o = get_transient('bap_online'); if (!is_array($o)) $o = array();
-    $t = time(); foreach ($o as $k => $x) { if ($t - (int) $x[0] > 75) unset($o[$k]); }
+    $t = time(); foreach ($o as $k => $x) { if ($t - (int) $x[0] > 120) unset($o[$k]); }
     if (count($o) < 500 || isset($o[$id])) $o[$id] = array($t, $path);
     set_transient('bap_online', $o, 300);
     return array('ok' => true);
@@ -558,7 +568,7 @@ function bap_online_ping($r) {
 add_action('rest_api_init', function () {
     register_rest_route('autopilot/v1', '/agora-n', array('methods' => 'GET', 'permission_callback' => '__return_true', 'callback' => function () {
         $o = get_transient('bap_online'); $n = 0; $t = time();
-        if (is_array($o)) foreach ($o as $x) { if ($t - (int) $x[0] <= 75) $n++; }
+        if (is_array($o)) foreach ($o as $x) { if ($t - (int) $x[0] <= 120) $n++; }
         return array('agora' => $n);
     }));
     register_rest_route('autopilot/v1', '/agora', array('methods' => 'POST', 'permission_callback' => '__return_true', 'callback' => 'bap_online_ping'));
@@ -1549,7 +1559,7 @@ add_action('rest_api_init', function () {
     }));
     register_rest_route('autopilot/v1', '/stats-agora', array('methods' => 'GET', 'permission_callback' => function () { return bap_crm_autorizado(); }, 'callback' => function () {
         $o = get_transient('bap_online'); if (!is_array($o)) $o = array(); $t = time(); $n = 0; $pg = array();
-        foreach ($o as $x) { if ($t - (int) $x[0] <= 75) { $n++; $pg[$x[1] ?: '/'] = (isset($pg[$x[1] ?: '/']) ? $pg[$x[1] ?: '/'] : 0) + 1; } }
+        foreach ($o as $x) { if ($t - (int) $x[0] <= 120) { $n++; $pg[$x[1] ?: '/'] = (isset($pg[$x[1] ?: '/']) ? $pg[$x[1] ?: '/'] : 0) + 1; } }
         arsort($pg); return array('agora' => $n, 'paginas' => array_slice($pg, 0, 5, true));
     }));
     register_rest_route('autopilot/v1', '/stats-dados', array('methods' => 'GET', 'permission_callback' => function () { return bap_crm_autorizado(); }, 'callback' => function () {
