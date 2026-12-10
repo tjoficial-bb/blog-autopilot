@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-10T01:21:25",
+  "atualizado": "2026-12-10T03:48:17",
   "paginas": [
     {
       "url": "https://thedogbehaviorexpert.com/",
@@ -7,26 +7,26 @@
       "lcp": "1.7 s",
       "cls": "0",
       "tbt": "0 ms",
-      "fcp": "0.9 s",
+      "fcp": "1.0 s",
       "dicas": [],
       "auditorias": {
+        "font-display-insight": {
+          "titulo": "Font display",
+          "valor": "Est savings of 210 ms",
+          "nota": 0,
+          "itens": [
+            "https://thedogbehaviorexpert.com/wp-content/themes/twentytwentyfive/assets/fonts/manrope/Manrope-VariableFont_wght.woff2"
+          ]
+        },
         "cache-insight": {
           "titulo": "Use efficient cache lifetimes",
           "valor": "Est savings of 9 KiB",
-          "nota": 0.5,
+          "nota": 0,
           "itens": [
             "https://thedogbehaviorexpert.com/wp-content/themes/twentytwentyfive/assets/fonts/manrope/Manrope-VariableFont_wght.woff2",
             "https://cdn-reach.hostinger.com/js/embed.js",
             "https://thedogbehaviorexpert.com/wp-includes/js/dist/script-modules/interactivity/index.min.js?ver=6a43cba92ed701f32cd9",
             "https://thedogbehaviorexpert.com/wp-includes/js/dist/script-modules/block-library/navigation/view.min.js?ver=1bf28ded04f9f188bdcb"
-          ]
-        },
-        "font-display-insight": {
-          "titulo": "Font display",
-          "valor": "Est savings of 190 ms",
-          "nota": 0,
-          "itens": [
-            "https://thedogbehaviorexpert.com/wp-content/themes/twentytwentyfive/assets/fonts/manrope/Manrope-VariableFont_wght.woff2"
           ]
         },
         "network-dependency-tree-insight": {
@@ -44,12 +44,47 @@
     {
       "url": "https://thedogbehaviorexpert.com/signs-of-poor-gut-health-in-dogs/",
       "nota": 100,
-      "lcp": "1.2 s",
+      "lcp": "1.4 s",
       "cls": "0.03",
-      "tbt": "0 ms",
+      "tbt": "10 ms",
       "fcp": "1.1 s",
-      "dicas": [],
+      "dicas": [
+        "Reduce unused JavaScript"
+      ],
       "auditorias": {
+        "render-blocking-insight": {
+          "titulo": "Render-blocking requests",
+          "valor": null,
+          "nota": 0.5,
+          "itens": [
+            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/css/mobile.min.css?ver=3.6.1",
+            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/css/style.min.css?ver=3.6.1",
+            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/css/unsemantic-grid.min.css?ver=3.6.1",
+            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/css/components/font-icons.min.css?ver=3.6.1"
+          ]
+        },
+        "max-potential-fid": {
+          "titulo": "Max Potential First Input Delay",
+          "valor": "160 ms",
+          "nota": 0.82,
+          "itens": []
+        },
+        "unsized-images": {
+          "titulo": "Image elements do not have explicit `width` and `height`",
+          "valor": null,
+          "nota": 0.5,
+          "itens": [
+            "https://thedogbehaviorexpert.com/wp-content/uploads/2026/12/thedogbehaviorexpert-logo_marca-3.png"
+          ]
+        },
+        "font-display-insight": {
+          "titulo": "Font display",
+          "valor": "Est savings of 40 ms",
+          "nota": 0,
+          "itens": [
+            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/fonts/generatepress.woff2"
+          ]
+        },
         "network-dependency-tree-insight": {
           "titulo": "Network dependency tree",
           "valor": null,
@@ -60,31 +95,12 @@
             ""
           ]
         },
-        "render-blocking-insight": {
-          "titulo": "Render-blocking requests",
-          "valor": "Est savings of 120 ms",
-          "nota": 0,
-          "itens": [
-            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/css/components/font-icons.min.css?ver=3.6.1",
-            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/css/mobile.min.css?ver=3.6.1",
-            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/css/style.min.css?ver=3.6.1",
-            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/css/unsemantic-grid.min.css?ver=3.6.1"
-          ]
-        },
-        "font-display-insight": {
-          "titulo": "Font display",
-          "valor": "Est savings of 100 ms",
-          "nota": 0,
-          "itens": [
-            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/fonts/generatepress.woff2"
-          ]
-        },
-        "unsized-images": {
-          "titulo": "Image elements do not have explicit `width` and `height`",
-          "valor": null,
+        "unused-javascript": {
+          "titulo": "Reduce unused JavaScript",
+          "valor": "Est savings of 76 KiB",
           "nota": 0.5,
           "itens": [
-            "https://thedogbehaviorexpert.com/wp-content/uploads/2026/12/thedogbehaviorexpert-logo_marca-3.png"
+            "https://www.googletagmanager.com/gtag/js?id=G-D3FWYNVVWM"
           ]
         },
         "image-delivery-insight": {
@@ -102,44 +118,17 @@
       "url": "https://thedogbehaviorexpert.com/dog-training-mistakes-beginners-make/",
       "nota": 100,
       "lcp": "1.1 s",
-      "cls": "0.03",
+      "cls": "0",
       "tbt": "0 ms",
       "fcp": "1.1 s",
       "dicas": [],
       "auditorias": {
-        "render-blocking-insight": {
-          "titulo": "Render-blocking requests",
-          "valor": "Est savings of 110 ms",
-          "nota": 0,
-          "itens": [
-            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/css/style.min.css?ver=3.6.1",
-            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/css/unsemantic-grid.min.css?ver=3.6.1",
-            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/css/components/font-icons.min.css?ver=3.6.1",
-            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/css/mobile.min.css?ver=3.6.1"
-          ]
-        },
-        "unsized-images": {
-          "titulo": "Image elements do not have explicit `width` and `height`",
-          "valor": null,
-          "nota": 0.5,
-          "itens": [
-            "https://thedogbehaviorexpert.com/wp-content/uploads/2026/12/thedogbehaviorexpert-logo_marca-3.png"
-          ]
-        },
         "image-delivery-insight": {
           "titulo": "Improve image delivery",
           "valor": "Est savings of 6 KiB",
           "nota": 0.5,
           "itens": [
             "https://thedogbehaviorexpert.com/wp-content/uploads/2026/12/thedogbehaviorexpert-logo_marca-3.png"
-          ]
-        },
-        "font-display-insight": {
-          "titulo": "Font display",
-          "valor": "Est savings of 130 ms",
-          "nota": 0,
-          "itens": [
-            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/fonts/generatepress.woff2"
           ]
         },
         "network-dependency-tree-insight": {
@@ -152,14 +141,41 @@
             ""
           ]
         },
+        "unsized-images": {
+          "titulo": "Image elements do not have explicit `width` and `height`",
+          "valor": null,
+          "nota": 0.5,
+          "itens": [
+            "https://thedogbehaviorexpert.com/wp-content/uploads/2026/12/thedogbehaviorexpert-logo_marca-3.png"
+          ]
+        },
+        "render-blocking-insight": {
+          "titulo": "Render-blocking requests",
+          "valor": "Est savings of 110 ms",
+          "nota": 0,
+          "itens": [
+            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/css/components/font-icons.min.css?ver=3.6.1",
+            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/css/style.min.css?ver=3.6.1",
+            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/css/mobile.min.css?ver=3.6.1",
+            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/css/unsemantic-grid.min.css?ver=3.6.1"
+          ]
+        },
         "cache-insight": {
           "titulo": "Use efficient cache lifetimes",
           "valor": "Est savings of 1 KiB",
           "nota": 0.5,
           "itens": [
-            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/js/menu.min.js?ver=3.6.1",
+            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/css/style.min.css?ver=3.6.1",
             "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/css/unsemantic-grid.min.css?ver=3.6.1",
             "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/css/mobile.min.css?ver=3.6.1"
+          ]
+        },
+        "font-display-insight": {
+          "titulo": "Font display",
+          "valor": "Est savings of 60 ms",
+          "nota": 0,
+          "itens": [
+            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/fonts/generatepress.woff2"
           ]
         }
       }
