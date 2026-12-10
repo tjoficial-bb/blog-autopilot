@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Blog Autopilot Helper
  * Description: Blog Autopilot: campos SEO (Rank Math/Yoast/All in One SEO) pela API, barra de CTA no celular, robots.txt liberado para IAs, /llms.txt e aviso IndexNow (Bing/ChatGPT) ao publicar.
- * Version: 1.56
+ * Version: 1.57
  *
  * Instalacao: envie este arquivo para wp-content/mu-plugins/ (crie a pasta se nao existir).
  * Ou compacte em .zip e instale em Plugins > Adicionar novo > Enviar plugin.
@@ -19,7 +19,7 @@ if (defined('BAP_CARREGADO') || function_exists('bap_indexnow_key')) {
     return;
 }
 define('BAP_CARREGADO', __FILE__);
-defined('BAP_VERSION') || define('BAP_VERSION', '1.56');
+defined('BAP_VERSION') || define('BAP_VERSION', '1.57');
 // Seguranca: se este arquivo causar um erro fatal, volta sozinho para a copia anterior (.bak) no proximo acesso
 register_shutdown_function(function () {
     $e = error_get_last();
@@ -1858,7 +1858,8 @@ function sim(){var v=+$("sv").value,c=+$("sc").value/100,f=+$("sf").value/100,t=
  var a=cen(m,v*c),cn=v,b=cen(cn*cp+(+$("sh").value),v*ca),pc=function(x){return x==null?"—":Math.round(x).toLocaleString("pt-BR")+"%"};
  function lin(nome,fa,fb,fm,melhor,cl){var x=fa(a),y=fb(b),ca_="",cb="";if(melhor){var ga=melhor>0?x>=y:x<=y;ca_=ga?"w":"l";cb=ga?"l":"w"}return'<tr'+(cl?' class="'+cl+'"':"")+'><td>'+nome+'</td><td class="'+ca_+'">'+fm(x)+'</td><td class="'+cb+'">'+fm(y)+'</td></tr>'}
  var id=function(o){return o},o1=function(k){return function(o){return o[k]}};
- $("so").innerHTML='<table class="cmp"><tr><th></th><th>Com o seu site<br><small>aluguel '+R(m)+'/mês</small></th><th>Com anúncios pagos<br><small>mesmo tráfego</small></th></tr>'
+ var fsite=funil([{t:N(v),l:"visitas no site",c:"#0f5e8c",n:fmt1(c*100)+"% viram contato"},{t:fmt1(a.ct),l:"contatos (WhatsApp, telefone, formulário)",c:"#128c4a",n:fmt1(f*100)+"% viram venda"},{t:fmt1(a.vd),l:"vendas fechadas",c:"#d97706",n:"valor médio "+R(t)},{t:R(a.rc),l:"em vendas",c:"#7c3aed"}]),fads=funil([{t:N(v),l:"cliques · você paga por cada um",c:"#0f5e8c",n:fmt1(ca*100)+"% viram contato"},{t:fmt1(b.ct),l:"contatos (WhatsApp, telefone, formulário)",c:"#128c4a",n:fmt1(f*100)+"% viram venda"},{t:fmt1(b.vd),l:"vendas fechadas",c:"#d97706",n:"valor médio "+R(t)},{t:R(b.rc),l:"em vendas",c:"#7c3aed"}]);
+ $("so").innerHTML='<div class="duo"><div><h3>Seu site</h3>'+fsite+'</div><div><h3>Anúncios</h3>'+fads+'</div></div><table class="cmp" style="margin-top:14px"><tr><th></th><th>Com o seu site<br><small>aluguel '+R(m)+'/mês</small></th><th>Com anúncios pagos<br><small>mesmo tráfego</small></th></tr>'
   +lin("Visitas / cliques",function(){return v},function(){return v},N,0)+lin("Contatos por mês",o1("ct"),o1("ct"),fmt1,1)+lin("Vendas por mês",o1("vd"),o1("vd"),fmt1,1)
   +lin("Receita",o1("rc"),o1("rc"),R,1)+lin("Custo dos cliques",function(){return 0},function(){return cn*cp},R,-1)+lin("Gestor de tráfego pago",function(){return 0},function(){return +$("sh").value},R,-1)+lin("Investimento do mês",o1("inv"),o1("inv"),R,-1)
   +lin("Resultado (receita − investimento)",o1("lq"),o1("lq"),R,1,"t")+lin("Retorno sobre o investimento",function(o){return o.roi},function(o){return o.roi},pc,1)
