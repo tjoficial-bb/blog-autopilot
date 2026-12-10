@@ -1,13 +1,12 @@
 {
   "blog": "brasmed_mx",
-  "atualizado": "2026-12-10T15:51:56",
+  "atualizado": "2026-12-10T23:28:30",
   "fonte": "search_console",
   "avisos": [
+    "WordPress: HTTPSConnectionPool(host='brasmed.com.mx', port=443): Max retries exceeded with url: /wp-json/wp/v2/posts?per_page=100&page=1&status=publish&_fields=id%2Clink%2Cslug%2Ctitle%2Cexcerpt%2Ccontent%2Ccate",
     "DataForSEO Bing: DataForSEO: 40501 Invalid Field: 'location_code'."
   ],
   "indexacao": {
-    "robots_bloqueia": false,
-    "noindex_no_site": false,
     "sitemaps": [
       {
         "url": "https://brasmed.com.mx/wp-sitemap.xml",
@@ -24,443 +23,8 @@
         "avisos": 0
       }
     ],
-    "inspecao": [
-      {
-        "url": "https://brasmed.com.mx/luteina-y-zeaxantina-que-es-la-luteina-y-para-que-sirve/",
-        "veredito": "PASS",
-        "estado": "Submitted and indexed",
-        "ultimo_rastreio": "2026-12-04T23:23:31Z"
-      },
-      {
-        "url": "https://brasmed.com.mx/ojos-cansados-fatiga-ocular-sintomas-y-causas/",
-        "veredito": "PASS",
-        "estado": "Submitted and indexed",
-        "ultimo_rastreio": "2026-11-27T20:37:06Z"
-      },
-      {
-        "url": "https://brasmed.com.mx/presbicia-o-vista-cansada-que-es-causas-y-fatiga-ocular/",
-        "veredito": "PASS",
-        "estado": "Submitted and indexed",
-        "ultimo_rastreio": "2026-12-10T09:41:34Z"
-      },
-      {
-        "url": "https://brasmed.com.mx/ojo-seco-sintomas-y-tratamiento-ojos-secos-al-despertar/",
-        "veredito": "PASS",
-        "estado": "Submitted and indexed",
-        "ultimo_rastreio": "2026-11-25T13:14:34Z"
-      },
-      {
-        "url": "https://brasmed.com.mx/vision-borrosa-repentina-causas-y-tratamiento/",
-        "veredito": "PASS",
-        "estado": "Submitted and indexed",
-        "ultimo_rastreio": "2026-11-28T02:02:01Z"
-      },
-      {
-        "url": "https://brasmed.com.mx/vitaminas-para-los-ojos-suplemento-para-mejorar-la-vista/",
-        "veredito": "PASS",
-        "estado": "Submitted and indexed",
-        "ultimo_rastreio": "2026-12-02T20:58:15Z"
-      },
-      {
-        "url": "https://brasmed.com.mx/remedios-para-el-dolor-de-articulaciones/",
-        "veredito": "PASS",
-        "estado": "Submitted and indexed",
-        "ultimo_rastreio": "2026-12-05T01:00:31Z"
-      },
-      {
-        "url": "https://brasmed.com.mx/hemorroides-externas-tratamiento/",
-        "veredito": "PASS",
-        "estado": "Submitted and indexed",
-        "ultimo_rastreio": "2026-12-04T23:53:09Z"
-      },
-      {
-        "url": "https://brasmed.com.mx/varices-en-las-piernas-causas/",
-        "veredito": "PASS",
-        "estado": "Submitted and indexed",
-        "ultimo_rastreio": "2026-12-05T00:10:21Z"
-      },
-      {
-        "url": "https://brasmed.com.mx/clave-diabetes-opiniones/",
-        "veredito": "PASS",
-        "estado": "Submitted and indexed",
-        "ultimo_rastreio": "2026-12-04T23:35:56Z"
-      },
-      {
-        "url": "https://brasmed.com.mx/vision-borrosa-con-dolor-de-cabeza-causas-y-urgencias/",
-        "veredito": "PASS",
-        "estado": "Submitted and indexed",
-        "ultimo_rastreio": "2026-12-05T01:07:16Z"
-      },
-      {
-        "url": "https://brasmed.com.mx/postres-saludables-sin-azucar-sin-gluten/",
-        "veredito": "NEUTRAL",
-        "estado": "Crawled - currently not indexed",
-        "ultimo_rastreio": "2026-12-05T16:17:01Z"
-      },
-      {
-        "url": "https://brasmed.com.mx/luteina-zeaxantina-astaxantina-para-que-sirve/",
-        "veredito": "NEUTRAL",
-        "estado": "URL is unknown to Google",
-        "ultimo_rastreio": null
-      },
-      {
-        "url": "https://brasmed.com.mx/gotas-para-ojos-cansados-como-elegir/",
-        "veredito": "NEUTRAL",
-        "estado": "Discovered - currently not indexed",
-        "ultimo_rastreio": null
-      },
-      {
-        "url": "https://brasmed.com.mx/melatonina-para-que-sirve/",
-        "veredito": "NEUTRAL",
-        "estado": "Crawled - currently not indexed",
-        "ultimo_rastreio": "2026-12-07T12:16:50Z"
-      },
-      {
-        "url": "https://brasmed.com.mx/desayunos-saludables-recetas-faciles-15-minutos/",
-        "veredito": "PASS",
-        "estado": "Submitted and indexed",
-        "ultimo_rastreio": "2026-12-07T12:46:59Z"
-      },
-      {
-        "url": "https://brasmed.com.mx/suplementos-para-bajar-de-peso-que-dice-la-ciencia/",
-        "veredito": "NEUTRAL",
-        "estado": "Discovered - currently not indexed",
-        "ultimo_rastreio": null
-      },
-      {
-        "url": "https://brasmed.com.mx/seguro-de-gastos-medicos-mayores-guia-completa/",
-        "veredito": "NEUTRAL",
-        "estado": "Crawled - currently not indexed",
-        "ultimo_rastreio": "2026-12-07T12:12:32Z"
-      },
-      {
-        "url": "https://brasmed.com.mx/calvicie-en-hombres-causas-y-tratamientos/",
-        "veredito": "PASS",
-        "estado": "Submitted and indexed",
-        "ultimo_rastreio": "2026-12-07T12:08:14Z"
-      },
-      {
-        "url": "https://brasmed.com.mx/precio-consulta-oftalmologica-mexico/",
-        "veredito": "PASS",
-        "estado": "Submitted and indexed",
-        "ultimo_rastreio": "2026-12-07T12:21:08Z"
-      },
-      {
-        "url": "https://brasmed.com.mx/caida-cabello-mujer-causas-sintomas-tratamientos/",
-        "veredito": "NEUTRAL",
-        "estado": "Crawled - currently not indexed",
-        "ultimo_rastreio": "2026-12-07T12:05:26Z"
-      },
-      {
-        "url": "https://brasmed.com.mx/ocuvite-para-que-sirve/",
-        "veredito": "PASS",
-        "estado": "Submitted and indexed",
-        "ultimo_rastreio": "2026-12-07T11:58:58Z"
-      },
-      {
-        "url": "https://brasmed.com.mx/sindrome-visual-informatico-que-es-sintomas-causas/",
-        "veredito": "PASS",
-        "estado": "Submitted and indexed",
-        "ultimo_rastreio": "2026-12-07T16:44:23Z"
-      },
-      {
-        "url": "https://brasmed.com.mx/parpadeo-al-usar-celular-causas-y-como-cuidar-tus-ojos/",
-        "veredito": "NEUTRAL",
-        "estado": "Crawled - currently not indexed",
-        "ultimo_rastreio": "2026-12-07T11:56:48Z"
-      },
-      {
-        "url": "https://brasmed.com.mx/cafe-para-bajar-de-peso-mct-recetas/",
-        "veredito": "NEUTRAL",
-        "estado": "URL is unknown to Google",
-        "ultimo_rastreio": null
-      },
-      {
-        "url": "https://brasmed.com.mx/como-acomodar-la-pantalla-de-la-computadora-para-la-vista/",
-        "veredito": "NEUTRAL",
-        "estado": "Discovered - currently not indexed",
-        "ultimo_rastreio": null
-      },
-      {
-        "url": "https://brasmed.com.mx/quemador-de-grasa-que-es-como-funciona-y-riesgos/",
-        "veredito": "NEUTRAL",
-        "estado": "Crawled - currently not indexed",
-        "ultimo_rastreio": "2026-12-07T16:41:16Z"
-      },
-      {
-        "url": "https://brasmed.com.mx/ansiedad-sintomas-causas-como-controlarla/",
-        "veredito": "NEUTRAL",
-        "estado": "Crawled - currently not indexed",
-        "ultimo_rastreio": "2026-12-07T16:16:06Z"
-      },
-      {
-        "url": "https://brasmed.com.mx/alimentos-buenos-para-la-vista/",
-        "veredito": "PASS",
-        "estado": "Submitted and indexed",
-        "ultimo_rastreio": "2026-12-07T15:17:27Z"
-      },
-      {
-        "url": "https://brasmed.com.mx/como-bajar-la-glucemia/",
-        "veredito": "NEUTRAL",
-        "estado": "Discovered - currently not indexed",
-        "ultimo_rastreio": null
-      },
-      {
-        "url": "https://brasmed.com.mx/dolor-de-cabeza-por-pantallas-causas-sintomas-alivio/",
-        "veredito": "NEUTRAL",
-        "estado": "URL is unknown to Google",
-        "ultimo_rastreio": null
-      }
-    ]
+    "inspecao": []
   },
-  "posts_publicados": 31,
-  "posts": [
-    {
-      "id": 283,
-      "url": "https://brasmed.com.mx/melatonina-para-que-sirve/",
-      "titulo": "Melatonina para qué sirve: qué dice la evidencia, dosis y cuándo consultar al médico",
-      "data": "2026-12-06",
-      "palavras": 4119
-    },
-    {
-      "id": 278,
-      "url": "https://brasmed.com.mx/desayunos-saludables-recetas-faciles-15-minutos/",
-      "titulo": "Desayunos saludables: 10 recetas fáciles para preparar en 15 minutos",
-      "data": "2026-12-06",
-      "palavras": 4356
-    },
-    {
-      "id": 267,
-      "url": "https://brasmed.com.mx/suplementos-para-bajar-de-peso-que-dice-la-ciencia/",
-      "titulo": "Suplementos para bajar de peso: qué dice la ciencia, qué ingredientes sirven y cómo elegir con seguridad",
-      "data": "2026-12-06",
-      "palavras": 5624
-    },
-    {
-      "id": 272,
-      "url": "https://brasmed.com.mx/seguro-de-gastos-medicos-mayores-guia-completa/",
-      "titulo": "Seguro de gastos médicos mayores: guía completa 2026, coberturas, costos y cómo elegir",
-      "data": "2026-12-06",
-      "palavras": 4032
-    },
-    {
-      "id": 262,
-      "url": "https://brasmed.com.mx/calvicie-en-hombres-causas-y-tratamientos/",
-      "titulo": "Calvicie en hombres: causas, tratamientos y qué funciona en México",
-      "data": "2026-12-06",
-      "palavras": 4388
-    },
-    {
-      "id": 256,
-      "url": "https://brasmed.com.mx/precio-consulta-oftalmologica-mexico/",
-      "titulo": "Precio de consulta oftalmológica en México 2026: cuánto cuesta una consulta con oftalmólogo",
-      "data": "2026-12-06",
-      "palavras": 3528
-    },
-    {
-      "id": 250,
-      "url": "https://brasmed.com.mx/caida-cabello-mujer-causas-sintomas-tratamientos/",
-      "titulo": "Caída de cabello en mujeres: causas, síntomas y tratamientos",
-      "data": "2026-12-06",
-      "palavras": 4135
-    },
-    {
-      "id": 215,
-      "url": "https://brasmed.com.mx/ocuvite-para-que-sirve/",
-      "titulo": "Ocuvite para qué sirve: qué es, para quién está indicado y cuándo no lo necesitas",
-      "data": "2026-12-06",
-      "palavras": 4067
-    },
-    {
-      "id": 220,
-      "url": "https://brasmed.com.mx/sindrome-visual-informatico-que-es-sintomas-causas/",
-      "titulo": "Síndrome visual informático: qué es, síntomas, causas y cómo cuidar tus ojos frente a la pantalla",
-      "data": "2026-12-06",
-      "palavras": 4591
-    },
-    {
-      "id": 242,
-      "url": "https://brasmed.com.mx/parpadeo-al-usar-celular-causas-y-como-cuidar-tus-ojos/",
-      "titulo": "Parpadeo al usar celular: por qué pasa, qué dice la ciencia y cómo cuidar tus ojos",
-      "data": "2026-12-06",
-      "palavras": 4457
-    },
-    {
-      "id": 237,
-      "url": "https://brasmed.com.mx/cafe-para-bajar-de-peso-mct-recetas/",
-      "titulo": "Café para bajar de peso: cómo puede ayudar el MCT, recetas y cómo elegir un cappuccino con MCT",
-      "data": "2026-12-06",
-      "palavras": 5197
-    },
-    {
-      "id": 231,
-      "url": "https://brasmed.com.mx/como-acomodar-la-pantalla-de-la-computadora-para-la-vista/",
-      "titulo": "Cómo acomodar la pantalla de la computadora para la vista: guía práctica de altura, distancia, brillo y contraste",
-      "data": "2026-12-06",
-      "palavras": 4769
-    },
-    {
-      "id": 226,
-      "url": "https://brasmed.com.mx/quemador-de-grasa-que-es-como-funciona-y-riesgos/",
-      "titulo": "Quemador de grasa: qué es, cómo funciona, efectividad y riesgos (México)",
-      "data": "2026-12-06",
-      "palavras": 4555
-    },
-    {
-      "id": 210,
-      "url": "https://brasmed.com.mx/ansiedad-sintomas-causas-como-controlarla/",
-      "titulo": "Ansiedad: síntomas, causas y cómo controlarla",
-      "data": "2026-12-06",
-      "palavras": 4311
-    },
-    {
-      "id": 205,
-      "url": "https://brasmed.com.mx/alimentos-buenos-para-la-vista/",
-      "titulo": "Alimentos buenos para la vista: guía completa para cuidar tus ojos",
-      "data": "2026-12-06",
-      "palavras": 4352
-    },
-    {
-      "id": 200,
-      "url": "https://brasmed.com.mx/como-bajar-la-glucemia/",
-      "titulo": "Cómo bajar la glucemia rápido: guía completa con causas, alimentos y cuándo acudir al médico",
-      "data": "2026-12-06",
-      "palavras": 4950
-    },
-    {
-      "id": 195,
-      "url": "https://brasmed.com.mx/dolor-de-cabeza-por-pantallas-causas-sintomas-alivio/",
-      "titulo": "Dolor de cabeza por pantallas: causas, síntomas y cómo aliviarlo",
-      "data": "2026-12-06",
-      "palavras": 4068
-    },
-    {
-      "id": 180,
-      "url": "https://brasmed.com.mx/postres-saludables-sin-azucar-sin-gluten/",
-      "titulo": "Postres saludables sin azúcar y sin gluten: recetas fáciles, rápidas y para diabéticos",
-      "data": "2026-12-05",
-      "palavras": 5003
-    },
-    {
-      "id": 174,
-      "url": "https://brasmed.com.mx/luteina-zeaxantina-astaxantina-para-que-sirve/",
-      "titulo": "Luteína, zeaxantina y astaxantina: para qué sirve cada una",
-      "data": "2026-12-05",
-      "palavras": 4667
-    },
-    {
-      "id": 169,
-      "url": "https://brasmed.com.mx/gotas-para-ojos-cansados-como-elegir/",
-      "titulo": "Gotas para ojos cansados: cómo elegir las mejores según ingredientes y uso",
-      "data": "2026-12-05",
-      "palavras": 4786
-    },
-    {
-      "id": 164,
-      "url": "https://brasmed.com.mx/remedios-para-el-dolor-de-articulaciones/",
-      "titulo": "Remedios para el dolor de articulaciones: naturales, caseros y medicamentos de venta libre",
-      "data": "2026-12-04",
-      "palavras": 5064
-    },
-    {
-      "id": 158,
-      "url": "https://brasmed.com.mx/hemorroides-externas-tratamiento/",
-      "titulo": "Hemorroides externas: síntomas, causas y tratamiento",
-      "data": "2026-12-04",
-      "palavras": 5483
-    },
-    {
-      "id": 153,
-      "url": "https://brasmed.com.mx/varices-en-las-piernas-causas/",
-      "titulo": "Várices en las piernas causas: qué las provoca, síntomas y tratamiento",
-      "data": "2026-12-04",
-      "palavras": 6434
-    },
-    {
-      "id": 142,
-      "url": "https://brasmed.com.mx/clave-diabetes-opiniones/",
-      "titulo": "Clave Diabetes opiniones: ¿funciona o es estafa? Reseña y experiencia de usuario",
-      "data": "2026-12-04",
-      "palavras": 6231
-    },
-    {
-      "id": 147,
-      "url": "https://brasmed.com.mx/vision-borrosa-con-dolor-de-cabeza-causas-y-urgencias/",
-      "titulo": "Visión borrosa con dolor de cabeza: causas y urgencias",
-      "data": "2026-12-04",
-      "palavras": 5225
-    },
-    {
-      "id": 70,
-      "url": "https://brasmed.com.mx/luteina-y-zeaxantina-que-es-la-luteina-y-para-que-sirve/",
-      "titulo": "Luteína y zeaxantina: ¿qué es la luteína y para qué sirve?",
-      "data": "2026-09-04",
-      "palavras": 5085
-    },
-    {
-      "id": 59,
-      "url": "https://brasmed.com.mx/ojos-cansados-fatiga-ocular-sintomas-y-causas/",
-      "titulo": "Fatiga ocular: síntomas, causas y cómo aliviarla",
-      "data": "2026-09-04",
-      "palavras": 5625
-    },
-    {
-      "id": 55,
-      "url": "https://brasmed.com.mx/presbicia-o-vista-cansada-que-es-causas-y-fatiga-ocular/",
-      "titulo": "Presbicia o vista cansada: qué es, causas y fatiga ocular",
-      "data": "2026-09-04",
-      "palavras": 4164
-    },
-    {
-      "id": 51,
-      "url": "https://brasmed.com.mx/ojo-seco-sintomas-y-tratamiento-ojos-secos-al-despertar/",
-      "titulo": "Ojo seco: síntomas y tratamiento, ojos secos al despertar",
-      "data": "2026-09-04",
-      "palavras": 5282
-    },
-    {
-      "id": 46,
-      "url": "https://brasmed.com.mx/vision-borrosa-repentina-causas-y-tratamiento/",
-      "titulo": "Visión borrosa repentina: causas y tratamiento",
-      "data": "2026-09-04",
-      "palavras": 5364
-    },
-    {
-      "id": 18,
-      "url": "https://brasmed.com.mx/vitaminas-para-los-ojos-suplemento-para-mejorar-la-vista/",
-      "titulo": "Vitaminas para los ojos: ¿suplemento para mejorar la vista?",
-      "data": "2026-09-04",
-      "palavras": 5034
-    }
-  ],
-  "plugins": [
-    {
-      "nome": "All in One SEO Pro",
-      "ativo": false,
-      "versao": "4.9.0"
-    },
-    {
-      "nome": "Blog Autopilot Helper",
-      "ativo": true,
-      "versao": "1.69"
-    },
-    {
-      "nome": "Kirki",
-      "ativo": true,
-      "versao": "6.4.5"
-    },
-    {
-      "nome": "WP Rocket",
-      "ativo": true,
-      "versao": "3.21.1"
-    },
-    {
-      "nome": "WP Rocket | Mitigate CVE-2026-125812",
-      "ativo": true,
-      "versao": ""
-    }
-  ],
-  "helper_instalado": true,
   "totais": {
     "cliques": 0,
     "impressoes": 349,
@@ -864,7 +428,7 @@
       "cliques": 0,
       "impressoes": 5,
       "ctr": 0,
-      "volume": 2900
+      "volume": 0
     },
     {
       "keyword": "luteina",
@@ -882,7 +446,7 @@
       "cliques": 0,
       "impressoes": 4,
       "ctr": 0,
-      "volume": 6600
+      "volume": 0
     },
     {
       "keyword": "vitamina para la vista",
@@ -1008,7 +572,7 @@
       "cliques": 0,
       "impressoes": 2,
       "ctr": 0,
-      "volume": 2900
+      "volume": 0
     },
     {
       "keyword": "luteina y zeaxantina capsulas para que sirve",
@@ -1035,7 +599,7 @@
       "cliques": 0,
       "impressoes": 2,
       "ctr": 0,
-      "volume": 1900
+      "volume": 0
     },
     {
       "keyword": "ojo cansado",
@@ -1044,7 +608,7 @@
       "cliques": 0,
       "impressoes": 2,
       "ctr": 0,
-      "volume": 1900
+      "volume": 0
     },
     {
       "keyword": "ojos cansados sintomas",
@@ -1089,7 +653,7 @@
       "cliques": 0,
       "impressoes": 2,
       "ctr": 0,
-      "volume": 6600
+      "volume": 0
     },
     {
       "keyword": "para que sirve la luteina con zeaxantina",
@@ -1233,7 +797,7 @@
       "cliques": 0,
       "impressoes": 2,
       "ctr": 0,
-      "volume": 590
+      "volume": 0
     },
     {
       "keyword": "vista cansada sintomas",
@@ -1503,7 +1067,7 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": 110
+      "volume": 0
     },
     {
       "keyword": "luteína para que sirve en mujeres",
@@ -1530,7 +1094,7 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": 210
+      "volume": 0
     },
     {
       "keyword": "luteína y zeaxantina contraindicaciones",
@@ -1548,7 +1112,7 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": 5400
+      "volume": 0
     },
     {
       "keyword": "mercado mexicano de suplementos para la salud ocular",
@@ -1575,7 +1139,7 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": 170
+      "volume": 0
     },
     {
       "keyword": "ojos cansados a que se debe",
@@ -1719,7 +1283,7 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": 6600
+      "volume": 0
     },
     {
       "keyword": "que es luteina",
@@ -1746,7 +1310,7 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": 6600
+      "volume": 0
     },
     {
       "keyword": "qué es luteina",
@@ -1764,7 +1328,7 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": 210
+      "volume": 0
     },
     {
       "keyword": "se me cansan los ojos",
@@ -1800,7 +1364,7 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": 50
+      "volume": 0
     },
     {
       "keyword": "sintomas de vista cansada",
@@ -1809,7 +1373,7 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": 720
+      "volume": 0
     },
     {
       "keyword": "suplementos para la vista",
@@ -1818,7 +1382,7 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": 170
+      "volume": 0
     },
     {
       "keyword": "síntoma de vista cansada",
@@ -1845,7 +1409,7 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": 50
+      "volume": 0
     },
     {
       "keyword": "síntomas de la presbicia",
@@ -1854,7 +1418,7 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": 50
+      "volume": 0
     },
     {
       "keyword": "tengo los ojos cansados",
@@ -1881,7 +1445,7 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": 260
+      "volume": 0
     },
     {
       "keyword": "vista borrosa de un ojo repentina",
@@ -1926,7 +1490,7 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": 880
+      "volume": 0
     },
     {
       "keyword": "vista cansada síntomas",
@@ -1935,7 +1499,7 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": 880
+      "volume": 0
     },
     {
       "keyword": "vista cansada síntomas",
@@ -1944,7 +1508,7 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": 880
+      "volume": 0
     },
     {
       "keyword": "vista cansada tratamiento",
@@ -1971,7 +1535,7 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": 2400
+      "volume": 0
     },
     {
       "keyword": "vitamina para vistas",
@@ -2367,132 +1931,7 @@
     "cliques": 0,
     "impressoes": 0
   },
-  "kw_principal": {
-    "https://brasmed.com.mx/melatonina-para-que-sirve/": {
-      "kw": "melatonina para qué sirve",
-      "vol": 40500
-    },
-    "https://brasmed.com.mx/desayunos-saludables-recetas-faciles-15-minutos/": {
-      "kw": "desayunos saludables",
-      "vol": 49500
-    },
-    "https://brasmed.com.mx/suplementos-para-bajar-de-peso-que-dice-la-ciencia/": {
-      "kw": "suplementos para bajar de peso",
-      "vol": 2900
-    },
-    "https://brasmed.com.mx/seguro-de-gastos-medicos-mayores-guia-completa/": {
-      "kw": "seguro de gastos médicos mayores",
-      "vol": 1900
-    },
-    "https://brasmed.com.mx/calvicie-en-hombres-causas-y-tratamientos/": {
-      "kw": "calvicie en hombres",
-      "vol": 720
-    },
-    "https://brasmed.com.mx/precio-consulta-oftalmologica-mexico/": {
-      "kw": "precio de consulta oftalmológica en méxico",
-      "vol": 0
-    },
-    "https://brasmed.com.mx/caida-cabello-mujer-causas-sintomas-tratamientos/": {
-      "kw": "caída de cabello mujer",
-      "vol": 1600
-    },
-    "https://brasmed.com.mx/ocuvite-para-que-sirve/": {
-      "kw": "ocuvite para qué sirve",
-      "vol": 590
-    },
-    "https://brasmed.com.mx/sindrome-visual-informatico-que-es-sintomas-causas/": {
-      "kw": "síndrome visual informático",
-      "vol": 90
-    },
-    "https://brasmed.com.mx/parpadeo-al-usar-celular-causas-y-como-cuidar-tus-ojos/": {
-      "kw": "parpadeo al usar celular",
-      "vol": 0
-    },
-    "https://brasmed.com.mx/cafe-para-bajar-de-peso-mct-recetas/": {
-      "kw": "café para bajar de peso",
-      "vol": 1600
-    },
-    "https://brasmed.com.mx/como-acomodar-la-pantalla-de-la-computadora-para-la-vista/": {
-      "kw": "cómo acomodar la pantalla de la computadora para la vista",
-      "vol": 0
-    },
-    "https://brasmed.com.mx/quemador-de-grasa-que-es-como-funciona-y-riesgos/": {
-      "kw": "quemador de grasa",
-      "vol": 9900
-    },
-    "https://brasmed.com.mx/ansiedad-sintomas-causas-como-controlarla/": {
-      "kw": "ansiedad",
-      "vol": 74000
-    },
-    "https://brasmed.com.mx/alimentos-buenos-para-la-vista/": {
-      "kw": "alimentos buenos para la vista",
-      "vol": 90
-    },
-    "https://brasmed.com.mx/como-bajar-la-glucemia/": {
-      "kw": "glucemia como bajarla",
-      "vol": 6600
-    },
-    "https://brasmed.com.mx/dolor-de-cabeza-por-pantallas-causas-sintomas-alivio/": {
-      "kw": "dolor de cabeza por pantallas",
-      "vol": 30
-    },
-    "https://brasmed.com.mx/postres-saludables-sin-azucar-sin-gluten/": {
-      "kw": "postres saludables",
-      "vol": 3600
-    },
-    "https://brasmed.com.mx/luteina-zeaxantina-astaxantina-para-que-sirve/": {
-      "kw": "luteína zeaxantina astaxantina para qué sirve",
-      "vol": 0
-    },
-    "https://brasmed.com.mx/gotas-para-ojos-cansados-como-elegir/": {
-      "kw": "gotas para ojos cansados",
-      "vol": 1000
-    },
-    "https://brasmed.com.mx/remedios-para-el-dolor-de-articulaciones/": {
-      "kw": "remedios para el dolor de articulaciones",
-      "vol": 210
-    },
-    "https://brasmed.com.mx/hemorroides-externas-tratamiento/": {
-      "kw": "hemorroides externas",
-      "vol": 49500
-    },
-    "https://brasmed.com.mx/varices-en-las-piernas-causas/": {
-      "kw": "várices en las piernas causas",
-      "vol": 110
-    },
-    "https://brasmed.com.mx/clave-diabetes-opiniones/": {
-      "kw": "clave diabetes opiniones",
-      "vol": 0
-    },
-    "https://brasmed.com.mx/vision-borrosa-con-dolor-de-cabeza-causas-y-urgencias/": {
-      "kw": "visión borrosa con dolor de cabeza: causas y urgencias",
-      "vol": 0
-    },
-    "https://brasmed.com.mx/luteina-y-zeaxantina-que-es-la-luteina-y-para-que-sirve/": {
-      "kw": "luteina zeaxantina astaxantina hibiscus sabdariffa para que sirve",
-      "vol": 70
-    },
-    "https://brasmed.com.mx/ojos-cansados-fatiga-ocular-sintomas-y-causas/": {
-      "kw": "ojos cansados",
-      "vol": 1900
-    },
-    "https://brasmed.com.mx/presbicia-o-vista-cansada-que-es-causas-y-fatiga-ocular/": {
-      "kw": "astigmatismo y vista cansada",
-      "vol": 10
-    },
-    "https://brasmed.com.mx/ojo-seco-sintomas-y-tratamiento-ojos-secos-al-despertar/": {
-      "kw": "ojos secos al despertar",
-      "vol": 40
-    },
-    "https://brasmed.com.mx/vision-borrosa-repentina-causas-y-tratamiento/": {
-      "kw": "perdida de la vision repentina",
-      "vol": 40
-    },
-    "https://brasmed.com.mx/vitaminas-para-los-ojos-suplemento-para-mejorar-la-vista/": {
-      "kw": "vitaminas para los ojos",
-      "vol": 2900
-    }
-  },
+  "kw_principal": {},
   "oportunidades": [
     {
       "tipo": "quase_topo",
@@ -2505,58 +1944,58 @@
       "concorrentes": [
         {
           "posicao": 1,
-          "dominio": "instagram.com",
-          "titulo": "Gotas Para Los Ojos Lagrimas Artificiales",
-          "url": "https://instagram.com",
+          "dominio": "elektra.mx",
+          "titulo": "Sin título",
+          "url": "https://elektra.mx",
           "meu": false
         },
         {
           "posicao": 2,
-          "dominio": "instagram.com",
-          "titulo": "Qué Son Lágrimas Artificiales",
-          "url": "https://instagram.com",
-          "meu": false
-        },
-        {
-          "posicao": 3,
           "dominio": "brasmed.com.mx",
           "titulo": "lágrimas artificiales - brasmed",
           "url": "https://brasmed.com.mx",
           "meu": true
         },
         {
+          "posicao": 3,
+          "dominio": "liverpool.com.mx",
+          "titulo": "https://www.liverpool.com.mx/tienda/pdp/lgrima-art...",
+          "url": "https://liverpool.com.mx",
+          "meu": false
+        },
+        {
           "posicao": 4,
+          "dominio": "mercadolibre.com.mx",
+          "titulo": "https://www.mercadolibre.com.mx/moisture-eyes-lagr...",
+          "url": "https://mercadolibre.com.mx",
+          "meu": false
+        },
+        {
+          "posicao": 5,
+          "dominio": "informacionopticas.com",
+          "titulo": "Lágrimas artificiales: tipos, cuándo usarlas y cómo elegirlas",
+          "url": "https://informacionopticas.com",
+          "meu": false
+        },
+        {
+          "posicao": 6,
           "dominio": "fahorro.com",
           "titulo": "https://www.fahorro.com/catalogsearch/result/index...",
           "url": "https://fahorro.com",
           "meu": false
         },
         {
-          "posicao": 5,
-          "dominio": "instagram.com",
-          "titulo": "MITO: “Todas las lágrimas artificiales son iguales.” ...",
-          "url": "https://instagram.com",
-          "meu": false
-        },
-        {
-          "posicao": 6,
-          "dominio": "confirmado.com.ve",
-          "titulo": "Lágrimas artificiales alivian molestias en tus ojos",
-          "url": "https://confirmado.com.ve",
-          "meu": false
-        },
-        {
           "posicao": 7,
-          "dominio": "facebook.com",
-          "titulo": "Los lubricantes oculares, también conocidos como ...",
-          "url": "https://facebook.com",
+          "dominio": "farmaenvios.com",
+          "titulo": "¿Para qué sirven las lágrimas artificiales en ojos secos?",
+          "url": "https://farmaenvios.com",
           "meu": false
         },
         {
           "posicao": 8,
-          "dominio": "elektra.mx",
-          "titulo": "Sin título",
-          "url": "https://elektra.mx",
+          "dominio": "gpnotebook.com",
+          "titulo": "Lágrimas artificiales – GPnotebook",
+          "url": "https://gpnotebook.com",
           "meu": false
         }
       ]
@@ -2572,51 +2011,58 @@
       "concorrentes": [
         {
           "posicao": 1,
-          "dominio": "mayoclinic.org",
-          "titulo": "Fatiga ocular - Síntomas y causas",
-          "url": "https://mayoclinic.org",
+          "dominio": "siicsalud.com",
+          "titulo": "https://www.siicsalud.com/dato/dat.php?parte=044&p...",
+          "url": "https://siicsalud.com",
           "meu": false
         },
         {
           "posicao": 2,
-          "dominio": "clinicabaviera.com",
-          "titulo": "Ojos cansados: síntomas y causas de la fatiga ocular",
-          "url": "https://clinicabaviera.com",
+          "dominio": "eyeeffects.ca",
+          "titulo": "Why Do My Eyes Feel so Tired?",
+          "url": "https://eyeeffects.ca",
           "meu": false
         },
         {
           "posicao": 3,
-          "dominio": "imexo.com.mx",
-          "titulo": "¿Por Qué Siento los Ojos Pesados y con Sueño? 7 Causas",
-          "url": "https://imexo.com.mx",
+          "dominio": "botasot.info",
+          "titulo": "Fatiga visual: causas, síntomas y cuándo debes consultar ...",
+          "url": "https://botasot.info",
           "meu": false
         },
         {
           "posicao": 4,
-          "dominio": "oftalvist.es",
-          "titulo": "Ojos cansados: síntomas y tratamiento - Oftalvist",
-          "url": "https://oftalvist.es",
+          "dominio": "google.com",
+          "titulo": "Cuando estás cansado, tus ojos pueden sentirse más ...",
+          "url": "https://google.com/goto?url=CAES1wEBxCJF13sGsptF2fbdxF1ClIdfAsY--fGKNT1DiGxAhi1pbDQula8TD2vwLayMLVuwGvuDp-dC1yVyoCOVm6Y-l5uZeamdsp9-Afufj-UkTWttNl9EMRt6An1DHvrOs151fZ8zZ6iPmOr2pOeUtC7XlioQbS4-hH9feGIyqVrO4myOKMpmIjAZo7D6UnJ3rX-lEjYj1cWtGjm9-WhDa0flFYe_W6qApvD_WeR6Y12AFNh8A2MqGHNSL5KHdykljr5aQlQNKVjbMHdtpH4QzzqmRCSUD8oqYQ&gsessionid=Z5E0H_T6HrVSDui3LySMMPQDRNe4vRLLD3KHIDJ9VBTZ7ik0oOdQcw",
           "meu": false
         },
         {
           "posicao": 5,
-          "dominio": "zeiss.com.mx",
-          "titulo": "Fatiga ocular, ojos cansados y ardor en los ojos",
-          "url": "https://zeiss.com.mx",
+          "dominio": "facebook.com",
+          "titulo": "Tus ojos pueden revelar mucho más que cansancio o falta ...",
+          "url": "https://facebook.com",
           "meu": false
         },
         {
           "posicao": 6,
-          "dominio": "salud.nih.gov",
-          "titulo": "¿Tiene los ojos cansados y adoloridos?",
-          "url": "https://salud.nih.gov",
+          "dominio": "debate.com.mx",
+          "titulo": "¿Sensación de cansancio y sequedad en los ojos? - Debate",
+          "url": "https://debate.com.mx",
           "meu": false
         },
         {
           "posicao": 7,
-          "dominio": "martinezdecarneros.com",
-          "titulo": "Fatiga Visual: Qué es, Síntomas, Tratamiento y Prevención",
-          "url": "https://martinezdecarneros.com",
+          "dominio": "optrex.es",
+          "titulo": "https://www.optrex.es/trucos-y-consejos/cuidado-di...",
+          "url": "https://optrex.es",
+          "meu": false
+        },
+        {
+          "posicao": 8,
+          "dominio": "google.com",
+          "titulo": "¿Sientes pesadez y fatiga ocular? Cuida tu salud visual en ...",
+          "url": "https://google.com/goto?url=CAES3AEBxCJF18S-E1pU6gcx7I-PfA0iChZVLuVN5SUl_PvqImaWNW21tAV8n4Am8ihpc4Q7lRDPXgPiK3uH6vWZxxo7mNx2vgqym8fN5oODaNwfFbdUeN9zKATHe2bqBJVkMdQPnXnG0O1bBMNLbGvtpLH8j3-YvHr2_4vgjDODO_Tdyz_Gh7KXqYFjsqZli0upj-lT7X5Ivetv8ZtHJlxLL5vv15GMiHS4SmYlU5gWHj1owZNblo1Oe4SGqAAey4HkqpI5QcefDmIjOERfCdIlL3p1JkrXjLl8IT6ynyuh&gsessionid=Z5E0H_T6HrVSDui3LySMMPQDRNe4vRLLD3KHIDJ9VBTZ7ik0oOdQcw",
           "meu": false
         }
       ]
@@ -2631,65 +2077,51 @@
       "concorrentes": [
         {
           "posicao": 1,
-          "dominio": "nocdn.peakd.com",
-          "titulo": "¿SABES QUE ES LA PRESBICIA?",
-          "url": "https://nocdn.peakd.com",
+          "dominio": "aao.org",
+          "titulo": "¿Qué es la presbicia?",
+          "url": "https://aao.org",
           "meu": false
         },
         {
           "posicao": 2,
-          "dominio": "poyon.app",
-          "titulo": "¿Qué es la presbicia? Cómo cambia la visión de cerca ...",
-          "url": "https://poyon.app",
+          "dominio": "mayoclinic.org",
+          "titulo": "Presbicia - Síntomas y causas",
+          "url": "https://mayoclinic.org",
           "meu": false
         },
         {
           "posicao": 3,
-          "dominio": "opticasabinas.com",
-          "titulo": "Presbicie",
-          "url": "https://opticasabinas.com",
+          "dominio": "nei.nih.gov",
+          "titulo": "Presbicia - National Eye Institute - NIH",
+          "url": "https://nei.nih.gov",
           "meu": false
         },
         {
           "posicao": 4,
-          "dominio": "jorgevjoftalmologo.wordpress.com",
-          "titulo": "¿Qué es la presbicia? - Jorge V. Jaramillo oftalmólogo",
-          "url": "https://jorgevjoftalmologo.wordpress.com",
+          "dominio": "barraquer.com",
+          "titulo": "Presbicia o Vista Cansada | Qué es, Síntomas y Tratamiento",
+          "url": "https://barraquer.com",
           "meu": false
         },
         {
           "posicao": 5,
-          "dominio": "facebook.com",
-          "titulo": "La PRESBICIA, también llamada ojos cansados ...",
-          "url": "https://facebook.com",
+          "dominio": "medlineplus.gov",
+          "titulo": "Presbicia: MedlinePlus enciclopedia médica",
+          "url": "https://medlineplus.gov",
           "meu": false
         },
         {
           "posicao": 6,
-          "dominio": "nacion.com",
-          "titulo": "¿Qué es la presbicia y cómo afecta su visión a partir de ...",
-          "url": "https://nacion.com",
+          "dominio": "cun.es",
+          "titulo": "Presbicia o vista cansada. Síntomas, diagnóstico y ...",
+          "url": "https://cun.es",
           "meu": false
         },
         {
           "posicao": 7,
-          "dominio": "bibliatodo.com",
-          "titulo": "presbicia Que es, Concepto y Definicion",
-          "url": "https://bibliatodo.com",
-          "meu": false
-        },
-        {
-          "posicao": 8,
-          "dominio": "youtube.com",
-          "titulo": "¿Qué es la presbicia y cómo afecta la calidad de vida?",
-          "url": "https://youtube.com",
-          "meu": false
-        },
-        {
-          "posicao": 9,
-          "dominio": "santafenoticias.com.ar",
-          "titulo": "Presbicia: qué es, por qué aparece y cómo tratarla",
-          "url": "https://santafenoticias.com.ar",
+          "dominio": "miranza.es",
+          "titulo": "Presbicia ¿en qué consiste y cómo se produce?",
+          "url": "https://miranza.es",
           "meu": false
         }
       ]
@@ -2704,58 +2136,58 @@
       "concorrentes": [
         {
           "posicao": 1,
-          "dominio": "laboticaverde.mx",
-          "titulo": "https://laboticaverde.mx/products/lutein-40mg-60caps",
-          "url": "https://laboticaverde.mx",
+          "dominio": "liverpool.com.mx",
+          "titulo": "SALUD & VIDA MX Luteína y Zeaxantina de 100 ...",
+          "url": "https://liverpool.com.mx",
           "meu": false
         },
         {
           "posicao": 2,
-          "dominio": "blog.supermercadonaturista.com",
-          "titulo": "Luteína y zeaxantina: ¿Qué es? ¿Para qué sirve? - Supernat",
-          "url": "https://blog.supermercadonaturista.com",
+          "dominio": "nutritionfacts.org",
+          "titulo": "luteína | Health Topics",
+          "url": "https://nutritionfacts.org",
           "meu": false
         },
         {
           "posicao": 3,
+          "dominio": "mercadolibre.com.mx",
+          "titulo": "Suplemento Ocular Con Luteína 90 Cápsulas",
+          "url": "https://mercadolibre.com.mx",
+          "meu": false
+        },
+        {
+          "posicao": 4,
+          "dominio": "tigoo.com",
+          "titulo": "¿Qué es luteína? Definición y formas - Tigoo",
+          "url": "https://tigoo.com",
+          "meu": false
+        },
+        {
+          "posicao": 5,
           "dominio": "suplint.mx",
           "titulo": "Luteína & Zeaxantina: Salud Ocular y Protección | Suplint",
           "url": "https://suplint.mx",
           "meu": false
         },
         {
-          "posicao": 4,
-          "dominio": "suburbia.com.mx",
-          "titulo": "https://www.suburbia.com.mx/tienda/pdp/Luteína--Z...",
-          "url": "https://suburbia.com.mx",
-          "meu": false
-        },
-        {
-          "posicao": 5,
-          "dominio": "youtube.com",
-          "titulo": "¿Qué es y Para qué Sirve la Luteína? Beneficios y Propiedades",
-          "url": "https://youtube.com",
-          "meu": false
-        },
-        {
           "posicao": 6,
+          "dominio": "articulo.mercadolibre.com.mx",
+          "titulo": "Suplemento Para Vista Luteína Zeaxantina 90 Cápsulas ...",
+          "url": "https://articulo.mercadolibre.com.mx",
+          "meu": false
+        },
+        {
+          "posicao": 7,
           "dominio": "es.hsfbiotech.com",
           "titulo": "La luteína tiene muchas funciones, ¿cuáles conoces? - Blog",
           "url": "https://es.hsfbiotech.com",
           "meu": false
         },
         {
-          "posicao": 7,
-          "dominio": "saludbox.com",
-          "titulo": "Luteína_ Poder Natural para tus Ojos - Saludbox",
-          "url": "https://saludbox.com",
-          "meu": false
-        },
-        {
           "posicao": 8,
-          "dominio": "liverpool.com.mx",
-          "titulo": "https://www.liverpool.com.mx/tienda/pdp/SALUD%20&%...",
-          "url": "https://liverpool.com.mx",
+          "dominio": "gl.wikipedia.org",
+          "titulo": "Luteína - Wikipedia, a enciclopedia libre",
+          "url": "https://gl.wikipedia.org",
           "meu": false
         }
       ]
@@ -2770,51 +2202,58 @@
       "concorrentes": [
         {
           "posicao": 1,
-          "dominio": "bezzia.com",
-          "titulo": "Vitaminas esenciales para la salud ocular y mejorar la visión",
-          "url": "https://bezzia.com",
+          "dominio": "masvision.es",
+          "titulo": "Vitaminas para la Vista",
+          "url": "https://masvision.es",
           "meu": false
         },
         {
           "posicao": 2,
-          "dominio": "cronista.com",
-          "titulo": "La vitamina que cuida la salud ocular y previene cataratas",
-          "url": "https://cronista.com",
+          "dominio": "sightsage.com",
+          "titulo": "Las 5 vitaminas esenciales para la salud ocular",
+          "url": "https://sightsage.com",
           "meu": false
         },
         {
           "posicao": 3,
-          "dominio": "blog.isfmc.mx",
-          "titulo": "Las mejores vitaminas y alimentos para tu salud visual",
-          "url": "https://blog.isfmc.mx",
+          "dominio": "es-us.noticias.yahoo.com",
+          "titulo": "La vitamina para tener una buena salud ocular",
+          "url": "https://es-us.noticias.yahoo.com",
           "meu": false
         },
         {
           "posicao": 4,
-          "dominio": "mifarmacia.es",
-          "titulo": "Las vitaminas que piden tus ojos",
-          "url": "https://mifarmacia.es",
-          "meu": false
-        },
-        {
-          "posicao": 5,
           "dominio": "mercadolibre.com.mx",
-          "titulo": "Vitaminas Y Minerales Para La Vista 90 Porciones",
+          "titulo": "Vitaminas Oculares Para Bienestar Visual 90 Cápsulas",
           "url": "https://mercadolibre.com.mx",
           "meu": false
         },
         {
+          "posicao": 5,
+          "dominio": "google.com",
+          "titulo": "The MOST important vitamins for your EYES",
+          "url": "https://google.com/goto?url=CAESZwHEIkXXIMgr3A6CpTFsaK8q3qoCEgnoL3k_jqkbbEPgb-_K5ZNVHMs5S0NPyFWZgcj6MGMETKcYRoXT-Jimp0rawp1JAiR-ce93j9LgEpqDGksfNpy17VTZBtZ0Ls1Ybv_dYSrxy0M&gsessionid=WVUb1QMeonk3J1ngp0SorWOI_aXvrqqHmBZPtoxWh0JtnAKZHwNSsw",
+          "meu": false
+        },
+        {
           "posicao": 6,
-          "dominio": "laguiadelasvitaminas.com",
-          "titulo": "Las mejores vitaminas para la vista recomendadas por ...",
-          "url": "https://laguiadelasvitaminas.com",
+          "dominio": "pharmacius.com",
+          "titulo": "Vitaminas para los ojos",
+          "url": "https://pharmacius.com",
           "meu": false
         },
         {
           "posicao": 7,
-          "dominio": "laguiadelasvitaminas.com",
-          "titulo": "Los mejores alimentos y vitaminas para los ojos",
-          "url": "https://laguiadelasvitaminas.com",
+          "dominio": "infosalus.com",
+          "titulo": "Antioxidantes sólo para tus ojos",
+          "url": "https://infosalus.com",
+          "meu": false
+        },
+        {
+          "posicao": 8,
+          "dominio": "amazon.com.mx",
+          "titulo": "Amazon.com.mx: Vitamina Ocular",
+          "url": "https://amazon.com.mx",
           "meu": false
         }
       ]
@@ -2874,160 +2313,6 @@
       "posicao": 99,
       "volume": 210,
       "acao": "O Google ja associa o post a 'cuanto cuesta un examen de la vista' (210 buscas/mes), mas na posicao 99. Uma reescrita completa focada nessa palavra, com o que o top 10 cobre, pode trazer o post para a 1a pagina."
-    },
-    {
-      "tipo": "sem_trafego",
-      "keyword": null,
-      "url": "https://brasmed.com.mx/melatonina-para-que-sirve/",
-      "posicao": null,
-      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
-    },
-    {
-      "tipo": "sem_trafego",
-      "keyword": null,
-      "url": "https://brasmed.com.mx/desayunos-saludables-recetas-faciles-15-minutos/",
-      "posicao": null,
-      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
-    },
-    {
-      "tipo": "sem_trafego",
-      "keyword": null,
-      "url": "https://brasmed.com.mx/suplementos-para-bajar-de-peso-que-dice-la-ciencia/",
-      "posicao": null,
-      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
-    },
-    {
-      "tipo": "sem_trafego",
-      "keyword": null,
-      "url": "https://brasmed.com.mx/seguro-de-gastos-medicos-mayores-guia-completa/",
-      "posicao": null,
-      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
-    },
-    {
-      "tipo": "sem_trafego",
-      "keyword": null,
-      "url": "https://brasmed.com.mx/calvicie-en-hombres-causas-y-tratamientos/",
-      "posicao": null,
-      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
-    },
-    {
-      "tipo": "sem_trafego",
-      "keyword": null,
-      "url": "https://brasmed.com.mx/caida-cabello-mujer-causas-sintomas-tratamientos/",
-      "posicao": null,
-      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
-    },
-    {
-      "tipo": "sem_trafego",
-      "keyword": null,
-      "url": "https://brasmed.com.mx/ocuvite-para-que-sirve/",
-      "posicao": null,
-      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
-    },
-    {
-      "tipo": "sem_trafego",
-      "keyword": null,
-      "url": "https://brasmed.com.mx/parpadeo-al-usar-celular-causas-y-como-cuidar-tus-ojos/",
-      "posicao": null,
-      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
-    },
-    {
-      "tipo": "sem_trafego",
-      "keyword": null,
-      "url": "https://brasmed.com.mx/cafe-para-bajar-de-peso-mct-recetas/",
-      "posicao": null,
-      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
-    },
-    {
-      "tipo": "sem_trafego",
-      "keyword": null,
-      "url": "https://brasmed.com.mx/como-acomodar-la-pantalla-de-la-computadora-para-la-vista/",
-      "posicao": null,
-      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
-    },
-    {
-      "tipo": "sem_trafego",
-      "keyword": null,
-      "url": "https://brasmed.com.mx/quemador-de-grasa-que-es-como-funciona-y-riesgos/",
-      "posicao": null,
-      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
-    },
-    {
-      "tipo": "sem_trafego",
-      "keyword": null,
-      "url": "https://brasmed.com.mx/ansiedad-sintomas-causas-como-controlarla/",
-      "posicao": null,
-      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
-    },
-    {
-      "tipo": "sem_trafego",
-      "keyword": null,
-      "url": "https://brasmed.com.mx/como-bajar-la-glucemia/",
-      "posicao": null,
-      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
-    },
-    {
-      "tipo": "sem_trafego",
-      "keyword": null,
-      "url": "https://brasmed.com.mx/dolor-de-cabeza-por-pantallas-causas-sintomas-alivio/",
-      "posicao": null,
-      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
-    },
-    {
-      "tipo": "sem_trafego",
-      "keyword": null,
-      "url": "https://brasmed.com.mx/postres-saludables-sin-azucar-sin-gluten/",
-      "posicao": null,
-      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
-    },
-    {
-      "tipo": "sem_trafego",
-      "keyword": null,
-      "url": "https://brasmed.com.mx/luteina-zeaxantina-astaxantina-para-que-sirve/",
-      "posicao": null,
-      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
-    },
-    {
-      "tipo": "sem_trafego",
-      "keyword": null,
-      "url": "https://brasmed.com.mx/gotas-para-ojos-cansados-como-elegir/",
-      "posicao": null,
-      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
-    },
-    {
-      "tipo": "sem_trafego",
-      "keyword": null,
-      "url": "https://brasmed.com.mx/remedios-para-el-dolor-de-articulaciones/",
-      "posicao": null,
-      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
-    },
-    {
-      "tipo": "sem_trafego",
-      "keyword": null,
-      "url": "https://brasmed.com.mx/hemorroides-externas-tratamiento/",
-      "posicao": null,
-      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
-    },
-    {
-      "tipo": "sem_trafego",
-      "keyword": null,
-      "url": "https://brasmed.com.mx/varices-en-las-piernas-causas/",
-      "posicao": null,
-      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
-    },
-    {
-      "tipo": "sem_trafego",
-      "keyword": null,
-      "url": "https://brasmed.com.mx/clave-diabetes-opiniones/",
-      "posicao": null,
-      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
-    },
-    {
-      "tipo": "sem_trafego",
-      "keyword": null,
-      "url": "https://brasmed.com.mx/vision-borrosa-con-dolor-de-cabeza-causas-y-urgencias/",
-      "posicao": null,
-      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
     }
   ]
 }
