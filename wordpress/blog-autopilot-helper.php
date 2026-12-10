@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Blog Autopilot Helper
  * Description: Blog Autopilot: campos SEO (Rank Math/Yoast/All in One SEO) pela API, barra de CTA no celular, robots.txt liberado para IAs, /llms.txt e aviso IndexNow (Bing/ChatGPT) ao publicar.
- * Version: 1.61
+ * Version: 1.62
  *
  * Instalacao: envie este arquivo para wp-content/mu-plugins/ (crie a pasta se nao existir).
  * Ou compacte em .zip e instale em Plugins > Adicionar novo > Enviar plugin.
@@ -19,7 +19,7 @@ if (defined('BAP_CARREGADO') || function_exists('bap_indexnow_key')) {
     return;
 }
 define('BAP_CARREGADO', __FILE__);
-defined('BAP_VERSION') || define('BAP_VERSION', '1.61');
+defined('BAP_VERSION') || define('BAP_VERSION', '1.62');
 // Seguranca: se este arquivo causar um erro fatal, volta sozinho para a copia anterior (.bak) no proximo acesso
 register_shutdown_function(function () {
     $e = error_get_last();
@@ -551,6 +551,13 @@ add_action('init', function () {
     }
     do_action('litespeed_purge_all'); do_action('wpfc_clear_all_cache'); do_action('cachify_flush_cache'); do_action('swcfpc_purge_cache');
 }, 99);
+if (!function_exists('bap_sem_cache')) {
+function bap_sem_cache() {  // resposta ao vivo: nunca pode ser guardada por cache de servidor, CDN ou navegador
+    if (!defined('DONOTCACHEPAGE')) define('DONOTCACHEPAGE', true);
+    if (function_exists('nocache_headers')) nocache_headers();
+    if (!headers_sent()) { header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0'); header('X-LiteSpeed-Cache-Control: no-cache'); header('Pragma: no-cache'); }
+}
+}
 if (!function_exists('bap_online_ping')) {
 function bap_online_ping($r) {
     $ua = isset($_SERVER['HTTP_USER_AGENT']) ? strtolower((string) $_SERVER['HTTP_USER_AGENT']) : '';
@@ -567,6 +574,7 @@ function bap_online_ping($r) {
 }
 add_action('rest_api_init', function () {
     register_rest_route('autopilot/v1', '/agora-n', array('methods' => 'GET', 'permission_callback' => '__return_true', 'callback' => function () {
+        bap_sem_cache();
         $o = get_transient('bap_online'); $n = 0; $t = time();
         if (is_array($o)) foreach ($o as $x) { if ($t - (int) $x[0] <= 120) $n++; }
         return array('agora' => $n);
@@ -1558,6 +1566,7 @@ add_action('rest_api_init', function () {
         $d = $r->get_json_params(); if (is_array($d)) update_option('bap_stats_snap', $d, false); return array('ok' => true);
     }));
     register_rest_route('autopilot/v1', '/stats-agora', array('methods' => 'GET', 'permission_callback' => function () { return bap_crm_autorizado(); }, 'callback' => function () {
+        bap_sem_cache();
         $o = get_transient('bap_online'); if (!is_array($o)) $o = array(); $t = time(); $n = 0; $pg = array();
         foreach ($o as $x) { if ($t - (int) $x[0] <= 120) { $n++; $pg[$x[1] ?: '/'] = (isset($pg[$x[1] ?: '/']) ? $pg[$x[1] ?: '/'] : 0) + 1; } }
         arsort($pg); return array('agora' => $n, 'paginas' => array_slice($pg, 0, 5, true));
@@ -1804,7 +1813,7 @@ function barras(vals,labs,cor){var W=520,H=170,p=26,m=Math.max.apply(null,vals.c
  return'<svg viewBox="0 0 '+W+' '+H+'" width="100%"><text x="2" y="14">'+m+'</text>'+b+'<text x="'+p+'" y="'+(H-6)+'">'+labs[0].slice(5)+'</text><text x="'+(W-p-28)+'" y="'+(H-6)+'">'+labs[labs.length-1].slice(5)+'</text></svg>'}
 function tab(cab,rows){return'<table><tr>'+cab.map(function(c,i){return'<th'+(i?' class="n"':'')+'>'+c+'</th>'}).join("")+'</tr>'+(rows.length?rows.map(function(r){return'<tr>'+r.map(function(c,i){return'<td'+(i?' class="n"':'')+'>'+c+'</td>'}).join("")+'</tr>'}).join(""):'<tr><td colspan="'+cab.length+'" style="color:#7b8b98">Ainda sem dados neste período.</td></tr>')+'</table>'}
 function agr(arr,fn){var m={};arr.forEach(function(x){var k=fn(x);m[k]=(m[k]||0)+1});return Object.keys(m).map(function(k){return[k,m[k]]}).sort(function(a,b){return b[1]-a[1]})}
-function agora(){fetch(C.dados.replace("stats-dados","stats-agora"),{headers:{"X-WP-Nonce":C.nonce}}).then(function(r){return r.json()}).then(function(d){var n=+d.agora||0,pg=Object.keys(d.paginas||{}).map(function(k){return k+" ("+d.paginas[k]+")"}).join(" · ");$("ag").innerHTML='<span style="width:10px;height:10px;border-radius:50%;background:'+(n?"#16a34a":"#94a3b8")+(n?";box-shadow:0 0 0 4px #bbf7d0":"")+'"></span><b style="font-size:18px">'+n+'</b><span>'+(n===1?"pessoa":"pessoas")+' no site agora</span>'+(pg?'<span style="color:#5b6b78;font-size:13px">· vendo: '+pg.replace(/&/g,"&amp;").replace(/</g,"&lt;")+'</span>':'')+'<span style="margin-left:auto;color:#94a3b8;font-size:12px">atualiza sozinho</span>'}).catch(function(){})}
+function agora(){fetch(C.dados.replace("stats-dados","stats-agora")+(C.dados.indexOf("?")>-1?"&":"?")+"_="+Date.now(),{headers:{"X-WP-Nonce":C.nonce},cache:"no-store"}).then(function(r){return r.json()}).then(function(d){var n=+d.agora||0,pg=Object.keys(d.paginas||{}).map(function(k){return k+" ("+d.paginas[k]+")"}).join(" · ");$("ag").innerHTML='<span style="width:10px;height:10px;border-radius:50%;background:'+(n?"#16a34a":"#94a3b8")+(n?";box-shadow:0 0 0 4px #bbf7d0":"")+'"></span><b style="font-size:18px">'+n+'</b><span>'+(n===1?"pessoa":"pessoas")+' no site agora</span>'+(pg?'<span style="color:#5b6b78;font-size:13px">· vendo: '+pg.replace(/&/g,"&amp;").replace(/</g,"&lt;")+'</span>':'')+'<span style="margin-left:auto;color:#94a3b8;font-size:12px">atualiza sozinho</span>'}).catch(function(){})}
 function carregar(){agora();fetch(C.dados,{headers:{"X-WP-Nonce":C.nonce}}).then(function(r){return r.json()}).then(function(d){D=d;$("emp").textContent=d.cfg.empresa;$("sub").textContent=(d.cfg.servico?d.cfg.servico.charAt(0).toUpperCase()+d.cfg.servico.slice(1)+(d.cfg.cidade?" em "+d.cfg.cidade:""):"")+" · resultados do site";desenhar()})}
 function desenhar(){var pp=periodo(),n=pp.n,dias=pp.dias,lim=dias[0],fim=dias[dias.length-1],V=(D.visitas&&D.visitas.dias)||{},L=D.leads||[],S=D.snap||{};
  $("pt").textContent="Período: "+pp.txt+" · visitas guardadas apenas a partir de quando o contador foi instalado.";$("oi").style.display=D.cfg.inicio?"":"none";
