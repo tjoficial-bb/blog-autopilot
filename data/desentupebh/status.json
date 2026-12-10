@@ -1,22 +1,6 @@
 {
-  "atualizado": "2026-12-10T03:57:32",
-  "indexacao": {
-    "robots_bloqueia": false,
-    "noindex_no_site": false
-  },
-  "posts_publicados": 14,
-  "plugins": [
-    {
-      "nome": "Blog Autopilot Helper",
-      "ativo": true,
-      "versao": "1.69"
-    },
-    {
-      "nome": "Site Kit por Google",
-      "ativo": true,
-      "versao": "1.193.0"
-    }
-  ],
-  "helper_instalado": false,
+  "atualizado": "2026-12-10T03:57:33",
+  "indexacao": {},
+  "erro": "500 Server Error: Internal Server Error for url: https://desentupebh.com.br/wp-json/wp/v2/posts?per_page=100&page=1&status=publish&_fields=id%2Clink%2Cslug%2Ctitle%2Cexcerpt%2Ccontent%2Ccategories%2Cd",
   "helper_versao": "1.36"
 }
