@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-10T00:15:48-03:00",
+  "atualizado": "2026-12-10T00:19:31-03:00",
   "claude": {
     "mes": 22.317,
     "hoje": 0,
@@ -55,29 +55,31 @@
       },
       "hoje": {
         "dia": "2026-12-10",
-        "total": 0.5192,
+        "total": 0.6092,
         "pesquisa": 0.0,
-        "chamadas": 18,
+        "chamadas": 19,
         "por_origem": {
-          "seo": 0.5192
+          "seo": 0.5192,
+          "stats": 0.09
         },
         "por_endpoint": {
           "dataforseo_labs/google/ranked_keywords": 0.0392,
-          "keywords_data/google_ads/search_volume": 0.45,
+          "keywords_data/google_ads/search_volume": 0.54,
           "serp/google/organic": 0.018,
           "dataforseo_labs/bing/ranked_keywords": 0.012
         }
       },
       "dias": {
         "2026-12-10": {
-          "total": 0.5192,
-          "chamadas": 18,
+          "total": 0.6092,
+          "chamadas": 19,
           "por_origem": {
-            "seo": 0.5192
+            "seo": 0.5192,
+            "stats": 0.09
           },
           "por_endpoint": {
             "dataforseo_labs/google/ranked_keywords": 0.0392,
-            "keywords_data/google_ads/search_volume": 0.45,
+            "keywords_data/google_ads/search_volume": 0.54,
             "serp/google/organic": 0.018,
             "dataforseo_labs/bing/ranked_keywords": 0.012
           }
@@ -140,16 +142,16 @@
     "limite": 75
   },
   "github": {
-    "usados": 4610,
+    "usados": 4639,
     "limite_sistema": 5000,
     "incluidos": 3000,
-    "excedente_min": 1610,
-    "excedente_usd": 9.66,
+    "excedente_min": 1639,
+    "excedente_usd": 9.83,
     "por_acao": {
       "antes do controle": 2750,
       "status": 25,
       "idioma": 18,
-      "seo": 164,
+      "seo": 193,
       "concorrencia": 16,
       "links": 23,
       "volumes": 8,
@@ -171,7 +173,7 @@
       "refazer-layout": 89,
       "rascunhos": 10,
       "remover-trechos": 7,
-      "plugin": 124,
+      "plugin": 137,
       "ga4": 45,
       "capas": 2,
       "conteudo-auto": 4,
@@ -204,7 +206,7 @@
       "serp": 25,
       "indexar": 7,
       "crm-acesso": 9,
-      "stats": 17
+      "stats": 19
     }
   },
   "gratis": [
