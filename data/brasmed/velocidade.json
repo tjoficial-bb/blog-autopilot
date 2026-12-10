@@ -1,29 +1,23 @@
 {
-  "atualizado": "2026-12-08T04:39:34",
+  "atualizado": "2026-12-10T01:11:01",
   "paginas": [
     {
       "url": "https://brasmed.de/",
       "nota": 100,
       "lcp": "1.2 s",
-      "cls": "0",
+      "cls": "0.031",
       "tbt": "0 ms",
       "fcp": "1.1 s",
       "dicas": [],
       "auditorias": {
-        "image-delivery-insight": {
-          "titulo": "Improve image delivery",
-          "valor": "Est savings of 14 KiB",
-          "nota": 0.5,
-          "itens": [
-            "https://brasmed.de/wp-content/uploads/2026/12/brasmed-logo_marca-3.png"
-          ]
-        },
-        "unsized-images": {
-          "titulo": "Image elements do not have explicit `width` and `height`",
+        "network-dependency-tree-insight": {
+          "titulo": "Network dependency tree",
           "valor": null,
-          "nota": 0.5,
+          "nota": 0,
           "itens": [
-            "https://brasmed.de/wp-content/uploads/2026/12/brasmed-logo_marca-3.png"
+            "",
+            "",
+            ""
           ]
         },
         "render-blocking-insight": {
@@ -31,20 +25,26 @@
           "valor": "Est savings of 130 ms",
           "nota": 0,
           "itens": [
-            "https://brasmed.de/wp-content/cache/min/1/wp-content/themes/generatepress/assets/css/components/font-icons.min.css?ver=1796689873",
-            "https://brasmed.de/wp-content/themes/generatepress/assets/css/mobile.min.css?ver=3.6.1",
             "https://brasmed.de/wp-content/themes/generatepress/assets/css/style.min.css?ver=3.6.1",
+            "https://brasmed.de/wp-content/cache/min/1/wp-content/themes/generatepress/assets/css/components/font-icons.min.css?ver=1796864982",
+            "https://brasmed.de/wp-content/themes/generatepress/assets/css/mobile.min.css?ver=3.6.1",
             "https://brasmed.de/wp-content/themes/generatepress/assets/css/unsemantic-grid.min.css?ver=3.6.1"
           ]
         },
-        "network-dependency-tree-insight": {
-          "titulo": "Network dependency tree",
+        "unsized-images": {
+          "titulo": "Image elements do not have explicit `width` and `height`",
           "valor": null,
-          "nota": 0,
+          "nota": 0.5,
           "itens": [
-            "",
-            "",
-            ""
+            "https://brasmed.de/wp-content/uploads/2026/12/brasmed-logo_marca-3.png"
+          ]
+        },
+        "image-delivery-insight": {
+          "titulo": "Improve image delivery",
+          "valor": "Est savings of 14 KiB",
+          "nota": 0.5,
+          "itens": [
+            "https://brasmed.de/wp-content/uploads/2026/12/brasmed-logo_marca-3.png"
           ]
         }
       }
@@ -52,10 +52,10 @@
     {
       "url": "https://brasmed.de/beurer-bm-27-erfahrungen/",
       "nota": 100,
-      "lcp": "1.3 s",
+      "lcp": "1.1 s",
       "cls": "0",
       "tbt": "0 ms",
-      "fcp": "1.2 s",
+      "fcp": "1.1 s",
       "dicas": [],
       "auditorias": {
         "network-dependency-tree-insight": {
@@ -66,33 +66,6 @@
             "",
             "",
             ""
-          ]
-        },
-        "cache-insight": {
-          "titulo": "Use efficient cache lifetimes",
-          "valor": "Est savings of 0 KiB",
-          "nota": 0.5,
-          "itens": [
-            "https://brasmed.de/wp-content/plugins/all-in-one-seo-pack-pro/dist/Pro/assets/table-of-contents.95d0dfce.js?ver=4.9.0"
-          ]
-        },
-        "render-blocking-insight": {
-          "titulo": "Render-blocking requests",
-          "valor": "Est savings of 100 ms",
-          "nota": 0,
-          "itens": [
-            "https://brasmed.de/wp-content/themes/generatepress/assets/css/mobile.min.css?ver=3.6.1",
-            "https://brasmed.de/wp-content/cache/min/1/wp-content/themes/generatepress/assets/css/components/font-icons.min.css?ver=1796689873",
-            "https://brasmed.de/wp-content/themes/generatepress/assets/css/unsemantic-grid.min.css?ver=3.6.1",
-            "https://brasmed.de/wp-content/themes/generatepress/assets/css/style.min.css?ver=3.6.1"
-          ]
-        },
-        "unsized-images": {
-          "titulo": "Image elements do not have explicit `width` and `height`",
-          "valor": null,
-          "nota": 0.5,
-          "itens": [
-            "https://brasmed.de/wp-content/uploads/2026/12/brasmed-logo_marca-3.png"
           ]
         },
         "image-delivery-insight": {
@@ -103,14 +76,33 @@
             "https://brasmed.de/wp-content/uploads/2026/12/brasmed-logo_marca-3.png",
             "https://brasmed.de/wp-content/uploads/2026/12/beurer-bm-27-erfahrungen-1-1.jpg"
           ]
+        },
+        "render-blocking-insight": {
+          "titulo": "Render-blocking requests",
+          "valor": "Est savings of 120 ms",
+          "nota": 0,
+          "itens": [
+            "https://brasmed.de/wp-content/cache/min/1/wp-content/themes/generatepress/assets/css/components/font-icons.min.css?ver=1796864982",
+            "https://brasmed.de/wp-content/themes/generatepress/assets/css/mobile.min.css?ver=3.6.1",
+            "https://brasmed.de/wp-content/themes/generatepress/assets/css/style.min.css?ver=3.6.1",
+            "https://brasmed.de/wp-content/themes/generatepress/assets/css/unsemantic-grid.min.css?ver=3.6.1"
+          ]
+        },
+        "unsized-images": {
+          "titulo": "Image elements do not have explicit `width` and `height`",
+          "valor": null,
+          "nota": 0.5,
+          "itens": [
+            "https://brasmed.de/wp-content/uploads/2026/12/brasmed-logo_marca-3.png"
+          ]
         }
       }
     },
     {
       "url": "https://brasmed.de/beurer-hk-55-erfahrungen/",
       "nota": 100,
-      "lcp": "1.2 s",
-      "cls": "0",
+      "lcp": "1.3 s",
+      "cls": "0.031",
       "tbt": "0 ms",
       "fcp": "1.2 s",
       "dicas": [],
@@ -121,17 +113,6 @@
           "nota": 0.5,
           "itens": [
             "https://brasmed.de/wp-content/uploads/2026/12/brasmed-logo_marca-3.png"
-          ]
-        },
-        "render-blocking-insight": {
-          "titulo": "Render-blocking requests",
-          "valor": "Est savings of 110 ms",
-          "nota": 0,
-          "itens": [
-            "https://brasmed.de/wp-content/cache/min/1/wp-content/themes/generatepress/assets/css/components/font-icons.min.css?ver=1796689873",
-            "https://brasmed.de/wp-content/themes/generatepress/assets/css/mobile.min.css?ver=3.6.1",
-            "https://brasmed.de/wp-content/themes/generatepress/assets/css/style.min.css?ver=3.6.1",
-            "https://brasmed.de/wp-content/themes/generatepress/assets/css/unsemantic-grid.min.css?ver=3.6.1"
           ]
         },
         "network-dependency-tree-insight": {
@@ -151,6 +132,25 @@
           "itens": [
             "https://brasmed.de/wp-content/uploads/2026/12/brasmed-logo_marca-3.png",
             "https://brasmed.de/wp-content/uploads/2026/12/beurer-hk-55-erfahrungen-1-1.jpg"
+          ]
+        },
+        "cache-insight": {
+          "titulo": "Use efficient cache lifetimes",
+          "valor": "Est savings of 0 KiB",
+          "nota": 0.5,
+          "itens": [
+            "https://brasmed.de/wp-content/plugins/all-in-one-seo-pack-pro/dist/Pro/assets/table-of-contents.95d0dfce.js?ver=4.9.0"
+          ]
+        },
+        "render-blocking-insight": {
+          "titulo": "Render-blocking requests",
+          "valor": "Est savings of 20 ms",
+          "nota": 0.5,
+          "itens": [
+            "https://brasmed.de/wp-content/themes/generatepress/assets/css/mobile.min.css?ver=3.6.1",
+            "https://brasmed.de/wp-content/themes/generatepress/assets/css/unsemantic-grid.min.css?ver=3.6.1",
+            "https://brasmed.de/wp-content/cache/min/1/wp-content/themes/generatepress/assets/css/components/font-icons.min.css?ver=1796864982",
+            "https://brasmed.de/wp-content/themes/generatepress/assets/css/style.min.css?ver=3.6.1"
           ]
         }
       }

@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-09T17:28:27-03:00",
+  "atualizado": "2026-12-09T22:25:43-03:00",
   "claude": {
     "mes": 22.317,
     "hoje": 0,
@@ -44,10 +44,10 @@
   },
   "dataforseo": {
     "conectado": true,
-    "saldo": 4.62,
+    "saldo": 3.47,
     "depositado_total": 66.0,
-    "gasto_hoje": 0.29,
-    "gasto_mes": 55.086,
+    "gasto_hoje": 0.0,
+    "gasto_mes": 56.236,
     "controle": {
       "limites": {
         "diario": 3.0,
@@ -55,31 +55,37 @@
       },
       "hoje": {
         "dia": "2026-12-09",
-        "total": 0.29,
+        "total": 1.44,
         "pesquisa": 0.0,
-        "chamadas": 8,
+        "chamadas": 54,
         "por_origem": {
           "stats": 0.09,
-          "seo": 0.2
+          "seo": 0.2,
+          "diario": 1.15
         },
         "por_endpoint": {
           "keywords_data/google_ads/search_volume": 0.27,
           "dataforseo_labs/google/ranked_keywords": 0.012,
-          "serp/google/organic": 0.008
+          "serp/google/organic": 0.192,
+          "keywords_data/google_ads/keywords_for_keywords": 0.63,
+          "dataforseo_labs/google/bulk_keyword_difficulty": 0.336
         }
       },
       "dias": {
         "2026-12-09": {
-          "total": 0.29,
-          "chamadas": 8,
+          "total": 1.44,
+          "chamadas": 54,
           "por_origem": {
             "stats": 0.09,
-            "seo": 0.2
+            "seo": 0.2,
+            "diario": 1.15
           },
           "por_endpoint": {
             "keywords_data/google_ads/search_volume": 0.27,
             "dataforseo_labs/google/ranked_keywords": 0.012,
-            "serp/google/organic": 0.008
+            "serp/google/organic": 0.192,
+            "keywords_data/google_ads/keywords_for_keywords": 0.63,
+            "dataforseo_labs/google/bulk_keyword_difficulty": 0.336
           }
         },
         "2026-12-08": {
@@ -123,16 +129,16 @@
     "limite": 75
   },
   "github": {
-    "usados": 4530,
+    "usados": 4534,
     "limite_sistema": 5000,
     "incluidos": 3000,
-    "excedente_min": 1530,
-    "excedente_usd": 9.18,
+    "excedente_min": 1534,
+    "excedente_usd": 9.2,
     "por_acao": {
       "antes do controle": 2750,
       "status": 25,
       "idioma": 18,
-      "seo": 160,
+      "seo": 164,
       "concorrencia": 16,
       "links": 23,
       "volumes": 8,
