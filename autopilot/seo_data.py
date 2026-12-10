@@ -36,9 +36,15 @@ def _gsc(write: bool = False):
     return build("searchconsole", "v1", credentials=creds, cache_discovery=False)
 
 
-def _gsc_query(svc, prop: str, dims: list[str], days: int = 28, limit: int = 1000) -> list[dict]:
-    end = date.today() - timedelta(days=2)
+def _gsc_query(svc, prop: str, dims: list[str], days: int = 28, limit: int = 1000, fresco: bool = False, horario: bool = False) -> list[dict]:
+    """fresco=True inclui os dias mais recentes (dados ainda provisorios, como a tela de 24 horas do Search Console);
+    horario=True pede o detalhe por hora (dimension HOUR; o Google so guarda cerca de 10 dias)."""
+    end = date.today() if fresco else date.today() - timedelta(days=2)
     body = {"startDate": str(end - timedelta(days=days - 1)), "endDate": str(end), "dimensions": dims, "rowLimit": limit}
+    if horario:
+        body["dataState"] = "HOURLY_ALL"
+    elif fresco:
+        body["dataState"] = "all"
     rows = svc.searchanalytics().query(siteUrl=prop, body=body).execute().get("rows", [])
     return [{**{d: r["keys"][i] for i, d in enumerate(dims)}, "cliques": r["clicks"], "impressoes": r["impressions"],
              "ctr": round(r["ctr"] * 100, 2), "posicao": round(r["position"], 1)} for r in rows]

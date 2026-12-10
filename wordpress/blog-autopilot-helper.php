@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Blog Autopilot Helper
  * Description: Blog Autopilot: campos SEO (Rank Math/Yoast/All in One SEO) pela API, barra de CTA no celular, robots.txt liberado para IAs, /llms.txt e aviso IndexNow (Bing/ChatGPT) ao publicar.
- * Version: 1.64
+ * Version: 1.65
  *
  * Instalacao: envie este arquivo para wp-content/mu-plugins/ (crie a pasta se nao existir).
  * Ou compacte em .zip e instale em Plugins > Adicionar novo > Enviar plugin.
@@ -19,7 +19,7 @@ if (defined('BAP_CARREGADO') || function_exists('bap_indexnow_key')) {
     return;
 }
 define('BAP_CARREGADO', __FILE__);
-defined('BAP_VERSION') || define('BAP_VERSION', '1.64');
+defined('BAP_VERSION') || define('BAP_VERSION', '1.65');
 // Seguranca: se este arquivo causar um erro fatal, volta sozinho para a copia anterior (.bak) no proximo acesso
 register_shutdown_function(function () {
     $e = error_get_last();
@@ -1835,7 +1835,8 @@ function desenhar(){var pp=periodo(),n=pp.n,dias=pp.dias,lim=dias[0],fim=dias[di
  var lp=L.filter(function(x){if(H24)return new Date(String(x.criado).replace(" ","T")).getTime()>=cut24;return dia(x.criado)>=lim&&dia(x.criado)<=fim}),cont=lp.filter(function(x){return x.canal==="whatsapp"||x.canal==="telefone"||x.canal==="formulario"}),wa=lp.filter(function(x){return x.canal==="whatsapp"}).length,tl=lp.filter(function(x){return x.canal==="telefone"}).length,fo=lp.filter(function(x){return x.canal==="formulario"}).length;
  var leads=lp.filter(function(x){return x.etapa!=="clique"}),fe=lp.filter(function(x){return x.etapa==="fechado"}),orc=lp.filter(function(x){return x.etapa==="orcamento"||x.etapa==="agendado"||x.etapa==="fechado"}),cto=lp.filter(function(x){return ["contatado","orcamento","agendado","fechado"].indexOf(x.etapa)>=0}),rec=fe.reduce(function(a,x){return a+ +x.valor},0);
  var vis=H24?H24.reduce(function(a,h){return a+h.v},0):dias.reduce(function(a,d){return a+(+V[d]||0)},0),mens=+(D.cfg.mensalidade||0)*n/30,ret=mens?rec/mens:0,tx=vis?cont.length/vis*100:0;
- $("kp").innerHTML=[["",N(vis),"Visitas no site"],["g",N(wa),"Cliques no WhatsApp"],["g",N(tl),"Cliques no telefone"],["",N(fo),"Pedidos de orçamento (formulário)"],["g",N(cont.length),"Contatos recebidos"],["",tx.toFixed(1).replace(".",",")+"%","Visitas que viraram contato"],["o",N(fe.length),"Vendas fechadas"],["o",R(rec),"Receita das vendas"]].concat(mens?[["o",ret.toFixed(1).replace(".",",")+"x","Retorno sobre o investimento"]]:[]).map(function(k){return'<div class="k '+k[0]+'"><b>'+k[1]+'</b><span>'+k[2]+'</span></div>'}).join("");
+ var GS=S.gsc||{},gc=0,gi=0;if(H24&&GS.hora){GS.hora.forEach(function(h){if(new Date(h.h).getTime()>=Date.now()-864e5){gc+=h.cliques;gi+=h.impressoes}})}else{(GS.dia||[]).forEach(function(r){if(r.date>=lim&&r.date<=fim){gc+=r.cliques;gi+=r.impressoes}})}
+ $("kp").innerHTML=[["",N(vis),"Visitas no site"],["",N(gc),"Cliques vindos do Google"],["",N(gi),"Vezes que apareceu no Google"],["g",N(wa),"Cliques no WhatsApp"],["g",N(tl),"Cliques no telefone"],["",N(fo),"Pedidos de orçamento (formulário)"],["g",N(cont.length),"Contatos recebidos"],["",tx.toFixed(1).replace(".",",")+"%","Visitas que viraram contato"],["o",N(fe.length),"Vendas fechadas"],["o",R(rec),"Receita das vendas"]].concat(mens?[["o",ret.toFixed(1).replace(".",",")+"x","Retorno sobre o investimento"]]:[]).map(function(k){return'<div class="k '+k[0]+'"><b>'+k[1]+'</b><span>'+k[2]+'</span></div>'}).join("");
  var gd=H24?H24.map(function(h){return h.l}):dias,cd=H24?H24.map(function(h){return cont.filter(function(x){return String(x.criado).slice(0,13)===h.k}).length}):dias.map(function(d){return cont.filter(function(x){return dia(x.criado)===d}).length});
  $("g1").innerHTML=linha(H24?H24.map(function(h){return h.v}):dias.map(function(d){return +V[d]||0}),gd,"#0f5e8c");$("g2").innerHTML=barras(cd,gd,"#25d366");
  $("fn").innerHTML=funil([{t:N(vis),l:"visitas no site",c:"#0f5e8c",n:vis?fmt1(cont.length/vis*100)+"% viraram contato":""},

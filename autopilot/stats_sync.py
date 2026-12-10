@@ -55,12 +55,19 @@ def sincronizar(blog: Blog) -> list[str]:
     if svc and prop:
         try:
             snap["gsc"] = {
-                "queries": sorted(seo_data._gsc_query(svc, prop, ["query"], days=90, limit=150), key=lambda x: -x["cliques"])[:60],
-                "paginas": sorted(seo_data._gsc_query(svc, prop, ["page"], days=90, limit=100), key=lambda x: -x["cliques"])[:40],
+                "queries": sorted(seo_data._gsc_query(svc, prop, ["query"], days=90, limit=150, fresco=True), key=lambda x: -x["cliques"])[:60],
+                "paginas": sorted(seo_data._gsc_query(svc, prop, ["page"], days=90, limit=100, fresco=True), key=lambda x: -x["cliques"])[:40],
                 "pagina_query": [{"page": x["page"], "query": x["query"], "cliques": x["cliques"], "impressoes": x["impressoes"]}
-                                 for x in seo_data._gsc_query(svc, prop, ["page", "query"], days=90, limit=600)],
-                "dia": seo_data._gsc_query(svc, prop, ["date"], days=90, limit=100),
+                                 for x in seo_data._gsc_query(svc, prop, ["page", "query"], days=90, limit=600, fresco=True)],
+                "dia": seo_data._gsc_query(svc, prop, ["date"], days=90, limit=100, fresco=True),
             }
+            try:  # detalhe por hora (o mesmo da tela "24 horas" do Search Console)
+                snap["gsc"]["hora"] = [{"h": x["HOUR"], "cliques": x["cliques"], "impressoes": x["impressoes"]}
+                                       for x in seo_data._gsc_query(svc, prop, ["HOUR"], days=3, limit=100, fresco=True, horario=True)]
+                snap["gsc"]["queries_24h"] = sorted(seo_data._gsc_query(svc, prop, ["query"], days=2, limit=100, fresco=True), key=lambda x: -x["cliques"])[:30]
+                msgs.append(f"Search Console por hora: {sum(x['cliques'] for x in snap['gsc']['hora'])} cliques em {len(snap['gsc']['hora'])} horas")
+            except Exception as e:  # noqa: BLE001
+                msgs.append(f"Search Console por hora indisponivel: {str(e)[:150]}")
             msgs.append(f"Search Console: {len(snap['gsc']['queries'])} palavras, {len(snap['gsc']['paginas'])} paginas")
         except Exception as e:  # noqa: BLE001
             msgs.append(f"Search Console sem dados: {str(e)[:150]}")
