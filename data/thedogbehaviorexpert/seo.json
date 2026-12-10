@@ -1,13 +1,280 @@
 {
   "blog": "thedogbehaviorexpert",
-  "atualizado": "2026-12-08T12:10:11",
-  "fonte": "dataforseo",
-  "avisos": [
-    "Search Console sem acesso a sc-domain:thedogbehaviorexpert.com: <HttpError 403 when requesting https://searchconsole.googleapis.com/webmasters/v3/sites/sc-domain%3Athedogbehaviorexpert.com/searchAnalytics/query?alt=json returned \"User does not have sufficient perm. Adicione o e-mail da conta de servico como usuario da propriedade."
-  ],
+  "atualizado": "2026-12-10T03:10:31",
+  "fonte": "search_console",
+  "avisos": [],
   "indexacao": {
     "robots_bloqueia": false,
-    "noindex_no_site": false
+    "noindex_no_site": false,
+    "sitemaps": [
+      {
+        "url": "https://thedogbehaviorexpert.com/wp-sitemap.xml",
+        "enviado": "2026-12-10T01:19:30.731Z",
+        "lido": "2026-12-10T01:19:32.946Z",
+        "erros": 0,
+        "avisos": 0
+      }
+    ],
+    "inspecao": [
+      {
+        "url": "https://thedogbehaviorexpert.com/dog-resource-guarding-how-to-stop-it/",
+        "veredito": "NEUTRAL",
+        "estado": "Discovered - currently not indexed",
+        "ultimo_rastreio": null
+      },
+      {
+        "url": "https://thedogbehaviorexpert.com/best-dog-training-treats/",
+        "veredito": "NEUTRAL",
+        "estado": "URL is unknown to Google",
+        "ultimo_rastreio": null
+      },
+      {
+        "url": "https://thedogbehaviorexpert.com/dog-separation-anxiety-signs-and-fixes/",
+        "veredito": "NEUTRAL",
+        "estado": "Discovered - currently not indexed",
+        "ultimo_rastreio": null
+      },
+      {
+        "url": "https://thedogbehaviorexpert.com/how-to-teach-a-dog-to-sit-and-stay/",
+        "veredito": "NEUTRAL",
+        "estado": "Discovered - currently not indexed",
+        "ultimo_rastreio": null
+      },
+      {
+        "url": "https://thedogbehaviorexpert.com/pawbiotix-review-for-dogs/",
+        "veredito": "NEUTRAL",
+        "estado": "Discovered - currently not indexed",
+        "ultimo_rastreio": null
+      },
+      {
+        "url": "https://thedogbehaviorexpert.com/leash-pulling-fix-for-big-dogs/",
+        "veredito": "NEUTRAL",
+        "estado": "Discovered - currently not indexed",
+        "ultimo_rastreio": null
+      },
+      {
+        "url": "https://thedogbehaviorexpert.com/dog-mental-stimulation-games-indoors/",
+        "veredito": "NEUTRAL",
+        "estado": "URL is unknown to Google",
+        "ultimo_rastreio": null
+      },
+      {
+        "url": "https://thedogbehaviorexpert.com/dog-diarrhea-causes-and-home-care/",
+        "veredito": "PASS",
+        "estado": "Submitted and indexed",
+        "ultimo_rastreio": "2026-12-09T18:18:25Z"
+      },
+      {
+        "url": "https://thedogbehaviorexpert.com/teacup-dog-temperament-and-training/",
+        "veredito": "NEUTRAL",
+        "estado": "Discovered - currently not indexed",
+        "ultimo_rastreio": null
+      },
+      {
+        "url": "https://thedogbehaviorexpert.com/do-dogs-think-like-humans/",
+        "veredito": "NEUTRAL",
+        "estado": "URL is unknown to Google",
+        "ultimo_rastreio": null
+      },
+      {
+        "url": "https://thedogbehaviorexpert.com/best-probiotics-for-dogs-upset-stomach/",
+        "veredito": "NEUTRAL",
+        "estado": "Discovered - currently not indexed",
+        "ultimo_rastreio": null
+      },
+      {
+        "url": "https://thedogbehaviorexpert.com/brain-training-for-dogs-review/",
+        "veredito": "NEUTRAL",
+        "estado": "Discovered - currently not indexed",
+        "ultimo_rastreio": null
+      },
+      {
+        "url": "https://thedogbehaviorexpert.com/dog-itching-skin-allergies-signs/",
+        "veredito": "NEUTRAL",
+        "estado": "Discovered - currently not indexed",
+        "ultimo_rastreio": null
+      },
+      {
+        "url": "https://thedogbehaviorexpert.com/aggressive-dog-training-positive-reinforcement-guide/",
+        "veredito": "NEUTRAL",
+        "estado": "Discovered - currently not indexed",
+        "ultimo_rastreio": null
+      },
+      {
+        "url": "https://thedogbehaviorexpert.com/ver-in-spanish-meaning-conjugation-uses/",
+        "veredito": "NEUTRAL",
+        "estado": "Discovered - currently not indexed",
+        "ultimo_rastreio": null
+      },
+      {
+        "url": "https://thedogbehaviorexpert.com/bordetella-vaccine-for-dogs/",
+        "veredito": "PASS",
+        "estado": "Submitted and indexed",
+        "ultimo_rastreio": "2026-12-09T18:18:20Z"
+      },
+      {
+        "url": "https://thedogbehaviorexpert.com/dog-anal-gland-expression/",
+        "veredito": "NEUTRAL",
+        "estado": "URL is unknown to Google",
+        "ultimo_rastreio": null
+      },
+      {
+        "url": "https://thedogbehaviorexpert.com/how-to-stop-dog-chewing-furniture/",
+        "veredito": "NEUTRAL",
+        "estado": "URL is unknown to Google",
+        "ultimo_rastreio": null
+      },
+      {
+        "url": "https://thedogbehaviorexpert.com/how-to-introduce-a-new-dog-to-a-cat/",
+        "veredito": "PASS",
+        "estado": "Submitted and indexed",
+        "ultimo_rastreio": "2026-12-10T03:01:17Z"
+      },
+      {
+        "url": "https://thedogbehaviorexpert.com/why-is-my-dog-so-lazy/",
+        "veredito": "NEUTRAL",
+        "estado": "Discovered - currently not indexed",
+        "ultimo_rastreio": null
+      },
+      {
+        "url": "https://thedogbehaviorexpert.com/dog-jumping-on-guests-calm-greeting-training/",
+        "veredito": "NEUTRAL",
+        "estado": "URL is unknown to Google",
+        "ultimo_rastreio": null
+      },
+      {
+        "url": "https://thedogbehaviorexpert.com/best-dog-crate-for-puppies/",
+        "veredito": "NEUTRAL",
+        "estado": "Crawled - currently not indexed",
+        "ultimo_rastreio": "2026-12-09T18:18:14Z"
+      },
+      {
+        "url": "https://thedogbehaviorexpert.com/best-calming-chews-for-dogs/",
+        "veredito": "NEUTRAL",
+        "estado": "Discovered - currently not indexed",
+        "ultimo_rastreio": null
+      },
+      {
+        "url": "https://thedogbehaviorexpert.com/dog-reactivity-on-walks/",
+        "veredito": "NEUTRAL",
+        "estado": "Discovered - currently not indexed",
+        "ultimo_rastreio": null
+      },
+      {
+        "url": "https://thedogbehaviorexpert.com/clicker-training-for-dogs-beginners/",
+        "veredito": "NEUTRAL",
+        "estado": "URL is unknown to Google",
+        "ultimo_rastreio": null
+      },
+      {
+        "url": "https://thedogbehaviorexpert.com/how-long-does-dog-training-take/",
+        "veredito": "NEUTRAL",
+        "estado": "Discovered - currently not indexed",
+        "ultimo_rastreio": null
+      },
+      {
+        "url": "https://thedogbehaviorexpert.com/senior-dog-mobility-tips/",
+        "veredito": "NEUTRAL",
+        "estado": "Discovered - currently not indexed",
+        "ultimo_rastreio": null
+      },
+      {
+        "url": "https://thedogbehaviorexpert.com/dog-recall-training-step-by-step/",
+        "veredito": "NEUTRAL",
+        "estado": "Discovered - currently not indexed",
+        "ultimo_rastreio": null
+      },
+      {
+        "url": "https://thedogbehaviorexpert.com/puppy-socialization-schedule/",
+        "veredito": "NEUTRAL",
+        "estado": "Discovered - currently not indexed",
+        "ultimo_rastreio": null
+      },
+      {
+        "url": "https://thedogbehaviorexpert.com/how-to-stop-dog-barking-at-night/",
+        "veredito": "NEUTRAL",
+        "estado": "Discovered - currently not indexed",
+        "ultimo_rastreio": null
+      },
+      {
+        "url": "https://thedogbehaviorexpert.com/best-dog-training-course-2026-reviews/",
+        "veredito": "NEUTRAL",
+        "estado": "Discovered - currently not indexed",
+        "ultimo_rastreio": null
+      },
+      {
+        "url": "https://thedogbehaviorexpert.com/teacup-dog-health-problems/",
+        "veredito": "NEUTRAL",
+        "estado": "Discovered - currently not indexed",
+        "ultimo_rastreio": null
+      },
+      {
+        "url": "https://thedogbehaviorexpert.com/dog-nail-clippers-trim-dog-nails-without-bleeding/",
+        "veredito": "NEUTRAL",
+        "estado": "Discovered - currently not indexed",
+        "ultimo_rastreio": null
+      },
+      {
+        "url": "https://thedogbehaviorexpert.com/crate-training-a-puppy-in-7-days/",
+        "veredito": "PASS",
+        "estado": "Submitted and indexed",
+        "ultimo_rastreio": "2026-12-09T18:18:23Z"
+      },
+      {
+        "url": "https://thedogbehaviorexpert.com/how-to-stop-a-puppy-from-biting/",
+        "veredito": "NEUTRAL",
+        "estado": "Discovered - currently not indexed",
+        "ultimo_rastreio": null
+      },
+      {
+        "url": "https://thedogbehaviorexpert.com/signs-of-poor-gut-health-in-dogs/",
+        "veredito": "NEUTRAL",
+        "estado": "Discovered - currently not indexed",
+        "ultimo_rastreio": null
+      },
+      {
+        "url": "https://thedogbehaviorexpert.com/dog-training-mistakes-beginners-make/",
+        "veredito": "NEUTRAL",
+        "estado": "Discovered - currently not indexed",
+        "ultimo_rastreio": null
+      },
+      {
+        "url": "https://thedogbehaviorexpert.com/how-to-train-a-rescue-dog/",
+        "veredito": "NEUTRAL",
+        "estado": "URL is unknown to Google",
+        "ultimo_rastreio": null
+      },
+      {
+        "url": "https://thedogbehaviorexpert.com/how-to-train-a-dog-to-settle-calmly/",
+        "veredito": "NEUTRAL",
+        "estado": "URL is unknown to Google",
+        "ultimo_rastreio": null
+      },
+      {
+        "url": "https://thedogbehaviorexpert.com/puzzle-toys-for-dogs-that-really-work/",
+        "veredito": "NEUTRAL",
+        "estado": "URL is unknown to Google",
+        "ultimo_rastreio": null
+      },
+      {
+        "url": "https://thedogbehaviorexpert.com/how-smart-is-my-dog-intelligence-test/",
+        "veredito": "NEUTRAL",
+        "estado": "Discovered - currently not indexed",
+        "ultimo_rastreio": null
+      },
+      {
+        "url": "https://thedogbehaviorexpert.com/dog-boredom-signs-and-what-to-do/",
+        "veredito": "PASS",
+        "estado": "Submitted and indexed",
+        "ultimo_rastreio": "2026-12-10T03:04:48Z"
+      },
+      {
+        "url": "https://thedogbehaviorexpert.com/how-many-treats-to-give-a-dog-during-training/",
+        "veredito": "NEUTRAL",
+        "estado": "Discovered - currently not indexed",
+        "ultimo_rastreio": null
+      }
+    ]
   },
   "posts_publicados": 43,
   "posts": [
@@ -93,7 +360,7 @@
       "url": "https://thedogbehaviorexpert.com/how-to-teach-a-dog-to-sit-and-stay/",
       "titulo": "How to Teach a Dog to Sit and Stay: Step-by-Step Guide",
       "data": "2026-12-06",
-      "palavras": 5081
+      "palavras": 5078
     },
     {
       "id": 222,
@@ -317,13 +584,42 @@
     {
       "nome": "Blog Autopilot Helper",
       "ativo": true,
-      "versao": "1.36"
+      "versao": "1.65"
     }
   ],
   "helper_instalado": true,
+  "totais": {
+    "cliques": 0,
+    "impressoes": 0,
+    "ctr": 0.0,
+    "posicao": 0.0,
+    "periodo": "ultimos 28 dias",
+    "anterior": {
+      "cliques": 0,
+      "impressoes": 0
+    }
+  },
+  "serie": [
+    {
+      "data": "2026-12-05",
+      "cliques": 0,
+      "impressoes": 0
+    },
+    {
+      "data": "2026-12-06",
+      "cliques": 0,
+      "impressoes": 0
+    },
+    {
+      "data": "2026-12-07",
+      "cliques": 0,
+      "impressoes": 0
+    }
+  ],
+  "paginas": [],
+  "palavras": [],
   "ranking_dataforseo": [],
   "ranking_bing_dataforseo": [],
-  "palavras": [],
   "bing": {
     "cliques": 0,
     "impressoes": 0
@@ -447,11 +743,11 @@
     },
     "https://thedogbehaviorexpert.com/best-dog-crate-for-puppies/": {
       "kw": "best dog crate for puppies",
-      "vol": 170
+      "vol": 320
     },
     "https://thedogbehaviorexpert.com/best-calming-chews-for-dogs/": {
       "kw": "best calming chews for dogs",
-      "vol": 1900
+      "vol": 2400
     },
     "https://thedogbehaviorexpert.com/dog-reactivity-on-walks/": {
       "kw": "dog reactivity on walks",
@@ -502,5 +798,286 @@
       "vol": 14800
     }
   },
-  "oportunidades": []
+  "oportunidades": [
+    {
+      "tipo": "sem_trafego",
+      "keyword": null,
+      "url": "https://thedogbehaviorexpert.com/signs-of-poor-gut-health-in-dogs/",
+      "posicao": null,
+      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
+    },
+    {
+      "tipo": "sem_trafego",
+      "keyword": null,
+      "url": "https://thedogbehaviorexpert.com/dog-training-mistakes-beginners-make/",
+      "posicao": null,
+      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
+    },
+    {
+      "tipo": "sem_trafego",
+      "keyword": null,
+      "url": "https://thedogbehaviorexpert.com/how-to-train-a-rescue-dog/",
+      "posicao": null,
+      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
+    },
+    {
+      "tipo": "sem_trafego",
+      "keyword": null,
+      "url": "https://thedogbehaviorexpert.com/how-to-train-a-dog-to-settle-calmly/",
+      "posicao": null,
+      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
+    },
+    {
+      "tipo": "sem_trafego",
+      "keyword": null,
+      "url": "https://thedogbehaviorexpert.com/puzzle-toys-for-dogs-that-really-work/",
+      "posicao": null,
+      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
+    },
+    {
+      "tipo": "sem_trafego",
+      "keyword": null,
+      "url": "https://thedogbehaviorexpert.com/how-smart-is-my-dog-intelligence-test/",
+      "posicao": null,
+      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
+    },
+    {
+      "tipo": "sem_trafego",
+      "keyword": null,
+      "url": "https://thedogbehaviorexpert.com/dog-boredom-signs-and-what-to-do/",
+      "posicao": null,
+      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
+    },
+    {
+      "tipo": "sem_trafego",
+      "keyword": null,
+      "url": "https://thedogbehaviorexpert.com/how-many-treats-to-give-a-dog-during-training/",
+      "posicao": null,
+      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
+    },
+    {
+      "tipo": "sem_trafego",
+      "keyword": null,
+      "url": "https://thedogbehaviorexpert.com/dog-resource-guarding-how-to-stop-it/",
+      "posicao": null,
+      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
+    },
+    {
+      "tipo": "sem_trafego",
+      "keyword": null,
+      "url": "https://thedogbehaviorexpert.com/best-dog-training-treats/",
+      "posicao": null,
+      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
+    },
+    {
+      "tipo": "sem_trafego",
+      "keyword": null,
+      "url": "https://thedogbehaviorexpert.com/dog-separation-anxiety-signs-and-fixes/",
+      "posicao": null,
+      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
+    },
+    {
+      "tipo": "sem_trafego",
+      "keyword": null,
+      "url": "https://thedogbehaviorexpert.com/how-to-teach-a-dog-to-sit-and-stay/",
+      "posicao": null,
+      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
+    },
+    {
+      "tipo": "sem_trafego",
+      "keyword": null,
+      "url": "https://thedogbehaviorexpert.com/pawbiotix-review-for-dogs/",
+      "posicao": null,
+      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
+    },
+    {
+      "tipo": "sem_trafego",
+      "keyword": null,
+      "url": "https://thedogbehaviorexpert.com/leash-pulling-fix-for-big-dogs/",
+      "posicao": null,
+      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
+    },
+    {
+      "tipo": "sem_trafego",
+      "keyword": null,
+      "url": "https://thedogbehaviorexpert.com/dog-mental-stimulation-games-indoors/",
+      "posicao": null,
+      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
+    },
+    {
+      "tipo": "sem_trafego",
+      "keyword": null,
+      "url": "https://thedogbehaviorexpert.com/dog-diarrhea-causes-and-home-care/",
+      "posicao": null,
+      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
+    },
+    {
+      "tipo": "sem_trafego",
+      "keyword": null,
+      "url": "https://thedogbehaviorexpert.com/teacup-dog-temperament-and-training/",
+      "posicao": null,
+      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
+    },
+    {
+      "tipo": "sem_trafego",
+      "keyword": null,
+      "url": "https://thedogbehaviorexpert.com/do-dogs-think-like-humans/",
+      "posicao": null,
+      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
+    },
+    {
+      "tipo": "sem_trafego",
+      "keyword": null,
+      "url": "https://thedogbehaviorexpert.com/best-probiotics-for-dogs-upset-stomach/",
+      "posicao": null,
+      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
+    },
+    {
+      "tipo": "sem_trafego",
+      "keyword": null,
+      "url": "https://thedogbehaviorexpert.com/brain-training-for-dogs-review/",
+      "posicao": null,
+      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
+    },
+    {
+      "tipo": "sem_trafego",
+      "keyword": null,
+      "url": "https://thedogbehaviorexpert.com/dog-itching-skin-allergies-signs/",
+      "posicao": null,
+      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
+    },
+    {
+      "tipo": "sem_trafego",
+      "keyword": null,
+      "url": "https://thedogbehaviorexpert.com/aggressive-dog-training-positive-reinforcement-guide/",
+      "posicao": null,
+      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
+    },
+    {
+      "tipo": "sem_trafego",
+      "keyword": null,
+      "url": "https://thedogbehaviorexpert.com/ver-in-spanish-meaning-conjugation-uses/",
+      "posicao": null,
+      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
+    },
+    {
+      "tipo": "sem_trafego",
+      "keyword": null,
+      "url": "https://thedogbehaviorexpert.com/bordetella-vaccine-for-dogs/",
+      "posicao": null,
+      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
+    },
+    {
+      "tipo": "sem_trafego",
+      "keyword": null,
+      "url": "https://thedogbehaviorexpert.com/dog-anal-gland-expression/",
+      "posicao": null,
+      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
+    },
+    {
+      "tipo": "sem_trafego",
+      "keyword": null,
+      "url": "https://thedogbehaviorexpert.com/how-to-stop-dog-chewing-furniture/",
+      "posicao": null,
+      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
+    },
+    {
+      "tipo": "sem_trafego",
+      "keyword": null,
+      "url": "https://thedogbehaviorexpert.com/how-to-introduce-a-new-dog-to-a-cat/",
+      "posicao": null,
+      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
+    },
+    {
+      "tipo": "sem_trafego",
+      "keyword": null,
+      "url": "https://thedogbehaviorexpert.com/why-is-my-dog-so-lazy/",
+      "posicao": null,
+      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
+    },
+    {
+      "tipo": "sem_trafego",
+      "keyword": null,
+      "url": "https://thedogbehaviorexpert.com/dog-jumping-on-guests-calm-greeting-training/",
+      "posicao": null,
+      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
+    },
+    {
+      "tipo": "sem_trafego",
+      "keyword": null,
+      "url": "https://thedogbehaviorexpert.com/best-dog-crate-for-puppies/",
+      "posicao": null,
+      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
+    },
+    {
+      "tipo": "sem_trafego",
+      "keyword": null,
+      "url": "https://thedogbehaviorexpert.com/best-calming-chews-for-dogs/",
+      "posicao": null,
+      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
+    },
+    {
+      "tipo": "sem_trafego",
+      "keyword": null,
+      "url": "https://thedogbehaviorexpert.com/dog-reactivity-on-walks/",
+      "posicao": null,
+      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
+    },
+    {
+      "tipo": "sem_trafego",
+      "keyword": null,
+      "url": "https://thedogbehaviorexpert.com/clicker-training-for-dogs-beginners/",
+      "posicao": null,
+      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
+    },
+    {
+      "tipo": "sem_trafego",
+      "keyword": null,
+      "url": "https://thedogbehaviorexpert.com/how-long-does-dog-training-take/",
+      "posicao": null,
+      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
+    },
+    {
+      "tipo": "sem_trafego",
+      "keyword": null,
+      "url": "https://thedogbehaviorexpert.com/senior-dog-mobility-tips/",
+      "posicao": null,
+      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
+    },
+    {
+      "tipo": "sem_trafego",
+      "keyword": null,
+      "url": "https://thedogbehaviorexpert.com/dog-recall-training-step-by-step/",
+      "posicao": null,
+      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
+    },
+    {
+      "tipo": "sem_trafego",
+      "keyword": null,
+      "url": "https://thedogbehaviorexpert.com/puppy-socialization-schedule/",
+      "posicao": null,
+      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
+    },
+    {
+      "tipo": "sem_trafego",
+      "keyword": null,
+      "url": "https://thedogbehaviorexpert.com/how-to-stop-dog-barking-at-night/",
+      "posicao": null,
+      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
+    },
+    {
+      "tipo": "sem_trafego",
+      "keyword": null,
+      "url": "https://thedogbehaviorexpert.com/best-dog-training-course-2026-reviews/",
+      "posicao": null,
+      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
+    },
+    {
+      "tipo": "sem_trafego",
+      "keyword": null,
+      "url": "https://thedogbehaviorexpert.com/teacup-dog-health-problems/",
+      "posicao": null,
+      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
+    }
+  ]
 }

@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-10T00:12:48-03:00",
+  "atualizado": "2026-12-10T00:15:48-03:00",
   "claude": {
     "mes": 22.317,
     "hoje": 0,
@@ -55,41 +55,48 @@
       },
       "hoje": {
         "dia": "2026-12-10",
-        "total": 0.09,
+        "total": 0.5192,
         "pesquisa": 0.0,
-        "chamadas": 1,
+        "chamadas": 18,
         "por_origem": {
-          "stats": 0.09
+          "seo": 0.5192
         },
         "por_endpoint": {
-          "keywords_data/google_ads/search_volume": 0.09
+          "dataforseo_labs/google/ranked_keywords": 0.0392,
+          "keywords_data/google_ads/search_volume": 0.45,
+          "serp/google/organic": 0.018,
+          "dataforseo_labs/bing/ranked_keywords": 0.012
         }
       },
       "dias": {
         "2026-12-10": {
-          "total": 0.09,
-          "chamadas": 1,
+          "total": 0.5192,
+          "chamadas": 18,
           "por_origem": {
-            "stats": 0.09
+            "seo": 0.5192
           },
           "por_endpoint": {
-            "keywords_data/google_ads/search_volume": 0.09
+            "dataforseo_labs/google/ranked_keywords": 0.0392,
+            "keywords_data/google_ads/search_volume": 0.45,
+            "serp/google/organic": 0.018,
+            "dataforseo_labs/bing/ranked_keywords": 0.012
           }
         },
         "2026-12-09": {
-          "total": 1.44,
-          "chamadas": 54,
+          "total": 1.8465,
+          "chamadas": 66,
           "por_origem": {
             "stats": 0.09,
-            "seo": 0.2,
+            "seo": 0.6065,
             "diario": 1.15
           },
           "por_endpoint": {
-            "keywords_data/google_ads/search_volume": 0.27,
-            "dataforseo_labs/google/ranked_keywords": 0.012,
-            "serp/google/organic": 0.192,
+            "keywords_data/google_ads/search_volume": 0.63,
+            "dataforseo_labs/google/ranked_keywords": 0.0365,
+            "serp/google/organic": 0.202,
             "keywords_data/google_ads/keywords_for_keywords": 0.63,
-            "dataforseo_labs/google/bulk_keyword_difficulty": 0.336
+            "dataforseo_labs/google/bulk_keyword_difficulty": 0.336,
+            "dataforseo_labs/bing/ranked_keywords": 0.012
           }
         },
         "2026-12-08": {
@@ -133,11 +140,11 @@
     "limite": 75
   },
   "github": {
-    "usados": 4626,
+    "usados": 4610,
     "limite_sistema": 5000,
     "incluidos": 3000,
-    "excedente_min": 1626,
-    "excedente_usd": 9.76,
+    "excedente_min": 1610,
+    "excedente_usd": 9.66,
     "por_acao": {
       "antes do controle": 2750,
       "status": 25,
@@ -164,7 +171,7 @@
       "refazer-layout": 89,
       "rascunhos": 10,
       "remover-trechos": 7,
-      "plugin": 135,
+      "plugin": 124,
       "ga4": 45,
       "capas": 2,
       "conteudo-auto": 4,
