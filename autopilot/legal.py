@@ -206,3 +206,19 @@ def paginas_google(blog: Blog, empresa: str, email: str) -> list[str]:
             feitos.append(f"Link no rodape de '{titulo}': {str(e)[:100]}")
     registrar(blog.data_dir, "pagina legal", "Privacy Policy e Terms of Service", blog.url, feitos)
     return feitos
+
+
+def achar_rodape(blog: Blog, slug_ref: str = "terms-of-use-and-disclaimer") -> list[str]:
+    """Descobre onde o rodape do tema guarda os links (widgets ou partes de template que citam slug_ref)."""
+    wp = WordPress(blog)
+    out = []
+    for rota in ("widgets", "template-parts", "templates"):
+        r = wp.session.get(f"{wp.base}/{rota}", params={"per_page": 100, "context": "edit"}, timeout=60)
+        if not r.ok:
+            out.append(f"{rota}: HTTP {r.status_code}")
+            continue
+        for it in r.json():
+            txt = str(it.get("content") or it.get("rendered") or it.get("instance") or "")
+            if slug_ref in txt:
+                out.append(f"{rota}: id={it.get('id')} sidebar={it.get('sidebar')} slug={it.get('slug')} tamanho={len(txt)}")
+    return out or ["nada encontrado nas rotas widgets/template-parts/templates"]
