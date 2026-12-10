@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Blog Autopilot Helper
  * Description: Blog Autopilot: campos SEO (Rank Math/Yoast/All in One SEO) pela API, barra de CTA no celular, robots.txt liberado para IAs, /llms.txt e aviso IndexNow (Bing/ChatGPT) ao publicar.
- * Version: 1.65
+ * Version: 1.66
  *
  * Instalacao: envie este arquivo para wp-content/mu-plugins/ (crie a pasta se nao existir).
  * Ou compacte em .zip e instale em Plugins > Adicionar novo > Enviar plugin.
@@ -19,7 +19,7 @@ if (defined('BAP_CARREGADO') || function_exists('bap_indexnow_key')) {
     return;
 }
 define('BAP_CARREGADO', __FILE__);
-defined('BAP_VERSION') || define('BAP_VERSION', '1.65');
+defined('BAP_VERSION') || define('BAP_VERSION', '1.66');
 // Seguranca: se este arquivo causar um erro fatal, volta sozinho para a copia anterior (.bak) no proximo acesso
 register_shutdown_function(function () {
     $e = error_get_last();
@@ -1830,8 +1830,8 @@ function agr(arr,fn){var m={};arr.forEach(function(x){var k=fn(x);m[k]=(m[k]||0)
 function agora(){fetch(C.dados.replace("stats-dados","stats-agora")+(C.dados.indexOf("?")>-1?"&":"?")+"_="+Date.now(),{headers:{"X-WP-Nonce":C.nonce},cache:"no-store"}).then(function(r){return r.json()}).then(function(d){var n=+d.agora||0,pg=Object.keys(d.paginas||{}).map(function(k){return k+" ("+d.paginas[k]+")"}).join(" · ");$("ag").innerHTML='<span style="width:10px;height:10px;border-radius:50%;background:'+(n?"#16a34a":"#94a3b8")+(n?";box-shadow:0 0 0 4px #bbf7d0":"")+'"></span><b style="font-size:18px">'+n+'</b><span>'+(n===1?"pessoa":"pessoas")+' no site agora</span>'+(pg?'<span style="color:#5b6b78;font-size:13px">· vendo: '+pg.replace(/&/g,"&amp;").replace(/</g,"&lt;")+'</span>':'')+'<span style="margin-left:auto;color:#94a3b8;font-size:12px">atualiza sozinho</span>'}).catch(function(){})}
 function carregar(){agora();fetch(C.dados+(C.dados.indexOf("?")>-1?"&":"?")+"_="+Date.now(),{headers:{"X-WP-Nonce":C.nonce},cache:"no-store"}).then(function(r){return r.json()}).then(function(d){D=d;$("emp").textContent=d.cfg.empresa;$("sub").textContent=(d.cfg.servico?d.cfg.servico.charAt(0).toUpperCase()+d.cfg.servico.slice(1)+(d.cfg.cidade?" em "+d.cfg.cidade:""):"")+" · resultados do site";desenhar()})}
 function desenhar(){var pp=periodo(),n=pp.n,dias=pp.dias,lim=dias[0],fim=dias[dias.length-1],V=(D.visitas&&D.visitas.dias)||{},L=D.leads||[],S=D.snap||{},H24=null,cut24=0;
- if(pp.h24){var HV=(D.visitas&&D.visitas.horas)||{},ag=new Date(String(D.agora).replace(" ","T")),pd=function(x){return(x<10?"0":"")+x};cut24=ag.getTime()-864e5;H24=[];for(var hi=23;hi>=0;hi--){var tu=new Date(Date.now()-hi*36e5),tl2=new Date(ag.getTime()-hi*36e5);H24.push({v:+HV[tu.toISOString().slice(0,13).replace("T"," ")]||0,k:tl2.getFullYear()+"-"+pd(tl2.getMonth()+1)+"-"+pd(tl2.getDate())+" "+pd(tl2.getHours()),l:pd(tl2.getHours())+"h"})}}
- $("pt").textContent="Período: "+pp.txt+(H24?" · visitas por hora, contadas a partir da atualização do site de hoje":" · visitas guardadas apenas a partir de quando o contador foi instalado.");$("oi").style.display=D.cfg.inicio?"":"none";
+ if(pp.h24){var GH={};(((D.snap||{}).ga||{}).horas||[]).forEach(function(x){GH[x.h]=+x.sessoes||0});var HV=(D.visitas&&D.visitas.horas)||{},ag=new Date(String(D.agora).replace(" ","T")),pd=function(x){return(x<10?"0":"")+x};cut24=ag.getTime()-864e5;H24=[];for(var hi=23;hi>=0;hi--){var tu=new Date(Date.now()-hi*36e5),tl2=new Date(ag.getTime()-hi*36e5);var kk=tl2.getFullYear()+pd(tl2.getMonth()+1)+pd(tl2.getDate())+pd(tl2.getHours());H24.push({v:Math.max(+HV[tu.toISOString().slice(0,13).replace("T"," ")]||0,+GH[kk]||0),k:tl2.getFullYear()+"-"+pd(tl2.getMonth()+1)+"-"+pd(tl2.getDate())+" "+pd(tl2.getHours()),l:pd(tl2.getHours())+"h"})}}
+ $("pt").textContent="Período: "+pp.txt+(H24?" · visitas por hora (contador do site + Google Analytics, o maior valor de cada hora)":" · visitas guardadas apenas a partir de quando o contador foi instalado.");$("oi").style.display=D.cfg.inicio?"":"none";
  var lp=L.filter(function(x){if(H24)return new Date(String(x.criado).replace(" ","T")).getTime()>=cut24;return dia(x.criado)>=lim&&dia(x.criado)<=fim}),cont=lp.filter(function(x){return x.canal==="whatsapp"||x.canal==="telefone"||x.canal==="formulario"}),wa=lp.filter(function(x){return x.canal==="whatsapp"}).length,tl=lp.filter(function(x){return x.canal==="telefone"}).length,fo=lp.filter(function(x){return x.canal==="formulario"}).length;
  var leads=lp.filter(function(x){return x.etapa!=="clique"}),fe=lp.filter(function(x){return x.etapa==="fechado"}),orc=lp.filter(function(x){return x.etapa==="orcamento"||x.etapa==="agendado"||x.etapa==="fechado"}),cto=lp.filter(function(x){return ["contatado","orcamento","agendado","fechado"].indexOf(x.etapa)>=0}),rec=fe.reduce(function(a,x){return a+ +x.valor},0);
  var vis=H24?H24.reduce(function(a,h){return a+h.v},0):dias.reduce(function(a,d){return a+(+V[d]||0)},0),mens=+(D.cfg.mensalidade||0)*n/30,ret=mens?rec/mens:0,tx=vis?cont.length/vis*100:0;

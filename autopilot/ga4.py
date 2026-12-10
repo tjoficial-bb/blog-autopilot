@@ -202,6 +202,12 @@ def relatorio(blog: Blog, dias: int = 28) -> dict[str, Any]:
                                    "dimensionFilter": {"filter": {"fieldName": "eventName", "inListFilter": {"values": EVENTOS}}}})
         pags = _relatorio(s, prop, {"dateRanges": per, "dimensions": [{"name": "pagePath"}], "metrics": [{"name": "screenPageViews"}],
                                     "orderBys": [{"metric": {"metricName": "screenPageViews"}, "desc": True}], "limit": 10})
+        try:  # visitas hora a hora (ultimos 3 dias): serve para o filtro de 24 horas do /stats
+            hr = _relatorio(s, prop, {"dateRanges": [{"startDate": str(date.today() - timedelta(days=2)), "endDate": str(date.today())}],
+                                      "dimensions": [{"name": "dateHour"}], "metrics": [{"name": "sessions"}, {"name": "activeUsers"}],
+                                      "orderBys": [{"dimension": {"dimensionName": "dateHour"}}]})
+        except Exception:  # noqa: BLE001
+            hr = []
     except Exception as e:  # noqa: BLE001
         msg = str(e)
         log(blog.data_dir, f"ga4 relatorio: {msg}")
@@ -216,6 +222,7 @@ def relatorio(blog: Blog, dias: int = 28) -> dict[str, Any]:
             "usuarios_dia": [{"data": f"{x['date'][:4]}-{x['date'][4:6]}-{x['date'][6:]}", "usuarios": x["activeUsers"]} for x in dia],
             "contatos": {e["eventName"]: e["eventCount"] for e in evs},
             "paginas": {p["pagePath"]: p["screenPageViews"] for p in pags},
+            "horas": [{"h": x["dateHour"], "sessoes": x.get("sessions", 0), "usuarios": x.get("activeUsers", 0)} for x in hr],
             "measurement_id": d.get("measurement_id"), "property_id": prop, "account_id": d.get("account_id")}
 
 
