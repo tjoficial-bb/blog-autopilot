@@ -65,6 +65,7 @@ def cmd_check(blogs) -> None:
     try:
         from autopilot import google_ads
         print("Google Ads (palavras-chave):", google_ads.testar(), "| ligado:", "sim" if google_ads.enabled() else "nao")
+        print("Google Ads (cidade BH):", google_ads.testar_cidade())
     except Exception as e:  # noqa: BLE001
         print("✘ Google Ads:", e)
     try:
