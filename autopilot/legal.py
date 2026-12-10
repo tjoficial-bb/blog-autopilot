@@ -151,6 +151,19 @@ def paginas_confianca(blog: Blog, empresa: str, email: str) -> list[str]:
     return feitos
 
 
+HOME_GOOGLE = """<h1>Blog Autopilot</h1>
+<p><strong>Blog Autopilot</strong> is a private, internal software tool operated by {empresa} to plan, write and publish content on the websites that the operator owns, including <a href="{base}">{site}</a>. It is not a public service: there is no sign-in and no user accounts, and it does not ask visitors for any permission to their Google account.</p>
+<h2>Purpose of the application</h2>
+<p>The only purpose of Blog Autopilot is keyword research for the operator's own websites. To find which topics people search for, the tool uses the <strong>Google Ads API (Keyword Planner)</strong> to retrieve keyword ideas, estimated monthly search volume, estimated cost per click and competition level. The operator authorised the tool to read this data from the operator's own Google Ads manager account through a service account.</p>
+<h2>What it does not do</h2>
+<ul>
+<li>It does not access, collect or store personal data of Google users, or of visitors of our websites, through Google APIs.</li>
+<li>It does not create or change campaigns or ads, and it does not read billing information.</li>
+<li>It does not generate or distribute intimate or non-consensual imagery of any kind, and it complies with the Google APIs Terms of Service and the Google API Services User Data Policy.</li>
+</ul>
+<h2>Legal and contact</h2>
+<p>Read our <a href="{base}privacy-policy/">Privacy Policy</a> and <a href="{base}terms-of-service/">Terms of Service</a>. Operator: {empresa}. Contact: <a href="mailto:{email}">{email}</a>.</p>"""
+
 PRIVACIDADE_GOOGLE = """<h2>Privacy Policy</h2>
 <p><em>Last updated: December 10, 2026</em></p>
 <p>This Privacy Policy describes how <strong>Blog Autopilot</strong>, an internal publishing and keyword-research tool operated by {empresa}
@@ -165,6 +178,8 @@ Google Ads API (Keyword Planner) through a service account that the operator aut
 <li><strong>Storage:</strong> keyword results are cached on the operator's private systems for up to one month to avoid repeated requests. No Google user data of other people is collected.</li>
 <li><strong>Sharing:</strong> we do not sell, rent or share this data with third parties, and we do not use it for advertising or to train generalised machine-learning models. Use of information received from Google APIs adheres to the Google API Services User Data Policy, including the Limited Use requirements.</li>
 </ul>
+<h2>Information we collect</h2>
+<p>Blog Autopilot does not collect personal information from end users and does not use Google sign-in (OAuth) for any person. It only receives aggregated keyword statistics from the Google Ads API. Data is retained for at most one month in a private cache and can be deleted at any time on request.</p>
 <h2>Visitors of our websites</h2>
 <p>Our websites may use analytics and contact forms. If you contact us, we use your message and email address only to reply to you. You may ask us to access or delete your data at any time by writing to <a href="mailto:{email}">{email}</a>.</p>
 <h2>Security and changes</h2>
@@ -192,7 +207,7 @@ def paginas_google(blog: Blog, empresa: str, email: str) -> list[str]:
     wp = WordPress(blog)
     site = blog.url.split("//")[-1].strip("/")
     feitos = []
-    for titulo, slug, modelo in (("Privacy Policy", "privacy-policy", PRIVACIDADE_GOOGLE), ("Terms of Service", "terms-of-service", TERMOS_GOOGLE)):
+    for titulo, slug, modelo in (("Blog Autopilot", "blog-autopilot", HOME_GOOGLE), ("Privacy Policy", "privacy-policy", PRIVACIDADE_GOOGLE), ("Terms of Service", "terms-of-service", TERMOS_GOOGLE)):
         conteudo = re.sub(r"\s*\n\s*", " ", modelo.format(site=site, empresa=h.escape(empresa), email=h.escape(email), base=blog.url))
         data = {"title": titulo, "slug": slug, "content": conteudo, "status": "publish", "comment_status": "closed", "ping_status": "closed"}
         atual = _page(wp, slug)

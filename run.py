@@ -1319,7 +1319,7 @@ def main() -> None:
                 if (args.kw or "") == "google-rodape":
                     print(f"[{key}]", *legal.achar_rodape(b), sep="\n  - ")
                 elif (args.kw or "") == "google-links":
-                    print(f"[{key}]", legal.rodape_google(b, [("Privacy Policy", b.url.rstrip("/") + "/privacy-policy/"), ("Terms of Service", b.url.rstrip("/") + "/terms-of-service/")]))
+                    print(f"[{key}]", legal.rodape_google(b, [("Privacy Policy", b.url.rstrip("/") + "/privacy-policy/"), ("Terms of Service", b.url.rstrip("/") + "/terms-of-service/"), ("Blog Autopilot", b.url.rstrip("/") + "/blog-autopilot/")]))
                 elif (args.kw or "") == "google":   # privacidade e termos para a verificacao de marca do Google Cloud
                     print(f"[{key}]", *legal.paginas_google(b, "JM DIGITAL", "jadermourabh@gmail.com"), sep="\n  - ")
                 else:
