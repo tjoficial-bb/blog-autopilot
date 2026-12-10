@@ -69,6 +69,16 @@ def _token() -> str:
     return cr.token
 
 
+def _motivo(r: requests.Response) -> str:
+    """So os codigos curtos do erro (ex.: USER_PERMISSION_DENIED), sem ecoar o corpo inteiro."""
+    try:
+        e = r.json().get("error", {})
+        cods = [f"{k}={v}" for d in e.get("details", []) for er in d.get("errors", []) for k, v in (er.get("errorCode") or {}).items()]
+        return " ".join(filter(None, [e.get("status"), *cods])) or str(e.get("message", ""))[:120]
+    except Exception:  # noqa: BLE001
+        return r.text[:100]
+
+
 def _post(metodo: str, corpo: dict[str, Any]) -> dict[str, Any]:
     c = _cfg()
     cid = str(c["customer_id"]).replace("-", "")
@@ -87,7 +97,7 @@ def _post(metodo: str, corpo: dict[str, Any]) -> dict[str, Any]:
     if not r.ok:
         if r.status_code in (401, 403, 404):               # sem acesso/permissao: nao insiste nesta execucao
             _off["v"] = True
-        raise GoogleAdsIndisponivel(f"Google Ads {r.status_code}: {r.text[:300]}")
+        raise GoogleAdsIndisponivel(f"Google Ads {r.status_code}: {_motivo(r)}")
     return r.json()
 
 
