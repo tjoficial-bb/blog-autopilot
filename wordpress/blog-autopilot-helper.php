@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Blog Autopilot Helper
  * Description: Blog Autopilot: campos SEO (Rank Math/Yoast/All in One SEO) pela API, barra de CTA no celular, robots.txt liberado para IAs, /llms.txt e aviso IndexNow (Bing/ChatGPT) ao publicar.
- * Version: 1.62
+ * Version: 1.63
  *
  * Instalacao: envie este arquivo para wp-content/mu-plugins/ (crie a pasta se nao existir).
  * Ou compacte em .zip e instale em Plugins > Adicionar novo > Enviar plugin.
@@ -19,7 +19,7 @@ if (defined('BAP_CARREGADO') || function_exists('bap_indexnow_key')) {
     return;
 }
 define('BAP_CARREGADO', __FILE__);
-defined('BAP_VERSION') || define('BAP_VERSION', '1.62');
+defined('BAP_VERSION') || define('BAP_VERSION', '1.63');
 // Seguranca: se este arquivo causar um erro fatal, volta sozinho para a copia anterior (.bak) no proximo acesso
 register_shutdown_function(function () {
     $e = error_get_last();
@@ -521,6 +521,8 @@ function bap_visita_registrar($r) {
     if ($ua === '' || preg_match('/bot|crawl|spider|slurp|preview|headless|lighthouse|pingdom|uptime|monitor|curl|wget|python|facebookexternalhit/', $ua)) return array('ok' => true);
     $path = substr((string) parse_url(esc_url_raw((string) $r->get_param('p')), PHP_URL_PATH), 0, 160);
     $ref = (string) $r->get_param('r');
+    $termo = trim(mb_strtolower(preg_replace('/\s+/u', ' ', sanitize_text_field((string) $r->get_param('t')))));
+    if (mb_strlen($termo) > 80 || strpos($termo, '{') !== false) $termo = '';
     $fonte = preg_match('~google\.~', $ref) ? 'google' : (preg_match('~bing\.|duckduckgo|yahoo~', $ref) ? 'outras_buscas' : (preg_match('~facebook|instagram|whatsapp|t\.co|linkedin~', $ref) ? 'redes' : ($ref ? 'outros_sites' : 'direto')));
     $v = get_option('bap_visitas', array());
     if (!is_array($v)) $v = array();
@@ -531,6 +533,12 @@ function bap_visita_registrar($r) {
     if (!isset($v['fontes'][$m])) $v['fontes'][$m] = array();
     $v['fontes'][$m][$fonte] = (isset($v['fontes'][$m][$fonte]) ? (int) $v['fontes'][$m][$fonte] : 0) + 1;
     $v['fontes'] = array_slice($v['fontes'], -13, null, true);
+    if ($termo !== '') {  // palavra real vinda do link do anuncio (utm_term / {keyword})
+        if (!isset($v['termos'][$m])) $v['termos'][$m] = array();
+        $v['termos'][$m][$termo] = (isset($v['termos'][$m][$termo]) ? (int) $v['termos'][$m][$termo] : 0) + 1;
+        if (count($v['termos'][$m]) > 150) { arsort($v['termos'][$m]); $v['termos'][$m] = array_slice($v['termos'][$m], 0, 100, true); }
+        $v['termos'] = array_slice($v['termos'], -13, null, true);
+    }
     if ($path) {
         if (!isset($v['paginas'][$m])) $v['paginas'][$m] = array();
         $v['paginas'][$m][$path] = (isset($v['paginas'][$m][$path]) ? (int) $v['paginas'][$m][$path] : 0) + 1;
@@ -587,7 +595,7 @@ add_action('rest_api_init', function () {
 add_action('wp_footer', function () {
     if (is_admin() || is_user_logged_in() || is_preview()) return;
     echo '<script id="bap-visita">(function(){try{if(navigator.webdriver)return;var u=' . wp_json_encode(esc_url_raw(rest_url('autopilot/v1/visita'))) . ';'
-       . 'var d=JSON.stringify({p:location.pathname,r:document.referrer||""});'
+       . 'var q=new URLSearchParams(location.search),d=JSON.stringify({p:location.pathname,r:document.referrer||"",t:q.get("utm_term")||q.get("keyword")||q.get("termo")||""});'
        . 'if(!(navigator.sendBeacon&&navigator.sendBeacon(u,new Blob([d],{type:"application/json"}))))fetch(u,{method:"POST",headers:{"Content-Type":"application/json"},body:d,keepalive:true});'
        . 'var a=' . wp_json_encode(esc_url_raw(rest_url('autopilot/v1/agora'))) . ',i=Math.random().toString(36).slice(2,12);function pg(){if(document.hidden)return;var b=JSON.stringify({i:i,p:location.pathname});try{if(!(navigator.sendBeacon&&navigator.sendBeacon(a,new Blob([b],{type:"application/json"}))))fetch(a,{method:"POST",headers:{"Content-Type":"application/json"},body:b,keepalive:true})}catch(e){}}pg();setInterval(pg,30000);document.addEventListener("visibilitychange",pg)}catch(e){}})();</script>';
 }, 40);
@@ -1861,12 +1869,18 @@ function cpcKw(q){var o=+((D.cfg.cpc_kw||{})[q]||0);if(o>0)return o;var e=((D.sn
 function srcKw(q){if(+((D.cfg.cpc_kw||{})[q]||0)>0)return"ajustado por você";var e=((D.snap||{}).cpc_kw||{})[q];return e?(e.fonte==="google_ads"?"dado do Google Ads":"estimado"):"valor padrão"}
 function cpcMed(){var q=(((D.snap||{}).gsc||{}).queries||[]).slice(0,25),c=0,t=0,n=0,u=0;q.forEach(function(x){var tem=+((D.cfg.cpc_kw||{})[x.query]||0)>0||(((D.snap||{}).cpc_kw||{})[x.query]);if(tem){c+=x.cliques;t+=x.cliques*cpcKw(x.query);n++;u+=cpcKw(x.query)}});return c?t/c:(n?u/n:cpcBase())}
 function salvaCfg(b){return fetch(C.salvar,{method:"POST",headers:{"X-WP-Nonce":C.nonce,"Content-Type":"application/json"},body:JSON.stringify(b)}).then(function(r){return r.json()}).then(function(r){if(r&&r.ok){D.cfg=Object.assign(D.cfg,r.cfg);desenhar()}else alert((r&&r.message)||"Não foi possível salvar.")})}
-function kc(n,tc){var q=(((D.snap||{}).gsc||{}).queries||[]).slice(0,15),mens=+(D.cfg.mensalidade||0);if(!q.length){$("kc").innerHTML='<p class="s">Aguardando os dados do Google Search Console.</p>';return}
+function reais(tc){var real={},T=(D.visitas||{}).termos||{};(((D.snap||{}).gsc||{}).queries||[]).forEach(function(x){if(x.cliques>0)real[x.query]={q:x.query,n:x.cliques,o:"Google (busca natural)"}});
+ Object.keys(T).forEach(function(m){Object.keys(T[m]).forEach(function(t){var o=real[t]||(real[t]={q:t,n:0,o:"Anúncio / link com palavra"});o.n+=T[m][t];if(o.o.indexOf("Anúncio")<0)o.o+=" + anúncio"})});
+ var L=Object.keys(real).map(function(k){return real[k]}).sort(function(a,b){return b.n-a.n}).slice(0,20);
+ if(!L.length)return'<div class="rs al"><b>Palavras reais que trouxeram clientes:</b> ainda não há nenhuma registrada. O Google não revela a palavra de quem chegou pela busca natural até ela virar clique no Search Console (hoje são 0 cliques em 90 dias). Quando houver clique, a palavra aparece aqui sozinha. Para anúncios, a palavra é gravada automaticamente se o link do anúncio tiver <code>utm_term={keyword}</code>.</div>';
+ var tt=0;var rr=L.map(function(x){var cp=cpcKw(x.q),v=x.n*cp;tt+=v;return'<tr><td>'+esc(x.q)+'</td><td>'+N(x.n)+'</td><td>'+esc(x.o)+'</td><td>'+R(cp)+'</td><td>'+R(v)+'</td></tr>'}).join("");
+ return'<h3 style="margin:0 0 6px">Palavras reais que trouxeram visitas</h3><div class="twx"><table class="cmp"><tr><th>Palavra</th><th>Cliques / visitas</th><th>De onde veio</th><th>Custo por clique</th><th>Valor em anúncios</th></tr>'+rr+'<tr class="t"><td>Total</td><td></td><td></td><td></td><td>'+R(tt)+'</td></tr></table></div><p class="s" style="margin:6px 0 16px">Palavras que realmente geraram clique ou visita, ao contrário da lista abaixo, que mostra tudo em que o site apareceu.</p>'}
+function kc(n,tc){var q=(((D.snap||{}).gsc||{}).queries||[]).slice(0,15),mens=+(D.cfg.mensalidade||0),rl=reais(tc);if(!q.length){$("kc").innerHTML=rl+'<p class="s">Aguardando os dados do Google Search Console.</p>';return}
  var tcl=0,tcu=0,tct=0;
  var rows=q.map(function(x){var cp=cpcKw(x.query),cu=x.cliques*cp,ct=x.cliques*tc;tcl+=x.cliques;tcu+=cu;tct+=ct;
   return'<tr><td>'+esc(x.query)+'</td><td>'+N(x.cliques)+'</td><td>'+N(x.impressoes||0)+'</td><td>'+String(x.posicao).replace(".",",")+'</td><td>'+(P.valores?'<input class="kci" type="number" min="0" step="0.1" value="'+cp.toFixed(2)+'" data-q="'+esc(x.query)+'">':R(cp))+'<span class="fon">'+srcKw(x.query)+'</span></td><td>'+R(cp*100)+'</td><td>'+R(cu)+'</td><td>'+fmt1(ct)+'</td><td>'+(ct>0.05?R(cu/ct):"—")+'</td></tr>'}).join("");
  var cps=q.map(function(x){return cpcKw(x.query)}),med=tcl?tcu/tcl:cps.reduce(function(a,b){return a+b},0)/cps.length,alug=mens*3;
- $("kc").innerHTML='<div class="twx"><table class="cmp"><tr><th>Palavra pesquisada</th><th>Cliques (90 dias)</th><th>Aparições</th><th>Posição</th><th>Custo por clique</th><th>Custo de 100 cliques</th><th>Custo em anúncios</th><th>Contatos estimados</th><th>Custo por contato</th></tr>'+rows
+ $("kc").innerHTML=rl+'<h3 style="margin:0 0 6px">Todas as palavras em que o site apareceu</h3><div class="twx"><table class="cmp"><tr><th>Palavra pesquisada</th><th>Cliques (90 dias)</th><th>Aparições</th><th>Posição</th><th>Custo por clique</th><th>Custo de 100 cliques</th><th>Custo em anúncios</th><th>Contatos estimados</th><th>Custo por contato</th></tr>'+rows
   +'<tr class="t"><td>Total / média das palavras</td><td>'+N(tcl)+'</td><td></td><td></td><td>'+R(med)+' <span class="fon">média</span></td><td>'+R(med*100)+'</td><td>'+R(tcu)+'</td><td>'+fmt1(tct)+'</td><td>'+(tct>0.05?R(tcu/tct):"—")+'</td></tr></table></div>'
   +(tcl?"":'<div class="rs al">Ainda não houve cliques do Google nestas palavras nos últimos 90 dias. Conforme o site subir nas posições, o custo equivalente em anúncios passa a aparecer aqui. O custo por clique de cada palavra já está acima.</div>')
   +(tcl?'<div class="rs">Para trazer esses <b>'+N(tcl)+' cliques</b> com anúncios, você pagaria cerca de <b>'+R(tcu)+'</b> em 90 dias.'+(mens?' O aluguel do site no mesmo período é <b>'+R(alug)+'</b>'+(tcu>alug?', uma economia de <b>'+R(tcu-alug)+'</b> — e os cliques continuam chegando.':'.'):'')+'</div>':'')
