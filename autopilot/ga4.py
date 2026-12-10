@@ -48,6 +48,23 @@ def _erro(r) -> str:
     return f"{r.status_code}: {str(msg)[:300]}"
 
 
+def _moeda(blog: Blog) -> str:
+    dom = blog.url.lower()
+    if blog.language_code == "pt":
+        return "BRL"
+    if blog.language_code == "en":
+        return "USD"
+    return "MXN" if dom.endswith(".mx") or ".com.mx" in dom else "EUR"
+
+
+def _setor(blog: Blog) -> str:  # valores aceitos pela API do GA4 (HEALTH nao existe; e HEALTHCARE)
+    if blog.get("tipo") == "local":
+        return "HOME_AND_GARDEN"
+    if "dog" in blog.url.lower() or "pet" in blog.url.lower():
+        return "PETS_AND_ANIMALS"
+    return "HEALTHCARE"
+
+
 def _arquivo(blog: Blog):
     return blog.data_dir / "ga4.json"
 
@@ -99,7 +116,7 @@ def configurar(blog: Blog, kw: str = "") -> list[str]:
     if not prop_id:
         r = s.post(f"{ADMIN}/properties", timeout=60, json={
             "parent": conta, "displayName": dom, "timeZone": "America/Sao_Paulo" if blog.language_code == "pt" else "Europe/Berlin",
-            "currencyCode": "BRL" if blog.language_code == "pt" else "EUR", "industryCategory": "HOME_AND_GARDEN" if blog.get("tipo") == "local" else "HEALTH"})
+            "currencyCode": _moeda(blog), "industryCategory": _setor(blog)})
         if not r.ok:
             return [f"Nao consegui criar a propriedade: {_erro(r)}. Confira se {email} e Editor na conta do Analytics."]
         prop_id = r.json()["name"].split("/")[-1]
