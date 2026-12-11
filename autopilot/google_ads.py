@@ -102,7 +102,7 @@ def _post(metodo: str, corpo: dict[str, Any], global_: bool = False) -> dict[str
     return r.json()
 
 
-PAISES = {"brazil": "BR", "germany": "DE", "france": "FR", "mexico": "MX", "united states": "US", "spain": "ES", "united kingdom": "GB"}
+PAISES = {"brazil": "BR", "germany": "DE", "france": "FR", "mexico": "MX", "united states": "US", "spain": "ES", "united kingdom": "GB", "colombia": "CO", "chile": "CL", "peru": "PE", "argentina": "AR", "uruguay": "UY", "ecuador": "EC"}
 GEO_CACHE = DATA_DIR / "google_ads_geo.json"
 
 
@@ -320,6 +320,11 @@ def moeda() -> str:
         return "?(" + str(e)[:80] + ")"
 
 
+def _sa(t: str) -> str:
+    import unicodedata
+    return "".join(c for c in unicodedata.normalize("NFKD", t) if not unicodedata.combining(c))
+
+
 def metricas(keywords: list[str], geo: str, lang: str = "en", country: str = "US") -> dict[str, dict[str, Any]]:
     """Volume/mes, CPC (lance medio de topo de pagina) e concorrencia de anuncios de cada palavra, filtrado por um local."""
     out: dict[str, dict[str, Any]] = {}
@@ -327,6 +332,7 @@ def metricas(keywords: list[str], geo: str, lang: str = "en", country: str = "US
         d = _post("generateKeywordHistoricalMetrics", {"keywords": keywords[i:i + 700], **_alvo(country, lang, geo)})
         for r in d.get("results", []):
             m = r.get("keywordMetrics") or {}
-            out[str(r.get("text", "")).lower()] = {"volume": int(m.get("avgMonthlySearches") or 0), "cpc": _cpc(m) or 0.0,
+            _t = str(r.get("text", "")).lower()
+            out[_t] = out[_sa(_t)] = {"volume": int(m.get("avgMonthlySearches") or 0), "cpc": _cpc(m) or 0.0,
                                                    "competicao": m.get("competition"), "indice": m.get("competitionIndex")}
     return out

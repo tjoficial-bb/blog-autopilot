@@ -940,6 +940,16 @@ def main() -> None:
     if args.acao in ("aluguel-ranking", "aluguel-estrategia", "aluguel-conectar"):
         from autopilot import aluguel
         kw = args.kw or ""
+        if args.acao == "aluguel-ranking" and kw.upper().startswith(("BR-LATAM", "LATAM")):  # capitais do Brasil e cidades da America Latina (Google Ads)
+            from autopilot import eua
+            res = eua.ranking_br_latam()
+            for nome, d in (("BR", res["br"]), ("LATAM", res["latam"])):
+                print(f"{nome} moeda={d['moeda']} falhas={len(d['falhas'])} {d['falhas'][:4]}")
+                for x in d["linhas"][:25]:
+                    print(f"{nome} {x['nicho']:<20} | {x['cidade']:<28} | {x['buscas_mes']:>5} buscas | cpc {x['cpc']:>6} | valor {x['valor_cliques']:>7} | anuncios {x['anuncios_0a100']}")
+                for x in d["linhas"][:12]:
+                    print(f"{nome}-TERMOS {x['nicho']} {x['cidade']}: {x['termos']}")
+            return
         if args.acao == "aluguel-ranking" and kw.upper().startswith("EUA"):  # pesquisa nichos x cidades dos EUA (Google Ads)
             from autopilot import eua
             res = eua.ranking()

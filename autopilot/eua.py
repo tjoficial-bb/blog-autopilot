@@ -30,31 +30,80 @@ CIDADES = [
 ]
 
 
-def ranking(cidades=CIDADES, nichos=NICHOS) -> dict:
+def ranking(cidades=CIDADES, nichos=NICHOS, lang="en", pais="United States", saida="ranking-eua.json", sufixo_estado="State of ") -> dict:
     moeda = google_ads.moeda()
     linhas, falhas = [], []
     for cidade, estado in cidades:
-        nome = f"{cidade},State of {estado},United States"
+        nome = f"{cidade},{sufixo_estado}{estado},{pais}"
         try:
-            geo = google_ads.geo_por_nome(nome, "en")
+            geo = google_ads.geo_por_nome(nome, lang)
             if not geo:
                 falhas.append(f"{cidade}: nao achada no Google")
                 continue
             todas = sorted({k for ks in nichos.values() for k in ks})
-            m = google_ads.metricas(todas, geo)
+            m = google_ads.metricas(todas, geo, lang)
         except Exception as e:  # noqa: BLE001
             falhas.append(f"{cidade}: {str(e)[:120]}")
             continue
+        g = lambda k: m.get(k.lower()) or m.get(google_ads._sa(k.lower())) or {}  # noqa: E731
         for nicho, ks in nichos.items():
-            vol = sum(m.get(k, {}).get("volume", 0) for k in ks)
-            com_cpc = [(m[k]["volume"], m[k]["cpc"]) for k in ks if k in m and m[k]["volume"] and m[k]["cpc"]]
+            vol = sum(g(k).get("volume", 0) for k in ks)
+            com_cpc = [(g(k)["volume"], g(k)["cpc"]) for k in ks if g(k).get("volume") and g(k).get("cpc")]
             peso = sum(v for v, _ in com_cpc)
             cpc = round(sum(v * c for v, c in com_cpc) / peso, 2) if peso else 0.0
-            idx = [int(m[k]["indice"]) for k in ks if k in m and m[k].get("indice") is not None and m[k]["volume"]]
+            idx = [int(g(k)["indice"]) for k in ks if g(k).get("indice") is not None and g(k).get("volume")]
             linhas.append({"cidade": f"{cidade}, {estado}", "nicho": nicho, "buscas_mes": vol, "cpc": cpc,
                            "valor_cliques": round(vol * cpc), "anuncios_0a100": round(sum(idx) / len(idx)) if idx else None,
-                           "termos": {k: m.get(k, {}).get("volume", 0) for k in ks}})
+                           "termos": {k: g(k).get("volume", 0) for k in ks}})
     linhas.sort(key=lambda x: -x["valor_cliques"])
     res = {"atualizado": datetime.now().isoformat(timespec="seconds"), "moeda": moeda, "linhas": linhas, "falhas": falhas}
-    write_json(DATA_DIR / "aluguel" / "ranking-eua.json", res)
+    write_json(DATA_DIR / "aluguel" / saida, res)
     return res
+
+
+# ---- Brasil (capitais) e America Latina: so Google Ads ----
+NICHOS_BR = {
+    "desentupidora": ["desentupidora", "desentupimento", "desentupidora 24 horas", "desentupir vaso", "desentupir pia", "limpa fossa"],
+    "dedetizacao": ["dedetizadora", "dedetizacao", "controle de pragas", "dedetizacao de baratas", "desratizacao"],
+    "chaveiro": ["chaveiro 24 horas", "chaveiro", "abertura de portas", "troca de fechadura"],
+    "caixa dagua": ["limpeza de caixa d'agua", "limpeza de caixa dagua", "higienizacao de caixa d'agua"],
+    "ar condicionado": ["manutencao ar condicionado", "instalacao ar condicionado", "limpeza de ar condicionado", "conserto de ar condicionado"],
+}
+CAPITAIS_BR = [("Curitiba", "State of Parana"), ("Porto Alegre", "State of Rio Grande do Sul"), ("Goiania", "State of Goias"),
+               ("Salvador", "State of Bahia"), ("Fortaleza", "State of Ceara"), ("Recife", "State of Pernambuco"),
+               ("Brasilia", "Federal District"), ("Florianopolis", "State of Santa Catarina"), ("Vitoria", "State of Espirito Santo"),
+               ("Campo Grande", "State of Mato Grosso do Sul"), ("Belem", "State of Para"), ("Manaus", "State of Amazonas"),
+               ("Natal", "State of Rio Grande do Norte"), ("Joao Pessoa", "State of Paraiba"), ("Maceio", "State of Alagoas"),
+               ("Sao Luis", "State of Maranhao"), ("Teresina", "State of Piaui"), ("Aracaju", "State of Sergipe"),
+               ("Cuiaba", "State of Mato Grosso"), ("Porto Velho", "State of Rondonia")]
+NICHOS_ES = {
+    "plomero": ["plomero", "plomero urgente", "destape de cañerías", "destapar cañerías", "plomeria 24 horas"],
+    "fumigacion": ["fumigación", "control de plagas", "fumigación de cucarachas", "fumigador"],
+    "cerrajero": ["cerrajero 24 horas", "cerrajero", "apertura de puertas", "cambio de cerradura"],
+    "limpieza de tanques": ["limpieza de tanque de agua", "limpieza de cisterna", "limpieza de tinaco"],
+    "aire acondicionado": ["reparación aire acondicionado", "instalación aire acondicionado", "mantenimiento aire acondicionado"],
+}
+CIDADES_LATAM = [("Medellin", "Antioquia", "Colombia"), ("Cali", "Valle del Cauca", "Colombia"), ("Barranquilla", "Atlantico", "Colombia"),
+                 ("Bucaramanga", "Santander", "Colombia"), ("Santiago", "Santiago Metropolitan Region", "Chile"),
+                 ("Valparaiso", "Valparaiso Region", "Chile"), ("Concepcion", "Biobio Region", "Chile"),
+                 ("Lima", "Lima Region", "Peru"), ("Arequipa", "Arequipa Region", "Peru"), ("Trujillo", "La Libertad Region", "Peru"),
+                 ("Cordoba", "Cordoba Province", "Argentina"), ("Rosario", "Santa Fe Province", "Argentina"),
+                 ("Mendoza", "Mendoza Province", "Argentina"), ("Montevideo", "Montevideo Department", "Uruguay"),
+                 ("Quito", "Pichincha", "Ecuador"), ("Guayaquil", "Guayas", "Ecuador"),
+                 ("Guadalajara", "Jalisco", "Mexico"), ("Monterrey", "Nuevo Leon", "Mexico"), ("Puebla", "Puebla", "Mexico"),
+                 ("Queretaro", "Queretaro", "Mexico")]
+
+
+def ranking_br_latam() -> dict:
+    br = ranking(CAPITAIS_BR, NICHOS_BR, "pt", "Brazil", "ranking-capitais-br.json")
+    linhas, falhas = [], []
+    for cid, est, pais in CIDADES_LATAM:
+        r = ranking([(cid, est)], NICHOS_ES, "es", pais, f"_tmp.json")
+        for l in r["linhas"]:
+            l["cidade"] = f"{cid}, {pais}"
+            linhas.append(l)
+        falhas += [f"{cid}: {f}" for f in r["falhas"]]
+    linhas.sort(key=lambda x: -x["valor_cliques"])
+    lat = {"atualizado": datetime.now().isoformat(timespec="seconds"), "moeda": br["moeda"], "linhas": linhas, "falhas": falhas}
+    write_json(DATA_DIR / "aluguel" / "ranking-latam.json", lat)
+    return {"br": br, "latam": lat}
