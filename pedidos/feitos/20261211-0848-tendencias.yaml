@@ -1,0 +1,119 @@
+artigos:
+- blog: brasmed
+  keyword: Magnesiumglycinat Wirkung
+- blog: brasmed
+  keyword: Akkermansia muciniphila Erfahrungen
+- blog: brasmed
+  keyword: Vitamin D3 K2 zusammen einnehmen
+- blog: brasmed_fr
+  keyword: magnésium bisglycinate bienfaits
+- blog: brasmed_fr
+  keyword: akkermansia muciniphila
+- blog: brasmed_fr
+  keyword: psyllium bienfaits
+- blog: brasmed_mx
+  keyword: magnesio glicinato para qué sirve
+- blog: brasmed_mx
+  keyword: psyllium plantago para qué sirve
+- blog: brasmed_mx
+  keyword: creatina para mujeres
+- blog: mywebsite_en
+  keyword: nattokinase benefits and side effects
+- blog: mywebsite_en
+  keyword: astaxanthin benefits for skin
+- blog: mywebsite_en
+  keyword: magnesium glycinate vs citrate
+- blog: thedogbehaviorexpert
+  keyword: reactive dog vs aggressive dog
+- blog: thedogbehaviorexpert
+  keyword: are dog DNA tests accurate
+- blog: thedogbehaviorexpert
+  keyword: dog sitter vs boarding for anxious dogs
+resultados:
+- blog: brasmed
+  keyword: Magnesiumglycinat Wirkung
+  url: https://brasmed.de/magnesiumglycinat-wirkung/
+  palavras: 2306
+  nota: 93.5
+- blog: brasmed
+  keyword: Akkermansia muciniphila Erfahrungen
+  erro: "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\
+    \  File \"/home/runner/work/blog-autopilot/blog-autopilot/autopilot/pipeline.py\"\
+    , line 287, in run_one\n    raise RuntimeError(f\"'{item['keyword']}' tem a mesma\
+    \ intencao de busca do post {canibal}: \"\nRuntimeError: 'Akkermansia muciniphila\
+    \ Erfahrungen' tem a mesma intencao de busca do post https://brasmed.de/ashwagandha-kapseln-erfahrungen-ksm-66/:\
+    \ melhore aquele em vez de criar outro (evita canibalizacao no Google)\n"
+- blog: brasmed
+  keyword: Vitamin D3 K2 zusammen einnehmen
+  url: https://brasmed.de/vitamin-d3-k2-zusammen-einnehmen/
+  palavras: 2110
+  nota: 97.4
+- blog: brasmed_fr
+  keyword: magnésium bisglycinate bienfaits
+  erro: "/site-packages/requests/adapters.py\", line 729, in send\n    raise ConnectionError(e,\
+    \ request=request)\nrequests.exceptions.ConnectionError: HTTPSConnectionPool(host='brasmed.fr',\
+    \ port=443): Max retries exceeded with url: /wp-json/wp/v2/posts?per_page=100&page=1&status=publish&_fields=id%2Clink%2Cslug%2Ctitle%2Cexcerpt%2Ccontent%2Ccategories%2Cdate\
+    \ (Caused by NameResolutionError(\"HTTPSConnection(host='brasmed.fr', port=443):\
+    \ Failed to resolve 'brasmed.fr' ([Errno -2] Name or service not known)\"))\n"
+- blog: brasmed_fr
+  keyword: akkermansia muciniphila
+  erro: "/site-packages/requests/adapters.py\", line 729, in send\n    raise ConnectionError(e,\
+    \ request=request)\nrequests.exceptions.ConnectionError: HTTPSConnectionPool(host='brasmed.fr',\
+    \ port=443): Max retries exceeded with url: /wp-json/wp/v2/posts?per_page=100&page=1&status=publish&_fields=id%2Clink%2Cslug%2Ctitle%2Cexcerpt%2Ccontent%2Ccategories%2Cdate\
+    \ (Caused by NameResolutionError(\"HTTPSConnection(host='brasmed.fr', port=443):\
+    \ Failed to resolve 'brasmed.fr' ([Errno -2] Name or service not known)\"))\n"
+- blog: brasmed_fr
+  keyword: psyllium bienfaits
+  erro: "/site-packages/requests/adapters.py\", line 729, in send\n    raise ConnectionError(e,\
+    \ request=request)\nrequests.exceptions.ConnectionError: HTTPSConnectionPool(host='brasmed.fr',\
+    \ port=443): Max retries exceeded with url: /wp-json/wp/v2/posts?per_page=100&page=1&status=publish&_fields=id%2Clink%2Cslug%2Ctitle%2Cexcerpt%2Ccontent%2Ccategories%2Cdate\
+    \ (Caused by NameResolutionError(\"HTTPSConnection(host='brasmed.fr', port=443):\
+    \ Failed to resolve 'brasmed.fr' ([Errno -2] Name or service not known)\"))\n"
+- blog: brasmed_mx
+  keyword: magnesio glicinato para qué sirve
+  url: https://brasmed.com.mx/magnesio-glicinato-para-que-sirve/
+  palavras: 2503
+  nota: 91.0
+- blog: brasmed_mx
+  keyword: psyllium plantago para qué sirve
+  url: https://brasmed.com.mx/psyllium-plantago-para-que-sirve/
+  palavras: 2247
+  nota: 86.7
+- blog: brasmed_mx
+  keyword: creatina para mujeres
+  url: https://brasmed.com.mx/creatina-para-mujeres-beneficios-dosis-evidencia/
+  palavras: 2649
+  nota: 97.4
+- blog: mywebsite_en
+  keyword: nattokinase benefits and side effects
+  url: https://mywebsiteofficial.com/nattokinase-benefits-and-side-effects/
+  palavras: 3038
+  nota: 95.5
+- blog: mywebsite_en
+  keyword: astaxanthin benefits for skin
+  url: https://mywebsiteofficial.com/astaxanthin-benefits-for-skin/
+  palavras: 2243
+  nota: 96.4
+- blog: mywebsite_en
+  keyword: magnesium glycinate vs citrate
+  url: https://mywebsiteofficial.com/magnesium-glycinate-vs-citrate/
+  palavras: 2192
+  nota: 95.7
+- blog: thedogbehaviorexpert
+  keyword: reactive dog vs aggressive dog
+  erro: "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\
+    \  File \"/home/runner/work/blog-autopilot/blog-autopilot/autopilot/pipeline.py\"\
+    , line 287, in run_one\n    raise RuntimeError(f\"'{item['keyword']}' tem a mesma\
+    \ intencao de busca do post {canibal}: \"\nRuntimeError: 'reactive dog vs aggressive\
+    \ dog' tem a mesma intencao de busca do post https://thedogbehaviorexpert.com/dog-reactivity-on-walks/:\
+    \ melhore aquele em vez de criar outro (evita canibalizacao no Google)\n"
+- blog: thedogbehaviorexpert
+  keyword: are dog DNA tests accurate
+  url: https://thedogbehaviorexpert.com/are-dog-dna-tests-accurate/
+  palavras: 2016
+  nota: 92.4
+- blog: thedogbehaviorexpert
+  keyword: dog sitter vs boarding for anxious dogs
+  url: https://thedogbehaviorexpert.com/dog-sitter-vs-boarding-for-anxious-dogs/
+  palavras: 3076
+  nota: 95.2
