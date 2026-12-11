@@ -160,7 +160,15 @@ def concorrentes(blog: Blog, keyword: str, meu_dominio: str) -> list[dict]:
 # ---------------- WordPress ----------------
 def wordpress_info(blog: Blog, out: dict) -> list[dict]:
     wp = WordPress(blog)
-    posts = wp.all_posts()
+    import time as _t
+    for tentativa in range(4):  # o site as vezes derruba a conexao: tenta de novo com pausa
+        try:
+            posts = wp.all_posts()
+            break
+        except Exception:  # noqa: BLE001
+            if tentativa == 3:
+                raise
+            _t.sleep(20 * (tentativa + 1))
     out["posts_publicados"] = len(posts)
     out["posts"] = [{"id": p["id"], "url": p["link"], "titulo": p["title"]["rendered"], "data": p["date"][:10],
                      "palavras": len(str(p["content"]["rendered"]).split())} for p in posts]
@@ -280,7 +288,7 @@ def run(blog: Blog, inspecionar_urls: bool = True) -> dict:
             try:  # mesma visao no Bing (so alguns paises tem dados)
                 out["ranking_bing_dataforseo"] = ranked_keywords(blog, 300, "bing")
             except Exception as e:  # noqa: BLE001
-                out["avisos"].append(f"DataForSEO Bing: {str(e)[:120]}")
+                log(blog.data_dir, f"DataForSEO Bing (sem dados neste pais, ignorado): {str(e)[:120]}")
             if gsc_ok:  # junta volume real de busca nas palavras do Search Console
                 vol = {r["keyword"]: r["volume"] for r in rk}
                 faltam = [p["keyword"] for p in out["palavras"] if p["keyword"] not in vol][:300]
