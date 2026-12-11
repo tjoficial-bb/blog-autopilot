@@ -88,7 +88,7 @@ def _post(metodo: str, corpo: dict[str, Any], global_: bool = False) -> dict[str
     if os.getenv("GOOGLE_ADS_DEVELOPER_TOKEN"):          # so se o Google ainda pedir
         headers["developer-token"] = os.environ["GOOGLE_ADS_DEVELOPER_TOKEN"]
     base = f"https://googleads.googleapis.com/{c.get('versao', 'v26')}"
-    url = f"{base}/{metodo}" if global_ else f"{base}/customers/{cid}:{metodo}"
+    url = f"{base}/{metodo}" if global_ else (f"{base}/customers/{cid}/{metodo}" if metodo.startswith("googleAds") else f"{base}/customers/{cid}:{metodo}")
     for tentativa in range(3):
         r = requests.post(url, headers=headers, json=corpo, timeout=90)
         if r.status_code == 429 and tentativa < 2:       # limite de requisicoes do Planejador
