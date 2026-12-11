@@ -1,19 +1,19 @@
 {
-  "atualizado": "2026-12-10T21:38:26-03:00",
+  "atualizado": "2026-12-11T02:00:13-03:00",
   "claude": {
-    "mes": 22.6263,
-    "hoje": 0.3094,
-    "chamadas_mes": 2477,
-    "buscas_web_mes": 1019,
+    "mes": 23.6412,
+    "hoje": 1.3242,
+    "chamadas_mes": 2594,
+    "buscas_web_mes": 1059,
     "por_tarefa": {
-      "pesquisa": 5.9493,
-      "escrita": 3.0215,
-      "briefing": 2.8768,
+      "pesquisa": 6.1224,
+      "escrita": 3.1395,
+      "briefing": 3.0487,
       "amazon-pesquisa": 2.2614,
       "escrita-retry-premium": 1.9109,
       "amazon-asin": 1.576,
-      "revisao": 1.5587,
-      "escrita-retry": 0.6471
+      "revisao": 1.5676,
+      "escrita-retry": 0.751
     },
     "por_dia": {
       "2026-12-02": 1.9454,
@@ -23,9 +23,9 @@
       "2026-12-06": 9.9367,
       "2026-12-07": 0.0002,
       "2026-12-08": 0.3888,
-      "2026-12-11": 0.3094
+      "2026-12-11": 1.3242
     },
-    "total_registrado": 22.6263,
+    "total_registrado": 23.6412,
     "limites": {
       "diario": 15,
       "mensal": 70,
@@ -40,41 +40,43 @@
       "base": 11.9998,
       "data": "2026-12-06T00:06:08.200Z"
     },
-    "gasto_desde_recarga": 10.6265,
-    "saldo_estimado": -4.67
+    "gasto_desde_recarga": 11.6414,
+    "saldo_estimado": -5.68
   },
   "dataforseo": {
     "conectado": true,
-    "saldo": 0.03,
+    "saldo": -0.01,
     "depositado_total": 66.0,
-    "gasto_hoje": 0.288,
-    "gasto_mes": 59.6712,
+    "gasto_hoje": 0.336,
+    "gasto_mes": 59.7192,
     "controle": {
       "limites": {
         "diario": 3.0,
         "pesquisa": 3.0
       },
       "hoje": {
-        "dia": "2026-12-10",
-        "total": 3.0287,
+        "dia": "2026-12-11",
+        "total": 0.048,
         "pesquisa": 0.0,
-        "chamadas": 115,
+        "chamadas": 1,
         "por_origem": {
-          "seo": 1.4786,
-          "stats": 0.18,
-          "diario": 1.082,
-          "produto-pautas": 0.288
+          "diario": 0.048
         },
         "por_endpoint": {
-          "dataforseo_labs/google/ranked_keywords": 0.1666,
-          "keywords_data/google_ads/search_volume": 1.35,
-          "serp/google/organic": 0.198,
-          "dataforseo_labs/bing/ranked_keywords": 0.06,
-          "keywords_data/google_ads/keywords_for_keywords": 0.63,
-          "dataforseo_labs/google/bulk_keyword_difficulty": 0.624
+          "dataforseo_labs/google/bulk_keyword_difficulty": 0.048
         }
       },
       "dias": {
+        "2026-12-11": {
+          "total": 0.048,
+          "chamadas": 1,
+          "por_origem": {
+            "diario": 0.048
+          },
+          "por_endpoint": {
+            "dataforseo_labs/google/bulk_keyword_difficulty": 0.048
+          }
+        },
         "2026-12-10": {
           "total": 3.0287,
           "chamadas": 115,
@@ -151,11 +153,11 @@
     "limite": 75
   },
   "github": {
-    "usados": 4814,
+    "usados": 4835,
     "limite_sistema": 5000,
     "incluidos": 3000,
-    "excedente_min": 1814,
-    "excedente_usd": 10.88,
+    "excedente_min": 1835,
+    "excedente_usd": 11.01,
     "por_acao": {
       "antes do controle": 2750,
       "status": 25,
@@ -196,7 +198,7 @@
       "ofertas-drcash": 2,
       "pedido-rapido": 50,
       "push": 137,
-      "pedidos": 149,
+      "pedidos": 170,
       "escrever": 31,
       "bing": 4,
       "ativo-lote": 323,

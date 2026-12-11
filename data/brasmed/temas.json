@@ -1,5 +1,5 @@
 {
-  "nucleo": "Blog de saúde e bem-estar em alemão para adultos de 30 a 65 anos que pesquisam sintomas, suplementos naturais, saúde emocional e exercícios suaves.",
+  "nucleo": "Blog de saúde e bem-estar em alemão para adultos de 30 a 65 anos que buscam informação sobre sintomas, suplementos naturais, saúde mental e exercícios leves.",
   "proibidos": [
     "financas, investimentos, previdencia, emprestimos, cartao de credito, ganhar dinheiro",
     "criptomoedas e apostas",
@@ -8,7 +8,7 @@
     "armas, drogas e medicamentos com receita para compra",
     "assuntos sem relacao com o publico do site (carros, tecnologia, games, viagens)"
   ],
-  "atualizado": "2026-12-04T21:22:15",
+  "atualizado": "2026-12-11T03:56:40",
   "propostas": [
     {
       "categoria": "Prostata & Männergesundheit",
@@ -237,6 +237,214 @@
       "sugerido": "2026-12-04T21:22:15",
       "automatico": false,
       "decidido": "2026-12-06T01:47:02"
+    },
+    {
+      "categoria": "Wechseljahre & Frauengesundheit",
+      "descricao": "Beschwerden der Wechseljahre, Hormonumstellung und typische Frauenthemen ab 40 verständlich erklärt.",
+      "distancia": 2,
+      "por_que": "O site já cobre bexiga, sono e estresse, e a leitora de 40 a 65 anos procura esses temas junto com a menopausa. É um público grande e com muita busca na Alemanha.",
+      "seeds": [
+        "Wechseljahre Symptome Hitzewallungen was hilft",
+        "Wechseljahre Schlafstörungen natürlich behandeln",
+        "Wechseljahre Gewichtszunahme Bauch loswerden",
+        "Wechseljahre Stimmungsschwankungen Hausmittel",
+        "Blasenschwäche Frau Wechseljahre"
+      ],
+      "produtos": "Suplementos para a mulher na menopausa e produtos de Women's Health (como Bladder Health) na Dr.Cash, mais suplementos de cápsulas em redes de produtos físicos.",
+      "buscas": 260,
+      "status": "proposta",
+      "sugerido": "2026-12-11T03:56:40"
+    },
+    {
+      "categoria": "Nerven & Neuropathie",
+      "descricao": "Kribbeln, Taubheit und Nervenschmerzen: Ursachen, Diagnose und unterstützende Maßnahmen.",
+      "distancia": 1,
+      "por_que": "Quem tem diabetes, problemas de circulação ou nas articulações costuma sentir formigamento e dor nos nervos. É o mesmo leitor com sintomas crônicos.",
+      "seeds": [
+        "Kribbeln in Händen und Füßen Ursachen",
+        "Polyneuropathie Symptome und Behandlung",
+        "Nervenschmerzen Füße was hilft",
+        "Neuropathie Diabetes Füße Taubheit",
+        "Vitamin B12 Mangel Nerven Symptome"
+      ],
+      "produtos": "Dr.Cash tem as categorias Neuropathy e Nerves (produtos físicos, pagamento na entrega). Também funcionam complexos de vitamina B e suplementos neuroprotetores.",
+      "buscas": 180,
+      "status": "proposta",
+      "sugerido": "2026-12-11T03:56:40"
+    },
+    {
+      "categoria": "Rücken & Nacken",
+      "descricao": "Rückenschmerzen, Verspannungen und Haltung: Ursachen, Übungen und Hilfsmittel für zu Hause.",
+      "distancia": 1,
+      "por_que": "É um tema de busca enorme e está ligado às articulações, ao Pilates e ao ioga. O mesmo leitor que treina em casa quer aliviar a dor nas costas.",
+      "seeds": [
+        "Rückenschmerzen unterer Rücken was tun",
+        "Verspannungen Nacken lösen Übungen",
+        "Ischias Schmerzen Hausmittel",
+        "Rückenschmerzen Übungen für zu Hause",
+        "Hexenschuss schnell loswerden"
+      ],
+      "produtos": "Produtos de Joints na Dr.Cash (cremes, géis, cápsulas), NuviaLab Flex e ArtiZynt, além de cursos online de exercícios para as costas.",
+      "buscas": 3090,
+      "status": "ativo",
+      "sugerido": "2026-12-11T03:56:40",
+      "automatico": true,
+      "decidido": "2026-12-11T03:56:40"
+    },
+    {
+      "categoria": "Gedächtnis & Konzentration",
+      "descricao": "Gehirngesundheit, Vergesslichkeit, Fokus und mentale Leistungsfähigkeit im Alltag und im Alter.",
+      "distancia": 2,
+      "por_que": "O público de 30 a 65 anos se preocupa com esquecimento, névoa mental e saúde do cérebro. Isso se conecta com estresse, sono e envelhecimento.",
+      "seeds": [
+        "Konzentrationsschwäche Ursachen was hilft",
+        "Vergesslichkeit im Alter normal oder Demenz",
+        "Gedächtnis verbessern natürlich",
+        "Brain Fog Ursachen Symptome",
+        "Nahrungsergänzung Gedächtnis Ginkgo Wirkung"
+      ],
+      "produtos": "Dr.Cash tem a categoria Brain. Também há suplementos nootrópicos naturais e produtos como NuviaLab em lojas afiliadas.",
+      "buscas": 0,
+      "status": "proposta",
+      "sugerido": "2026-12-11T03:56:40"
+    },
+    {
+      "categoria": "Stress & Erschöpfung",
+      "descricao": "Dauerstress, Burnout-Anzeichen, Cortisol und Wege zu mehr Energie und Erholung.",
+      "distancia": 1,
+      "por_que": "É vizinho de Psyche & Angst e Schlaf, mas com intenção de busca diferente: cansaço, esgotamento e falta de energia. O leitor com inquietação interna procura isso.",
+      "seeds": [
+        "ständig müde und erschöpft Ursachen",
+        "Burnout Symptome Selbsttest",
+        "Stress abbauen schnell Tipps",
+        "Cortisol senken natürlich",
+        "Magnesium bei Stress Wirkung"
+      ],
+      "produtos": "NuviaLab Relax (estresse/sono), Mission Angstfrei 2.0 e suplementos adaptógenos (ashwagandha, magnésio) em redes de produtos físicos.",
+      "buscas": 2500,
+      "status": "ativo",
+      "sugerido": "2026-12-11T03:56:40",
+      "automatico": true,
+      "decidido": "2026-12-11T03:56:40"
+    },
+    {
+      "categoria": "Achtsamkeit & Entspannung",
+      "descricao": "Meditation, Atemübungen und Entspannungstechniken für den Alltag, auch für Anfänger.",
+      "distancia": 1,
+      "por_que": "Complementa os conteúdos de ioga, Pilates e ansiedade com práticas simples de relaxamento. Atrai quem prefere métodos suaves e sem medicação.",
+      "seeds": [
+        "Atemübungen gegen Stress und Angst",
+        "progressive Muskelentspannung Anleitung",
+        "Meditation für Anfänger Anleitung",
+        "Achtsamkeit im Alltag üben",
+        "Autogenes Training lernen"
+      ],
+      "produtos": "Cursos online de meditação e redução de estresse (Digistore24, Mission Angstfrei 2.0), cursos de prevenção reconhecidos e acessórios como almofadas de meditação.",
+      "buscas": 2430,
+      "status": "proposta",
+      "sugerido": "2026-12-11T03:56:40"
+    },
+    {
+      "categoria": "Beziehung & Partnerschaft",
+      "descricao": "Bindungsangst, Verlustangst, Kommunikation und emotionale Gesundheit in Beziehungen.",
+      "distancia": 2,
+      "por_que": "O blog já publicou posts sobre medo de vínculo e medo de perda, então já existe público e tráfego. O leitor busca apoio emocional e autoconhecimento.",
+      "seeds": [
+        "Bindungsangst Ursachen und Überwindung",
+        "Verlustangst in der Beziehung was tun",
+        "Bindungstypen Test",
+        "emotionale Abhängigkeit lösen",
+        "Beziehung nach Trennung verarbeiten"
+      ],
+      "produtos": "Cursos e programas de autoajuda em formato digital (Digistore24, Mission Angstfrei 2.0 como ponte). Há poucos produtos físicos, então é um tema de tráfego com monetização moderada.",
+      "buscas": 2180,
+      "status": "proposta",
+      "sugerido": "2026-12-11T03:56:40"
+    },
+    {
+      "categoria": "Entgiftung & Leber",
+      "descricao": "Lebergesundheit, Entgiftung und Ernährung zur Entlastung des Körpers, ohne Heilversprechen.",
+      "distancia": 2,
+      "por_que": "Combina com intestino, metabolismo e emagrecimento. O leitor interessado em detox e suplementos naturais busca saúde do fígado.",
+      "seeds": [
+        "Leber entgiften natürlich Hausmittel",
+        "Fettleber Symptome und Ernährung",
+        "Leberwerte senken was hilft",
+        "Darmreinigung und Entgiftung sinnvoll",
+        "Mariendistel Wirkung Leber"
+      ],
+      "produtos": "Dr.Cash tem a categoria Detox. CleanseSana, suplementos com cardo-mariano e chás de desintoxicação.",
+      "buscas": 160,
+      "status": "proposta",
+      "sugerido": "2026-12-11T03:56:40"
+    },
+    {
+      "categoria": "Knochen & Osteoporose",
+      "descricao": "Knochendichte, Vitamin D, Calcium und Vorbeugung von Osteoporose, besonders ab 50.",
+      "distancia": 2,
+      "por_que": "É a continuação natural de Gelenke e Pflege & Alter. O leitor com mais de 50 anos tem o mesmo perfil e as mesmas preocupações.",
+      "seeds": [
+        "Osteoporose vorbeugen Ernährung",
+        "Knochendichte erhöhen natürlich",
+        "Vitamin D Mangel Symptome",
+        "Calcium und Vitamin K2 Wirkung",
+        "Osteoporose Übungen zu Hause"
+      ],
+      "produtos": "Osteomed, suplementos de cálcio, vitamina D3 e K2, e produtos de Joints na Dr.Cash.",
+      "buscas": 49610,
+      "status": "proposta",
+      "sugerido": "2026-12-11T03:56:40"
+    },
+    {
+      "categoria": "Gesunde Ernährung & Superfoods",
+      "descricao": "Alltagstaugliche Ernährung, Superfoods wie Moringa und Nährstoffe für mehr Vitalität.",
+      "distancia": 1,
+      "por_que": "O blog já tem post sobre Moringa, e a alimentação é a base do bem-estar. Une emagrecimento, intestino, açúcar no sangue e imunidade.",
+      "seeds": [
+        "Moringa Wirkung Erfahrungen",
+        "entzündungshemmende Ernährung Lebensmittel",
+        "Superfoods Liste Wirkung",
+        "gesunde Ernährung ab 50 Tipps",
+        "Mittelmeerdiät Einkaufsliste"
+      ],
+      "produtos": "Moringa Actives, pós e cápsulas de superfoods, NuviaLab e suplementos alimentares em lojas de produtos físicos.",
+      "buscas": 20,
+      "status": "proposta",
+      "sugerido": "2026-12-11T03:56:40"
+    },
+    {
+      "categoria": "Nagelpilz & Fußgesundheit",
+      "descricao": "Pilzinfektionen an Nägeln und Füßen, Fußpflege und Vorbeugung, besonders für Risikogruppen.",
+      "distancia": 2,
+      "por_que": "É uma preocupação frequente de adultos mais velhos e de diabéticos, e liga com a pele e a circulação. Tem alto volume de busca e baixa concorrência de qualidade.",
+      "seeds": [
+        "Nagelpilz Behandlung Hausmittel",
+        "Fußpilz Symptome und was hilft",
+        "Nagelpilz Ursachen vorbeugen",
+        "Fußpflege bei Diabetes Tipps",
+        "Hornhaut an den Füßen entfernen"
+      ],
+      "produtos": "Dr.Cash tem a categoria Fungus (sprays, cremes e soluções para unhas), com pagamento na entrega.",
+      "buscas": 2900,
+      "status": "proposta",
+      "sugerido": "2026-12-11T03:56:40"
+    },
+    {
+      "categoria": "Anti-Aging & Langlebigkeit",
+      "descricao": "Gesund älter werden: Hautalterung, Zellschutz, Vitalität und Lebensgewohnheiten für ein langes Leben.",
+      "distancia": 2,
+      "por_que": "Une os interesses de pele, vitalidade, suplementos e envelhecimento saudável do público de 40 a 65 anos.",
+      "seeds": [
+        "Anti-Aging Tipps natürlich",
+        "Falten vorbeugen Hausmittel",
+        "Kollagen Wirkung Haut und Gelenke",
+        "gesund altern Ernährung und Bewegung",
+        "Antioxidantien Lebensmittel Liste"
+      ],
+      "produtos": "Dr.Cash tem a categoria Anti-aging cosmetics. Também funcionam colágeno, antioxidantes e cosméticos em redes de produtos físicos.",
+      "buscas": 40,
+      "status": "proposta",
+      "sugerido": "2026-12-11T03:56:40"
     }
   ]
 }

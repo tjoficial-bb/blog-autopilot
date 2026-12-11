@@ -1,15 +1,102 @@
 {
-  "atualizado": "2026-12-10T03:47:11",
-  "posts": 43,
+  "atualizado": "2026-12-11T04:48:59",
+  "posts": 48,
   "resumo": {
-    "links": 264,
+    "links": 290,
     "afiliados": 32,
-    "quebrados": 0,
+    "quebrados": 2,
     "afiliados_quebrados": 0,
-    "consertados": 0,
+    "consertados": 2,
     "precisam_de_voce": 0
   },
   "links": [
+    {
+      "url": "https://www.fda.gov/animal-veterinary/animal-health-literacy/helping-pets-live-healthier-thinner-lives-aaha-nutritional-assessment-guidelines",
+      "tipo": "externo",
+      "texto": "FDA: Helping Pets Live Healthier, Thinner Lives (AAHA Nutritional Assessment Gui",
+      "status": 404,
+      "final": "https://www.fda.gov/apology_objects/abuse-detection-apology.html",
+      "problema": "erro 404",
+      "posts": [
+        {
+          "id": 358,
+          "titulo": "How to Help Your Dog Live Longer: Evidence-Based Habits That Add Healthy Years",
+          "url": "https://thedogbehaviorexpert.com/how-to-help-your-dog-live-longer/"
+        }
+      ],
+      "no_catalogo": false,
+      "conserto": "link tirado (a página não existe mais; o texto ficou)",
+      "corrigido": true
+    },
+    {
+      "url": "https://www.biorxiv.org/content/10.1101/747246.full.pdf",
+      "tipo": "externo",
+      "texto": "bioRxiv preprint on pointing in street dogs",
+      "status": null,
+      "final": "https://www.biorxiv.org/content/10.1101/747246.full.pdf",
+      "problema": "site fora do ar",
+      "posts": [
+        {
+          "id": 212,
+          "titulo": "Do Dogs Think Like Humans? What Science Says About Canine Cognition",
+          "url": "https://thedogbehaviorexpert.com/do-dogs-think-like-humans/"
+        }
+      ],
+      "no_catalogo": false,
+      "conserto": "fonte trocada por https://www.biorxiv.org/content/10.1101/747246v1.abstract",
+      "corrigido": true
+    },
+    {
+      "url": "https://www.petco.com/pet-education/dog/food-nutrition/what-dog-food-labels-tell-you",
+      "tipo": "externo",
+      "texto": "Petco &#8211; What Dog Food Labels Tell You",
+      "status": 403,
+      "final": "https://www.petco.com/pet-education/dog/food-nutrition/what-dog-food-labels-tell-you",
+      "problema": "bloqueia robos",
+      "posts": [
+        {
+          "id": 353,
+          "titulo": "How to Read a Dog Food Label: Ingredients, Guaranteed Analysis and AAFCO Claims",
+          "url": "https://thedogbehaviorexpert.com/how-to-read-a-dog-food-label/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
+      "url": "https://ouci.dntb.gov.ua/en/works/4zeQ3YQ7/",
+      "tipo": "externo",
+      "texto": "Moreno et al., dietary fiber in GI disease management, JAVMA (AVMA)",
+      "status": 403,
+      "final": "https://ouci.dntb.gov.ua/en/works/4zeQ3YQ7/",
+      "problema": "bloqueia robos",
+      "posts": [
+        {
+          "id": 348,
+          "titulo": "How to Improve Dog Digestion Naturally: Foods, Fiber, Probiotics and Gut Health Tips",
+          "url": "https://thedogbehaviorexpert.com/how-to-improve-dog-digestion-naturally/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
+      "url": "https://www.iams.com/dog/dog-articles/fiber-dogs-everything-you-need-know",
+      "tipo": "externo",
+      "texto": "Fiber for dogs: everything you need to know (Iams)",
+      "status": 403,
+      "final": "https://www.iams.com/dog/dog-articles/fiber-dogs-everything-you-need-know",
+      "problema": "bloqueia robos",
+      "posts": [
+        {
+          "id": 348,
+          "titulo": "How to Improve Dog Digestion Naturally: Foods, Fiber, Probiotics and Gut Health Tips",
+          "url": "https://thedogbehaviorexpert.com/how-to-improve-dog-digestion-naturally/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
     {
       "url": "https://www.maddiesfund.org",
       "tipo": "externo",
@@ -22,6 +109,23 @@
           "id": 309,
           "titulo": "How to Train a Dog to Settle Calmly: Step-by-Step Relaxation Training",
           "url": "https://thedogbehaviorexpert.com/how-to-train-a-dog-to-settle-calmly/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Dog_intelligence",
+      "tipo": "externo",
+      "texto": "Wikipedia: Dog intelligence",
+      "status": 429,
+      "final": "https://en.wikipedia.org/wiki/Dog_intelligence",
+      "problema": "bloqueia robos",
+      "posts": [
+        {
+          "id": 299,
+          "titulo": "How Smart Is My Dog? A Simple At-Home Intelligence Test and What the Results Mean",
+          "url": "https://thedogbehaviorexpert.com/how-smart-is-my-dog-intelligence-test/"
         }
       ],
       "no_catalogo": false,
@@ -164,23 +268,6 @@
       "corrigido": false
     },
     {
-      "url": "https://www.biorxiv.org/content/10.1101/747246.full.pdf",
-      "tipo": "externo",
-      "texto": "bioRxiv preprint on pointing in street dogs",
-      "status": 403,
-      "final": "https://www.biorxiv.org/content/10.1101/747246v1.full-text.pdf",
-      "problema": "bloqueia robos",
-      "posts": [
-        {
-          "id": 212,
-          "titulo": "Do Dogs Think Like Humans? What Science Says About Canine Cognition",
-          "url": "https://thedogbehaviorexpert.com/do-dogs-think-like-humans/"
-        }
-      ],
-      "no_catalogo": false,
-      "corrigido": false
-    },
-    {
       "url": "https://www.pawlicy.com/blog/probiotics-for-dogs/",
       "tipo": "externo",
       "texto": "Probiotics for Dogs (Pawlicy)",
@@ -271,6 +358,23 @@
       "texto": "Ver Conjugation: Present Participle &amp; Imperfect Progressive &#8211; Study.co",
       "status": 403,
       "final": "https://study.com/learn/lesson/ver-conjugation",
+      "problema": "bloqueia robos",
+      "posts": [
+        {
+          "id": 167,
+          "titulo": "Ver in Spanish: Meaning, Conjugation and Common Uses",
+          "url": "https://thedogbehaviorexpert.com/ver-in-spanish-meaning-conjugation-uses/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
+      "url": "https://en.wiktionary.org/wiki/ver",
+      "tipo": "externo",
+      "texto": "ver &#8211; Wiktionary, the free dictionary",
+      "status": 429,
+      "final": "https://en.wiktionary.org/wiki/ver",
       "problema": "bloqueia robos",
       "posts": [
         {
@@ -429,6 +533,23 @@
       "texto": "Teacup dog &#8211; Encyclopaedia Britannica",
       "status": 403,
       "final": "https://www.britannica.com/animal/teacup-dog",
+      "problema": "bloqueia robos",
+      "posts": [
+        {
+          "id": 65,
+          "titulo": "Teacup Dog Health Problems: Risks and Prevention (2026)",
+          "url": "https://thedogbehaviorexpert.com/teacup-dog-health-problems/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Teacup_dog",
+      "tipo": "externo",
+      "texto": "Teacup dog &#8211; Wikipedia",
+      "status": 429,
+      "final": "https://en.wikipedia.org/wiki/Teacup_dog",
       "problema": "bloqueia robos",
       "posts": [
         {
@@ -1034,6 +1155,190 @@
       "corrigido": false
     },
     {
+      "url": "https://thedogbehaviorexpert.com/senior-dog-mobility-tips/",
+      "tipo": "interno",
+      "texto": "senior dog mobility tips",
+      "status": 200,
+      "final": "https://thedogbehaviorexpert.com/senior-dog-mobility-tips/",
+      "problema": null,
+      "posts": [
+        {
+          "id": 368,
+          "titulo": "Healthy Weight for Dogs and How to Check It at Home",
+          "url": "https://thedogbehaviorexpert.com/healthy-weight-for-dogs-how-to-check-it/"
+        },
+        {
+          "id": 358,
+          "titulo": "How to Help Your Dog Live Longer: Evidence-Based Habits That Add Healthy Years",
+          "url": "https://thedogbehaviorexpert.com/how-to-help-your-dog-live-longer/"
+        },
+        {
+          "id": 232,
+          "titulo": "Dog Mental Stimulation Games Indoors: 15 Easy Brain Games for Bad Weather",
+          "url": "https://thedogbehaviorexpert.com/dog-mental-stimulation-games-indoors/"
+        },
+        {
+          "id": 227,
+          "titulo": "Dog Diarrhea Causes and Home Care: What to Do in the First 24 Hours",
+          "url": "https://thedogbehaviorexpert.com/dog-diarrhea-causes-and-home-care/"
+        },
+        {
+          "id": 142,
+          "titulo": "Why Is My Dog So Lazy? Causes, Signs, and When to Worry",
+          "url": "https://thedogbehaviorexpert.com/why-is-my-dog-so-lazy/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
+      "url": "https://thedogbehaviorexpert.com/how-many-treats-to-give-a-dog-during-training/",
+      "tipo": "interno",
+      "texto": "how many treats to give a dog during training",
+      "status": 200,
+      "final": "https://thedogbehaviorexpert.com/how-many-treats-to-give-a-dog-during-training/",
+      "problema": null,
+      "posts": [
+        {
+          "id": 368,
+          "titulo": "Healthy Weight for Dogs and How to Check It at Home",
+          "url": "https://thedogbehaviorexpert.com/healthy-weight-for-dogs-how-to-check-it/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
+      "url": "https://thedogbehaviorexpert.com/how-to-teach-a-dog-to-sit-and-stay/",
+      "tipo": "interno",
+      "texto": "dog training guides",
+      "status": 200,
+      "final": "https://thedogbehaviorexpert.com/how-to-teach-a-dog-to-sit-and-stay/",
+      "problema": null,
+      "posts": [
+        {
+          "id": 358,
+          "titulo": "How to Help Your Dog Live Longer: Evidence-Based Habits That Add Healthy Years",
+          "url": "https://thedogbehaviorexpert.com/how-to-help-your-dog-live-longer/"
+        },
+        {
+          "id": 319,
+          "titulo": "Dog Training Mistakes Beginners Make (and How to Fix Them)",
+          "url": "https://thedogbehaviorexpert.com/dog-training-mistakes-beginners-make/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
+      "url": "https://thedogbehaviorexpert.com/dog-mental-stimulation-games-indoors/",
+      "tipo": "interno",
+      "texto": "mental stimulation games",
+      "status": 200,
+      "final": "https://thedogbehaviorexpert.com/dog-mental-stimulation-games-indoors/",
+      "problema": null,
+      "posts": [
+        {
+          "id": 358,
+          "titulo": "How to Help Your Dog Live Longer: Evidence-Based Habits That Add Healthy Years",
+          "url": "https://thedogbehaviorexpert.com/how-to-help-your-dog-live-longer/"
+        },
+        {
+          "id": 348,
+          "titulo": "How to Improve Dog Digestion Naturally: Foods, Fiber, Probiotics and Gut Health Tips",
+          "url": "https://thedogbehaviorexpert.com/how-to-improve-dog-digestion-naturally/"
+        },
+        {
+          "id": 309,
+          "titulo": "How to Train a Dog to Settle Calmly: Step-by-Step Relaxation Training",
+          "url": "https://thedogbehaviorexpert.com/how-to-train-a-dog-to-settle-calmly/"
+        },
+        {
+          "id": 243,
+          "titulo": "Dog Separation Anxiety: Signs, Causes & Fixes That Work",
+          "url": "https://thedogbehaviorexpert.com/dog-separation-anxiety-signs-and-fixes/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
+      "url": "https://thedogbehaviorexpert.com/how-long-does-dog-training-take/",
+      "tipo": "interno",
+      "texto": "how long dog training takes",
+      "status": 200,
+      "final": "https://thedogbehaviorexpert.com/how-long-does-dog-training-take/",
+      "problema": null,
+      "posts": [
+        {
+          "id": 353,
+          "titulo": "How to Read a Dog Food Label: Ingredients, Guaranteed Analysis and AAFCO Claims",
+          "url": "https://thedogbehaviorexpert.com/how-to-read-a-dog-food-label/"
+        },
+        {
+          "id": 314,
+          "titulo": "How to Train a Rescue Dog: The First Weeks Routine That Builds Trust",
+          "url": "https://thedogbehaviorexpert.com/how-to-train-a-rescue-dog/"
+        },
+        {
+          "id": 167,
+          "titulo": "Ver in Spanish: Meaning, Conjugation and Common Uses",
+          "url": "https://thedogbehaviorexpert.com/ver-in-spanish-meaning-conjugation-uses/"
+        },
+        {
+          "id": 152,
+          "titulo": "How to Stop Dog Chewing Furniture: A Step-by-Step Plan That Works",
+          "url": "https://thedogbehaviorexpert.com/how-to-stop-dog-chewing-furniture/"
+        },
+        {
+          "id": 122,
+          "titulo": "Best Calming Chews for Dogs 2026: How to Choose Ones That Actually Help",
+          "url": "https://thedogbehaviorexpert.com/best-calming-chews-for-dogs/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
+      "url": "https://thedogbehaviorexpert.com/how-to-train-a-rescue-dog/",
+      "tipo": "interno",
+      "texto": "how to train a rescue dog",
+      "status": 200,
+      "final": "https://thedogbehaviorexpert.com/how-to-train-a-rescue-dog/",
+      "problema": null,
+      "posts": [
+        {
+          "id": 353,
+          "titulo": "How to Read a Dog Food Label: Ingredients, Guaranteed Analysis and AAFCO Claims",
+          "url": "https://thedogbehaviorexpert.com/how-to-read-a-dog-food-label/"
+        },
+        {
+          "id": 319,
+          "titulo": "Dog Training Mistakes Beginners Make (and How to Fix Them)",
+          "url": "https://thedogbehaviorexpert.com/dog-training-mistakes-beginners-make/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
+      "url": "https://thedogbehaviorexpert.com/dog-diarrhea-causes-and-home-care/",
+      "tipo": "interno",
+      "texto": "dog diarrhea causes and home care",
+      "status": 200,
+      "final": "https://thedogbehaviorexpert.com/dog-diarrhea-causes-and-home-care/",
+      "problema": null,
+      "posts": [
+        {
+          "id": 348,
+          "titulo": "How to Improve Dog Digestion Naturally: Foods, Fiber, Probiotics and Gut Health Tips",
+          "url": "https://thedogbehaviorexpert.com/how-to-improve-dog-digestion-naturally/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
       "url": "https://thedogbehaviorexpert.com/how-to-stop-a-puppy-from-biting/",
       "tipo": "interno",
       "texto": "puppy",
@@ -1096,23 +1401,6 @@
       "corrigido": false
     },
     {
-      "url": "https://thedogbehaviorexpert.com/how-to-train-a-rescue-dog/",
-      "tipo": "interno",
-      "texto": "how to train a rescue dog",
-      "status": 200,
-      "final": "https://thedogbehaviorexpert.com/how-to-train-a-rescue-dog/",
-      "problema": null,
-      "posts": [
-        {
-          "id": 319,
-          "titulo": "Dog Training Mistakes Beginners Make (and How to Fix Them)",
-          "url": "https://thedogbehaviorexpert.com/dog-training-mistakes-beginners-make/"
-        }
-      ],
-      "no_catalogo": false,
-      "corrigido": false
-    },
-    {
       "url": "https://thedogbehaviorexpert.com/dog-recall-training-step-by-step/",
       "tipo": "interno",
       "texto": "dog recall training step by step",
@@ -1129,55 +1417,6 @@
           "id": 232,
           "titulo": "Dog Mental Stimulation Games Indoors: 15 Easy Brain Games for Bad Weather",
           "url": "https://thedogbehaviorexpert.com/dog-mental-stimulation-games-indoors/"
-        }
-      ],
-      "no_catalogo": false,
-      "corrigido": false
-    },
-    {
-      "url": "https://thedogbehaviorexpert.com/how-to-teach-a-dog-to-sit-and-stay/",
-      "tipo": "interno",
-      "texto": "how to teach a dog to sit and stay",
-      "status": 200,
-      "final": "https://thedogbehaviorexpert.com/how-to-teach-a-dog-to-sit-and-stay/",
-      "problema": null,
-      "posts": [
-        {
-          "id": 319,
-          "titulo": "Dog Training Mistakes Beginners Make (and How to Fix Them)",
-          "url": "https://thedogbehaviorexpert.com/dog-training-mistakes-beginners-make/"
-        }
-      ],
-      "no_catalogo": false,
-      "corrigido": false
-    },
-    {
-      "url": "https://thedogbehaviorexpert.com/how-long-does-dog-training-take/",
-      "tipo": "interno",
-      "texto": "how long dog training takes",
-      "status": 200,
-      "final": "https://thedogbehaviorexpert.com/how-long-does-dog-training-take/",
-      "problema": null,
-      "posts": [
-        {
-          "id": 314,
-          "titulo": "How to Train a Rescue Dog: The First Weeks Routine That Builds Trust",
-          "url": "https://thedogbehaviorexpert.com/how-to-train-a-rescue-dog/"
-        },
-        {
-          "id": 167,
-          "titulo": "Ver in Spanish: Meaning, Conjugation and Common Uses",
-          "url": "https://thedogbehaviorexpert.com/ver-in-spanish-meaning-conjugation-uses/"
-        },
-        {
-          "id": 152,
-          "titulo": "How to Stop Dog Chewing Furniture: A Step-by-Step Plan That Works",
-          "url": "https://thedogbehaviorexpert.com/how-to-stop-dog-chewing-furniture/"
-        },
-        {
-          "id": 122,
-          "titulo": "Best Calming Chews for Dogs 2026: How to Choose Ones That Actually Help",
-          "url": "https://thedogbehaviorexpert.com/best-calming-chews-for-dogs/"
         }
       ],
       "no_catalogo": false,
@@ -1280,28 +1519,6 @@
       "corrigido": false
     },
     {
-      "url": "https://thedogbehaviorexpert.com/dog-mental-stimulation-games-indoors/",
-      "tipo": "interno",
-      "texto": "dog mental stimulation games indoors",
-      "status": 200,
-      "final": "https://thedogbehaviorexpert.com/dog-mental-stimulation-games-indoors/",
-      "problema": null,
-      "posts": [
-        {
-          "id": 309,
-          "titulo": "How to Train a Dog to Settle Calmly: Step-by-Step Relaxation Training",
-          "url": "https://thedogbehaviorexpert.com/how-to-train-a-dog-to-settle-calmly/"
-        },
-        {
-          "id": 243,
-          "titulo": "Dog Separation Anxiety: Signs, Causes & Fixes That Work",
-          "url": "https://thedogbehaviorexpert.com/dog-separation-anxiety-signs-and-fixes/"
-        }
-      ],
-      "no_catalogo": false,
-      "corrigido": false
-    },
-    {
       "url": "https://thedogbehaviorexpert.com/best-calming-chews-for-dogs/",
       "tipo": "interno",
       "texto": "choosing calming chews that actually help",
@@ -1330,33 +1547,6 @@
           "id": 222,
           "titulo": "PawBiotix Review for Dogs: Ingredients, Benefits, Side Effects and Verdict",
           "url": "https://thedogbehaviorexpert.com/pawbiotix-review-for-dogs/"
-        }
-      ],
-      "no_catalogo": false,
-      "corrigido": false
-    },
-    {
-      "url": "https://thedogbehaviorexpert.com/senior-dog-mobility-tips/",
-      "tipo": "interno",
-      "texto": "senior dog mobility tips",
-      "status": 200,
-      "final": "https://thedogbehaviorexpert.com/senior-dog-mobility-tips/",
-      "problema": null,
-      "posts": [
-        {
-          "id": 232,
-          "titulo": "Dog Mental Stimulation Games Indoors: 15 Easy Brain Games for Bad Weather",
-          "url": "https://thedogbehaviorexpert.com/dog-mental-stimulation-games-indoors/"
-        },
-        {
-          "id": 227,
-          "titulo": "Dog Diarrhea Causes and Home Care: What to Do in the First 24 Hours",
-          "url": "https://thedogbehaviorexpert.com/dog-diarrhea-causes-and-home-care/"
-        },
-        {
-          "id": 142,
-          "titulo": "Why Is My Dog So Lazy? Causes, Signs, and When to Worry",
-          "url": "https://thedogbehaviorexpert.com/why-is-my-dog-so-lazy/"
         }
       ],
       "no_catalogo": false,
@@ -1525,11 +1715,351 @@
       "corrigido": false
     },
     {
+      "url": "https://mwzenith.com/7995/8878/3/?&subid=theddogsupplementswh",
+      "tipo": "externo",
+      "texto": "See the evidence guide &rarr;",
+      "status": 200,
+      "final": "https://theultrak9pro.com/video.php?aff_id=247&subid2=7995_sessid20261211044747209&subid=8878",
+      "problema": null,
+      "posts": [
+        {
+          "id": 363,
+          "titulo": "Dog Supplements: What Vets Say (and What the Evidence Shows)",
+          "url": "https://thedogbehaviorexpert.com/dog-supplements-what-vets-say/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
+      "url": "https://mwzenith.com/7995/8878/3/?&subid=thedhealthyweightfor",
+      "tipo": "externo",
+      "texto": "Get the checklist &rarr;",
+      "status": 200,
+      "final": "https://theultrak9pro.com/video.php?aff_id=247&subid2=7995_sessid20261211044726859&subid=8878",
+      "problema": null,
+      "posts": [
+        {
+          "id": 368,
+          "titulo": "Healthy Weight for Dogs and How to Check It at Home",
+          "url": "https://thedogbehaviorexpert.com/healthy-weight-for-dogs-how-to-check-it/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
+      "url": "https://www.petmd.com/dog/nutrition/how-find-your-dogs-body-condition-score",
+      "tipo": "externo",
+      "texto": "How to Find Your Dog&#x27;s Body Condition Score (PetMD)",
+      "status": 200,
+      "final": "https://www.petmd.com/dog/nutrition/how-find-your-dogs-body-condition-score",
+      "problema": null,
+      "posts": [
+        {
+          "id": 368,
+          "titulo": "Healthy Weight for Dogs and How to Check It at Home",
+          "url": "https://thedogbehaviorexpert.com/healthy-weight-for-dogs-how-to-check-it/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
+      "url": "https://frenchienova.com/body-condition-score-chart-for-dogs/",
+      "tipo": "externo",
+      "texto": "Body Condition Score Chart for Dogs",
+      "status": 200,
+      "final": "https://frenchienova.com/body-condition-score-chart-for-dogs/",
+      "problema": null,
+      "posts": [
+        {
+          "id": 368,
+          "titulo": "Healthy Weight for Dogs and How to Check It at Home",
+          "url": "https://thedogbehaviorexpert.com/healthy-weight-for-dogs-how-to-check-it/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
+      "url": "https://petscalculator.com/dog-body-condition-score-chart/",
+      "tipo": "externo",
+      "texto": "Dog Body Condition Score Chart",
+      "status": 200,
+      "final": "https://petscalculator.com/dog-body-condition-score-chart/",
+      "problema": null,
+      "posts": [
+        {
+          "id": 368,
+          "titulo": "Healthy Weight for Dogs and How to Check It at Home",
+          "url": "https://thedogbehaviorexpert.com/healthy-weight-for-dogs-how-to-check-it/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
+      "url": "https://pawsandpounds.com/tools/dog-body-condition-score",
+      "tipo": "externo",
+      "texto": "Dog Body Condition Score (WSAVA method reference)",
+      "status": 200,
+      "final": "https://pawsandpounds.com/tools/dog-body-condition-score",
+      "problema": null,
+      "posts": [
+        {
+          "id": 368,
+          "titulo": "Healthy Weight for Dogs and How to Check It at Home",
+          "url": "https://thedogbehaviorexpert.com/healthy-weight-for-dogs-how-to-check-it/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
+      "url": "https://satellai.com/blogs/health-happiness/dog-body-condition-score",
+      "tipo": "externo",
+      "texto": "Dog Body Condition Score Explained",
+      "status": 200,
+      "final": "https://satellai.com/de/blogs/health-happiness/dog-body-condition-score",
+      "problema": null,
+      "posts": [
+        {
+          "id": 368,
+          "titulo": "Healthy Weight for Dogs and How to Check It at Home",
+          "url": "https://thedogbehaviorexpert.com/healthy-weight-for-dogs-how-to-check-it/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
+      "url": "https://www.petuniapets.com/en/blog/dog-body-condition-score-guide",
+      "tipo": "externo",
+      "texto": "Dog Body Condition Score Guide",
+      "status": 200,
+      "final": "https://www.petuniapets.com/en/blog/dog-body-condition-score-guide",
+      "problema": null,
+      "posts": [
+        {
+          "id": 368,
+          "titulo": "Healthy Weight for Dogs and How to Check It at Home",
+          "url": "https://thedogbehaviorexpert.com/healthy-weight-for-dogs-how-to-check-it/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
+      "url": "https://mwzenith.com/7995/8878/3/?&subid=thedhowtohelpyourd",
+      "tipo": "externo",
+      "texto": "See the Plan &rarr;",
+      "status": 200,
+      "final": "https://theultrak9pro.com/video.php?aff_id=247&subid2=7995_sessid20261211044727633&subid=8878",
+      "problema": null,
+      "posts": [
+        {
+          "id": 358,
+          "titulo": "How to Help Your Dog Live Longer: Evidence-Based Habits That Add Healthy Years",
+          "url": "https://thedogbehaviorexpert.com/how-to-help-your-dog-live-longer/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
+      "url": "https://www.aaha.org/resources/2021-aaha-nutrition-and-weight-management-guidelines/home/",
+      "tipo": "externo",
+      "texto": "AAHA 2021 Nutrition and Weight Management Guidelines",
+      "status": 200,
+      "final": "https://www.aaha.org/resources/2021-aaha-nutrition-and-weight-management-guidelines/home/",
+      "problema": null,
+      "posts": [
+        {
+          "id": 358,
+          "titulo": "How to Help Your Dog Live Longer: Evidence-Based Habits That Add Healthy Years",
+          "url": "https://thedogbehaviorexpert.com/how-to-help-your-dog-live-longer/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
+      "url": "https://www.petobesityprevention.org/dogbcs",
+      "tipo": "externo",
+      "texto": "Association for Pet Obesity Prevention: Dog Body Condition Score",
+      "status": 200,
+      "final": "https://www.petobesityprevention.org/dogbcs",
+      "problema": null,
+      "posts": [
+        {
+          "id": 358,
+          "titulo": "How to Help Your Dog Live Longer: Evidence-Based Habits That Add Healthy Years",
+          "url": "https://thedogbehaviorexpert.com/how-to-help-your-dog-live-longer/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
+      "url": "https://mwzenith.com/7995/8878/3/?&subid=thedhowtoreadadog",
+      "tipo": "externo",
+      "texto": "See the Plan &rarr;",
+      "status": 200,
+      "final": "https://theultrak9pro.com/video.php?aff_id=247&subid2=7995_sessid20261211044717650&subid=8878",
+      "problema": null,
+      "posts": [
+        {
+          "id": 353,
+          "titulo": "How to Read a Dog Food Label: Ingredients, Guaranteed Analysis and AAFCO Claims",
+          "url": "https://thedogbehaviorexpert.com/how-to-read-a-dog-food-label/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
+      "url": "https://www.aafco.org/resources/startups/labeling-labeling-requirements/",
+      "tipo": "externo",
+      "texto": "AAFCO &#8211; Labeling Requirements",
+      "status": 200,
+      "final": "https://www.aafco.org/resources/startups/labeling-labeling-requirements/",
+      "problema": null,
+      "posts": [
+        {
+          "id": 353,
+          "titulo": "How to Read a Dog Food Label: Ingredients, Guaranteed Analysis and AAFCO Claims",
+          "url": "https://thedogbehaviorexpert.com/how-to-read-a-dog-food-label/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
+      "url": "https://www.aafco.org/consumers/understanding-pet-food/reading-labels/",
+      "tipo": "externo",
+      "texto": "AAFCO &#8211; Reading Pet Food Labels",
+      "status": 200,
+      "final": "https://www.aafco.org/consumers/understanding-pet-food/reading-labels/",
+      "problema": null,
+      "posts": [
+        {
+          "id": 353,
+          "titulo": "How to Read a Dog Food Label: Ingredients, Guaranteed Analysis and AAFCO Claims",
+          "url": "https://thedogbehaviorexpert.com/how-to-read-a-dog-food-label/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
+      "url": "https://talkspetfood.aafco.org/readinglabels",
+      "tipo": "externo",
+      "texto": "AAFCO &#8211; Talks Pet Food: Reading Labels",
+      "status": 200,
+      "final": "https://www.aafco.org/consumers/understanding-pet-food/",
+      "problema": null,
+      "posts": [
+        {
+          "id": 353,
+          "titulo": "How to Read a Dog Food Label: Ingredients, Guaranteed Analysis and AAFCO Claims",
+          "url": "https://thedogbehaviorexpert.com/how-to-read-a-dog-food-label/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
+      "url": "https://dogs-food.com/guides/how-to-read-dog-food-labels/",
+      "tipo": "externo",
+      "texto": "Dogs-Food.com &#8211; How to Read Dog Food Labels",
+      "status": 200,
+      "final": "https://dogs-food.com/guides/how-to-read-dog-food-labels/",
+      "problema": null,
+      "posts": [
+        {
+          "id": 353,
+          "titulo": "How to Read a Dog Food Label: Ingredients, Guaranteed Analysis and AAFCO Claims",
+          "url": "https://thedogbehaviorexpert.com/how-to-read-a-dog-food-label/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
+      "url": "https://mwzenith.com/8671/6138/2/?&subid=thedhowtoimprovedog",
+      "tipo": "externo",
+      "texto": "Read the Step-by-Step Plan &rarr;",
+      "status": 200,
+      "final": "https://thepawbiotix.com/video.php?aff_id=222&subid2=8671_sessid20261211044735050&subid=6138",
+      "problema": null,
+      "posts": [
+        {
+          "id": 348,
+          "titulo": "How to Improve Dog Digestion Naturally: Foods, Fiber, Probiotics and Gut Health Tips",
+          "url": "https://thedogbehaviorexpert.com/how-to-improve-dog-digestion-naturally/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
+      "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7158687/",
+      "tipo": "externo",
+      "texto": "Fiber responsive large bowel diarrhea in dogs (PMC)",
+      "status": 200,
+      "final": "https://pmc.ncbi.nlm.nih.gov:443/articles/PMC7158687/",
+      "problema": null,
+      "posts": [
+        {
+          "id": 348,
+          "titulo": "How to Improve Dog Digestion Naturally: Foods, Fiber, Probiotics and Gut Health Tips",
+          "url": "https://thedogbehaviorexpert.com/how-to-improve-dog-digestion-naturally/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
+      "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9367428/",
+      "tipo": "externo",
+      "texto": "Lignocellulose digestibility study in beagles (PMC)",
+      "status": 200,
+      "final": "https://pmc.ncbi.nlm.nih.gov:443/articles/PMC9367428/",
+      "problema": null,
+      "posts": [
+        {
+          "id": 348,
+          "titulo": "How to Improve Dog Digestion Naturally: Foods, Fiber, Probiotics and Gut Health Tips",
+          "url": "https://thedogbehaviorexpert.com/how-to-improve-dog-digestion-naturally/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
+      "url": "https://avmajournals.avma.org/view/journals/javma/aop/javma.25.12.0868/javma.25.12.0868.xml",
+      "tipo": "externo",
+      "texto": "JAVMA study on fiber intake in dogs with chronic enteropathy",
+      "status": 200,
+      "final": "https://avmajournals.avma.org/view/journals/javma/aop/javma.25.12.0868/javma.25.12.0868.xml",
+      "problema": null,
+      "posts": [
+        {
+          "id": 348,
+          "titulo": "How to Improve Dog Digestion Naturally: Foods, Fiber, Probiotics and Gut Health Tips",
+          "url": "https://thedogbehaviorexpert.com/how-to-improve-dog-digestion-naturally/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
       "url": "https://mwzenith.com/8671/6138/2/?&subid=thedsignsofpoorgut",
       "tipo": "externo",
       "texto": "Get the Symptom Checklist &rarr;",
       "status": 200,
-      "final": "https://thepawbiotix.com/video.php?aff_id=222&subid2=8671_sessid20261210034632057&subid=6138",
+      "final": "https://thepawbiotix.com/video.php?aff_id=222&subid2=8671_sessid20261211044726845&subid=6138",
       "problema": null,
       "posts": [
         {
@@ -1933,23 +2463,6 @@
       "corrigido": false
     },
     {
-      "url": "https://en.wikipedia.org/wiki/Dog_intelligence",
-      "tipo": "externo",
-      "texto": "Wikipedia: Dog intelligence",
-      "status": 200,
-      "final": "https://en.wikipedia.org/wiki/Dog_intelligence",
-      "problema": null,
-      "posts": [
-        {
-          "id": 299,
-          "titulo": "How Smart Is My Dog? A Simple At-Home Intelligence Test and What the Results Mean",
-          "url": "https://thedogbehaviorexpert.com/how-smart-is-my-dog-intelligence-test/"
-        }
-      ],
-      "no_catalogo": false,
-      "corrigido": false
-    },
-    {
       "url": "https://www.popsci.com/science/how-to-test-pet-intelligence/",
       "tipo": "externo",
       "texto": "Popular Science: how to test pet intelligence",
@@ -2056,7 +2569,7 @@
       "tipo": "externo",
       "texto": "See Training Options &rarr;",
       "status": 200,
-      "final": "https://thepawbiotix.com/video.php?aff_id=222&subid2=8671_sessid20261210034610326&subid=6138",
+      "final": "https://thepawbiotix.com/video.php?aff_id=222&subid2=8671_sessid20261211044731178&subid=6138",
       "problema": null,
       "posts": [
         {
@@ -2384,7 +2897,7 @@
       "tipo": "externo",
       "texto": "Check the Official Site &rarr;",
       "status": 200,
-      "final": "https://thepawbiotix.com/video.php?aff_id=222&subid2=8671_sessid20261210034638958&subid=6138",
+      "final": "https://thepawbiotix.com/video.php?aff_id=222&subid2=8671_sessid2026121104474057&subid=6138",
       "problema": null,
       "posts": [
         {
@@ -2401,7 +2914,7 @@
       "tipo": "externo",
       "texto": "Go to the official site",
       "status": 200,
-      "final": "https://thepawbiotix.com/video.php?aff_id=222&subid2=8671_sessid20261210034639599&subid=6138",
+      "final": "https://thepawbiotix.com/video.php?aff_id=222&subid2=8671_sessid20261211044773&subid=6138",
       "problema": null,
       "posts": [
         {
@@ -2593,7 +3106,7 @@
       "tipo": "externo",
       "texto": "See the guide &rarr;",
       "status": 200,
-      "final": "https://thepawbiotix.com/video.php?aff_id=222&subid2=8671_sessid20261210034617581&subid=6138",
+      "final": "https://thepawbiotix.com/video.php?aff_id=222&subid2=8671_sessid20261211044739919&subid=6138",
       "problema": null,
       "posts": [
         {
@@ -2848,7 +3361,7 @@
       "tipo": "externo",
       "texto": "See the Checklist &rarr;",
       "status": 200,
-      "final": "https://thepawbiotix.com/video.php?aff_id=222&subid2=8671_sessid2026121003467582&subid=6138",
+      "final": "https://thepawbiotix.com/video.php?aff_id=222&subid2=8671_sessid20261211044746208&subid=6138",
       "problema": null,
       "posts": [
         {
@@ -2984,7 +3497,7 @@
       "tipo": "externo",
       "texto": "See the Plan &rarr;",
       "status": 200,
-      "final": "https://theultrak9pro.com/video.php?aff_id=247&subid2=7995_sessid20261210034649695&subid=8878",
+      "final": "https://theultrak9pro.com/video.php?aff_id=247&subid2=7995_sessid2026121104477370&subid=8878",
       "problema": null,
       "posts": [
         {
@@ -3150,23 +3663,6 @@
       "corrigido": false
     },
     {
-      "url": "https://en.wiktionary.org/wiki/ver",
-      "tipo": "externo",
-      "texto": "ver &#8211; Wiktionary, the free dictionary",
-      "status": 200,
-      "final": "https://en.wiktionary.org/wiki/ver",
-      "problema": null,
-      "posts": [
-        {
-          "id": 167,
-          "titulo": "Ver in Spanish: Meaning, Conjugation and Common Uses",
-          "url": "https://thedogbehaviorexpert.com/ver-in-spanish-meaning-conjugation-uses/"
-        }
-      ],
-      "no_catalogo": false,
-      "corrigido": false
-    },
-    {
       "url": "https://www.akc.org/expert-advice/health/bordetella-vaccine-dogs/",
       "tipo": "externo",
       "texto": "American Kennel Club, Bordetella Vaccine for Dogs",
@@ -3239,7 +3735,7 @@
       "tipo": "externo",
       "texto": "Read the Signs Checklist &rarr;",
       "status": 200,
-      "final": "https://thepawbiotix.com/video.php?aff_id=222&subid2=8671_sessid20261210034614179&subid=6138",
+      "final": "https://thepawbiotix.com/video.php?aff_id=222&subid2=8671_sessid20261211044742886&subid=6138",
       "problema": null,
       "posts": [
         {
@@ -3703,7 +4199,7 @@
       "tipo": "externo",
       "texto": "See the Details &rarr;",
       "status": 200,
-      "final": "https://theultrak9pro.com/video.php?aff_id=247&subid2=7995_sessid20261210034623669&subid=8878",
+      "final": "https://theultrak9pro.com/video.php?aff_id=247&subid2=7995_sessid20261211044737811&subid=8878",
       "problema": null,
       "posts": [
         {
@@ -3720,7 +4216,7 @@
       "tipo": "externo",
       "texto": "Go to the official site",
       "status": 200,
-      "final": "https://theultrak9pro.com/video.php?aff_id=247&subid2=7995_sessid20261210034633285&subid=8878",
+      "final": "https://theultrak9pro.com/video.php?aff_id=247&subid2=7995_sessid20261211044731383&subid=8878",
       "problema": null,
       "posts": [
         {
@@ -4077,7 +4573,7 @@
       "tipo": "externo",
       "texto": "Read the Routine &rarr;",
       "status": 200,
-      "final": "https://theultrak9pro.com/video.php?aff_id=247&subid2=7995_sessid20261210034618079&subid=8878",
+      "final": "https://theultrak9pro.com/video.php?aff_id=247&subid2=7995_sessid20261211044721277&subid=8878",
       "problema": null,
       "posts": [
         {
@@ -4519,24 +5015,7 @@
       "tipo": "externo",
       "texto": "Read the prevention checklist &rarr;",
       "status": 200,
-      "final": "https://theultrak9pro.com/video.php?aff_id=247&subid2=7995_sessid20261210034646418&subid=8878",
-      "problema": null,
-      "posts": [
-        {
-          "id": 65,
-          "titulo": "Teacup Dog Health Problems: Risks and Prevention (2026)",
-          "url": "https://thedogbehaviorexpert.com/teacup-dog-health-problems/"
-        }
-      ],
-      "no_catalogo": false,
-      "corrigido": false
-    },
-    {
-      "url": "https://en.wikipedia.org/wiki/Teacup_dog",
-      "tipo": "externo",
-      "texto": "Teacup dog &#8211; Wikipedia",
-      "status": 200,
-      "final": "https://en.wikipedia.org/wiki/Teacup_dog",
+      "final": "https://theultrak9pro.com/video.php?aff_id=247&subid2=7995_sessid20261211044726704&subid=8878",
       "problema": null,
       "posts": [
         {
@@ -4689,7 +5168,7 @@
       "tipo": "externo",
       "texto": "",
       "status": 200,
-      "final": "https://theultrak9pro.com/video.php?aff_id=247&subid2=7995_sessid20261210034622442&subid=8878",
+      "final": "https://theultrak9pro.com/video.php?aff_id=247&subid2=7995_sessid2026121104476113&subid=8878",
       "problema": null,
       "posts": [],
       "no_catalogo": true,
@@ -4700,7 +5179,7 @@
       "tipo": "externo",
       "texto": "",
       "status": 200,
-      "final": "https://thepawbiotix.com/video.php?aff_id=222&subid2=8671_sessid20261210034628121&subid=6138",
+      "final": "https://thepawbiotix.com/video.php?aff_id=222&subid2=8671_sessid2026121104478105&subid=6138",
       "problema": null,
       "posts": [],
       "no_catalogo": true,
@@ -4709,335 +5188,33 @@
   ],
   "auditoria": [
     {
-      "url": "https://thedogbehaviorexpert.com/dog-itching-skin-allergies-signs/",
-      "titulo": "Dog Itching and Skin Allergies: Signs, Causes, and When to See a Vet",
-      "palavras": 2875,
-      "tempo": 0.1,
-      "kb": 2,
-      "title": "Database Error",
-      "descricao": "",
-      "links_internos": 1,
-      "imagens_sem_alt": 0,
-      "problemas": [
-        [
-          "alta",
-          "página responde 500"
-        ],
-        [
-          "media",
-          "título curto (14 caracteres): use a palavra principal + um benefício"
-        ],
-        [
-          "media",
-          "sem meta descrição: o Google inventa uma e o CTR cai"
-        ],
-        [
-          "media",
-          "só 1 link(s) interno(s): ligue a outros posts do blog"
-        ],
-        [
-          "baixa",
-          "sem dados estruturados (schema)"
-        ]
-      ],
-      "nota": 41
-    },
-    {
-      "url": "https://thedogbehaviorexpert.com/aggressive-dog-training-positive-reinforcement-guide/",
-      "titulo": "Aggressive Dog Training: A Positive Reinforcement Guide for Fear, Leash and Dominance Aggression",
-      "palavras": 4652,
-      "tempo": 0.1,
-      "kb": 2,
-      "title": "Database Error",
-      "descricao": "",
+      "url": "https://thedogbehaviorexpert.com/dog-supplements-what-vets-say/",
+      "titulo": "Dog Supplements: What Vets Say (and What the Evidence Shows)",
+      "palavras": 3426,
+      "tempo": 0.4,
+      "kb": 99,
+      "title": "Dog Supplements: What Vets Say (and What the Evidence Shows) – thedogbehaviorexpert.com",
+      "descricao": "Find out which dog supplements vets recommend, what the FDA does and does not approve, and which to skip. Learn how to check quality, testing, and drug intera",
       "links_internos": 0,
       "imagens_sem_alt": 0,
       "problemas": [
         [
-          "alta",
-          "página responde 500"
-        ],
-        [
-          "media",
-          "título curto (14 caracteres): use a palavra principal + um benefício"
-        ],
-        [
-          "media",
-          "sem meta descrição: o Google inventa uma e o CTR cai"
+          "baixa",
+          "título com 87 caracteres (o Google corta depois de ~60)"
         ],
         [
           "media",
           "só 0 link(s) interno(s): ligue a outros posts do blog"
-        ],
-        [
-          "baixa",
-          "sem dados estruturados (schema)"
         ]
       ],
-      "nota": 41
-    },
-    {
-      "url": "https://thedogbehaviorexpert.com/ver-in-spanish-meaning-conjugation-uses/",
-      "titulo": "Ver in Spanish: Meaning, Conjugation and Common Uses",
-      "palavras": 3006,
-      "tempo": 0.1,
-      "kb": 2,
-      "title": "Database Error",
-      "descricao": "",
-      "links_internos": 1,
-      "imagens_sem_alt": 0,
-      "problemas": [
-        [
-          "alta",
-          "página responde 500"
-        ],
-        [
-          "media",
-          "título curto (14 caracteres): use a palavra principal + um benefício"
-        ],
-        [
-          "media",
-          "sem meta descrição: o Google inventa uma e o CTR cai"
-        ],
-        [
-          "media",
-          "só 1 link(s) interno(s): ligue a outros posts do blog"
-        ],
-        [
-          "baixa",
-          "sem dados estruturados (schema)"
-        ]
-      ],
-      "nota": 41
-    },
-    {
-      "url": "https://thedogbehaviorexpert.com/dog-anal-gland-expression/",
-      "titulo": "Dog Anal Gland Expression at Home: Signs, Steps, and When to Call the Vet",
-      "palavras": 3209,
-      "tempo": 0.1,
-      "kb": 2,
-      "title": "Database Error",
-      "descricao": "",
-      "links_internos": 0,
-      "imagens_sem_alt": 0,
-      "problemas": [
-        [
-          "alta",
-          "página responde 500"
-        ],
-        [
-          "media",
-          "título curto (14 caracteres): use a palavra principal + um benefício"
-        ],
-        [
-          "media",
-          "sem meta descrição: o Google inventa uma e o CTR cai"
-        ],
-        [
-          "media",
-          "só 0 link(s) interno(s): ligue a outros posts do blog"
-        ],
-        [
-          "baixa",
-          "sem dados estruturados (schema)"
-        ]
-      ],
-      "nota": 41
-    },
-    {
-      "url": "https://thedogbehaviorexpert.com/how-to-introduce-a-new-dog-to-a-cat/",
-      "titulo": "How to Introduce a New Dog to a Cat: A Step-by-Step Guide",
-      "palavras": 3736,
-      "tempo": 0.1,
-      "kb": 2,
-      "title": "Database Error",
-      "descricao": "",
-      "links_internos": 0,
-      "imagens_sem_alt": 0,
-      "problemas": [
-        [
-          "alta",
-          "página responde 500"
-        ],
-        [
-          "media",
-          "título curto (14 caracteres): use a palavra principal + um benefício"
-        ],
-        [
-          "media",
-          "sem meta descrição: o Google inventa uma e o CTR cai"
-        ],
-        [
-          "media",
-          "só 0 link(s) interno(s): ligue a outros posts do blog"
-        ],
-        [
-          "baixa",
-          "sem dados estruturados (schema)"
-        ]
-      ],
-      "nota": 41
-    },
-    {
-      "url": "https://thedogbehaviorexpert.com/dog-jumping-on-guests-calm-greeting-training/",
-      "titulo": "How to Stop Your Dog from Jumping on Guests: Training Tips That Work",
-      "palavras": 3428,
-      "tempo": 0.1,
-      "kb": 2,
-      "title": "Database Error",
-      "descricao": "",
-      "links_internos": 0,
-      "imagens_sem_alt": 0,
-      "problemas": [
-        [
-          "alta",
-          "página responde 500"
-        ],
-        [
-          "media",
-          "título curto (14 caracteres): use a palavra principal + um benefício"
-        ],
-        [
-          "media",
-          "sem meta descrição: o Google inventa uma e o CTR cai"
-        ],
-        [
-          "media",
-          "só 0 link(s) interno(s): ligue a outros posts do blog"
-        ],
-        [
-          "baixa",
-          "sem dados estruturados (schema)"
-        ]
-      ],
-      "nota": 41
-    },
-    {
-      "url": "https://thedogbehaviorexpert.com/bordetella-vaccine-for-dogs/",
-      "titulo": "Bordetella Vaccine for Dogs: What It Is, When It’s Required and What to Ask Your Vet",
-      "palavras": 3583,
-      "tempo": 0.1,
-      "kb": 2,
-      "title": "Database Error",
-      "descricao": "",
-      "links_internos": 2,
-      "imagens_sem_alt": 0,
-      "problemas": [
-        [
-          "alta",
-          "página responde 500"
-        ],
-        [
-          "media",
-          "título curto (14 caracteres): use a palavra principal + um benefício"
-        ],
-        [
-          "media",
-          "sem meta descrição: o Google inventa uma e o CTR cai"
-        ],
-        [
-          "baixa",
-          "sem dados estruturados (schema)"
-        ]
-      ],
-      "nota": 51
-    },
-    {
-      "url": "https://thedogbehaviorexpert.com/how-to-stop-dog-chewing-furniture/",
-      "titulo": "How to Stop Dog Chewing Furniture: A Step-by-Step Plan That Works",
-      "palavras": 3259,
-      "tempo": 0.2,
-      "kb": 2,
-      "title": "Database Error",
-      "descricao": "",
-      "links_internos": 3,
-      "imagens_sem_alt": 0,
-      "problemas": [
-        [
-          "alta",
-          "página responde 500"
-        ],
-        [
-          "media",
-          "título curto (14 caracteres): use a palavra principal + um benefício"
-        ],
-        [
-          "media",
-          "sem meta descrição: o Google inventa uma e o CTR cai"
-        ],
-        [
-          "baixa",
-          "sem dados estruturados (schema)"
-        ]
-      ],
-      "nota": 51
-    },
-    {
-      "url": "https://thedogbehaviorexpert.com/why-is-my-dog-so-lazy/",
-      "titulo": "Why Is My Dog So Lazy? Causes, Signs, and When to Worry",
-      "palavras": 2709,
-      "tempo": 0.1,
-      "kb": 2,
-      "title": "Database Error",
-      "descricao": "",
-      "links_internos": 2,
-      "imagens_sem_alt": 0,
-      "problemas": [
-        [
-          "alta",
-          "página responde 500"
-        ],
-        [
-          "media",
-          "título curto (14 caracteres): use a palavra principal + um benefício"
-        ],
-        [
-          "media",
-          "sem meta descrição: o Google inventa uma e o CTR cai"
-        ],
-        [
-          "baixa",
-          "sem dados estruturados (schema)"
-        ]
-      ],
-      "nota": 51
-    },
-    {
-      "url": "https://thedogbehaviorexpert.com/best-dog-crate-for-puppies/",
-      "titulo": "Best Dog Crate for Puppies (2026): Top Picks, Sizes & Buyer’s Guide",
-      "palavras": 3970,
-      "tempo": 0.1,
-      "kb": 2,
-      "title": "Database Error",
-      "descricao": "",
-      "links_internos": 2,
-      "imagens_sem_alt": 0,
-      "problemas": [
-        [
-          "alta",
-          "página responde 500"
-        ],
-        [
-          "media",
-          "título curto (14 caracteres): use a palavra principal + um benefício"
-        ],
-        [
-          "media",
-          "sem meta descrição: o Google inventa uma e o CTR cai"
-        ],
-        [
-          "baixa",
-          "sem dados estruturados (schema)"
-        ]
-      ],
-      "nota": 51
+      "nota": 86
     },
     {
       "url": "https://thedogbehaviorexpert.com/signs-of-poor-gut-health-in-dogs/",
       "titulo": "Signs of Poor Gut Health in Dogs: Symptoms, Causes, and When to See a Vet",
       "palavras": 3375,
       "tempo": 0.3,
-      "kb": 100,
+      "kb": 101,
       "title": "Signs of Poor Gut Health in Dogs: Symptoms, Causes, and When to See a Vet – thedogbehaviorexpert.com",
       "descricao": "Learn the signs of poor gut health in dogs, from loose stools to itchy skin, plus when to see a vet and simple steps you can take at home today.",
       "links_internos": 0,
@@ -5058,7 +5235,7 @@
       "url": "https://thedogbehaviorexpert.com/puzzle-toys-for-dogs-that-really-work/",
       "titulo": "Best Puzzle Toys for Dogs That Really Work (Tested, 2026)",
       "palavras": 4178,
-      "tempo": 0.3,
+      "tempo": 0.4,
       "kb": 106,
       "title": "Best Puzzle Toys for Dogs That Really Work (Tested, 2026) – thedogbehaviorexpert.com",
       "descricao": "Compare puzzle toys for dogs by difficulty, breed and size. Get safety tips, cleanup advice, a treat dispensing toy guide and where to buy.",
@@ -5080,7 +5257,7 @@
       "url": "https://thedogbehaviorexpert.com/how-smart-is-my-dog-intelligence-test/",
       "titulo": "How Smart Is My Dog? A Simple At-Home Intelligence Test and What the Results Mean",
       "palavras": 3468,
-      "tempo": 0.3,
+      "tempo": 0.4,
       "kb": 100,
       "title": "How Smart Is My Dog? A Simple At-Home Intelligence Test and What the Results Mean – thedogbehaviorexpert.com",
       "descricao": "Test how smart your dog is with simple at-home brain games, from a memory test to puzzle toys. Learn how to score the results and what they really mean.",
@@ -5102,7 +5279,7 @@
       "url": "https://thedogbehaviorexpert.com/dog-boredom-signs-and-what-to-do/",
       "titulo": "Dog Boredom Signs and What to Do: How to Tell if Your Dog Is Bored and Fix It",
       "palavras": 3688,
-      "tempo": 0.2,
+      "tempo": 0.3,
       "kb": 102,
       "title": "Dog Boredom Signs and What to Do: How to Tell if Your Dog Is Bored and Fix It – thedogbehaviorexpert.com",
       "descricao": "Recognize the signs of a bored dog, tell boredom from anxiety, and use simple enrichment, toy rotation and a weekly plan. Know when to see the vet.",
@@ -5124,7 +5301,7 @@
       "url": "https://thedogbehaviorexpert.com/how-many-treats-to-give-a-dog-during-training/",
       "titulo": "How Many Treats to Give a Dog During Training (Simple Calorie Math)",
       "palavras": 3134,
-      "tempo": 0.2,
+      "tempo": 0.3,
       "kb": 100,
       "title": "How Many Treats to Give a Dog During Training (Simple Calorie Math) – thedogbehaviorexpert.com",
       "descricao": "Find out how many treats per day your dog needs using the 10% rule, daily calorie needs, and breed size. Calorie math, portion control, and healthy weight tip",
@@ -5146,7 +5323,7 @@
       "url": "https://thedogbehaviorexpert.com/dog-resource-guarding-how-to-stop-it/",
       "titulo": "Dog Resource Guarding: Causes, Signs, and How to Stop It",
       "palavras": 3541,
-      "tempo": 0.3,
+      "tempo": 0.4,
       "kb": 102,
       "title": "Dog Resource Guarding: Causes, Signs, and How to Stop It – thedogbehaviorexpert.com",
       "descricao": "Learn why dogs guard food and toys, spot early signs, and follow a safe plan using a safe space, desensitization and trade-up training with expert guidance.",
@@ -5168,7 +5345,7 @@
       "url": "https://thedogbehaviorexpert.com/best-dog-training-treats/",
       "titulo": "Best Dog Training Treats in 2026: Soft, Low-Calorie and High-Value Picks That Work",
       "palavras": 4303,
-      "tempo": 0.2,
+      "tempo": 0.4,
       "kb": 126,
       "title": "Best Dog Training Treats in 2026: Soft, Low-Calorie and High-Value Picks That Work – thedogbehaviorexpert.com",
       "descricao": "Find the best dog training treats for soft, low-calorie and high-value rewards. Compare sizes, calories, textures and brands like Zuke's and Wellness, then tr",
@@ -5190,7 +5367,7 @@
       "url": "https://thedogbehaviorexpert.com/how-to-teach-a-dog-to-sit-and-stay/",
       "titulo": "How to Teach a Dog to Sit and Stay: Step-by-Step Guide",
       "palavras": 4311,
-      "tempo": 0.2,
+      "tempo": 0.3,
       "kb": 104,
       "title": "How to Teach a Dog to Sit and Stay: Step-by-Step Guide – thedogbehaviorexpert.com",
       "descricao": "Learn how to teach a dog to sit and stay with positive reinforcement, short training sessions, a consistent cue, gradual distance and duration, and fixes for ",
@@ -5234,7 +5411,7 @@
       "url": "https://thedogbehaviorexpert.com/teacup-dog-temperament-and-training/",
       "titulo": "Teacup Dog Temperament and Training: Breed Traits, Behavior, and Training Tips",
       "palavras": 4440,
-      "tempo": 0.2,
+      "tempo": 0.3,
       "kb": 108,
       "title": "Teacup Dog Temperament and Training: Breed Traits, Behavior, and Training Tips – thedogbehaviorexpert.com",
       "descricao": "Learn teacup dog temperament, basic obedience, reward-based training, crate training, socialization, and health issues that affect training, plus breed traits",
@@ -5256,7 +5433,7 @@
       "url": "https://thedogbehaviorexpert.com/do-dogs-think-like-humans/",
       "titulo": "Do Dogs Think Like Humans? What Science Says About Canine Cognition",
       "palavras": 3729,
-      "tempo": 0.2,
+      "tempo": 0.3,
       "kb": 100,
       "title": "Do Dogs Think Like Humans? What Science Says About Canine Cognition – thedogbehaviorexpert.com",
       "descricao": "Do dogs think like humans? Explore canine cognition research on social cognition, comprehension, self-awareness and problem solving, plus practical training s",
@@ -5278,7 +5455,7 @@
       "url": "https://thedogbehaviorexpert.com/brain-training-for-dogs-review/",
       "titulo": "Brain Training for Dogs Review 2026: Is It Legit, Worth It, and Does It Really Work?",
       "palavras": 3631,
-      "tempo": 0.2,
+      "tempo": 0.4,
       "kb": 101,
       "title": "Brain Training for Dogs Review 2026: Is It Legit, Worth It, and Does It Really Work? – thedogbehaviorexpert.com",
       "descricao": "Brain training for dogs review: what the program covers, who it suits, who should skip it, puzzle toys, nose work and sniffing games, and a safe way to test i",
@@ -5297,10 +5474,142 @@
       "nota": 86
     },
     {
+      "url": "https://thedogbehaviorexpert.com/dog-itching-skin-allergies-signs/",
+      "titulo": "Dog Itching and Skin Allergies: Signs, Causes, and When to See a Vet",
+      "palavras": 2875,
+      "tempo": 0.3,
+      "kb": 99,
+      "title": "Dog Itching and Skin Allergies: Signs, Causes, and When to See a Vet – thedogbehaviorexpert.com",
+      "descricao": "Learn the signs of dog itching and skin allergies, common triggers, safe home care steps, and when your dog needs a vet visit.",
+      "links_internos": 1,
+      "imagens_sem_alt": 0,
+      "problemas": [
+        [
+          "baixa",
+          "título com 95 caracteres (o Google corta depois de ~60)"
+        ],
+        [
+          "media",
+          "só 1 link(s) interno(s): ligue a outros posts do blog"
+        ]
+      ],
+      "nota": 86
+    },
+    {
+      "url": "https://thedogbehaviorexpert.com/aggressive-dog-training-positive-reinforcement-guide/",
+      "titulo": "Aggressive Dog Training: A Positive Reinforcement Guide for Fear, Leash and Dominance Aggression",
+      "palavras": 4652,
+      "tempo": 0.3,
+      "kb": 109,
+      "title": "Aggressive Dog Training: A Positive Reinforcement Guide for Fear, Leash and Dominance Aggression – thedogbehaviorexpert.com",
+      "descricao": "Learn to spot warning signs, tell fear from dominant aggression, use positive reinforcement and bite inhibition, and know when to call a certified dog trainer",
+      "links_internos": 0,
+      "imagens_sem_alt": 0,
+      "problemas": [
+        [
+          "baixa",
+          "título com 123 caracteres (o Google corta depois de ~60)"
+        ],
+        [
+          "media",
+          "só 0 link(s) interno(s): ligue a outros posts do blog"
+        ]
+      ],
+      "nota": 86
+    },
+    {
+      "url": "https://thedogbehaviorexpert.com/ver-in-spanish-meaning-conjugation-uses/",
+      "titulo": "Ver in Spanish: Meaning, Conjugation and Common Uses",
+      "palavras": 3006,
+      "tempo": 0.3,
+      "kb": 96,
+      "title": "Ver in Spanish: Meaning, Conjugation and Common Uses – thedogbehaviorexpert.com",
+      "descricao": "Learn ver in Spanish: meaning, verb forms, conjugation table for present, preterite and imperfect, example sentences, common phrases and mistakes to avoid for",
+      "links_internos": 1,
+      "imagens_sem_alt": 0,
+      "problemas": [
+        [
+          "baixa",
+          "título com 79 caracteres (o Google corta depois de ~60)"
+        ],
+        [
+          "media",
+          "só 1 link(s) interno(s): ligue a outros posts do blog"
+        ]
+      ],
+      "nota": 86
+    },
+    {
+      "url": "https://thedogbehaviorexpert.com/dog-anal-gland-expression/",
+      "titulo": "Dog Anal Gland Expression at Home: Signs, Steps, and When to Call the Vet",
+      "palavras": 3209,
+      "tempo": 0.4,
+      "kb": 98,
+      "title": "Dog Anal Gland Expression at Home: Signs, Steps, and When to Call the Vet – thedogbehaviorexpert.com",
+      "descricao": "Learn the signs of full anal glands in dogs, how to safely express them at home, common mistakes to avoid, and when to see a vet. Practical steps, fiber tips,",
+      "links_internos": 0,
+      "imagens_sem_alt": 0,
+      "problemas": [
+        [
+          "baixa",
+          "título com 100 caracteres (o Google corta depois de ~60)"
+        ],
+        [
+          "media",
+          "só 0 link(s) interno(s): ligue a outros posts do blog"
+        ]
+      ],
+      "nota": 86
+    },
+    {
+      "url": "https://thedogbehaviorexpert.com/how-to-introduce-a-new-dog-to-a-cat/",
+      "titulo": "How to Introduce a New Dog to a Cat: A Step-by-Step Guide",
+      "palavras": 3736,
+      "tempo": 0.4,
+      "kb": 96,
+      "title": "How to Introduce a New Dog to a Cat: A Step-by-Step Guide – thedogbehaviorexpert.com",
+      "descricao": "Learn how to introduce a dog to a cat gradually: safe room setup, scent exchange, leashed meetings, feeding bowls, clicker training and signs of progress.",
+      "links_internos": 0,
+      "imagens_sem_alt": 0,
+      "problemas": [
+        [
+          "baixa",
+          "título com 84 caracteres (o Google corta depois de ~60)"
+        ],
+        [
+          "media",
+          "só 0 link(s) interno(s): ligue a outros posts do blog"
+        ]
+      ],
+      "nota": 86
+    },
+    {
+      "url": "https://thedogbehaviorexpert.com/dog-jumping-on-guests-calm-greeting-training/",
+      "titulo": "How to Stop Your Dog from Jumping on Guests: Training Tips That Work",
+      "palavras": 3428,
+      "tempo": 0.8,
+      "kb": 95,
+      "title": "How to Stop Your Dog from Jumping on Guests: Training Tips That Work – thedogbehaviorexpert.com",
+      "descricao": "Stop dog jumping on guests with a practical plan: teach a sit or mat greeting, coach house guests to turn away, and manage the doorbell moment step by step.",
+      "links_internos": 0,
+      "imagens_sem_alt": 0,
+      "problemas": [
+        [
+          "baixa",
+          "título com 95 caracteres (o Google corta depois de ~60)"
+        ],
+        [
+          "media",
+          "só 0 link(s) interno(s): ligue a outros posts do blog"
+        ]
+      ],
+      "nota": 86
+    },
+    {
       "url": "https://thedogbehaviorexpert.com/clicker-training-for-dogs-beginners/",
       "titulo": "Clicker Training for Dogs: A Complete Beginner’s Guide (Positive Reinforcement, Step by Step)",
       "palavras": 4212,
-      "tempo": 0.2,
+      "tempo": 1.0,
       "kb": 108,
       "title": "Clicker Training for Dogs: A Complete Beginner’s Guide (Positive Reinforcement, Step by Step) – thedogbehaviorexpert.com",
       "descricao": "Learn clicker training for dogs: charge the clicker, time your click, teach sit and stay, and build reliable habits with short, practical sessions.",
@@ -5322,7 +5631,7 @@
       "url": "https://thedogbehaviorexpert.com/senior-dog-mobility-tips/",
       "titulo": "Senior Dog Mobility Tips: Exercise, Floors and Daily Routines That Help Aging Joints",
       "palavras": 3577,
-      "tempo": 0.2,
+      "tempo": 0.3,
       "kb": 109,
       "title": "Senior Dog Mobility Tips: Exercise, Floors and Daily Routines That Help Aging Joints – thedogbehaviorexpert.com",
       "descricao": "Senior dog mobility tips: gentle exercise, safer home setup, healthy weight, joint-friendly routines and when to call the vet for limping or stiffness.",
@@ -5344,7 +5653,7 @@
       "url": "https://thedogbehaviorexpert.com/how-to-stop-a-puppy-from-biting/",
       "titulo": "How to Stop a Puppy from Biting: Proven Training Steps That Work",
       "palavras": 4739,
-      "tempo": 0.2,
+      "tempo": 0.4,
       "kb": 105,
       "title": "How to Stop a Puppy from Biting: Proven Training Steps That Work – thedogbehaviorexpert.com",
       "descricao": "Learn how to stop a puppy from biting with 7 practical steps: redirect to chew toys, reward calm, use timeouts, and know when to call a vet or certified train",
@@ -5363,10 +5672,82 @@
       "nota": 86
     },
     {
+      "url": "https://thedogbehaviorexpert.com/healthy-weight-for-dogs-how-to-check-it/",
+      "titulo": "Healthy Weight for Dogs and How to Check It at Home",
+      "palavras": 3612,
+      "tempo": 0.5,
+      "kb": 102,
+      "title": "Healthy Weight for Dogs and How to Check It at Home – thedogbehaviorexpert.com",
+      "descricao": "Learn how to check your dog's healthy weight at home with rib palpation, a weigh-in method, the 9-point BCS chart and breed size guidance.",
+      "links_internos": 2,
+      "imagens_sem_alt": 0,
+      "problemas": [
+        [
+          "baixa",
+          "título com 78 caracteres (o Google corta depois de ~60)"
+        ]
+      ],
+      "nota": 96
+    },
+    {
+      "url": "https://thedogbehaviorexpert.com/how-to-help-your-dog-live-longer/",
+      "titulo": "How to Help Your Dog Live Longer: Evidence-Based Habits That Add Healthy Years",
+      "palavras": 4223,
+      "tempo": 0.5,
+      "kb": 111,
+      "title": "How to Help Your Dog Live Longer: Evidence-Based Habits That Add Healthy Years – thedogbehaviorexpert.com",
+      "descricao": "Learn how to help your dog live longer with healthy weight, portion control, daily exercise, dental care, preventive checkups and early warning signs. Start t",
+      "links_internos": 3,
+      "imagens_sem_alt": 0,
+      "problemas": [
+        [
+          "baixa",
+          "título com 105 caracteres (o Google corta depois de ~60)"
+        ]
+      ],
+      "nota": 96
+    },
+    {
+      "url": "https://thedogbehaviorexpert.com/how-to-read-a-dog-food-label/",
+      "titulo": "How to Read a Dog Food Label: Ingredients, Guaranteed Analysis and AAFCO Claims",
+      "palavras": 4049,
+      "tempo": 0.4,
+      "kb": 109,
+      "title": "How to Read a Dog Food Label: Ingredients, Guaranteed Analysis and AAFCO Claims – thedogbehaviorexpert.com",
+      "descricao": "Learn how to read a dog food label: ingredient order, guaranteed analysis, dry matter basis, AAFCO statements, preservatives, sodium and marketing claims.",
+      "links_internos": 2,
+      "imagens_sem_alt": 0,
+      "problemas": [
+        [
+          "baixa",
+          "título com 106 caracteres (o Google corta depois de ~60)"
+        ]
+      ],
+      "nota": 96
+    },
+    {
+      "url": "https://thedogbehaviorexpert.com/how-to-improve-dog-digestion-naturally/",
+      "titulo": "How to Improve Dog Digestion Naturally: Foods, Fiber, Probiotics and Gut Health Tips",
+      "palavras": 3016,
+      "tempo": 0.6,
+      "kb": 100,
+      "title": "How to Improve Dog Digestion Naturally: Foods, Fiber, Probiotics and Gut Health Tips – thedogbehaviorexpert.com",
+      "descricao": "Improve dog digestion naturally with fiber, whole foods, gradual food changes and smart feeding habits. Learn when to call a vet and which signs matter.",
+      "links_internos": 2,
+      "imagens_sem_alt": 0,
+      "problemas": [
+        [
+          "baixa",
+          "título com 111 caracteres (o Google corta depois de ~60)"
+        ]
+      ],
+      "nota": 96
+    },
+    {
       "url": "https://thedogbehaviorexpert.com/dog-training-mistakes-beginners-make/",
       "titulo": "Dog Training Mistakes Beginners Make (and How to Fix Them)",
       "palavras": 3339,
-      "tempo": 0.2,
+      "tempo": 0.4,
       "kb": 101,
       "title": "Dog Training Mistakes Beginners Make (and How to Fix Them) – thedogbehaviorexpert.com",
       "descricao": "Learn the most common dog training mistakes first-time trainers make, from inconsistent commands and cue nagging to harsh corrections, plus simple, patient fi",
@@ -5384,7 +5765,7 @@
       "url": "https://thedogbehaviorexpert.com/how-to-train-a-rescue-dog/",
       "titulo": "How to Train a Rescue Dog: The First Weeks Routine That Builds Trust",
       "palavras": 3263,
-      "tempo": 0.3,
+      "tempo": 0.4,
       "kb": 104,
       "title": "How to Train a Rescue Dog: The First Weeks Routine That Builds Trust – thedogbehaviorexpert.com",
       "descricao": "Learn how to train a rescue dog in the first weeks: decompression, a daily routine, house training, basic commands, and calm, trust-building steps for new ado",
@@ -5438,7 +5819,7 @@
       "url": "https://thedogbehaviorexpert.com/pawbiotix-review-for-dogs/",
       "titulo": "PawBiotix Review for Dogs: Ingredients, Benefits, Side Effects and Verdict",
       "palavras": 3911,
-      "tempo": 0.2,
+      "tempo": 0.4,
       "kb": 122,
       "title": "PawBiotix Review for Dogs: Ingredients, Benefits, Side Effects and Verdict – thedogbehaviorexpert.com",
       "descricao": "Honest PawBiotix review for dogs: gut health claims, strains, FDA and AAFCO context, side effects, dosing and when to see a vet before buying.",
@@ -5456,7 +5837,7 @@
       "url": "https://thedogbehaviorexpert.com/dog-mental-stimulation-games-indoors/",
       "titulo": "Dog Mental Stimulation Games Indoors: 15 Easy Brain Games for Bad Weather",
       "palavras": 4137,
-      "tempo": 0.2,
+      "tempo": 0.3,
       "kb": 107,
       "title": "Dog Mental Stimulation Games Indoors: 15 Easy Brain Games for Bad Weather – thedogbehaviorexpert.com",
       "descricao": "Keep your dog busy on rainy and cold days with 15 easy indoor brain games. Step-by-step setups, safety tips, and a weekly plan to tire your dog out.",
@@ -5474,7 +5855,7 @@
       "url": "https://thedogbehaviorexpert.com/dog-diarrhea-causes-and-home-care/",
       "titulo": "Dog Diarrhea Causes and Home Care: What to Do in the First 24 Hours",
       "palavras": 3269,
-      "tempo": 0.2,
+      "tempo": 0.3,
       "kb": 99,
       "title": "Dog Diarrhea Causes and Home Care: What to Do in the First 24 Hours – thedogbehaviorexpert.com",
       "descricao": "Learn the common causes of dog diarrhea, warning signs like blood in stool that need a vet, and safe home care steps including hydration and a bland diet.",
@@ -5492,7 +5873,7 @@
       "url": "https://thedogbehaviorexpert.com/best-probiotics-for-dogs-upset-stomach/",
       "titulo": "Best Probiotics for Dogs with Upset Stomach: Vet-Backed Picks and How to Use Them",
       "palavras": 3357,
-      "tempo": 0.2,
+      "tempo": 0.3,
       "kb": 123,
       "title": "Best Probiotics for Dogs with Upset Stomach: Vet-Backed Picks and How to Use Them – thedogbehaviorexpert.com",
       "descricao": "Compare the best probiotics for dogs with upset stomach. Learn strains, CFU counts, dosage by weight, and when diarrhea or vomiting needs a vet visit.",
@@ -5507,10 +5888,82 @@
       "nota": 96
     },
     {
+      "url": "https://thedogbehaviorexpert.com/bordetella-vaccine-for-dogs/",
+      "titulo": "Bordetella Vaccine for Dogs: What It Is, When It’s Required and What to Ask Your Vet",
+      "palavras": 3583,
+      "tempo": 0.3,
+      "kb": 100,
+      "title": "Bordetella Vaccine for Dogs: What It Is, When It’s Required and What to Ask Your Vet – thedogbehaviorexpert.com",
+      "descricao": "Learn how the bordetella vaccine for dogs helps lower kennel cough risk, its intranasal, injectable and oral types, puppy and adult schedules, side effects, c",
+      "links_internos": 2,
+      "imagens_sem_alt": 0,
+      "problemas": [
+        [
+          "baixa",
+          "título com 111 caracteres (o Google corta depois de ~60)"
+        ]
+      ],
+      "nota": 96
+    },
+    {
+      "url": "https://thedogbehaviorexpert.com/how-to-stop-dog-chewing-furniture/",
+      "titulo": "How to Stop Dog Chewing Furniture: A Step-by-Step Plan That Works",
+      "palavras": 3259,
+      "tempo": 0.4,
+      "kb": 98,
+      "title": "How to Stop Dog Chewing Furniture: A Step-by-Step Plan That Works – thedogbehaviorexpert.com",
+      "descricao": "Learn how to stop dog chewing furniture with positive reinforcement, chew-safe enrichment toys, daily walks, and consistent management. A clear step-by-step p",
+      "links_internos": 3,
+      "imagens_sem_alt": 0,
+      "problemas": [
+        [
+          "baixa",
+          "título com 92 caracteres (o Google corta depois de ~60)"
+        ]
+      ],
+      "nota": 96
+    },
+    {
+      "url": "https://thedogbehaviorexpert.com/why-is-my-dog-so-lazy/",
+      "titulo": "Why Is My Dog So Lazy? Causes, Signs, and When to Worry",
+      "palavras": 2709,
+      "tempo": 0.4,
+      "kb": 94,
+      "title": "Why Is My Dog So Lazy? Causes, Signs, and When to Worry – thedogbehaviorexpert.com",
+      "descricao": "Your dog is suddenly lazy? Learn the common causes, how to tell normal rest from a health problem, and when to call the vet. Practical steps inside.",
+      "links_internos": 2,
+      "imagens_sem_alt": 0,
+      "problemas": [
+        [
+          "baixa",
+          "título com 82 caracteres (o Google corta depois de ~60)"
+        ]
+      ],
+      "nota": 96
+    },
+    {
+      "url": "https://thedogbehaviorexpert.com/best-dog-crate-for-puppies/",
+      "titulo": "Best Dog Crate for Puppies (2026): Top Picks, Sizes & Buyer’s Guide",
+      "palavras": 3970,
+      "tempo": 0.4,
+      "kb": 129,
+      "title": "Best Dog Crate for Puppies (2026): Top Picks, Sizes & Buyer’s Guide – thedogbehaviorexpert.com",
+      "descricao": "Find the best dog crate for puppies. Compare sizes, wire vs. plastic vs. soft-sided crates, a breed size chart, foldable and metal options, and crate training",
+      "links_internos": 2,
+      "imagens_sem_alt": 0,
+      "problemas": [
+        [
+          "baixa",
+          "título com 94 caracteres (o Google corta depois de ~60)"
+        ]
+      ],
+      "nota": 96
+    },
+    {
       "url": "https://thedogbehaviorexpert.com/best-calming-chews-for-dogs/",
       "titulo": "Best Calming Chews for Dogs 2026: How to Choose Ones That Actually Help",
       "palavras": 4256,
-      "tempo": 0.2,
+      "tempo": 0.4,
       "kb": 124,
       "title": "Best Calming Chews for Dogs 2026: How to Choose Ones That Actually Help – thedogbehaviorexpert.com",
       "descricao": "Compare calming chews for dogs by ingredients like L-theanine and alpha-casozepine, dosing by weight, third-party testing, and when to consult your vet.",
@@ -5528,7 +5981,7 @@
       "url": "https://thedogbehaviorexpert.com/dog-reactivity-on-walks/",
       "titulo": "Dog Reactivity on Walks: Causes, Calming Techniques & What Actually Helps",
       "palavras": 3831,
-      "tempo": 0.2,
+      "tempo": 0.6,
       "kb": 101,
       "title": "Dog Reactivity on Walks: Causes, Calming Techniques & What Actually Helps – thedogbehaviorexpert.com",
       "descricao": "Learn why your dog lunges and barks on walks, from fear and frustration to hidden pain, and follow a step-by-step plan with distance, rewards and calming sign",
@@ -5546,7 +5999,7 @@
       "url": "https://thedogbehaviorexpert.com/how-long-does-dog-training-take/",
       "titulo": "How Long Does Dog Training Take? A Realistic Timeline for Success",
       "palavras": 3095,
-      "tempo": 0.2,
+      "tempo": 0.6,
       "kb": 95,
       "title": "How Long Does Dog Training Take? A Realistic Timeline for Success – thedogbehaviorexpert.com",
       "descricao": "Find out how long dog training takes for basic manners, recall, puppies, senior dogs, and behavior problems, with realistic timelines and practical expectatio",
@@ -5564,7 +6017,7 @@
       "url": "https://thedogbehaviorexpert.com/dog-recall-training-step-by-step/",
       "titulo": "Dog Recall Training Step by Step: Teach Your Dog to Come When Called",
       "palavras": 5123,
-      "tempo": 0.2,
+      "tempo": 0.5,
       "kb": 114,
       "title": "Dog Recall Training Step by Step: Teach Your Dog to Come When Called – thedogbehaviorexpert.com",
       "descricao": "Dog recall training step by step: use positive reinforcement, a training leash, and clear criteria to move from indoor practice to real-world parks.",
@@ -5582,7 +6035,7 @@
       "url": "https://thedogbehaviorexpert.com/puppy-socialization-schedule/",
       "titulo": "Puppy Socialization Schedule: A Week-by-Week Checklist for 3 to 16 Weeks",
       "palavras": 3216,
-      "tempo": 0.2,
+      "tempo": 0.3,
       "kb": 97,
       "title": "Puppy Socialization Schedule: A Week-by-Week Checklist for 3 to 16 Weeks – thedogbehaviorexpert.com",
       "descricao": "A week-by-week puppy socialization schedule with a printable checklist, positive experiences, vaccine-safety tips, and FAQs for weeks 3 to 16.",
@@ -5600,7 +6053,7 @@
       "url": "https://thedogbehaviorexpert.com/how-to-stop-dog-barking-at-night/",
       "titulo": "How to Stop Dog Barking at Night: A Step-by-Step Plan",
       "palavras": 4677,
-      "tempo": 0.2,
+      "tempo": 0.5,
       "kb": 110,
       "title": "How to Stop Dog Barking at Night: A Step-by-Step Plan – thedogbehaviorexpert.com",
       "descricao": "Learn how to stop dog barking at night with a sleep schedule, daily routine, trigger control, and a quiet command. Follow this step-by-step plan for quieter n",
@@ -5618,7 +6071,7 @@
       "url": "https://thedogbehaviorexpert.com/best-dog-training-course-2026-reviews/",
       "titulo": "Best Online Dog Training Courses 2026: Reviews & Top Picks (That Actually Work)",
       "palavras": 5247,
-      "tempo": 0.2,
+      "tempo": 0.5,
       "kb": 125,
       "title": "Best Online Dog Training Courses 2026: Reviews & Top Picks (That Actually Work) – thedogbehaviorexpert.com",
       "descricao": "Compare the best online dog training course options by level, format and price. Find step-by-step, reward-based lessons for puppy training, obedience and beha",
@@ -5636,7 +6089,7 @@
       "url": "https://thedogbehaviorexpert.com/teacup-dog-health-problems/",
       "titulo": "Teacup Dog Health Problems: Risks and Prevention (2026)",
       "palavras": 3278,
-      "tempo": 0.2,
+      "tempo": 0.6,
       "kb": 94,
       "title": "Teacup Dog Health Problems: Risks and Prevention (2026) – thedogbehaviorexpert.com",
       "descricao": "Explore teacup dog health problems, from breathing problems and kneecap dislocation to genetic testing, warmth and pet insurance, plus practical prevention ti",
@@ -5654,7 +6107,7 @@
       "url": "https://thedogbehaviorexpert.com/dog-nail-clippers-trim-dog-nails-without-bleeding/",
       "titulo": "Dog Nail Clippers: How to Trim Dog Nails at Home Without Bleeding",
       "palavras": 4527,
-      "tempo": 0.2,
+      "tempo": 0.4,
       "kb": 101,
       "title": "Dog Nail Clippers: How to Trim Dog Nails at Home Without Bleeding – thedogbehaviorexpert.com",
       "descricao": "Find the best dog nail clippers for small, large, and dark nails, plus how to trim safely, how often to do it, and first aid if a nail bleeds.",
@@ -5672,7 +6125,7 @@
       "url": "https://thedogbehaviorexpert.com/crate-training-a-puppy-in-7-days/",
       "titulo": "Crate Training a Puppy in 7 Days: Step-by-Step Plan for Nights and Naps",
       "palavras": 4991,
-      "tempo": 0.2,
+      "tempo": 0.5,
       "kb": 119,
       "title": "Crate Training a Puppy in 7 Days: Step-by-Step Plan for Nights and Naps – thedogbehaviorexpert.com",
       "descricao": "Crate train a puppy in 7 days with this step by step plan: crate size, naps, nights, crying fixes, common mistakes and FAQs. Start today.",
@@ -5691,12 +6144,22 @@
     {
       "url": "https://thedogbehaviorexpert.com/",
       "nota": 100,
-      "lcp": "1.7 s",
-      "cls": "0",
+      "lcp": "1.3 s",
+      "cls": "0.03",
       "tbt": "0 ms",
-      "fcp": "1.0 s",
-      "dicas": [],
+      "fcp": "1.1 s",
+      "dicas": [
+        "Reduce unused JavaScript"
+      ],
       "auditorias": {
+        "font-display-insight": {
+          "titulo": "Font display",
+          "valor": "Est savings of 100 ms",
+          "nota": 0,
+          "itens": [
+            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/fonts/generatepress.woff2"
+          ]
+        },
         "network-dependency-tree-insight": {
           "titulo": "Network dependency tree",
           "valor": null,
@@ -5707,36 +6170,31 @@
             ""
           ]
         },
-        "cache-insight": {
-          "titulo": "Use efficient cache lifetimes",
-          "valor": "Est savings of 9 KiB",
-          "nota": 0,
+        "image-delivery-insight": {
+          "titulo": "Improve image delivery",
+          "valor": "Est savings of 6 KiB",
+          "nota": 0.5,
           "itens": [
-            "https://thedogbehaviorexpert.com/wp-content/themes/twentytwentyfive/assets/fonts/manrope/Manrope-VariableFont_wght.woff2",
-            "https://cdn-reach.hostinger.com/js/embed.js",
-            "https://thedogbehaviorexpert.com/wp-includes/js/dist/script-modules/interactivity/index.min.js?ver=6a43cba92ed701f32cd9",
-            "https://thedogbehaviorexpert.com/wp-includes/js/dist/script-modules/block-library/navigation/view.min.js?ver=1bf28ded04f9f188bdcb"
+            "https://thedogbehaviorexpert.com/wp-content/uploads/2026/12/thedogbehaviorexpert-logo_marca-3.png"
           ]
         },
-        "font-display-insight": {
-          "titulo": "Font display",
-          "valor": "Est savings of 260 ms",
-          "nota": 0,
+        "unused-javascript": {
+          "titulo": "Reduce unused JavaScript",
+          "valor": "Est savings of 75 KiB",
+          "nota": 0.5,
           "itens": [
-            "https://thedogbehaviorexpert.com/wp-content/themes/twentytwentyfive/assets/fonts/manrope/Manrope-VariableFont_wght.woff2"
+            "https://www.googletagmanager.com/gtag/js?id=G-D3FWYNVVWM"
           ]
-        }
-      }
-    },
-    {
-      "url": "https://thedogbehaviorexpert.com/signs-of-poor-gut-health-in-dogs/",
-      "nota": 100,
-      "lcp": "1.4 s",
-      "cls": "0.03",
-      "tbt": "0 ms",
-      "fcp": "1.1 s",
-      "dicas": [],
-      "auditorias": {
+        },
+        "cache-insight": {
+          "titulo": "Use efficient cache lifetimes",
+          "valor": "Est savings of 0 KiB",
+          "nota": 0.5,
+          "itens": [
+            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/fonts/generatepress.woff2",
+            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/css/mobile.min.css?ver=3.6.1"
+          ]
+        },
         "unsized-images": {
           "titulo": "Image elements do not have explicit `width` and `height`",
           "valor": null,
@@ -5745,58 +6203,23 @@
             "https://thedogbehaviorexpert.com/wp-content/uploads/2026/12/thedogbehaviorexpert-logo_marca-3.png"
           ]
         },
-        "cache-insight": {
-          "titulo": "Use efficient cache lifetimes",
-          "valor": "Est savings of 0 KiB",
-          "nota": 0.5,
-          "itens": [
-            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/css/unsemantic-grid.min.css?ver=3.6.1"
-          ]
-        },
-        "network-dependency-tree-insight": {
-          "titulo": "Network dependency tree",
-          "valor": null,
-          "nota": 0,
-          "itens": [
-            "",
-            "",
-            ""
-          ]
-        },
-        "font-display-insight": {
-          "titulo": "Font display",
-          "valor": "Est savings of 90 ms",
-          "nota": 0,
-          "itens": [
-            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/fonts/generatepress.woff2"
-          ]
-        },
-        "image-delivery-insight": {
-          "titulo": "Improve image delivery",
-          "valor": "Est savings of 13 KiB",
-          "nota": 0.5,
-          "itens": [
-            "https://thedogbehaviorexpert.com/wp-content/uploads/2026/12/signs-of-poor-gut-health-in-dogs-1.jpg",
-            "https://thedogbehaviorexpert.com/wp-content/uploads/2026/12/thedogbehaviorexpert-logo_marca-3.png"
-          ]
-        },
         "render-blocking-insight": {
           "titulo": "Render-blocking requests",
-          "valor": "Est savings of 110 ms",
+          "valor": "Est savings of 100 ms",
           "nota": 0,
           "itens": [
-            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/css/style.min.css?ver=3.6.1",
-            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/css/mobile.min.css?ver=3.6.1",
             "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/css/unsemantic-grid.min.css?ver=3.6.1",
-            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/css/components/font-icons.min.css?ver=3.6.1"
+            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/css/components/font-icons.min.css?ver=3.6.1",
+            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/css/mobile.min.css?ver=3.6.1",
+            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/css/style.min.css?ver=3.6.1"
           ]
         }
       }
     },
     {
-      "url": "https://thedogbehaviorexpert.com/dog-training-mistakes-beginners-make/",
+      "url": "https://thedogbehaviorexpert.com/dog-supplements-what-vets-say/",
       "nota": 100,
-      "lcp": "1.2 s",
+      "lcp": "1.1 s",
       "cls": "0.03",
       "tbt": "0 ms",
       "fcp": "1.1 s",
@@ -5804,14 +6227,32 @@
         "Reduce unused JavaScript"
       ],
       "auditorias": {
-        "network-dependency-tree-insight": {
-          "titulo": "Network dependency tree",
-          "valor": null,
+        "render-blocking-insight": {
+          "titulo": "Render-blocking requests",
+          "valor": "Est savings of 110 ms",
           "nota": 0,
           "itens": [
-            "",
-            "",
-            ""
+            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/css/unsemantic-grid.min.css?ver=3.6.1",
+            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/css/components/font-icons.min.css?ver=3.6.1",
+            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/css/mobile.min.css?ver=3.6.1",
+            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/css/style.min.css?ver=3.6.1"
+          ]
+        },
+        "image-delivery-insight": {
+          "titulo": "Improve image delivery",
+          "valor": "Est savings of 11 KiB",
+          "nota": 0.5,
+          "itens": [
+            "https://thedogbehaviorexpert.com/wp-content/uploads/2026/12/thedogbehaviorexpert-logo_marca-3.png",
+            "https://thedogbehaviorexpert.com/wp-content/uploads/2026/12/dog-supplements-what-vets-say-1.jpg"
+          ]
+        },
+        "font-display-insight": {
+          "titulo": "Font display",
+          "valor": "Est savings of 100 ms",
+          "nota": 0,
+          "itens": [
+            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/fonts/generatepress.woff2"
           ]
         },
         "unused-javascript": {
@@ -5830,31 +6271,100 @@
             "https://thedogbehaviorexpert.com/wp-content/uploads/2026/12/thedogbehaviorexpert-logo_marca-3.png"
           ]
         },
+        "cache-insight": {
+          "titulo": "Use efficient cache lifetimes",
+          "valor": "Est savings of 0 KiB",
+          "nota": 0.5,
+          "itens": [
+            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/css/mobile.min.css?ver=3.6.1"
+          ]
+        },
+        "network-dependency-tree-insight": {
+          "titulo": "Network dependency tree",
+          "valor": null,
+          "nota": 0,
+          "itens": [
+            "",
+            "",
+            ""
+          ]
+        }
+      }
+    },
+    {
+      "url": "https://thedogbehaviorexpert.com/healthy-weight-for-dogs-how-to-check-it/",
+      "nota": 100,
+      "lcp": "1.5 s",
+      "cls": "0.03",
+      "tbt": "0 ms",
+      "fcp": "1.1 s",
+      "dicas": [
+        "Reduce unused JavaScript"
+      ],
+      "auditorias": {
+        "image-delivery-insight": {
+          "titulo": "Improve image delivery",
+          "valor": "Est savings of 15 KiB",
+          "nota": 0.5,
+          "itens": [
+            "https://thedogbehaviorexpert.com/wp-content/uploads/2026/12/healthy-weight-for-dogs-how-to-check-it-1.jpg",
+            "https://thedogbehaviorexpert.com/wp-content/uploads/2026/12/thedogbehaviorexpert-logo_marca-3.png"
+          ]
+        },
+        "render-blocking-insight": {
+          "titulo": "Render-blocking requests",
+          "valor": "Est savings of 110 ms",
+          "nota": 0,
+          "itens": [
+            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/css/style.min.css?ver=3.6.1",
+            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/css/unsemantic-grid.min.css?ver=3.6.1",
+            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/css/components/font-icons.min.css?ver=3.6.1",
+            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/css/mobile.min.css?ver=3.6.1"
+          ]
+        },
         "font-display-insight": {
           "titulo": "Font display",
-          "valor": "Est savings of 70 ms",
+          "valor": "Est savings of 40 ms",
           "nota": 0,
           "itens": [
             "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/fonts/generatepress.woff2"
           ]
         },
-        "render-blocking-insight": {
-          "titulo": "Render-blocking requests",
-          "valor": "Est savings of 90 ms",
+        "network-dependency-tree-insight": {
+          "titulo": "Network dependency tree",
+          "valor": null,
           "nota": 0,
           "itens": [
-            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/css/style.min.css?ver=3.6.1",
-            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/css/unsemantic-grid.min.css?ver=3.6.1",
-            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/css/mobile.min.css?ver=3.6.1",
-            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/css/components/font-icons.min.css?ver=3.6.1"
+            "",
+            "",
+            ""
           ]
         },
-        "image-delivery-insight": {
-          "titulo": "Improve image delivery",
-          "valor": "Est savings of 6 KiB",
+        "unused-javascript": {
+          "titulo": "Reduce unused JavaScript",
+          "valor": "Est savings of 76 KiB",
+          "nota": 0.5,
+          "itens": [
+            "https://www.googletagmanager.com/gtag/js?id=G-D3FWYNVVWM"
+          ]
+        },
+        "unsized-images": {
+          "titulo": "Image elements do not have explicit `width` and `height`",
+          "valor": null,
           "nota": 0.5,
           "itens": [
             "https://thedogbehaviorexpert.com/wp-content/uploads/2026/12/thedogbehaviorexpert-logo_marca-3.png"
+          ]
+        },
+        "cache-insight": {
+          "titulo": "Use efficient cache lifetimes",
+          "valor": "Est savings of 1 KiB",
+          "nota": 0.5,
+          "itens": [
+            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/css/style.min.css?ver=3.6.1",
+            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/js/menu.min.js?ver=3.6.1",
+            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/css/unsemantic-grid.min.css?ver=3.6.1",
+            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/fonts/generatepress.woff2"
           ]
         }
       }
