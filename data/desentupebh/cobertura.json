@@ -1,21 +1,21 @@
 {
-  "atualizado": "2026-12-10T03:46:05",
+  "atualizado": "2026-12-11T00:37:47",
   "cidade": "Belo Horizonte",
   "servico": "desentupidora",
   "resumo": {
-    "buscas": 150,
-    "volume_total": 12060,
-    "coberta": 8640,
-    "fila": 1910,
-    "lacuna": 1510,
-    "n_lacuna": 55,
-    "pct_coberta": 72
+    "buscas": 300,
+    "volume_total": 18900,
+    "coberta": 13720,
+    "fila": 3150,
+    "lacuna": 2030,
+    "n_lacuna": 127,
+    "pct_coberta": 73
   },
   "buscas": [
     {
       "keyword": "desentupidora",
       "volume": 2400,
-      "cpc": 15.79,
+      "cpc": 57.32,
       "situacao": "coberta",
       "pagina": {
         "titulo": "Desentupidora em Belo Horizonte: guia de preços, bairros e plantão",
@@ -28,7 +28,20 @@
     {
       "keyword": "desentupidora de vaso",
       "volume": 1000,
-      "cpc": 5.02,
+      "cpc": 46.63,
+      "situacao": "coberta",
+      "pagina": {
+        "titulo": "Desentupidora de vaso: como desentupir e quando chamar um profissional",
+        "url": "https://desentupebh.com.br/desentupidora-de-vaso/",
+        "tipo": "artigo",
+        "keyword": "desentupidora de vaso"
+      },
+      "sugestao": null
+    },
+    {
+      "keyword": "desentupidor de vaso",
+      "volume": 1000,
+      "cpc": 46.63,
       "situacao": "coberta",
       "pagina": {
         "titulo": "Desentupidora de vaso: como desentupir e quando chamar um profissional",
@@ -41,15 +54,20 @@
     {
       "keyword": "fossa septica",
       "volume": 720,
-      "cpc": 0.65,
-      "situacao": "lacuna",
-      "pagina": null,
-      "sugestao": "serviço"
+      "cpc": 3.14,
+      "situacao": "fila",
+      "pagina": {
+        "titulo": "Fossa septica em Belo Horizonte: responder as buscas reais da cidade (1540 buscas/mes somando as variacoes)",
+        "url": null,
+        "tipo": "serviço",
+        "keyword": "fossa septica"
+      },
+      "sugestao": null
     },
     {
       "keyword": "desentupidora em bh",
       "volume": 720,
-      "cpc": 18.18,
+      "cpc": 56.48,
       "situacao": "coberta",
       "pagina": {
         "titulo": "Desentupidora em Belo Horizonte: guia de preços, bairros e plantão",
@@ -60,22 +78,61 @@
       "sugestao": null
     },
     {
-      "keyword": "desentupidora bh",
-      "volume": 590,
-      "cpc": 22.07,
+      "keyword": "fossa séptica",
+      "volume": 720,
+      "cpc": 3.14,
       "situacao": "fila",
       "pagina": {
-        "titulo": "Desentupidora no Centro de BH",
+        "titulo": "Fossa septica em Belo Horizonte: responder as buscas reais da cidade (1540 buscas/mes somando as variacoes)",
         "url": null,
-        "tipo": "região",
-        "keyword": "desentupidora bh"
+        "tipo": "serviço",
+        "keyword": "fossa septica"
+      },
+      "sugestao": null
+    },
+    {
+      "keyword": "fossa residencial",
+      "volume": 720,
+      "cpc": 3.14,
+      "situacao": "fila",
+      "pagina": {
+        "titulo": "Fossa residencial em Belo Horizonte: responder as buscas reais da cidade (720 buscas/mes somando as variacoes)",
+        "url": null,
+        "tipo": "serviço",
+        "keyword": "fossa residencial"
+      },
+      "sugestao": null
+    },
+    {
+      "keyword": "desentupidora bh",
+      "volume": 590,
+      "cpc": 52.8,
+      "situacao": "coberta",
+      "pagina": {
+        "titulo": "Desentupidora em Belo Horizonte: guia de preços, bairros e plantão",
+        "url": "https://desentupebh.com.br/desentupidora-em-belo-horizonte/",
+        "tipo": "artigo",
+        "keyword": "desentupidora em belo horizonte"
       },
       "sugestao": null
     },
     {
       "keyword": "desentupidora de pia",
       "volume": 480,
-      "cpc": 6.33,
+      "cpc": 50.94,
+      "situacao": "coberta",
+      "pagina": {
+        "titulo": "Desentupidora de pia: quanto custa e quando chamar",
+        "url": "https://desentupebh.com.br/desentupidora-de-pia/",
+        "tipo": "artigo",
+        "keyword": "desentupidora de pia"
+      },
+      "sugestao": null
+    },
+    {
+      "keyword": "desentupidor de pia",
+      "volume": 480,
+      "cpc": 50.94,
       "situacao": "coberta",
       "pagina": {
         "titulo": "Desentupidora de pia: quanto custa e quando chamar",
@@ -88,7 +145,7 @@
     {
       "keyword": "desentupidora belo horizonte",
       "volume": 320,
-      "cpc": 26.77,
+      "cpc": 91.7,
       "situacao": "coberta",
       "pagina": {
         "titulo": "Desentupidora em Belo Horizonte: guia de preços, bairros e plantão",
@@ -101,7 +158,7 @@
     {
       "keyword": "desentupidora de esgoto",
       "volume": 260,
-      "cpc": 16.59,
+      "cpc": 56.54,
       "situacao": "coberta",
       "pagina": {
         "titulo": "Desentupidora de esgoto: quanto custa, como funciona e quando chamar",
@@ -114,7 +171,7 @@
     {
       "keyword": "desentupir vaso",
       "volume": 260,
-      "cpc": 8.55,
+      "cpc": 39.81,
       "situacao": "coberta",
       "pagina": {
         "titulo": "Desentupidora de vaso: como desentupir e quando chamar um profissional",
@@ -127,7 +184,7 @@
     {
       "keyword": "desentupidora vaso",
       "volume": 260,
-      "cpc": 8.55,
+      "cpc": 39.81,
       "situacao": "coberta",
       "pagina": {
         "titulo": "Desentupidora de vaso: como desentupir e quando chamar um profissional",
@@ -140,7 +197,7 @@
     {
       "keyword": "desentupir o vaso",
       "volume": 260,
-      "cpc": 8.55,
+      "cpc": 39.81,
       "situacao": "coberta",
       "pagina": {
         "titulo": "Desentupidora de vaso: como desentupir e quando chamar um profissional",
@@ -153,7 +210,33 @@
     {
       "keyword": "desentupir um vaso",
       "volume": 260,
-      "cpc": 8.55,
+      "cpc": 39.81,
+      "situacao": "coberta",
+      "pagina": {
+        "titulo": "Desentupidora de vaso: como desentupir e quando chamar um profissional",
+        "url": "https://desentupebh.com.br/desentupidora-de-vaso/",
+        "tipo": "artigo",
+        "keyword": "desentupidora de vaso"
+      },
+      "sugestao": null
+    },
+    {
+      "keyword": "desentupimento vaso",
+      "volume": 260,
+      "cpc": 39.81,
+      "situacao": "coberta",
+      "pagina": {
+        "titulo": "Desentupidora de vaso: como desentupir e quando chamar um profissional",
+        "url": "https://desentupebh.com.br/desentupidora-de-vaso/",
+        "tipo": "artigo",
+        "keyword": "desentupidora de vaso"
+      },
+      "sugestao": null
+    },
+    {
+      "keyword": "vaso desentupidor",
+      "volume": 260,
+      "cpc": 39.81,
       "situacao": "coberta",
       "pagina": {
         "titulo": "Desentupidora de vaso: como desentupir e quando chamar um profissional",
@@ -166,7 +249,7 @@
     {
       "keyword": "desentupidora de vaso sanitário",
       "volume": 170,
-      "cpc": 6.49,
+      "cpc": 43.02,
       "situacao": "coberta",
       "pagina": {
         "titulo": "Desentupidora de vaso: como desentupir e quando chamar um profissional",
@@ -179,7 +262,7 @@
     {
       "keyword": "desentupidora esgoto",
       "volume": 140,
-      "cpc": 11.46,
+      "cpc": 40.44,
       "situacao": "coberta",
       "pagina": {
         "titulo": "Desentupidora de esgoto: quanto custa, como funciona e quando chamar",
@@ -192,7 +275,7 @@
     {
       "keyword": "desentupidora pampulha",
       "volume": 140,
-      "cpc": 19.63,
+      "cpc": 50.12,
       "situacao": "coberta",
       "pagina": {
         "titulo": "Desentupidora Pampulha BH: atendimento 24h, preços e como agir",
@@ -203,9 +286,22 @@
       "sugestao": null
     },
     {
+      "keyword": "limpeza caixa de gordura",
+      "volume": 140,
+      "cpc": 49.77,
+      "situacao": "fila",
+      "pagina": {
+        "titulo": "Limpeza caixa de gordura em Belo Horizonte: responder as buscas reais da cidade (280 buscas/mes somando as variacoes)",
+        "url": null,
+        "tipo": "serviço",
+        "keyword": "limpeza caixa de gordura"
+      },
+      "sugestao": null
+    },
+    {
       "keyword": "desentupidora de ralo",
       "volume": 110,
-      "cpc": 11.88,
+      "cpc": 57.16,
       "situacao": "coberta",
       "pagina": {
         "titulo": "Desentupidora de Ralo: Guia Completo para Desentupir em Casa ou Chamar um Profissional",
@@ -218,11 +314,11 @@
     {
       "keyword": "desentupimento de canos",
       "volume": 110,
-      "cpc": 7.22,
-      "situacao": "fila",
+      "cpc": 45.92,
+      "situacao": "coberta",
       "pagina": {
-        "titulo": "Desentupidora ou encanador: quem chamar para cada problema?",
-        "url": null,
+        "titulo": "Desentupimento de Canos em BH: Desentupidora ou Encanador? Quem Chamar para Cada Problema",
+        "url": "https://desentupebh.com.br/desentupimento-de-canos-bh-desentupidora-ou-encanador/",
         "tipo": "artigo",
         "keyword": "desentupimento de canos"
       },
@@ -231,7 +327,7 @@
     {
       "keyword": "desentupir vaso sanitário",
       "volume": 110,
-      "cpc": 9.54,
+      "cpc": 30.42,
       "situacao": "coberta",
       "pagina": {
         "titulo": "Desentupidora de vaso: como desentupir e quando chamar um profissional",
@@ -244,7 +340,7 @@
     {
       "keyword": "desentupidora venda nova",
       "volume": 110,
-      "cpc": 17.71,
+      "cpc": 69.27,
       "situacao": "coberta",
       "pagina": {
         "titulo": "Desentupidora em Venda Nova: preço, 24 horas e como agir",
@@ -257,7 +353,7 @@
     {
       "keyword": "desentupidora em venda nova",
       "volume": 110,
-      "cpc": 17.71,
+      "cpc": 69.27,
       "situacao": "coberta",
       "pagina": {
         "titulo": "Desentupidora em Venda Nova: preço, 24 horas e como agir",
@@ -270,7 +366,7 @@
     {
       "keyword": "desentupir o vaso sanitário",
       "volume": 110,
-      "cpc": 9.54,
+      "cpc": 30.42,
       "situacao": "coberta",
       "pagina": {
         "titulo": "Desentupidora de vaso: como desentupir e quando chamar um profissional",
@@ -294,9 +390,100 @@
       "sugestao": null
     },
     {
+      "keyword": "desentupidor de canos",
+      "volume": 110,
+      "cpc": 45.92,
+      "situacao": "coberta",
+      "pagina": {
+        "titulo": "Desentupimento de Canos em BH: Desentupidora ou Encanador? Quem Chamar para Cada Problema",
+        "url": "https://desentupebh.com.br/desentupimento-de-canos-bh-desentupidora-ou-encanador/",
+        "tipo": "artigo",
+        "keyword": "desentupimento de canos"
+      },
+      "sugestao": null
+    },
+    {
+      "keyword": "limpeza de caixa de gordura",
+      "volume": 110,
+      "cpc": 48.93,
+      "situacao": "fila",
+      "pagina": {
+        "titulo": "Limpeza caixa de gordura em Belo Horizonte: responder as buscas reais da cidade (280 buscas/mes somando as variacoes)",
+        "url": null,
+        "tipo": "serviço",
+        "keyword": "limpeza caixa de gordura"
+      },
+      "sugestao": null
+    },
+    {
+      "keyword": "produto para desentupir vaso",
+      "volume": 110,
+      "cpc": 7.57,
+      "situacao": "coberta",
+      "pagina": {
+        "titulo": "Desentupidora de vaso: como desentupir e quando chamar um profissional",
+        "url": "https://desentupebh.com.br/desentupidora-de-vaso/",
+        "tipo": "artigo",
+        "keyword": "desentupidora de vaso"
+      },
+      "sugestao": null
+    },
+    {
+      "keyword": "desentupidor para vaso sanitário",
+      "volume": 110,
+      "cpc": 30.42,
+      "situacao": "coberta",
+      "pagina": {
+        "titulo": "Desentupidora de vaso: como desentupir e quando chamar um profissional",
+        "url": "https://desentupebh.com.br/desentupidora-de-vaso/",
+        "tipo": "artigo",
+        "keyword": "desentupidora de vaso"
+      },
+      "sugestao": null
+    },
+    {
+      "keyword": "produto desentupir vaso",
+      "volume": 110,
+      "cpc": 7.57,
+      "situacao": "coberta",
+      "pagina": {
+        "titulo": "Desentupidora de vaso: como desentupir e quando chamar um profissional",
+        "url": "https://desentupebh.com.br/desentupidora-de-vaso/",
+        "tipo": "artigo",
+        "keyword": "desentupidora de vaso"
+      },
+      "sugestao": null
+    },
+    {
+      "keyword": "desentupir vasos sanitários",
+      "volume": 110,
+      "cpc": 30.42,
+      "situacao": "coberta",
+      "pagina": {
+        "titulo": "Desentupidora de vaso: como desentupir e quando chamar um profissional",
+        "url": "https://desentupebh.com.br/desentupidora-de-vaso/",
+        "tipo": "artigo",
+        "keyword": "desentupidora de vaso"
+      },
+      "sugestao": null
+    },
+    {
+      "keyword": "vaso sanitário desentupir",
+      "volume": 110,
+      "cpc": 30.42,
+      "situacao": "coberta",
+      "pagina": {
+        "titulo": "Desentupidora de vaso: como desentupir e quando chamar um profissional",
+        "url": "https://desentupebh.com.br/desentupidora-de-vaso/",
+        "tipo": "artigo",
+        "keyword": "desentupidora de vaso"
+      },
+      "sugestao": null
+    },
+    {
       "keyword": "limpa fossa",
       "volume": 90,
-      "cpc": 2.29,
+      "cpc": 24.69,
       "situacao": "coberta",
       "pagina": {
         "titulo": "Limpa fossa: quanto custa, como é feito e quando limpar",
@@ -309,20 +496,20 @@
     {
       "keyword": "desentupir pia de cozinha",
       "volume": 90,
-      "cpc": 7.19,
-      "situacao": "fila",
+      "cpc": 31.63,
+      "situacao": "coberta",
       "pagina": {
-        "titulo": "Desentupir pia de cozinha: causas e soluções",
-        "url": null,
+        "titulo": "Desentupidora de pia: quanto custa e quando chamar",
+        "url": "https://desentupebh.com.br/desentupidora-de-pia/",
         "tipo": "artigo",
-        "keyword": "desentupir pia de cozinha"
+        "keyword": "desentupidora de pia"
       },
       "sugestao": null
     },
     {
       "keyword": "limpa fossas",
       "volume": 90,
-      "cpc": 2.29,
+      "cpc": 24.69,
       "situacao": "coberta",
       "pagina": {
         "titulo": "Limpa fossa: quanto custa, como é feito e quando limpar",
@@ -346,17 +533,56 @@
       "cpc": 1.15,
       "situacao": "fila",
       "pagina": {
-        "titulo": "Biodigestor ou fossa séptica: qual escolher?",
+        "titulo": "Fossa septica em Belo Horizonte: responder as buscas reais da cidade (1540 buscas/mes somando as variacoes)",
         "url": null,
+        "tipo": "serviço",
+        "keyword": "fossa septica"
+      },
+      "sugestao": null
+    },
+    {
+      "keyword": "fossa séptica biodigestora",
+      "volume": 90,
+      "cpc": 2.17,
+      "situacao": "fila",
+      "pagina": {
+        "titulo": "Fossa septica em Belo Horizonte: responder as buscas reais da cidade (1540 buscas/mes somando as variacoes)",
+        "url": null,
+        "tipo": "serviço",
+        "keyword": "fossa septica"
+      },
+      "sugestao": null
+    },
+    {
+      "keyword": "fossa séptica biodigestor",
+      "volume": 90,
+      "cpc": 2.17,
+      "situacao": "fila",
+      "pagina": {
+        "titulo": "Fossa septica em Belo Horizonte: responder as buscas reais da cidade (1540 buscas/mes somando as variacoes)",
+        "url": null,
+        "tipo": "serviço",
+        "keyword": "fossa septica"
+      },
+      "sugestao": null
+    },
+    {
+      "keyword": "desentupir pias de cozinha",
+      "volume": 90,
+      "cpc": 31.63,
+      "situacao": "coberta",
+      "pagina": {
+        "titulo": "Desentupidora de pia: quanto custa e quando chamar",
+        "url": "https://desentupebh.com.br/desentupidora-de-pia/",
         "tipo": "artigo",
-        "keyword": "biodigestor fossa séptica"
+        "keyword": "desentupidora de pia"
       },
       "sugestao": null
     },
     {
       "keyword": "desentupidora 24 horas",
       "volume": 70,
-      "cpc": 11.17,
+      "cpc": 51.56,
       "situacao": "coberta",
       "pagina": {
         "titulo": "Desentupidora 24 horas: plantão, preço e tempo de chegada em BH",
@@ -369,7 +595,7 @@
     {
       "keyword": "desentupidora perto de mim",
       "volume": 70,
-      "cpc": 24.64,
+      "cpc": 71.58,
       "situacao": "coberta",
       "pagina": {
         "titulo": "Desentupidora em Belo Horizonte: guia de preços, bairros e plantão",
@@ -382,7 +608,7 @@
     {
       "keyword": "desentupimentos",
       "volume": 70,
-      "cpc": 18.55,
+      "cpc": 42.04,
       "situacao": "coberta",
       "pagina": {
         "titulo": "Desentupidora em Belo Horizonte: guia de preços, bairros e plantão",
@@ -395,7 +621,7 @@
     {
       "keyword": "desentupimento",
       "volume": 70,
-      "cpc": 6.93,
+      "cpc": 47.89,
       "situacao": "coberta",
       "pagina": {
         "titulo": "Desentupidora em Belo Horizonte: guia de preços, bairros e plantão",
@@ -408,111 +634,156 @@
     {
       "keyword": "desentupir ralo banheiro",
       "volume": 70,
-      "cpc": 12.77,
-      "situacao": "fila",
+      "cpc": 42.11,
+      "situacao": "coberta",
       "pagina": {
-        "titulo": "Quando chamar desentupidora para ralo do banheiro",
-        "url": null,
+        "titulo": "Desentupidora de Ralo: Guia Completo para Desentupir em Casa ou Chamar um Profissional",
+        "url": "https://desentupebh.com.br/desentupidora-de-ralo/",
         "tipo": "artigo",
-        "keyword": "desentupir ralo do banheiro"
+        "keyword": "desentupidora de ralo"
       },
       "sugestao": null
     },
     {
       "keyword": "desentupir ralo do banheiro",
       "volume": 70,
-      "cpc": 12.77,
-      "situacao": "fila",
+      "cpc": 42.11,
+      "situacao": "coberta",
       "pagina": {
-        "titulo": "Quando chamar desentupidora para ralo do banheiro",
-        "url": null,
+        "titulo": "Desentupidora de Ralo: Guia Completo para Desentupir em Casa ou Chamar um Profissional",
+        "url": "https://desentupebh.com.br/desentupidora-de-ralo/",
         "tipo": "artigo",
-        "keyword": "desentupir ralo do banheiro"
+        "keyword": "desentupidora de ralo"
       },
       "sugestao": null
     },
     {
       "keyword": "desentupidora nova lima",
       "volume": 70,
-      "cpc": 15.09,
-      "situacao": "fila",
-      "pagina": {
-        "titulo": "Desentupidora em Nova Lima",
-        "url": null,
-        "tipo": "região",
-        "keyword": "desentupidora nova lima"
-      },
-      "sugestao": null
+      "cpc": 34.26,
+      "situacao": "lacuna",
+      "pagina": null,
+      "sugestao": "serviço"
     },
     {
       "keyword": "desentupidora em lagoa santa",
       "volume": 70,
-      "cpc": 15.13,
-      "situacao": "fila",
-      "pagina": {
-        "titulo": "Desentupidora em Lagoa Santa",
-        "url": null,
-        "tipo": "região",
-        "keyword": "desentupidora em lagoa santa"
-      },
-      "sugestao": null
+      "cpc": 47.7,
+      "situacao": "lacuna",
+      "pagina": null,
+      "sugestao": "região"
     },
     {
       "keyword": "desentupidora em nova lima",
       "volume": 70,
-      "cpc": 15.09,
-      "situacao": "fila",
-      "pagina": {
-        "titulo": "Desentupidora em Nova Lima",
-        "url": null,
-        "tipo": "região",
-        "keyword": "desentupidora nova lima"
-      },
-      "sugestao": null
+      "cpc": 34.26,
+      "situacao": "lacuna",
+      "pagina": null,
+      "sugestao": "região"
     },
     {
       "keyword": "desentupidora lagoa santa",
       "volume": 70,
-      "cpc": 15.13,
-      "situacao": "fila",
-      "pagina": {
-        "titulo": "Desentupidora em Lagoa Santa",
-        "url": null,
-        "tipo": "região",
-        "keyword": "desentupidora em lagoa santa"
-      },
-      "sugestao": null
+      "cpc": 47.7,
+      "situacao": "lacuna",
+      "pagina": null,
+      "sugestao": "serviço"
     },
     {
       "keyword": "desentupir banheiro ralo",
       "volume": 70,
-      "cpc": 12.77,
-      "situacao": "fila",
+      "cpc": 42.11,
+      "situacao": "coberta",
       "pagina": {
-        "titulo": "Quando chamar desentupidora para ralo do banheiro",
-        "url": null,
+        "titulo": "Desentupidora de Ralo: Guia Completo para Desentupir em Casa ou Chamar um Profissional",
+        "url": "https://desentupebh.com.br/desentupidora-de-ralo/",
         "tipo": "artigo",
-        "keyword": "desentupir ralo do banheiro"
+        "keyword": "desentupidora de ralo"
       },
       "sugestao": null
     },
     {
       "keyword": "desentupir o ralo do banheiro",
       "volume": 70,
-      "cpc": 12.77,
+      "cpc": 42.11,
+      "situacao": "coberta",
+      "pagina": {
+        "titulo": "Desentupidora de Ralo: Guia Completo para Desentupir em Casa ou Chamar um Profissional",
+        "url": "https://desentupebh.com.br/desentupidora-de-ralo/",
+        "tipo": "artigo",
+        "keyword": "desentupidora de ralo"
+      },
+      "sugestao": null
+    },
+    {
+      "keyword": "desentupidora barreiro",
+      "volume": 70,
+      "cpc": 72.43,
+      "situacao": "coberta",
+      "pagina": {
+        "titulo": "Desentupidora Barreiro BH 24h: atendimento urgente, orçamento gratuito e chegada rápida",
+        "url": "https://desentupebh.com.br/desentupidora-barreiro-bh/",
+        "tipo": "artigo",
+        "keyword": "desentupidora barreiro"
+      },
+      "sugestao": null
+    },
+    {
+      "keyword": "fossa biodigestora",
+      "volume": 70,
+      "cpc": 1.4,
       "situacao": "fila",
       "pagina": {
-        "titulo": "Quando chamar desentupidora para ralo do banheiro",
+        "titulo": "Fossa biodigestora em Belo Horizonte: responder as buscas reais da cidade (70 buscas/mes somando as variacoes)",
         "url": null,
+        "tipo": "serviço",
+        "keyword": "fossa biodigestora"
+      },
+      "sugestao": null
+    },
+    {
+      "keyword": "desentupidora no barreiro",
+      "volume": 70,
+      "cpc": 72.43,
+      "situacao": "coberta",
+      "pagina": {
+        "titulo": "Desentupidora Barreiro BH 24h: atendimento urgente, orçamento gratuito e chegada rápida",
+        "url": "https://desentupebh.com.br/desentupidora-barreiro-bh/",
         "tipo": "artigo",
-        "keyword": "desentupir ralo do banheiro"
+        "keyword": "desentupidora barreiro"
+      },
+      "sugestao": null
+    },
+    {
+      "keyword": "desentupidor ralo banheiro",
+      "volume": 70,
+      "cpc": 42.11,
+      "situacao": "coberta",
+      "pagina": {
+        "titulo": "Desentupidora de Ralo: Guia Completo para Desentupir em Casa ou Chamar um Profissional",
+        "url": "https://desentupebh.com.br/desentupidora-de-ralo/",
+        "tipo": "artigo",
+        "keyword": "desentupidora de ralo"
+      },
+      "sugestao": null
+    },
+    {
+      "keyword": "com desentupir vaso sanitario",
+      "volume": 70,
+      "cpc": 2.36,
+      "situacao": "coberta",
+      "pagina": {
+        "titulo": "Desentupidora de vaso: como desentupir e quando chamar um profissional",
+        "url": "https://desentupebh.com.br/desentupidora-de-vaso/",
+        "tipo": "artigo",
+        "keyword": "desentupidora de vaso"
       },
       "sugestao": null
     },
     {
       "keyword": "desentupir pia",
       "volume": 50,
-      "cpc": 10.53,
+      "cpc": 38.74,
       "situacao": "coberta",
       "pagina": {
         "titulo": "Desentupidora de pia: quanto custa e quando chamar",
@@ -525,25 +796,25 @@
     {
       "keyword": "desentupidora de pia de cozinha",
       "volume": 50,
-      "cpc": 3.06,
-      "situacao": "fila",
+      "cpc": 46.73,
+      "situacao": "coberta",
       "pagina": {
-        "titulo": "Desentupir pia de cozinha: causas e soluções",
-        "url": null,
+        "titulo": "Desentupidora de pia: quanto custa e quando chamar",
+        "url": "https://desentupebh.com.br/desentupidora-de-pia/",
         "tipo": "artigo",
-        "keyword": "desentupir pia de cozinha"
+        "keyword": "desentupidora de pia"
       },
       "sugestao": null
     },
     {
       "keyword": "vaso entupido",
       "volume": 50,
-      "cpc": 7.16,
+      "cpc": 32.07,
       "situacao": "fila",
       "pagina": {
-        "titulo": "Vaso entupido: o que fazer antes de chamar um profissional",
+        "titulo": "Vaso entupido em Belo Horizonte: responder as buscas reais da cidade (50 buscas/mes somando as variacoes)",
         "url": null,
-        "tipo": "artigo",
+        "tipo": "serviço",
         "keyword": "vaso entupido"
       },
       "sugestao": null
@@ -551,7 +822,7 @@
     {
       "keyword": "desentupidora em belo horizonte",
       "volume": 50,
-      "cpc": 21.99,
+      "cpc": 65.76,
       "situacao": "coberta",
       "pagina": {
         "titulo": "Desentupidora em Belo Horizonte: guia de preços, bairros e plantão",
@@ -564,13 +835,13 @@
     {
       "keyword": "desentupidora 24 horas bh",
       "volume": 50,
-      "cpc": 13.95,
-      "situacao": "fila",
+      "cpc": 53.68,
+      "situacao": "coberta",
       "pagina": {
-        "titulo": "Desentupidora 24 horas em BH: vale a pena pagar mais?",
-        "url": null,
+        "titulo": "Desentupidora em Belo Horizonte: guia de preços, bairros e plantão",
+        "url": "https://desentupebh.com.br/desentupidora-em-belo-horizonte/",
         "tipo": "artigo",
-        "keyword": "desentupidora 24 horas bh"
+        "keyword": "desentupidora em belo horizonte"
       },
       "sugestao": null
     },
@@ -588,22 +859,69 @@
       "sugestao": null
     },
     {
-      "keyword": "desentupidora de ralo de banheiro",
-      "volume": 40,
-      "cpc": 10.87,
+      "keyword": "fossa septica preço",
+      "volume": 50,
+      "cpc": 1.15,
       "situacao": "fila",
       "pagina": {
-        "titulo": "Quando chamar desentupidora para ralo do banheiro",
+        "titulo": "Fossa septica em Belo Horizonte: responder as buscas reais da cidade (1540 buscas/mes somando as variacoes)",
         "url": null,
+        "tipo": "serviço",
+        "keyword": "fossa septica"
+      },
+      "sugestao": null
+    },
+    {
+      "keyword": "preço fossa septica",
+      "volume": 50,
+      "cpc": 1.15,
+      "situacao": "fila",
+      "pagina": {
+        "titulo": "Fossa septica em Belo Horizonte: responder as buscas reais da cidade (1540 buscas/mes somando as variacoes)",
+        "url": null,
+        "tipo": "serviço",
+        "keyword": "fossa septica"
+      },
+      "sugestao": null
+    },
+    {
+      "keyword": "desentupimento de pia de cozinha",
+      "volume": 50,
+      "cpc": 46.73,
+      "situacao": "coberta",
+      "pagina": {
+        "titulo": "Desentupidora de pia: quanto custa e quando chamar",
+        "url": "https://desentupebh.com.br/desentupidora-de-pia/",
         "tipo": "artigo",
-        "keyword": "desentupir ralo do banheiro"
+        "keyword": "desentupidora de pia"
+      },
+      "sugestao": null
+    },
+    {
+      "keyword": "soda caustica desentupir vaso",
+      "volume": 50,
+      "cpc": 13.54,
+      "situacao": "lacuna",
+      "pagina": null,
+      "sugestao": "serviço"
+    },
+    {
+      "keyword": "desentupidora de ralo de banheiro",
+      "volume": 40,
+      "cpc": 47.94,
+      "situacao": "coberta",
+      "pagina": {
+        "titulo": "Desentupidora de Ralo: Guia Completo para Desentupir em Casa ou Chamar um Profissional",
+        "url": "https://desentupebh.com.br/desentupidora-de-ralo/",
+        "tipo": "artigo",
+        "keyword": "desentupidora de ralo"
       },
       "sugestao": null
     },
     {
       "keyword": "desentupidora bh preço",
       "volume": 40,
-      "cpc": 19.6,
+      "cpc": 45.34,
       "situacao": "coberta",
       "pagina": {
         "titulo": "Desentupidora em Belo Horizonte: guia de preços, bairros e plantão",
@@ -616,20 +934,57 @@
     {
       "keyword": "desentupir vaso com garrafa pet",
       "volume": 40,
-      "cpc": 0.31,
+      "cpc": 17.32,
+      "situacao": "lacuna",
+      "pagina": null,
+      "sugestao": "artigo"
+    },
+    {
+      "keyword": "fossa septica fortlev",
+      "volume": 40,
+      "cpc": 2.14,
       "situacao": "fila",
       "pagina": {
-        "titulo": "Como desentupir vaso com garrafa PET",
+        "titulo": "Fossa septica em Belo Horizonte: responder as buscas reais da cidade (1540 buscas/mes somando as variacoes)",
         "url": null,
-        "tipo": "artigo",
-        "keyword": "desentupir vaso com garrafa pet"
+        "tipo": "serviço",
+        "keyword": "fossa septica"
       },
       "sugestao": null
     },
     {
-      "keyword": "fossa para esgoto",
+      "keyword": "fossa séptica fortlev",
       "volume": 40,
-      "cpc": 0.09,
+      "cpc": 2.14,
+      "situacao": "fila",
+      "pagina": {
+        "titulo": "Fossa septica em Belo Horizonte: responder as buscas reais da cidade (1540 buscas/mes somando as variacoes)",
+        "url": null,
+        "tipo": "serviço",
+        "keyword": "fossa septica"
+      },
+      "sugestao": null
+    },
+    {
+      "keyword": "produto para desentupir vaso sanitário",
+      "volume": 40,
+      "cpc": 7.07,
+      "situacao": "lacuna",
+      "pagina": null,
+      "sugestao": "serviço"
+    },
+    {
+      "keyword": "vaso entupido o que fazer",
+      "volume": 40,
+      "cpc": 11.57,
+      "situacao": "lacuna",
+      "pagina": null,
+      "sugestao": "artigo"
+    },
+    {
+      "keyword": "fossa para esgoto",
+      "volume": 30,
+      "cpc": 0,
       "situacao": "coberta",
       "pagina": {
         "titulo": "Fossa para esgoto em Belo Horizonte: como funciona, tipos, instalação e limpeza",
@@ -642,12 +997,12 @@
     {
       "keyword": "limpeza de fossa",
       "volume": 30,
-      "cpc": 4.11,
+      "cpc": 29.13,
       "situacao": "fila",
       "pagina": {
-        "titulo": "Quanto custa limpar fossa em Belo Horizonte?",
+        "titulo": "Limpeza de fossa em Belo Horizonte: responder as buscas reais da cidade (60 buscas/mes somando as variacoes)",
         "url": null,
-        "tipo": "artigo",
+        "tipo": "serviço",
         "keyword": "limpeza de fossa"
       },
       "sugestao": null
@@ -655,7 +1010,7 @@
     {
       "keyword": "empresa desentupidora",
       "volume": 30,
-      "cpc": 22.3,
+      "cpc": 67.32,
       "situacao": "coberta",
       "pagina": {
         "titulo": "Desentupidora em Belo Horizonte: guia de preços, bairros e plantão",
@@ -668,7 +1023,7 @@
     {
       "keyword": "desentupidora de caixa de gordura",
       "volume": 30,
-      "cpc": 11.55,
+      "cpc": 63.02,
       "situacao": "coberta",
       "pagina": {
         "titulo": "Desentupidora de Caixa de Gordura: Como Desentupir e Quando Chamar um Profissional",
@@ -681,7 +1036,7 @@
     {
       "keyword": "desentupidora 24h",
       "volume": 30,
-      "cpc": 13.84,
+      "cpc": 64.72,
       "situacao": "coberta",
       "pagina": {
         "titulo": "Desentupidora em Belo Horizonte: guia de preços, bairros e plantão",
@@ -697,30 +1052,17 @@
       "cpc": 4.11,
       "situacao": "fila",
       "pagina": {
-        "titulo": "Quanto custa limpar fossa em Belo Horizonte?",
+        "titulo": "Limpeza de fossa em Belo Horizonte: responder as buscas reais da cidade (60 buscas/mes somando as variacoes)",
         "url": null,
-        "tipo": "artigo",
+        "tipo": "serviço",
         "keyword": "limpeza de fossa"
-      },
-      "sugestao": null
-    },
-    {
-      "keyword": "desentupidora bh org",
-      "volume": 30,
-      "cpc": 0,
-      "situacao": "coberta",
-      "pagina": {
-        "titulo": "Desentupidora em Belo Horizonte: guia de preços, bairros e plantão",
-        "url": "https://desentupebh.com.br/desentupidora-em-belo-horizonte/",
-        "tipo": "artigo",
-        "keyword": "desentupidora em belo horizonte"
       },
       "sugestao": null
     },
     {
       "keyword": "fossa ecológica",
       "volume": 30,
-      "cpc": 0.09,
+      "cpc": 1.15,
       "situacao": "coberta",
       "pagina": {
         "titulo": "Fossa ecológica em Belo Horizonte: como funciona e quando chamar um profissional",
@@ -733,7 +1075,7 @@
     {
       "keyword": "turbo desentupidora",
       "volume": 30,
-      "cpc": 3.69,
+      "cpc": 7.41,
       "situacao": "lacuna",
       "pagina": null,
       "sugestao": "serviço"
@@ -741,7 +1083,7 @@
     {
       "keyword": "desentupindo vaso",
       "volume": 30,
-      "cpc": 0.12,
+      "cpc": 50.59,
       "situacao": "coberta",
       "pagina": {
         "titulo": "Desentupidora de vaso: como desentupir e quando chamar um profissional",
@@ -755,11 +1097,11 @@
       "keyword": "desentupidora manual",
       "volume": 30,
       "cpc": 0.04,
-      "situacao": "fila",
+      "situacao": "coberta",
       "pagina": {
-        "titulo": "Desentupidora manual em Belo Horizonte: responder as buscas reais da cidade (30 buscas/mes somando as variacoes)",
-        "url": null,
-        "tipo": "serviço",
+        "titulo": "Desentupidora manual em Belo Horizonte: como escolher, usar e quando chamar um profissional",
+        "url": "https://desentupebh.com.br/desentupidora-manual-belo-horizonte/",
+        "tipo": "artigo",
         "keyword": "desentupidora manual"
       },
       "sugestao": null
@@ -778,30 +1120,9 @@
       "sugestao": null
     },
     {
-      "keyword": "desentupir privada",
-      "volume": 20,
-      "cpc": 0,
-      "situacao": "lacuna",
-      "pagina": null,
-      "sugestao": "artigo"
-    },
-    {
-      "keyword": "desentupir caixa de gordura",
-      "volume": 20,
-      "cpc": 14.03,
-      "situacao": "coberta",
-      "pagina": {
-        "titulo": "Desentupidora de Caixa de Gordura: Como Desentupir e Quando Chamar um Profissional",
-        "url": "https://desentupebh.com.br/desentupidora-de-caixa-de-gordura/",
-        "tipo": "artigo",
-        "keyword": "desentupidora de caixa de gordura"
-      },
-      "sugestao": null
-    },
-    {
       "keyword": "desentupidoras",
-      "volume": 20,
-      "cpc": 9.83,
+      "volume": 30,
+      "cpc": 30.99,
       "situacao": "coberta",
       "pagina": {
         "titulo": "Desentupidora em Belo Horizonte: guia de preços, bairros e plantão",
@@ -812,22 +1133,145 @@
       "sugestao": null
     },
     {
-      "keyword": "desentupir esgoto",
-      "volume": 20,
-      "cpc": 22.05,
+      "keyword": "roto rooter desentupidora",
+      "volume": 30,
+      "cpc": 53.49,
+      "situacao": "lacuna",
+      "pagina": null,
+      "sugestao": "serviço"
+    },
+    {
+      "keyword": "limpeza de caixa de gordura preço",
+      "volume": 30,
+      "cpc": 56.54,
+      "situacao": "fila",
+      "pagina": {
+        "titulo": "Limpeza caixa de gordura em Belo Horizonte: responder as buscas reais da cidade (280 buscas/mes somando as variacoes)",
+        "url": null,
+        "tipo": "serviço",
+        "keyword": "limpeza caixa de gordura"
+      },
+      "sugestao": null
+    },
+    {
+      "keyword": "desentupidores",
+      "volume": 30,
+      "cpc": 30.99,
       "situacao": "coberta",
       "pagina": {
-        "titulo": "Desentupidora de esgoto: quanto custa, como funciona e quando chamar",
-        "url": "https://desentupebh.com.br/desentupidora-de-esgoto/",
+        "titulo": "Desentupidora em Belo Horizonte: guia de preços, bairros e plantão",
+        "url": "https://desentupebh.com.br/desentupidora-em-belo-horizonte/",
         "tipo": "artigo",
-        "keyword": "desentupidora de esgoto"
+        "keyword": "desentupidora em belo horizonte"
+      },
+      "sugestao": null
+    },
+    {
+      "keyword": "desentupidor vaso",
+      "volume": 30,
+      "cpc": 50.59,
+      "situacao": "coberta",
+      "pagina": {
+        "titulo": "Desentupidora de vaso: como desentupir e quando chamar um profissional",
+        "url": "https://desentupebh.com.br/desentupidora-de-vaso/",
+        "tipo": "artigo",
+        "keyword": "desentupidora de vaso"
+      },
+      "sugestao": null
+    },
+    {
+      "keyword": "fossa ecologica",
+      "volume": 30,
+      "cpc": 1.15,
+      "situacao": "coberta",
+      "pagina": {
+        "titulo": "Fossa ecológica em Belo Horizonte: como funciona e quando chamar um profissional",
+        "url": "https://desentupebh.com.br/fossa-ecologica-belo-horizonte/",
+        "tipo": "artigo",
+        "keyword": "fossa ecológica"
+      },
+      "sugestao": null
+    },
+    {
+      "keyword": "fossa trat",
+      "volume": 30,
+      "cpc": 0.47,
+      "situacao": "lacuna",
+      "pagina": null,
+      "sugestao": "serviço"
+    },
+    {
+      "keyword": "fossa esgoto",
+      "volume": 30,
+      "cpc": 0,
+      "situacao": "coberta",
+      "pagina": {
+        "titulo": "Fossa para esgoto em Belo Horizonte: como funciona, tipos, instalação e limpeza",
+        "url": "https://desentupebh.com.br/fossa-para-esgoto/",
+        "tipo": "artigo",
+        "keyword": "fossa para esgoto"
+      },
+      "sugestao": null
+    },
+    {
+      "keyword": "desentupidor manual",
+      "volume": 30,
+      "cpc": 15.6,
+      "situacao": "coberta",
+      "pagina": {
+        "titulo": "Desentupidora manual em Belo Horizonte: como escolher, usar e quando chamar um profissional",
+        "url": "https://desentupebh.com.br/desentupidora-manual-belo-horizonte/",
+        "tipo": "artigo",
+        "keyword": "desentupidora manual"
+      },
+      "sugestao": null
+    },
+    {
+      "keyword": "diabo verde desentupir vaso",
+      "volume": 30,
+      "cpc": 14.66,
+      "situacao": "lacuna",
+      "pagina": null,
+      "sugestao": "serviço"
+    },
+    {
+      "keyword": "desentupidora bh org",
+      "volume": 20,
+      "cpc": 0,
+      "situacao": "coberta",
+      "pagina": {
+        "titulo": "Desentupidora em Belo Horizonte: guia de preços, bairros e plantão",
+        "url": "https://desentupebh.com.br/desentupidora-em-belo-horizonte/",
+        "tipo": "artigo",
+        "keyword": "desentupidora em belo horizonte"
+      },
+      "sugestao": null
+    },
+    {
+      "keyword": "desentupir privada",
+      "volume": 20,
+      "cpc": 32.47,
+      "situacao": "lacuna",
+      "pagina": null,
+      "sugestao": "artigo"
+    },
+    {
+      "keyword": "desentupir caixa de gordura",
+      "volume": 20,
+      "cpc": 42.73,
+      "situacao": "coberta",
+      "pagina": {
+        "titulo": "Desentupidora de Caixa de Gordura: Como Desentupir e Quando Chamar um Profissional",
+        "url": "https://desentupebh.com.br/desentupidora-de-caixa-de-gordura/",
+        "tipo": "artigo",
+        "keyword": "desentupidora de caixa de gordura"
       },
       "sugestao": null
     },
     {
       "keyword": "desentupir ralo",
       "volume": 20,
-      "cpc": 16.7,
+      "cpc": 54.9,
       "situacao": "coberta",
       "pagina": {
         "titulo": "Desentupidora de Ralo: Guia Completo para Desentupir em Casa ou Chamar um Profissional",
@@ -846,17 +1290,9 @@
       "sugestao": "serviço"
     },
     {
-      "keyword": "roto rooter desentupidora",
-      "volume": 20,
-      "cpc": 19.64,
-      "situacao": "lacuna",
-      "pagina": null,
-      "sugestao": "serviço"
-    },
-    {
       "keyword": "desentupidora roto rooter",
       "volume": 20,
-      "cpc": 8.51,
+      "cpc": 50.85,
       "situacao": "lacuna",
       "pagina": null,
       "sugestao": "serviço"
@@ -867,17 +1303,17 @@
       "cpc": 11.35,
       "situacao": "coberta",
       "pagina": {
-        "titulo": "Desentupidora de esgoto: quanto custa, como funciona e quando chamar",
-        "url": "https://desentupebh.com.br/desentupidora-de-esgoto/",
+        "titulo": "Desentupimento de Canos em BH: Desentupidora ou Encanador? Quem Chamar para Cada Problema",
+        "url": "https://desentupebh.com.br/desentupimento-de-canos-bh-desentupidora-ou-encanador/",
         "tipo": "artigo",
-        "keyword": "desentupidora de esgoto"
+        "keyword": "desentupimento de canos"
       },
       "sugestao": null
     },
     {
       "keyword": "desentupir vaso sanitario",
       "volume": 20,
-      "cpc": 0.1,
+      "cpc": 38.79,
       "situacao": "coberta",
       "pagina": {
         "titulo": "Desentupidora de vaso: como desentupir e quando chamar um profissional",
@@ -890,33 +1326,28 @@
     {
       "keyword": "ralo do banheiro entupido",
       "volume": 20,
-      "cpc": 10.6,
-      "situacao": "fila",
-      "pagina": {
-        "titulo": "Ralo entupido no banheiro: por que acontece e como evitar",
-        "url": null,
-        "tipo": "artigo",
-        "keyword": "ralo do banheiro entupido"
-      },
-      "sugestao": null
+      "cpc": 32.13,
+      "situacao": "lacuna",
+      "pagina": null,
+      "sugestao": "serviço"
     },
     {
       "keyword": "desentupidora de vaso bh",
       "volume": 20,
-      "cpc": 31.65,
-      "situacao": "fila",
+      "cpc": 63.21,
+      "situacao": "coberta",
       "pagina": {
-        "titulo": "Quanto custa desentupir um vaso sanitário em BH?",
-        "url": null,
+        "titulo": "Desentupidora de vaso: como desentupir e quando chamar um profissional",
+        "url": "https://desentupebh.com.br/desentupidora-de-vaso/",
         "tipo": "artigo",
-        "keyword": "desentupidora de vaso bh"
+        "keyword": "desentupidora de vaso"
       },
       "sugestao": null
     },
     {
       "keyword": "desentupir pia banheiro",
       "volume": 20,
-      "cpc": 6.52,
+      "cpc": 25.98,
       "situacao": "coberta",
       "pagina": {
         "titulo": "Desentupidora de pia: quanto custa e quando chamar",
@@ -929,20 +1360,15 @@
     {
       "keyword": "ralo banheiro entupido",
       "volume": 20,
-      "cpc": 10.6,
-      "situacao": "fila",
-      "pagina": {
-        "titulo": "Ralo entupido no banheiro: por que acontece e como evitar",
-        "url": null,
-        "tipo": "artigo",
-        "keyword": "ralo do banheiro entupido"
-      },
-      "sugestao": null
+      "cpc": 32.13,
+      "situacao": "lacuna",
+      "pagina": null,
+      "sugestao": "serviço"
     },
     {
       "keyword": "desentupir pia do banheiro",
       "volume": 20,
-      "cpc": 6.52,
+      "cpc": 25.98,
       "situacao": "coberta",
       "pagina": {
         "titulo": "Desentupidora de pia: quanto custa e quando chamar",
@@ -963,20 +1389,15 @@
     {
       "keyword": "ralo entupido banheiro",
       "volume": 20,
-      "cpc": 10.6,
-      "situacao": "fila",
-      "pagina": {
-        "titulo": "Ralo entupido no banheiro: por que acontece e como evitar",
-        "url": null,
-        "tipo": "artigo",
-        "keyword": "ralo do banheiro entupido"
-      },
-      "sugestao": null
+      "cpc": 32.13,
+      "situacao": "lacuna",
+      "pagina": null,
+      "sugestao": "serviço"
     },
     {
       "keyword": "desentupidora millenium",
       "volume": 20,
-      "cpc": 6.67,
+      "cpc": 32.27,
       "situacao": "lacuna",
       "pagina": null,
       "sugestao": "serviço"
@@ -984,7 +1405,7 @@
     {
       "keyword": "desentupir chuveiro",
       "volume": 20,
-      "cpc": 0.09,
+      "cpc": 0,
       "situacao": "lacuna",
       "pagina": null,
       "sugestao": "artigo"
@@ -1005,7 +1426,7 @@
     {
       "keyword": "desentupidora elétrica",
       "volume": 20,
-      "cpc": 0.21,
+      "cpc": 28.78,
       "situacao": "lacuna",
       "pagina": null,
       "sugestao": "serviço"
@@ -1013,7 +1434,7 @@
     {
       "keyword": "caixa de gordura desentupir",
       "volume": 20,
-      "cpc": 14.03,
+      "cpc": 42.73,
       "situacao": "coberta",
       "pagina": {
         "titulo": "Desentupidora de Caixa de Gordura: Como Desentupir e Quando Chamar um Profissional",
@@ -1026,7 +1447,7 @@
     {
       "keyword": "desentupidora betel bh",
       "volume": 20,
-      "cpc": 11.21,
+      "cpc": 52.33,
       "situacao": "lacuna",
       "pagina": null,
       "sugestao": "serviço"
@@ -1034,7 +1455,7 @@
     {
       "keyword": "desentop bh",
       "volume": 20,
-      "cpc": 14.09,
+      "cpc": 48.84,
       "situacao": "lacuna",
       "pagina": null,
       "sugestao": "serviço"
@@ -1042,26 +1463,13 @@
     {
       "keyword": "desentupindo pia",
       "volume": 20,
-      "cpc": 0.17,
+      "cpc": 50.3,
       "situacao": "coberta",
       "pagina": {
         "titulo": "Desentupidora de pia: quanto custa e quando chamar",
         "url": "https://desentupebh.com.br/desentupidora-de-pia/",
         "tipo": "artigo",
         "keyword": "desentupidora de pia"
-      },
-      "sugestao": null
-    },
-    {
-      "keyword": "desentupindo esgoto",
-      "volume": 20,
-      "cpc": 22.05,
-      "situacao": "coberta",
-      "pagina": {
-        "titulo": "Desentupidora de esgoto: quanto custa, como funciona e quando chamar",
-        "url": "https://desentupebh.com.br/desentupidora-de-esgoto/",
-        "tipo": "artigo",
-        "keyword": "desentupidora de esgoto"
       },
       "sugestao": null
     },
@@ -1076,7 +1484,7 @@
     {
       "keyword": "desentupindo caixa de gordura",
       "volume": 20,
-      "cpc": 14.03,
+      "cpc": 42.73,
       "situacao": "coberta",
       "pagina": {
         "titulo": "Desentupidora de Caixa de Gordura: Como Desentupir e Quando Chamar um Profissional",
@@ -1118,7 +1526,7 @@
     {
       "keyword": "desentupir vaso com saco de lixo",
       "volume": 20,
-      "cpc": 10.05,
+      "cpc": 12.4,
       "situacao": "lacuna",
       "pagina": null,
       "sugestao": "artigo"
@@ -1132,9 +1540,226 @@
       "sugestao": "serviço"
     },
     {
+      "keyword": "empresa de desentupimento",
+      "volume": 20,
+      "cpc": 85.23,
+      "situacao": "coberta",
+      "pagina": {
+        "titulo": "Desentupidora em Belo Horizonte: guia de preços, bairros e plantão",
+        "url": "https://desentupebh.com.br/desentupidora-em-belo-horizonte/",
+        "tipo": "artigo",
+        "keyword": "desentupidora em belo horizonte"
+      },
+      "sugestao": null
+    },
+    {
+      "keyword": "desentupidor de cano de esgoto",
+      "volume": 20,
+      "cpc": 43.64,
+      "situacao": "coberta",
+      "pagina": {
+        "titulo": "Desentupimento de Canos em BH: Desentupidora ou Encanador? Quem Chamar para Cada Problema",
+        "url": "https://desentupebh.com.br/desentupimento-de-canos-bh-desentupidora-ou-encanador/",
+        "tipo": "artigo",
+        "keyword": "desentupimento de canos"
+      },
+      "sugestao": null
+    },
+    {
+      "keyword": "desentupidora de esgoto em bh",
+      "volume": 20,
+      "cpc": 75.15,
+      "situacao": "coberta",
+      "pagina": {
+        "titulo": "Desentupidora de esgoto: quanto custa, como funciona e quando chamar",
+        "url": "https://desentupebh.com.br/desentupidora-de-esgoto/",
+        "tipo": "artigo",
+        "keyword": "desentupidora de esgoto"
+      },
+      "sugestao": null
+    },
+    {
+      "keyword": "desentupidor de vaso sanitario",
+      "volume": 20,
+      "cpc": 36.6,
+      "situacao": "coberta",
+      "pagina": {
+        "titulo": "Desentupidora de vaso: como desentupir e quando chamar um profissional",
+        "url": "https://desentupebh.com.br/desentupidora-de-vaso/",
+        "tipo": "artigo",
+        "keyword": "desentupidora de vaso"
+      },
+      "sugestao": null
+    },
+    {
+      "keyword": "caminhao limpa fossa",
+      "volume": 20,
+      "cpc": 24.76,
+      "situacao": "coberta",
+      "pagina": {
+        "titulo": "Limpa fossa: quanto custa, como é feito e quando limpar",
+        "url": "https://desentupebh.com.br/limpa-fossa/",
+        "tipo": "artigo",
+        "keyword": "limpa fossa"
+      },
+      "sugestao": null
+    },
+    {
+      "keyword": "desentupidor pia",
+      "volume": 20,
+      "cpc": 50.3,
+      "situacao": "coberta",
+      "pagina": {
+        "titulo": "Desentupidora de pia: quanto custa e quando chamar",
+        "url": "https://desentupebh.com.br/desentupidora-de-pia/",
+        "tipo": "artigo",
+        "keyword": "desentupidora de pia"
+      },
+      "sugestao": null
+    },
+    {
+      "keyword": "desentupidora privada",
+      "volume": 20,
+      "cpc": 32.47,
+      "situacao": "lacuna",
+      "pagina": null,
+      "sugestao": "serviço"
+    },
+    {
+      "keyword": "desentupidora de esgoto bh",
+      "volume": 20,
+      "cpc": 75.15,
+      "situacao": "coberta",
+      "pagina": {
+        "titulo": "Desentupidora de esgoto: quanto custa, como funciona e quando chamar",
+        "url": "https://desentupebh.com.br/desentupidora-de-esgoto/",
+        "tipo": "artigo",
+        "keyword": "desentupidora de esgoto"
+      },
+      "sugestao": null
+    },
+    {
+      "keyword": "fossa septica ecologica",
+      "volume": 20,
+      "cpc": 2.36,
+      "situacao": "coberta",
+      "pagina": {
+        "titulo": "Fossa ecológica em Belo Horizonte: como funciona e quando chamar um profissional",
+        "url": "https://desentupebh.com.br/fossa-ecologica-belo-horizonte/",
+        "tipo": "artigo",
+        "keyword": "fossa ecológica"
+      },
+      "sugestao": null
+    },
+    {
+      "keyword": "desentupimento vaso sanitário",
+      "volume": 20,
+      "cpc": 39.39,
+      "situacao": "coberta",
+      "pagina": {
+        "titulo": "Desentupidora de vaso: como desentupir e quando chamar um profissional",
+        "url": "https://desentupebh.com.br/desentupidora-de-vaso/",
+        "tipo": "artigo",
+        "keyword": "desentupidora de vaso"
+      },
+      "sugestao": null
+    },
+    {
+      "keyword": "desentupidor de privada",
+      "volume": 20,
+      "cpc": 40.99,
+      "situacao": "lacuna",
+      "pagina": null,
+      "sugestao": "serviço"
+    },
+    {
+      "keyword": "desentupidor vaso sanitário",
+      "volume": 20,
+      "cpc": 39.39,
+      "situacao": "coberta",
+      "pagina": {
+        "titulo": "Desentupidora de vaso: como desentupir e quando chamar um profissional",
+        "url": "https://desentupebh.com.br/desentupidora-de-vaso/",
+        "tipo": "artigo",
+        "keyword": "desentupidora de vaso"
+      },
+      "sugestao": null
+    },
+    {
+      "keyword": "desentupidor de vaso caseiro",
+      "volume": 20,
+      "cpc": 27.99,
+      "situacao": "coberta",
+      "pagina": {
+        "titulo": "Desentupidora de vaso: como desentupir e quando chamar um profissional",
+        "url": "https://desentupebh.com.br/desentupidora-de-vaso/",
+        "tipo": "artigo",
+        "keyword": "desentupidora de vaso"
+      },
+      "sugestao": null
+    },
+    {
+      "keyword": "soda cáustica desentupir vaso",
+      "volume": 20,
+      "cpc": 9.76,
+      "situacao": "lacuna",
+      "pagina": null,
+      "sugestao": "serviço"
+    },
+    {
+      "keyword": "oq é bom para desentupir vaso sanitario",
+      "volume": 20,
+      "cpc": 9.83,
+      "situacao": "lacuna",
+      "pagina": null,
+      "sugestao": "serviço"
+    },
+    {
+      "keyword": "diabo verde desentupidor de vaso",
+      "volume": 20,
+      "cpc": 8.73,
+      "situacao": "lacuna",
+      "pagina": null,
+      "sugestao": "serviço"
+    },
+    {
+      "keyword": "soda cáustica para desentupir vaso",
+      "volume": 20,
+      "cpc": 9.76,
+      "situacao": "lacuna",
+      "pagina": null,
+      "sugestao": "serviço"
+    },
+    {
+      "keyword": "desentupir esgoto",
+      "volume": 10,
+      "cpc": 39.59,
+      "situacao": "coberta",
+      "pagina": {
+        "titulo": "Desentupidora de esgoto: quanto custa, como funciona e quando chamar",
+        "url": "https://desentupebh.com.br/desentupidora-de-esgoto/",
+        "tipo": "artigo",
+        "keyword": "desentupidora de esgoto"
+      },
+      "sugestao": null
+    },
+    {
+      "keyword": "desentupindo esgoto",
+      "volume": 10,
+      "cpc": 39.59,
+      "situacao": "coberta",
+      "pagina": {
+        "titulo": "Desentupidora de esgoto: quanto custa, como funciona e quando chamar",
+        "url": "https://desentupebh.com.br/desentupidora-de-esgoto/",
+        "tipo": "artigo",
+        "keyword": "desentupidora de esgoto"
+      },
+      "sugestao": null
+    },
+    {
       "keyword": "desentupidora preço",
       "volume": 10,
-      "cpc": 3.5,
+      "cpc": 0,
       "situacao": "coberta",
       "pagina": {
         "titulo": "Desentupidora em Belo Horizonte: guia de preços, bairros e plantão",
@@ -1155,11 +1780,11 @@
     {
       "keyword": "desentupir canos",
       "volume": 10,
-      "cpc": 0.18,
-      "situacao": "fila",
+      "cpc": 34.95,
+      "situacao": "coberta",
       "pagina": {
-        "titulo": "Desentupidora ou encanador: quem chamar para cada problema?",
-        "url": null,
+        "titulo": "Desentupimento de Canos em BH: Desentupidora ou Encanador? Quem Chamar para Cada Problema",
+        "url": "https://desentupebh.com.br/desentupimento-de-canos-bh-desentupidora-ou-encanador/",
         "tipo": "artigo",
         "keyword": "desentupimento de canos"
       },
@@ -1184,28 +1809,15 @@
     {
       "keyword": "desentupidora de fossa",
       "volume": 10,
-      "cpc": 0,
+      "cpc": 30.01,
       "situacao": "lacuna",
       "pagina": null,
       "sugestao": "serviço"
     },
     {
-      "keyword": "empresa de desentupimento",
-      "volume": 10,
-      "cpc": 15.97,
-      "situacao": "coberta",
-      "pagina": {
-        "titulo": "Desentupidora em Belo Horizonte: guia de preços, bairros e plantão",
-        "url": "https://desentupebh.com.br/desentupidora-em-belo-horizonte/",
-        "tipo": "artigo",
-        "keyword": "desentupidora em belo horizonte"
-      },
-      "sugestao": null
-    },
-    {
       "keyword": "desentupir sanita",
       "volume": 10,
-      "cpc": 9.48,
+      "cpc": 0,
       "situacao": "lacuna",
       "pagina": null,
       "sugestao": "artigo"
@@ -1222,10 +1834,10 @@
       "keyword": "desentupir canos cozinha",
       "volume": 10,
       "cpc": 0,
-      "situacao": "fila",
+      "situacao": "coberta",
       "pagina": {
-        "titulo": "Desentupidora ou encanador: quem chamar para cada problema?",
-        "url": null,
+        "titulo": "Desentupimento de Canos em BH: Desentupidora ou Encanador? Quem Chamar para Cada Problema",
+        "url": "https://desentupebh.com.br/desentupimento-de-canos-bh-desentupidora-ou-encanador/",
         "tipo": "artigo",
         "keyword": "desentupimento de canos"
       },
@@ -1242,7 +1854,7 @@
     {
       "keyword": "desentupidora de esgoto residencial",
       "volume": 10,
-      "cpc": 0,
+      "cpc": 55.37,
       "situacao": "coberta",
       "pagina": {
         "titulo": "Desentupidora de esgoto: quanto custa, como funciona e quando chamar",
@@ -1268,7 +1880,7 @@
     {
       "keyword": "empresa desentupidora de esgoto",
       "volume": 10,
-      "cpc": 17.82,
+      "cpc": 82.46,
       "situacao": "coberta",
       "pagina": {
         "titulo": "Desentupidora de esgoto: quanto custa, como funciona e quando chamar",
@@ -1289,7 +1901,7 @@
     {
       "keyword": "desentupidora em praia grande",
       "volume": 10,
-      "cpc": 0,
+      "cpc": 51.55,
       "situacao": "lacuna",
       "pagina": null,
       "sugestao": "serviço"
@@ -1297,7 +1909,7 @@
     {
       "keyword": "desentupidora praia grande",
       "volume": 10,
-      "cpc": 0,
+      "cpc": 51.55,
       "situacao": "lacuna",
       "pagina": null,
       "sugestao": "serviço"
@@ -1305,7 +1917,7 @@
     {
       "keyword": "desentupidora de esgoto zona leste",
       "volume": 10,
-      "cpc": 5.68,
+      "cpc": 0,
       "situacao": "lacuna",
       "pagina": null,
       "sugestao": "região"
@@ -1321,13 +1933,13 @@
     {
       "keyword": "desentupir pia cozinha",
       "volume": 10,
-      "cpc": 0.46,
-      "situacao": "fila",
+      "cpc": 33.97,
+      "situacao": "coberta",
       "pagina": {
-        "titulo": "Desentupir pia de cozinha: causas e soluções",
-        "url": null,
+        "titulo": "Desentupidora de pia: quanto custa e quando chamar",
+        "url": "https://desentupebh.com.br/desentupidora-de-pia/",
         "tipo": "artigo",
-        "keyword": "desentupir pia de cozinha"
+        "keyword": "desentupidora de pia"
       },
       "sugestao": null
     },
@@ -1376,7 +1988,7 @@
     {
       "keyword": "desentupimento de esgoto preço",
       "volume": 10,
-      "cpc": 6.93,
+      "cpc": 33.86,
       "situacao": "coberta",
       "pagina": {
         "titulo": "Desentupidora de esgoto: quanto custa, como funciona e quando chamar",
@@ -1405,7 +2017,7 @@
     {
       "keyword": "serviço de desentupimento",
       "volume": 10,
-      "cpc": 21.39,
+      "cpc": 71.52,
       "situacao": "lacuna",
       "pagina": null,
       "sugestao": "serviço"
@@ -1413,7 +2025,7 @@
     {
       "keyword": "empresa de desentupimento de esgoto",
       "volume": 10,
-      "cpc": 38.69,
+      "cpc": 0,
       "situacao": "coberta",
       "pagina": {
         "titulo": "Desentupidora de esgoto: quanto custa, como funciona e quando chamar",
@@ -1426,7 +2038,7 @@
     {
       "keyword": "desentupidora sao paulo",
       "volume": 10,
-      "cpc": 0,
+      "cpc": 38.59,
       "situacao": "lacuna",
       "pagina": null,
       "sugestao": "serviço"
@@ -1450,7 +2062,7 @@
     {
       "keyword": "desentupir fossa",
       "volume": 10,
-      "cpc": 7.8,
+      "cpc": 0,
       "situacao": "lacuna",
       "pagina": null,
       "sugestao": "artigo"
@@ -1458,7 +2070,7 @@
     {
       "keyword": "empresa de desentupir esgoto",
       "volume": 10,
-      "cpc": 17.82,
+      "cpc": 82.46,
       "situacao": "coberta",
       "pagina": {
         "titulo": "Desentupidora de esgoto: quanto custa, como funciona e quando chamar",
@@ -1471,7 +2083,7 @@
     {
       "keyword": "desentupidora preço fixo",
       "volume": 10,
-      "cpc": 6.96,
+      "cpc": 0,
       "situacao": "lacuna",
       "pagina": null,
       "sugestao": "artigo"
@@ -1479,7 +2091,7 @@
     {
       "keyword": "desentupidora em são paulo",
       "volume": 10,
-      "cpc": 0,
+      "cpc": 38.59,
       "situacao": "lacuna",
       "pagina": null,
       "sugestao": "serviço"
@@ -1487,13 +2099,13 @@
     {
       "keyword": "desentupir cano de esgoto",
       "volume": 10,
-      "cpc": 7.89,
+      "cpc": 48.19,
       "situacao": "coberta",
       "pagina": {
-        "titulo": "Desentupidora de esgoto: quanto custa, como funciona e quando chamar",
-        "url": "https://desentupebh.com.br/desentupidora-de-esgoto/",
+        "titulo": "Desentupimento de Canos em BH: Desentupidora ou Encanador? Quem Chamar para Cada Problema",
+        "url": "https://desentupebh.com.br/desentupimento-de-canos-bh-desentupidora-ou-encanador/",
         "tipo": "artigo",
-        "keyword": "desentupidora de esgoto"
+        "keyword": "desentupimento de canos"
       },
       "sugestao": null
     },
@@ -1508,13 +2120,13 @@
     {
       "keyword": "desentupir pia da cozinha",
       "volume": 10,
-      "cpc": 0.46,
-      "situacao": "fila",
+      "cpc": 33.97,
+      "situacao": "coberta",
       "pagina": {
-        "titulo": "Desentupir pia de cozinha: causas e soluções",
-        "url": null,
+        "titulo": "Desentupidora de pia: quanto custa e quando chamar",
+        "url": "https://desentupebh.com.br/desentupidora-de-pia/",
         "tipo": "artigo",
-        "keyword": "desentupir pia de cozinha"
+        "keyword": "desentupidora de pia"
       },
       "sugestao": null
     },
@@ -1529,7 +2141,7 @@
     {
       "keyword": "empresa para desentupir esgoto",
       "volume": 10,
-      "cpc": 14.05,
+      "cpc": 0,
       "situacao": "coberta",
       "pagina": {
         "titulo": "Desentupidora de esgoto: quanto custa, como funciona e quando chamar",
@@ -1543,10 +2155,10 @@
       "keyword": "desentupidores de canos",
       "volume": 10,
       "cpc": 0,
-      "situacao": "fila",
+      "situacao": "coberta",
       "pagina": {
-        "titulo": "Desentupidora ou encanador: quem chamar para cada problema?",
-        "url": null,
+        "titulo": "Desentupimento de Canos em BH: Desentupidora ou Encanador? Quem Chamar para Cada Problema",
+        "url": "https://desentupebh.com.br/desentupimento-de-canos-bh-desentupidora-ou-encanador/",
         "tipo": "artigo",
         "keyword": "desentupimento de canos"
       },
@@ -1604,10 +2216,10 @@
       "keyword": "empresa de desentupir canos",
       "volume": 10,
       "cpc": 0,
-      "situacao": "fila",
+      "situacao": "coberta",
       "pagina": {
-        "titulo": "Desentupidora ou encanador: quem chamar para cada problema?",
-        "url": null,
+        "titulo": "Desentupimento de Canos em BH: Desentupidora ou Encanador? Quem Chamar para Cada Problema",
+        "url": "https://desentupebh.com.br/desentupimento-de-canos-bh-desentupidora-ou-encanador/",
         "tipo": "artigo",
         "keyword": "desentupimento de canos"
       },
@@ -1632,13 +2244,13 @@
     {
       "keyword": "limpeza de fossa séptica",
       "volume": 10,
-      "cpc": 2.9,
+      "cpc": 24.24,
       "situacao": "fila",
       "pagina": {
-        "titulo": "Quanto custa limpar fossa em Belo Horizonte?",
+        "titulo": "Fossa septica em Belo Horizonte: responder as buscas reais da cidade (1540 buscas/mes somando as variacoes)",
         "url": null,
-        "tipo": "artigo",
-        "keyword": "limpeza de fossa"
+        "tipo": "serviço",
+        "keyword": "fossa septica"
       },
       "sugestao": null
     },
@@ -1653,7 +2265,7 @@
     {
       "keyword": "desentupidora mais próxima",
       "volume": 10,
-      "cpc": 0,
+      "cpc": 67.53,
       "situacao": "lacuna",
       "pagina": null,
       "sugestao": "serviço"
@@ -1682,92 +2294,991 @@
     {
       "keyword": "desentupidora vila velha",
       "volume": 10,
-      "cpc": 7.28,
+      "cpc": 0,
       "situacao": "lacuna",
       "pagina": null,
       "sugestao": "serviço"
+    },
+    {
+      "keyword": "empresa que desentope esgoto",
+      "volume": 10,
+      "cpc": 51.14,
+      "situacao": "lacuna",
+      "pagina": null,
+      "sugestao": "serviço"
+    },
+    {
+      "keyword": "limpeza de esgoto",
+      "volume": 10,
+      "cpc": 44.23,
+      "situacao": "lacuna",
+      "pagina": null,
+      "sugestao": "serviço"
+    },
+    {
+      "keyword": "desentupidora vaso sanitario",
+      "volume": 10,
+      "cpc": 81.67,
+      "situacao": "coberta",
+      "pagina": {
+        "titulo": "Desentupidora de vaso: como desentupir e quando chamar um profissional",
+        "url": "https://desentupebh.com.br/desentupidora-de-vaso/",
+        "tipo": "artigo",
+        "keyword": "desentupidora de vaso"
+      },
+      "sugestao": null
+    },
+    {
+      "keyword": "desentupir ralo de banheiro",
+      "volume": 10,
+      "cpc": 40.75,
+      "situacao": "coberta",
+      "pagina": {
+        "titulo": "Desentupidora de Ralo: Guia Completo para Desentupir em Casa ou Chamar um Profissional",
+        "url": "https://desentupebh.com.br/desentupidora-de-ralo/",
+        "tipo": "artigo",
+        "keyword": "desentupidora de ralo"
+      },
+      "sugestao": null
+    },
+    {
+      "keyword": "desentupidora franca",
+      "volume": 10,
+      "cpc": 0,
+      "situacao": "lacuna",
+      "pagina": null,
+      "sugestao": "serviço"
+    },
+    {
+      "keyword": "desentupidora caixa de gordura",
+      "volume": 10,
+      "cpc": 49.73,
+      "situacao": "coberta",
+      "pagina": {
+        "titulo": "Desentupidora de Caixa de Gordura: Como Desentupir e Quando Chamar um Profissional",
+        "url": "https://desentupebh.com.br/desentupidora-de-caixa-de-gordura/",
+        "tipo": "artigo",
+        "keyword": "desentupidora de caixa de gordura"
+      },
+      "sugestao": null
+    },
+    {
+      "keyword": "desentupidora novo hamburgo",
+      "volume": 10,
+      "cpc": 0,
+      "situacao": "lacuna",
+      "pagina": null,
+      "sugestao": "serviço"
+    },
+    {
+      "keyword": "desentupidora de canos residenciais",
+      "volume": 10,
+      "cpc": 0,
+      "situacao": "coberta",
+      "pagina": {
+        "titulo": "Desentupimento de Canos em BH: Desentupidora ou Encanador? Quem Chamar para Cada Problema",
+        "url": "https://desentupebh.com.br/desentupimento-de-canos-bh-desentupidora-ou-encanador/",
+        "tipo": "artigo",
+        "keyword": "desentupimento de canos"
+      },
+      "sugestao": null
+    },
+    {
+      "keyword": "desentupidora residencial",
+      "volume": 10,
+      "cpc": 0,
+      "situacao": "lacuna",
+      "pagina": null,
+      "sugestao": "serviço"
+    },
+    {
+      "keyword": "desentupidora em novo hamburgo",
+      "volume": 10,
+      "cpc": 0,
+      "situacao": "lacuna",
+      "pagina": null,
+      "sugestao": "serviço"
+    },
+    {
+      "keyword": "24h desentupidora bh",
+      "volume": 10,
+      "cpc": 0,
+      "situacao": "coberta",
+      "pagina": {
+        "titulo": "Desentupidora em Belo Horizonte: guia de preços, bairros e plantão",
+        "url": "https://desentupebh.com.br/desentupidora-em-belo-horizonte/",
+        "tipo": "artigo",
+        "keyword": "desentupidora em belo horizonte"
+      },
+      "sugestao": null
+    },
+    {
+      "keyword": "desentupidora em bragança paulista",
+      "volume": 10,
+      "cpc": 0,
+      "situacao": "lacuna",
+      "pagina": null,
+      "sugestao": "serviço"
+    },
+    {
+      "keyword": "desentupidora americana",
+      "volume": 10,
+      "cpc": 0,
+      "situacao": "lacuna",
+      "pagina": null,
+      "sugestao": "serviço"
+    },
+    {
+      "keyword": "desentupidora santo amaro",
+      "volume": 10,
+      "cpc": 0,
+      "situacao": "lacuna",
+      "pagina": null,
+      "sugestao": "serviço"
+    },
+    {
+      "keyword": "esvaziar fossa",
+      "volume": 10,
+      "cpc": 0,
+      "situacao": "lacuna",
+      "pagina": null,
+      "sugestao": "serviço"
+    },
+    {
+      "keyword": "empresas de desentupimentos",
+      "volume": 10,
+      "cpc": 0,
+      "situacao": "coberta",
+      "pagina": {
+        "titulo": "Desentupidora em Belo Horizonte: guia de preços, bairros e plantão",
+        "url": "https://desentupebh.com.br/desentupidora-em-belo-horizonte/",
+        "tipo": "artigo",
+        "keyword": "desentupidora em belo horizonte"
+      },
+      "sugestao": null
+    },
+    {
+      "keyword": "limpeza de fossa preço",
+      "volume": 10,
+      "cpc": 0,
+      "situacao": "fila",
+      "pagina": {
+        "titulo": "Limpeza de fossa em Belo Horizonte: responder as buscas reais da cidade (60 buscas/mes somando as variacoes)",
+        "url": null,
+        "tipo": "serviço",
+        "keyword": "limpeza de fossa"
+      },
+      "sugestao": null
+    },
+    {
+      "keyword": "desentupidora bragança paulista",
+      "volume": 10,
+      "cpc": 0,
+      "situacao": "lacuna",
+      "pagina": null,
+      "sugestao": "serviço"
+    },
+    {
+      "keyword": "desentupir banheira",
+      "volume": 10,
+      "cpc": 41.7,
+      "situacao": "lacuna",
+      "pagina": null,
+      "sugestao": "artigo"
+    },
+    {
+      "keyword": "desentupidora proximo a mim",
+      "volume": 10,
+      "cpc": 99.04,
+      "situacao": "lacuna",
+      "pagina": null,
+      "sugestao": "serviço"
+    },
+    {
+      "keyword": "desentupidora em são carlos",
+      "volume": 10,
+      "cpc": 0,
+      "situacao": "lacuna",
+      "pagina": null,
+      "sugestao": "serviço"
+    },
+    {
+      "keyword": "empresa desentupidora de pia",
+      "volume": 10,
+      "cpc": 68.83,
+      "situacao": "coberta",
+      "pagina": {
+        "titulo": "Desentupidora de pia: quanto custa e quando chamar",
+        "url": "https://desentupebh.com.br/desentupidora-de-pia/",
+        "tipo": "artigo",
+        "keyword": "desentupidora de pia"
+      },
+      "sugestao": null
+    },
+    {
+      "keyword": "limpeza fossa",
+      "volume": 10,
+      "cpc": 0,
+      "situacao": "fila",
+      "pagina": {
+        "titulo": "Limpeza de fossa em Belo Horizonte: responder as buscas reais da cidade (60 buscas/mes somando as variacoes)",
+        "url": null,
+        "tipo": "serviço",
+        "keyword": "limpeza de fossa"
+      },
+      "sugestao": null
+    },
+    {
+      "keyword": "telefone desentupidora",
+      "volume": 10,
+      "cpc": 0,
+      "situacao": "lacuna",
+      "pagina": null,
+      "sugestao": "serviço"
+    },
+    {
+      "keyword": "caixa de gordura entupida",
+      "volume": 10,
+      "cpc": 38.41,
+      "situacao": "lacuna",
+      "pagina": null,
+      "sugestao": "serviço"
+    },
+    {
+      "keyword": "desentupidora em sao paulo",
+      "volume": 10,
+      "cpc": 38.59,
+      "situacao": "lacuna",
+      "pagina": null,
+      "sugestao": "serviço"
+    },
+    {
+      "keyword": "desentupir caixa de esgoto",
+      "volume": 10,
+      "cpc": 0,
+      "situacao": "coberta",
+      "pagina": {
+        "titulo": "Desentupidora de esgoto: quanto custa, como funciona e quando chamar",
+        "url": "https://desentupebh.com.br/desentupidora-de-esgoto/",
+        "tipo": "artigo",
+        "keyword": "desentupidora de esgoto"
+      },
+      "sugestao": null
+    },
+    {
+      "keyword": "desentupidora são paulo",
+      "volume": 10,
+      "cpc": 0,
+      "situacao": "lacuna",
+      "pagina": null,
+      "sugestao": "serviço"
+    },
+    {
+      "keyword": "esgotamento de fossa",
+      "volume": 10,
+      "cpc": 0,
+      "situacao": "lacuna",
+      "pagina": null,
+      "sugestao": "serviço"
+    },
+    {
+      "keyword": "desentupidora de privada",
+      "volume": 10,
+      "cpc": 0,
+      "situacao": "lacuna",
+      "pagina": null,
+      "sugestao": "serviço"
+    },
+    {
+      "keyword": "desentupir fossa preço",
+      "volume": 10,
+      "cpc": 0,
+      "situacao": "lacuna",
+      "pagina": null,
+      "sugestao": "artigo"
+    },
+    {
+      "keyword": "ralo entupido",
+      "volume": 10,
+      "cpc": 36.0,
+      "situacao": "lacuna",
+      "pagina": null,
+      "sugestao": "serviço"
+    },
+    {
+      "keyword": "limpa esgoto residencial",
+      "volume": 10,
+      "cpc": 0,
+      "situacao": "lacuna",
+      "pagina": null,
+      "sugestao": "serviço"
+    },
+    {
+      "keyword": "desentupidora em santo andre",
+      "volume": 10,
+      "cpc": 0,
+      "situacao": "lacuna",
+      "pagina": null,
+      "sugestao": "serviço"
+    },
+    {
+      "keyword": "desentupidora em vila velha",
+      "volume": 10,
+      "cpc": 0,
+      "situacao": "lacuna",
+      "pagina": null,
+      "sugestao": "serviço"
+    },
+    {
+      "keyword": "desentupidora preço por metro",
+      "volume": 10,
+      "cpc": 17.22,
+      "situacao": "lacuna",
+      "pagina": null,
+      "sugestao": "artigo"
+    },
+    {
+      "keyword": "desentupidora de esgoto 24 horas",
+      "volume": 10,
+      "cpc": 0,
+      "situacao": "coberta",
+      "pagina": {
+        "titulo": "Desentupidora de esgoto: quanto custa, como funciona e quando chamar",
+        "url": "https://desentupebh.com.br/desentupidora-de-esgoto/",
+        "tipo": "artigo",
+        "keyword": "desentupidora de esgoto"
+      },
+      "sugestao": null
+    },
+    {
+      "keyword": "empresa desentupidora de vaso",
+      "volume": 10,
+      "cpc": 0,
+      "situacao": "coberta",
+      "pagina": {
+        "titulo": "Desentupidora de vaso: como desentupir e quando chamar um profissional",
+        "url": "https://desentupebh.com.br/desentupidora-de-vaso/",
+        "tipo": "artigo",
+        "keyword": "desentupidora de vaso"
+      },
+      "sugestao": null
+    },
+    {
+      "keyword": "desentupir banheiro",
+      "volume": 10,
+      "cpc": 0,
+      "situacao": "lacuna",
+      "pagina": null,
+      "sugestao": "artigo"
+    },
+    {
+      "keyword": "limpeza fossa séptica",
+      "volume": 10,
+      "cpc": 47.95,
+      "situacao": "fila",
+      "pagina": {
+        "titulo": "Fossa septica em Belo Horizonte: responder as buscas reais da cidade (1540 buscas/mes somando as variacoes)",
+        "url": null,
+        "tipo": "serviço",
+        "keyword": "fossa septica"
+      },
+      "sugestao": null
+    },
+    {
+      "keyword": "telefone de desentupidora de esgoto",
+      "volume": 10,
+      "cpc": 0,
+      "situacao": "coberta",
+      "pagina": {
+        "titulo": "Desentupidora de esgoto: quanto custa, como funciona e quando chamar",
+        "url": "https://desentupebh.com.br/desentupidora-de-esgoto/",
+        "tipo": "artigo",
+        "keyword": "desentupidora de esgoto"
+      },
+      "sugestao": null
+    },
+    {
+      "keyword": "desentupir encanamento",
+      "volume": 10,
+      "cpc": 36.35,
+      "situacao": "lacuna",
+      "pagina": null,
+      "sugestao": "artigo"
+    },
+    {
+      "keyword": "empresa desentupir esgoto",
+      "volume": 10,
+      "cpc": 0,
+      "situacao": "coberta",
+      "pagina": {
+        "titulo": "Desentupidora de esgoto: quanto custa, como funciona e quando chamar",
+        "url": "https://desentupebh.com.br/desentupidora-de-esgoto/",
+        "tipo": "artigo",
+        "keyword": "desentupidora de esgoto"
+      },
+      "sugestao": null
+    },
+    {
+      "keyword": "desentupidora são vicente",
+      "volume": 10,
+      "cpc": 0,
+      "situacao": "lacuna",
+      "pagina": null,
+      "sugestao": "serviço"
+    },
+    {
+      "keyword": "serviço de limpeza de caixa de gordura",
+      "volume": 10,
+      "cpc": 59.15,
+      "situacao": "fila",
+      "pagina": {
+        "titulo": "Limpeza caixa de gordura em Belo Horizonte: responder as buscas reais da cidade (280 buscas/mes somando as variacoes)",
+        "url": null,
+        "tipo": "serviço",
+        "keyword": "limpeza caixa de gordura"
+      },
+      "sugestao": null
+    },
+    {
+      "keyword": "desentupidora valor",
+      "volume": 10,
+      "cpc": 0,
+      "situacao": "lacuna",
+      "pagina": null,
+      "sugestao": "serviço"
+    },
+    {
+      "keyword": "desentupidora de ralo banheiro",
+      "volume": 10,
+      "cpc": 40.75,
+      "situacao": "coberta",
+      "pagina": {
+        "titulo": "Desentupidora de Ralo: Guia Completo para Desentupir em Casa ou Chamar um Profissional",
+        "url": "https://desentupebh.com.br/desentupidora-de-ralo/",
+        "tipo": "artigo",
+        "keyword": "desentupidora de ralo"
+      },
+      "sugestao": null
+    },
+    {
+      "keyword": "limpa esgoto",
+      "volume": 10,
+      "cpc": 0,
+      "situacao": "lacuna",
+      "pagina": null,
+      "sugestao": "serviço"
+    },
+    {
+      "keyword": "desentupidora em são luís",
+      "volume": 10,
+      "cpc": 0,
+      "situacao": "lacuna",
+      "pagina": null,
+      "sugestao": "serviço"
+    },
+    {
+      "keyword": "desentupidora no bairro",
+      "volume": 10,
+      "cpc": 0,
+      "situacao": "lacuna",
+      "pagina": null,
+      "sugestao": "serviço"
+    },
+    {
+      "keyword": "empresa de desentupimento de cano",
+      "volume": 10,
+      "cpc": 0,
+      "situacao": "coberta",
+      "pagina": {
+        "titulo": "Desentupimento de Canos em BH: Desentupidora ou Encanador? Quem Chamar para Cada Problema",
+        "url": "https://desentupebh.com.br/desentupimento-de-canos-bh-desentupidora-ou-encanador/",
+        "tipo": "artigo",
+        "keyword": "desentupimento de canos"
+      },
+      "sugestao": null
+    },
+    {
+      "keyword": "limpa fossa 24 horas",
+      "volume": 10,
+      "cpc": 0,
+      "situacao": "coberta",
+      "pagina": {
+        "titulo": "Limpa fossa: quanto custa, como é feito e quando limpar",
+        "url": "https://desentupebh.com.br/limpa-fossa/",
+        "tipo": "artigo",
+        "keyword": "limpa fossa"
+      },
+      "sugestao": null
+    },
+    {
+      "keyword": "desentupir canos de esgoto",
+      "volume": 10,
+      "cpc": 48.19,
+      "situacao": "coberta",
+      "pagina": {
+        "titulo": "Desentupimento de Canos em BH: Desentupidora ou Encanador? Quem Chamar para Cada Problema",
+        "url": "https://desentupebh.com.br/desentupimento-de-canos-bh-desentupidora-ou-encanador/",
+        "tipo": "artigo",
+        "keyword": "desentupimento de canos"
+      },
+      "sugestao": null
+    },
+    {
+      "keyword": "desentupir cano de pia",
+      "volume": 10,
+      "cpc": 0,
+      "situacao": "coberta",
+      "pagina": {
+        "titulo": "Desentupimento de Canos em BH: Desentupidora ou Encanador? Quem Chamar para Cada Problema",
+        "url": "https://desentupebh.com.br/desentupimento-de-canos-bh-desentupidora-ou-encanador/",
+        "tipo": "artigo",
+        "keyword": "desentupimento de canos"
+      },
+      "sugestao": null
+    },
+    {
+      "keyword": "empresa limpa fossa",
+      "volume": 10,
+      "cpc": 0,
+      "situacao": "coberta",
+      "pagina": {
+        "titulo": "Limpa fossa: quanto custa, como é feito e quando limpar",
+        "url": "https://desentupebh.com.br/limpa-fossa/",
+        "tipo": "artigo",
+        "keyword": "limpa fossa"
+      },
+      "sugestao": null
+    },
+    {
+      "keyword": "fossa de esgoto",
+      "volume": 10,
+      "cpc": 0,
+      "situacao": "coberta",
+      "pagina": {
+        "titulo": "Fossa para esgoto em Belo Horizonte: como funciona, tipos, instalação e limpeza",
+        "url": "https://desentupebh.com.br/fossa-para-esgoto/",
+        "tipo": "artigo",
+        "keyword": "fossa para esgoto"
+      },
+      "sugestao": null
+    },
+    {
+      "keyword": "higitec desentupidora",
+      "volume": 10,
+      "cpc": 0,
+      "situacao": "lacuna",
+      "pagina": null,
+      "sugestao": "serviço"
+    },
+    {
+      "keyword": "desentupir sanita preço",
+      "volume": 10,
+      "cpc": 0,
+      "situacao": "lacuna",
+      "pagina": null,
+      "sugestao": "artigo"
+    },
+    {
+      "keyword": "desentupidora em ribeirao preto",
+      "volume": 10,
+      "cpc": 0,
+      "situacao": "lacuna",
+      "pagina": null,
+      "sugestao": "serviço"
+    },
+    {
+      "keyword": "valor para desentupir esgoto",
+      "volume": 10,
+      "cpc": 0,
+      "situacao": "coberta",
+      "pagina": {
+        "titulo": "Desentupidora de esgoto: quanto custa, como funciona e quando chamar",
+        "url": "https://desentupebh.com.br/desentupidora-de-esgoto/",
+        "tipo": "artigo",
+        "keyword": "desentupidora de esgoto"
+      },
+      "sugestao": null
+    },
+    {
+      "keyword": "esvaziar fossa preço",
+      "volume": 10,
+      "cpc": 0,
+      "situacao": "lacuna",
+      "pagina": null,
+      "sugestao": "artigo"
+    },
+    {
+      "keyword": "empresa desentupidora de cano",
+      "volume": 10,
+      "cpc": 0,
+      "situacao": "coberta",
+      "pagina": {
+        "titulo": "Desentupimento de Canos em BH: Desentupidora ou Encanador? Quem Chamar para Cada Problema",
+        "url": "https://desentupebh.com.br/desentupimento-de-canos-bh-desentupidora-ou-encanador/",
+        "tipo": "artigo",
+        "keyword": "desentupimento de canos"
+      },
+      "sugestao": null
+    },
+    {
+      "keyword": "desentupir esgoto preço",
+      "volume": 10,
+      "cpc": 0,
+      "situacao": "coberta",
+      "pagina": {
+        "titulo": "Desentupidora de esgoto: quanto custa, como funciona e quando chamar",
+        "url": "https://desentupebh.com.br/desentupidora-de-esgoto/",
+        "tipo": "artigo",
+        "keyword": "desentupidora de esgoto"
+      },
+      "sugestao": null
+    },
+    {
+      "keyword": "desentupidora de caixa de gordura preço",
+      "volume": 10,
+      "cpc": 0,
+      "situacao": "coberta",
+      "pagina": {
+        "titulo": "Desentupidora de Caixa de Gordura: Como Desentupir e Quando Chamar um Profissional",
+        "url": "https://desentupebh.com.br/desentupidora-de-caixa-de-gordura/",
+        "tipo": "artigo",
+        "keyword": "desentupidora de caixa de gordura"
+      },
+      "sugestao": null
+    },
+    {
+      "keyword": "telefone de limpa fossa",
+      "volume": 10,
+      "cpc": 0,
+      "situacao": "coberta",
+      "pagina": {
+        "titulo": "Limpa fossa: quanto custa, como é feito e quando limpar",
+        "url": "https://desentupebh.com.br/limpa-fossa/",
+        "tipo": "artigo",
+        "keyword": "limpa fossa"
+      },
+      "sugestao": null
+    },
+    {
+      "keyword": "desentupidora ponta grossa",
+      "volume": 10,
+      "cpc": 0,
+      "situacao": "lacuna",
+      "pagina": null,
+      "sugestao": "serviço"
+    },
+    {
+      "keyword": "empresa para desentupir vaso sanitário",
+      "volume": 10,
+      "cpc": 0,
+      "situacao": "coberta",
+      "pagina": {
+        "titulo": "Desentupidora de vaso: como desentupir e quando chamar um profissional",
+        "url": "https://desentupebh.com.br/desentupidora-de-vaso/",
+        "tipo": "artigo",
+        "keyword": "desentupidora de vaso"
+      },
+      "sugestao": null
+    },
+    {
+      "keyword": "limpeza fossa séptica preço",
+      "volume": 10,
+      "cpc": 0,
+      "situacao": "fila",
+      "pagina": {
+        "titulo": "Fossa septica em Belo Horizonte: responder as buscas reais da cidade (1540 buscas/mes somando as variacoes)",
+        "url": null,
+        "tipo": "serviço",
+        "keyword": "fossa septica"
+      },
+      "sugestao": null
+    },
+    {
+      "keyword": "desentupidora fossa",
+      "volume": 10,
+      "cpc": 0,
+      "situacao": "lacuna",
+      "pagina": null,
+      "sugestao": "serviço"
+    },
+    {
+      "keyword": "desentupidora são josé",
+      "volume": 10,
+      "cpc": 0,
+      "situacao": "lacuna",
+      "pagina": null,
+      "sugestao": "serviço"
+    },
+    {
+      "keyword": "limpadora de fossa",
+      "volume": 10,
+      "cpc": 0,
+      "situacao": "lacuna",
+      "pagina": null,
+      "sugestao": "serviço"
+    },
+    {
+      "keyword": "desentupidora pia cozinha",
+      "volume": 10,
+      "cpc": 37.92,
+      "situacao": "coberta",
+      "pagina": {
+        "titulo": "Desentupidora de pia: quanto custa e quando chamar",
+        "url": "https://desentupebh.com.br/desentupidora-de-pia/",
+        "tipo": "artigo",
+        "keyword": "desentupidora de pia"
+      },
+      "sugestao": null
+    },
+    {
+      "keyword": "desentupidora de banheiro",
+      "volume": 10,
+      "cpc": 52.3,
+      "situacao": "lacuna",
+      "pagina": null,
+      "sugestao": "serviço"
+    },
+    {
+      "keyword": "limpeza de fossa residencial",
+      "volume": 10,
+      "cpc": 0,
+      "situacao": "fila",
+      "pagina": {
+        "titulo": "Fossa residencial em Belo Horizonte: responder as buscas reais da cidade (720 buscas/mes somando as variacoes)",
+        "url": null,
+        "tipo": "serviço",
+        "keyword": "fossa residencial"
+      },
+      "sugestao": null
+    },
+    {
+      "keyword": "desentupidora urgente",
+      "volume": 10,
+      "cpc": 0,
+      "situacao": "lacuna",
+      "pagina": null,
+      "sugestao": "serviço"
+    },
+    {
+      "keyword": "porto sul desentupidora",
+      "volume": 10,
+      "cpc": 0,
+      "situacao": "lacuna",
+      "pagina": null,
+      "sugestao": "serviço"
+    },
+    {
+      "keyword": "empresa que limpa caixa de gordura",
+      "volume": 10,
+      "cpc": 50.07,
+      "situacao": "lacuna",
+      "pagina": null,
+      "sugestao": "serviço"
+    },
+    {
+      "keyword": "auto fossa",
+      "volume": 10,
+      "cpc": 0,
+      "situacao": "lacuna",
+      "pagina": null,
+      "sugestao": "serviço"
+    },
+    {
+      "keyword": "fossa limpa",
+      "volume": 10,
+      "cpc": 33.35,
+      "situacao": "coberta",
+      "pagina": {
+        "titulo": "Limpa fossa: quanto custa, como é feito e quando limpar",
+        "url": "https://desentupebh.com.br/limpa-fossa/",
+        "tipo": "artigo",
+        "keyword": "limpa fossa"
+      },
+      "sugestao": null
+    },
+    {
+      "keyword": "vaso sanitario entupido",
+      "volume": 10,
+      "cpc": 33.41,
+      "situacao": "fila",
+      "pagina": {
+        "titulo": "Vaso entupido em Belo Horizonte: responder as buscas reais da cidade (50 buscas/mes somando as variacoes)",
+        "url": null,
+        "tipo": "serviço",
+        "keyword": "vaso entupido"
+      },
+      "sugestao": null
+    },
+    {
+      "keyword": "desentupidora santa maria",
+      "volume": 10,
+      "cpc": 0,
+      "situacao": "lacuna",
+      "pagina": null,
+      "sugestao": "serviço"
+    },
+    {
+      "keyword": "serviço de desentupimento de esgoto",
+      "volume": 10,
+      "cpc": 57.86,
+      "situacao": "coberta",
+      "pagina": {
+        "titulo": "Desentupidora de esgoto: quanto custa, como funciona e quando chamar",
+        "url": "https://desentupebh.com.br/desentupidora-de-esgoto/",
+        "tipo": "artigo",
+        "keyword": "desentupidora de esgoto"
+      },
+      "sugestao": null
+    },
+    {
+      "keyword": "desentupidora de caixa de esgoto",
+      "volume": 10,
+      "cpc": 0,
+      "situacao": "coberta",
+      "pagina": {
+        "titulo": "Desentupidora de esgoto: quanto custa, como funciona e quando chamar",
+        "url": "https://desentupebh.com.br/desentupidora-de-esgoto/",
+        "tipo": "artigo",
+        "keyword": "desentupidora de esgoto"
+      },
+      "sugestao": null
+    },
+    {
+      "keyword": "desentupidora de encanamento",
+      "volume": 10,
+      "cpc": 0,
+      "situacao": "lacuna",
+      "pagina": null,
+      "sugestao": "serviço"
+    },
+    {
+      "keyword": "desentupidora higitec",
+      "volume": 10,
+      "cpc": 0,
+      "situacao": "lacuna",
+      "pagina": null,
+      "sugestao": "serviço"
+    },
+    {
+      "keyword": "desentupimentos de canos",
+      "volume": 10,
+      "cpc": 0,
+      "situacao": "coberta",
+      "pagina": {
+        "titulo": "Desentupimento de Canos em BH: Desentupidora ou Encanador? Quem Chamar para Cada Problema",
+        "url": "https://desentupebh.com.br/desentupimento-de-canos-bh-desentupidora-ou-encanador/",
+        "tipo": "artigo",
+        "keyword": "desentupimento de canos"
+      },
+      "sugestao": null
+    },
+    {
+      "keyword": "desentupidora sao carlos",
+      "volume": 10,
+      "cpc": 0,
+      "situacao": "lacuna",
+      "pagina": null,
+      "sugestao": "serviço"
+    },
+    {
+      "keyword": "desentupidora bairro alto",
+      "volume": 10,
+      "cpc": 0,
+      "situacao": "lacuna",
+      "pagina": null,
+      "sugestao": "serviço"
+    },
+    {
+      "keyword": "preço para desentupir esgoto",
+      "volume": 10,
+      "cpc": 30.2,
+      "situacao": "coberta",
+      "pagina": {
+        "titulo": "Desentupidora de esgoto: quanto custa, como funciona e quando chamar",
+        "url": "https://desentupebh.com.br/desentupidora-de-esgoto/",
+        "tipo": "artigo",
+        "keyword": "desentupidora de esgoto"
+      },
+      "sugestao": null
+    },
+    {
+      "keyword": "desentupidora são caetano do sul",
+      "volume": 10,
+      "cpc": 0,
+      "situacao": "lacuna",
+      "pagina": null,
+      "sugestao": "serviço"
+    },
+    {
+      "keyword": "empresa de desentupimentos",
+      "volume": 10,
+      "cpc": 0,
+      "situacao": "coberta",
+      "pagina": {
+        "titulo": "Desentupidora em Belo Horizonte: guia de preços, bairros e plantão",
+        "url": "https://desentupebh.com.br/desentupidora-em-belo-horizonte/",
+        "tipo": "artigo",
+        "keyword": "desentupidora em belo horizonte"
+      },
+      "sugestao": null
+    },
+    {
+      "keyword": "empresa para desentupir ralo",
+      "volume": 10,
+      "cpc": 0,
+      "situacao": "coberta",
+      "pagina": {
+        "titulo": "Desentupidora de Ralo: Guia Completo para Desentupir em Casa ou Chamar um Profissional",
+        "url": "https://desentupebh.com.br/desentupidora-de-ralo/",
+        "tipo": "artigo",
+        "keyword": "desentupidora de ralo"
+      },
+      "sugestao": null
+    },
+    {
+      "keyword": "desentupidor de pia profissional",
+      "volume": 10,
+      "cpc": 44.31,
+      "situacao": "coberta",
+      "pagina": {
+        "titulo": "Desentupidora de pia: quanto custa e quando chamar",
+        "url": "https://desentupebh.com.br/desentupidora-de-pia/",
+        "tipo": "artigo",
+        "keyword": "desentupidora de pia"
+      },
+      "sugestao": null
+    },
+    {
+      "keyword": "desentupidora em sao vicente",
+      "volume": 10,
+      "cpc": 0,
+      "situacao": "lacuna",
+      "pagina": null,
+      "sugestao": "serviço"
+    },
+    {
+      "keyword": "limpa fossa porto alegre",
+      "volume": 10,
+      "cpc": 0,
+      "situacao": "lacuna",
+      "pagina": null,
+      "sugestao": "serviço"
+    },
+    {
+      "keyword": "empresa desentupidora de ralos",
+      "volume": 10,
+      "cpc": 0,
+      "situacao": "coberta",
+      "pagina": {
+        "titulo": "Desentupidora de Ralo: Guia Completo para Desentupir em Casa ou Chamar um Profissional",
+        "url": "https://desentupebh.com.br/desentupidora-de-ralo/",
+        "tipo": "artigo",
+        "keyword": "desentupidora de ralo"
+      },
+      "sugestao": null
     }
   ],
   "paginas": [
-    {
-      "url": "https://desentupebh.com.br/desentupidora-em-belo-horizonte/",
-      "titulo": "Desentupidora em Belo Horizonte: guia de preços, bairros e plantão",
-      "tipo": "artigo",
-      "keyword": "desentupidora em belo horizonte",
-      "buscas": [
-        {
-          "keyword": "desentupidora",
-          "volume": 2400,
-          "cpc": 15.79
-        },
-        {
-          "keyword": "desentupidora em bh",
-          "volume": 720,
-          "cpc": 18.18
-        },
-        {
-          "keyword": "desentupidora belo horizonte",
-          "volume": 320,
-          "cpc": 26.77
-        },
-        {
-          "keyword": "desentupidora perto de mim",
-          "volume": 70,
-          "cpc": 24.64
-        },
-        {
-          "keyword": "desentupimentos",
-          "volume": 70,
-          "cpc": 18.55
-        },
-        {
-          "keyword": "desentupimento",
-          "volume": 70,
-          "cpc": 6.93
-        },
-        {
-          "keyword": "desentupidora em belo horizonte",
-          "volume": 50,
-          "cpc": 21.99
-        },
-        {
-          "keyword": "desentupidora bh preço",
-          "volume": 40,
-          "cpc": 19.6
-        },
-        {
-          "keyword": "empresa desentupidora",
-          "volume": 30,
-          "cpc": 22.3
-        },
-        {
-          "keyword": "desentupidora 24h",
-          "volume": 30,
-          "cpc": 13.84
-        },
-        {
-          "keyword": "desentupidora bh org",
-          "volume": 30,
-          "cpc": 0
-        },
-        {
-          "keyword": "desentupidoras",
-          "volume": 20,
-          "cpc": 9.83
-        },
-        {
-          "keyword": "desentupidora preço",
-          "volume": 10,
-          "cpc": 3.5
-        },
-        {
-          "keyword": "empresa de desentupimento",
-          "volume": 10,
-          "cpc": 15.97
-        }
-      ],
-      "volume_total": 3870
-    },
     {
       "url": "https://desentupebh.com.br/desentupidora-de-vaso/",
       "titulo": "Desentupidora de vaso: como desentupir e quando chamar um profissional",
@@ -1777,42 +3288,57 @@
         {
           "keyword": "desentupidora de vaso",
           "volume": 1000,
-          "cpc": 5.02
+          "cpc": 46.63
+        },
+        {
+          "keyword": "desentupidor de vaso",
+          "volume": 1000,
+          "cpc": 46.63
         },
         {
           "keyword": "desentupir vaso",
           "volume": 260,
-          "cpc": 8.55
+          "cpc": 39.81
         },
         {
           "keyword": "desentupidora vaso",
           "volume": 260,
-          "cpc": 8.55
+          "cpc": 39.81
         },
         {
           "keyword": "desentupir o vaso",
           "volume": 260,
-          "cpc": 8.55
+          "cpc": 39.81
         },
         {
           "keyword": "desentupir um vaso",
           "volume": 260,
-          "cpc": 8.55
+          "cpc": 39.81
+        },
+        {
+          "keyword": "desentupimento vaso",
+          "volume": 260,
+          "cpc": 39.81
+        },
+        {
+          "keyword": "vaso desentupidor",
+          "volume": 260,
+          "cpc": 39.81
         },
         {
           "keyword": "desentupidora de vaso sanitário",
           "volume": 170,
-          "cpc": 6.49
+          "cpc": 43.02
         },
         {
           "keyword": "desentupir vaso sanitário",
           "volume": 110,
-          "cpc": 9.54
+          "cpc": 30.42
         },
         {
           "keyword": "desentupir o vaso sanitário",
           "volume": 110,
-          "cpc": 9.54
+          "cpc": 30.42
         },
         {
           "keyword": "desentupindo vaso sanitário",
@@ -1820,22 +3346,206 @@
           "cpc": 9.54
         },
         {
+          "keyword": "produto para desentupir vaso",
+          "volume": 110,
+          "cpc": 7.57
+        },
+        {
+          "keyword": "desentupidor para vaso sanitário",
+          "volume": 110,
+          "cpc": 30.42
+        },
+        {
+          "keyword": "produto desentupir vaso",
+          "volume": 110,
+          "cpc": 7.57
+        },
+        {
+          "keyword": "desentupir vasos sanitários",
+          "volume": 110,
+          "cpc": 30.42
+        },
+        {
+          "keyword": "vaso sanitário desentupir",
+          "volume": 110,
+          "cpc": 30.42
+        },
+        {
+          "keyword": "com desentupir vaso sanitario",
+          "volume": 70,
+          "cpc": 2.36
+        },
+        {
           "keyword": "desentupindo vaso",
           "volume": 30,
-          "cpc": 0.12
+          "cpc": 50.59
+        },
+        {
+          "keyword": "desentupidor vaso",
+          "volume": 30,
+          "cpc": 50.59
         },
         {
           "keyword": "desentupir vaso sanitario",
           "volume": 20,
-          "cpc": 0.1
+          "cpc": 38.79
+        },
+        {
+          "keyword": "desentupidora de vaso bh",
+          "volume": 20,
+          "cpc": 63.21
         },
         {
           "keyword": "desentupidora vaso sanitário",
           "volume": 20,
           "cpc": 0.19
+        },
+        {
+          "keyword": "desentupidor de vaso sanitario",
+          "volume": 20,
+          "cpc": 36.6
+        },
+        {
+          "keyword": "desentupimento vaso sanitário",
+          "volume": 20,
+          "cpc": 39.39
+        },
+        {
+          "keyword": "desentupidor vaso sanitário",
+          "volume": 20,
+          "cpc": 39.39
+        },
+        {
+          "keyword": "desentupidor de vaso caseiro",
+          "volume": 20,
+          "cpc": 27.99
+        },
+        {
+          "keyword": "desentupidora vaso sanitario",
+          "volume": 10,
+          "cpc": 81.67
+        },
+        {
+          "keyword": "empresa desentupidora de vaso",
+          "volume": 10,
+          "cpc": 0
+        },
+        {
+          "keyword": "empresa para desentupir vaso sanitário",
+          "volume": 10,
+          "cpc": 0
         }
       ],
-      "volume_total": 2610
+      "volume_total": 4910
+    },
+    {
+      "url": "https://desentupebh.com.br/desentupidora-em-belo-horizonte/",
+      "titulo": "Desentupidora em Belo Horizonte: guia de preços, bairros e plantão",
+      "tipo": "artigo",
+      "keyword": "desentupidora em belo horizonte",
+      "buscas": [
+        {
+          "keyword": "desentupidora",
+          "volume": 2400,
+          "cpc": 57.32
+        },
+        {
+          "keyword": "desentupidora em bh",
+          "volume": 720,
+          "cpc": 56.48
+        },
+        {
+          "keyword": "desentupidora bh",
+          "volume": 590,
+          "cpc": 52.8
+        },
+        {
+          "keyword": "desentupidora belo horizonte",
+          "volume": 320,
+          "cpc": 91.7
+        },
+        {
+          "keyword": "desentupidora perto de mim",
+          "volume": 70,
+          "cpc": 71.58
+        },
+        {
+          "keyword": "desentupimentos",
+          "volume": 70,
+          "cpc": 42.04
+        },
+        {
+          "keyword": "desentupimento",
+          "volume": 70,
+          "cpc": 47.89
+        },
+        {
+          "keyword": "desentupidora em belo horizonte",
+          "volume": 50,
+          "cpc": 65.76
+        },
+        {
+          "keyword": "desentupidora 24 horas bh",
+          "volume": 50,
+          "cpc": 53.68
+        },
+        {
+          "keyword": "desentupidora bh preço",
+          "volume": 40,
+          "cpc": 45.34
+        },
+        {
+          "keyword": "empresa desentupidora",
+          "volume": 30,
+          "cpc": 67.32
+        },
+        {
+          "keyword": "desentupidora 24h",
+          "volume": 30,
+          "cpc": 64.72
+        },
+        {
+          "keyword": "desentupidoras",
+          "volume": 30,
+          "cpc": 30.99
+        },
+        {
+          "keyword": "desentupidores",
+          "volume": 30,
+          "cpc": 30.99
+        },
+        {
+          "keyword": "desentupidora bh org",
+          "volume": 20,
+          "cpc": 0
+        },
+        {
+          "keyword": "empresa de desentupimento",
+          "volume": 20,
+          "cpc": 85.23
+        },
+        {
+          "keyword": "desentupidora preço",
+          "volume": 10,
+          "cpc": 0
+        },
+        {
+          "keyword": "24h desentupidora bh",
+          "volume": 10,
+          "cpc": 0
+        },
+        {
+          "keyword": "empresas de desentupimentos",
+          "volume": 10,
+          "cpc": 0
+        },
+        {
+          "keyword": "empresa de desentupimentos",
+          "volume": 10,
+          "cpc": 0
+        }
+      ],
+      "volume_total": 4580
     },
     {
       "url": "https://desentupebh.com.br/desentupidora-de-pia/",
@@ -1846,12 +3556,32 @@
         {
           "keyword": "desentupidora de pia",
           "volume": 480,
-          "cpc": 6.33
+          "cpc": 50.94
+        },
+        {
+          "keyword": "desentupidor de pia",
+          "volume": 480,
+          "cpc": 50.94
+        },
+        {
+          "keyword": "desentupir pia de cozinha",
+          "volume": 90,
+          "cpc": 31.63
+        },
+        {
+          "keyword": "desentupir pias de cozinha",
+          "volume": 90,
+          "cpc": 31.63
         },
         {
           "keyword": "desentupir pia",
           "volume": 50,
-          "cpc": 10.53
+          "cpc": 38.74
+        },
+        {
+          "keyword": "desentupidora de pia de cozinha",
+          "volume": 50,
+          "cpc": 46.73
         },
         {
           "keyword": "desentupir pias",
@@ -1859,22 +3589,57 @@
           "cpc": 10.53
         },
         {
+          "keyword": "desentupimento de pia de cozinha",
+          "volume": 50,
+          "cpc": 46.73
+        },
+        {
           "keyword": "desentupir pia banheiro",
           "volume": 20,
-          "cpc": 6.52
+          "cpc": 25.98
         },
         {
           "keyword": "desentupir pia do banheiro",
           "volume": 20,
-          "cpc": 6.52
+          "cpc": 25.98
         },
         {
           "keyword": "desentupindo pia",
           "volume": 20,
-          "cpc": 0.17
+          "cpc": 50.3
+        },
+        {
+          "keyword": "desentupidor pia",
+          "volume": 20,
+          "cpc": 50.3
+        },
+        {
+          "keyword": "desentupir pia cozinha",
+          "volume": 10,
+          "cpc": 33.97
+        },
+        {
+          "keyword": "desentupir pia da cozinha",
+          "volume": 10,
+          "cpc": 33.97
+        },
+        {
+          "keyword": "empresa desentupidora de pia",
+          "volume": 10,
+          "cpc": 68.83
+        },
+        {
+          "keyword": "desentupidora pia cozinha",
+          "volume": 10,
+          "cpc": 37.92
+        },
+        {
+          "keyword": "desentupidor de pia profissional",
+          "volume": 10,
+          "cpc": 44.31
         }
       ],
-      "volume_total": 640
+      "volume_total": 1470
     },
     {
       "url": "https://desentupebh.com.br/desentupidora-de-esgoto/",
@@ -1885,37 +3650,42 @@
         {
           "keyword": "desentupidora de esgoto",
           "volume": 260,
-          "cpc": 16.59
+          "cpc": 56.54
         },
         {
           "keyword": "desentupidora esgoto",
           "volume": 140,
-          "cpc": 11.46
+          "cpc": 40.44
+        },
+        {
+          "keyword": "desentupidora de esgoto em bh",
+          "volume": 20,
+          "cpc": 75.15
+        },
+        {
+          "keyword": "desentupidora de esgoto bh",
+          "volume": 20,
+          "cpc": 75.15
         },
         {
           "keyword": "desentupir esgoto",
-          "volume": 20,
-          "cpc": 22.05
-        },
-        {
-          "keyword": "desentupidora de cano de esgoto",
-          "volume": 20,
-          "cpc": 11.35
+          "volume": 10,
+          "cpc": 39.59
         },
         {
           "keyword": "desentupindo esgoto",
-          "volume": 20,
-          "cpc": 22.05
+          "volume": 10,
+          "cpc": 39.59
         },
         {
           "keyword": "desentupidora de esgoto residencial",
           "volume": 10,
-          "cpc": 0
+          "cpc": 55.37
         },
         {
           "keyword": "empresa desentupidora de esgoto",
           "volume": 10,
-          "cpc": 17.82
+          "cpc": 82.46
         },
         {
           "keyword": "desentupimentos esgotos",
@@ -1930,49 +3700,223 @@
         {
           "keyword": "desentupimento de esgoto preço",
           "volume": 10,
-          "cpc": 6.93
+          "cpc": 33.86
         },
         {
           "keyword": "empresa de desentupimento de esgoto",
           "volume": 10,
-          "cpc": 38.69
+          "cpc": 0
         },
         {
           "keyword": "empresa de desentupir esgoto",
           "volume": 10,
-          "cpc": 17.82
-        },
-        {
-          "keyword": "desentupir cano de esgoto",
-          "volume": 10,
-          "cpc": 7.89
+          "cpc": 82.46
         },
         {
           "keyword": "empresa para desentupir esgoto",
           "volume": 10,
-          "cpc": 14.05
-        }
-      ],
-      "volume_total": 550
-    },
-    {
-      "url": "https://desentupebh.com.br/desentupidora-em-venda-nova/",
-      "titulo": "Desentupidora em Venda Nova: preço, 24 horas e como agir",
-      "tipo": "artigo",
-      "keyword": "desentupidora em venda nova",
-      "buscas": [
-        {
-          "keyword": "desentupidora venda nova",
-          "volume": 110,
-          "cpc": 17.71
+          "cpc": 0
         },
         {
-          "keyword": "desentupidora em venda nova",
-          "volume": 110,
-          "cpc": 17.71
+          "keyword": "desentupir caixa de esgoto",
+          "volume": 10,
+          "cpc": 0
+        },
+        {
+          "keyword": "desentupidora de esgoto 24 horas",
+          "volume": 10,
+          "cpc": 0
+        },
+        {
+          "keyword": "telefone de desentupidora de esgoto",
+          "volume": 10,
+          "cpc": 0
+        },
+        {
+          "keyword": "empresa desentupir esgoto",
+          "volume": 10,
+          "cpc": 0
+        },
+        {
+          "keyword": "valor para desentupir esgoto",
+          "volume": 10,
+          "cpc": 0
+        },
+        {
+          "keyword": "desentupir esgoto preço",
+          "volume": 10,
+          "cpc": 0
+        },
+        {
+          "keyword": "serviço de desentupimento de esgoto",
+          "volume": 10,
+          "cpc": 57.86
+        },
+        {
+          "keyword": "desentupidora de caixa de esgoto",
+          "volume": 10,
+          "cpc": 0
+        },
+        {
+          "keyword": "preço para desentupir esgoto",
+          "volume": 10,
+          "cpc": 30.2
         }
       ],
-      "volume_total": 220
+      "volume_total": 630
+    },
+    {
+      "url": "https://desentupebh.com.br/desentupidora-de-ralo/",
+      "titulo": "Desentupidora de Ralo: Guia Completo para Desentupir em Casa ou Chamar um Profissional",
+      "tipo": "artigo",
+      "keyword": "desentupidora de ralo",
+      "buscas": [
+        {
+          "keyword": "desentupidora de ralo",
+          "volume": 110,
+          "cpc": 57.16
+        },
+        {
+          "keyword": "desentupir ralo banheiro",
+          "volume": 70,
+          "cpc": 42.11
+        },
+        {
+          "keyword": "desentupir ralo do banheiro",
+          "volume": 70,
+          "cpc": 42.11
+        },
+        {
+          "keyword": "desentupir banheiro ralo",
+          "volume": 70,
+          "cpc": 42.11
+        },
+        {
+          "keyword": "desentupir o ralo do banheiro",
+          "volume": 70,
+          "cpc": 42.11
+        },
+        {
+          "keyword": "desentupidor ralo banheiro",
+          "volume": 70,
+          "cpc": 42.11
+        },
+        {
+          "keyword": "desentupidora de ralo de banheiro",
+          "volume": 40,
+          "cpc": 47.94
+        },
+        {
+          "keyword": "desentupir ralo",
+          "volume": 20,
+          "cpc": 54.9
+        },
+        {
+          "keyword": "desentupir ralo de banheiro",
+          "volume": 10,
+          "cpc": 40.75
+        },
+        {
+          "keyword": "desentupidora de ralo banheiro",
+          "volume": 10,
+          "cpc": 40.75
+        },
+        {
+          "keyword": "empresa para desentupir ralo",
+          "volume": 10,
+          "cpc": 0
+        },
+        {
+          "keyword": "empresa desentupidora de ralos",
+          "volume": 10,
+          "cpc": 0
+        }
+      ],
+      "volume_total": 560
+    },
+    {
+      "url": "https://desentupebh.com.br/desentupimento-de-canos-bh-desentupidora-ou-encanador/",
+      "titulo": "Desentupimento de Canos em BH: Desentupidora ou Encanador? Quem Chamar para Cada Problema",
+      "tipo": "artigo",
+      "keyword": "desentupimento de canos",
+      "buscas": [
+        {
+          "keyword": "desentupimento de canos",
+          "volume": 110,
+          "cpc": 45.92
+        },
+        {
+          "keyword": "desentupidor de canos",
+          "volume": 110,
+          "cpc": 45.92
+        },
+        {
+          "keyword": "desentupidora de cano de esgoto",
+          "volume": 20,
+          "cpc": 11.35
+        },
+        {
+          "keyword": "desentupidor de cano de esgoto",
+          "volume": 20,
+          "cpc": 43.64
+        },
+        {
+          "keyword": "desentupir canos",
+          "volume": 10,
+          "cpc": 34.95
+        },
+        {
+          "keyword": "desentupir canos cozinha",
+          "volume": 10,
+          "cpc": 0
+        },
+        {
+          "keyword": "desentupir cano de esgoto",
+          "volume": 10,
+          "cpc": 48.19
+        },
+        {
+          "keyword": "desentupidores de canos",
+          "volume": 10,
+          "cpc": 0
+        },
+        {
+          "keyword": "empresa de desentupir canos",
+          "volume": 10,
+          "cpc": 0
+        },
+        {
+          "keyword": "desentupidora de canos residenciais",
+          "volume": 10,
+          "cpc": 0
+        },
+        {
+          "keyword": "empresa de desentupimento de cano",
+          "volume": 10,
+          "cpc": 0
+        },
+        {
+          "keyword": "desentupir canos de esgoto",
+          "volume": 10,
+          "cpc": 48.19
+        },
+        {
+          "keyword": "desentupir cano de pia",
+          "volume": 10,
+          "cpc": 0
+        },
+        {
+          "keyword": "empresa desentupidora de cano",
+          "volume": 10,
+          "cpc": 0
+        },
+        {
+          "keyword": "desentupimentos de canos",
+          "volume": 10,
+          "cpc": 0
+        }
+      ],
+      "volume_total": 370
     },
     {
       "url": "https://desentupebh.com.br/limpa-fossa/",
@@ -1983,17 +3927,22 @@
         {
           "keyword": "limpa fossa",
           "volume": 90,
-          "cpc": 2.29
+          "cpc": 24.69
         },
         {
           "keyword": "limpa fossas",
           "volume": 90,
-          "cpc": 2.29
+          "cpc": 24.69
         },
         {
           "keyword": "camioes limpa fossas",
           "volume": 20,
           "cpc": 6.1
+        },
+        {
+          "keyword": "caminhao limpa fossa",
+          "volume": 20,
+          "cpc": 24.76
         },
         {
           "keyword": "limpa fossa preço",
@@ -2004,6 +3953,45 @@
           "keyword": "caminhão limpa fossa preço",
           "volume": 10,
           "cpc": 0
+        },
+        {
+          "keyword": "limpa fossa 24 horas",
+          "volume": 10,
+          "cpc": 0
+        },
+        {
+          "keyword": "empresa limpa fossa",
+          "volume": 10,
+          "cpc": 0
+        },
+        {
+          "keyword": "telefone de limpa fossa",
+          "volume": 10,
+          "cpc": 0
+        },
+        {
+          "keyword": "fossa limpa",
+          "volume": 10,
+          "cpc": 33.35
+        }
+      ],
+      "volume_total": 280
+    },
+    {
+      "url": "https://desentupebh.com.br/desentupidora-em-venda-nova/",
+      "titulo": "Desentupidora em Venda Nova: preço, 24 horas e como agir",
+      "tipo": "artigo",
+      "keyword": "desentupidora em venda nova",
+      "buscas": [
+        {
+          "keyword": "desentupidora venda nova",
+          "volume": 110,
+          "cpc": 69.27
+        },
+        {
+          "keyword": "desentupidora em venda nova",
+          "volume": 110,
+          "cpc": 69.27
         }
       ],
       "volume_total": 220
@@ -2017,29 +4005,29 @@
         {
           "keyword": "desentupidora pampulha",
           "volume": 140,
-          "cpc": 19.63
+          "cpc": 50.12
         }
       ],
       "volume_total": 140
     },
     {
-      "url": "https://desentupebh.com.br/desentupidora-de-ralo/",
-      "titulo": "Desentupidora de Ralo: Guia Completo para Desentupir em Casa ou Chamar um Profissional",
+      "url": "https://desentupebh.com.br/desentupidora-barreiro-bh/",
+      "titulo": "Desentupidora Barreiro BH 24h: atendimento urgente, orçamento gratuito e chegada rápida",
       "tipo": "artigo",
-      "keyword": "desentupidora de ralo",
+      "keyword": "desentupidora barreiro",
       "buscas": [
         {
-          "keyword": "desentupidora de ralo",
-          "volume": 110,
-          "cpc": 11.88
+          "keyword": "desentupidora barreiro",
+          "volume": 70,
+          "cpc": 72.43
         },
         {
-          "keyword": "desentupir ralo",
-          "volume": 20,
-          "cpc": 16.7
+          "keyword": "desentupidora no barreiro",
+          "volume": 70,
+          "cpc": 72.43
         }
       ],
-      "volume_total": 130
+      "volume_total": 140
     },
     {
       "url": "https://desentupebh.com.br/desentupidora-de-caixa-de-gordura/",
@@ -2050,25 +4038,59 @@
         {
           "keyword": "desentupidora de caixa de gordura",
           "volume": 30,
-          "cpc": 11.55
+          "cpc": 63.02
         },
         {
           "keyword": "desentupir caixa de gordura",
           "volume": 20,
-          "cpc": 14.03
+          "cpc": 42.73
         },
         {
           "keyword": "caixa de gordura desentupir",
           "volume": 20,
-          "cpc": 14.03
+          "cpc": 42.73
         },
         {
           "keyword": "desentupindo caixa de gordura",
           "volume": 20,
-          "cpc": 14.03
+          "cpc": 42.73
+        },
+        {
+          "keyword": "desentupidora caixa de gordura",
+          "volume": 10,
+          "cpc": 49.73
+        },
+        {
+          "keyword": "desentupidora de caixa de gordura preço",
+          "volume": 10,
+          "cpc": 0
         }
       ],
-      "volume_total": 90
+      "volume_total": 110
+    },
+    {
+      "url": "https://desentupebh.com.br/fossa-ecologica-belo-horizonte/",
+      "titulo": "Fossa ecológica em Belo Horizonte: como funciona e quando chamar um profissional",
+      "tipo": "artigo",
+      "keyword": "fossa ecológica",
+      "buscas": [
+        {
+          "keyword": "fossa ecológica",
+          "volume": 30,
+          "cpc": 1.15
+        },
+        {
+          "keyword": "fossa ecologica",
+          "volume": 30,
+          "cpc": 1.15
+        },
+        {
+          "keyword": "fossa septica ecologica",
+          "volume": 20,
+          "cpc": 2.36
+        }
+      ],
+      "volume_total": 80
     },
     {
       "url": "https://desentupebh.com.br/desentupidora-24-horas/",
@@ -2079,7 +4101,7 @@
         {
           "keyword": "desentupidora 24 horas",
           "volume": 70,
-          "cpc": 11.17
+          "cpc": 51.56
         }
       ],
       "volume_total": 70
@@ -2092,25 +4114,40 @@
       "buscas": [
         {
           "keyword": "fossa para esgoto",
-          "volume": 40,
-          "cpc": 0.09
+          "volume": 30,
+          "cpc": 0
+        },
+        {
+          "keyword": "fossa esgoto",
+          "volume": 30,
+          "cpc": 0
+        },
+        {
+          "keyword": "fossa de esgoto",
+          "volume": 10,
+          "cpc": 0
         }
       ],
-      "volume_total": 40
+      "volume_total": 70
     },
     {
-      "url": "https://desentupebh.com.br/fossa-ecologica-belo-horizonte/",
-      "titulo": "Fossa ecológica em Belo Horizonte: como funciona e quando chamar um profissional",
+      "url": "https://desentupebh.com.br/desentupidora-manual-belo-horizonte/",
+      "titulo": "Desentupidora manual em Belo Horizonte: como escolher, usar e quando chamar um profissional",
       "tipo": "artigo",
-      "keyword": "fossa ecológica",
+      "keyword": "desentupidora manual",
       "buscas": [
         {
-          "keyword": "fossa ecológica",
+          "keyword": "desentupidora manual",
           "volume": 30,
-          "cpc": 0.09
+          "cpc": 0.04
+        },
+        {
+          "keyword": "desentupidor manual",
+          "volume": 30,
+          "cpc": 15.6
         }
       ],
-      "volume_total": 30
+      "volume_total": 60
     },
     {
       "url": "https://desentupebh.com.br/?p=131",
@@ -2139,75 +4176,122 @@
   ],
   "a_enriquecer": [
     {
-      "url": "https://desentupebh.com.br/desentupidora-em-belo-horizonte/",
-      "titulo": "Desentupidora em Belo Horizonte: guia de preços, bairros e plantão",
-      "faltam": 6,
-      "volume": 150,
+      "url": "https://desentupebh.com.br/desentupidora-de-pia/",
+      "titulo": "Desentupidora de pia: quanto custa e quando chamar",
+      "faltam": 11,
+      "volume": 780,
       "sem": [
-        "desentupidora bh preço",
-        "empresa desentupidora",
-        "desentupidora 24h",
-        "desentupidora bh org",
-        "desentupidora preço",
-        "empresa de desentupimento"
+        "desentupidor de pia",
+        "desentupir pias de cozinha",
+        "desentupidora de pia de cozinha",
+        "desentupir pias",
+        "desentupir pia banheiro",
+        "desentupir pia do banheiro",
+        "desentupindo pia",
+        "desentupidor pia"
       ]
     },
     {
       "url": "https://desentupebh.com.br/desentupidora-de-vaso/",
       "titulo": "Desentupidora de vaso: como desentupir e quando chamar um profissional",
-      "faltam": 2,
-      "volume": 140,
+      "faltam": 12,
+      "volume": 770,
       "sem": [
         "desentupindo vaso sanitário",
-        "desentupindo vaso"
+        "produto para desentupir vaso",
+        "desentupidor para vaso sanitário",
+        "produto desentupir vaso",
+        "desentupir vasos sanitários",
+        "vaso sanitário desentupir",
+        "desentupindo vaso",
+        "desentupidor de vaso sanitario"
+      ]
+    },
+    {
+      "url": "https://desentupebh.com.br/desentupimento-de-canos-bh-desentupidora-ou-encanador/",
+      "titulo": "Desentupimento de Canos em BH: Desentupidora ou Encanador? Quem Chamar para Cada Problema",
+      "faltam": 14,
+      "volume": 260,
+      "sem": [
+        "desentupidor de canos",
+        "desentupidora de cano de esgoto",
+        "desentupidor de cano de esgoto",
+        "desentupir canos",
+        "desentupir canos cozinha",
+        "desentupir cano de esgoto",
+        "desentupidores de canos",
+        "empresa de desentupir canos"
+      ]
+    },
+    {
+      "url": "https://desentupebh.com.br/desentupidora-em-belo-horizonte/",
+      "titulo": "Desentupidora em Belo Horizonte: guia de preços, bairros e plantão",
+      "faltam": 10,
+      "volume": 210,
+      "sem": [
+        "desentupidora bh preço",
+        "empresa desentupidora",
+        "desentupidora 24h",
+        "desentupidores",
+        "desentupidora bh org",
+        "empresa de desentupimento",
+        "desentupidora preço",
+        "24h desentupidora bh"
+      ]
+    },
+    {
+      "url": "https://desentupebh.com.br/desentupidora-de-ralo/",
+      "titulo": "Desentupidora de Ralo: Guia Completo para Desentupir em Casa ou Chamar um Profissional",
+      "faltam": 6,
+      "volume": 210,
+      "sem": [
+        "desentupir banheiro ralo",
+        "desentupidor ralo banheiro",
+        "desentupidora de ralo de banheiro",
+        "desentupidora de ralo banheiro",
+        "empresa para desentupir ralo",
+        "empresa desentupidora de ralos"
       ]
     },
     {
       "url": "https://desentupebh.com.br/desentupidora-de-esgoto/",
       "titulo": "Desentupidora de esgoto: quanto custa, como funciona e quando chamar",
-      "faltam": 11,
-      "volume": 130,
+      "faltam": 15,
+      "volume": 150,
       "sem": [
-        "desentupidora de cano de esgoto",
         "desentupindo esgoto",
         "desentupidora de esgoto residencial",
         "empresa desentupidora de esgoto",
         "desentupimentos esgotos",
         "desentupimentos de esgotos",
         "desentupimento de esgoto preço",
-        "empresa de desentupimento de esgoto"
-      ]
-    },
-    {
-      "url": "https://desentupebh.com.br/desentupidora-de-pia/",
-      "titulo": "Desentupidora de pia: quanto custa e quando chamar",
-      "faltam": 4,
-      "volume": 110,
-      "sem": [
-        "desentupir pias",
-        "desentupir pia banheiro",
-        "desentupir pia do banheiro",
-        "desentupindo pia"
+        "empresa de desentupimento de esgoto",
+        "empresa de desentupir esgoto"
       ]
     },
     {
       "url": "https://desentupebh.com.br/limpa-fossa/",
       "titulo": "Limpa fossa: quanto custa, como é feito e quando limpar",
-      "faltam": 2,
-      "volume": 110,
+      "faltam": 6,
+      "volume": 150,
       "sem": [
         "limpa fossas",
-        "camioes limpa fossas"
+        "camioes limpa fossas",
+        "limpa fossa 24 horas",
+        "empresa limpa fossa",
+        "telefone de limpa fossa",
+        "fossa limpa"
       ]
     },
     {
       "url": "https://desentupebh.com.br/desentupidora-de-caixa-de-gordura/",
       "titulo": "Desentupidora de Caixa de Gordura: Como Desentupir e Quando Chamar um Profissional",
-      "faltam": 2,
-      "volume": 40,
+      "faltam": 3,
+      "volume": 50,
       "sem": [
         "caixa de gordura desentupir",
-        "desentupindo caixa de gordura"
+        "desentupindo caixa de gordura",
+        "desentupidora de caixa de gordura preço"
       ]
     }
   ]
