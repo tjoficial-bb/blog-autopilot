@@ -98,7 +98,7 @@ def ranking_br_latam() -> dict:
     br = ranking(CAPITAIS_BR, NICHOS_BR, "pt", "Brazil", "ranking-capitais-br.json")
     linhas, falhas = [], []
     for cid, est, pais in CIDADES_LATAM:
-        r = ranking([(cid, est)], NICHOS_ES, "es", pais, f"_tmp.json")
+        r = ranking([(cid, est)], NICHOS_ES, "es", pais, "ranking-latam.json")
         for l in r["linhas"]:
             l["cidade"] = f"{cid}, {pais}"
             linhas.append(l)
