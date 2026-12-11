@@ -50,7 +50,7 @@ def ranking(cidades=CIDADES, nichos=NICHOS) -> dict:
             com_cpc = [(m[k]["volume"], m[k]["cpc"]) for k in ks if k in m and m[k]["volume"] and m[k]["cpc"]]
             peso = sum(v for v, _ in com_cpc)
             cpc = round(sum(v * c for v, c in com_cpc) / peso, 2) if peso else 0.0
-            idx = [m[k]["indice"] for k in ks if k in m and m[k].get("indice") is not None and m[k]["volume"]]
+            idx = [int(m[k]["indice"]) for k in ks if k in m and m[k].get("indice") is not None and m[k]["volume"]]
             linhas.append({"cidade": f"{cidade}, {estado}", "nicho": nicho, "buscas_mes": vol, "cpc": cpc,
                            "valor_cliques": round(vol * cpc), "anuncios_0a100": round(sum(idx) / len(idx)) if idx else None,
                            "termos": {k: m.get(k, {}).get("volume", 0) for k in ks}})
