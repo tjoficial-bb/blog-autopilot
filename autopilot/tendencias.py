@@ -78,6 +78,35 @@ def subindo_google(semente: str, pais: str, lingua: str) -> list[dict[str, Any]]
     return sorted(ach, key=lambda a: -a["crescimento"])[:25]
 
 
+def em_alta_agora(blog, pais: str) -> list[dict[str, Any]]:
+    """Google Trends 'em alta agora' (feed publico do Trends) filtrado pelo assunto do blog.
+    So entra o que tem relacao com as sementes/categorias do blog. Falha em silencio (rede bloqueada etc.)."""
+    import requests
+    import xml.etree.ElementTree as ET
+    try:
+        r = requests.get(f"https://trends.google.com/trending/rss?geo={pais}", timeout=20, headers={"User-Agent": "Mozilla/5.0"})
+        r.raise_for_status()
+        root = ET.fromstring(r.content)
+    except Exception:  # noqa: BLE001
+        return []
+    ns = {"ht": "https://trends.google.com/trending/rss"}
+    termos: set[str] = set()
+    for sem, cat in sementes(blog):
+        termos |= {w for w in re.findall(r"\w{5,}", _norm(sem + " " + cat))}
+    for c in read_json(blog.data_dir / "nichos.json", []) or []:
+        for x in c.get("seeds") or []:
+            termos |= {w for w in re.findall(r"\w{5,}", _norm(x))}
+    out = []
+    for it in root.iter("item"):
+        t = (it.findtext("title") or "").strip()
+        noticias = " ".join((n.findtext("ht:news_item_title", namespaces=ns) or "") for n in it.findall("ht:news_item", ns))
+        trf = it.findtext("ht:approx_traffic", namespaces=ns) or ""
+        txt = _norm(t + " " + noticias)
+        if t and any(w[:5] in txt for w in termos):
+            out.append({"keyword": t, "crescimento": 3000.0, "trafego": trf, "agora": True})
+    return out
+
+
 def rodar(blog, max_novas: int = MAX_NOVAS) -> list[str]:
     from . import google_ads
     usar_google = google_ads.enabled()
@@ -100,11 +129,14 @@ def rodar(blog, max_novas: int = MAX_NOVAS) -> list[str]:
         relatorio.append({"semente": semente, "categoria": categoria, "subindo": achadas[:25]})
         for a in achadas:
             candidatos.append({**a, "semente": semente, "categoria": categoria})
+    for a in em_alta_agora(blog, pais):
+        candidatos.append({**a, "semente": "em alta agora", "categoria": ""})
+        msgs.append(f"em alta agora no Google Trends: {a['keyword']} ({a['trafego']})")
     novas, vistas = [], set()
     for c in sorted(candidatos, key=lambda x: -x["crescimento"]):
         kw = _norm(c["keyword"])
         if (len(kw) < 4 or len(kw.split()) < 2 or kw in vistas or kw in feitas or kw in na_fila
-                or kw == _norm(c["semente"]) or BLOQUEIO.search(kw)):
+                or (kw == _norm(c["semente"])) or BLOQUEIO.search(kw)):
             continue
         vistas.add(kw)
         cresc = "explodindo (Breakout)" if c["crescimento"] >= 5000 else f"+{int(c['crescimento'])}%"
