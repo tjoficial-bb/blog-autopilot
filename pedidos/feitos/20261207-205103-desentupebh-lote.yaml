@@ -1,0 +1,190 @@
+artigos:
+- blog: desentupebh
+  keyword: desentupidora nova lima
+  publicar: sim
+- blog: desentupebh
+  keyword: desentupidora em lagoa santa
+  publicar: sim
+- blog: desentupebh
+  keyword: desentupidora bh
+  publicar: sim
+- blog: desentupebh
+  keyword: desentupidora bh
+  publicar: sim
+- blog: desentupebh
+  keyword: desentupidora de vaso bh
+  publicar: sim
+- blog: desentupebh
+  keyword: vaso entupido
+  publicar: sim
+- blog: desentupebh
+  keyword: desentupir vaso com garrafa pet
+  publicar: sim
+- blog: desentupebh
+  keyword: desentupir pia de cozinha
+  publicar: sim
+- blog: desentupebh
+  keyword: desentupir ralo do banheiro
+  publicar: sim
+- blog: desentupebh
+  keyword: fossa septica
+  publicar: sim
+- blog: desentupebh
+  keyword: biodigestor fossa séptica
+  publicar: sim
+- blog: desentupebh
+  keyword: limpeza de fossa
+  publicar: sim
+- blog: desentupebh
+  keyword: desentupidora 24 horas bh
+  publicar: sim
+- blog: desentupebh
+  keyword: desentupidora bh
+  publicar: sim
+- blog: desentupebh
+  keyword: ralo do banheiro entupido
+  publicar: sim
+- blog: desentupebh
+  keyword: desentupimento de canos
+  publicar: sim
+- blog: desentupebh
+  keyword: desentupidora manual
+  publicar: sim
+resultados:
+- blog: desentupebh
+  keyword: desentupidora nova lima
+  publicar: sim
+  erro: "         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\
+    \  File \"/home/runner/work/blog-autopilot/blog-autopilot/autopilot/pipeline.py\"\
+    , line 287, in run_one\n    raise RuntimeError(f\"'{item['keyword']}' tem a mesma\
+    \ intencao de busca do post {canibal}: \"\nRuntimeError: 'desentupidora nova lima'\
+    \ tem a mesma intencao de busca do post https://desentupebh.com.br/desentupidora-em-venda-nova/:\
+    \ melhore aquele em vez de criar outro (evita canibalizacao no Google)\n"
+- blog: desentupebh
+  keyword: desentupidora em lagoa santa
+  publicar: sim
+  erro: "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\
+    \  File \"/home/runner/work/blog-autopilot/blog-autopilot/autopilot/pipeline.py\"\
+    , line 287, in run_one\n    raise RuntimeError(f\"'{item['keyword']}' tem a mesma\
+    \ intencao de busca do post {canibal}: \"\nRuntimeError: 'desentupidora em lagoa\
+    \ santa' tem a mesma intencao de busca do post https://desentupebh.com.br/desentupidora-em-belo-horizonte/:\
+    \ melhore aquele em vez de criar outro (evita canibalizacao no Google)\n"
+- blog: desentupebh
+  keyword: desentupidora bh
+  publicar: sim
+  erro: ",\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\
+    \  File \"/home/runner/work/blog-autopilot/blog-autopilot/autopilot/pipeline.py\"\
+    , line 287, in run_one\n    raise RuntimeError(f\"'{item['keyword']}' tem a mesma\
+    \ intencao de busca do post {canibal}: \"\nRuntimeError: 'desentupidora bh' tem\
+    \ a mesma intencao de busca do post https://desentupebh.com.br/desentupidora-em-belo-horizonte/:\
+    \ melhore aquele em vez de criar outro (evita canibalizacao no Google)\n"
+- blog: desentupebh
+  keyword: desentupidora bh
+  publicar: sim
+  pulado: pedido repetido
+- blog: desentupebh
+  keyword: desentupidora de vaso bh
+  publicar: sim
+  erro: "ar,\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\
+    \  File \"/home/runner/work/blog-autopilot/blog-autopilot/autopilot/pipeline.py\"\
+    , line 287, in run_one\n    raise RuntimeError(f\"'{item['keyword']}' tem a mesma\
+    \ intencao de busca do post {canibal}: \"\nRuntimeError: 'desentupidora de vaso\
+    \ bh' tem a mesma intencao de busca do post https://desentupebh.com.br/desentupidora-de-vaso/:\
+    \ melhore aquele em vez de criar outro (evita canibalizacao no Google)\n"
+- blog: desentupebh
+  keyword: vaso entupido
+  publicar: sim
+  erro: "icar=publicar,\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\
+    \  File \"/home/runner/work/blog-autopilot/blog-autopilot/autopilot/pipeline.py\"\
+    , line 287, in run_one\n    raise RuntimeError(f\"'{item['keyword']}' tem a mesma\
+    \ intencao de busca do post {canibal}: \"\nRuntimeError: 'vaso entupido' tem a\
+    \ mesma intencao de busca do post https://desentupebh.com.br/desentupidora-de-vaso/:\
+    \ melhore aquele em vez de criar outro (evita canibalizacao no Google)\n"
+- blog: desentupebh
+  keyword: desentupir vaso com garrafa pet
+  publicar: sim
+  erro: "       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\
+    \  File \"/home/runner/work/blog-autopilot/blog-autopilot/autopilot/pipeline.py\"\
+    , line 287, in run_one\n    raise RuntimeError(f\"'{item['keyword']}' tem a mesma\
+    \ intencao de busca do post {canibal}: \"\nRuntimeError: 'desentupir vaso com\
+    \ garrafa pet' tem a mesma intencao de busca do post https://desentupebh.com.br/desentupidora-de-vaso/:\
+    \ melhore aquele em vez de criar outro (evita canibalizacao no Google)\n"
+- blog: desentupebh
+  keyword: desentupir pia de cozinha
+  publicar: sim
+  erro: "ar,\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\
+    \  File \"/home/runner/work/blog-autopilot/blog-autopilot/autopilot/pipeline.py\"\
+    , line 287, in run_one\n    raise RuntimeError(f\"'{item['keyword']}' tem a mesma\
+    \ intencao de busca do post {canibal}: \"\nRuntimeError: 'desentupir pia de cozinha'\
+    \ tem a mesma intencao de busca do post https://desentupebh.com.br/desentupidora-de-pia/:\
+    \ melhore aquele em vez de criar outro (evita canibalizacao no Google)\n"
+- blog: desentupebh
+  keyword: desentupir ralo do banheiro
+  publicar: sim
+  erro: "\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\
+    \  File \"/home/runner/work/blog-autopilot/blog-autopilot/autopilot/pipeline.py\"\
+    , line 287, in run_one\n    raise RuntimeError(f\"'{item['keyword']}' tem a mesma\
+    \ intencao de busca do post {canibal}: \"\nRuntimeError: 'desentupir ralo do banheiro'\
+    \ tem a mesma intencao de busca do post https://desentupebh.com.br/desentupidora-de-ralo/:\
+    \ melhore aquele em vez de criar outro (evita canibalizacao no Google)\n"
+- blog: desentupebh
+  keyword: fossa septica
+  publicar: sim
+  erro: "publicar=publicar,\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\
+    \  File \"/home/runner/work/blog-autopilot/blog-autopilot/autopilot/pipeline.py\"\
+    , line 287, in run_one\n    raise RuntimeError(f\"'{item['keyword']}' tem a mesma\
+    \ intencao de busca do post {canibal}: \"\nRuntimeError: 'fossa septica' tem a\
+    \ mesma intencao de busca do post https://desentupebh.com.br/fossa-para-esgoto/:\
+    \ melhore aquele em vez de criar outro (evita canibalizacao no Google)\n"
+- blog: desentupebh
+  keyword: biodigestor fossa séptica
+  publicar: sim
+  erro: "licar,\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\
+    \  File \"/home/runner/work/blog-autopilot/blog-autopilot/autopilot/pipeline.py\"\
+    , line 287, in run_one\n    raise RuntimeError(f\"'{item['keyword']}' tem a mesma\
+    \ intencao de busca do post {canibal}: \"\nRuntimeError: 'biodigestor fossa séptica'\
+    \ tem a mesma intencao de busca do post https://desentupebh.com.br/fossa-para-esgoto/:\
+    \ melhore aquele em vez de criar outro (evita canibalizacao no Google)\n"
+- blog: desentupebh
+  keyword: limpeza de fossa
+  publicar: sim
+  erro: "), publicar=publicar,\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\
+    \  File \"/home/runner/work/blog-autopilot/blog-autopilot/autopilot/pipeline.py\"\
+    , line 287, in run_one\n    raise RuntimeError(f\"'{item['keyword']}' tem a mesma\
+    \ intencao de busca do post {canibal}: \"\nRuntimeError: 'limpeza de fossa' tem\
+    \ a mesma intencao de busca do post https://desentupebh.com.br/limpa-fossa/: melhore\
+    \ aquele em vez de criar outro (evita canibalizacao no Google)\n"
+- blog: desentupebh
+  keyword: desentupidora 24 horas bh
+  publicar: sim
+  erro: ",\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\
+    \  File \"/home/runner/work/blog-autopilot/blog-autopilot/autopilot/pipeline.py\"\
+    , line 287, in run_one\n    raise RuntimeError(f\"'{item['keyword']}' tem a mesma\
+    \ intencao de busca do post {canibal}: \"\nRuntimeError: 'desentupidora 24 horas\
+    \ bh' tem a mesma intencao de busca do post https://desentupebh.com.br/desentupidora-24-horas/:\
+    \ melhore aquele em vez de criar outro (evita canibalizacao no Google)\n"
+- blog: desentupebh
+  keyword: desentupidora bh
+  publicar: sim
+  pulado: pedido repetido
+- blog: desentupebh
+  keyword: ralo do banheiro entupido
+  publicar: sim
+  erro: "r,\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\
+    \  File \"/home/runner/work/blog-autopilot/blog-autopilot/autopilot/pipeline.py\"\
+    , line 287, in run_one\n    raise RuntimeError(f\"'{item['keyword']}' tem a mesma\
+    \ intencao de busca do post {canibal}: \"\nRuntimeError: 'ralo do banheiro entupido'\
+    \ tem a mesma intencao de busca do post https://desentupebh.com.br/desentupidora-de-ralo/:\
+    \ melhore aquele em vez de criar outro (evita canibalizacao no Google)\n"
+- blog: desentupebh
+  keyword: desentupimento de canos
+  publicar: sim
+  url: https://desentupebh.com.br/desentupimento-de-canos-bh-desentupidora-ou-encanador/
+  palavras: 3430
+  nota: 86.3
+- blog: desentupebh
+  keyword: desentupidora manual
+  publicar: sim
+  url: https://desentupebh.com.br/desentupidora-manual-belo-horizonte/
+  palavras: 2095
+  nota: 91.1
