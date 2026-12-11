@@ -101,8 +101,8 @@ def em_alta_agora(blog, pais: str) -> list[dict[str, Any]]:
         t = (it.findtext("title") or "").strip()
         noticias = " ".join((n.findtext("ht:news_item_title", namespaces=ns) or "") for n in it.findall("ht:news_item", ns))
         trf = it.findtext("ht:approx_traffic", namespaces=ns) or ""
-        txt = _norm(t + " " + noticias)
-        if t and any(w[:5] in txt for w in termos):
+        txt = _norm(t)  # so o titulo da tendencia (as noticias trazem muito ruido)
+        if t and any(w[:6] in txt for w in termos if len(w) >= 6):
             out.append({"keyword": t, "crescimento": 3000.0, "trafego": trf, "agora": True})
     return out
 
