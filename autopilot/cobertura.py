@@ -257,7 +257,7 @@ def faltando(blog, cob: dict | None = None) -> list[dict]:
     return sorted(out, key=lambda x: -x["volume"])
 
 
-def enriquecer(blog, max_por_dia: int = 2, forcar: bool = False) -> list[str]:
+def enriquecer(blog, max_por_dia: int = 2, forcar: bool = False, so_url: str = "") -> list[str]:
     from .refresh import refresh_one
     cob = calcular(blog)
     if not cob:
@@ -265,7 +265,12 @@ def enriquecer(blog, max_por_dia: int = 2, forcar: bool = False) -> list[str]:
     est = cob.get("enriquecidas") or {}
     rec = (datetime.now() - timedelta(days=30)).strftime("%Y-%m-%d")
     hoje = datetime.now().strftime("%Y-%m-%d")
-    fila = [f for f in faltando(blog, cob) if (est.get(f["url"]) or "") < rec]
+    if so_url:  # botao "melhorar esta pagina": so ela, sem esperar os 30 dias
+        fila = [f for f in faltando(blog, cob) if f["url"].rstrip("/") == so_url.rstrip("/")]
+        forcar = True
+        max_por_dia = 1
+    else:
+        fila = [f for f in faltando(blog, cob) if (est.get(f["url"]) or "") < rec]
     msgs = []
     ja_hoje = sum(1 for d in est.values() if d == hoje)
     for f in fila[: max(0, max_por_dia - (0 if forcar else ja_hoje))]:

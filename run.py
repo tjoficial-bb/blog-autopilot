@@ -893,7 +893,10 @@ def main() -> None:
                 if (args.kw or "") in ("", "completar", "atualizar", "tudo"):
                     for m in cobertura.completar(b):
                         print(f"[{key}] FILA: {m}")
-                if (args.kw or "") in ("enriquecer", "tudo"):
+                if (args.kw or "").startswith("enriquecer:"):
+                    for m in cobertura.enriquecer(b, so_url=args.kw.split(":", 1)[1]):
+                        print(f"[{key}] MELHORIA: {m}")
+                elif (args.kw or "") in ("enriquecer", "tudo"):
                     for m in cobertura.enriquecer(b, max_por_dia=3, forcar=True):
                         print(f"[{key}] MELHORIA: {m}")
             except Exception:  # noqa: BLE001
