@@ -937,6 +937,18 @@ def main() -> None:
     if args.acao in ("aluguel-ranking", "aluguel-estrategia", "aluguel-conectar"):
         from autopilot import aluguel
         kw = args.kw or ""
+        if args.acao == "aluguel-ranking" and kw.upper().startswith("EUA"):  # pesquisa nichos x cidades dos EUA (Google Ads)
+            from autopilot import eua
+            res = eua.ranking()
+            print(f"EUA moeda={res['moeda']} cidades_com_erro={len(res['falhas'])} {res['falhas'][:3]}")
+            for x in res["linhas"][:40]:
+                print(f"EUA {x['nicho']:<13} | {x['cidade']:<26} | {x['buscas_mes']:>5} buscas | cpc {x['cpc']:>6} | valor {x['valor_cliques']:>6} | anuncios {x['anuncios_0a100']}")
+            tot: dict[str, list] = {}
+            for x in res["linhas"]:
+                tot.setdefault(x["nicho"], []).append(x)
+            for n, ls in tot.items():
+                print(f"EUA-NICHO {n:<13} | media {round(sum(l['buscas_mes'] for l in ls) / len(ls))} buscas/cidade | cpc medio {round(sum(l['cpc'] for l in ls) / len(ls), 2)}")
+            return
         if args.acao == "aluguel-ranking":  # "Belo Horizonte, MG|desentupidora;chaveiro"
             cidade, _, nichos = kw.partition("|")
             r = aluguel.ranking(cidade, nichos.split(";"))

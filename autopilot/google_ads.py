@@ -262,3 +262,24 @@ def testar_cidade(cidade: str = "Belo Horizonte,State of Minas Gerais,Brazil", p
         return f"ERRO: {str(e)[:300]}"
     finally:
         _off["v"] = ligado
+
+
+def moeda() -> str:
+    """Moeda da conta de anuncios (os lances/CPC do Planejador vem nela)."""
+    try:
+        d = _post("googleAds:search", {"query": "SELECT customer.currency_code FROM customer LIMIT 1"})
+        return (d.get("results") or [{}])[0].get("customer", {}).get("currencyCode") or "?"
+    except Exception:  # noqa: BLE001
+        return "?"
+
+
+def metricas(keywords: list[str], geo: str, lang: str = "en", country: str = "US") -> dict[str, dict[str, Any]]:
+    """Volume/mes, CPC (lance medio de topo de pagina) e concorrencia de anuncios de cada palavra, filtrado por um local."""
+    out: dict[str, dict[str, Any]] = {}
+    for i in range(0, len(keywords), 700):
+        d = _post("generateKeywordHistoricalMetrics", {"keywords": keywords[i:i + 700], **_alvo(country, lang, geo)})
+        for r in d.get("results", []):
+            m = r.get("keywordMetrics") or {}
+            out[str(r.get("text", "")).lower()] = {"volume": int(m.get("avgMonthlySearches") or 0), "cpc": _cpc(m) or 0.0,
+                                                   "competicao": m.get("competition"), "indice": m.get("competitionIndex")}
+    return out
