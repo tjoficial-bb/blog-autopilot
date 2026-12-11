@@ -24,3 +24,10 @@ resultados:
     \ port=443): Max retries exceeded with url: /wp-json/wp/v2/posts?per_page=100&page=1&status=publish&_fields=id%2Clink%2Cslug%2Ctitle%2Cexcerpt%2Ccontent%2Ccategories%2Cdate\
     \ (Caused by NameResolutionError(\"HTTPSConnection(host='brasmed.fr', port=443):\
     \ Failed to resolve 'brasmed.fr' ([Errno -2] Name or service not known)\"))\n"
+- blog: brasmed_fr
+  keyword: akkermansia muciniphila
+  erro: "/site-packages/requests/adapters.py\", line 729, in send\n    raise ConnectionError(e,\
+    \ request=request)\nrequests.exceptions.ConnectionError: HTTPSConnectionPool(host='brasmed.fr',\
+    \ port=443): Max retries exceeded with url: /wp-json/wp/v2/posts?per_page=100&page=1&status=publish&_fields=id%2Clink%2Cslug%2Ctitle%2Cexcerpt%2Ccontent%2Ccategories%2Cdate\
+    \ (Caused by NameResolutionError(\"HTTPSConnection(host='brasmed.fr', port=443):\
+    \ Failed to resolve 'brasmed.fr' ([Errno -2] Name or service not known)\"))\n"
