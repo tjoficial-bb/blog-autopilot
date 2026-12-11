@@ -149,6 +149,38 @@ def _cpc(m: dict[str, Any]) -> float | None:
     return round(sum(v) / len(v) / 1e6, 2) if v else None
 
 
+_MESES = {m: i for i, m in enumerate(["JANUARY","FEBRUARY","MARCH","APRIL","MAY","JUNE","JULY","AUGUST","SEPTEMBER","OCTOBER","NOVEMBER","DECEMBER"], 1)}
+
+
+def crescimento(m: dict[str, Any]) -> tuple[float | None, int]:
+    """Alta das buscas: ultimos 3 meses x os 3 meses anteriores (e x o mesmo periodo do ano passado, se houver).
+    Devolve (% de alta, media mensal dos ultimos 3 meses). Usa o maior dos dois comparativos."""
+    mv = sorted(((int(x.get("year", 0)), _MESES.get(str(x.get("month")), 0), int(x.get("monthlySearches") or 0))
+                 for x in m.get("monthlySearchVolumes") or []))
+    if len(mv) < 6:
+        return None, 0
+    ult = [x[2] for x in mv[-3:]]
+    ant = [x[2] for x in mv[-6:-3]]
+    a = sum(ult) / 3
+    base = [sum(ant) / 3]
+    if len(mv) >= 12:
+        base.append(sum(x[2] for x in mv[-15:-12]) / 3 if len(mv) >= 15 else sum(x[2] for x in mv[:3]) / 3)
+    b = max(base)
+    return (round((a - b) / max(b, 10) * 100) if a >= 30 else None), int(a)
+
+
+def tendencias_google(seeds: list[str], country: str, lang: str, limit: int = 500) -> list[dict[str, Any]]:
+    """Ideias do Keyword Planner com o crescimento recente (so Google, sem DataForSEO)."""
+    corpo = {"keywordSeed": {"keywords": [s[:80] for s in seeds[:20]]}, "pageSize": min(limit, 1000), **_alvo(country, lang)}
+    out = []
+    for r in _post("generateKeywordIdeas", corpo).get("results", []):
+        m = r.get("keywordIdeaMetrics") or {}
+        g, rec = crescimento(m)
+        if r.get("text") and g is not None:
+            out.append({"keyword": r["text"], "crescimento": float(g), "volume": rec, "cpc": _cpc(m)})
+    return out
+
+
 def keyword_ideas(seeds: list[str], country: str, lang: str, limit: int = 300, geo: str | None = None) -> list[dict[str, Any]]:
     """Mesmo formato do dataforseo.keyword_ideas: keyword, volume, competition, cpc."""
     corpo = {"keywordSeed": {"keywords": [s[:80] for s in seeds[:20]]}, "pageSize": min(max(limit, 50), 1000),

@@ -71,9 +71,18 @@ def subindo(semente: str, pais: str, lingua: str) -> list[dict[str, Any]]:
     return achadas
 
 
+def subindo_google(semente: str, pais: str, lingua: str) -> list[dict[str, Any]]:
+    """Sem DataForSEO: buscas da semente que mais cresceram no Keyword Planner (3 meses x periodo anterior)."""
+    from . import google_ads
+    ach = [a for a in google_ads.tendencias_google([semente], pais, lingua) if a["crescimento"] >= 40 and a["volume"] >= 50]
+    return sorted(ach, key=lambda a: -a["crescimento"])[:25]
+
+
 def rodar(blog, max_novas: int = MAX_NOVAS) -> list[str]:
-    if not dataforseo.enabled():
-        return ["DataForSEO nao configurado (DATAFORSEO_LOGIN / DATAFORSEO_PASSWORD)"]
+    from . import google_ads
+    usar_google = google_ads.enabled()
+    if not usar_google and not dataforseo.enabled():
+        return ["Nem Google Ads nem DataForSEO configurados"]
     pais, lingua = str(blog.get("country") or "US").upper(), str(blog.get("language_code") or "en")
     fila = read_json(blog.data_dir / "queue.json", []) or []
     feitas = {_norm(h.get("keyword")) for h in read_json(blog.data_dir / "history.json", []) or []}
@@ -81,7 +90,7 @@ def rodar(blog, max_novas: int = MAX_NOVAS) -> list[str]:
     msgs, candidatos, relatorio = [], [], []
     for semente, categoria in sementes(blog):
         try:
-            achadas = subindo(semente, pais, lingua)
+            achadas = subindo_google(semente, pais, lingua) if usar_google else subindo(semente, pais, lingua)
         except dataforseo.LimiteDataForSEO as e:
             msgs.append(str(e))
             break
@@ -100,7 +109,7 @@ def rodar(blog, max_novas: int = MAX_NOVAS) -> list[str]:
         vistas.add(kw)
         cresc = "explodindo (Breakout)" if c["crescimento"] >= 5000 else f"+{int(c['crescimento'])}%"
         novas.append({"keyword": c["keyword"], "secondary": [], "intent": "informational", "article_type": None, "angle": None,
-                      "why": f"Em alta no Google Trends ({pais}, 90 dias): {cresc}, relacionada a '{c['semente']}'",
+                      "why": f"Em alta no Google ({pais}, {'Keyword Planner, 3 meses' if usar_google else 'Trends, 90 dias'}): {cresc}, relacionada a '{c['semente']}'",
                       "priority": 0, "category": c["categoria"] or None, "product_id": None, "volume": None,
                       "difficulty": None, "cpc": None, "origem": "tendencias", "added_at": _agora().strftime("%Y-%m-%dT%H:%M:%S")})
         if len(novas) >= max_novas:
