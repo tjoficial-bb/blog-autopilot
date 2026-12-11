@@ -48,3 +48,12 @@ resultados:
     \ intencao de busca do post {canibal}: \"\nRuntimeError: 'vaso entupido' tem a\
     \ mesma intencao de busca do post https://desentupebh.com.br/desentupidora-de-vaso/:\
     \ melhore aquele em vez de criar outro (evita canibalizacao no Google)\n"
+- blog: desentupebh
+  keyword: desentupir vaso com garrafa pet
+  publicar: sim
+  erro: "       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\
+    \  File \"/home/runner/work/blog-autopilot/blog-autopilot/autopilot/pipeline.py\"\
+    , line 287, in run_one\n    raise RuntimeError(f\"'{item['keyword']}' tem a mesma\
+    \ intencao de busca do post {canibal}: \"\nRuntimeError: 'desentupir vaso com\
+    \ garrafa pet' tem a mesma intencao de busca do post https://desentupebh.com.br/desentupidora-de-vaso/:\
+    \ melhore aquele em vez de criar outro (evita canibalizacao no Google)\n"
