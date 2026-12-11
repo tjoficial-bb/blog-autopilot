@@ -107,3 +107,38 @@ def ranking_br_latam() -> dict:
     lat = {"atualizado": datetime.now().isoformat(timespec="seconds"), "moeda": br["moeda"], "linhas": linhas, "falhas": falhas}
     write_json(DATA_DIR / "aluguel" / "ranking-latam.json", lat)
     return {"br": br, "latam": lat}
+
+
+def comparar_desentupidora() -> dict:
+    """Mesmos termos de busca do desentupebh (sem os que citam BH ou bairros) medidos em cada capital + BH de referencia."""
+    import re
+    from .storage import read_json
+    e = read_json(DATA_DIR / "aluguel" / "desentupidora-belo-horizonte.json", {})
+    locais = {x.lower() for x in (e.get("bairros") or [])} | {"bh", "belo horizonte", "mg", "minas", "nova lima", "contagem", "betim"}
+    termos = []
+    for i in e.get("ideias") or []:
+        k = i["keyword"].lower()
+        if any(re.search(rf"\b{re.escape(l)}\b", k) for l in locais if l):
+            continue
+        termos.append(k)
+    termos = termos[:60]
+    cidades = [("Belo Horizonte", "State of Minas Gerais"), ("Sao Paulo", "State of Sao Paulo")] + CAPITAIS_BR
+    linhas, falhas = [], []
+    for cidade, estado in cidades:
+        try:
+            geo = google_ads.geo_por_nome(f"{cidade},{estado},Brazil", "pt")
+            m = google_ads.metricas(termos, geo, "pt") if geo else {}
+        except Exception as ex:  # noqa: BLE001
+            falhas.append(f"{cidade}: {str(ex)[:100]}")
+            continue
+        g = lambda k: m.get(k) or m.get(google_ads._sa(k)) or {}  # noqa: E731
+        vol = sum(g(k).get("volume", 0) for k in termos)
+        pesos = [(g(k)["volume"], g(k)["cpc"]) for k in termos if g(k).get("volume") and g(k).get("cpc")]
+        cpc = round(sum(v * c for v, c in pesos) / sum(v for v, _ in pesos), 2) if pesos else 0
+        idx = [(g(k)["volume"], int(g(k)["indice"])) for k in termos if g(k).get("volume") and g(k).get("indice") is not None]
+        anun = round(sum(v * i for v, i in idx) / sum(v for v, _ in idx)) if idx else None
+        linhas.append({"cidade": cidade, "buscas_mes": vol, "cpc": cpc, "valor_cliques": round(vol * cpc), "anuncios_0a100": anun})
+    linhas.sort(key=lambda x: -x["buscas_mes"])
+    res = {"atualizado": datetime.now().isoformat(timespec="seconds"), "n_termos": len(termos), "linhas": linhas, "falhas": falhas}
+    write_json(DATA_DIR / "aluguel" / "desentupidora-capitais.json", res)
+    return res

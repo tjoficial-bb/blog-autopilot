@@ -940,6 +940,13 @@ def main() -> None:
     if args.acao in ("aluguel-ranking", "aluguel-estrategia", "aluguel-conectar"):
         from autopilot import aluguel
         kw = args.kw or ""
+        if args.acao == "aluguel-ranking" and kw.upper().startswith("DESENTUPIDORA-CAPITAIS"):
+            from autopilot import eua
+            res = eua.comparar_desentupidora()
+            print(f"DESENT termos={res['n_termos']} falhas={res['falhas'][:3]}")
+            for x in res["linhas"]:
+                print(f"DESENT {x['cidade']:<22} | {x['buscas_mes']:>6} buscas/mes | cpc {x['cpc']:>6} | valor {x['valor_cliques']:>7} | anuncios {x['anuncios_0a100']}")
+            return
         if args.acao == "aluguel-ranking" and kw.upper().startswith(("BR-LATAM", "LATAM")):  # capitais do Brasil e cidades da America Latina (Google Ads)
             from autopilot import eua
             res = eua.ranking_br_latam()
