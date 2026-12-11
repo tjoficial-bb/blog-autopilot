@@ -946,6 +946,8 @@ def main() -> None:
             tot: dict[str, list] = {}
             for x in res["linhas"]:
                 tot.setdefault(x["nicho"], []).append(x)
+            for x in res["linhas"][:8]:
+                print(f"EUA-TERMOS {x['nicho']} {x['cidade']}: {x['termos']}")
             for n, ls in tot.items():
                 print(f"EUA-NICHO {n:<13} | media {round(sum(l['buscas_mes'] for l in ls) / len(ls))} buscas/cidade | cpc medio {round(sum(l['cpc'] for l in ls) / len(ls), 2)}")
             return

@@ -269,8 +269,8 @@ def moeda() -> str:
     try:
         d = _post("googleAds:search", {"query": "SELECT customer.currency_code FROM customer LIMIT 1"})
         return (d.get("results") or [{}])[0].get("customer", {}).get("currencyCode") or "?"
-    except Exception:  # noqa: BLE001
-        return "?"
+    except Exception as e:  # noqa: BLE001
+        return "?(" + str(e)[:80] + ")"
 
 
 def metricas(keywords: list[str], geo: str, lang: str = "en", country: str = "US") -> dict[str, dict[str, Any]]:

@@ -12,12 +12,12 @@ from .config import DATA_DIR
 from .storage import write_json
 
 NICHOS = {
-    "plumbing": ["plumber", "emergency plumber", "drain cleaning", "clogged drain", "sewer line repair", "water heater repair"],
+    "plumbing": ["emergency plumber", "plumber near me", "drain cleaning", "sewer line repair", "water heater repair", "burst pipe repair"],
     "tree service": ["tree removal", "tree service", "tree trimming", "stump grinding", "emergency tree removal"],
     "concrete": ["concrete contractor", "concrete driveway", "concrete repair", "concrete patio"],
     "drywall": ["drywall repair", "drywall contractor", "drywall installation", "water damaged drywall"],
     "water damage": ["water damage restoration", "water damage repair", "flood cleanup", "mold remediation"],
-    "roofing": ["roofer", "roof repair", "roofing contractor", "roof replacement"],
+    "roofing": ["roof repair", "roofing company", "roofing contractor", "roof replacement"],
 }
 
 # cidades de porte medio (cerca de 100 a 300 mil habitantes), de varias regioes
