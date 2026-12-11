@@ -157,7 +157,7 @@ def cmd_pedidos(blogs, arquivo: str | None = None) -> None:
                         cmd += ["--ids", str(item.get("keyword") or "")]
                     elif item["acao"] == "nicho":
                         cmd += ["--tema", str(item.get("keyword") or "")]
-                    elif item["acao"] in ("trocar-link", "links", "concorrencia", "temas-decidir", "adsense-nichos", "dominios-expirados", "concorrentes-aluguel", "aluguel-cobertura", "adsense-pronto", "ativo-lote") and item.get("keyword"):
+                    elif item["acao"] in ("trocar-link", "links", "concorrencia", "temas-decidir", "adsense-nichos", "dominios-expirados", "concorrentes-aluguel", "aluguel-cobertura", "adsense-pronto", "ativo-lote", "duplicados") and item.get("keyword"):
                         cmd += ["--kw", str(item["keyword"])]
                     rc = _sp.run(cmd).returncode
                     resultados.append({**item, "ok": rc == 0})

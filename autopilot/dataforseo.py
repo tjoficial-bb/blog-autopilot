@@ -225,11 +225,15 @@ def difficulty(keywords: list[str], country: str, lang: str) -> dict[str, int]:
     """Dificuldade organica 0-100 (quanto menor, mais facil ranquear)."""
     if not keywords:
         return {}
-    result = _post("dataforseo_labs/google/bulk_keyword_difficulty/live", [{
-        "keywords": keywords[:1000],
-        "location_code": LOCATIONS.get(country.upper(), 2840),
-        "language_code": lang,
-    }])
+    try:
+        result = _post("dataforseo_labs/google/bulk_keyword_difficulty/live", [{
+            "keywords": keywords[:1000],
+            "location_code": LOCATIONS.get(country.upper(), 2840),
+            "language_code": lang,
+        }])
+    except RuntimeError as e:  # sem saldo/indisponivel: quem chamou segue so com os dados do Google
+        print(f"Dificuldade do DataForSEO indisponivel ({str(e)[:90]}); seguindo sem ela")
+        return {}
     items = (result[0].get("items") if result else None) or []
     return {i["keyword"]: i.get("keyword_difficulty") for i in items if i.get("keyword")}
 
@@ -257,12 +261,22 @@ def opportunities(seeds: list[str], country: str, lang: str, top: int = 60) -> l
     """Ideias + volume + dificuldade, ordenadas por oportunidade (volume alto, dificuldade baixa)."""
     try:
         ideas = keyword_ideas(seeds, country, lang)
-        kd = difficulty([i["keyword"] for i in ideas[:300]], country, lang)
-        for i in ideas:
-            i["difficulty"] = kd.get(i["keyword"])
     except RuntimeError as e:
-        print(f"Google Ads endpoint indisponivel ({str(e)[:200]}); usando DataForSEO Labs")
+        print(f"Google Ads indisponivel ({str(e)[:160]}); usando DataForSEO Labs")
         ideas = labs_ideas(seeds, country, lang)
+        kd = {}
+    else:
+        try:
+            kd = difficulty([i["keyword"] for i in ideas[:300]], country, lang)
+        except RuntimeError as e:  # sem saldo no DataForSEO: segue so com o Google (dificuldade estimada pela concorrencia de anuncios)
+            print(f"Dificuldade indisponivel ({str(e)[:100]}); seguindo so com dados do Google")
+            kd = {}
+    for i in ideas:
+        if i.get("difficulty") is None:
+            i["difficulty"] = kd.get(i["keyword"])
+        if i["difficulty"] is None:  # estimativa: concorrencia de anuncios do Google (so um indicio de disputa)
+            c = str(i.get("competition") or "").upper()
+            i["difficulty"] = {"LOW": 30, "MEDIUM": 50, "HIGH": 70}.get(c, None)
     for i in ideas:
         d = i["difficulty"] if i["difficulty"] is not None else 50
         # sites pequenos: dificuldade pesa muito mais que volume
