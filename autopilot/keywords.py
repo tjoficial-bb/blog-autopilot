@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import os
+import re
 import time
 from datetime import date, timedelta
 from typing import Any
@@ -170,8 +171,24 @@ Regras:
     return items
 
 
+def _norm(t: str) -> str:
+    import unicodedata
+    t = unicodedata.normalize("NFD", str(t).lower())
+    return " " + re.sub(r"[^a-z0-9]+", " ", "".join(c for c in t if unicodedata.category(c) != "Mn")).strip() + " "
+
+
+def local_excluido(blog: Blog, keyword: str) -> bool:
+    """Regra do dono: lugares fora do perimetro (preferencias `excluir_locais`) nunca viram pauta."""
+    termos = (read_json(blog.data_dir / "preferencias.json", {}) or {}).get("excluir_locais") or []
+    k = _norm(keyword)
+    return any(_norm(t) in k for t in termos if str(t).strip())
+
+
 def next_item(blog: Blog) -> dict[str, Any] | None:
     queue = read_json(blog.data_dir / "queue.json", [])
+    if any(local_excluido(blog, q.get("keyword", "")) for q in queue):
+        queue = [q for q in queue if not local_excluido(blog, q.get("keyword", ""))]
+        write_json(blog.data_dir / "queue.json", queue)
     if not queue:
         plan(blog)
         queue = read_json(blog.data_dir / "queue.json", [])

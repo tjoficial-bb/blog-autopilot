@@ -192,8 +192,9 @@ def completar(blog, max_novas: int = 6, volume_minimo: int = 30) -> list[str]:
     ig = _ignorar(ctx)
     fila = read_json(blog.data_dir / "queue.json", [])
     grupos: dict[frozenset, dict] = {}
+    from .keywords import local_excluido
     for b in cob["buscas"]:  # ordenadas por volume
-        if b["situacao"] != "lacuna" or b["volume"] < volume_minimo:
+        if b["situacao"] != "lacuna" or b["volume"] < volume_minimo or local_excluido(blog, b["keyword"]):
             continue
         t = _tokens(b["keyword"], ig) or frozenset([slug(b["keyword"])])
         g = grupos.get(t)

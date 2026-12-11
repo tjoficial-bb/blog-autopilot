@@ -211,7 +211,9 @@ def atualizar_ideias(blog, forcar: bool = False, max_dias: int = 7) -> str:
     def relevante(k: str) -> bool:
         return any(t[:6] in termos for t in slug(k).split("-") if len(t) >= 4)
     uniao = {i["keyword"].lower(): i for i in antigas}
-    uniao.update({k: v for k, v in novas.items() if relevante(k)})
+    from .keywords import local_excluido
+    uniao.update({k: v for k, v in novas.items() if relevante(k) and not local_excluido(blog, k)})
+    uniao = {k: v for k, v in uniao.items() if not local_excluido(blog, k)}
     ideias = sorted(uniao.values(), key=lambda x: -(x.get("volume") or 0))[:300]
     est.update({"ideias": ideias, "buscas_mes": sum(i.get("volume") or 0 for i in ideias),
                 "valor_cliques_usd": round(sum((i.get("volume") or 0) * (i.get("cpc") or 0) for i in ideias)),
