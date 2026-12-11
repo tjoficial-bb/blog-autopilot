@@ -258,7 +258,7 @@ def read_json_safe(p):
 
 def main() -> None:
     ap = argparse.ArgumentParser(description="Blog Autopilot")
-    ap.add_argument("acao", choices=["amazon-titulos","amazon-links","publicar-post","apagar-post","despublicar","amazon-pautas","check", "analisar", "pautas", "escrever", "diario", "pedidos", "atualizar", "nicho", "ofertas", "catalogo", "produto-pautas", "arrumar-wp", "rascunhos", "aprovar", "seo", "indexar", "capas", "config-site", "bing", "duplicados", "confianca", "links-internos", "minutos-registrar", "minutos-ok", "idioma", "concorrencia", "links", "trocar-link", "volumes", "expandir", "backlinks", "consumo", "lead-config", "aluguel-ranking", "aluguel-estrategia", "aluguel-conectar", "aluguel-relatorio", "dominio", "aluguel-landing", "corrigir-textos", "refazer-layout", "remover-trechos", "ga4", "plugin", "home", "indexar-auto", "acoes-auto", "conteudo-auto", "gsc-diario", "plataformas", "logo", "configuracoes", "velocidade", "ofertas-drcash", "temas", "temas-decidir", "velocidade-auto", "adsense-nichos", "dominios-expirados", "aluguel-palavras", "aluguel-cobertura", "adsense-pronto", "concorrentes-aluguel", "adulto-estrutura", "adulto-pesquisa", "adulto-serp", "mercados", "posicoes", "ativo-lote", "wp-teste", "tema", "marca", "serp", "fotos", "stats", "crm-acesso"])
+    ap.add_argument("acao", choices=["amazon-titulos","amazon-links","publicar-post","apagar-post","despublicar","amazon-pautas","check", "analisar", "pautas", "escrever", "diario", "pedidos", "atualizar", "nicho", "ofertas", "catalogo", "produto-pautas", "arrumar-wp", "rascunhos", "aprovar", "seo", "indexar", "capas", "config-site", "bing", "duplicados", "confianca", "links-internos", "minutos-registrar", "minutos-ok", "idioma", "concorrencia", "links", "trocar-link", "volumes", "expandir", "backlinks", "consumo", "lead-config", "aluguel-ranking", "aluguel-estrategia", "aluguel-conectar", "aluguel-relatorio", "dominio", "aluguel-landing", "corrigir-textos", "refazer-layout", "remover-trechos", "ga4", "plugin", "home", "indexar-auto", "acoes-auto", "conteudo-auto", "gsc-diario", "plataformas", "logo", "configuracoes", "velocidade", "ofertas-drcash", "temas", "temas-decidir", "velocidade-auto", "adsense-nichos", "dominios-expirados", "aluguel-palavras", "aluguel-cobertura", "adsense-pronto", "concorrentes-aluguel", "adulto-estrutura", "adulto-pesquisa", "adulto-serp", "mercados", "posicoes", "ativo-lote", "wp-teste", "tema", "marca", "serp", "fotos", "stats", "crm-acesso", "tendencias"])
     ap.add_argument("blog", nargs="?")
     ap.add_argument("--kw", help="palavra-chave especifica (pula a fila)")
     ap.add_argument("--n", type=int, default=30, help="quantas pautas gerar")
@@ -1450,6 +1450,16 @@ def main() -> None:
     if args.acao == "pedidos":
         return cmd_pedidos(blogs, args.arquivo)
 
+    if args.acao == "tendencias":
+        from autopilot import tendencias
+        for key, blog in blogs.items():
+            if args.blog and args.blog != key:
+                continue
+            try:
+                print(f"[{key}] TENDENCIAS:", *tendencias.rodar(blog), sep="\n  - ")
+            except Exception:  # noqa: BLE001
+                print(f"[{key}] erro nas tendencias:\n{traceback.format_exc()}")
+        return
     if args.acao == "diario":
         from autopilot.pipeline import run_one
         from datetime import datetime, timedelta, timezone
@@ -1510,6 +1520,13 @@ def main() -> None:
                     print(f"[{key}] NOVIDADES:", *(novidades.calcular(blog) or ["nada novo"]), sep="\n  - ")
                 except Exception as e:  # noqa: BLE001
                     print(f"[{key}] novidades: {str(e)[:200]}")
+                try:  # toda segunda: buscas em alta no Google Trends (DataForSEO) entram no topo da fila
+                    from autopilot import tendencias as _tend
+                    _r = _tend.semanal(blog, today)
+                    if _r:
+                        print(f"[{key}] TENDENCIAS:", *_r, sep="\n  - ")
+                except Exception as e:  # noqa: BLE001
+                    print(f"[{key}] tendencias: {str(e)[:200]}")
             if not args.blog and today in dias_melhoria and datetime.now().strftime("%Y-%m-%d") not in (read_json_safe(blog.data_dir / "acoes.json").get("feitas") or {}).values():
                 try:
                     from autopilot.refresh import refresh_one

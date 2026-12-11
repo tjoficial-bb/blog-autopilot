@@ -12,7 +12,7 @@ on:
   workflow_dispatch:            # botao "Run workflow" para rodar na hora
     inputs:
       acao:
-        description: "diario | pedidos | check | seo | indexar | aprovar (keyword = ids) | rascunhos | pautas | atualizar (keyword = URL) | nicho (keyword = tema) | produto-pautas | catalogo"
+        description: "diario | pedidos | check | seo | indexar | aprovar (keyword = ids) | rascunhos | pautas | atualizar (keyword = URL) | nicho (keyword = tema) | produto-pautas | catalogo | tendencias"
         required: false
         default: diario
       blog:
