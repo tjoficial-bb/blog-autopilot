@@ -1,182 +1,39 @@
 {
-  "fonte": "autocomplete",
-  "criado": "2026-12-11T03:51:36",
+  "fonte": "dataforseo",
+  "criado": "2026-12-11T21:48:52",
   "pautas": [
     {
-      "keyword": "tinnitus was hilft",
-      "product_id": "ds-tinnitus-coach",
-      "volume": null,
-      "difficulty": null,
-      "intent": "informational",
-      "article_type": "guia",
-      "angle": "Was wirklich bei Tinnitus hilft: Selbsthilfe, Strategien und ein begleitender Kurs als Unterstützung",
-      "category": "Tinnitus",
-      "why": "Quem pesquisa 'tinnitus was hilft' procura soluções práticas para lidar com o zumbido, o que leva naturalmente ao Tinnitus Coach como programa de autoajuda."
-    },
-    {
-      "keyword": "angst überwinden",
-      "product_id": "ds-mission-angstfrei",
-      "volume": null,
-      "difficulty": null,
-      "intent": "informational",
-      "article_type": "guia",
-      "angle": "Angst überwinden: Schritt für Schritt aus der Angstspirale, mit Hinweis auf den strukturierten Online-Kurs Mission Angstfrei 2.0",
-      "category": "Angst",
-      "why": "Quem busca 'angst überwinden' tem exatamente o problema que o programa Mission Angstfrei 2.0 atende, tornando a recomendação natural."
-    },
-    {
-      "keyword": "yoga für anfänger",
-      "product_id": "ds-yoga-praevention",
-      "volume": null,
-      "difficulty": null,
+      "keyword": "gelenkschmerzen",
+      "product_id": "dc-32543",
+      "volume": 18100,
+      "difficulty": 50,
       "intent": "commercial",
-      "article_type": "comparação/guia",
-      "angle": "Yoga für Anfänger: Einstieg zu Hause und warum ein strukturierter Online-Präventionskurs den Start erleichtert",
-      "category": "Yoga",
-      "why": "Iniciantes que pesquisam 'yoga für anfänger' querem um caminho guiado, o que aponta para o Yoga-Präventionskurs online."
-    },
-    {
-      "keyword": "prostata natürlich",
-      "product_id": "ds-vigorsana",
-      "volume": null,
-      "difficulty": null,
-      "intent": "commercial",
-      "article_type": "guia",
-      "angle": "Prostata natürlich unterstützen: Ernährung, Lebensstil und ergänzende Präparate für Männer ab 50",
-      "category": "Männergesundheit",
-      "why": "Homens que buscam 'prostata natürlich' procuram alternativas naturais de suporte, o que conecta ao VigorSana para saúde masculina."
-    },
-    {
-      "keyword": "verdauung anregen",
-      "product_id": "ds-cleansesana",
-      "volume": null,
-      "difficulty": null,
-      "intent": "informational",
-      "article_type": "guia",
-      "angle": "Verdauung anregen: Hausmittel, Lebensmittel und Ansätze zur Darmreinigung, mit Vorstellung von CleanseSana",
-      "category": "Darmgesundheit",
-      "why": "Quem quer 'verdauung anregen' busca alívio para problemas digestivos, levando ao CleanseSana como suporte intestinal."
-    },
-    {
-      "keyword": "abnehmen ohne diät",
-      "product_id": "ds-schlank-ohne-diaet",
-      "volume": null,
-      "difficulty": null,
-      "intent": "commercial",
-      "article_type": "comparação",
-      "angle": "Abnehmen ohne Diät: Was funktioniert nachhaltig und welcher Abnehmkurs unterstützt die Ernährungsumstellung",
-      "category": "Abnehmen",
-      "why": "Quem busca 'abnehmen ohne diät' rejeita dietas restritivas e procura um método alternativo, o que leva ao Schlank ohne Diät."
-    },
-    {
-      "keyword": "moringa pulver",
-      "product_id": "np-moringa-actives",
-      "volume": null,
-      "difficulty": null,
-      "intent": "commercial",
-      "article_type": "review",
-      "angle": "Moringa Pulver im Test: Wirkung, Anwendung und Vergleich mit Moringa-Kapseln",
-      "category": "Nahrungsergänzung",
-      "why": "Quem pesquisa 'moringa pulver' está avaliando a compra de moringa, levando naturalmente ao Moringa Actives."
-    },
-    {
-      "keyword": "blutzucker senken natürlich",
-      "product_id": "np-sugar-control",
-      "volume": null,
-      "difficulty": null,
-      "intent": "commercial",
-      "article_type": "guia",
-      "angle": "Blutzucker natürlich senken: Ernährung, Bewegung und unterstützende Präparate im Überblick",
-      "category": "Blutzucker",
-      "why": "Leitores que querem 'blutzucker senken natürlich' buscam apoio natural ao controle glicêmico, o que conecta ao NuviaLab Sugar Control."
-    },
-    {
-      "keyword": "nervosität",
-      "product_id": "np-nuvialab-relax",
-      "volume": null,
-      "difficulty": null,
-      "intent": "commercial",
-      "article_type": "guia",
-      "angle": "Nervosität und innere Unruhe: Ursachen erkennen und mit Entspannungsstrategien sowie NuviaLab Relax gegensteuern",
-      "category": "Stress & Entspannung",
-      "why": "Quem sofre com 'nervosität' procura alívio para a inquietação interna, o que aponta para o NuviaLab Relax."
-    },
-    {
-      "keyword": "immunsystem natürlich",
-      "product_id": "np-nuvialab-immune",
-      "volume": null,
-      "difficulty": null,
-      "intent": "commercial",
-      "article_type": "guia",
-      "angle": "Immunsystem natürlich stärken: Lebensstil, Ernährung und unterstützende Ergänzungen mit NuviaLab Immune",
-      "category": "Immunsystem",
-      "why": "Quem busca 'immunsystem natürlich' quer fortalecer as defesas sem medicamentos, levando ao NuviaLab Immune."
-    },
-    {
-      "keyword": "blasenentzündung vorbeugen",
-      "product_id": "np-uticarin",
-      "volume": null,
-      "difficulty": null,
-      "intent": "informational",
-      "article_type": "guia",
-      "angle": "Blasenentzündung vorbeugen: Tipps für die Harnwege und ergänzende Unterstützung durch Uticarin",
-      "category": "Blasengesundheit",
-      "why": "Quem pesquisa 'blasenentzündung vorbeugen' busca prevenção, o que conecta ao Uticarin como suporte para as vias urinárias."
-    },
-    {
-      "keyword": "gelenke stärken",
-      "product_id": "dc-32035",
-      "volume": null,
-      "difficulty": null,
-      "intent": "commercial",
-      "article_type": "guia",
-      "angle": "Gelenke stärken: Bewegung, Ernährung und Nahrungsergänzung bei Arthrose und Gelenkschmerzen, mit Osteomed",
+      "article_type": "Ratgeber mit Produktempfehlung",
+      "angle": "Gelenkschmerzen verstehen und mit ArtiZynt caps gezielt unterstützen",
       "category": "Gelenke",
-      "why": "Quem busca 'gelenke stärken' tem problemas articulares e procura suporte, o que leva ao Osteomed."
+      "why": "Leser mit Gelenkschmerzen suchen nach Linderung; ArtiZynt caps adressiert genau dieses Problem."
     },
     {
-      "keyword": "blutzucker natürlich senken",
-      "product_id": "dc-30940",
-      "volume": null,
-      "difficulty": null,
+      "keyword": "arthrose knie",
+      "product_id": "dc-32035",
+      "volume": 18100,
+      "difficulty": 50,
       "intent": "commercial",
-      "article_type": "guia",
-      "angle": "Blutzucker natürlich senken bei Diabetes Typ 2: Lebensstil-Tipps und unterstützende Präparate wie Glucortex",
-      "category": "Diabetes",
-      "why": "Quem pesquisa 'blutzucker natürlich senken' procura alternativas naturais de controle glicêmico, o que conecta ao Glucortex."
+      "article_type": "Ratgeber mit Produktempfehlung",
+      "angle": "Arthrose im Knie: Ursachen, Alltag und unterstützende Präparate wie Osteomed",
+      "category": "Gelenke",
+      "why": "Wer Kniearthrose googelt sucht Hilfe für die Gelenke; Osteomed passt zum Gelenkthema."
     },
     {
-      "keyword": "prostata beschwerden",
-      "product_id": "dc-15025",
-      "volume": null,
-      "difficulty": null,
+      "keyword": "gelenke",
+      "product_id": "np-nuvialab-flex",
+      "volume": 9900,
+      "difficulty": 30,
       "intent": "commercial",
-      "article_type": "guia",
-      "angle": "Prostata-Beschwerden verstehen und lindern: Symptome, Ursachen und unterstützende Präparate wie Prostatricum",
-      "category": "Prostata",
-      "why": "Homens com 'prostata beschwerden' buscam alívio dos sintomas urinários, o que leva ao Prostatricum."
-    },
-    {
-      "keyword": "bluthochdruck natürlich senken",
-      "product_id": "dc-31409",
-      "volume": null,
-      "difficulty": null,
-      "intent": "commercial",
-      "article_type": "guia",
-      "angle": "Bluthochdruck natürlich senken: Ernährung, Bewegung und Ergänzungen wie Arteriten im Überblick",
-      "category": "Herz-Kreislauf",
-      "why": "Quem busca 'bluthochdruck natürlich senken' procura apoio natural para a pressão arterial, o que leva ao Arteriten."
-    },
-    {
-      "keyword": "reizblase",
-      "product_id": "dc-31055",
-      "volume": null,
-      "difficulty": null,
-      "intent": "commercial",
-      "article_type": "guia",
-      "angle": "Reizblase lindern: Auslöser, Alltagstipps und unterstützende Ergänzung mit Bladder Health",
-      "category": "Blasengesundheit",
-      "why": "Quem sofre com reizblase procura alívio para o drang urinário, o que conecta ao Bladder Health."
+      "article_type": "Produktvergleich / Ratgeber",
+      "angle": "Gesunde Gelenke im Alltag – welche Unterstützung wirklich hilft, z.B. NuviaLab Flex",
+      "category": "Gelenke",
+      "why": "Niedrige Schwierigkeit und klare Gelenk-Intention; NuviaLab Flex ist auf Gelenkbeweglichkeit ausgerichtet."
     }
   ]
 }
