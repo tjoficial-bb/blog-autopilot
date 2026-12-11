@@ -1,17 +1,18 @@
 {
   "blog": "brasmed",
-  "atualizado": "2026-12-10T23:23:39",
+  "atualizado": "2026-12-11T21:46:12",
   "fonte": "search_console",
   "avisos": [
-    "WordPress: HTTPSConnectionPool(host='brasmed.de', port=443): Max retries exceeded with url: /wp-json/wp/v2/posts?per_page=100&page=1&status=publish&_fields=id%2Clink%2Cslug%2Ctitle%2Cexcerpt%2Ccontent%2Ccategori",
-    "DataForSEO Bing: DataForSEO: 40501 Invalid Field: 'location_code'."
+    "DataForSEO: DataForSEO dataforseo_labs/google/ranked_keywords/live: HTTP 402 {\"version\":\"0.1.20261210\",\"status_code\":20000,\"status_message\":\"Ok.\",\"time\":\"0 sec.\",\"cost\":0,\"tasks_count\":1,\"tasks_error\":1,\"tasks\":["
   ],
   "indexacao": {
+    "robots_bloqueia": false,
+    "noindex_no_site": false,
     "sitemaps": [
       {
         "url": "https://brasmed.de/sitemap_index.xml",
-        "enviado": "2026-12-10T05:44:07.376Z",
-        "lido": "2026-12-10T05:44:10.938Z",
+        "enviado": "2026-12-11T11:52:56.321Z",
+        "lido": "2026-12-11T11:53:00.101Z",
         "erros": 0,
         "avisos": 0
       },
@@ -23,25 +24,1323 @@
         "avisos": 0
       }
     ],
-    "inspecao": []
+    "inspecao": [
+      {
+        "url": "https://brasmed.de/pilates-fur-anfanger-ubungen-und-vorteile/",
+        "veredito": "PASS",
+        "estado": "Submitted and indexed",
+        "ultimo_rastreio": "2026-11-27T20:12:10Z"
+      },
+      {
+        "url": "https://brasmed.de/bindungsangst-symptom-ursachen-und-wege-heraus/",
+        "veredito": "NEUTRAL",
+        "estado": "Crawled - currently not indexed",
+        "ultimo_rastreio": "2026-08-21T03:03:06Z"
+      },
+      {
+        "url": "https://brasmed.de/innere-unruhe-symptome-ursachen-behandlung-2/",
+        "veredito": "NEUTRAL",
+        "estado": "Crawled - currently not indexed",
+        "ultimo_rastreio": "2026-08-21T02:39:03Z"
+      },
+      {
+        "url": "https://brasmed.de/verlustangst-symptome-erkennen-und-ueberwinden/",
+        "veredito": "NEUTRAL",
+        "estado": "Crawled - currently not indexed",
+        "ultimo_rastreio": "2026-08-21T19:04:47Z"
+      },
+      {
+        "url": "https://brasmed.de/tinnitus-ohrgeraeusche-symptome-behandlung/",
+        "veredito": "PASS",
+        "estado": "Submitted and indexed",
+        "ultimo_rastreio": "2026-11-13T23:44:58Z"
+      },
+      {
+        "url": "https://brasmed.de/tinnitus-therapie-und-behandlung-bei-tinnitus/",
+        "veredito": "NEUTRAL",
+        "estado": "Crawled - currently not indexed",
+        "ultimo_rastreio": "2026-08-28T04:21:41Z"
+      },
+      {
+        "url": "https://brasmed.de/gutartige-prostatavergroesserung-urologie-behandlung/",
+        "veredito": "NEUTRAL",
+        "estado": "Discovered - currently not indexed",
+        "ultimo_rastreio": null
+      },
+      {
+        "url": "https://brasmed.de/bio-moringa-kapseln-vegan-moringa-oleifera/",
+        "veredito": "PASS",
+        "estado": "Submitted and indexed",
+        "ultimo_rastreio": "2026-11-21T14:49:20Z"
+      },
+      {
+        "url": "https://brasmed.de/moringa-wirkung/",
+        "veredito": "NEUTRAL",
+        "estado": "Crawled - currently not indexed",
+        "ultimo_rastreio": "2026-12-03T17:09:10Z"
+      },
+      {
+        "url": "https://brasmed.de/hyperakusis-symptome-ursachen-umgang/",
+        "veredito": "NEUTRAL",
+        "estado": "Crawled - currently not indexed",
+        "ultimo_rastreio": "2026-12-03T09:39:10Z"
+      },
+      {
+        "url": "https://brasmed.de/panikattacke-symptome-ursachen-hilfe/",
+        "veredito": "NEUTRAL",
+        "estado": "Crawled - currently not indexed",
+        "ultimo_rastreio": "2026-12-03T13:01:30Z"
+      },
+      {
+        "url": "https://brasmed.de/verlustangst-ursachen-symptome-hilfe/",
+        "veredito": "NEUTRAL",
+        "estado": "Crawled - currently not indexed",
+        "ultimo_rastreio": "2026-12-04T15:14:18Z"
+      },
+      {
+        "url": "https://brasmed.de/tur-p-ablauf-risiken-erholung/",
+        "veredito": "NEUTRAL",
+        "estado": "Crawled - currently not indexed",
+        "ultimo_rastreio": "2026-12-04T04:55:57Z"
+      },
+      {
+        "url": "https://brasmed.de/kniearthrose-symptome-behandlung/",
+        "veredito": "NEUTRAL",
+        "estado": "Crawled - currently not indexed",
+        "ultimo_rastreio": "2026-12-03T21:32:45Z"
+      },
+      {
+        "url": "https://brasmed.de/tur-p-prostata-operation-ablauf-risiken/",
+        "veredito": "NEUTRAL",
+        "estado": "URL is unknown to Google",
+        "ultimo_rastreio": null
+      },
+      {
+        "url": "https://brasmed.de/d-mannose-bei-blasenentzuendung/",
+        "veredito": "NEUTRAL",
+        "estado": "Crawled - currently not indexed",
+        "ultimo_rastreio": "2026-12-04T04:56:17Z"
+      },
+      {
+        "url": "https://brasmed.de/moringa-kapseln-wirkung-dosierung-kauf-check/",
+        "veredito": "PASS",
+        "estado": "Submitted and indexed",
+        "ultimo_rastreio": "2026-12-03T23:20:21Z"
+      },
+      {
+        "url": "https://brasmed.de/moringa-tee-wirkung-zubereitung-risiken/",
+        "veredito": "PASS",
+        "estado": "Submitted and indexed",
+        "ultimo_rastreio": "2026-12-04T05:03:09Z"
+      },
+      {
+        "url": "https://brasmed.de/morgenzucker-senken/",
+        "veredito": "PASS",
+        "estado": "Submitted and indexed",
+        "ultimo_rastreio": "2026-12-04T05:01:36Z"
+      },
+      {
+        "url": "https://brasmed.de/blutzucker-normalwerte/",
+        "veredito": "PASS",
+        "estado": "Submitted and indexed",
+        "ultimo_rastreio": "2026-12-04T05:01:53Z"
+      },
+      {
+        "url": "https://brasmed.de/moringa-wirkung-einnahme-nebenwirkungen/",
+        "veredito": "NEUTRAL",
+        "estado": "Crawled - currently not indexed",
+        "ultimo_rastreio": "2026-12-04T04:57:09Z"
+      },
+      {
+        "url": "https://brasmed.de/bauchfett-verlieren/",
+        "veredito": "PASS",
+        "estado": "Submitted and indexed",
+        "ultimo_rastreio": "2026-12-04T11:20:14Z"
+      },
+      {
+        "url": "https://brasmed.de/abnehmen-ohne-sport/",
+        "veredito": "NEUTRAL",
+        "estado": "URL is unknown to Google",
+        "ultimo_rastreio": null
+      },
+      {
+        "url": "https://brasmed.de/abnehmen-in-den-wechseljahren/",
+        "veredito": "NEUTRAL",
+        "estado": "Crawled - currently not indexed",
+        "ultimo_rastreio": "2026-12-08T14:58:37Z"
+      },
+      {
+        "url": "https://brasmed.de/stoffwechselkur-ablauf-essen-einordnung/",
+        "veredito": "PASS",
+        "estado": "Submitted and indexed",
+        "ultimo_rastreio": "2026-12-04T04:59:05Z"
+      },
+      {
+        "url": "https://brasmed.de/stoffwechsel-anregen-natuerlich/",
+        "veredito": "PASS",
+        "estado": "Submitted and indexed",
+        "ultimo_rastreio": "2026-12-04T17:24:43Z"
+      },
+      {
+        "url": "https://brasmed.de/keto-rezeptbuch-rezepte-kauf-check/",
+        "veredito": "PASS",
+        "estado": "Submitted and indexed",
+        "ultimo_rastreio": "2026-12-04T04:57:46Z"
+      },
+      {
+        "url": "https://brasmed.de/langzeitzuckerwert-normalwerte-hba1c/",
+        "veredito": "NEUTRAL",
+        "estado": "Crawled - currently not indexed",
+        "ultimo_rastreio": "2026-12-08T15:20:51Z"
+      },
+      {
+        "url": "https://brasmed.de/cholesterin-senken/",
+        "veredito": "PASS",
+        "estado": "Submitted and indexed",
+        "ultimo_rastreio": "2026-12-04T11:31:37Z"
+      },
+      {
+        "url": "https://brasmed.de/cholesterinsenker-ohne-statine/",
+        "veredito": "PASS",
+        "estado": "Submitted and indexed",
+        "ultimo_rastreio": "2026-12-08T15:45:46Z"
+      },
+      {
+        "url": "https://brasmed.de/triglyceride-senken-was-wirklich-hilft/",
+        "veredito": "PASS",
+        "estado": "Submitted and indexed",
+        "ultimo_rastreio": "2026-12-04T17:19:52Z"
+      },
+      {
+        "url": "https://brasmed.de/innere-unruhe-ursachen-symptome-hilfe/",
+        "veredito": "NEUTRAL",
+        "estado": "URL is unknown to Google",
+        "ultimo_rastreio": null
+      },
+      {
+        "url": "https://brasmed.de/autogenes-training-einschlafen/",
+        "veredito": "PASS",
+        "estado": "Submitted and indexed",
+        "ultimo_rastreio": "2026-12-04T07:00:11Z"
+      },
+      {
+        "url": "https://brasmed.de/cortisol-abbau-was-wirklich-hilft/",
+        "veredito": "NEUTRAL",
+        "estado": "URL is unknown to Google",
+        "ultimo_rastreio": null
+      },
+      {
+        "url": "https://brasmed.de/immunsystem-staerken/",
+        "veredito": "NEUTRAL",
+        "estado": "URL is unknown to Google",
+        "ultimo_rastreio": null
+      },
+      {
+        "url": "https://brasmed.de/immunsystem-staerken-hausmittel/",
+        "veredito": "PASS",
+        "estado": "Submitted and indexed",
+        "ultimo_rastreio": "2026-12-08T16:15:55Z"
+      },
+      {
+        "url": "https://brasmed.de/blasenentzuendung-hausmittel/",
+        "veredito": "PASS",
+        "estado": "Submitted and indexed",
+        "ultimo_rastreio": "2026-12-04T05:02:32Z"
+      },
+      {
+        "url": "https://brasmed.de/harnwegsinfekte-symptome-ursachen-hilfe/",
+        "veredito": "NEUTRAL",
+        "estado": "Crawled - currently not indexed",
+        "ultimo_rastreio": "2026-12-04T03:31:58Z"
+      },
+      {
+        "url": "https://brasmed.de/immunsystem-staerken-testsieger/",
+        "veredito": "NEUTRAL",
+        "estado": "URL is unknown to Google",
+        "ultimo_rastreio": null
+      },
+      {
+        "url": "https://brasmed.de/abnehmen-gesund-nachhaltig/",
+        "veredito": "NEUTRAL",
+        "estado": "URL is unknown to Google",
+        "ultimo_rastreio": null
+      },
+      {
+        "url": "https://brasmed.de/abnehmpillen-was-wirklich-hilft/",
+        "veredito": "NEUTRAL",
+        "estado": "URL is unknown to Google",
+        "ultimo_rastreio": null
+      },
+      {
+        "url": "https://brasmed.de/knieschmerzen-ursachen-symptome-behandlung/",
+        "veredito": "NEUTRAL",
+        "estado": "URL is unknown to Google",
+        "ultimo_rastreio": null
+      },
+      {
+        "url": "https://brasmed.de/knackende-knie-harmlos-oder-warnsignal/",
+        "veredito": "PASS",
+        "estado": "Submitted and indexed",
+        "ultimo_rastreio": "2026-12-03T17:24:26Z"
+      },
+      {
+        "url": "https://brasmed.de/moringa-wirkung-nebenwirkungen-einnahme/",
+        "veredito": "NEUTRAL",
+        "estado": "Crawled - currently not indexed",
+        "ultimo_rastreio": "2026-12-03T12:27:01Z"
+      },
+      {
+        "url": "https://brasmed.de/rauschen-auf-einem-ohr/",
+        "veredito": "NEUTRAL",
+        "estado": "Crawled - currently not indexed",
+        "ultimo_rastreio": "2026-12-03T17:09:14Z"
+      },
+      {
+        "url": "https://brasmed.de/yoga-in-meiner-naehe/",
+        "veredito": "PASS",
+        "estado": "Submitted and indexed",
+        "ultimo_rastreio": "2026-12-03T17:07:21Z"
+      },
+      {
+        "url": "https://brasmed.de/prostatavergroesserung-symptome-ursachen-behandlung/",
+        "veredito": "PASS",
+        "estado": "Submitted and indexed",
+        "ultimo_rastreio": "2026-12-03T17:10:36Z"
+      },
+      {
+        "url": "https://brasmed.de/prostatahyperplasie-symptome-behandlung/",
+        "veredito": "NEUTRAL",
+        "estado": "URL is unknown to Google",
+        "ultimo_rastreio": null
+      },
+      {
+        "url": "https://brasmed.de/vergroesserte-prostata/",
+        "veredito": "NEUTRAL",
+        "estado": "URL is unknown to Google",
+        "ultimo_rastreio": null
+      },
+      {
+        "url": "https://brasmed.de/verstopfung-was-tun/",
+        "veredito": "PASS",
+        "estado": "Submitted and indexed",
+        "ultimo_rastreio": "2026-12-03T17:21:17Z"
+      },
+      {
+        "url": "https://brasmed.de/prostata-verkleinern-gutartige-vergroesserung-was-hilft/",
+        "veredito": "NEUTRAL",
+        "estado": "Crawled - currently not indexed",
+        "ultimo_rastreio": "2026-12-04T03:04:06Z"
+      },
+      {
+        "url": "https://brasmed.de/ketogene-ernaehrung/",
+        "veredito": "NEUTRAL",
+        "estado": "URL is unknown to Google",
+        "ultimo_rastreio": null
+      },
+      {
+        "url": "https://brasmed.de/keto-diaet-wirkung-risiken/",
+        "veredito": "NEUTRAL",
+        "estado": "URL is unknown to Google",
+        "ultimo_rastreio": null
+      },
+      {
+        "url": "https://brasmed.de/darmflora-aufbauen/",
+        "veredito": "NEUTRAL",
+        "estado": "URL is unknown to Google",
+        "ultimo_rastreio": null
+      },
+      {
+        "url": "https://brasmed.de/moringa-abnehmen/",
+        "veredito": "NEUTRAL",
+        "estado": "Crawled - currently not indexed",
+        "ultimo_rastreio": "2026-12-03T17:07:03Z"
+      },
+      {
+        "url": "https://brasmed.de/kuerbiskerne-prostata/",
+        "veredito": "NEUTRAL",
+        "estado": "Crawled - currently not indexed",
+        "ultimo_rastreio": "2026-12-03T15:04:27Z"
+      },
+      {
+        "url": "https://brasmed.de/rauschen-im-ohr-ursachen-arzt-tinnitus-training/",
+        "veredito": "NEUTRAL",
+        "estado": "Crawled - currently not indexed",
+        "ultimo_rastreio": "2026-12-03T13:02:09Z"
+      },
+      {
+        "url": "https://brasmed.de/yoga-hatha-uebungen-einstieg-anfaenger/",
+        "veredito": "NEUTRAL",
+        "estado": "URL is unknown to Google",
+        "ultimo_rastreio": null
+      },
+      {
+        "url": "https://brasmed.de/klaustrophobie-angst-vor-engen-raeumen/",
+        "veredito": "NEUTRAL",
+        "estado": "URL is unknown to Google",
+        "ultimo_rastreio": null
+      },
+      {
+        "url": "https://brasmed.de/uebungen-unterer-ruecken-schmerzen/",
+        "veredito": "NEUTRAL",
+        "estado": "Crawled - currently not indexed",
+        "ultimo_rastreio": "2026-12-04T08:54:42Z"
+      },
+      {
+        "url": "https://brasmed.de/verlustaengste-ursachen-symptome-hilfe/",
+        "veredito": "NEUTRAL",
+        "estado": "URL is unknown to Google",
+        "ultimo_rastreio": null
+      },
+      {
+        "url": "https://brasmed.de/blutzucker-senken-natuerlich/",
+        "veredito": "NEUTRAL",
+        "estado": "Crawled - currently not indexed",
+        "ultimo_rastreio": "2026-12-03T11:08:16Z"
+      },
+      {
+        "url": "https://brasmed.de/bluthochdruck-natuerlich-senken/",
+        "veredito": "NEUTRAL",
+        "estado": "URL is unknown to Google",
+        "ultimo_rastreio": null
+      },
+      {
+        "url": "https://brasmed.de/reizblase-frau-was-hilft/",
+        "veredito": "NEUTRAL",
+        "estado": "URL is unknown to Google",
+        "ultimo_rastreio": null
+      },
+      {
+        "url": "https://brasmed.de/naechtlicher-harndrang-mann/",
+        "veredito": "NEUTRAL",
+        "estado": "URL is unknown to Google",
+        "ultimo_rastreio": null
+      },
+      {
+        "url": "https://brasmed.de/hba1c-senken/",
+        "veredito": "PASS",
+        "estado": "Submitted and indexed",
+        "ultimo_rastreio": "2026-12-08T16:02:04Z"
+      },
+      {
+        "url": "https://brasmed.de/blutzucker-nach-dem-essen-normalwerte/",
+        "veredito": "PASS",
+        "estado": "Submitted and indexed",
+        "ultimo_rastreio": "2026-12-08T14:05:35Z"
+      },
+      {
+        "url": "https://brasmed.de/knorpelaufbau-gelenke/",
+        "veredito": "PASS",
+        "estado": "Submitted and indexed",
+        "ultimo_rastreio": "2026-12-08T14:25:30Z"
+      },
+      {
+        "url": "https://brasmed.de/beurer-bm-27-erfahrungen/",
+        "veredito": "NEUTRAL",
+        "estado": "URL is unknown to Google",
+        "ultimo_rastreio": null
+      },
+      {
+        "url": "https://brasmed.de/beurer-hk-55-erfahrungen/",
+        "veredito": "NEUTRAL",
+        "estado": "URL is unknown to Google",
+        "ultimo_rastreio": null
+      },
+      {
+        "url": "https://brasmed.de/zink-tabletten-erfahrungen-bewertung/",
+        "veredito": "NEUTRAL",
+        "estado": "URL is unknown to Google",
+        "ultimo_rastreio": null
+      },
+      {
+        "url": "https://brasmed.de/omega-3-kapseln-erfahrungen-bewertung/",
+        "veredito": "NEUTRAL",
+        "estado": "URL is unknown to Google",
+        "ultimo_rastreio": null
+      },
+      {
+        "url": "https://brasmed.de/magnesium-sport-erfahrungen/",
+        "veredito": "NEUTRAL",
+        "estado": "URL is unknown to Google",
+        "ultimo_rastreio": null
+      },
+      {
+        "url": "https://brasmed.de/vitamin-d3-erfahrungen/",
+        "veredito": "NEUTRAL",
+        "estado": "Crawled - currently not indexed",
+        "ultimo_rastreio": "2026-12-08T15:37:12Z"
+      },
+      {
+        "url": "https://brasmed.de/ashwagandha-kapseln-erfahrungen-ksm-66/",
+        "veredito": "NEUTRAL",
+        "estado": "URL is unknown to Google",
+        "ultimo_rastreio": null
+      },
+      {
+        "url": "https://brasmed.de/kollagen-pulver-erfahrungen-marine-peptide/",
+        "veredito": "NEUTRAL",
+        "estado": "Crawled - currently not indexed",
+        "ultimo_rastreio": "2026-12-08T15:02:04Z"
+      },
+      {
+        "url": "https://brasmed.de/ergonomische-maus-test/",
+        "veredito": "NEUTRAL",
+        "estado": "URL is unknown to Google",
+        "ultimo_rastreio": null
+      },
+      {
+        "url": "https://brasmed.de/waermepflaster-test/",
+        "veredito": "NEUTRAL",
+        "estado": "URL is unknown to Google",
+        "ultimo_rastreio": null
+      },
+      {
+        "url": "https://brasmed.de/moskitonetz-test-vergleich-kaufberatung/",
+        "veredito": "NEUTRAL",
+        "estado": "URL is unknown to Google",
+        "ultimo_rastreio": null
+      },
+      {
+        "url": "https://brasmed.de/infrarotsauna-test-kaufratgeber/",
+        "veredito": "NEUTRAL",
+        "estado": "Crawled - currently not indexed",
+        "ultimo_rastreio": "2026-12-08T14:28:18Z"
+      }
+    ]
   },
+  "posts_publicados": 113,
+  "posts": [
+    {
+      "id": 1625,
+      "url": "https://brasmed.de/vitamin-d3-k2-zusammen-einnehmen/",
+      "titulo": "Vitamin D3 K2 zusammen einnehmen: Wirkung, Dosierung und wichtige Hinweise",
+      "data": "2026-12-11",
+      "palavras": 3690
+    },
+    {
+      "id": 1620,
+      "url": "https://brasmed.de/magnesiumglycinat-wirkung/",
+      "titulo": "Magnesiumglycinat Wirkung: Wirkung, Dosierung und Nebenwirkungen",
+      "data": "2026-12-11",
+      "palavras": 3594
+    },
+    {
+      "id": 1542,
+      "url": "https://brasmed.de/beurer-bm-27-erfahrungen/",
+      "titulo": "Beurer BM 27 Erfahrungen: Lohnt sich das Oberarm-Blutdruckmessgerät wirklich?",
+      "data": "2026-12-06",
+      "palavras": 2887
+    },
+    {
+      "id": 1552,
+      "url": "https://brasmed.de/beurer-hk-55-erfahrungen/",
+      "titulo": "Beurer HK 55 Erfahrungen: Lohnt sich das Heizkissen wirklich?",
+      "data": "2026-12-06",
+      "palavras": 3470
+    },
+    {
+      "id": 1439,
+      "url": "https://brasmed.de/zink-tabletten-erfahrungen-bewertung/",
+      "titulo": "Zink 25 mg Tabletten Erfahrungen: Bewertung, Wirkung und ehrliche Einordnung",
+      "data": "2026-12-06",
+      "palavras": 3680
+    },
+    {
+      "id": 1387,
+      "url": "https://brasmed.de/omega-3-kapseln-erfahrungen-bewertung/",
+      "titulo": "Omega-3 Kapseln Erfahrungen: Lohnt sich das wirklich? Eine ehrliche Bewertung",
+      "data": "2026-12-06",
+      "palavras": 3562
+    },
+    {
+      "id": 1407,
+      "url": "https://brasmed.de/magnesium-sport-erfahrungen/",
+      "titulo": "Magnesium Sport Erfahrungen: Was der Test wirklich zeigt und ob sich der Kauf lohnt",
+      "data": "2026-12-06",
+      "palavras": 4168
+    },
+    {
+      "id": 1397,
+      "url": "https://brasmed.de/vitamin-d3-erfahrungen/",
+      "titulo": "Vitamin D3 Erfahrungen: Wirkung, Dosierung und ehrliche Bewertung des Vitamin D3 2000 IE Tabletten",
+      "data": "2026-12-06",
+      "palavras": 4545
+    },
+    {
+      "id": 1377,
+      "url": "https://brasmed.de/ashwagandha-kapseln-erfahrungen-ksm-66/",
+      "titulo": "Ashwagandha Kapseln Erfahrungen: KSM-66 im ehrlichen Test und was die Forschung sagt",
+      "data": "2026-12-06",
+      "palavras": 4422
+    },
+    {
+      "id": 1367,
+      "url": "https://brasmed.de/kollagen-pulver-erfahrungen-marine-peptide/",
+      "titulo": "Kollagen Pulver Marine Peptide Erfahrungen: Lohnt sich das? Vor- und Nachteile",
+      "data": "2026-12-06",
+      "palavras": 4275
+    },
+    {
+      "id": 1324,
+      "url": "https://brasmed.de/ergonomische-maus-test/",
+      "titulo": "Ergonomische Mäuse kaufen: 5 Modelle im Vergleich 2026",
+      "data": "2026-12-06",
+      "palavras": 4530
+    },
+    {
+      "id": 1266,
+      "url": "https://brasmed.de/waermepflaster-test/",
+      "titulo": "Welches Wärmepflaster ist das richtige? Ratgeber 2026",
+      "data": "2026-12-06",
+      "palavras": 4071
+    },
+    {
+      "id": 1277,
+      "url": "https://brasmed.de/moskitonetz-test-vergleich-kaufberatung/",
+      "titulo": "Moskitonetz Empfehlungen 2026: so wählst du richtig",
+      "data": "2026-12-06",
+      "palavras": 4005
+    },
+    {
+      "id": 1310,
+      "url": "https://brasmed.de/infrarotsauna-test-kaufratgeber/",
+      "titulo": "Die besten Infrarotkabinen im Überblick (2026)",
+      "data": "2026-12-06",
+      "palavras": 3806
+    },
+    {
+      "id": 1299,
+      "url": "https://brasmed.de/beste-schlafmaske/",
+      "titulo": "Schlafmaske 2026: Worauf du beim Kauf achten solltest",
+      "data": "2026-12-06",
+      "palavras": 4839
+    },
+    {
+      "id": 1288,
+      "url": "https://brasmed.de/pilates-ring-test-vergleich-kaufberatung/",
+      "titulo": "Pilates-Ring im Vergleich: 5 Optionen 2026",
+      "data": "2026-12-06",
+      "palavras": 4794
+    },
+    {
+      "id": 1255,
+      "url": "https://brasmed.de/vibrationsplatte-test-2026-vergleich-kaufberatung/",
+      "titulo": "Vibrationsplatte kaufen: 5 Modelle im Vergleich 2026",
+      "data": "2026-12-06",
+      "palavras": 4774
+    },
+    {
+      "id": 1244,
+      "url": "https://brasmed.de/waermflasche-test/",
+      "titulo": "Welche Wärmflasche ist die richtige? Ratgeber 2026",
+      "data": "2026-12-06",
+      "palavras": 4541
+    },
+    {
+      "id": 1233,
+      "url": "https://brasmed.de/nordic-walking-stoecke-test/",
+      "titulo": "Nordic Walking Stöcke Empfehlungen 2026: so wählst du richtig",
+      "data": "2026-12-06",
+      "palavras": 4353
+    },
+    {
+      "id": 1222,
+      "url": "https://brasmed.de/balance-board-test/",
+      "titulo": "Die besten Balance Boards im Überblick (2026)",
+      "data": "2026-12-06",
+      "palavras": 4458
+    },
+    {
+      "id": 1210,
+      "url": "https://brasmed.de/blasenschwaeche-uebungen-beckenbodentraining/",
+      "titulo": "Blasenschwäche Übungen: Beckenbodentraining Schritt für Schritt",
+      "data": "2026-12-06",
+      "palavras": 4281
+    },
+    {
+      "id": 1205,
+      "url": "https://brasmed.de/kniebandage-kompression-vergleich/",
+      "titulo": "Kniebandage Kompression Vergleich 2026: Was wirklich hilft und worauf Sie achten sollten",
+      "data": "2026-12-06",
+      "palavras": 3905
+    },
+    {
+      "id": 1200,
+      "url": "https://brasmed.de/durchblutung-foerdern-uebungen/",
+      "titulo": "Durchblutung fördern Übungen: Die besten Übungen für gesunde Beine und Kreislauf",
+      "data": "2026-12-06",
+      "palavras": 4095
+    },
+    {
+      "id": 1195,
+      "url": "https://brasmed.de/hyaluronspritze-knie-kosten/",
+      "titulo": "Hyaluronspritze Knie Kosten: Was kostet die Behandlung, und lohnt sie sich?",
+      "data": "2026-12-06",
+      "palavras": 3469
+    },
+    {
+      "id": 1190,
+      "url": "https://brasmed.de/gleitsichtbrille-oder-bildschirmbrille-vergleich/",
+      "titulo": "Gleitsichtbrille oder Bildschirmbrille: Vergleich, Unterschiede und Kaufberatung",
+      "data": "2026-12-06",
+      "palavras": 3688
+    },
+    {
+      "id": 1185,
+      "url": "https://brasmed.de/glucosamin-chondroitin-studienlage/",
+      "titulo": "Glucosamin Chondroitin Studienlage: Was die Studien wirklich zeigen",
+      "data": "2026-12-06",
+      "palavras": 3176
+    },
+    {
+      "id": 1153,
+      "url": "https://brasmed.de/vitamine-fuer-die-augen/",
+      "titulo": "Vitamine für die Augen: Welche Nährstoffe helfen wirklich für gesunde Sehkraft?",
+      "data": "2026-12-06",
+      "palavras": 2784
+    },
+    {
+      "id": 1165,
+      "url": "https://brasmed.de/low-carb-oder-mittelmeerdiaet-vergleich/",
+      "titulo": "Low Carb oder Mittelmeerdiät: Vergleich, Unterschiede und Empfehlung",
+      "data": "2026-12-06",
+      "palavras": 4682
+    },
+    {
+      "id": 1148,
+      "url": "https://brasmed.de/proteinreiche-lebensmittel-liste/",
+      "titulo": "Proteinreiche Lebensmittel Liste: Die 40 besten Eiweißquellen",
+      "data": "2026-12-06",
+      "palavras": 4176
+    },
+    {
+      "id": 1143,
+      "url": "https://brasmed.de/daumensattelgelenksarthrose-symptome-erkennen/",
+      "titulo": "Daumensattelgelenksarthrose Symptome erkennen und behandeln",
+      "data": "2026-12-06",
+      "palavras": 3633
+    },
+    {
+      "id": 1138,
+      "url": "https://brasmed.de/praeventionskurs-abnehmen-beantragen/",
+      "titulo": "Präventionskurs Abnehmen beantragen: So funktioniert die Kostenübernahme durch die Krankenkasse",
+      "data": "2026-12-06",
+      "palavras": 3959
+    },
+    {
+      "id": 1133,
+      "url": "https://brasmed.de/sehkraft-verbessern-uebungen-studien/",
+      "titulo": "Sehkraft verbessern mit Übungen: Was wirklich hilft und was nur Mythos ist",
+      "data": "2026-12-06",
+      "palavras": 3786
+    },
+    {
+      "id": 1101,
+      "url": "https://brasmed.de/gewichtsdecke-test/",
+      "titulo": "Gewichtsdecke kaufen 2026: Worauf du beim Kauf achten solltest",
+      "data": "2026-12-06",
+      "palavras": 3768
+    },
+    {
+      "id": 1096,
+      "url": "https://brasmed.de/faszienrolle-test/",
+      "titulo": "Faszienrollen im Vergleich: 5 Optionen 2026",
+      "data": "2026-12-06",
+      "palavras": 4227
+    },
+    {
+      "id": 1088,
+      "url": "https://brasmed.de/kompressionsstrumpfe-test/",
+      "titulo": "Kompressionsstrümpfe kaufen: 5 Modelle im Vergleich 2026",
+      "data": "2026-12-06",
+      "palavras": 4489
+    },
+    {
+      "id": 1057,
+      "url": "https://brasmed.de/ernaehrungsberatung-kosten-krankenkasse/",
+      "titulo": "Ernährungsberatung Kosten Krankenkasse: Wann die Kasse zahlt und was Sie selbst tragen",
+      "data": "2026-12-06",
+      "palavras": 3898
+    },
+    {
+      "id": 1045,
+      "url": "https://brasmed.de/intervallfasten-vor-und-nachteile/",
+      "titulo": "Intervallfasten Vor- und Nachteile: Vorteile, Risiken und Einstieg",
+      "data": "2026-12-06",
+      "palavras": 3471
+    },
+    {
+      "id": 1050,
+      "url": "https://brasmed.de/krampfadern-hausmittel-was-wirklich-hilft/",
+      "titulo": "Krampfadern Hausmittel: Was wirklich hilft – und was nur gut klingt",
+      "data": "2026-12-06",
+      "palavras": 4238
+    },
+    {
+      "id": 1040,
+      "url": "https://brasmed.de/bildschirmarbeit-augen-entlasten-tipps/",
+      "titulo": "Bildschirmarbeit Augen entlasten: Tipps, Übungen und Pausenregeln gegen müde Augen",
+      "data": "2026-12-06",
+      "palavras": 4046
+    },
+    {
+      "id": 1035,
+      "url": "https://brasmed.de/jo-jo-effekt-vermeiden-tipps/",
+      "titulo": "Jo-Jo-Effekt vermeiden: Tipps für dauerhaft stabiles Gewicht",
+      "data": "2026-12-06",
+      "palavras": 3925
+    },
+    {
+      "id": 1030,
+      "url": "https://brasmed.de/gelenkschmerzen-was-hilft/",
+      "titulo": "Gelenkschmerzen was hilft: Ursachen, Hausmittel und wirksame Behandlung",
+      "data": "2026-12-06",
+      "palavras": 4127
+    },
+    {
+      "id": 1025,
+      "url": "https://brasmed.de/ernaehrungsplan-zum-abnehmen-woche/",
+      "titulo": "Ernährungsplan zum Abnehmen Woche: 7 Tage Plan mit Einkaufsliste",
+      "data": "2026-12-06",
+      "palavras": 4156
+    },
+    {
+      "id": 1020,
+      "url": "https://brasmed.de/trockene-augen-was-hilft/",
+      "titulo": "Trockene Augen: Ursachen, Symptome und was wirklich hilft",
+      "data": "2026-12-06",
+      "palavras": 3816
+    },
+    {
+      "id": 1015,
+      "url": "https://brasmed.de/grundumsatz-berechnen/",
+      "titulo": "Grundumsatz berechnen: Formel, Rechner &#038; Tabelle",
+      "data": "2026-12-06",
+      "palavras": 4110
+    },
+    {
+      "id": 1010,
+      "url": "https://brasmed.de/angststoerung-behandlung/",
+      "titulo": "Angststörung Behandlung: Therapie, Medikamente und Selbsthilfe im Überblick",
+      "data": "2026-12-06",
+      "palavras": 4550
+    },
+    {
+      "id": 948,
+      "url": "https://brasmed.de/bluthochdruck-natuerlich-senken/",
+      "titulo": "Bluthochdruck natürlich senken: Lebensmittel, Lebensstil und Hausmittel im Überblick",
+      "data": "2026-12-04",
+      "palavras": 4591
+    },
+    {
+      "id": 953,
+      "url": "https://brasmed.de/reizblase-frau-was-hilft/",
+      "titulo": "Reizblase Frau: Was hilft? Symptome, Ursachen und Behandlung",
+      "data": "2026-12-04",
+      "palavras": 5796
+    },
+    {
+      "id": 943,
+      "url": "https://brasmed.de/naechtlicher-harndrang-mann/",
+      "titulo": "Nächtlicher Harndrang beim Mann: Ursachen, Prostata und Behandlung",
+      "data": "2026-12-04",
+      "palavras": 5762
+    },
+    {
+      "id": 938,
+      "url": "https://brasmed.de/hba1c-senken/",
+      "titulo": "HbA1c senken: Was wirklich hilft und was Betasulin verspricht",
+      "data": "2026-12-04",
+      "palavras": 4772
+    },
+    {
+      "id": 933,
+      "url": "https://brasmed.de/blutzucker-nach-dem-essen-normalwerte/",
+      "titulo": "Blutzucker nach dem Essen: Normalwerte, Grenzwerte und Tipps",
+      "data": "2026-12-04",
+      "palavras": 5548
+    },
+    {
+      "id": 928,
+      "url": "https://brasmed.de/knorpelaufbau-gelenke/",
+      "titulo": "Knorpelaufbau Gelenke: Ursachen, Nährstoffe und Bewegung",
+      "data": "2026-12-04",
+      "palavras": 5223
+    },
+    {
+      "id": 765,
+      "url": "https://brasmed.de/tur-p-ablauf-risiken-erholung/",
+      "titulo": "TUR-P: Ablauf, Risiken und Erholung verständlich erklärt",
+      "data": "2026-12-03",
+      "palavras": 4341
+    },
+    {
+      "id": 581,
+      "url": "https://brasmed.de/kniearthrose-symptome-behandlung/",
+      "titulo": "Kniearthrose: Symptome, Ursachen und was wirklich hilft",
+      "data": "2026-12-03",
+      "palavras": 6010
+    },
+    {
+      "id": 676,
+      "url": "https://brasmed.de/tur-p-prostata-operation-ablauf-risiken/",
+      "titulo": "TUR-P: Ablauf, Risiken und Erholung bei der Prostata-OP",
+      "data": "2026-12-03",
+      "palavras": 5210
+    },
+    {
+      "id": 770,
+      "url": "https://brasmed.de/d-mannose-bei-blasenentzuendung/",
+      "titulo": "D-Mannose bei Blasenentzündung: Was wirklich hilft",
+      "data": "2026-12-03",
+      "palavras": 4845
+    },
+    {
+      "id": 466,
+      "url": "https://brasmed.de/moringa-kapseln-wirkung-dosierung-kauf-check/",
+      "titulo": "Moringa Kapseln: Wirkung, Dosierung und worauf du beim Kauf achten solltest",
+      "data": "2026-12-03",
+      "palavras": 4255
+    },
+    {
+      "id": 472,
+      "url": "https://brasmed.de/moringa-tee-wirkung-zubereitung-risiken/",
+      "titulo": "Moringa Tee: Was er wirklich kann und was nicht",
+      "data": "2026-12-03",
+      "palavras": 4662
+    },
+    {
+      "id": 490,
+      "url": "https://brasmed.de/morgenzucker-senken/",
+      "titulo": "Morgenzucker senken: Ursachen erkennen und wirksame Schritte gehen",
+      "data": "2026-12-03",
+      "palavras": 4169
+    },
+    {
+      "id": 485,
+      "url": "https://brasmed.de/blutzucker-normalwerte/",
+      "titulo": "Blutzucker Normalwerte: Tabelle, Werte und was sie bedeuten",
+      "data": "2026-12-03",
+      "palavras": 4272
+    },
+    {
+      "id": 445,
+      "url": "https://brasmed.de/moringa-wirkung-einnahme-nebenwirkungen/",
+      "titulo": "Moringa Wirkung: Was die Studien wirklich zeigen – und was nicht",
+      "data": "2026-12-03",
+      "palavras": 4734
+    },
+    {
+      "id": 440,
+      "url": "https://brasmed.de/bauchfett-verlieren/",
+      "titulo": "Bauchfett verlieren: Was wirklich hilft und was nicht",
+      "data": "2026-12-03",
+      "palavras": 5193
+    },
+    {
+      "id": 435,
+      "url": "https://brasmed.de/abnehmen-ohne-sport/",
+      "titulo": "Abnehmen ohne Sport: Geht das wirklich und wie?",
+      "data": "2026-12-03",
+      "palavras": 4540
+    },
+    {
+      "id": 423,
+      "url": "https://brasmed.de/abnehmen-in-den-wechseljahren/",
+      "titulo": "Abnehmen in den Wechseljahren: Warum es schwerer wird und was wirklich hilft",
+      "data": "2026-12-03",
+      "palavras": 5312
+    },
+    {
+      "id": 418,
+      "url": "https://brasmed.de/stoffwechselkur-ablauf-essen-einordnung/",
+      "titulo": "Stoffwechselkur und Stoffwechseldiät: Ablauf, Essen und ehrliche Einordnung",
+      "data": "2026-12-03",
+      "palavras": 4381
+    },
+    {
+      "id": 413,
+      "url": "https://brasmed.de/stoffwechsel-anregen-natuerlich/",
+      "titulo": "Stoffwechsel anregen: Was wirklich hilft und was nur gut klingt",
+      "data": "2026-12-03",
+      "palavras": 4303
+    },
+    {
+      "id": 407,
+      "url": "https://brasmed.de/keto-rezeptbuch-rezepte-kauf-check/",
+      "titulo": "Keto-Kochbuch: Welches Rezeptbuch im Alltag wirklich hilft",
+      "data": "2026-12-03",
+      "palavras": 4464
+    },
+    {
+      "id": 495,
+      "url": "https://brasmed.de/langzeitzuckerwert-normalwerte-hba1c/",
+      "titulo": "Langzeitzuckerwert: Normalwerte, HbA1c und was du jetzt tun kannst",
+      "data": "2026-12-03",
+      "palavras": 4347
+    },
+    {
+      "id": 501,
+      "url": "https://brasmed.de/cholesterin-senken/",
+      "titulo": "Cholesterin senken: Was wirklich hilft, wo die Grenzen liegen und wann Medikamente nötig sind",
+      "data": "2026-12-03",
+      "palavras": 4413
+    },
+    {
+      "id": 506,
+      "url": "https://brasmed.de/cholesterinsenker-ohne-statine/",
+      "titulo": "Cholesterinsenker ohne Statine: Was wirklich hilft und was nicht",
+      "data": "2026-12-03",
+      "palavras": 4854
+    },
+    {
+      "id": 511,
+      "url": "https://brasmed.de/triglyceride-senken-was-wirklich-hilft/",
+      "titulo": "Triglyceride senken: Was wirklich hilft und was nur gut klingt",
+      "data": "2026-12-03",
+      "palavras": 5182
+    },
+    {
+      "id": 516,
+      "url": "https://brasmed.de/innere-unruhe-ursachen-symptome-hilfe/",
+      "titulo": "Innere Unruhe: Symptome, Ursachen und was wirklich hilft",
+      "data": "2026-12-03",
+      "palavras": 5791
+    },
+    {
+      "id": 521,
+      "url": "https://brasmed.de/autogenes-training-einschlafen/",
+      "titulo": "Autogenes Training einschlafen: Anleitung, Übungen und was wirklich hilft",
+      "data": "2026-12-03",
+      "palavras": 4745
+    },
+    {
+      "id": 526,
+      "url": "https://brasmed.de/cortisol-abbau-was-wirklich-hilft/",
+      "titulo": "Cortisol abbauen: Was wirklich hilft (und was nur gut klingt)",
+      "data": "2026-12-03",
+      "palavras": 4324
+    },
+    {
+      "id": 532,
+      "url": "https://brasmed.de/immunsystem-staerken/",
+      "titulo": "Immunsystem stärken: Was wirklich hilft und was nicht",
+      "data": "2026-12-03",
+      "palavras": 4988
+    },
+    {
+      "id": 537,
+      "url": "https://brasmed.de/immunsystem-staerken-hausmittel/",
+      "titulo": "Immunsystem stärken mit Hausmitteln: Was wirklich hilft und was nicht",
+      "data": "2026-12-03",
+      "palavras": 3974
+    },
+    {
+      "id": 697,
+      "url": "https://brasmed.de/blasenentzuendung-hausmittel/",
+      "titulo": "Blasenentzündung Hausmittel: Was wirklich hilft und was nicht",
+      "data": "2026-12-03",
+      "palavras": 4576
+    },
+    {
+      "id": 692,
+      "url": "https://brasmed.de/harnwegsinfekte-symptome-ursachen-hilfe/",
+      "titulo": "Harnwegsinfekte: Symptome, Ursachen und was wirklich hilft",
+      "data": "2026-12-03",
+      "palavras": 4818
+    },
+    {
+      "id": 687,
+      "url": "https://brasmed.de/immunsystem-staerken-testsieger/",
+      "titulo": "Immunsystem stärken Testsieger: Was Tests wirklich zeigen",
+      "data": "2026-12-03",
+      "palavras": 5109
+    },
+    {
+      "id": 682,
+      "url": "https://brasmed.de/abnehmen-gesund-nachhaltig/",
+      "titulo": "Abnehmen: Gesund und nachhaltig – was wirklich hilft",
+      "data": "2026-12-03",
+      "palavras": 4573
+    },
+    {
+      "id": 591,
+      "url": "https://brasmed.de/abnehmpillen-was-wirklich-hilft/",
+      "titulo": "Abnehmpillen: Was wirklich hilft – und wovor du dich hüten solltest",
+      "data": "2026-12-03",
+      "palavras": 5268
+    },
+    {
+      "id": 586,
+      "url": "https://brasmed.de/knieschmerzen-ursachen-symptome-behandlung/",
+      "titulo": "Knieschmerzen: Ursachen, Symptome und was wirklich hilft",
+      "data": "2026-12-03",
+      "palavras": 5323
+    },
+    {
+      "id": 576,
+      "url": "https://brasmed.de/knackende-knie-harmlos-oder-warnsignal/",
+      "titulo": "Knackende Knie: Harmlos oder Warnsignal?",
+      "data": "2026-12-03",
+      "palavras": 4415
+    },
+    {
+      "id": 560,
+      "url": "https://brasmed.de/moringa-wirkung-nebenwirkungen-einnahme/",
+      "titulo": "Moringa: Wirkung, Nebenwirkungen und Einnahme – was wirklich belegt ist",
+      "data": "2026-12-03",
+      "palavras": 4588
+    },
+    {
+      "id": 218,
+      "url": "https://brasmed.de/rauschen-auf-einem-ohr/",
+      "titulo": "Rauschen auf einem Ohr: Ursachen, Warnzeichen und was Sie jetzt tun können",
+      "data": "2026-12-03",
+      "palavras": 5704
+    },
+    {
+      "id": 344,
+      "url": "https://brasmed.de/yoga-in-meiner-naehe/",
+      "titulo": "Yoga in meiner Nähe finden: Kurse, Kosten und Zuschuss",
+      "data": "2026-12-03",
+      "palavras": 4772
+    },
+    {
+      "id": 355,
+      "url": "https://brasmed.de/prostatavergroesserung-symptome-ursachen-behandlung/",
+      "titulo": "Prostatavergrößerung: Symptome, Ursachen und Behandlung verständlich erklärt",
+      "data": "2026-12-03",
+      "palavras": 5174
+    },
+    {
+      "id": 350,
+      "url": "https://brasmed.de/prostatahyperplasie-symptome-behandlung/",
+      "titulo": "Prostatahyperplasie: Symptome, Ursachen und Behandlung verständlich erklärt",
+      "data": "2026-12-03",
+      "palavras": 4983
+    },
+    {
+      "id": 365,
+      "url": "https://brasmed.de/vergroesserte-prostata/",
+      "titulo": "Vergrößerte Prostata: Symptome, Ursachen und was wirklich hilft",
+      "data": "2026-12-03",
+      "palavras": 6008
+    },
+    {
+      "id": 376,
+      "url": "https://brasmed.de/verstopfung-was-tun/",
+      "titulo": "Verstopfung was tun? Sofort-Hilfe, Ursachen und Warnzeichen",
+      "data": "2026-12-03",
+      "palavras": 5268
+    },
+    {
+      "id": 370,
+      "url": "https://brasmed.de/prostata-verkleinern-gutartige-vergroesserung-was-hilft/",
+      "titulo": "Prostata verkleinern: Was bei gutartiger Prostatavergrößerung wirklich hilft",
+      "data": "2026-12-03",
+      "palavras": 4523
+    },
+    {
+      "id": 392,
+      "url": "https://brasmed.de/ketogene-ernaehrung/",
+      "titulo": "Ketogene Ernährung: Wirkung, Erlaubtes und Risiken nach aktuellem Studienstand",
+      "data": "2026-12-03",
+      "palavras": 4996
+    },
+    {
+      "id": 387,
+      "url": "https://brasmed.de/keto-diaet-wirkung-risiken/",
+      "titulo": "Keto-Diät: Wirkung, Risiken und was wirklich dahintersteckt",
+      "data": "2026-12-03",
+      "palavras": 5686
+    },
+    {
+      "id": 381,
+      "url": "https://brasmed.de/darmflora-aufbauen/",
+      "titulo": "Darmflora aufbauen: Was wirklich hilft und was nicht",
+      "data": "2026-12-03",
+      "palavras": 5611
+    },
+    {
+      "id": 100,
+      "url": "https://brasmed.de/moringa-abnehmen/",
+      "titulo": "Moringa abnehmen: Hilft das Superfood aus Moringa oleifera wirklich?",
+      "data": "2026-12-03",
+      "palavras": 4238
+    },
+    {
+      "id": 95,
+      "url": "https://brasmed.de/kuerbiskerne-prostata/",
+      "titulo": "Kürbiskerne Prostata: Was die Studien wirklich zeigen (und was nicht)",
+      "data": "2026-12-03",
+      "palavras": 4177
+    },
+    {
+      "id": 120,
+      "url": "https://brasmed.de/rauschen-im-ohr-ursachen-arzt-tinnitus-training/",
+      "titulo": "Rauschen im Ohr: Ursachen, wann zum Arzt und was hilft",
+      "data": "2026-12-03",
+      "palavras": 5554
+    },
+    {
+      "id": 331,
+      "url": "https://brasmed.de/yoga-hatha-uebungen-einstieg-anfaenger/",
+      "titulo": "Yoga Hatha: Übungen, Nutzen und Einstieg für Anfänger",
+      "data": "2026-12-03",
+      "palavras": 5089
+    },
+    {
+      "id": 326,
+      "url": "https://brasmed.de/klaustrophobie-angst-vor-engen-raeumen/",
+      "titulo": "Klaustrophobie: Angst vor engen Räumen verstehen und Wege heraus finden",
+      "data": "2026-12-03",
+      "palavras": 4935
+    },
+    {
+      "id": 336,
+      "url": "https://brasmed.de/uebungen-unterer-ruecken-schmerzen/",
+      "titulo": "Übungen gegen Schmerzen im unteren Rücken: Was wirklich hilft",
+      "data": "2026-12-03",
+      "palavras": 5386
+    },
+    {
+      "id": 314,
+      "url": "https://brasmed.de/verlustaengste-ursachen-symptome-hilfe/",
+      "titulo": "Verlustangst im Erwachsenenalter: Ursachen, Symptome und Wege heraus",
+      "data": "2026-12-03",
+      "palavras": 5624
+    },
+    {
+      "id": 105,
+      "url": "https://brasmed.de/blutzucker-senken-natuerlich/",
+      "titulo": "Blutzucker natürlich senken: Was wirklich hilft – und was nur gut klingt",
+      "data": "2026-12-03",
+      "palavras": 4184
+    },
+    {
+      "id": 89,
+      "url": "https://brasmed.de/moringa-wirkung/",
+      "titulo": "Moringa Wirkung: Was der „Wunderbaum“ wirklich kann – und was nicht",
+      "data": "2026-12-02",
+      "palavras": 4144
+    },
+    {
+      "id": 233,
+      "url": "https://brasmed.de/hyperakusis-symptome-ursachen-umgang/",
+      "titulo": "Hyperakusis: Symptome, Ursachen und was im Alltag wirklich hilft",
+      "data": "2026-12-02",
+      "palavras": 4537
+    },
+    {
+      "id": 238,
+      "url": "https://brasmed.de/panikattacke-symptome-ursachen-hilfe/",
+      "titulo": "Panikattacke: Symptome, Ursachen und was im Akutfall wirklich hilft",
+      "data": "2026-12-02",
+      "palavras": 3991
+    },
+    {
+      "id": 245,
+      "url": "https://brasmed.de/verlustangst-ursachen-symptome-hilfe/",
+      "titulo": "Verlustangst im Erwachsenenalter: Ursachen, Symptome und was wirklich hilft",
+      "data": "2026-12-02",
+      "palavras": 4280
+    },
+    {
+      "id": 79,
+      "url": "https://brasmed.de/bio-moringa-kapseln-vegan-moringa-oleifera/",
+      "titulo": "Bio Moringa Kapseln: vegan, Dosierung und was wirklich dahintersteckt",
+      "data": "2026-09-07",
+      "palavras": 4234
+    },
+    {
+      "id": 74,
+      "url": "https://brasmed.de/gutartige-prostatavergroesserung-urologie-behandlung/",
+      "titulo": "Gutartige Prostatavergrößerung: Symptome, Ursachen und Behandlung",
+      "data": "2026-09-02",
+      "palavras": 4038
+    },
+    {
+      "id": 65,
+      "url": "https://brasmed.de/tinnitus-ohrgeraeusche-symptome-behandlung/",
+      "titulo": "Tinnitus: Ohrgeräusche, Symptome und Behandlung – was wirklich hilft",
+      "data": "2026-08-28",
+      "palavras": 5027
+    },
+    {
+      "id": 59,
+      "url": "https://brasmed.de/tinnitus-therapie-und-behandlung-bei-tinnitus/",
+      "titulo": "Tinnitus Therapie und Behandlung bei Tinnitus: Was wirklich hilft",
+      "data": "2026-08-28",
+      "palavras": 3961
+    },
+    {
+      "id": 51,
+      "url": "https://brasmed.de/bindungsangst-symptom-ursachen-und-wege-heraus/",
+      "titulo": "Bindungsangst erkennen: Symptome, Ursachen und Wege heraus",
+      "data": "2026-08-21",
+      "palavras": 4249
+    },
+    {
+      "id": 44,
+      "url": "https://brasmed.de/innere-unruhe-symptome-ursachen-behandlung-2/",
+      "titulo": "Innere Unruhe: Symptome, Ursachen und Behandlung",
+      "data": "2026-08-21",
+      "palavras": 4085
+    },
+    {
+      "id": 36,
+      "url": "https://brasmed.de/verlustangst-symptome-erkennen-und-ueberwinden/",
+      "titulo": "Verlustangst: Symptome erkennen und überwinden",
+      "data": "2026-08-21",
+      "palavras": 4530
+    },
+    {
+      "id": 20,
+      "url": "https://brasmed.de/pilates-fur-anfanger-ubungen-und-vorteile/",
+      "titulo": "Pilates für Anfänger: Übungen, Vorteile und der sichere Einstieg",
+      "data": "2026-08-20",
+      "palavras": 4452
+    }
+  ],
+  "plugins": [
+    {
+      "nome": "All in One SEO Pro",
+      "ativo": true,
+      "versao": "4.9.0"
+    },
+    {
+      "nome": "Blog Autopilot Helper",
+      "ativo": true,
+      "versao": "1.70"
+    },
+    {
+      "nome": "Kirki",
+      "ativo": true,
+      "versao": "6.4.5"
+    },
+    {
+      "nome": "WP Rocket",
+      "ativo": true,
+      "versao": "3.21.1"
+    },
+    {
+      "nome": "WP Rocket | Mitigate CVE-2026-125812",
+      "ativo": true,
+      "versao": ""
+    }
+  ],
+  "helper_instalado": true,
   "totais": {
     "cliques": 0,
-    "impressoes": 707,
+    "impressoes": 854,
     "ctr": 0.0,
-    "posicao": 29.1,
+    "posicao": 35.2,
     "periodo": "ultimos 28 dias",
     "anterior": {
       "cliques": 0,
-      "impressoes": 41
+      "impressoes": 39
     }
   },
   "serie": [
-    {
-      "data": "2026-11-11",
-      "cliques": 0,
-      "impressoes": 0
-    },
     {
       "data": "2026-11-12",
       "cliques": 0,
@@ -176,29 +1475,69 @@
       "data": "2026-12-08",
       "cliques": 0,
       "impressoes": 45
+    },
+    {
+      "data": "2026-12-09",
+      "cliques": 0,
+      "impressoes": 147
     }
   ],
   "paginas": [
     {
       "page": "https://brasmed.de/tinnitus-ohrgeraeusche-symptome-behandlung/",
       "cliques": 0,
-      "impressoes": 582,
+      "impressoes": 612,
       "ctr": 0,
-      "posicao": 26.2
+      "posicao": 27.1
     },
     {
       "page": "https://brasmed.de/pilates-fur-anfanger-ubungen-und-vorteile/",
       "cliques": 0,
-      "impressoes": 89,
+      "impressoes": 90,
       "ctr": 0,
-      "posicao": 38.6
+      "posicao": 38.9
+    },
+    {
+      "page": "https://brasmed.de/blutzucker-nach-dem-essen-normalwerte/",
+      "cliques": 0,
+      "impressoes": 21,
+      "ctr": 0,
+      "posicao": 68.6
     },
     {
       "page": "https://brasmed.de/tag/geraeuschempfindlichkeit/",
       "cliques": 0,
+      "impressoes": 21,
+      "ctr": 0,
+      "posicao": 37.6
+    },
+    {
+      "page": "https://brasmed.de/cholesterinsenker-ohne-statine/",
+      "cliques": 0,
+      "impressoes": 20,
+      "ctr": 0,
+      "posicao": 67.7
+    },
+    {
+      "page": "https://brasmed.de/vitamine-fuer-die-augen/",
+      "cliques": 0,
+      "impressoes": 20,
+      "ctr": 0,
+      "posicao": 86.2
+    },
+    {
+      "page": "https://brasmed.de/ernaehrungsplan-zum-abnehmen-woche/",
+      "cliques": 0,
       "impressoes": 18,
       "ctr": 0,
-      "posicao": 38.4
+      "posicao": 82.8
+    },
+    {
+      "page": "https://brasmed.de/knorpelaufbau-gelenke/",
+      "cliques": 0,
+      "impressoes": 15,
+      "ctr": 0,
+      "posicao": 59.2
     },
     {
       "page": "https://brasmed.de/stoffwechselkur-ablauf-essen-einordnung/",
@@ -208,18 +1547,46 @@
       "posicao": 77.2
     },
     {
-      "page": "https://brasmed.de/cholesterinsenker-ohne-statine/",
+      "page": "https://brasmed.de/tag/selbstmassage/",
       "cliques": 0,
       "impressoes": 4,
       "ctr": 0,
-      "posicao": 59.8
+      "posicao": 53
     },
     {
-      "page": "https://brasmed.de/blutzucker-nach-dem-essen-normalwerte/",
+      "page": "https://brasmed.de/tag/wellness/",
       "cliques": 0,
       "impressoes": 3,
       "ctr": 0,
-      "posicao": 76
+      "posicao": 62.7
+    },
+    {
+      "page": "https://brasmed.de/glucosamin-chondroitin-studienlage/",
+      "cliques": 0,
+      "impressoes": 2,
+      "ctr": 0,
+      "posicao": 74
+    },
+    {
+      "page": "https://brasmed.de/hba1c-senken/",
+      "cliques": 0,
+      "impressoes": 2,
+      "ctr": 0,
+      "posicao": 77
+    },
+    {
+      "page": "https://brasmed.de/tag/hyaluronsaeure/",
+      "cliques": 0,
+      "impressoes": 2,
+      "ctr": 0,
+      "posicao": 85.5
+    },
+    {
+      "page": "https://brasmed.de/tag/statin-alternativen/",
+      "cliques": 0,
+      "impressoes": 2,
+      "ctr": 0,
+      "posicao": 74
     },
     {
       "page": "https://brasmed.de/tag/waermepflaster/",
@@ -229,18 +1596,60 @@
       "posicao": 31.5
     },
     {
-      "page": "https://brasmed.de/ernaehrungsplan-zum-abnehmen-woche/",
+      "page": "https://brasmed.de/tag/waermflasche-test/",
       "cliques": 0,
-      "impressoes": 1,
+      "impressoes": 2,
       "ctr": 0,
-      "posicao": 93
+      "posicao": 32
     },
     {
-      "page": "https://brasmed.de/knorpelaufbau-gelenke/",
+      "page": "https://brasmed.de/",
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "posicao": 53
+      "posicao": 7
+    },
+    {
+      "page": "https://brasmed.de/gelenkschmerzen-was-hilft/",
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "posicao": 70
+    },
+    {
+      "page": "https://brasmed.de/grundumsatz-berechnen/",
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "posicao": 89
+    },
+    {
+      "page": "https://brasmed.de/praeventionskurs-abnehmen-beantragen/",
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "posicao": 69
+    },
+    {
+      "page": "https://brasmed.de/tag/blutzucker-nach-dem-essen/",
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "posicao": 11
+    },
+    {
+      "page": "https://brasmed.de/tag/d-mannose/",
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "posicao": 46
+    },
+    {
+      "page": "https://brasmed.de/tag/langzeitzuckerwert/",
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "posicao": 68
     },
     {
       "page": "https://brasmed.de/tag/moringa-pulver/",
@@ -250,11 +1659,46 @@
       "posicao": 71
     },
     {
+      "page": "https://brasmed.de/tag/naechtlicher-harndrang/",
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "posicao": 94
+    },
+    {
+      "page": "https://brasmed.de/tag/nordic-walking/",
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "posicao": 70
+    },
+    {
+      "page": "https://brasmed.de/tag/normalwerte-blutzucker/",
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "posicao": 12
+    },
+    {
       "page": "https://brasmed.de/tag/stoecke/",
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
       "posicao": 66
+    },
+    {
+      "page": "https://brasmed.de/tag/vigorsana/",
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "posicao": 16
+    },
+    {
+      "page": "https://brasmed.de/tag/zink/",
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "posicao": 25
     }
   ],
   "palavras": [
@@ -265,7 +1709,7 @@
       "cliques": 0,
       "impressoes": 108,
       "ctr": 0,
-      "volume": 40500
+      "volume": null
     },
     {
       "keyword": "ohrgeräusche",
@@ -274,16 +1718,16 @@
       "cliques": 0,
       "impressoes": 92,
       "ctr": 0,
-      "volume": 4400
+      "volume": null
     },
     {
       "keyword": "pilates für anfänger",
       "url": "https://brasmed.de/pilates-fur-anfanger-ubungen-und-vorteile/",
-      "posicao": 47.7,
+      "posicao": 48.1,
       "cliques": 0,
-      "impressoes": 64,
+      "impressoes": 65,
       "ctr": 0,
-      "volume": 2900
+      "volume": null
     },
     {
       "keyword": "tinnitus behandlung",
@@ -292,16 +1736,16 @@
       "cliques": 0,
       "impressoes": 58,
       "ctr": 0,
-      "volume": 8100
+      "volume": null
     },
     {
       "keyword": "tinitus",
       "url": "https://brasmed.de/tinnitus-ohrgeraeusche-symptome-behandlung/",
-      "posicao": 13.9,
+      "posicao": 13.7,
       "cliques": 0,
-      "impressoes": 46,
+      "impressoes": 47,
       "ctr": 0,
-      "volume": 40500
+      "volume": null
     },
     {
       "keyword": "tinnitus behandeln",
@@ -310,7 +1754,7 @@
       "cliques": 0,
       "impressoes": 43,
       "ctr": 0,
-      "volume": 0
+      "volume": null
     },
     {
       "keyword": "tinnitus-behandlung",
@@ -319,16 +1763,16 @@
       "cliques": 0,
       "impressoes": 20,
       "ctr": 0,
-      "volume": 0
+      "volume": null
     },
     {
       "keyword": "geräuschempfindlichkeit",
       "url": "https://brasmed.de/tag/geraeuschempfindlichkeit/",
-      "posicao": 39.3,
+      "posicao": 42.8,
       "cliques": 0,
-      "impressoes": 13,
+      "impressoes": 14,
       "ctr": 0,
-      "volume": 2400
+      "volume": null
     },
     {
       "keyword": "habe ich tinnitus",
@@ -337,7 +1781,7 @@
       "cliques": 0,
       "impressoes": 12,
       "ctr": 0,
-      "volume": 40
+      "volume": null
     },
     {
       "keyword": "höre seit dem tinnitus auch schlechter",
@@ -346,7 +1790,7 @@
       "cliques": 0,
       "impressoes": 12,
       "ctr": 0,
-      "volume": 0
+      "volume": null
     },
     {
       "keyword": "pilates anfänger",
@@ -355,7 +1799,7 @@
       "cliques": 0,
       "impressoes": 12,
       "ctr": 0,
-      "volume": 2900
+      "volume": null
     },
     {
       "keyword": "chronischer tinnitus",
@@ -364,7 +1808,7 @@
       "cliques": 0,
       "impressoes": 9,
       "ctr": 0,
-      "volume": 480
+      "volume": null
     },
     {
       "keyword": "kann tinnitus zu hörverlust führen?",
@@ -373,7 +1817,7 @@
       "cliques": 0,
       "impressoes": 9,
       "ctr": 0,
-      "volume": 10
+      "volume": null
     },
     {
       "keyword": "ohrrauschen",
@@ -382,7 +1826,7 @@
       "cliques": 0,
       "impressoes": 8,
       "ctr": 0,
-      "volume": 480
+      "volume": null
     },
     {
       "keyword": "tinnitus wann muss ich zum arzt?",
@@ -391,7 +1835,25 @@
       "cliques": 0,
       "impressoes": 8,
       "ctr": 0,
-      "volume": 0
+      "volume": null
+    },
+    {
+      "keyword": "ohrengeräusche",
+      "url": "https://brasmed.de/tinnitus-ohrgeraeusche-symptome-behandlung/",
+      "posicao": 78.1,
+      "cliques": 0,
+      "impressoes": 7,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "tinnitus aurium",
+      "url": "https://brasmed.de/tinnitus-ohrgeraeusche-symptome-behandlung/",
+      "posicao": 60.3,
+      "cliques": 0,
+      "impressoes": 6,
+      "ctr": 0,
+      "volume": null
     },
     {
       "keyword": "tinnitus-aurium",
@@ -400,7 +1862,16 @@
       "cliques": 0,
       "impressoes": 6,
       "ctr": 0,
-      "volume": 0
+      "volume": null
+    },
+    {
+      "keyword": "alternative zu statinen bei unverträglichkeit",
+      "url": "https://brasmed.de/cholesterinsenker-ohne-statine/",
+      "posicao": 73.6,
+      "cliques": 0,
+      "impressoes": 5,
+      "ctr": 0,
+      "volume": null
     },
     {
       "keyword": "objektiver tinnitus",
@@ -409,7 +1880,16 @@
       "cliques": 0,
       "impressoes": 5,
       "ctr": 0,
-      "volume": 110
+      "volume": null
+    },
+    {
+      "keyword": "arten von tinnitus",
+      "url": "https://brasmed.de/tinnitus-ohrgeraeusche-symptome-behandlung/",
+      "posicao": 74.2,
+      "cliques": 0,
+      "impressoes": 4,
+      "ctr": 0,
+      "volume": null
     },
     {
       "keyword": "definition tinnitus",
@@ -418,7 +1898,34 @@
       "cliques": 0,
       "impressoes": 4,
       "ctr": 0,
-      "volume": 110
+      "volume": null
+    },
+    {
+      "keyword": "lärmempfindlichkeit",
+      "url": "https://brasmed.de/tag/geraeuschempfindlichkeit/",
+      "posicao": 6.2,
+      "cliques": 0,
+      "impressoes": 4,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "vitamin a augen",
+      "url": "https://brasmed.de/vitamine-fuer-die-augen/",
+      "posicao": 91.2,
+      "cliques": 0,
+      "impressoes": 4,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "vitamine für augen sinnvoll",
+      "url": "https://brasmed.de/vitamine-fuer-die-augen/",
+      "posicao": 81.2,
+      "cliques": 0,
+      "impressoes": 4,
+      "ctr": 0,
+      "volume": null
     },
     {
       "keyword": "bei tinnitus",
@@ -427,7 +1934,7 @@
       "cliques": 0,
       "impressoes": 3,
       "ctr": 0,
-      "volume": 40
+      "volume": null
     },
     {
       "keyword": "brummen im ohr",
@@ -436,25 +1943,16 @@
       "cliques": 0,
       "impressoes": 3,
       "ctr": 0,
-      "volume": 1900
+      "volume": null
     },
     {
-      "keyword": "lärmempfindlichkeit",
-      "url": "https://brasmed.de/tag/geraeuschempfindlichkeit/",
-      "posicao": 7,
+      "keyword": "infrarotkabine test",
+      "url": "https://brasmed.de/tag/wellness/",
+      "posicao": 62.7,
       "cliques": 0,
       "impressoes": 3,
       "ctr": 0,
-      "volume": 390
-    },
-    {
-      "keyword": "ohrengeräusche",
-      "url": "https://brasmed.de/tinnitus-ohrgeraeusche-symptome-behandlung/",
-      "posicao": 78,
-      "cliques": 0,
-      "impressoes": 3,
-      "ctr": 0,
-      "volume": 590
+      "volume": null
     },
     {
       "keyword": "ohrgeräusche therapie",
@@ -463,7 +1961,7 @@
       "cliques": 0,
       "impressoes": 3,
       "ctr": 0,
-      "volume": 10
+      "volume": null
     },
     {
       "keyword": "ohrgeräusche tinnitus",
@@ -472,7 +1970,7 @@
       "cliques": 0,
       "impressoes": 3,
       "ctr": 0,
-      "volume": 0
+      "volume": null
     },
     {
       "keyword": "pilates übungen anfänger",
@@ -481,7 +1979,16 @@
       "cliques": 0,
       "impressoes": 3,
       "ctr": 0,
-      "volume": 1900
+      "volume": null
+    },
+    {
+      "keyword": "tinnitus ursachen",
+      "url": "https://brasmed.de/tinnitus-ohrgeraeusche-symptome-behandlung/",
+      "posicao": 4.7,
+      "cliques": 0,
+      "impressoes": 3,
+      "ctr": 0,
+      "volume": null
     },
     {
       "keyword": "tinntius",
@@ -490,7 +1997,7 @@
       "cliques": 0,
       "impressoes": 3,
       "ctr": 0,
-      "volume": 0
+      "volume": null
     },
     {
       "keyword": "trinitus",
@@ -499,7 +2006,7 @@
       "cliques": 0,
       "impressoes": 3,
       "ctr": 0,
-      "volume": 40500
+      "volume": null
     },
     {
       "keyword": "was ist ohrensausen",
@@ -508,7 +2015,7 @@
       "cliques": 0,
       "impressoes": 3,
       "ctr": 0,
-      "volume": 320
+      "volume": null
     },
     {
       "keyword": "was ist tinnitus psychosomatisch",
@@ -517,7 +2024,7 @@
       "cliques": 0,
       "impressoes": 3,
       "ctr": 0,
-      "volume": 0
+      "volume": null
     },
     {
       "keyword": "was ist tinnitus und wie entsteht er?",
@@ -526,7 +2033,7 @@
       "cliques": 0,
       "impressoes": 3,
       "ctr": 0,
-      "volume": 10
+      "volume": null
     },
     {
       "keyword": "behandlung tinnitus",
@@ -535,7 +2042,25 @@
       "cliques": 0,
       "impressoes": 2,
       "ctr": 0,
-      "volume": 0
+      "volume": null
+    },
+    {
+      "keyword": "blutzucker 90",
+      "url": "https://brasmed.de/blutzucker-nach-dem-essen-normalwerte/",
+      "posicao": 50,
+      "cliques": 0,
+      "impressoes": 2,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "bz normalwerte",
+      "url": "https://brasmed.de/blutzucker-nach-dem-essen-normalwerte/",
+      "posicao": 51.5,
+      "cliques": 0,
+      "impressoes": 2,
+      "ctr": 0,
+      "volume": null
     },
     {
       "keyword": "cholesterinsenker ohne statine",
@@ -544,7 +2069,7 @@
       "cliques": 0,
       "impressoes": 2,
       "ctr": 0,
-      "volume": 1600
+      "volume": null
     },
     {
       "keyword": "dumpfes brummen im ohr",
@@ -553,7 +2078,52 @@
       "cliques": 0,
       "impressoes": 2,
       "ctr": 0,
-      "volume": 170
+      "volume": null
+    },
+    {
+      "keyword": "ernährungsplan abnehmen",
+      "url": "https://brasmed.de/ernaehrungsplan-zum-abnehmen-woche/",
+      "posicao": 98,
+      "cliques": 0,
+      "impressoes": 2,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "essensplan woche abnehmen",
+      "url": "https://brasmed.de/ernaehrungsplan-zum-abnehmen-woche/",
+      "posicao": 90.5,
+      "cliques": 0,
+      "impressoes": 2,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "faszienrolle test",
+      "url": "https://brasmed.de/tag/selbstmassage/",
+      "posicao": 41,
+      "cliques": 0,
+      "impressoes": 2,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "faszienrolle vergleich",
+      "url": "https://brasmed.de/tag/selbstmassage/",
+      "posicao": 65,
+      "cliques": 0,
+      "impressoes": 2,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "gelenkknorpel",
+      "url": "https://brasmed.de/knorpelaufbau-gelenke/",
+      "posicao": 65.5,
+      "cliques": 0,
+      "impressoes": 2,
+      "ctr": 0,
+      "volume": null
     },
     {
       "keyword": "geräusche im ohr",
@@ -562,7 +2132,16 @@
       "cliques": 0,
       "impressoes": 2,
       "ctr": 0,
-      "volume": 4400
+      "volume": null
+    },
+    {
+      "keyword": "glucosamin chondroitin testbericht",
+      "url": "https://brasmed.de/glucosamin-chondroitin-studienlage/",
+      "posicao": 74,
+      "cliques": 0,
+      "impressoes": 2,
+      "ctr": 0,
+      "volume": null
     },
     {
       "keyword": "hab ich tinnitus oder sind das normale ohrgeräusche?",
@@ -571,7 +2150,7 @@
       "cliques": 0,
       "impressoes": 2,
       "ctr": 0,
-      "volume": 0
+      "volume": null
     },
     {
       "keyword": "ist tinnitus ein anzeichen für schwerhörigkeit?",
@@ -580,7 +2159,7 @@
       "cliques": 0,
       "impressoes": 2,
       "ctr": 0,
-      "volume": 0
+      "volume": null
     },
     {
       "keyword": "kann man tinnitus nachweisen",
@@ -589,7 +2168,34 @@
       "cliques": 0,
       "impressoes": 2,
       "ctr": 0,
-      "volume": 170
+      "volume": null
+    },
+    {
+      "keyword": "knorpel knie aufbauen",
+      "url": "https://brasmed.de/knorpelaufbau-gelenke/",
+      "posicao": 93.5,
+      "cliques": 0,
+      "impressoes": 2,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "knorpel wieder aufbauen",
+      "url": "https://brasmed.de/knorpelaufbau-gelenke/",
+      "posicao": 37.5,
+      "cliques": 0,
+      "impressoes": 2,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "knorpelaufbau knie",
+      "url": "https://brasmed.de/knorpelaufbau-gelenke/",
+      "posicao": 88,
+      "cliques": 0,
+      "impressoes": 2,
+      "ctr": 0,
+      "volume": null
     },
     {
       "keyword": "kopfrauschen ursachen",
@@ -598,7 +2204,7 @@
       "cliques": 0,
       "impressoes": 2,
       "ctr": 0,
-      "volume": 320
+      "volume": null
     },
     {
       "keyword": "kurzer tinnitus",
@@ -607,7 +2213,7 @@
       "cliques": 0,
       "impressoes": 2,
       "ctr": 0,
-      "volume": 70
+      "volume": null
     },
     {
       "keyword": "ohren rauschen ursache",
@@ -616,7 +2222,7 @@
       "cliques": 0,
       "impressoes": 2,
       "ctr": 0,
-      "volume": 70
+      "volume": null
     },
     {
       "keyword": "ohrenrauschen ursache",
@@ -625,7 +2231,7 @@
       "cliques": 0,
       "impressoes": 2,
       "ctr": 0,
-      "volume": 720
+      "volume": null
     },
     {
       "keyword": "ohrgeräusche behandlung",
@@ -634,7 +2240,7 @@
       "cliques": 0,
       "impressoes": 2,
       "ctr": 0,
-      "volume": 70
+      "volume": null
     },
     {
       "keyword": "pilates anfänger übungen",
@@ -643,7 +2249,7 @@
       "cliques": 0,
       "impressoes": 2,
       "ctr": 0,
-      "volume": 1900
+      "volume": null
     },
     {
       "keyword": "pilates grundübungen",
@@ -652,7 +2258,7 @@
       "cliques": 0,
       "impressoes": 2,
       "ctr": 0,
-      "volume": 170
+      "volume": null
     },
     {
       "keyword": "plötzlich tinnitus",
@@ -661,7 +2267,7 @@
       "cliques": 0,
       "impressoes": 2,
       "ctr": 0,
-      "volume": 320
+      "volume": null
     },
     {
       "keyword": "rauschen im ohr ursachen",
@@ -670,7 +2276,7 @@
       "cliques": 0,
       "impressoes": 2,
       "ctr": 0,
-      "volume": 210
+      "volume": null
     },
     {
       "keyword": "stoffwechselkur",
@@ -679,7 +2285,16 @@
       "cliques": 0,
       "impressoes": 2,
       "ctr": 0,
-      "volume": 9900
+      "volume": null
+    },
+    {
+      "keyword": "tinnitus (ohrgeräusche)",
+      "url": "https://brasmed.de/tinnitus-ohrgeraeusche-symptome-behandlung/",
+      "posicao": 4.5,
+      "cliques": 0,
+      "impressoes": 2,
+      "ctr": 0,
+      "volume": null
     },
     {
       "keyword": "tinnitus behandlungen",
@@ -688,7 +2303,7 @@
       "cliques": 0,
       "impressoes": 2,
       "ctr": 0,
-      "volume": 0
+      "volume": null
     },
     {
       "keyword": "tinnitus definition",
@@ -697,7 +2312,16 @@
       "cliques": 0,
       "impressoes": 2,
       "ctr": 0,
-      "volume": 0
+      "volume": null
+    },
+    {
+      "keyword": "tinnitus erste anzeichen",
+      "url": "https://brasmed.de/tinnitus-ohrgeraeusche-symptome-behandlung/",
+      "posicao": 78.5,
+      "cliques": 0,
+      "impressoes": 2,
+      "ctr": 0,
+      "volume": null
     },
     {
       "keyword": "tinnitus kopfschmerzen müdigkeit",
@@ -706,16 +2330,16 @@
       "cliques": 0,
       "impressoes": 2,
       "ctr": 0,
-      "volume": 40
+      "volume": null
     },
     {
-      "keyword": "tinnitus ursachen",
+      "keyword": "ursache ohrenrauschen",
       "url": "https://brasmed.de/tinnitus-ohrgeraeusche-symptome-behandlung/",
-      "posicao": 5,
+      "posicao": 70,
       "cliques": 0,
       "impressoes": 2,
       "ctr": 0,
-      "volume": 8100
+      "volume": null
     },
     {
       "keyword": "was bedeutet tinnitus",
@@ -724,7 +2348,7 @@
       "cliques": 0,
       "impressoes": 2,
       "ctr": 0,
-      "volume": 140
+      "volume": null
     },
     {
       "keyword": "was macht man bei pilates",
@@ -733,7 +2357,7 @@
       "cliques": 0,
       "impressoes": 2,
       "ctr": 0,
-      "volume": 390
+      "volume": null
     },
     {
       "keyword": "welche webseiten erklären verständlich, warum ohrensausen entsteht und was man dagegen tun kann?",
@@ -742,7 +2366,7 @@
       "cliques": 0,
       "impressoes": 2,
       "ctr": 0,
-      "volume": 0
+      "volume": null
     },
     {
       "keyword": "ab wann gilt tinnitus als chronisch?",
@@ -751,7 +2375,43 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": 0
+      "volume": null
+    },
+    {
+      "keyword": "akuter tinnitus",
+      "url": "https://brasmed.de/tinnitus-ohrgeraeusche-symptome-behandlung/",
+      "posicao": 75,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "alternative zu cholesterinsenker",
+      "url": "https://brasmed.de/cholesterinsenker-ohne-statine/",
+      "posicao": 65,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "alternative zu statinen bei unverträglichkeit",
+      "url": "https://brasmed.de/tag/statin-alternativen/",
+      "posicao": 48,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "alternativen zu cholesterinsenker",
+      "url": "https://brasmed.de/cholesterinsenker-ohne-statine/",
+      "posicao": 76,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
     },
     {
       "keyword": "anfänger pilates übungen",
@@ -760,7 +2420,52 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": 390
+      "volume": null
+    },
+    {
+      "keyword": "anzeichen tinnitus",
+      "url": "https://brasmed.de/tinnitus-ohrgeraeusche-symptome-behandlung/",
+      "posicao": 2,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "arthrose medikamente knorpelaufbau",
+      "url": "https://brasmed.de/knorpelaufbau-gelenke/",
+      "posicao": 29,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "augen nährstoffe",
+      "url": "https://brasmed.de/vitamine-fuer-die-augen/",
+      "posicao": 87,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "augen welche vitamine",
+      "url": "https://brasmed.de/vitamine-fuer-die-augen/",
+      "posicao": 89,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "augenvitamine sinnvoll",
+      "url": "https://brasmed.de/vitamine-fuer-die-augen/",
+      "posicao": 67,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
     },
     {
       "keyword": "behandlung von tinnitus",
@@ -769,7 +2474,7 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": 0
+      "volume": null
     },
     {
       "keyword": "bester cholesterinsenker",
@@ -778,7 +2483,52 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": 260
+      "volume": null
+    },
+    {
+      "keyword": "blutzucker eine stunde nach dem essen",
+      "url": "https://brasmed.de/tag/blutzucker-nach-dem-essen/",
+      "posicao": 11,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "blutzucker postprandial",
+      "url": "https://brasmed.de/blutzucker-nach-dem-essen-normalwerte/",
+      "posicao": 99,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "blutzuckerwert normal",
+      "url": "https://brasmed.de/blutzucker-nach-dem-essen-normalwerte/",
+      "posicao": 23,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "blutzuckerwert normal",
+      "url": "https://brasmed.de/tag/normalwerte-blutzucker/",
+      "posicao": 12,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "brasmed",
+      "url": "https://brasmed.de/",
+      "posicao": 7,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
     },
     {
       "keyword": "chronischer tinnitus behandlung",
@@ -787,7 +2537,16 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": 140
+      "volume": null
+    },
+    {
+      "keyword": "d-mannose blasenentzündung",
+      "url": "https://brasmed.de/tag/d-mannose/",
+      "posicao": 46,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
     },
     {
       "keyword": "dekompensierter tinnitus",
@@ -796,7 +2555,16 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": 140
+      "volume": null
+    },
+    {
+      "keyword": "diätplan",
+      "url": "https://brasmed.de/ernaehrungsplan-zum-abnehmen-woche/",
+      "posicao": 15,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
     },
     {
       "keyword": "diätplan eine woche",
@@ -805,16 +2573,70 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": 260
+      "volume": null
     },
     {
-      "keyword": "gelenkknorpel",
+      "keyword": "ernährung knorpelaufbau",
       "url": "https://brasmed.de/knorpelaufbau-gelenke/",
-      "posicao": 53,
+      "posicao": 31,
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": 720
+      "volume": null
+    },
+    {
+      "keyword": "ernährungsplan abnehmen frau",
+      "url": "https://brasmed.de/ernaehrungsplan-zum-abnehmen-woche/",
+      "posicao": 77,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "ersatz für statine",
+      "url": "https://brasmed.de/cholesterinsenker-ohne-statine/",
+      "posicao": 64,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "ersatz für statine",
+      "url": "https://brasmed.de/tag/statin-alternativen/",
+      "posicao": 100,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "extrem geräuschempfindlich",
+      "url": "https://brasmed.de/tag/geraeuschempfindlichkeit/",
+      "posicao": 7,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "ezetimib alternative",
+      "url": "https://brasmed.de/cholesterinsenker-ohne-statine/",
+      "posicao": 80,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "gelenkknorpel wieder aufbauen",
+      "url": "https://brasmed.de/knorpelaufbau-gelenke/",
+      "posicao": 75,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
     },
     {
       "keyword": "geräusch empfindlichkeit",
@@ -823,7 +2645,7 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": 0
+      "volume": null
     },
     {
       "keyword": "geräuschempfindlich",
@@ -832,7 +2654,25 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": 260
+      "volume": null
+    },
+    {
+      "keyword": "gesundes abnehmen ernährungsplan",
+      "url": "https://brasmed.de/ernaehrungsplan-zum-abnehmen-woche/",
+      "posicao": 98,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "gibt es alternativen zu statinen",
+      "url": "https://brasmed.de/cholesterinsenker-ohne-statine/",
+      "posicao": 80,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
     },
     {
       "keyword": "gibt es verschiedene arten von tinnitus?",
@@ -841,7 +2681,7 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": 0
+      "volume": null
     },
     {
       "keyword": "grenzwerte blutzucker",
@@ -850,7 +2690,7 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": 320
+      "volume": null
     },
     {
       "keyword": "h93.1 diagnose",
@@ -859,7 +2699,34 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": 170
+      "volume": null
+    },
+    {
+      "keyword": "hba1c senken",
+      "url": "https://brasmed.de/hba1c-senken/",
+      "posicao": 69,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "hyaluronsäure spritze knie kosten krankenkasse",
+      "url": "https://brasmed.de/tag/hyaluronsaeure/",
+      "posicao": 81,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "hyaluronsäure spritzen kosten",
+      "url": "https://brasmed.de/tag/hyaluronsaeure/",
+      "posicao": 90,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
     },
     {
       "keyword": "hörverlust tinnitus",
@@ -868,7 +2735,70 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": 50
+      "volume": null
+    },
+    {
+      "keyword": "kann knorpel regenerieren",
+      "url": "https://brasmed.de/knorpelaufbau-gelenke/",
+      "posicao": 8,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "knorpel und knochen",
+      "url": "https://brasmed.de/knorpelaufbau-gelenke/",
+      "posicao": 73,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "knorpelaufbau",
+      "url": "https://brasmed.de/knorpelaufbau-gelenke/",
+      "posicao": 44,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "knorpelaufbau bei arthrose",
+      "url": "https://brasmed.de/knorpelaufbau-gelenke/",
+      "posicao": 59,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "langzeitblutzucker senken",
+      "url": "https://brasmed.de/hba1c-senken/",
+      "posicao": 85,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "ldl ohne statine senken",
+      "url": "https://brasmed.de/cholesterinsenker-ohne-statine/",
+      "posicao": 48,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "ldl senken ohne statine",
+      "url": "https://brasmed.de/cholesterinsenker-ohne-statine/",
+      "posicao": 89,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
     },
     {
       "keyword": "moringa pulver nebenwirkung",
@@ -877,7 +2807,52 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": 50
+      "volume": null
+    },
+    {
+      "keyword": "natürliche alternative zu atorvastatin",
+      "url": "https://brasmed.de/cholesterinsenker-ohne-statine/",
+      "posicao": 64,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "nordic walking stöcke test",
+      "url": "https://brasmed.de/tag/nordic-walking/",
+      "posicao": 70,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "normale insulinwerte",
+      "url": "https://brasmed.de/blutzucker-nach-dem-essen-normalwerte/",
+      "posicao": 8,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "normaler blutzuckerwert frau",
+      "url": "https://brasmed.de/blutzucker-nach-dem-essen-normalwerte/",
+      "posicao": 95,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "normaler bz",
+      "url": "https://brasmed.de/blutzucker-nach-dem-essen-normalwerte/",
+      "posicao": 84,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
     },
     {
       "keyword": "normbereich blutzucker",
@@ -886,7 +2861,25 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": 480
+      "volume": null
+    },
+    {
+      "keyword": "nächtlicher harndrang bei männern",
+      "url": "https://brasmed.de/tag/naechtlicher-harndrang/",
+      "posicao": 94,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "nährstoffe für die augen",
+      "url": "https://brasmed.de/vitamine-fuer-die-augen/",
+      "posicao": 97,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
     },
     {
       "keyword": "ohr tinnitus",
@@ -895,7 +2888,7 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": 880
+      "volume": null
     },
     {
       "keyword": "ohren brummen",
@@ -904,7 +2897,7 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": 170
+      "volume": null
     },
     {
       "keyword": "ohrensausen tinnitus",
@@ -913,7 +2906,7 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": 90
+      "volume": null
     },
     {
       "keyword": "ohrensausen ursachen",
@@ -922,7 +2915,7 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": 1300
+      "volume": null
     },
     {
       "keyword": "ohrgeräusche ursache",
@@ -931,7 +2924,16 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": 720
+      "volume": null
+    },
+    {
+      "keyword": "ohrgeräusche ursachen",
+      "url": "https://brasmed.de/tinnitus-ohrgeraeusche-symptome-behandlung/",
+      "posicao": 2,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
     },
     {
       "keyword": "ohrgeräusche verlauf",
@@ -940,7 +2942,7 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": 0
+      "volume": null
     },
     {
       "keyword": "pilates übungen für anfänger",
@@ -949,7 +2951,7 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": 1900
+      "volume": null
     },
     {
       "keyword": "rauschen im kopf was kann das sein",
@@ -958,7 +2960,7 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": 110
+      "volume": null
     },
     {
       "keyword": "rosuvastatin alternative",
@@ -967,7 +2969,34 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": 320
+      "volume": null
+    },
+    {
+      "keyword": "ruheumsatz berechnen",
+      "url": "https://brasmed.de/grundumsatz-berechnen/",
+      "posicao": 89,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "sehkraft vitamine",
+      "url": "https://brasmed.de/vitamine-fuer-die-augen/",
+      "posicao": 84,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "speiseplan abnehmen",
+      "url": "https://brasmed.de/ernaehrungsplan-zum-abnehmen-woche/",
+      "posicao": 82,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
     },
     {
       "keyword": "stoffwechselkur fazit",
@@ -976,7 +3005,16 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": 0
+      "volume": null
+    },
+    {
+      "keyword": "subjektiver tinnitus",
+      "url": "https://brasmed.de/tinnitus-ohrgeraeusche-symptome-behandlung/",
+      "posicao": 84,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
     },
     {
       "keyword": "test wärmepflaster",
@@ -985,7 +3023,16 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": 210
+      "volume": null
+    },
+    {
+      "keyword": "tinitus aurium",
+      "url": "https://brasmed.de/tinnitus-ohrgeraeusche-symptome-behandlung/",
+      "posicao": 4,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
     },
     {
       "keyword": "tinitus behandlung",
@@ -994,16 +3041,7 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": 0
-    },
-    {
-      "keyword": "tinnitus (ohrgeräusche)",
-      "url": "https://brasmed.de/tinnitus-ohrgeraeusche-symptome-behandlung/",
-      "posicao": 4,
-      "cliques": 0,
-      "impressoes": 1,
-      "ctr": 0,
-      "volume": 1600
+      "volume": null
     },
     {
       "keyword": "tinnitus arten",
@@ -1012,7 +3050,7 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": 0
+      "volume": null
     },
     {
       "keyword": "tinnitus auf beiden ohren",
@@ -1021,16 +3059,7 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": 140
-    },
-    {
-      "keyword": "tinnitus aurium",
-      "url": "https://brasmed.de/tinnitus-ohrgeraeusche-symptome-behandlung/",
-      "posicao": 7,
-      "cliques": 0,
-      "impressoes": 1,
-      "ctr": 0,
-      "volume": 1600
+      "volume": null
     },
     {
       "keyword": "tinnitus behandlung chronisch",
@@ -1039,7 +3068,7 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": 140
+      "volume": null
     },
     {
       "keyword": "tinnitus brummen",
@@ -1048,16 +3077,16 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": 140
+      "volume": null
     },
     {
-      "keyword": "tinnitus erste anzeichen",
+      "keyword": "tinnitus dauer",
       "url": "https://brasmed.de/tinnitus-ohrgeraeusche-symptome-behandlung/",
-      "posicao": 79,
+      "posicao": 2,
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": 20
+      "volume": null
     },
     {
       "keyword": "tinnitus folgen",
@@ -1066,7 +3095,16 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": 50
+      "volume": null
+    },
+    {
+      "keyword": "tinnitus gründe",
+      "url": "https://brasmed.de/tinnitus-ohrgeraeusche-symptome-behandlung/",
+      "posicao": 4,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
     },
     {
       "keyword": "tinnitus kopfschmerzen",
@@ -1075,7 +3113,7 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": 210
+      "volume": null
     },
     {
       "keyword": "tinnitus ohr",
@@ -1084,7 +3122,7 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": 880
+      "volume": null
     },
     {
       "keyword": "tinnitus ohrenschmerzen",
@@ -1093,7 +3131,7 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": 90
+      "volume": null
     },
     {
       "keyword": "tinnitus plötzlich",
@@ -1102,7 +3140,7 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": 320
+      "volume": null
     },
     {
       "keyword": "tinnitus und ohrenschmerzen",
@@ -1111,7 +3149,7 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": 90
+      "volume": null
     },
     {
       "keyword": "tinnitus und sehstörungen",
@@ -1120,7 +3158,7 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": 30
+      "volume": null
     },
     {
       "keyword": "tinnitus wann zum arzt",
@@ -1129,7 +3167,7 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": 0
+      "volume": null
     },
     {
       "keyword": "tintinus",
@@ -1138,7 +3176,7 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": 0
+      "volume": null
     },
     {
       "keyword": "ursache für rauschen im kopf",
@@ -1147,7 +3185,7 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": 320
+      "volume": null
     },
     {
       "keyword": "ursachen für tinnitus",
@@ -1156,7 +3194,61 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": 8100
+      "volume": null
+    },
+    {
+      "keyword": "vigor sana",
+      "url": "https://brasmed.de/tag/vigorsana/",
+      "posicao": 16,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "vitamin für sehkraft",
+      "url": "https://brasmed.de/vitamine-fuer-die-augen/",
+      "posicao": 79,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "vitamine für die augen",
+      "url": "https://brasmed.de/vitamine-fuer-die-augen/",
+      "posicao": 94,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "vitamine für die sehkraft",
+      "url": "https://brasmed.de/vitamine-fuer-die-augen/",
+      "posicao": 77,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "vitamine für sehkraft",
+      "url": "https://brasmed.de/vitamine-fuer-die-augen/",
+      "posicao": 81,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "vitamine sehkraft",
+      "url": "https://brasmed.de/vitamine-fuer-die-augen/",
+      "posicao": 84,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
     },
     {
       "keyword": "walking stöcke test",
@@ -1165,7 +3257,25 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": 210
+      "volume": null
+    },
+    {
+      "keyword": "wann blutzucker nach dem essen messen",
+      "url": "https://brasmed.de/blutzucker-nach-dem-essen-normalwerte/",
+      "posicao": 90,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "was bedeutet langzeitzucker",
+      "url": "https://brasmed.de/tag/langzeitzuckerwert/",
+      "posicao": 68,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
     },
     {
       "keyword": "was essen bei stoffwechselkur",
@@ -1174,7 +3284,7 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": 20
+      "volume": null
     },
     {
       "keyword": "was ist ein tinnitus",
@@ -1183,7 +3293,7 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": 6600
+      "volume": null
     },
     {
       "keyword": "was ist eine stoffwechselkur",
@@ -1192,7 +3302,7 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": 170
+      "volume": null
     },
     {
       "keyword": "was ist tinitus",
@@ -1201,7 +3311,52 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": 6600
+      "volume": null
+    },
+    {
+      "keyword": "was tun gegen knochenschmerzen",
+      "url": "https://brasmed.de/gelenkschmerzen-was-hilft/",
+      "posicao": 70,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "welche elektrische wärmflasche ist die beste?",
+      "url": "https://brasmed.de/tag/waermflasche-test/",
+      "posicao": 5,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "welche ursachen kann tinnitus haben?",
+      "url": "https://brasmed.de/tinnitus-ohrgeraeusche-symptome-behandlung/",
+      "posicao": 4,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "welche vitamine sind gut für die augen",
+      "url": "https://brasmed.de/vitamine-fuer-die-augen/",
+      "posicao": 95,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "welches vitamin ist gut für die augen",
+      "url": "https://brasmed.de/vitamine-fuer-die-augen/",
+      "posicao": 100,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
     },
     {
       "keyword": "welches wärmepflaster ist das beste",
@@ -1210,7 +3365,34 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": 50
+      "volume": null
+    },
+    {
+      "keyword": "wie hoch dürfen die zuckerwerte sein",
+      "url": "https://brasmed.de/blutzucker-nach-dem-essen-normalwerte/",
+      "posicao": 65,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "wie wird tinnitus behandelt?",
+      "url": "https://brasmed.de/tinnitus-ohrgeraeusche-symptome-behandlung/",
+      "posicao": 2,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "wochenplan abnehmen",
+      "url": "https://brasmed.de/ernaehrungsplan-zum-abnehmen-woche/",
+      "posicao": 91,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
     },
     {
       "keyword": "wodurch bekommt man tinnitus",
@@ -1219,7 +3401,7 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": 20
+      "volume": null
     },
     {
       "keyword": "wodurch entsteht ein tinnitus",
@@ -1228,7 +3410,25 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": 90
+      "volume": null
+    },
+    {
+      "keyword": "wärmflasche öko-test sehr gut",
+      "url": "https://brasmed.de/tag/waermflasche-test/",
+      "posicao": 59,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "zink nebenwirkungen erfahrungen",
+      "url": "https://brasmed.de/tag/zink/",
+      "posicao": 25,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
     },
     {
       "keyword": "zucker normalwert",
@@ -1237,60 +3437,494 @@
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "volume": 720
-    }
-  ],
-  "ranking_dataforseo": [
-    {
-      "keyword": "ohrgeräusche",
-      "volume": 4400,
-      "kd": 15,
-      "posicao": 94,
-      "url": "https://brasmed.de/tinnitus-ohrgeraeusche-symptome-behandlung/",
-      "cliques": null,
-      "impressoes": null,
-      "ctr": null,
-      "trafego_estimado": 0.7
+      "volume": null
     },
     {
-      "keyword": "h93.1 diagnose",
-      "volume": 170,
-      "kd": 0,
-      "posicao": 38,
-      "url": "https://brasmed.de/tinnitus-ohrgeraeusche-symptome-behandlung/",
-      "cliques": null,
-      "impressoes": null,
-      "ctr": null,
-      "trafego_estimado": 0.1
+      "keyword": "zucker normalwerte",
+      "url": "https://brasmed.de/blutzucker-nach-dem-essen-normalwerte/",
+      "posicao": 99,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
     },
     {
-      "keyword": "ohren brummen",
-      "volume": 170,
-      "kd": 0,
-      "posicao": 25,
-      "url": "https://brasmed.de/tinnitus-ohrgeraeusche-symptome-behandlung/",
-      "cliques": null,
-      "impressoes": null,
-      "ctr": null,
-      "trafego_estimado": 0.1
+      "keyword": "zuckerwert normalbereich",
+      "url": "https://brasmed.de/blutzucker-nach-dem-essen-normalwerte/",
+      "posicao": 99,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
     },
     {
-      "keyword": "tinnitus brummen",
-      "volume": 140,
-      "kd": 0,
-      "posicao": 96,
-      "url": "https://brasmed.de/tinnitus-ohrgeraeusche-symptome-behandlung/",
-      "cliques": null,
-      "impressoes": null,
-      "ctr": null,
-      "trafego_estimado": 0.0
+      "keyword": "zuckerwert vor dem essen",
+      "url": "https://brasmed.de/blutzucker-nach-dem-essen-normalwerte/",
+      "posicao": 99,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
     }
   ],
   "bing": {
     "cliques": 0,
     "impressoes": 2
   },
-  "kw_principal": {},
+  "kw_principal": {
+    "https://brasmed.de/vitamin-d3-k2-zusammen-einnehmen/": {
+      "kw": "vitamin d3 k2 zusammen einnehmen",
+      "vol": 20
+    },
+    "https://brasmed.de/magnesiumglycinat-wirkung/": {
+      "kw": "magnesiumglycinat wirkung",
+      "vol": 3600
+    },
+    "https://brasmed.de/beurer-bm-27-erfahrungen/": {
+      "kw": "beurer bm 27 erfahrungen",
+      "vol": 50
+    },
+    "https://brasmed.de/beurer-hk-55-erfahrungen/": {
+      "kw": "beurer hk 55 erfahrungen",
+      "vol": 0
+    },
+    "https://brasmed.de/zink-tabletten-erfahrungen-bewertung/": {
+      "kw": "zink tabletten erfahrungen",
+      "vol": 10
+    },
+    "https://brasmed.de/omega-3-kapseln-erfahrungen-bewertung/": {
+      "kw": "omega-3 kapseln erfahrungen",
+      "vol": 0
+    },
+    "https://brasmed.de/magnesium-sport-erfahrungen/": {
+      "kw": "magnesium sport erfahrungen",
+      "vol": 0
+    },
+    "https://brasmed.de/vitamin-d3-erfahrungen/": {
+      "kw": "vitamin d3 erfahrungen",
+      "vol": 40
+    },
+    "https://brasmed.de/ashwagandha-kapseln-erfahrungen-ksm-66/": {
+      "kw": "ashwagandha kapseln erfahrungen",
+      "vol": 20
+    },
+    "https://brasmed.de/kollagen-pulver-erfahrungen-marine-peptide/": {
+      "kw": "kollagen pulver erfahrungen",
+      "vol": 390
+    },
+    "https://brasmed.de/ergonomische-maus-test/": {
+      "kw": "ergonomische mäuse kaufen",
+      "vol": 0
+    },
+    "https://brasmed.de/waermepflaster-test/": {
+      "kw": "wärmepflaster test",
+      "vol": 210
+    },
+    "https://brasmed.de/moskitonetz-test-vergleich-kaufberatung/": {
+      "kw": "moskitonetz test",
+      "vol": 30
+    },
+    "https://brasmed.de/infrarotsauna-test-kaufratgeber/": {
+      "kw": "infrarotsauna test",
+      "vol": 110
+    },
+    "https://brasmed.de/beste-schlafmaske/": {
+      "kw": "beste schlafmaske",
+      "vol": 880
+    },
+    "https://brasmed.de/pilates-ring-test-vergleich-kaufberatung/": {
+      "kw": "pilates ring test",
+      "vol": 40
+    },
+    "https://brasmed.de/vibrationsplatte-test-2026-vergleich-kaufberatung/": {
+      "kw": "vibrationsplatte test",
+      "vol": 4400
+    },
+    "https://brasmed.de/waermflasche-test/": {
+      "kw": "wärmeflasche test",
+      "vol": 110
+    },
+    "https://brasmed.de/nordic-walking-stoecke-test/": {
+      "kw": "nordic walking stöcke test",
+      "vol": 1000
+    },
+    "https://brasmed.de/balance-board-test/": {
+      "kw": "balance board test",
+      "vol": 1600
+    },
+    "https://brasmed.de/blasenschwaeche-uebungen-beckenbodentraining/": {
+      "kw": "blasenschwäche übungen",
+      "vol": 320
+    },
+    "https://brasmed.de/kniebandage-kompression-vergleich/": {
+      "kw": "kniebandage kompression vergleich",
+      "vol": 0
+    },
+    "https://brasmed.de/durchblutung-foerdern-uebungen/": {
+      "kw": "durchblutung fördern übungen",
+      "vol": 10
+    },
+    "https://brasmed.de/hyaluronspritze-knie-kosten/": {
+      "kw": "hyaluronspritze knie kosten",
+      "vol": 320
+    },
+    "https://brasmed.de/gleitsichtbrille-oder-bildschirmbrille-vergleich/": {
+      "kw": "gleitsichtbrille oder bildschirmbrille vergleich",
+      "vol": 0
+    },
+    "https://brasmed.de/glucosamin-chondroitin-studienlage/": {
+      "kw": "glucosamin chondroitin studienlage",
+      "vol": 0
+    },
+    "https://brasmed.de/vitamine-fuer-die-augen/": {
+      "kw": "vitamine für die augen",
+      "vol": 2400
+    },
+    "https://brasmed.de/low-carb-oder-mittelmeerdiaet-vergleich/": {
+      "kw": "low carb oder mittelmeerdiät",
+      "vol": 0
+    },
+    "https://brasmed.de/proteinreiche-lebensmittel-liste/": {
+      "kw": "proteinreiche lebensmittel liste",
+      "vol": 720
+    },
+    "https://brasmed.de/daumensattelgelenksarthrose-symptome-erkennen/": {
+      "kw": "daumensattel arthrose symptome",
+      "vol": 0
+    },
+    "https://brasmed.de/praeventionskurs-abnehmen-beantragen/": {
+      "kw": "präventionskurs abnehmen beantragen",
+      "vol": 0
+    },
+    "https://brasmed.de/sehkraft-verbessern-uebungen-studien/": {
+      "kw": "sehkraft verbessern übungen",
+      "vol": 50
+    },
+    "https://brasmed.de/gewichtsdecke-test/": {
+      "kw": "gewichtsdecke test",
+      "vol": 1000
+    },
+    "https://brasmed.de/faszienrolle-test/": {
+      "kw": "faszienrolle test",
+      "vol": 170
+    },
+    "https://brasmed.de/kompressionsstrumpfe-test/": {
+      "kw": "kompressionsstrümpfe test",
+      "vol": 390
+    },
+    "https://brasmed.de/ernaehrungsberatung-kosten-krankenkasse/": {
+      "kw": "ernährungsberatung kosten krankenkasse",
+      "vol": 40
+    },
+    "https://brasmed.de/intervallfasten-vor-und-nachteile/": {
+      "kw": "intervallfasten vor- und nachteile",
+      "vol": 0
+    },
+    "https://brasmed.de/krampfadern-hausmittel-was-wirklich-hilft/": {
+      "kw": "krampfadern hausmittel",
+      "vol": 880
+    },
+    "https://brasmed.de/bildschirmarbeit-augen-entlasten-tipps/": {
+      "kw": "bildschirmarbeit augen entlasten tipps",
+      "vol": 0
+    },
+    "https://brasmed.de/jo-jo-effekt-vermeiden-tipps/": {
+      "kw": "jo-jo-effekt vermeiden tipps",
+      "vol": 0
+    },
+    "https://brasmed.de/gelenkschmerzen-was-hilft/": {
+      "kw": "gelenkschmerzen was hilft",
+      "vol": 1900
+    },
+    "https://brasmed.de/ernaehrungsplan-zum-abnehmen-woche/": {
+      "kw": "ernährungsplan zum abnehmen woche",
+      "vol": 0
+    },
+    "https://brasmed.de/trockene-augen-was-hilft/": {
+      "kw": "trockene augen was hilft",
+      "vol": 480
+    },
+    "https://brasmed.de/grundumsatz-berechnen/": {
+      "kw": "grundumsatz berechnen",
+      "vol": 27100
+    },
+    "https://brasmed.de/angststoerung-behandlung/": {
+      "kw": "angststörung behandlung",
+      "vol": 2400
+    },
+    "https://brasmed.de/bluthochdruck-natuerlich-senken/": {
+      "kw": "bluthochdruck natürlich senken",
+      "vol": 1600
+    },
+    "https://brasmed.de/reizblase-frau-was-hilft/": {
+      "kw": "reizblase frau",
+      "vol": 720
+    },
+    "https://brasmed.de/naechtlicher-harndrang-mann/": {
+      "kw": "nächtlicher harndrang beim mann",
+      "vol": 720
+    },
+    "https://brasmed.de/hba1c-senken/": {
+      "kw": "hba1c senken",
+      "vol": 260
+    },
+    "https://brasmed.de/blutzucker-nach-dem-essen-normalwerte/": {
+      "kw": "blutzucker 90",
+      "vol": 170
+    },
+    "https://brasmed.de/knorpelaufbau-gelenke/": {
+      "kw": "gelenkknorpel",
+      "vol": 720
+    },
+    "https://brasmed.de/tur-p-ablauf-risiken-erholung/": {
+      "kw": "tur p",
+      "vol": 3600
+    },
+    "https://brasmed.de/kniearthrose-symptome-behandlung/": {
+      "kw": "arthrose knie",
+      "vol": 18100
+    },
+    "https://brasmed.de/tur-p-prostata-operation-ablauf-risiken/": {
+      "kw": "tur-p",
+      "vol": 0
+    },
+    "https://brasmed.de/d-mannose-bei-blasenentzuendung/": {
+      "kw": "mannose blasenentzündung",
+      "vol": 4400
+    },
+    "https://brasmed.de/moringa-kapseln-wirkung-dosierung-kauf-check/": {
+      "kw": "moringa kapseln",
+      "vol": 2400
+    },
+    "https://brasmed.de/moringa-tee-wirkung-zubereitung-risiken/": {
+      "kw": "moringa tee",
+      "vol": 1900
+    },
+    "https://brasmed.de/morgenzucker-senken/": {
+      "kw": "morgenzucker senken",
+      "vol": 5400
+    },
+    "https://brasmed.de/blutzucker-normalwerte/": {
+      "kw": "blutzucker normalwerte",
+      "vol": 12100
+    },
+    "https://brasmed.de/moringa-wirkung-einnahme-nebenwirkungen/": {
+      "kw": "moringa wirkung",
+      "vol": 6600
+    },
+    "https://brasmed.de/bauchfett-verlieren/": {
+      "kw": "bauchfett verlieren",
+      "vol": 22200
+    },
+    "https://brasmed.de/abnehmen-ohne-sport/": {
+      "kw": "abnehmen ohne sport",
+      "vol": 8100
+    },
+    "https://brasmed.de/abnehmen-in-den-wechseljahren/": {
+      "kw": "abnehmen in den wechseljahren",
+      "vol": 12100
+    },
+    "https://brasmed.de/stoffwechselkur-ablauf-essen-einordnung/": {
+      "kw": "stoffwechselkur",
+      "vol": 9900
+    },
+    "https://brasmed.de/stoffwechsel-anregen-natuerlich/": {
+      "kw": "stoffwechsel anregen",
+      "vol": 27100
+    },
+    "https://brasmed.de/keto-rezeptbuch-rezepte-kauf-check/": {
+      "kw": "keto-kochbuch",
+      "vol": 0
+    },
+    "https://brasmed.de/langzeitzuckerwert-normalwerte-hba1c/": {
+      "kw": "langzeitzuckerwert",
+      "vol": 14800
+    },
+    "https://brasmed.de/cholesterin-senken/": {
+      "kw": "cholesterin senken",
+      "vol": 49500
+    },
+    "https://brasmed.de/cholesterinsenker-ohne-statine/": {
+      "kw": "alternative zu statinen bei unverträglichkeit",
+      "vol": 110
+    },
+    "https://brasmed.de/triglyceride-senken-was-wirklich-hilft/": {
+      "kw": "triglyceride senken",
+      "vol": 3600
+    },
+    "https://brasmed.de/innere-unruhe-ursachen-symptome-hilfe/": {
+      "kw": "innere unruhe",
+      "vol": 12100
+    },
+    "https://brasmed.de/autogenes-training-einschlafen/": {
+      "kw": "autogenes training einschlafen",
+      "vol": 2900
+    },
+    "https://brasmed.de/cortisol-abbau-was-wirklich-hilft/": {
+      "kw": "cortisol abbauen",
+      "vol": 2400
+    },
+    "https://brasmed.de/immunsystem-staerken/": {
+      "kw": "immunsystems stärken",
+      "vol": 27100
+    },
+    "https://brasmed.de/immunsystem-staerken-hausmittel/": {
+      "kw": "immunsystem stärken mit hausmitteln",
+      "vol": 1900
+    },
+    "https://brasmed.de/blasenentzuendung-hausmittel/": {
+      "kw": "blasenentzündung hausmittel",
+      "vol": 12100
+    },
+    "https://brasmed.de/harnwegsinfekte-symptome-ursachen-hilfe/": {
+      "kw": "harnwegsinfekte",
+      "vol": 6600
+    },
+    "https://brasmed.de/immunsystem-staerken-testsieger/": {
+      "kw": "immunsystem stärken testsieger",
+      "vol": 2900
+    },
+    "https://brasmed.de/abnehmen-gesund-nachhaltig/": {
+      "kw": "abnehmen",
+      "vol": 40500
+    },
+    "https://brasmed.de/abnehmpillen-was-wirklich-hilft/": {
+      "kw": "abnehmpillen",
+      "vol": 2900
+    },
+    "https://brasmed.de/knieschmerzen-ursachen-symptome-behandlung/": {
+      "kw": "knie schmerzen",
+      "vol": 49500
+    },
+    "https://brasmed.de/knackende-knie-harmlos-oder-warnsignal/": {
+      "kw": "knackende knie",
+      "vol": 4400
+    },
+    "https://brasmed.de/moringa-wirkung-nebenwirkungen-einnahme/": {
+      "kw": "moringa",
+      "vol": 27100
+    },
+    "https://brasmed.de/rauschen-auf-einem-ohr/": {
+      "kw": "rauschen auf einem ohr",
+      "vol": 9900
+    },
+    "https://brasmed.de/yoga-in-meiner-naehe/": {
+      "kw": "yoga in meiner nähe finden",
+      "vol": 0
+    },
+    "https://brasmed.de/prostatavergroesserung-symptome-ursachen-behandlung/": {
+      "kw": "prostatavergrößerung",
+      "vol": 22200
+    },
+    "https://brasmed.de/prostatahyperplasie-symptome-behandlung/": {
+      "kw": "prostatahyperplasie",
+      "vol": 22200
+    },
+    "https://brasmed.de/vergroesserte-prostata/": {
+      "kw": "vergrößerte prostata",
+      "vol": 12100
+    },
+    "https://brasmed.de/verstopfung-was-tun/": {
+      "kw": "verstopfung was tun",
+      "vol": 18100
+    },
+    "https://brasmed.de/prostata-verkleinern-gutartige-vergroesserung-was-hilft/": {
+      "kw": "prostata verkleinern",
+      "vol": 3600
+    },
+    "https://brasmed.de/ketogene-ernaehrung/": {
+      "kw": "ketogene ernährung",
+      "vol": 90500
+    },
+    "https://brasmed.de/keto-diaet-wirkung-risiken/": {
+      "kw": "keto-diät",
+      "vol": 0
+    },
+    "https://brasmed.de/darmflora-aufbauen/": {
+      "kw": "darmflora aufbauen",
+      "vol": 9900
+    },
+    "https://brasmed.de/moringa-abnehmen/": {
+      "kw": "moringa abnehmen",
+      "vol": 170
+    },
+    "https://brasmed.de/kuerbiskerne-prostata/": {
+      "kw": "kürbiskerne prostata",
+      "vol": 880
+    },
+    "https://brasmed.de/rauschen-im-ohr-ursachen-arzt-tinnitus-training/": {
+      "kw": "rauschen im ohr",
+      "vol": 9900
+    },
+    "https://brasmed.de/yoga-hatha-uebungen-einstieg-anfaenger/": {
+      "kw": "yoga hatha",
+      "vol": 18100
+    },
+    "https://brasmed.de/klaustrophobie-angst-vor-engen-raeumen/": {
+      "kw": "klaustrophobie",
+      "vol": 9900
+    },
+    "https://brasmed.de/uebungen-unterer-ruecken-schmerzen/": {
+      "kw": "übungen gegen schmerzen im unteren rücken",
+      "vol": 480
+    },
+    "https://brasmed.de/verlustaengste-ursachen-symptome-hilfe/": {
+      "kw": "verlustangst im erwachsenenalter",
+      "vol": 0
+    },
+    "https://brasmed.de/blutzucker-senken-natuerlich/": {
+      "kw": "blutzucker senken natürlich",
+      "vol": 390
+    },
+    "https://brasmed.de/moringa-wirkung/": {
+      "kw": "moringa wirkung",
+      "vol": 6600
+    },
+    "https://brasmed.de/hyperakusis-symptome-ursachen-umgang/": {
+      "kw": "hyperakusis",
+      "vol": 5400
+    },
+    "https://brasmed.de/panikattacke-symptome-ursachen-hilfe/": {
+      "kw": "panikattacke",
+      "vol": 33100
+    },
+    "https://brasmed.de/verlustangst-ursachen-symptome-hilfe/": {
+      "kw": "verlustängste",
+      "vol": 4400
+    },
+    "https://brasmed.de/bio-moringa-kapseln-vegan-moringa-oleifera/": {
+      "kw": "bio moringa kapseln",
+      "vol": 590
+    },
+    "https://brasmed.de/gutartige-prostatavergroesserung-urologie-behandlung/": {
+      "kw": "gutartige prostatavergrößerung",
+      "vol": 1300
+    },
+    "https://brasmed.de/tinnitus-ohrgeraeusche-symptome-behandlung/": {
+      "kw": "tinnitus",
+      "vol": 40500
+    },
+    "https://brasmed.de/tinnitus-therapie-und-behandlung-bei-tinnitus/": {
+      "kw": "tinnitus therapie und behandlung bei tinnitus",
+      "vol": 0
+    },
+    "https://brasmed.de/bindungsangst-symptom-ursachen-und-wege-heraus/": {
+      "kw": "bindungsangst erkennen",
+      "vol": 40
+    },
+    "https://brasmed.de/innere-unruhe-symptome-ursachen-behandlung-2/": {
+      "kw": "innere unruhe",
+      "vol": 12100
+    },
+    "https://brasmed.de/verlustangst-symptome-erkennen-und-ueberwinden/": {
+      "kw": "verlustangst",
+      "vol": 4400
+    },
+    "https://brasmed.de/pilates-fur-anfanger-ubungen-und-vorteile/": {
+      "kw": "pilates für anfänger",
+      "vol": 2900
+    }
+  },
   "oportunidades": [
     {
       "tipo": "quase_topo",
@@ -1298,59 +3932,8 @@
       "url": "https://brasmed.de/tinnitus-ohrgeraeusche-symptome-behandlung/",
       "posicao": 8.5,
       "impressoes": 108,
-      "volume": 40500,
-      "acao": "Esta em 8o. Melhorar o post com os termos e perguntas que os concorrentes do topo cobrem, resposta direta no inicio e FAQ. Subir para o top 3 pode multiplicar os cliques.",
-      "concorrentes": [
-        {
-          "posicao": 1,
-          "dominio": "usz.ch",
-          "titulo": "Tinnitus – USZ",
-          "url": "https://usz.ch",
-          "meu": false
-        },
-        {
-          "posicao": 2,
-          "dominio": "gesund.bund.de",
-          "titulo": "Ohrgeräusche (Tinnitus): Ursachen, Vorbeugung und ...",
-          "url": "https://gesund.bund.de",
-          "meu": false
-        },
-        {
-          "posicao": 3,
-          "dominio": "tinnitus-liga.de",
-          "titulo": "Deutsche Tinnitus-Liga e. V.",
-          "url": "https://tinnitus-liga.de",
-          "meu": false
-        },
-        {
-          "posicao": 4,
-          "dominio": "apotheken-umschau.de",
-          "titulo": "Ohrgeräusche: Tinnitus richtig behandeln",
-          "url": "https://apotheken-umschau.de",
-          "meu": false
-        },
-        {
-          "posicao": 5,
-          "dominio": "hno-aerzte-im-netz.de",
-          "titulo": "Was ist ein Tinnitus?",
-          "url": "https://hno-aerzte-im-netz.de",
-          "meu": false
-        },
-        {
-          "posicao": 6,
-          "dominio": "flexikon.doccheck.com",
-          "titulo": "Tinnitus - DocCheck Flexikon",
-          "url": "https://flexikon.doccheck.com",
-          "meu": false
-        },
-        {
-          "posicao": 7,
-          "dominio": "schoen-klinik.de",
-          "titulo": "Tinnitus: Ursachen, Symptome, Therapie & Behandlung",
-          "url": "https://schoen-klinik.de",
-          "meu": false
-        }
-      ]
+      "volume": null,
+      "acao": "Esta em 8o. Melhorar o post com os termos e perguntas que os concorrentes do topo cobrem, resposta direta no inicio e FAQ. Subir para o top 3 pode multiplicar os cliques."
     },
     {
       "tipo": "quase_topo",
@@ -1358,313 +3941,80 @@
       "url": "https://brasmed.de/pilates-fur-anfanger-ubungen-und-vorteile/",
       "posicao": 10.7,
       "impressoes": 12,
-      "volume": 2900,
-      "acao": "Esta em 11o. Melhorar o post com os termos e perguntas que os concorrentes do topo cobrem, resposta direta no inicio e FAQ. Subir para o top 3 pode multiplicar os cliques.",
-      "concorrentes": [
-        {
-          "posicao": 1,
-          "dominio": "music.youtube.com",
-          "titulo": "Kapitel 5.3 - Pilates im Alltag für Einsteiger",
-          "url": "https://music.youtube.com",
-          "meu": false
-        },
-        {
-          "posicao": 2,
-          "dominio": "anahana.com",
-          "titulo": "Pilates für Anfänger",
-          "url": "https://anahana.com",
-          "meu": false
-        },
-        {
-          "posicao": 3,
-          "dominio": "incormotion.de",
-          "titulo": "Pilates für Erwachsene",
-          "url": "https://incormotion.de",
-          "meu": false
-        },
-        {
-          "posicao": 4,
-          "dominio": "google.com",
-          "titulo": "What is Pilates Breathing? [Pilates Principles]",
-          "url": "https://google.com/goto?url=CAESZwHEIkXXLldRquZlazIfRtSiqBRPu41CA4pnSKhNRsQGnnSluXIy-BTcRR19q229QRWoh5I6Ss6DNTN1olUh7Gl1nWgIZRwRcfPfHZgJQK9gdOvewVUrmqwnNkzYWv66M970zWjwx4g&gsessionid=wH-vrMEpfD4BU3F_VTgDOluMl0uI-XynRc-tCOGNBpiU6nYVC7claw",
-          "meu": false
-        },
-        {
-          "posicao": 5,
-          "dominio": "pilatesanytime.com",
-          "titulo": "Pilates for Beginners: An Introduction",
-          "url": "https://pilatesanytime.com",
-          "meu": false
-        },
-        {
-          "posicao": 6,
-          "dominio": "onlinepilates-erfahrungen.de",
-          "titulo": "Pilates für Anfänger - MenoPower Erfahrungen",
-          "url": "https://onlinepilates-erfahrungen.de",
-          "meu": false
-        },
-        {
-          "posicao": 7,
-          "dominio": "google.com",
-          "titulo": "Introduction to Pilates - Workout 1 | NHS",
-          "url": "https://google.com/goto?url=CAESZwHEIkXXVumxopvKEiZXheJafIitltIA7HeX_mDUgh-X-ulEMtL1XGVnaRp4QhkrRgN05EC36M0CP8fzKdvk8qeeMutwcNmfpnMVPiMeFKgLBTxRkATdsvLs4RX-fJs2jgKa5EqLAa4&gsessionid=wH-vrMEpfD4BU3F_VTgDOluMl0uI-XynRc-tCOGNBpiU6nYVC7claw",
-          "meu": false
-        }
-      ]
+      "volume": null,
+      "acao": "Esta em 11o. Melhorar o post com os termos e perguntas que os concorrentes do topo cobrem, resposta direta no inicio e FAQ. Subir para o top 3 pode multiplicar os cliques."
     },
     {
       "tipo": "quase_topo",
       "keyword": "lärmempfindlichkeit",
       "url": "https://brasmed.de/tag/geraeuschempfindlichkeit/",
-      "posicao": 7,
-      "impressoes": 3,
-      "volume": 390,
-      "acao": "Esta em 7o. Melhorar o post com os termos e perguntas que os concorrentes do topo cobrem, resposta direta no inicio e FAQ. Subir para o top 3 pode multiplicar os cliques.",
-      "concorrentes": [
-        {
-          "posicao": 1,
-          "dominio": "c2.care",
-          "titulo": "Phonophobie: Symptome, Ursachen und Behandlung",
-          "url": "https://c2.care",
-          "meu": false
-        },
-        {
-          "posicao": 2,
-          "dominio": "google.com",
-          "titulo": "Eine Übersicht | James Henry hat zu dem Thema Beiträge ...",
-          "url": "https://google.com/goto?url=CAESuAEBxCJF1xwGZ1WZAWQILfhVAKIE3bYLcSP4-s-g5ZZ4eOtz5r9QqUV2TqWYxXzneAVHwiozjWQqknBCm3HrGlycaCwDmXbTtRd1dy-RKdEHCNumTZQ_qvrdL34q3m5S7Nb4v6I-VSIrLEmOdIAuZdVqAY-v5PrHfKw7C2EGJyMSqhR_F3PzytuHp3PNtnhYBEsoyK67xDsGj69P1vwgM04Vq_zdzH9TnsvUVpL8lQZRvr7bPcXzdOBd&gsessionid=Al9n7RFwK0LLw-KW1LW_E2-3_VN0yf9WCu4Paf53hb4Xw0gHIR5Lkg",
-          "meu": false
-        },
-        {
-          "posicao": 3,
-          "dominio": "decibel.shop",
-          "titulo": "Was ist Phonophobie und wie geht man mit einer Phobie ...",
-          "url": "https://decibel.shop",
-          "meu": false
-        },
-        {
-          "posicao": 4,
-          "dominio": "entiendoo.com",
-          "titulo": "Hyperakusis: Alles über Geräuschempfindlichkeit",
-          "url": "https://entiendoo.com",
-          "meu": false
-        },
-        {
-          "posicao": 5,
-          "dominio": "berliner-zeitung.de",
-          "titulo": "Wie ich plötzlich trotz Lärms schlafen konnte und was die ...",
-          "url": "https://berliner-zeitung.de",
-          "meu": false
-        },
-        {
-          "posicao": 6,
-          "dominio": "apotheken.de",
-          "titulo": "Wenn jedes Geräusch schmerzt",
-          "url": "https://apotheken.de",
-          "meu": false
-        },
-        {
-          "posicao": 7,
-          "dominio": "diepta.de",
-          "titulo": "Hyperakusis",
-          "url": "https://diepta.de",
-          "meu": false
-        },
-        {
-          "posicao": 8,
-          "dominio": "tinnituszentrum.at",
-          "titulo": "Hyperakusis (gesteigerte Lärm- und Geräusch- ...",
-          "url": "https://tinnituszentrum.at",
-          "meu": false
-        }
-      ]
+      "posicao": 6.2,
+      "impressoes": 4,
+      "volume": null,
+      "acao": "Esta em 6o. Melhorar o post com os termos e perguntas que os concorrentes do topo cobrem, resposta direta no inicio e FAQ. Subir para o top 3 pode multiplicar os cliques."
     },
     {
       "tipo": "quase_topo",
-      "keyword": "welches wärmepflaster ist das beste",
-      "url": "https://brasmed.de/tag/waermepflaster/",
+      "keyword": "blutzucker eine stunde nach dem essen",
+      "url": "https://brasmed.de/tag/blutzucker-nach-dem-essen/",
+      "posicao": 11,
+      "impressoes": 1,
+      "volume": null,
+      "acao": "Esta em 11o. Melhorar o post com os termos e perguntas que os concorrentes do topo cobrem, resposta direta no inicio e FAQ. Subir para o top 3 pode multiplicar os cliques."
+    },
+    {
+      "tipo": "quase_topo",
+      "keyword": "blutzuckerwert normal",
+      "url": "https://brasmed.de/tag/normalwerte-blutzucker/",
+      "posicao": 12,
+      "impressoes": 1,
+      "volume": null,
+      "acao": "Esta em 12o. Melhorar o post com os termos e perguntas que os concorrentes do topo cobrem, resposta direta no inicio e FAQ. Subir para o top 3 pode multiplicar os cliques."
+    },
+    {
+      "tipo": "quase_topo",
+      "keyword": "brasmed",
+      "url": "https://brasmed.de/",
+      "posicao": 7,
+      "impressoes": 1,
+      "volume": null,
+      "acao": "Esta em 7o. Melhorar o post com os termos e perguntas que os concorrentes do topo cobrem, resposta direta no inicio e FAQ. Subir para o top 3 pode multiplicar os cliques."
+    },
+    {
+      "tipo": "quase_topo",
+      "keyword": "diätplan",
+      "url": "https://brasmed.de/ernaehrungsplan-zum-abnehmen-woche/",
+      "posicao": 15,
+      "impressoes": 1,
+      "volume": null,
+      "acao": "Esta em 15o. Melhorar o post com os termos e perguntas que os concorrentes do topo cobrem, resposta direta no inicio e FAQ. Subir para o top 3 pode multiplicar os cliques."
+    },
+    {
+      "tipo": "quase_topo",
+      "keyword": "kann knorpel regenerieren",
+      "url": "https://brasmed.de/knorpelaufbau-gelenke/",
       "posicao": 8,
       "impressoes": 1,
-      "volume": 50,
-      "acao": "Esta em 8o. Melhorar o post com os termos e perguntas que os concorrentes do topo cobrem, resposta direta no inicio e FAQ. Subir para o top 3 pode multiplicar os cliques.",
-      "concorrentes": [
-        {
-          "posicao": 1,
-          "dominio": "faz.net",
-          "titulo": "Das beste Wärmepflaster | Test 12/2026 - FAZ",
-          "url": "https://faz.net",
-          "meu": false
-        },
-        {
-          "posicao": 2,
-          "dominio": "test.de",
-          "titulo": "Wärmepflaster im Test: Viele kühlen rasch ab",
-          "url": "https://test.de",
-          "meu": false
-        },
-        {
-          "posicao": 3,
-          "dominio": "welt.de",
-          "titulo": "Wärmepflaster Test und Vergleich 2026",
-          "url": "https://welt.de",
-          "meu": false
-        },
-        {
-          "posicao": 4,
-          "dominio": "ptaheute.de",
-          "titulo": "Welche Wärmepflaster sind die besten?",
-          "url": "https://ptaheute.de",
-          "meu": false
-        },
-        {
-          "posicao": 5,
-          "dominio": "rtl.de",
-          "titulo": "Die besten Wärmepflaster im Test | rtl.de Vergleich",
-          "url": "https://rtl.de",
-          "meu": false
-        },
-        {
-          "posicao": 6,
-          "dominio": "deutsche-apotheker-zeitung.de",
-          "titulo": "Welche Wärmepflaster sind die besten?",
-          "url": "https://deutsche-apotheker-zeitung.de",
-          "meu": false
-        },
-        {
-          "posicao": 7,
-          "dominio": "amazon.de",
-          "titulo": "Die beliebtesten Artikel in Selbstklebende Wärmepflaster",
-          "url": "https://amazon.de",
-          "meu": false
-        },
-        {
-          "posicao": 8,
-          "dominio": "brack.ch",
-          "titulo": "Wärmepflaster im Test: Von klassisch bis innovativ",
-          "url": "https://brack.ch",
-          "meu": false
-        },
-        {
-          "posicao": 9,
-          "dominio": "thermacare.de",
-          "titulo": "ABC Wärme-Pflaster im Vergleich",
-          "url": "https://thermacare.de",
-          "meu": false
-        }
-      ]
+      "volume": null,
+      "acao": "Esta em 8o. Melhorar o post com os termos e perguntas que os concorrentes do topo cobrem, resposta direta no inicio e FAQ. Subir para o top 3 pode multiplicar os cliques."
     },
     {
-      "tipo": "longe",
-      "keyword": "stoffwechselkur",
-      "url": "https://brasmed.de/stoffwechselkur-ablauf-essen-einordnung/",
-      "posicao": 82,
-      "volume": 9900,
-      "acao": "O Google ja associa o post a 'stoffwechselkur' (9900 buscas/mes), mas na posicao 82. Uma reescrita completa focada nessa palavra, com o que o top 10 cobre, pode trazer o post para a 1a pagina.",
-      "concorrentes": [
-        {
-          "posicao": 1,
-          "dominio": "thefrankjuice.com",
-          "titulo": "Stoffwechselkur: Ablauf, Risiken und Nutzen",
-          "url": "https://thefrankjuice.com",
-          "meu": false
-        },
-        {
-          "posicao": 2,
-          "dominio": "google.com",
-          "titulo": "Metabolism cure experience report – I didn't expect that!",
-          "url": "https://google.com/goto?url=CAESZwHEIkXXsfwKEjQOW5OkeqDEKRH5TnFcUoWvJ-GQ__h0nbGUBf0gpTnJ0K_jmrb1ulk428oyoz8wVA6q600DJt8PrN2IUU4k3klDRFlOAZkVXKz5q7TEe3Y1Su0WGkqxmImvTZ8E9wg&gsessionid=HRb7Xl0EAEwmfHUCDNo0Polg5XNW9ROmZmmjuvgdCc-y7aAwbhcRpw",
-          "meu": false
-        },
-        {
-          "posicao": 3,
-          "dominio": "ihreapotheken.de",
-          "titulo": "STOFFWECHSELKUR 21 TAGE | 1 ST | 199.00",
-          "url": "https://ihreapotheken.de",
-          "meu": false
-        },
-        {
-          "posicao": 4,
-          "dominio": "google.com",
-          "titulo": "Workout Plan Deutsch",
-          "url": "https://google.com/goto?url=CAESbAHEIkXXWM-PZkzJH-4btGJXw6qJhOBt5CfJImo4HGP-A9xiWoX6iRyNNRuE5whGI9J4IB7A9HXHCl8X6cuu5ErUGjO4dDnSD_KsPsrZ6K1MQp1QwJdDFEcHoA14mDIknsb1n22ozky74fQ39g&gsessionid=HRb7Xl0EAEwmfHUCDNo0Polg5XNW9ROmZmmjuvgdCc-y7aAwbhcRpw",
-          "meu": false
-        },
-        {
-          "posicao": 5,
-          "dominio": "genius.tv",
-          "titulo": "Stoffwechselkur",
-          "url": "https://genius.tv",
-          "meu": false
-        },
-        {
-          "posicao": 6,
-          "dominio": "google.com",
-          "titulo": "Kalorienarmes Curry | Stoffwechselkur Diätphase Rezept",
-          "url": "https://google.com/goto?url=CAESZwHEIkXXzhp2Gi2aAkW8BKwUaYhHYsBW5Lw8trEub9Ynz88lWYEMYpFKwB_FNqowW8FVHXedozrmH4dR0jSu2tZ9g9xEb3TfnZNPIP69QydU0bC05uczpq33RngwBvCbbDniXw5hRpM&gsessionid=HRb7Xl0EAEwmfHUCDNo0Polg5XNW9ROmZmmjuvgdCc-y7aAwbhcRpw",
-          "meu": false
-        },
-        {
-          "posicao": 7,
-          "dominio": "amazon.de",
-          "titulo": "21 Tage Stoffwechselkur | mit WPC 80 Molkenprotein",
-          "url": "https://amazon.de",
-          "meu": false
-        },
-        {
-          "posicao": 8,
-          "dominio": "google.com",
-          "titulo": "21 Tage Stoffwechselkur: Abnehmen mit Lidia's leichter ...",
-          "url": "https://google.com/goto?url=CAESZwHEIkXXZgOMsIYOG1f3E8n9jb5puc9Q6m4c_ZeU4za_5FX-OEHH-3wfm3U2Hm05NhHtdRHjLszYQth9oSg1DnMBb70Aq8kwpgMlc-frOy-s_BXmCnrzlue-avqKZfPkFjvHRKaTBqI&gsessionid=HRb7Xl0EAEwmfHUCDNo0Polg5XNW9ROmZmmjuvgdCc-y7aAwbhcRpw",
-          "meu": false
-        },
-        {
-          "posicao": 9,
-          "dominio": "celibelly.de",
-          "titulo": "Stoffwechselkur: Das Wichtigste auf einen Blick",
-          "url": "https://celibelly.de",
-          "meu": false
-        }
-      ]
-    },
-    {
-      "tipo": "longe",
-      "keyword": "cholesterinsenker ohne statine",
-      "url": "https://brasmed.de/cholesterinsenker-ohne-statine/",
-      "posicao": 54,
-      "volume": 1600,
-      "acao": "O Google ja associa o post a 'cholesterinsenker ohne statine' (1600 buscas/mes), mas na posicao 54. Uma reescrita completa focada nessa palavra, com o que o top 10 cobre, pode trazer o post para a 1a pagina."
-    },
-    {
-      "tipo": "longe",
-      "keyword": "gelenkknorpel",
-      "url": "https://brasmed.de/knorpelaufbau-gelenke/",
-      "posicao": 53,
-      "volume": 720,
-      "acao": "O Google ja associa o post a 'gelenkknorpel' (720 buscas/mes), mas na posicao 53. Uma reescrita completa focada nessa palavra, com o que o top 10 cobre, pode trazer o post para a 1a pagina."
-    },
-    {
-      "tipo": "longe",
-      "keyword": "zucker normalwert",
+      "tipo": "quase_topo",
+      "keyword": "normale insulinwerte",
       "url": "https://brasmed.de/blutzucker-nach-dem-essen-normalwerte/",
-      "posicao": 94,
-      "volume": 720,
-      "acao": "O Google ja associa o post a 'zucker normalwert' (720 buscas/mes), mas na posicao 94. Uma reescrita completa focada nessa palavra, com o que o top 10 cobre, pode trazer o post para a 1a pagina."
+      "posicao": 8,
+      "impressoes": 1,
+      "volume": null,
+      "acao": "Esta em 8o. Melhorar o post com os termos e perguntas que os concorrentes do topo cobrem, resposta direta no inicio e FAQ. Subir para o top 3 pode multiplicar os cliques."
     },
     {
-      "tipo": "longe",
-      "keyword": "diätplan eine woche",
-      "url": "https://brasmed.de/ernaehrungsplan-zum-abnehmen-woche/",
-      "posicao": 93,
-      "volume": 260,
-      "acao": "O Google ja associa o post a 'diätplan eine woche' (260 buscas/mes), mas na posicao 93. Uma reescrita completa focada nessa palavra, com o que o top 10 cobre, pode trazer o post para a 1a pagina."
-    },
-    {
-      "tipo": "longe",
-      "keyword": "walking stöcke test",
-      "url": "https://brasmed.de/tag/stoecke/",
-      "posicao": 66,
-      "volume": 210,
-      "acao": "O Google ja associa o post a 'walking stöcke test' (210 buscas/mes), mas na posicao 66. Uma reescrita completa focada nessa palavra, com o que o top 10 cobre, pode trazer o post para a 1a pagina."
+      "tipo": "quase_topo",
+      "keyword": "vigor sana",
+      "url": "https://brasmed.de/tag/vigorsana/",
+      "posicao": 16,
+      "impressoes": 1,
+      "volume": null,
+      "acao": "Esta em 16o. Melhorar o post com os termos e perguntas que os concorrentes do topo cobrem, resposta direta no inicio e FAQ. Subir para o top 3 pode multiplicar os cliques."
     },
     {
       "tipo": "ctr_baixo",
@@ -1674,6 +4024,209 @@
       "impressoes": 108,
       "ctr": 0,
       "acao": "CTR de 0% e o esperado na posicao 8 e ~2%. Reescrever titulo SEO e meta descricao com beneficio claro, numero ou ano."
+    },
+    {
+      "tipo": "sem_trafego",
+      "keyword": null,
+      "url": "https://brasmed.de/vitamin-d3-k2-zusammen-einnehmen/",
+      "posicao": null,
+      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
+    },
+    {
+      "tipo": "sem_trafego",
+      "keyword": null,
+      "url": "https://brasmed.de/magnesiumglycinat-wirkung/",
+      "posicao": null,
+      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
+    },
+    {
+      "tipo": "sem_trafego",
+      "keyword": null,
+      "url": "https://brasmed.de/beurer-bm-27-erfahrungen/",
+      "posicao": null,
+      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
+    },
+    {
+      "tipo": "sem_trafego",
+      "keyword": null,
+      "url": "https://brasmed.de/beurer-hk-55-erfahrungen/",
+      "posicao": null,
+      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
+    },
+    {
+      "tipo": "sem_trafego",
+      "keyword": null,
+      "url": "https://brasmed.de/zink-tabletten-erfahrungen-bewertung/",
+      "posicao": null,
+      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
+    },
+    {
+      "tipo": "sem_trafego",
+      "keyword": null,
+      "url": "https://brasmed.de/omega-3-kapseln-erfahrungen-bewertung/",
+      "posicao": null,
+      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
+    },
+    {
+      "tipo": "sem_trafego",
+      "keyword": null,
+      "url": "https://brasmed.de/magnesium-sport-erfahrungen/",
+      "posicao": null,
+      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
+    },
+    {
+      "tipo": "sem_trafego",
+      "keyword": null,
+      "url": "https://brasmed.de/vitamin-d3-erfahrungen/",
+      "posicao": null,
+      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
+    },
+    {
+      "tipo": "sem_trafego",
+      "keyword": null,
+      "url": "https://brasmed.de/ashwagandha-kapseln-erfahrungen-ksm-66/",
+      "posicao": null,
+      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
+    },
+    {
+      "tipo": "sem_trafego",
+      "keyword": null,
+      "url": "https://brasmed.de/kollagen-pulver-erfahrungen-marine-peptide/",
+      "posicao": null,
+      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
+    },
+    {
+      "tipo": "sem_trafego",
+      "keyword": null,
+      "url": "https://brasmed.de/ergonomische-maus-test/",
+      "posicao": null,
+      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
+    },
+    {
+      "tipo": "sem_trafego",
+      "keyword": null,
+      "url": "https://brasmed.de/waermepflaster-test/",
+      "posicao": null,
+      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
+    },
+    {
+      "tipo": "sem_trafego",
+      "keyword": null,
+      "url": "https://brasmed.de/moskitonetz-test-vergleich-kaufberatung/",
+      "posicao": null,
+      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
+    },
+    {
+      "tipo": "sem_trafego",
+      "keyword": null,
+      "url": "https://brasmed.de/infrarotsauna-test-kaufratgeber/",
+      "posicao": null,
+      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
+    },
+    {
+      "tipo": "sem_trafego",
+      "keyword": null,
+      "url": "https://brasmed.de/beste-schlafmaske/",
+      "posicao": null,
+      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
+    },
+    {
+      "tipo": "sem_trafego",
+      "keyword": null,
+      "url": "https://brasmed.de/pilates-ring-test-vergleich-kaufberatung/",
+      "posicao": null,
+      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
+    },
+    {
+      "tipo": "sem_trafego",
+      "keyword": null,
+      "url": "https://brasmed.de/vibrationsplatte-test-2026-vergleich-kaufberatung/",
+      "posicao": null,
+      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
+    },
+    {
+      "tipo": "sem_trafego",
+      "keyword": null,
+      "url": "https://brasmed.de/waermflasche-test/",
+      "posicao": null,
+      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
+    },
+    {
+      "tipo": "sem_trafego",
+      "keyword": null,
+      "url": "https://brasmed.de/nordic-walking-stoecke-test/",
+      "posicao": null,
+      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
+    },
+    {
+      "tipo": "sem_trafego",
+      "keyword": null,
+      "url": "https://brasmed.de/balance-board-test/",
+      "posicao": null,
+      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
+    },
+    {
+      "tipo": "sem_trafego",
+      "keyword": null,
+      "url": "https://brasmed.de/blasenschwaeche-uebungen-beckenbodentraining/",
+      "posicao": null,
+      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
+    },
+    {
+      "tipo": "sem_trafego",
+      "keyword": null,
+      "url": "https://brasmed.de/kniebandage-kompression-vergleich/",
+      "posicao": null,
+      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
+    },
+    {
+      "tipo": "sem_trafego",
+      "keyword": null,
+      "url": "https://brasmed.de/durchblutung-foerdern-uebungen/",
+      "posicao": null,
+      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
+    },
+    {
+      "tipo": "sem_trafego",
+      "keyword": null,
+      "url": "https://brasmed.de/hyaluronspritze-knie-kosten/",
+      "posicao": null,
+      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
+    },
+    {
+      "tipo": "sem_trafego",
+      "keyword": null,
+      "url": "https://brasmed.de/gleitsichtbrille-oder-bildschirmbrille-vergleich/",
+      "posicao": null,
+      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
+    },
+    {
+      "tipo": "sem_trafego",
+      "keyword": null,
+      "url": "https://brasmed.de/low-carb-oder-mittelmeerdiaet-vergleich/",
+      "posicao": null,
+      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
+    },
+    {
+      "tipo": "sem_trafego",
+      "keyword": null,
+      "url": "https://brasmed.de/proteinreiche-lebensmittel-liste/",
+      "posicao": null,
+      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
+    },
+    {
+      "tipo": "sem_trafego",
+      "keyword": null,
+      "url": "https://brasmed.de/daumensattelgelenksarthrose-symptome-erkennen/",
+      "posicao": null,
+      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
+    },
+    {
+      "tipo": "sem_trafego",
+      "keyword": null,
+      "url": "https://brasmed.de/sehkraft-verbessern-uebungen-studien/",
+      "posicao": null,
+      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
     }
   ]
 }
