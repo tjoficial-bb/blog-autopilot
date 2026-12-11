@@ -181,6 +181,21 @@ def tendencias_google(seeds: list[str], country: str, lang: str, limit: int = 50
     return out
 
 
+def ideias_do_site(dominio: str, country: str, lang: str, limit: int = 300) -> list[dict[str, Any]]:
+    """Buscas que o Google associa ao site de um concorrente (Keyword Planner, 'comecar com um site').
+    Nao diz a posicao dele no Google: so as buscas ligadas ao conteudo do site, com volume e CPC."""
+    corpo = {"keywordAndUrlSeed": None, "siteSeed": {"site": dominio}, "pageSize": min(limit, 1000), **_alvo(country, lang)}
+    corpo.pop("keywordAndUrlSeed")
+    d = _post("generateKeywordIdeas", corpo)
+    out = []
+    for r in d.get("results", []):
+        m = r.get("keywordIdeaMetrics") or {}
+        if r.get("text"):
+            out.append({"keyword": r["text"], "volume": int(m.get("avgMonthlySearches") or 0), "cpc": _cpc(m),
+                        "kd": None, "intencao": None, "posicao": None, "url": f"https://{dominio}/", "etv": 0})
+    return sorted([o for o in out if o["volume"] >= 30], key=lambda x: -x["volume"])[:limit]
+
+
 def keyword_ideas(seeds: list[str], country: str, lang: str, limit: int = 300, geo: str | None = None) -> list[dict[str, Any]]:
     """Mesmo formato do dataforseo.keyword_ideas: keyword, volume, competition, cpc."""
     corpo = {"keywordSeed": {"keywords": [s[:80] for s in seeds[:20]]}, "pageSize": min(max(limit, 50), 1000),

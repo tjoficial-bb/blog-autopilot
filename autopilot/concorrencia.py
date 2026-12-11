@@ -60,8 +60,29 @@ def _loc(blog: Blog) -> dict:
     return {"location_code": dataforseo.LOCATIONS.get(blog.country.upper(), 2840), "language_code": blog.language_code}
 
 
+_DF = {"ok": None}
+
+
+def _df_ok() -> bool:
+    """DataForSEO responde (tem saldo)? Testa uma vez por execucao."""
+    if _DF["ok"] is None:
+        try:
+            import requests
+            from .config import env
+            r = requests.get("https://api.dataforseo.com/v3/appendix/user_data", timeout=30,
+                             auth=(env("DATAFORSEO_LOGIN"), env("DATAFORSEO_PASSWORD")))
+            _DF["ok"] = float(r.json()["tasks"][0]["result"][0]["money"]["balance"]) > 0.5
+        except Exception:  # noqa: BLE001
+            _DF["ok"] = False
+    return _DF["ok"]
+
+
 def ranked(target: str, blog: Blog, limit: int = 300, max_pos: int = 20, min_vol: int = 30) -> list[dict]:
-    """Palavras em que um dominio (ou pagina) esta no top `max_pos` do Google."""
+    """Palavras em que um dominio (ou pagina) esta no top `max_pos` do Google.
+    Sem DataForSEO (sem saldo/chave): usa as buscas que o Keyword Planner do Google liga ao site do concorrente."""
+    from . import google_ads
+    if google_ads.enabled() and not (dataforseo.enabled() and _df_ok()):
+        return google_ads.ideias_do_site(_dom(target), blog.country, blog.language_code, limit)
     rows = dataforseo._post("dataforseo_labs/google/ranked_keywords/live", [{
         "target": target, **_loc(blog), "limit": limit,
         "filters": [["ranked_serp_element.serp_item.rank_group", "<=", max_pos], "and",
@@ -122,7 +143,30 @@ def descobrir_concorrentes(blog: Blog, seo: dict, n: int = 5) -> list[dict]:
             d = _dom(c.get("dominio") or "")
             if d and d != meu and not _gigante(d):
                 pontos[d] += 1
+    if len(pontos) < 2:  # sem DataForSEO: usa os concorrentes ja conhecidos (rodada anterior e lista do blog)
+        for c in (read_json(blog.data_dir / "concorrencia.json", {}) or {}).get("concorrentes") or []:
+            if c.get("dominio") and c["dominio"] != meu:
+                pontos[c["dominio"]] += 1
+        for d in blog.get("concorrentes") or []:
+            pontos[_dom(d)] += 5
     return [{"dominio": d, "pontos": p, **info.get(d, {})} for d, p in pontos.most_common(n)]
+
+
+def descobrir_concorrentes_google(blog: Blog, seo: dict, n: int = 5) -> list[dict]:
+    """Sem DataForSEO: concorrentes ja vistos nas oportunidades, na rodada anterior ou na lista do blog."""
+    meu = _dom(blog.url)
+    pontos: Counter = Counter()
+    for op in seo.get("oportunidades") or []:
+        for c in op.get("concorrentes") or []:
+            d = _dom(c.get("dominio") or "")
+            if d and d != meu and not _gigante(d):
+                pontos[d] += 1
+    for c in (read_json(blog.data_dir / "concorrencia.json", {}) or {}).get("concorrentes") or []:
+        if c.get("dominio") and c["dominio"] != meu:
+            pontos[c["dominio"]] += 2
+    for d in blog.get("concorrentes") or []:
+        pontos[_dom(d)] += 5
+    return [{"dominio": d, "pontos": p} for d, p in pontos.most_common(n)]
 
 
 def _ja_tenho(blog: Blog, seo: dict) -> tuple[set, set]:
@@ -189,10 +233,14 @@ def _produto(blog: Blog, kw: str) -> str | None:
 
 
 def run(blog: Blog, n_concorrentes: int = 5) -> dict:
-    if not dataforseo.enabled():
-        raise RuntimeError("DataForSEO nao configurado")
+    from . import google_ads
+    if not dataforseo.enabled() and not google_ads.enabled():
+        raise RuntimeError("Nem DataForSEO nem Google Ads configurados")
     seo = read_json(blog.data_dir / "seo.json", {})
-    concs = descobrir_concorrentes(blog, seo, n_concorrentes)
+    concs = descobrir_concorrentes(blog, seo, n_concorrentes) if dataforseo.enabled() and _df_ok() else descobrir_concorrentes_google(blog, seo, n_concorrentes)
+    if not concs:
+        raise RuntimeError("Sem concorrentes conhecidos: sem saldo no DataForSEO o Google nao descobre concorrentes. "
+                           "Coloque 'concorrentes: [site1.com, site2.com]' no blog (config/blogs.yaml) ou recarregue o DataForSEO.")
     tenho, tenho_tok = _ja_tenho(blog, seo)
     gap: dict[str, dict] = {}
     for c in concs:
