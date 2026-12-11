@@ -486,7 +486,12 @@ h2{font-size:clamp(24px,3vw,32px);margin:8px 0 6px}
    <div id="rvPosts"></div></div>
   <div data-aba="Contatos gerados"><h2 style="margin-top:4px">Contatos gerados</h2><div class="kpis" id="lvKpi"></div>
   <div class="grid" id="lvMes" style="margin-top:14px"></div>
-  <div class="card" style="margin-top:14px"><h3>Relatório para o inquilino</h3><textarea id="lvRel" rows="7" readonly style="width:100%;font:inherit"></textarea><div class="row" style="margin-top:8px"><button class="b g s" id="lvCopy">Copiar relatório</button></div></div></div>
+  <div class="card" style="margin-top:14px"><h3>Relatório para o inquilino</h3><textarea id="lvRel" rows="7" readonly style="width:100%;font:inherit"></textarea><div class="row" style="margin-top:8px"><button class="b g s" id="lvCopy">Copiar relatório</button></div></div>
+  <div class="card" style="margin-top:14px"><h3>Proposta de venda para uma empresa do ramo</h3>
+   <p class="mut" style="margin:0 0 8px">Texto pronto para mandar a uma empresa do serviço desta cidade, montado com os contatos reais do site e o custo de anúncio das buscas (Google Planner). Confira os números e ajuste o preço antes de enviar.</p>
+   <div class="row"><label style="margin:0">Valor do atendimento (R$)</label><input id="pvTicket" type="number" min="50" step="50" value="250" style="max-width:100px"><label style="margin:0">Mensalidade pedida (R$)</label><input id="pvPreco" type="number" min="100" step="50" value="800" style="max-width:100px"></div>
+   <textarea id="pvTexto" rows="14" readonly style="width:100%;font:inherit;margin-top:8px"></textarea>
+   <div class="row" style="margin-top:8px"><button class="b" id="pvMontar">Montar proposta</button><button class="b g s" id="pvCopiar">Copiar proposta</button></div></div></div>
 </section>
 <div id="pvModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:50;padding:16px"><div style="background:var(--bg);max-width:1100px;height:100%;margin:0 auto;border-radius:12px;display:flex;flex-direction:column;overflow:hidden">
   <div class="row" style="padding:10px 14px;justify-content:space-between;border-bottom:1px solid var(--line)"><b id="pvTitulo">Prévia</b><div class="row"><button class="b g s" data-pvw="390">Celular</button><button class="b g s" data-pvw="100%">Computador</button><select id="pvSel" style="max-width:240px"></select><button class="b s" id="pvUsar">Usar este</button><button class="b g s" id="pvFechar">Fechar</button></div></div>
@@ -1439,6 +1444,23 @@ $("lvSave").addEventListener("click",run(async()=>{const k=$("lvBlog").value,p=`
   if(lead.ativo&&!lead.whatsapp.replace(/\D/g,"")){toast("Para ligar os botões, informe o WhatsApp.");return false}
   const prefs={...atual,lead};await putFile(p,JSON.stringify(prefs,null,2),"Contato do site de aluguel: "+k);D.blogs[k].preferencias=prefs;
   await new Promise(r=>setTimeout(r,1500));await acao("lead-config",k,"","Salvo. O contato muda em todos os posts em 1 a 2 minutos.")},()=>({key:"lv:"+$("lvBlog").value+":"+Date.now(),label:"Contato do site: "+BLOGS[$("lvBlog").value].nome})));
+function montaProposta(){const k=$("lvBlog").value,B=D.blogs[k]||{},L=(B.preferencias||{}).lead||{},S=(B.leads||{}).stats||{},meses=Object.keys(S).sort().reverse(),m0=S[meses[0]]||{};
+  const tot=x=>(x.form||0)+(x.whatsapp||0)+(x.telefone||0),cont=tot(m0),tk=+$("pvTicket").value||250,pr=+$("pvPreco").value||800;
+  const C=B.cobertura||{},bs=(C.buscas||[]).filter(b=>b.cpc>0&&b.volume>0).sort((a,b)=>b.volume-a.volume).slice(0,8);
+  const cpc=bs.length?bs.reduce((a,b)=>a+b.cpc*b.volume,0)/bs.reduce((a,b)=>a+b.volume,0):0,vol=(C.buscas||[]).reduce((a,b)=>a+(b.volume||0),0);
+  const R=B.relatorio_valor||{},vis=R.visitas_30d||0;const real=x=>"R$ "+Math.round(x).toLocaleString("pt-BR");
+  const cid=L.cidade||"a cidade",serv=L.servico||"o serviço";
+  $("pvTexto").value=`Olá! Sou dono do site ${B.url||BLOGS[k]?.url||""}, focado em ${serv} em ${cid}.
+
+O site é feito para receber ligações e WhatsApp de quem procura ${serv} no Google. Resultado até aqui:
+- ${num(vis)} visitas nos últimos 30 dias
+- ${num(cont)} contatos no mês (WhatsApp ${num(m0.whatsapp||0)}, ligações ${num(m0.telefone||0)}, formulário ${num(m0.form||0)})
+${vol?`- ${num(vol)} buscas por mês sobre esse serviço na cidade, e o site já está sendo construído para aparecer nelas.\n`:""}${cpc?`- Hoje um único clique nessas buscas custa em média ${real(cpc)} em anúncio no Google, sem garantia de contato.\n`:""}
+A proposta: você aluga o site exclusivo para ${cid} e recebe os contatos direto no seu WhatsApp e telefone, sem pagar por clique. Mensalidade de ${real(pr)}. Com ${Math.max(1,Math.ceil(pr/tk))} atendimentos a ${real(tk)} a mensalidade se paga, e o site continua crescendo no Google.
+
+Posso te mostrar o relatório completo de visitas e contatos? Se fizer sentido, começamos esta semana.`}
+$("pvMontar").addEventListener("click",montaProposta);
+$("pvCopiar").addEventListener("click",async()=>{if(!$("pvTexto").value)montaProposta();try{await navigator.clipboard.writeText($("pvTexto").value);toast("Proposta copiada.")}catch(e){toast("Selecione o texto e copie.")}});
 $("lvCopy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("lvRel").value);toast("Relatório copiado.")}catch(e){toast("Selecione o texto e copie.")}});
 RAPIDAS.push("lead-config");
 let AL={rank:null,ests:[],est:null};
@@ -1451,11 +1473,11 @@ function renderAlRank(){const R=AL.rank;$("alRankData").textContent=R?"Pesquisad
 const COB_ST={coberta:["ok","tem página"],inicio:["ok","página inicial"],fila:["warn","na fila"],lacuna:["bad","sem página"]};
 const cobSite=()=>{const f=$("alEst").value;return Object.keys(TODOS).find(k=>D.extra?.[k]?.estrategia===f)||""};
 function cobHtml(E){const k=cobSite(),C=k?D.blogs?.[k]?.cobertura:null;
- if(!C?.buscas?.length)return `<h4 style="margin:14px 0 4px">Buscas reais na cidade (${(E.ideias||[]).length})</h4><p class="mut">${k?"Ainda não cruzei estas buscas com as páginas do site.":"Conecte o site a esta estratégia para ver quais buscas já têm página."}</p>${k?`<button class="b" data-cob="atualizar">Cruzar buscas com as páginas</button>`:""}<div class="scroll"><table class="stack"><thead><tr><th>Busca</th><th class="n">Buscas/mês</th><th class="n">CPC</th></tr></thead><tbody>${(E.ideias||[]).slice(0,150).map(i=>`<tr><td>${esc(i.keyword)}</td><td class="n">${num(i.volume)}</td><td class="n">US$ ${Number(i.cpc||0).toFixed(2)}</td></tr>`).join("")}</tbody></table></div>`;
+ if(!C?.buscas?.length)return `<h4 style="margin:14px 0 4px">Buscas reais na cidade (${(E.ideias||[]).length})</h4><p class="mut">${k?"Ainda não cruzei estas buscas com as páginas do site.":"Conecte o site a esta estratégia para ver quais buscas já têm página."}</p>${k?`<button class="b" data-cob="atualizar">Cruzar buscas com as páginas</button>`:""}<div class="scroll"><table class="stack"><thead><tr><th>Busca</th><th class="n">Buscas/mês</th><th class="n">CPC</th></tr></thead><tbody>${(E.ideias||[]).slice(0,150).map(i=>`<tr><td>${esc(i.keyword)}</td><td class="n">${num(i.volume)}</td><td class="n">R$ ${Number(i.cpc||0).toFixed(2)}</td></tr>`).join("")}</tbody></table></div>`;
  const R=C.resumo||{},T=(R.volume_total||1),falt=(C.a_enriquecer||[]);
  const lin=(C.buscas||[]).map(b=>{const st=COB_ST[b.situacao]||["",b.situacao];const pg=b.pagina;
   const pgh=pg?(pg.url?`<a href="${esc(pg.url)}" target="_blank" rel="noopener">${esc(pg.titulo)}</a>`:esc(pg.titulo))+` <span class="mut">· ${esc(pg.tipo||"")}</span>`:`<span class="mut">criar ${esc(b.sugestao||"página")}</span>`;
-  return `<tr data-st="${b.situacao}"><td>${esc(b.keyword)}</td><td class="n">${num(b.volume)}</td><td class="n">US$ ${Number(b.cpc||0).toFixed(2)}</td><td><span class="tag ${st[0]}">${st[1]}</span></td><td>${pgh}</td></tr>`}).join("");
+  return `<tr data-st="${b.situacao}"><td>${esc(b.keyword)}</td><td class="n">${num(b.volume)}</td><td class="n">R$ ${Number(b.cpc||0).toFixed(2)}</td><td><span class="tag ${st[0]}">${st[1]}</span></td><td>${pgh}</td></tr>`}).join("");
  const pgs=(C.paginas||[]).map(p=>{const f=falt.find(x=>x.url===p.url);return `<tr><td><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.titulo)}</a> <span class="mut">· ${esc(p.tipo)}</span></td><td class="n">${num(p.volume_total)}</td><td>${p.buscas.slice(0,6).map(b=>`${esc(b.keyword)} <span class="mut">${num(b.volume)}</span>`).join(" · ")}${p.buscas.length>6?` <span class="mut">+${p.buscas.length-6}</span>`:""}</td><td>${f?`<span class="tag warn">falta falar de ${f.faltam} buscas</span><div style="margin-top:6px"><button class="b s" data-cobpg="${esc(p.url)}" data-key="${esc("cobpg:"+p.url)}">Melhorar esta página</button></div>`:'<span class="tag ok">completa</span>'}</td></tr>`}).join("");
  return `<h4 style="margin:14px 0 4px">Buscas reais na cidade × páginas do site <span class="mut" style="font-weight:400">(cruzado em ${quando(C.atualizado)})</span></h4>
   <div class="kpis">${kpi(R.pct_coberta+"%","do volume de busca já tem página",R.pct_coberta>=80?"ok":"warn")}${kpi(num(R.lacuna),"buscas/mês sem página ("+num(R.n_lacuna)+" buscas)",R.lacuna?"warn":"ok")}${kpi(num(R.fila),"buscas/mês em páginas na fila")}${kpi(num(falt.length),"páginas que podem falar de mais buscas",falt.length?"warn":"ok")}</div>
