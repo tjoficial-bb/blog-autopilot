@@ -1,0 +1,12 @@
+artigos:
+- blog: brasmed_mx
+  atualizar: https://brasmed.com.mx/presbicia-o-vista-cansada-que-es-sintomas-y-fatiga-ocular/
+resultados:
+- blog: brasmed_mx
+  atualizar: https://brasmed.com.mx/presbicia-o-vista-cansada-que-es-sintomas-y-fatiga-ocular/
+  erro: "efresh_one(blog, post_url=None if str(alvo).lower() in (\"proximo\", \"auto\"\
+    ) else alvo,\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\
+    \  File \"/home/runner/work/blog-autopilot/blog-autopilot/autopilot/refresh.py\"\
+    , line 75, in refresh_one\n    raise RuntimeError(f\"Post nao encontrado (ou ja\
+    \ atualizado): {post_url}\")\nRuntimeError: Post nao encontrado (ou ja atualizado):\
+    \ https://brasmed.com.mx/presbicia-o-vista-cansada-que-es-sintomas-y-fatiga-ocular/\n"
