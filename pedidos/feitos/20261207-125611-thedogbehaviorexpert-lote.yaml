@@ -1,0 +1,71 @@
+artigos:
+- blog: thedogbehaviorexpert
+  keyword: dog probiotic vs prebiotic difference
+  produto: mw-pawbiotix
+  publicar: sim
+- blog: thedogbehaviorexpert
+  keyword: how to improve dog digestion naturally
+  produto: mw-pawbiotix
+  publicar: sim
+- blog: thedogbehaviorexpert
+  keyword: how to read a dog food label
+  produto: mw-ultrak9-pro
+  publicar: sim
+- blog: thedogbehaviorexpert
+  keyword: how to help your dog live longer
+  produto: mw-ultrak9-pro
+  publicar: sim
+- blog: thedogbehaviorexpert
+  keyword: 'dog supplements: what vets say'
+  produto: mw-ultrak9-pro
+  publicar: sim
+- blog: thedogbehaviorexpert
+  keyword: healthy weight for dogs and how to check it
+  produto: mw-ultrak9-pro
+  publicar: sim
+resultados:
+- blog: thedogbehaviorexpert
+  keyword: dog probiotic vs prebiotic difference
+  produto: mw-pawbiotix
+  publicar: sim
+  erro: "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File\
+    \ \"/home/runner/work/blog-autopilot/blog-autopilot/autopilot/pipeline.py\", line\
+    \ 287, in run_one\n    raise RuntimeError(f\"'{item['keyword']}' tem a mesma intencao\
+    \ de busca do post {canibal}: \"\nRuntimeError: 'dog probiotic vs prebiotic difference'\
+    \ tem a mesma intencao de busca do post https://thedogbehaviorexpert.com/best-probiotics-for-dogs-upset-stomach/:\
+    \ melhore aquele em vez de criar outro (evita canibalizacao no Google)\n"
+- blog: thedogbehaviorexpert
+  keyword: how to improve dog digestion naturally
+  produto: mw-pawbiotix
+  publicar: sim
+  url: https://thedogbehaviorexpert.com/how-to-improve-dog-digestion-naturally/
+  palavras: 2048
+  nota: 94.3
+- blog: thedogbehaviorexpert
+  keyword: how to read a dog food label
+  produto: mw-ultrak9-pro
+  publicar: sim
+  url: https://thedogbehaviorexpert.com/how-to-read-a-dog-food-label/
+  palavras: 3033
+  nota: 96.0
+- blog: thedogbehaviorexpert
+  keyword: how to help your dog live longer
+  produto: mw-ultrak9-pro
+  publicar: sim
+  url: https://thedogbehaviorexpert.com/how-to-help-your-dog-live-longer/
+  palavras: 3163
+  nota: 100.0
+- blog: thedogbehaviorexpert
+  keyword: 'dog supplements: what vets say'
+  produto: mw-ultrak9-pro
+  publicar: sim
+  url: https://thedogbehaviorexpert.com/?p=363
+  palavras: 2349
+  nota: 96.0
+- blog: thedogbehaviorexpert
+  keyword: healthy weight for dogs and how to check it
+  produto: mw-ultrak9-pro
+  publicar: sim
+  url: https://thedogbehaviorexpert.com/healthy-weight-for-dogs-how-to-check-it/
+  palavras: 2458
+  nota: 98.5
