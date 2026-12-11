@@ -27,9 +27,33 @@ def _loc(blog) -> dict:
 INTERVALO_DIAS = 4  # cada artigo e conferido a cada 4 dias (custa pouco; todo dia gastaria 4x mais)
 
 
+def _do_gsc(blog, alvos, est, hoje) -> int:
+    """Posicao media vinda do Search Console (gratis): linha da palavra principal do artigo, ou a de mais impressoes."""
+    seo = read_json(blog.data_dir / "seo.json", {})
+    if seo.get("fonte") != "search_console":
+        return 0
+    por_url = {}
+    for w in seo.get("palavras") or []:
+        por_url.setdefault(_n(w.get("url")), []).append(w)
+    n = 0
+    for u, a in alvos.items():
+        rows = por_url.get(u)
+        if not rows:
+            continue
+        kw = (a.get("kw") or "").lower()
+        r = next((x for x in rows if (x.get("keyword") or "").lower() == kw), None) or max(rows, key=lambda x: x.get("impressoes") or 0)
+        pos = round(r["posicao"]) if r.get("posicao") else None
+        ant = est.get(u) or {}
+        if ant.get("data") == hoje and ant.get("fonte") != "search_console":
+            continue
+        est[u] = {"kw": r.get("keyword") or a.get("kw"), "pos": pos if pos and pos <= 30 else None, "pos_gsc": r.get("posicao"),
+                  "outra_pagina": None, "data": hoje, "fonte": "search_console",
+                  "hist": (ant.get("hist") or [])[-60:] + [[hoje, pos]]}
+        n += 1
+    return n
+
+
 def rodar(blog, max_por_dia: int = 15) -> list[str]:
-    if not dataforseo.enabled():
-        return ["posicoes: DataForSEO nao configurado"]
     arq = blog.data_dir / "posicoes.json"
     est = read_json(arq, {})
     hist = read_json(blog.data_dir / "history.json", [])
@@ -44,8 +68,13 @@ def rodar(blog, max_por_dia: int = 15) -> list[str]:
         if kw and u not in alvos:
             alvos[u] = {"url": u, "kw": kw}
     hoje = date.today().isoformat()
+    ng = _do_gsc(blog, alvos, est, hoje)
+    if ng:
+        write_json(arq, est)
+    if not dataforseo.enabled():
+        return [f"posicoes: {ng} lidas do Search Console"]
     limite = (date.today() - timedelta(days=INTERVALO_DIAS - 1)).isoformat()
-    fila = sorted((a for u, a in alvos.items() if ((est.get(u) or {}).get("data") or "") < limite),
+    fila = sorted((a for u, a in alvos.items() if ((est.get(u) or {}).get("data") or "") < limite and (est.get(u) or {}).get("fonte") != "search_console"),
                   key=lambda a: (est.get(_n(a["url"])) or {}).get("data") or "")[:max_por_dia]
     meu = urlparse(blog.url).netloc.lower().replace("www.", "")
     loc, feitas = _loc(blog), 0
@@ -67,6 +96,6 @@ def rodar(blog, max_por_dia: int = 15) -> list[str]:
         except Exception as e:  # noqa: BLE001
             if feitas:
                 write_json(arq, est)  # guarda o que ja foi lido
-            return [f"posicoes: {feitas} lidas; parou: {str(e)[:100]}"] if feitas else [f"posicoes: erro {str(e)[:100]}"]
+            return [f"posicoes: {ng} do Search Console, {feitas} do DataForSEO; parou: {str(e)[:100]}"]
     write_json(arq, est)
-    return [f"posicoes: {feitas} artigos conferidos no Google"]
+    return [f"posicoes: {ng} do Search Console + {feitas} conferidos no Google"]
