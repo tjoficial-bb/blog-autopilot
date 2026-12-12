@@ -1,0 +1,13 @@
+artigos:
+- blog: brasmed
+  atualizar: https://brasmed.de/?p=581
+resultados:
+- blog: brasmed
+  atualizar: https://brasmed.de/?p=581
+  erro: "-autopilot/run.py\", line 219, in cmd_pedidos\n    rep = refresh_one(blog,\
+    \ post_url=None if str(alvo).lower() in (\"proximo\", \"auto\") else alvo,\n \
+    \         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\
+    \  File \"/home/runner/work/blog-autopilot/blog-autopilot/autopilot/refresh.py\"\
+    , line 75, in refresh_one\n    raise RuntimeError(f\"Post nao encontrado (ou ja\
+    \ atualizado): {post_url}\")\nRuntimeError: Post nao encontrado (ou ja atualizado):\
+    \ https://brasmed.de/?p=581\n"
