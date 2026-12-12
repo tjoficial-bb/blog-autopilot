@@ -16,7 +16,7 @@ from .wordpress import WordPress
 UA = {"User-Agent": "Mozilla/5.0 (compatible; BlogAutopilot link check)"}
 FORA = re.compile(r"(no longer available|not available anymore|offer (?:has )?expired|product (?:is )?(?:not found|unavailable)|nicht mehr verf[üu]gbar|"
                   r"angebot (?:ist )?(?:abgelaufen|beendet)|produkt (?:wurde )?nicht gefunden|plus disponible|n'existe plus|ya no est[aá] disponible|"
-                  r"no disponible|n[ãa]o est[aá] mais dispon[ií]vel|indispon[ií]vel|404)", re.I)
+                  r"producto no disponible|n[ãa]o est[aá] mais dispon[ií]vel|produto indispon[ií]vel)", re.I)
 
 
 def _achar(raw: str) -> list[str]:
