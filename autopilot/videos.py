@@ -291,7 +291,7 @@ def rodar(blog: Blog, kw: str = "", ate: float | None = None) -> list[str]:
         alvo = [{"id": p["id"], "link": p["link"]} for p in wp.all_posts() if p["link"].rstrip("/") == kw.rstrip("/")]
     elif kw == "existentes":  # refaz os videos ja criados (idioma/CTA): todo post que tem o bloco de video
         refazer = True
-        alvo = [{"id": p["id"], "link": p["link"]} for p in WordPress(blog).all_posts() if "bap-video" in ((p.get("content") or {}).get("rendered") or "")]
+        alvo = [{"id": p["id"], "link": p["link"]} for p in WordPress(blog).all_posts() if "bap-video" in ((p.get("content") or {}).get("rendered") or "") and "bap-video-cta" not in ((p.get("content") or {}).get("rendered") or "")]
     elif kw == "todos":
         alvo = escolher(blog, 9999, so_sem_video=True)
     else:
