@@ -1,8 +1,8 @@
 {
-  "atualizado": "2026-12-12T04:19:53",
+  "atualizado": "2026-12-12T21:33:46",
   "publicados": 51,
   "meta": 30,
-  "pct": 57,
+  "pct": 86,
   "pronto": false,
   "itens": [
     {
@@ -22,18 +22,18 @@
     {
       "id": "pg_sobre",
       "rotulo": "Página: About Us",
-      "ok": false,
-      "detalhe": "falta",
+      "ok": true,
+      "detalhe": "https://thedogbehaviorexpert.com/about-us/",
       "peso": 2,
-      "criavel": true
+      "criavel": false
     },
     {
       "id": "pg_contato",
       "rotulo": "Página: Contact",
-      "ok": false,
-      "detalhe": "falta",
+      "ok": true,
+      "detalhe": "https://thedogbehaviorexpert.com/contact/",
       "peso": 2,
-      "criavel": true
+      "criavel": false
     },
     {
       "id": "pg_privacidade",
@@ -46,10 +46,10 @@
     {
       "id": "pg_termos",
       "rotulo": "Página: Terms of Use and Disclaimer",
-      "ok": false,
-      "detalhe": "falta",
+      "ok": true,
+      "detalhe": "https://thedogbehaviorexpert.com/terms-of-use-and-disclaimer/",
       "peso": 2,
-      "criavel": true
+      "criavel": false
     },
     {
       "id": "https",
@@ -69,7 +69,7 @@
       "id": "menu",
       "rotulo": "Páginas obrigatórias ligadas no menu ou no rodapé",
       "ok": false,
-      "detalhe": "0 de 0 aparecem na página inicial; coloque no menu ou rodapé (Aparência > Menus)",
+      "detalhe": "0 de 3 aparecem na página inicial; coloque no menu ou rodapé (Aparência > Menus)",
       "peso": 1
     },
     {
