@@ -34,14 +34,17 @@ def _testar(url: str) -> dict:
     try:
         r = requests.get(url, headers=UA, timeout=25, allow_redirects=True)
     except Exception as e:  # noqa: BLE001
-        return {"url": url, "ok": False, "motivo": f"nao abriu ({type(e).__name__})"}
+        return {"url": url, "ok": True, "incerto": True, "motivo": f"nao abriu ({type(e).__name__})"}
+    if r.status_code in (403, 429, 503) or (r.status_code == 405):  # o site bloqueia robos (ex.: Amazon): nao da para saber, nao conta como quebrado
+        return {"url": url, "ok": True, "incerto": True}
     if r.status_code >= 400:
         return {"url": url, "ok": False, "motivo": f"erro HTTP {r.status_code}"}
     p0, p1 = urlparse(url), urlparse(r.url)
     if p0.path.strip("/") and not p1.path.strip("/") and not p1.query and p0.netloc.split(".")[-2:] == p1.netloc.split(".")[-2:]:
         return {"url": url, "ok": False, "motivo": "caiu na pagina inicial (oferta pode ter acabado)"}
-    if FORA.search(r.text[:60000] if "text" in r.headers.get("content-type", "") else ""):
-        return {"url": url, "ok": False, "motivo": "a pagina diz que a oferta nao esta disponivel"}
+    m = FORA.search(r.text[:60000] if "text" in r.headers.get("content-type", "") else "")
+    if m:
+        return {"url": url, "ok": False, "motivo": f"a pagina diz: \"{m.group(0)}\""}
     return {"url": url, "ok": True}
 
 
@@ -57,7 +60,8 @@ def verificar(blog: Blog) -> dict:
         res = list(ex.map(_testar, list(uso)))
     ant = {x["url"] for x in read_json(blog.data_dir / "links_afiliado.json", {}).get("problemas", [])}
     probs = [{**r, "posts": uso[r["url"]][:8], "n_posts": len(uso[r["url"]])} for r in res if not r["ok"]]
-    out = {"atualizado": datetime.now().isoformat(timespec="minutes"), "total": len(res), "ok": len(res) - len(probs), "problemas": probs}
+    out = {"atualizado": datetime.now().isoformat(timespec="minutes"), "total": len(res), "ok": len(res) - len(probs), "problemas": probs,
+           "nao_verificados": sum(1 for r in res if r.get("incerto"))}
     write_json(blog.data_dir / "links_afiliado.json", out)
     novos = [p for p in probs if p["url"] not in ant]
     if novos:
