@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Blog Autopilot Helper
  * Description: Blog Autopilot: campos SEO (Rank Math/Yoast/All in One SEO) pela API, barra de CTA no celular, robots.txt liberado para IAs, /llms.txt e aviso IndexNow (Bing/ChatGPT) ao publicar.
- * Version: 1.71
+ * Version: 1.72
  *
  * Instalacao: envie este arquivo para wp-content/mu-plugins/ (crie a pasta se nao existir).
  * Ou compacte em .zip e instale em Plugins > Adicionar novo > Enviar plugin.
@@ -19,7 +19,7 @@ if (defined('BAP_CARREGADO') || function_exists('bap_indexnow_key')) {
     return;
 }
 define('BAP_CARREGADO', __FILE__);
-defined('BAP_VERSION') || define('BAP_VERSION', '1.71');
+defined('BAP_VERSION') || define('BAP_VERSION', '1.72');
 // Seguranca: se este arquivo causar um erro fatal, volta sozinho para a copia anterior (.bak) no proximo acesso
 register_shutdown_function(function () {
     $e = error_get_last();
@@ -1285,6 +1285,58 @@ add_filter('aioseo_description', function ($d) {
     return (is_array($s) && !empty($s['descricao']) && is_front_page()) ? $s['descricao'] : $d;
 }, 99);
 
+
+
+// ---------------------------------------------------------------------------------------------
+// 14. Imagem destacada nos resultados do Google: o schema Article de cada post passa a listar a imagem em 3 formatos
+//     (16:9, 4:3 e 1:1, exigido pelo Google para miniatura/Discover) e usa as datas reais de publicacao e atualizacao.
+// ---------------------------------------------------------------------------------------------
+function bap_img_crops($aid) {
+    $m = get_post_meta($aid, '_bap_crops', true);
+    if (is_array($m) && !empty($m['1x1'])) return $m;
+    $file = get_attached_file($aid);
+    if (!$file || !file_exists($file)) return array();
+    $up = wp_get_upload_dir();
+    $out = array();
+    foreach (array('1x1' => array(1, 1), '4x3' => array(4, 3)) as $k => $r) {
+        $ed = wp_get_image_editor($file);
+        if (is_wp_error($ed)) continue;
+        $sz = $ed->get_size();
+        $w = (int) $sz['width']; $h = (int) $sz['height'];
+        $cw = min($w, (int) floor($h * $r[0] / $r[1]));
+        $ch = (int) floor($cw * $r[1] / $r[0]);
+        if ($cw < 400 || $ch < 300) continue;
+        $ed->crop((int) (($w - $cw) / 2), (int) (($h - $ch) / 2), $cw, $ch);
+        $i = pathinfo($file);
+        $res = $ed->save($i['dirname'] . '/' . $i['filename'] . '-bap' . $k . '.' . $i['extension']);
+        if (is_wp_error($res) || empty($res['path'])) continue;
+        $out[$k] = str_replace($up['basedir'], $up['baseurl'], $res['path']);
+    }
+    if ($out) update_post_meta($aid, '_bap_crops', $out);
+    return $out;
+}
+add_filter('the_content', function ($c) {
+    if (!is_singular('post') || !in_the_loop() || !is_main_query() || strpos($c, 'application/ld+json') === false) return $c;
+    $aid = get_post_thumbnail_id();
+    if (!$aid) return $c;
+    $full = wp_get_attachment_image_url($aid, 'full');
+    if (!$full) return $c;
+    $crops = bap_img_crops($aid);
+    $imgs = array($full);
+    foreach (array('4x3', '1x1') as $k) if (!empty($crops[$k])) $imgs[] = $crops[$k];
+    return preg_replace_callback('#<script type="application/ld\+json">(.*?)</script>#s', function ($m) use ($imgs) {
+        $j = json_decode(html_entity_decode($m[1], ENT_QUOTES), true);
+        if (!is_array($j)) $j = json_decode($m[1], true);
+        if (!is_array($j)) return $m[0];
+        $t = $j['@type'] ?? '';
+        $t = is_array($t) ? $t : array($t);
+        if (!in_array('Article', $t, true) && !in_array('BlogPosting', $t, true)) return $m[0];
+        $j['image'] = $imgs;
+        $j['datePublished'] = get_the_date('c');
+        $j['dateModified'] = get_the_modified_date('c');
+        return '<script type="application/ld+json">' . wp_json_encode($j, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . '</script>';
+    }, $c);
+}, 99);
 
 // ---------------------------------------------------------------------------------------------
 // 13. Sites de aluguel: barra fina e fixa no topo (WhatsApp + Ligar) em todas as paginas, com eventos no Google Analytics.

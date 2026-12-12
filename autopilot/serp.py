@@ -110,6 +110,8 @@ def auditar(blog: Blog) -> list[str]:
         d = re.search(r'<meta[^>]+name="description"[^>]+content="([^"]*)"', h) or re.search(r'<meta[^>]+content="([^"]*)"[^>]+name="description"', h)
         og = re.search(r'<meta[^>]+property="og:image"[^>]+content="([^"]*)"', h)
         ic = re.search(r'<link[^>]+rel="(?:shortcut )?icon"[^>]+href="([^"]*)"', h)
+        _im = re.search(r'"image":\s*\[([^\]]*)\]', h)
+        out.append(f"{rot}: imagens_no_schema={_im.group(1).count('http') if _im else 0}")
         out.append(f"{rot}: titulo={len((t.group(1) if t else '').strip())}c descricao={len(d.group(1)) if d else 0}c "
                    f"og:image={'sim' if og else 'NAO'} icone={'sim' if ic else 'NAO'} twitter={'sim' if 'twitter:card' in h else 'NAO'} "
                    f"barra_topo={'sim' if 'bap-tb' in h else 'nao'} schema={'sim' if 'application/ld+json' in h else 'NAO'} max-image-preview={'sim' if 'max-image-preview' in h else 'NAO'}")
