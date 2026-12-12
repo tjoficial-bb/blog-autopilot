@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Blog Autopilot Helper
  * Description: Blog Autopilot: campos SEO (Rank Math/Yoast/All in One SEO) pela API, barra de CTA no celular, robots.txt liberado para IAs, /llms.txt e aviso IndexNow (Bing/ChatGPT) ao publicar.
- * Version: 1.72
+ * Version: 1.73
  *
  * Instalacao: envie este arquivo para wp-content/mu-plugins/ (crie a pasta se nao existir).
  * Ou compacte em .zip e instale em Plugins > Adicionar novo > Enviar plugin.
@@ -19,7 +19,7 @@ if (defined('BAP_CARREGADO') || function_exists('bap_indexnow_key')) {
     return;
 }
 define('BAP_CARREGADO', __FILE__);
-defined('BAP_VERSION') || define('BAP_VERSION', '1.72');
+defined('BAP_VERSION') || define('BAP_VERSION', '1.73');
 // Seguranca: se este arquivo causar um erro fatal, volta sozinho para a copia anterior (.bak) no proximo acesso
 register_shutdown_function(function () {
     $e = error_get_last();
@@ -765,6 +765,15 @@ add_action('wp_head', function () {
        . '["scroll","pointerdown","keydown","touchstart"].forEach(function(e){addEventListener(e,c,{once:true,passive:true})});'
        . 'addEventListener("load",function(){setTimeout(c,2500)})})();</script>';
 }, 1);
+
+// 9d) Qual botao de compra recebe mais clique: topo, meio, final, barra fixa do celular ou abaixo do video (eventos cta_* no GA4)
+add_action('wp_footer', function () {
+    if (is_admin() || is_user_logged_in() || !is_singular('post')) return;
+    if (!preg_match('/^G-[A-Z0-9]{4,16}$/', (string) get_option('bap_ga4', ''))) return;
+    echo '<script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a");if(!a||typeof gtag!=="function")return;var n="";'
+       . 'if(a.closest(".bap-sticky"))n="cta_sticky";else if(a.closest(".bap-video-cta"))n="cta_video";else if(a.classList.contains("bap-btn")){var b=[].slice.call(document.querySelectorAll("a.bap-btn")),i=b.indexOf(a);n=i===0?"cta_topo":(i===b.length-1?"cta_final":"cta_meio")}'
+       . 'if(n)try{gtag("event",n,{pagina:location.pathname})}catch(x){}},true)</script>';
+}, 99);
 add_action('rest_api_init', function () {
     register_rest_route('autopilot/v1', '/ga4', array(
         'methods' => 'POST', 'permission_callback' => function () { return current_user_can('manage_options'); },

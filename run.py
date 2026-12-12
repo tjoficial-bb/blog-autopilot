@@ -272,7 +272,7 @@ def read_json_safe(p):
 
 def main() -> None:
     ap = argparse.ArgumentParser(description="Blog Autopilot")
-    ap.add_argument("acao", choices=["amazon-titulos","titulos-cliques","videos","amazon-links","publicar-post","apagar-post","despublicar","amazon-pautas","check", "analisar", "pautas", "escrever", "diario", "pedidos", "atualizar", "nicho", "ofertas", "catalogo", "produto-pautas", "arrumar-wp", "rascunhos", "aprovar", "seo", "indexar", "capas", "config-site", "bing", "duplicados", "confianca", "links-internos", "minutos-registrar", "minutos-ok", "idioma", "concorrencia", "links", "trocar-link", "volumes", "expandir", "backlinks", "consumo", "lead-config", "aluguel-ranking", "aluguel-estrategia", "aluguel-conectar", "aluguel-relatorio", "dominio", "aluguel-landing", "corrigir-textos", "refazer-layout", "remover-trechos", "ga4", "plugin", "home", "indexar-auto", "acoes-auto", "conteudo-auto", "gsc-diario", "plataformas", "logo", "configuracoes", "velocidade", "ofertas-drcash", "temas", "temas-decidir", "velocidade-auto", "adsense-nichos", "dominios-expirados", "aluguel-palavras", "aluguel-cobertura", "adsense-pronto", "concorrentes-aluguel", "adulto-estrutura", "adulto-pesquisa", "adulto-serp", "mercados", "posicoes", "ativo-lote", "wp-teste", "tema", "marca", "serp", "fotos", "stats", "crm-acesso", "tendencias", "backlinks-enviar"])
+    ap.add_argument("acao", choices=["amazon-titulos","titulos-cliques","videos","impacto","links-afiliado","pilares","resumo-semanal","youtube","amazon-links","publicar-post","apagar-post","despublicar","amazon-pautas","check", "analisar", "pautas", "escrever", "diario", "pedidos", "atualizar", "nicho", "ofertas", "catalogo", "produto-pautas", "arrumar-wp", "rascunhos", "aprovar", "seo", "indexar", "capas", "config-site", "bing", "duplicados", "confianca", "links-internos", "minutos-registrar", "minutos-ok", "idioma", "concorrencia", "links", "trocar-link", "volumes", "expandir", "backlinks", "consumo", "lead-config", "aluguel-ranking", "aluguel-estrategia", "aluguel-conectar", "aluguel-relatorio", "dominio", "aluguel-landing", "corrigir-textos", "refazer-layout", "remover-trechos", "ga4", "plugin", "home", "indexar-auto", "acoes-auto", "conteudo-auto", "gsc-diario", "plataformas", "logo", "configuracoes", "velocidade", "ofertas-drcash", "temas", "temas-decidir", "velocidade-auto", "adsense-nichos", "dominios-expirados", "aluguel-palavras", "aluguel-cobertura", "adsense-pronto", "concorrentes-aluguel", "adulto-estrutura", "adulto-pesquisa", "adulto-serp", "mercados", "posicoes", "ativo-lote", "wp-teste", "tema", "marca", "serp", "fotos", "stats", "crm-acesso", "tendencias", "backlinks-enviar"])
     ap.add_argument("blog", nargs="?")
     ap.add_argument("--kw", help="palavra-chave especifica (pula a fila)")
     ap.add_argument("--n", type=int, default=30, help="quantas pautas gerar")
@@ -637,6 +637,38 @@ def main() -> None:
                 print(f"[{key}] TITULOS:", *titulos.melhorar(b, refazer=(args.kw or "") == "refazer"), sep="\n  ", flush=True)
             except Exception:  # noqa: BLE001
                 print(f"[{key}] ERRO titulos: {traceback.format_exc()[-400:]}")
+        return
+
+    if args.acao in ("impacto", "links-afiliado", "pilares"):
+        for key, b in blogs.items():
+            if (args.blog and key != args.blog) or not os.getenv(b.get("wp_password_env") or "", ""):
+                continue
+            try:
+                if args.acao == "impacto":
+                    from autopilot import impacto
+                    print(f"[{key}] IMPACTO:", (impacto.avaliar(b) or {}).get("resumo"), flush=True)
+                elif args.acao == "links-afiliado":
+                    from autopilot import links_afiliado
+                    o = links_afiliado.verificar(b)
+                    print(f"[{key}] LINKS AFILIADO: {o.get('ok', 0)} de {o.get('total', 0)} ok;", [(p['motivo'], p['url'][:70]) for p in o.get('problemas', [])][:6], flush=True)
+                else:
+                    from autopilot import pilares
+                    print(f"[{key}] PILARES:", *pilares.rodar(b, 3), sep="\n  ", flush=True)
+            except Exception:  # noqa: BLE001
+                print(f"[{key}] ERRO {args.acao}: {traceback.format_exc()[-500:]}")
+        return
+
+    if args.acao == "youtube":
+        from autopilot import youtube
+        print("YOUTUBE:", *youtube.rodar(blogs, int(args.kw) if (args.kw or "").isdigit() else 5), sep="\n  ")
+        return
+
+    if args.acao == "resumo-semanal":
+        from autopilot import resumo_semanal
+        _m = ROOT / "data" / "resumo_semanal.json"
+        if (args.kw or "") == "agora" and _m.exists():
+            _m.unlink()
+        print("RESUMO:", resumo_semanal.enviar(blogs))
         return
 
     if args.acao == "videos":
@@ -1598,6 +1630,33 @@ def main() -> None:
                         print(f"[{key}] BACKLINKS:", *_v, sep="\n  - ")
                 except Exception as e:  # noqa: BLE001
                     print(f"[{key}] backlinks verificar: {str(e)[:200]}")
+                try:  # rotina semanal (1x por semana por site): medir titulos, checar links de afiliado e criar paginas-pilar aos poucos
+                    _sm = blog.data_dir / "semanal_marca.json"
+                    _wk = datetime.now().strftime("%G-W%V")
+                    if (read_json_safe(_sm) or {}).get("semana") != _wk and os.getenv(blog.get("wp_password_env") or "", ""):
+                        from autopilot.storage import write_json as _wjs
+                        _wjs(_sm, {"semana": _wk})
+                        from autopilot import impacto as _imp, links_afiliado as _la, pilares as _pil
+                        print(f"[{key}] IMPACTO:", (_imp.avaliar(blog) or {}).get("resumo"))
+                        _o = _la.verificar(blog)
+                        print(f"[{key}] LINKS AFILIADO: {_o.get('ok', 0)}/{_o.get('total', 0)} ok, {len(_o.get('problemas', []))} com problema")
+                        if prefs.get("pilares_auto") is not False:
+                            print(f"[{key}] PILARES:", *_pil.rodar(blog, 1), sep="\n  ")
+                except Exception as e:  # noqa: BLE001
+                    print(f"[{key}] semanal: {str(e)[:200]}")
+                if key == list(blogs)[-1]:
+                    try:
+                        from autopilot import youtube as _yt
+                        if _yt.configurado():
+                            print("YOUTUBE:", *_yt.rodar(blogs, 5), sep="\n  ")
+                    except Exception as e:  # noqa: BLE001
+                        print(f"youtube: {str(e)[:200]}")
+                if key == list(blogs)[-1]:
+                    try:
+                        from autopilot import resumo_semanal as _rs
+                        print("RESUMO SEMANAL:", _rs.enviar(blogs))
+                    except Exception as e:  # noqa: BLE001
+                        print(f"resumo semanal: {str(e)[:200]}")
                 try:  # videos: ate 3 por dia por site (posts novos primeiro); desligue com video_auto=false nos Ajustes
                     from autopilot.pipeline import preferencias as _pfv
                     if _pfv(blog).get("video_auto") is not False and os.getenv(blog.get("wp_password_env") or "", ""):

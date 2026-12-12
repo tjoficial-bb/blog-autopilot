@@ -21,7 +21,8 @@ from .wordpress import WordPress
 
 ADMIN = "https://analyticsadmin.googleapis.com/v1beta"
 DATA = "https://analyticsdata.googleapis.com/v1beta"
-EVENTOS = ["generate_lead", "clique_whatsapp", "clique_telefone", "venda_fechada"]
+CTAS = ["cta_topo", "cta_meio", "cta_final", "cta_sticky", "cta_video"]
+EVENTOS = ["generate_lead", "clique_whatsapp", "clique_telefone", "venda_fechada"] + CTAS
 
 
 def _sessao(editar: bool = False):
@@ -137,7 +138,7 @@ def configurar(blog: Blog, kw: str = "") -> list[str]:
     # eventos-chave (contatos)
     r = s.get(f"{ADMIN}/properties/{prop_id}/keyEvents", timeout=60)
     ja = {k.get("eventName") for k in (r.json().get("keyEvents") or [])} if r.ok else set()
-    for ev in EVENTOS:
+    for ev in EVENTOS[:4]:  # so os contatos viram evento-chave; os cliques de botao (cta_*) ficam como evento comum
         if ev not in ja:
             rr = s.post(f"{ADMIN}/properties/{prop_id}/keyEvents", timeout=60, json={"eventName": ev, "countingMethod": "ONCE_PER_EVENT"})
             if rr.ok:
@@ -274,7 +275,8 @@ def resumo(blog: Blog) -> dict[str, Any]:
         c = r.get("contatos") or {}
         return {"usuarios": r.get("usuarios", 0), "sessoes": r.get("sessoes", 0), "paginas_vistas": r.get("visualizacoes", 0),
                 "cliques_whatsapp": c.get("clique_whatsapp", 0), "cliques_telefone": c.get("clique_telefone", 0),
-                "formularios": c.get("generate_lead", 0), "vendas": c.get("venda_fechada", 0)}
+                "formularios": c.get("generate_lead", 0), "vendas": c.get("venda_fechada", 0),
+                "cta": {k: c.get(k, 0) for k in CTAS}}
     out = {"atualizado": datetime.now().isoformat(timespec="minutes"), "d7": cut(r7 or {}), "d28": cut(r28), "canais": r28.get("canais", {}),
            "paginas": r28.get("paginas", {}), "tempo_real": tempo_real(blog)}
     write_json(blog.data_dir / "ga4_resumo.json", out)
