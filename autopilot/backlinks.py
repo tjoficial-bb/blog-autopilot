@@ -258,6 +258,8 @@ def oportunidades(blog: Blog, antigas: dict[str, dict], status: dict[str, str], 
     diag["abriram"] = sum(1 for c in lista if not c.get("erro"))
     diag["ja_linkam"] = sum(1 for c in lista if c.get("ja_linka"))
     lista = [c for c in lista if not c.get("erro") and not c.get("ja_linka")]
+    diag["sem_email_descartados"] = sum(1 for c in lista if not c.get("email"))
+    lista = [c for c in lista if c.get("email")]  # so e-mail direto: formulario de contato nao entra
     diag["com_email"] = sum(1 for c in lista if c.get("email"))
     lista.sort(key=lambda c: (not c.get("email"), c["tipo"] != "recursos"))
     lista = lista[:max_novas + 10]
@@ -317,6 +319,7 @@ def run(blog: Blog, forcar: bool = False) -> dict:
     for o in todas:
         if status.get(o["id"]) is None and ((o.get("email") or "").lower() in enviados or o["dominio"] in doms_env):
             status[o["id"]] = "enviado"
+    todas = [o for o in todas if o.get("email") or status.get(o["id"]) in ("enviado", "conseguiu")]  # so e-mail direto
     for o in todas:
         o["status"] = status.get(o["id"], o.get("status") or "novo")
     out["diagnostico"] = DIAG.get(blog.key, {})
