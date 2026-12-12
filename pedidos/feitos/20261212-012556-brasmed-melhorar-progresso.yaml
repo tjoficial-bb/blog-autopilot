@@ -25,3 +25,8 @@ resultados:
     , line 75, in refresh_one\n    raise RuntimeError(f\"Post nao encontrado (ou ja\
     \ atualizado): {post_url}\")\nRuntimeError: Post nao encontrado (ou ja atualizado):\
     \ https://brasmed.de/tag/normalwerte-blutzucker/\n"
+- blog: brasmed
+  atualizar: https://brasmed.de/ernaehrungsplan-zum-abnehmen-woche/
+  url: https://brasmed.de/?p=1722
+  palavras: 2152
+  nota: 88.2
