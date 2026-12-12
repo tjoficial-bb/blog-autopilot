@@ -283,7 +283,14 @@ def run(blog: Blog) -> dict:
                 novas = oportunidades(blog, antigas, status)
             except Exception as e:  # noqa: BLE001
                 log(blog.data_dir, f"backlinks oportunidades: {e}")
+    # quem ja recebeu e-mail nosso (pela caixa do sistema) nunca mais entra como "novo"
+    enviados = {(e.get("email") or "").lower() for e in read_json(blog.data_dir / "backlinks_envios.json", []) if e.get("ok")}
+    doms_env = {e.get("dominio") for e in read_json(blog.data_dir / "backlinks_envios.json", []) if e.get("ok")}
+    novas = [o for o in novas if (o.get("email") or "").lower() not in enviados and o["dominio"] not in doms_env]
     todas = list(antigas.values()) + novas
+    for o in todas:
+        if status.get(o["id"]) is None and ((o.get("email") or "").lower() in enviados or o["dominio"] in doms_env):
+            status[o["id"]] = "enviado"
     for o in todas:
         o["status"] = status.get(o["id"], o.get("status") or "novo")
     out["diagnostico"] = DIAG.get(blog.key, {})

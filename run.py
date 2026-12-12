@@ -1241,7 +1241,9 @@ def main() -> None:
                 smtp.quit()
             except Exception:  # noqa: BLE001
                 pass
-            _reg(b.data_dir, "backlinks enviados", f"{ok} e-mails de backlink enviados por {email_envio.USUARIO}", detalhes=[x["dominio"] for x in fila])
+            falhas = [e for e in env[-len(fila):] if not e.get("ok")]
+            _reg(b.data_dir, "backlinks enviados", f"{ok} de {len(fila)} e-mails de backlink enviados por {email_envio.USUARIO}" + (f" ({len(falhas)} falharam)" if falhas else ""),
+                 detalhes=[f"OK: {x['dominio']}" for x in fila if x["id"] not in {f['id'] for f in falhas}] + [f"FALHOU: {f['dominio']} ({f.get('erro','')[:80]})" for f in falhas])
         return
 
     if args.acao == "backlinks":
