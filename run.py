@@ -1193,7 +1193,9 @@ def main() -> None:
             dest = (args.kw.split(":", 1)[1].strip() if ":" in args.kw else "") or email_envio.USUARIO
             try:
                 smtp = email_envio.conectar()
-                smtp.send_message(email_envio.montar(dest, "Teste do sistema de backlinks", "Este e um e-mail de teste do Blog Autopilot. Se voce recebeu, o envio pela caixa da Hostinger esta funcionando.", nome="Blog Autopilot", responder_para=email_envio.USUARIO))
+                _mt = email_envio.montar(dest, "Teste do sistema de backlinks", "Este e um e-mail de teste do Blog Autopilot. Se voce recebeu, o envio pela caixa da Hostinger esta funcionando.", nome="Blog Autopilot", responder_para=email_envio.USUARIO)
+                smtp.send_message(_mt)
+                print("TESTE: copia em Enviados ->", email_envio.salvar_enviado(_mt))
                 smtp.quit()
                 print(f"TESTE: e-mail enviado de {email_envio.USUARIO} para {dest}")
             except Exception as e:  # noqa: BLE001
@@ -1234,7 +1236,11 @@ def main() -> None:
                     for tentativa in (1, 2):
                         try:
                             smtp = email_envio.conectar()
-                            smtp.send_message(email_envio.montar(o["email"], o["assunto"], o["corpo"], nome=nome, responder_para=email_envio.USUARIO))
+                            _m = email_envio.montar(o["email"], o["assunto"], o["corpo"], nome=nome, responder_para=email_envio.USUARIO)
+                            smtp.send_message(_m)
+                            _pst = email_envio.salvar_enviado(_m)  # copia na pasta Enviados da Hostinger
+                            if _pst.startswith("nao"):
+                                print(f"[{key}] aviso: {_pst}")
                             try:
                                 smtp.quit()
                             except Exception:  # noqa: BLE001
@@ -1625,6 +1631,13 @@ def main() -> None:
                     print(f"[{key}] NOVIDADES:", *(novidades.calcular(blog) or ["nada novo"]), sep="\n  - ")
                 except Exception as e:  # noqa: BLE001
                     print(f"[{key}] novidades: {str(e)[:200]}")
+                try:  # backlinks: confere se quem recebeu e-mail ja linka para o blog e se respondeu
+                    from autopilot import backlinks as _bl2
+                    _v = _bl2.verificar(blog)
+                    if _v:
+                        print(f"[{key}] BACKLINKS:", *_v, sep="\n  - ")
+                except Exception as e:  # noqa: BLE001
+                    print(f"[{key}] backlinks verificar: {str(e)[:200]}")
                 try:  # toda segunda: buscas em alta no Google Trends (DataForSEO) entram no topo da fila
                     from autopilot import tendencias as _tend
                     _r = _tend.semanal(blog, today)

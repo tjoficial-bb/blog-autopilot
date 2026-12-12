@@ -327,3 +327,48 @@ def run(blog: Blog, forcar: bool = False) -> dict:
         registrar(blog.data_dir, "backlinks", f"{len(novas)} sites novos que podem linkar para o blog (e-mail pronto)",
                   blog.url, [f"{o['dominio']} ({o['tipo']}) -> {o.get('artigo_titulo')}" for o in novas[:15]])
     return out
+
+
+def verificar(blog: Blog) -> list[str]:
+    """Diario, sem custo: (1) abre a pagina de cada site que recebeu e-mail e ve se ja linka para o blog (link aceito);
+    (2) le a caixa de e-mail e anota quem respondeu. Tudo aparece no painel e em Atividade."""
+    envios = read_json(blog.data_dir / "backlinks_envios.json", [])
+    if not any(e.get("ok") for e in envios):
+        return []
+    dados = read_json(blog.data_dir / "backlinks.json", {})
+    status = read_json(blog.data_dir / "backlinks_status.json", {})
+    por_id = {o["id"]: o for o in dados.get("oportunidades") or []}
+    meu = _dom(blog.url)
+    msgs, novos = [], []
+    pend = [por_id[i] for i, st in status.items() if st == "enviado" and i in por_id][:60]
+    with ThreadPoolExecutor(8) as ex:
+        abertas = list(ex.map(lambda o: _abrir(dict(o), meu), pend))
+    conquistas = read_json(blog.data_dir / "backlinks_conquistas.json", [])
+    for o in abertas:
+        if o.get("ja_linka") and not o.get("erro"):
+            status[o["id"]] = "conseguiu"
+            conquistas.append({"quando": datetime.now().isoformat(timespec="seconds"), "dominio": o["dominio"], "pagina": o["url"], "artigo": o.get("artigo")})
+            novos.append(o)
+    if novos:
+        write_json(blog.data_dir / "backlinks_status.json", status)
+        write_json(blog.data_dir / "backlinks_conquistas.json", conquistas)
+        registrar(blog.data_dir, "backlink conseguido", f"{len(novos)} site(s) passaram a linkar para o blog",
+                  blog.url, [f"{o['dominio']} -> {o['url']}" for o in novos])
+        msgs += [f"LINK CONQUISTADO: {o['dominio']} ({o['url']})" for o in novos]
+    # respostas por e-mail
+    try:
+        from . import email_envio
+        if email_envio.configurado():
+            doms = {e["dominio"] for e in envios if e.get("ok")}
+            resp = email_envio.respostas(doms)
+            antigas = read_json(blog.data_dir / "backlinks_respostas.json", [])
+            vistas = {(r["dominio"], r["assunto"], r["data"]) for r in antigas}
+            novas = [r for r in resp if (r["dominio"], r["assunto"], r["data"]) not in vistas]
+            if novas:
+                write_json(blog.data_dir / "backlinks_respostas.json", (antigas + novas)[-200:])
+                registrar(blog.data_dir, "backlink: resposta", f"{len(novas)} resposta(s) por e-mail de sites contatados",
+                          None, [f"{r['dominio']}: {r['assunto']}" for r in novas])
+                msgs += [f"RESPOSTA: {r['dominio']} - {r['assunto']}" for r in novas]
+    except Exception as e:  # noqa: BLE001
+        msgs.append(f"respostas por e-mail: {type(e).__name__} {str(e)[:100]}")
+    return msgs
