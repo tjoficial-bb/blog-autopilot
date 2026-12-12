@@ -206,29 +206,52 @@ def criar(blog: Blog, post: dict, refazer: bool = False) -> str:
     return f"video de {round(seg)}s ({'com voz' if voz else 'sem voz'}): {url_v}"
 
 
-def escolher(blog: Blog, n: int) -> list[dict]:
-    """Os posts publicados com mais busca (volume da palavra principal)."""
+def escolher(blog: Blog, n: int, so_sem_video: bool = False) -> list[dict]:
+    """Os posts publicados com mais busca (volume da palavra principal); posts dos ultimos 7 dias entram primeiro."""
+    from datetime import timedelta
     wp = WordPress(blog)
     kp = read_json(blog.data_dir / "seo.json", {}).get("kw_principal") or {}
-    posts = wp.all_posts()
-    ordem = sorted(posts, key=lambda p: -((kp.get(p["link"]) or {}).get("vol") or 0))
+    reg = read_json(blog.data_dir / "videos.json", {})
+    posts = [p for p in wp.all_posts() if not (so_sem_video and str(p["id"]) in reg)]
+    recente = (datetime.now() - timedelta(days=7)).strftime("%Y-%m-%d")
+    ordem = sorted(posts, key=lambda p: (str(p.get("date", ""))[:10] < recente, -((kp.get(p["link"]) or {}).get("vol") or 0)))
     return [{"id": p["id"], "link": p["link"]} for p in ordem[:n]]
 
 
-def rodar(blog: Blog, kw: str = "") -> list[str]:
+def automatico(blog: Blog, limite: int = 3) -> list[str]:
+    """Rotina diaria: videos para os posts novos (e depois para os antigos), ate o limite do dia."""
+    reg = read_json(blog.data_dir / "videos.json", {})
+    hoje = datetime.now().strftime("%Y-%m-%d")
+    resta = limite - sum(1 for v in reg.values() if str(v.get("quando", ""))[:10] == hoje)
+    if resta <= 0:
+        return []
+    return [f"{p['link']}: {_run1(blog, p)}" for p in escolher(blog, resta, so_sem_video=True)]
+
+
+def _run1(blog: Blog, p: dict, refazer: bool = False) -> str:
+    try:
+        return criar(blog, p, refazer)
+    except Exception as e:  # noqa: BLE001
+        return f"ERRO {type(e).__name__}: {str(e)[:140]}"
+
+
+def rodar(blog: Blog, kw: str = "", ate: float | None = None) -> list[str]:
+    import time
     refazer = "refazer" in kw
     kw = kw.replace("refazer", "").strip()
     if kw.startswith("http"):
         wp = WordPress(blog)
         alvo = [{"id": p["id"], "link": p["link"]} for p in wp.all_posts() if p["link"].rstrip("/") == kw.rstrip("/")]
+    elif kw == "todos":
+        alvo = escolher(blog, 9999, so_sem_video=True)
     else:
         alvo = escolher(blog, int(kw) if kw.isdigit() else 5)
     out = []
     for p in alvo:
-        try:
-            out.append(f"{p['link']}: {criar(blog, p, refazer)}")
-        except Exception as e:  # noqa: BLE001
-            out.append(f"{p['link']}: ERRO {type(e).__name__}: {str(e)[:140]}")
+        if ate and time.time() > ate:
+            out.append("tempo da execucao acabou: rode de novo para continuar")
+            break
+        out.append(f"{p['link']}: {_run1(blog, p, refazer)}")
     if any("video de" in o for o in out):
         registrar(blog.data_dir, "videos", f"{sum('video de' in o for o in out)} videos criados e colocados nos posts", blog.url, out[:10])
     return out or ["nenhum post"]

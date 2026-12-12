@@ -641,11 +641,13 @@ def main() -> None:
 
     if args.acao == "videos":
         from autopilot import videos
+        import time as _tv
+        _ate = _tv.time() + 315 * 60  # o job do GitHub acaba em 355 min: para antes e deixa continuar na proxima
         for key, b in blogs.items():
             if (args.blog and key != args.blog) or not os.getenv(b.get("wp_password_env") or "", ""):
                 continue
             try:
-                print(f"[{key}] VIDEOS:", *videos.rodar(b, args.kw or ""), sep="\n  ", flush=True)
+                print(f"[{key}] VIDEOS:", *videos.rodar(b, args.kw or "", ate=_ate), sep="\n  ", flush=True)
             except Exception:  # noqa: BLE001
                 print(f"[{key}] ERRO videos: {traceback.format_exc()[-500:]}")
         return
@@ -1596,6 +1598,15 @@ def main() -> None:
                         print(f"[{key}] BACKLINKS:", *_v, sep="\n  - ")
                 except Exception as e:  # noqa: BLE001
                     print(f"[{key}] backlinks verificar: {str(e)[:200]}")
+                try:  # videos: ate 3 por dia por site (posts novos primeiro); desligue com video_auto=false nos Ajustes
+                    from autopilot.pipeline import preferencias as _pfv
+                    if _pfv(blog).get("video_auto") is not False and os.getenv(blog.get("wp_password_env") or "", ""):
+                        from autopilot import videos as _vd
+                        _vr = _vd.automatico(blog, int(_pfv(blog).get("video_auto_limite") or 3))
+                        if _vr:
+                            print(f"[{key}] VIDEOS AUTO:", *_vr, sep="\n  ")
+                except Exception as e:  # noqa: BLE001
+                    print(f"[{key}] videos auto: {str(e)[:200]}")
                 try:  # envio automatico de backlinks (desligado por padrao; limite diario baixo, caixa exclusiva do site)
                     from autopilot.pipeline import preferencias as _pf2
                     _px = _pf2(blog)
