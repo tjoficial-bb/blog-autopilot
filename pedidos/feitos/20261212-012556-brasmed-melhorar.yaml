@@ -1,0 +1,53 @@
+artigos:
+- blog: brasmed
+  atualizar: https://brasmed.de/tinnitus-ohrgeraeusche-symptome-behandlung/
+- blog: brasmed
+  atualizar: https://brasmed.de/pilates-fur-anfanger-ubungen-und-vorteile/
+- blog: brasmed
+  atualizar: https://brasmed.de/tag/blutzucker-nach-dem-essen/
+- blog: brasmed
+  atualizar: https://brasmed.de/tag/normalwerte-blutzucker/
+- blog: brasmed
+  atualizar: https://brasmed.de/ernaehrungsplan-zum-abnehmen-woche/
+- blog: brasmed
+  atualizar: https://brasmed.de/tag/vigorsana/
+resultados:
+- blog: brasmed
+  atualizar: https://brasmed.de/tinnitus-ohrgeraeusche-symptome-behandlung/
+  url: https://brasmed.de/?p=1708
+  palavras: 3074
+  nota: 74.0
+- blog: brasmed
+  atualizar: https://brasmed.de/pilates-fur-anfanger-ubungen-und-vorteile/
+  url: https://brasmed.de/?p=1715
+  palavras: 2429
+  nota: 87.3
+- blog: brasmed
+  atualizar: https://brasmed.de/tag/blutzucker-nach-dem-essen/
+  erro: " 205, in cmd_pedidos\n    rep = refresh_one(blog, post_url=None if str(alvo).lower()\
+    \ in (\"proximo\", \"auto\") else alvo,\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\
+    \  File \"/home/runner/work/blog-autopilot/blog-autopilot/autopilot/refresh.py\"\
+    , line 75, in refresh_one\n    raise RuntimeError(f\"Post nao encontrado (ou ja\
+    \ atualizado): {post_url}\")\nRuntimeError: Post nao encontrado (ou ja atualizado):\
+    \ https://brasmed.de/tag/blutzucker-nach-dem-essen/\n"
+- blog: brasmed
+  atualizar: https://brasmed.de/tag/normalwerte-blutzucker/
+  erro: "ine 205, in cmd_pedidos\n    rep = refresh_one(blog, post_url=None if str(alvo).lower()\
+    \ in (\"proximo\", \"auto\") else alvo,\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\
+    \  File \"/home/runner/work/blog-autopilot/blog-autopilot/autopilot/refresh.py\"\
+    , line 75, in refresh_one\n    raise RuntimeError(f\"Post nao encontrado (ou ja\
+    \ atualizado): {post_url}\")\nRuntimeError: Post nao encontrado (ou ja atualizado):\
+    \ https://brasmed.de/tag/normalwerte-blutzucker/\n"
+- blog: brasmed
+  atualizar: https://brasmed.de/ernaehrungsplan-zum-abnehmen-woche/
+  url: https://brasmed.de/?p=1722
+  palavras: 2152
+  nota: 88.2
+- blog: brasmed
+  atualizar: https://brasmed.de/tag/vigorsana/
+  erro: "ot/run.py\", line 205, in cmd_pedidos\n    rep = refresh_one(blog, post_url=None\
+    \ if str(alvo).lower() in (\"proximo\", \"auto\") else alvo,\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\
+    \  File \"/home/runner/work/blog-autopilot/blog-autopilot/autopilot/refresh.py\"\
+    , line 75, in refresh_one\n    raise RuntimeError(f\"Post nao encontrado (ou ja\
+    \ atualizado): {post_url}\")\nRuntimeError: Post nao encontrado (ou ja atualizado):\
+    \ https://brasmed.de/tag/vigorsana/\n"
