@@ -44,6 +44,7 @@ nav button{display:flex;align-items:center;gap:8px}
 @media(max-width:959px){nav{top:0!important}nav svg{display:none}}
 .blogsel{display:none!important}
 .kpis{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr))}
+thead th{cursor:pointer;user-select:none}thead th:empty{cursor:default}thead th[data-dir=desc]::after{content:" \25BC";font-size:10px;color:#3b63ff}thead th[data-dir=asc]::after{content:" \25B2";font-size:10px;color:#3b63ff}
 .kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow)}
 .kpi small.det{display:block;font-size:11px;line-height:1.4;color:var(--mut);margin-top:6px;word-break:break-word}.kpi small.det i{font-style:normal;color:var(--tx,#222);font-weight:600}.kpi b{display:block;font:700 clamp(22px,3vw,30px)/1.1 "Space Grotesk",Inter,sans-serif;margin:4px 0 2px}
 .kpi span{font-size:13px;color:var(--mut)}.kpi.go{cursor:pointer}.kpi.go:hover{outline:2px solid #3b63ff;outline-offset:1px}.kpi.go span::after{content:" \2192";color:#3b63ff}.fchip{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 12px;border:1px dashed #3b63ff;border-radius:10px;background:var(--card)}.kpi.warn b{color:var(--warn)}.kpi.ok b{color:var(--ok)}.kpi.bad b{color:var(--bad)}
@@ -601,18 +602,23 @@ function cellVal(td){const t=(td?.textContent||"").trim();if(!t||t==="–")retur
   const iso=t.match(/^\d{4}-\d\d-\d\d/);if(iso)return t;
   let n=t.replace(/%$/,"");if(/^-?\d{1,3}(\.\d{3})+$/.test(n))n=n.replace(/\./g,"");n=n.replace(",",".");
   return /^-?\d+(\.\d+)?$/.test(n)?parseFloat(n):t.toLowerCase()}
-function sortTable(tb){const st=SORT[tb.id];if(!st)return;const rows=[...tb.rows];if(rows.length<2)return;
+// chave estavel da tabela (sobrevive a quando a tela e redesenhada): id do corpo, ou o ultimo ancestral com id + posicao + cabecalho
+function tkey(tb){if(tb.id)return tb.id;const t=tb.closest("table");let p=t,anc="";while(p&&p!==document.body){if(p.id){anc=p.id;break}p=p.parentElement}
+  const lista=(p||document.body).querySelectorAll("table");const idx=[...lista].indexOf(t);return "auto:"+anc+":"+idx+":"+[...t.querySelectorAll("thead th")].map(x=>x.textContent.trim()).join("|").slice(0,80)}
+function sortTable(tb){const st=SORT[tkey(tb)];if(!st)return;const rows=[...tb.rows].filter(r=>r.cells.length>1&&!r.querySelector("td[colspan]"));if(rows.length<2)return;
   const k=r=>cellVal(r.cells[st.col]);const sorted=[...rows].sort((a,b)=>{const x=k(a),y=k(b);if(x===null&&y===null)return 0;if(x===null)return 1;if(y===null)return -1;
     const c=typeof x==="number"&&typeof y==="number"?x-y:String(x).localeCompare(String(y),"pt-BR");return st.dir==="asc"?c:-c});
   if(sorted.some((r,i)=>r!==rows[i]))sorted.forEach(r=>tb.appendChild(r))}
-document.addEventListener("click",e=>{const th=e.target.closest("thead th");if(!th)return;const tb=th.closest("table").tBodies[0];if(!tb?.id)return;
-  const col=th.cellIndex,first=cellVal(tb.rows[0]?.cells[col]);const cur=SORT[tb.id];
-  const dir=cur&&cur.col===col?(cur.dir==="asc"?"desc":"asc"):(typeof first==="number"?"desc":"asc");
-  // posicao: menor e melhor -> comeca crescente
-  SORT[tb.id]={col,dir:cur&&cur.col===col?dir:(/posi/i.test(th.textContent)?"asc":dir)};
-  th.closest("thead").querySelectorAll("th").forEach(x=>x.removeAttribute("data-dir"));th.dataset.dir=SORT[tb.id].dir;sortTable(tb);
+document.addEventListener("click",e=>{const th=e.target.closest("thead th");if(!th||e.target.closest("input,button,a"))return;const tb=th.closest("table").tBodies[0];if(!tb||!th.textContent.trim())return;
+  const key=tkey(tb),col=th.cellIndex,vals=[...tb.rows].map(r=>cellVal(r.cells[col])).filter(v=>v!==null),num0=vals.length&&vals.every(v=>typeof v==="number");
+  const curto=vals.length&&vals.every(v=>typeof v==="string"&&v.length<=5);  // sim/nao, ok: o "maior" primeiro
+  const inicial=/posi/i.test(th.textContent)?"asc":(num0||curto||vals.some(v=>typeof v==="string"&&/^\d{4}/.test(v)))?"desc":"asc";
+  const cur=SORT[key];const dir=cur&&cur.col===col?(cur.dir==="asc"?"desc":"asc"):inicial;
+  SORT[key]={col,dir};
+  th.closest("thead").querySelectorAll("th").forEach(x=>x.removeAttribute("data-dir"));th.dataset.dir=dir;sortTable(tb);
   if(tb.id==="qBody"&&Q.length){Q=[...tb.rows].map(r=>Q[+r.querySelector("[data-u]")?.dataset.u]).filter(Boolean);delete SORT.qBody;drawQ();toast("Fila reordenada. Clique em Salvar fila para valer.")}});
-function applySorts(){for(const id in SORT){const tb=$(id);if(tb)sortTable(tb)}}
+function applySorts(){if(!Object.keys(SORT).length)return;document.querySelectorAll("table").forEach(t=>{const tb=t.tBodies[0];if(!tb)return;const k=tkey(tb),st=SORT[k];if(!st)return;sortTable(tb);
+  const th=t.querySelectorAll("thead th")[st.col];if(th&&th.dataset.dir!==st.dir){t.querySelectorAll("thead th").forEach(x=>x.removeAttribute("data-dir"));th.dataset.dir=st.dir}})}
 function renderPedidos(){const el=$("pedidos");if(!el)return;const S=sentGet();
   const it=Object.entries(S).filter(([,e])=>Date.now()-e.t<SENT_MS).sort((a,b)=>b[1].t-a[1].t).slice(0,20);
   $("cntPed")&&($("cntPed").textContent=it.filter(([k,e])=>!doneCheck(k,e)).length||"");const html=it.length?`<div>${it.slice(0,8).map(([k,e])=>{const f=doneCheck(k,e);return `<div class="row" style="padding:6px 0;border-bottom:1px solid var(--line)"><span class="tag ${f?"ok":"warn"}">${f?"✓ feito":"⏳ na fila"}</span><span>${esc(e.label||k)}</span><span class="mut">enviado às ${hhmm(e.t)}</span></div>`}).join("")}<div class="row" style="margin-top:8px"><button class="b g s" id="pedLimpar">Limpar os já feitos</button></div></div>`:'<p class="mut">Nenhum pedido recente.</p>';
