@@ -1,17 +1,17 @@
 {
-  "atualizado": "2026-12-11T20:25:32-03:00",
+  "atualizado": "2026-12-12T00:25:57-03:00",
   "claude": {
-    "mes": 24.7514,
-    "hoje": 2.4345,
-    "chamadas_mes": 2830,
+    "mes": 24.8136,
+    "hoje": 0.0622,
+    "chamadas_mes": 2853,
     "buscas_web_mes": 1104,
     "por_tarefa": {
       "pesquisa": 6.4139,
-      "escrita": 3.4107,
+      "escrita": 3.4557,
       "briefing": 3.3517,
       "amazon-pesquisa": 2.2614,
       "escrita-retry-premium": 1.9109,
-      "revisao": 1.6763,
+      "revisao": 1.6912,
       "amazon-asin": 1.576,
       "escrita-retry": 0.8091
     },
@@ -23,9 +23,10 @@
       "2026-12-06": 9.9367,
       "2026-12-07": 0.0002,
       "2026-12-08": 0.3888,
-      "2026-12-11": 2.4345
+      "2026-12-11": 2.4345,
+      "2026-12-12": 0.0622
     },
-    "total_registrado": 24.7514,
+    "total_registrado": 24.8136,
     "limites": {
       "diario": 15,
       "mensal": 70,
@@ -40,14 +41,14 @@
       "base": 11.9998,
       "data": "2026-12-06T00:06:08.200Z"
     },
-    "gasto_desde_recarga": 12.7516,
-    "saldo_estimado": -6.79
+    "gasto_desde_recarga": 12.8138,
+    "saldo_estimado": -6.85
   },
   "dataforseo": {
     "conectado": true,
     "saldo": -0.01,
     "depositado_total": 66.0,
-    "gasto_hoje": 0.336,
+    "gasto_hoje": 0.0,
     "gasto_mes": 59.7192,
     "controle": {
       "limites": {
@@ -55,16 +56,12 @@
         "pesquisa": 3.0
       },
       "hoje": {
-        "dia": "2026-12-11",
-        "total": 0.048,
+        "dia": "2026-12-12",
+        "total": 0.0,
         "pesquisa": 0.0,
-        "chamadas": 1,
-        "por_origem": {
-          "diario": 0.048
-        },
-        "por_endpoint": {
-          "dataforseo_labs/google/bulk_keyword_difficulty": 0.048
-        }
+        "chamadas": 0,
+        "por_origem": {},
+        "por_endpoint": {}
       },
       "dias": {
         "2026-12-11": {
@@ -153,11 +150,11 @@
     "limite": 75
   },
   "github": {
-    "usados": 5067,
+    "usados": 5069,
     "limite_sistema": 6000,
     "incluidos": 3000,
-    "excedente_min": 2067,
-    "excedente_usd": 12.4,
+    "excedente_min": 2069,
+    "excedente_usd": 12.41,
     "por_acao": {
       "antes do controle": 2750,
       "status": 25,
@@ -213,7 +210,7 @@
       "publicar-post": 2,
       "amazon-links": 34,
       "amazon-titulos": 4,
-      "aluguel-ranking": 13,
+      "aluguel-ranking": 15,
       "serp": 25,
       "indexar": 11,
       "crm-acesso": 9,
