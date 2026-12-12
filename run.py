@@ -68,13 +68,18 @@ def cmd_check(blogs) -> None:
         print("Google Ads (cidade BH):", google_ads.testar_cidade())
     except Exception as e:  # noqa: BLE001
         print("✘ Google Ads:", e)
-    try:  # so entra na caixa de e-mail para testar a senha: nao envia nada
+    try:  # so entra na caixa de e-mail de cada site para testar a senha: nao envia nada
         from autopilot import email_envio
-        if email_envio.configurado():
-            email_envio.conectar().quit()
-            print(f"E-mail ({email_envio.USUARIO}): login OK em {email_envio.HOST}")
-        else:
-            print("E-mail: falta o Secret SMTP_PASSWORD")
+        for _k, _b in blogs.items():
+            _c = email_envio.conta(_b)
+            if not email_envio.configurado(_c):
+                print(f"- E-mail de {_k}: ainda nao configurado (Secret SMTP_PASSWORD_{_k.upper()})")
+                continue
+            try:
+                email_envio.conectar(_c).quit()
+                print(f"E-mail de {_k} ({_c.usuario}): login OK em {_c.host}")
+            except Exception as e:  # noqa: BLE001
+                print(f"✘ E-mail de {_k} ({_c.usuario}): {str(e)[:160]}")
     except Exception as e:  # noqa: BLE001
         print("✘ E-mail:", str(e)[:200])
     try:
@@ -1184,86 +1189,15 @@ def main() -> None:
                 print("consumo:", e)
         return
 
-    if args.acao == "backlinks-enviar":  # envia os e-mails de backlink escolhidos no painel, pela caixa da Hostinger
-        import random
-        import time as _t
-        from autopilot import backlinks as _bl, email_envio
-        from autopilot.storage import read_json as _rj, registrar as _reg, write_json as _wj
-        if (args.kw or "").upper().startswith("TESTE"):  # e-mail de teste de verdade, so para a propria caixa (ou o endereco dado)
-            dest = (args.kw.split(":", 1)[1].strip() if ":" in args.kw else "") or email_envio.USUARIO
-            try:
-                smtp = email_envio.conectar()
-                _mt = email_envio.montar(dest, "Teste do sistema de backlinks", "Este e um e-mail de teste do Blog Autopilot. Se voce recebeu, o envio pela caixa da Hostinger esta funcionando.", nome="Blog Autopilot", responder_para=email_envio.USUARIO)
-                smtp.send_message(_mt)
-                print("TESTE: copia em Enviados ->", email_envio.salvar_enviado(_mt))
-                smtp.quit()
-                print(f"TESTE: e-mail enviado de {email_envio.USUARIO} para {dest}")
-            except Exception as e:  # noqa: BLE001
-                print(f"TESTE FALHOU: {type(e).__name__}: {str(e)[:300]}")
-            return
-        LIMITE = 25  # por rodada: caixa nova que dispara muito vai para o spam
+    if args.acao == "backlinks-enviar":  # envia os e-mails de backlink escolhidos no painel, pela caixa EXCLUSIVA do site
+        from autopilot import backlinks as _bl
         for key, b in blogs.items():
-            if args.blog and key != args.blog:
+            if not args.blog or key != args.blog:
                 continue
-            if not args.blog:
-                continue
-            dados = _rj(b.data_dir / "backlinks.json", {})
-            st = _rj(b.data_dir / "backlinks_status.json", {})
-            env = _rj(b.data_dir / "backlinks_envios.json", [])
-            ja = {e["email"].lower() for e in env if e.get("ok")}
-            pedidos = [x for x in (args.kw or "").split(",") if x.strip()]
-            todas = {o["id"]: o for o in dados.get("oportunidades") or []}
-            fila, pulados = [], []
-            for i_ in pedidos:
-                o = todas.get(i_.strip())
-                if not o:
-                    continue
-                mail = (o.get("email") or "").strip().lower()
-                if not mail or st.get(o["id"]) in ("enviado", "conseguiu") or mail in ja or not o.get("assunto") or not o.get("corpo"):
-                    pulados.append(o.get("dominio"))
-                    continue
-                fila.append(o)
-                ja.add(mail)
-            fila = fila[:LIMITE]
-            print(f"[{key}] ENVIO: {len(fila)} e-mails na fila (limite {LIMITE}), {len(pulados)} pulados (sem e-mail ou ja enviados)")
-            if not fila:
-                continue
-            nome = (b.get("nome_remetente") or b.url.replace("https://", "").replace("http://", "").strip("/"))
-            ok = 0
-            for n, o in enumerate(fila, 1):
-                try:
-                    # uma conexao nova por e-mail: a Hostinger derruba a conexao parada durante a pausa entre envios
-                    for tentativa in (1, 2):
-                        try:
-                            smtp = email_envio.conectar()
-                            _m = email_envio.montar(o["email"], o["assunto"], o["corpo"], nome=nome, responder_para=email_envio.USUARIO)
-                            smtp.send_message(_m)
-                            _pst = email_envio.salvar_enviado(_m)  # copia na pasta Enviados da Hostinger
-                            if _pst.startswith("nao"):
-                                print(f"[{key}] aviso: {_pst}")
-                            try:
-                                smtp.quit()
-                            except Exception:  # noqa: BLE001
-                                pass
-                            break
-                        except (__import__("smtplib").SMTPServerDisconnected, ConnectionError, OSError):
-                            if tentativa == 2:
-                                raise
-                            _t.sleep(5)
-                    st[o["id"]] = "enviado"
-                    env.append({"quando": __import__("datetime").datetime.now().isoformat(timespec="seconds"), "id": o["id"], "dominio": o["dominio"], "email": o["email"], "ok": True})
-                    ok += 1
-                    print(f"[{key}] enviado {n}/{len(fila)}: {o['dominio']} -> {o['email']}")
-                except Exception as e:  # noqa: BLE001
-                    env.append({"quando": __import__("datetime").datetime.now().isoformat(timespec="seconds"), "id": o["id"], "dominio": o["dominio"], "email": o["email"], "ok": False, "erro": str(e)[:150]})
-                    print(f"[{key}] FALHOU {o['dominio']}: {str(e)[:150]}")
-                _wj(b.data_dir / "backlinks_status.json", st)
-                _wj(b.data_dir / "backlinks_envios.json", env[-500:])
-                if n < len(fila):
-                    _t.sleep(random.uniform(20, 45))  # intervalo humano entre envios
-            falhas = [e for e in env[-len(fila):] if not e.get("ok")]
-            _reg(b.data_dir, "backlinks enviados", f"{ok} de {len(fila)} e-mails de backlink enviados por {email_envio.USUARIO}" + (f" ({len(falhas)} falharam)" if falhas else ""),
-                 detalhes=[f"OK: {x['dominio']}" for x in fila if x["id"] not in {f['id'] for f in falhas}] + [f"FALHOU: {f['dominio']} ({f.get('erro','')[:80]})" for f in falhas])
+            if (args.kw or "").upper().startswith("TESTE"):
+                _bl.enviar(b, [], teste=(args.kw.split(":", 1)[1].strip() if ":" in args.kw else ""))
+            else:
+                _bl.enviar(b, [x for x in (args.kw or "").split(",") if x.strip()], limite=25)
         return
 
     if args.acao == "backlinks":
@@ -1638,6 +1572,16 @@ def main() -> None:
                         print(f"[{key}] BACKLINKS:", *_v, sep="\n  - ")
                 except Exception as e:  # noqa: BLE001
                     print(f"[{key}] backlinks verificar: {str(e)[:200]}")
+                try:  # envio automatico de backlinks (desligado por padrao; limite diario baixo, caixa exclusiva do site)
+                    from autopilot.pipeline import preferencias as _pf2
+                    _px = _pf2(blog)
+                    if _px.get("backlinks_auto") is True:
+                        _lim = max(1, min(15, int(_px.get("backlinks_auto_limite") or 5)))
+                        from autopilot import backlinks as _bl3
+                        _o = _bl3.enviar_automatico(blog, _lim)
+                        print(f"[{key}] BACKLINKS AUTO: {_o.get('ok', 0)} enviados" + (f" ({_o['motivo']})" if _o.get("motivo") else ""))
+                except Exception as e:  # noqa: BLE001
+                    print(f"[{key}] backlinks envio auto: {str(e)[:200]}")
                 try:  # toda segunda: buscas em alta no Google Trends (DataForSEO) entram no topo da fila
                     from autopilot import tendencias as _tend
                     _r = _tend.semanal(blog, today)

@@ -37,6 +37,8 @@ BUSCAS = {
            ('"write for us"', "convidado"), ('"guest post"', "convidado")],
     "es": [('"enlaces de interés"', "recursos"), ('"recursos útiles"', "recursos"), ("grupo de apoyo", "autoajuda"),
            ('"escribe para nosotros"', "convidado"), ('"artículo invitado"', "convidado")],
+    "pt": [('"links úteis"', "recursos"), ('"sites recomendados"', "recursos"), ('"parceiros"', "recursos"),
+           ('"artigo convidado"', "convidado"), ('"escreva para nós"', "convidado")],
     "fr": [('"liens utiles"', "recursos"), ("groupe de soutien", "autoajuda"), ('"article invité"', "convidado")],
 }
 DIAG: dict = {}
@@ -358,9 +360,10 @@ def verificar(blog: Blog) -> list[str]:
     # respostas por e-mail
     try:
         from . import email_envio
-        if email_envio.configurado():
+        cta = email_envio.conta(blog)
+        if email_envio.configurado(cta):
             doms = {e["dominio"] for e in envios if e.get("ok")}
-            resp = email_envio.respostas(doms)
+            resp = email_envio.respostas(cta, doms)
             antigas = read_json(blog.data_dir / "backlinks_respostas.json", [])
             vistas = {(r["dominio"], r["assunto"], r["data"]) for r in antigas}
             novas = [r for r in resp if (r["dominio"], r["assunto"], r["data"]) not in vistas]
@@ -372,3 +375,106 @@ def verificar(blog: Blog) -> list[str]:
     except Exception as e:  # noqa: BLE001
         msgs.append(f"respostas por e-mail: {type(e).__name__} {str(e)[:100]}")
     return msgs
+
+
+def enviados_hoje(blog: Blog) -> int:
+    hoje = date.today().isoformat()
+    return sum(1 for e in read_json(blog.data_dir / "backlinks_envios.json", []) if e.get("ok") and str(e.get("quando", ""))[:10] == hoje)
+
+
+def enviar(blog: Blog, ids: list[str], limite: int = 25, pausa: tuple[float, float] = (20, 45), teste: str | None = None) -> dict:
+    """Envia os e-mails de backlink escolhidos, pela caixa EXCLUSIVA deste site. Nunca repete quem ja recebeu."""
+    import random
+    import smtplib
+    import time
+    from . import email_envio
+    cta = email_envio.conta(blog)
+    out = {"ok": 0, "falhas": 0, "fila": 0, "motivo": ""}
+    if not email_envio.configurado(cta):
+        out["motivo"] = f"sem caixa de e-mail configurada para {blog.key} (crie o Secret SMTP_PASSWORD_{blog.key.upper()} e informe o endereco nos Ajustes)"
+        print(f"[{blog.key}] ENVIO: {out['motivo']}")
+        return out
+    nome = blog.get("nome_remetente") or blog.url.replace("https://", "").replace("http://", "").strip("/")
+    if teste is not None:  # e-mail de teste de verdade, so para a propria caixa (ou o endereco dado)
+        dest = teste or cta.usuario
+        try:
+            smtp = email_envio.conectar(cta)
+            m = email_envio.montar(cta, dest, "Teste do sistema de backlinks", "Este e um e-mail de teste do Blog Autopilot. Se voce recebeu, o envio pela caixa do site esta funcionando.", nome="Blog Autopilot", responder_para=cta.usuario)
+            smtp.send_message(m)
+            print(f"[{blog.key}] TESTE: copia em Enviados ->", email_envio.salvar_enviado(cta, m))
+            smtp.quit()
+            print(f"[{blog.key}] TESTE: e-mail enviado de {cta.usuario} para {dest}")
+        except Exception as e:  # noqa: BLE001
+            print(f"[{blog.key}] TESTE FALHOU: {type(e).__name__}: {str(e)[:300]}")
+        return out
+    dados = read_json(blog.data_dir / "backlinks.json", {})
+    st = read_json(blog.data_dir / "backlinks_status.json", {})
+    env = read_json(blog.data_dir / "backlinks_envios.json", [])
+    ja = {e["email"].lower() for e in env if e.get("ok")}
+    todas = {o["id"]: o for o in dados.get("oportunidades") or []}
+    fila, pulados = [], []
+    for i_ in ids:
+        o = todas.get(i_.strip())
+        if not o:
+            continue
+        mail = (o.get("email") or "").strip().lower()
+        if not mail or st.get(o["id"]) in ("enviado", "conseguiu", "descartado") or mail in ja or not o.get("assunto") or not o.get("corpo"):
+            pulados.append(o.get("dominio"))
+            continue
+        fila.append(o)
+        ja.add(mail)
+    fila = fila[:limite]
+    out["fila"] = len(fila)
+    print(f"[{blog.key}] ENVIO: {len(fila)} e-mails na fila (limite {limite}) por {cta.usuario}, {len(pulados)} pulados (sem e-mail ou ja enviados)")
+    agora = lambda: datetime.now().isoformat(timespec="seconds")  # noqa: E731
+    for n, o in enumerate(fila, 1):
+        try:
+            # uma conexao nova por e-mail: a Hostinger derruba a conexao parada durante a pausa entre envios
+            for tentativa in (1, 2):
+                try:
+                    smtp = email_envio.conectar(cta)
+                    m = email_envio.montar(cta, o["email"], o["assunto"], o["corpo"], nome=nome, responder_para=cta.usuario)
+                    smtp.send_message(m)
+                    pst = email_envio.salvar_enviado(cta, m)
+                    if pst.startswith("nao"):
+                        print(f"[{blog.key}] aviso: {pst}")
+                    try:
+                        smtp.quit()
+                    except Exception:  # noqa: BLE001
+                        pass
+                    break
+                except (smtplib.SMTPServerDisconnected, ConnectionError, OSError):
+                    if tentativa == 2:
+                        raise
+                    time.sleep(5)
+            st[o["id"]] = "enviado"
+            env.append({"quando": agora(), "id": o["id"], "dominio": o["dominio"], "email": o["email"], "ok": True, "de": cta.usuario})
+            out["ok"] += 1
+            print(f"[{blog.key}] enviado {n}/{len(fila)}: {o['dominio']} -> {o['email']}")
+        except Exception as e:  # noqa: BLE001
+            env.append({"quando": agora(), "id": o["id"], "dominio": o["dominio"], "email": o["email"], "ok": False, "erro": str(e)[:150]})
+            out["falhas"] += 1
+            print(f"[{blog.key}] FALHOU {o['dominio']}: {str(e)[:150]}")
+        write_json(blog.data_dir / "backlinks_status.json", st)
+        write_json(blog.data_dir / "backlinks_envios.json", env[-500:])
+        if n < len(fila):
+            time.sleep(random.uniform(*pausa))  # intervalo humano entre envios
+    if fila:
+        falhas = [e for e in env[-len(fila):] if not e.get("ok")]
+        registrar(blog.data_dir, "backlinks enviados", f"{out['ok']} de {len(fila)} e-mails de backlink enviados por {cta.usuario}" + (f" ({len(falhas)} falharam)" if falhas else ""),
+                  None, [f"OK: {x['dominio']}" for x in fila if x["id"] not in {f['id'] for f in falhas}] + [f"FALHOU: {f['dominio']} ({f.get('erro','')[:80]})" for f in falhas])
+    return out
+
+
+def enviar_automatico(blog: Blog, limite: int) -> dict:
+    """Envio diario automatico (so se ligado nos Ajustes do site): os melhores da lista, ate o limite do dia."""
+    resta = limite - enviados_hoje(blog)
+    if resta <= 0:
+        return {"ok": 0, "motivo": "limite do dia ja atingido"}
+    st = read_json(blog.data_dir / "backlinks_status.json", {})
+    dados = read_json(blog.data_dir / "backlinks.json", {})
+    ids = [o["id"] for o in dados.get("oportunidades") or []
+           if o.get("email") and o.get("assunto") and o.get("corpo") and st.get(o["id"]) in (None, "novo")]
+    if not ids:
+        return {"ok": 0, "motivo": "nenhuma oportunidade nova com e-mail pronto"}
+    return enviar(blog, ids[:resta], limite=resta, pausa=(60, 150))

@@ -4,38 +4,72 @@ from __future__ import annotations
 import os
 import smtplib
 import ssl
+from dataclasses import dataclass
 from email.message import EmailMessage
 from email.utils import formatdate, make_msgid
 
-HOST = os.getenv("SMTP_HOST") or "smtp.hostinger.com"
-PORTA = int(os.getenv("SMTP_PORT") or 465)
-USUARIO = os.getenv("SMTP_USER") or "sac@brasmed.de"
+@dataclass
+class Conta:
+    """Caixa de e-mail de UM site. Cada site usa so a propria caixa (nunca a de outro site)."""
+    usuario: str
+    senha: str
+    host: str = "smtp.hostinger.com"
+    porta: int = 465
+    imap_host: str = "imap.hostinger.com"
+
+    @property
+    def ok(self) -> bool:
+        return bool(self.usuario and self.senha)
 
 
-def configurado() -> bool:
-    return bool(os.getenv("SMTP_PASSWORD"))
+def _segredo(nome: str) -> str:
+    try:
+        from .config import env
+        return env(nome, required=False).strip()
+    except Exception:  # noqa: BLE001
+        return (os.getenv(nome) or "").strip()
 
 
-def conectar() -> smtplib.SMTP:
-    senha = os.getenv("SMTP_PASSWORD") or ""
-    if not senha:
-        raise RuntimeError("Falta o Secret SMTP_PASSWORD no GitHub (senha da caixa de e-mail da Hostinger)")
-    if PORTA == 465:
-        s = smtplib.SMTP_SSL(HOST, PORTA, context=ssl.create_default_context(), timeout=40)
+def conta(blog) -> Conta:
+    """Caixa do site. Endereco: data/<site>/email_envio.json {"usuario": ...} ou Secret SMTP_USER_<SITE>.
+    Senha: Secret SMTP_PASSWORD_<SITE> (so o brasmed ainda aceita o antigo SMTP_PASSWORD)."""
+    import json
+    k = blog.key.upper()
+    cfg: dict = {}
+    try:
+        cfg = json.loads((blog.data_dir / "email_envio.json").read_text(encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        pass
+    antigo = blog.key == "brasmed"
+    usuario = (cfg.get("usuario") or _segredo(f"SMTP_USER_{k}") or (_segredo("SMTP_USER") or "sac@brasmed.de" if antigo else "")).strip()
+    senha = _segredo(f"SMTP_PASSWORD_{k}") or (_segredo("SMTP_PASSWORD") if antigo else "")
+    host = (cfg.get("host") or _segredo(f"SMTP_HOST_{k}") or (_segredo("SMTP_HOST") if antigo else "") or "smtp.hostinger.com").strip()
+    return Conta(usuario, senha, host, int(cfg.get("porta") or 465), cfg.get("imap_host") or host.replace("smtp.", "imap.", 1))
+
+
+def configurado(c: Conta) -> bool:
+    return bool(c and c.ok)
+
+
+def conectar(c: Conta) -> smtplib.SMTP:
+    if not c.ok:
+        raise RuntimeError(f"Falta a caixa de e-mail deste site (Secret SMTP_PASSWORD_<SITE> no GitHub e o endereco nos Ajustes)")
+    if c.porta == 465:
+        s = smtplib.SMTP_SSL(c.host, c.porta, context=ssl.create_default_context(), timeout=40)
     else:
-        s = smtplib.SMTP(HOST, PORTA, timeout=40)
+        s = smtplib.SMTP(c.host, c.porta, timeout=40)
         s.starttls(context=ssl.create_default_context())
-    s.login(USUARIO, senha)
+    s.login(c.usuario, c.senha)
     return s
 
 
-def montar(para: str, assunto: str, corpo: str, nome: str = "", responder_para: str = "") -> EmailMessage:
+def montar(c: Conta, para: str, assunto: str, corpo: str, nome: str = "", responder_para: str = "") -> EmailMessage:
     m = EmailMessage()
-    m["From"] = f"{nome} <{USUARIO}>" if nome else USUARIO
+    m["From"] = f"{nome} <{c.usuario}>" if nome else c.usuario
     m["To"] = para
     m["Subject"] = assunto
     m["Date"] = formatdate(localtime=False)
-    m["Message-ID"] = make_msgid(domain=USUARIO.split("@")[-1])
+    m["Message-ID"] = make_msgid(domain=c.usuario.split("@")[-1])
     if responder_para:
         m["Reply-To"] = responder_para
     m.set_content(corpo)
@@ -43,17 +77,13 @@ def montar(para: str, assunto: str, corpo: str, nome: str = "", responder_para: 
 
 
 # ---- IMAP (mesma caixa): copia na pasta Enviados e leitura das respostas ----
-IMAP_HOST = os.getenv("IMAP_HOST") or "imap.hostinger.com"
-
-
-def _imap():
+def _imap(c: Conta):
     import imaplib
-    senha = os.getenv("SMTP_PASSWORD") or ""
-    if not senha:
+    if not c.ok:
         raise RuntimeError("sem senha")
-    c = imaplib.IMAP4_SSL(IMAP_HOST, 993, timeout=40)
-    c.login(USUARIO, senha)
-    return c
+    i = imaplib.IMAP4_SSL(c.imap_host, 993, timeout=40)
+    i.login(c.usuario, c.senha)
+    return i
 
 
 def _pasta_enviados(c) -> str:
@@ -75,26 +105,26 @@ def _pasta_enviados(c) -> str:
     return "INBOX.Sent"
 
 
-def salvar_enviado(msg: EmailMessage) -> str:
+def salvar_enviado(c: Conta, msg: EmailMessage) -> str:
     """Poe uma copia da mensagem na pasta Enviados da caixa (o SMTP sozinho nao faz isso). Nunca derruba o envio."""
     import imaplib
     import time
     try:
-        c = _imap()
-        pasta = _pasta_enviados(c)
-        c.append(f'"{pasta}"', "\\Seen", imaplib.Time2Internaldate(time.time()), msg.as_bytes())
-        c.logout()
+        i = _imap(c)
+        pasta = _pasta_enviados(i)
+        i.append(f'"{pasta}"', "\\Seen", imaplib.Time2Internaldate(time.time()), msg.as_bytes())
+        i.logout()
         return pasta
     except Exception as e:  # noqa: BLE001
         return f"nao salvou em Enviados: {type(e).__name__}: {str(e)[:100]}"
 
 
-def respostas(dominios: set[str], dias: int = 45) -> list[dict]:
+def respostas(cta: Conta, dominios: set[str], dias: int = 45) -> list[dict]:
     """Mensagens recebidas na caixa vindas de algum dos dominios (quem respondeu aos nossos e-mails)."""
     import email
     from datetime import date, timedelta
     from email.header import decode_header, make_header
-    c = _imap()
+    c = _imap(cta)
     c.select("INBOX", readonly=True)
     desde = (date.today() - timedelta(days=dias)).strftime("%d-%b-%Y")
     typ, dados = c.search(None, f'(SINCE "{desde}")')
