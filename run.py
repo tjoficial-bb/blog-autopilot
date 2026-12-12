@@ -1217,15 +1217,23 @@ def main() -> None:
             if not fila:
                 continue
             nome = (b.get("nome_remetente") or b.url.replace("https://", "").replace("http://", "").strip("/"))
-            try:
-                smtp = email_envio.conectar()
-            except Exception as e:  # noqa: BLE001
-                print(f"[{key}] ERRO SMTP: {str(e)[:200]}")
-                continue
             ok = 0
             for n, o in enumerate(fila, 1):
                 try:
-                    smtp.send_message(email_envio.montar(o["email"], o["assunto"], o["corpo"], nome=nome, responder_para=email_envio.USUARIO))
+                    # uma conexao nova por e-mail: a Hostinger derruba a conexao parada durante a pausa entre envios
+                    for tentativa in (1, 2):
+                        try:
+                            smtp = email_envio.conectar()
+                            smtp.send_message(email_envio.montar(o["email"], o["assunto"], o["corpo"], nome=nome, responder_para=email_envio.USUARIO))
+                            try:
+                                smtp.quit()
+                            except Exception:  # noqa: BLE001
+                                pass
+                            break
+                        except (__import__("smtplib").SMTPServerDisconnected, ConnectionError, OSError):
+                            if tentativa == 2:
+                                raise
+                            _t.sleep(5)
                     st[o["id"]] = "enviado"
                     env.append({"quando": __import__("datetime").datetime.now().isoformat(timespec="seconds"), "id": o["id"], "dominio": o["dominio"], "email": o["email"], "ok": True})
                     ok += 1
@@ -1237,10 +1245,6 @@ def main() -> None:
                 _wj(b.data_dir / "backlinks_envios.json", env[-500:])
                 if n < len(fila):
                     _t.sleep(random.uniform(20, 45))  # intervalo humano entre envios
-            try:
-                smtp.quit()
-            except Exception:  # noqa: BLE001
-                pass
             falhas = [e for e in env[-len(fila):] if not e.get("ok")]
             _reg(b.data_dir, "backlinks enviados", f"{ok} de {len(fila)} e-mails de backlink enviados por {email_envio.USUARIO}" + (f" ({len(falhas)} falharam)" if falhas else ""),
                  detalhes=[f"OK: {x['dominio']}" for x in fila if x["id"] not in {f['id'] for f in falhas}] + [f"FALHOU: {f['dominio']} ({f.get('erro','')[:80]})" for f in falhas])
