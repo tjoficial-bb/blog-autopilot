@@ -1,17 +1,17 @@
 {
-  "fonte": "autocomplete",
-  "criado": "2026-12-11T04:10:53",
+  "fonte": "dataforseo",
+  "criado": "2026-12-12T04:02:41",
   "pautas": [
     {
-      "keyword": "prostadine ingredients",
+      "keyword": "prostadine review",
       "product_id": "ds-prostadine",
-      "volume": null,
-      "difficulty": null,
-      "intent": "informational",
-      "article_type": "guia de ingredientes",
-      "angle": "Analise dos ingredientes do Prostadine e para quem o suplemento faz sentido, com o link para a oferta oficial no fim.",
-      "category": "Prostate Health",
-      "why": "Quem pesquisa ingredientes ja esta avaliando o produto e quer saber se vale a compra."
+      "volume": 880,
+      "difficulty": 30,
+      "intent": "review",
+      "article_type": "review",
+      "angle": "Análise honesta do Prostadine: ingredientes, para quem serve e o que esperar antes de comprar",
+      "category": "Reviews",
+      "why": "Quem busca a review já está avaliando o produto e precisa de uma recomendação clara sobre sua compra."
     },
     {
       "keyword": "viriflow reviews and complaints",
@@ -19,54 +19,54 @@
       "volume": null,
       "difficulty": null,
       "intent": "review",
-      "article_type": "review com pros e contras",
-      "angle": "Review honesta do ViriFlow abordando as queixas mais comuns e o que o produto entrega de fato para saude urinaria masculina.",
-      "category": "Prostate Health",
-      "why": "A busca mostra leitor em fase de decisao que quer avaliar reclamacoes antes de comprar."
+      "article_type": "review",
+      "angle": "Revisão do ViriFlow com foco em reclamações reais, pontos fortes e fracos para homens com problemas urinários",
+      "category": "Reviews",
+      "why": "A busca por reclamações mostra leitor desconfiado que quer uma avaliação equilibrada antes de decidir."
     },
     {
-      "keyword": "prostate formula with saw palmetto",
+      "keyword": "saw palmetto supplement",
       "product_id": "ds-advanced-prostate-formula",
-      "volume": null,
-      "difficulty": null,
-      "intent": "comparison",
-      "article_type": "comparacao de suplementos",
-      "angle": "Compara formulas com saw palmetto e mostra por que o Advanced Prostate Formula se destaca para homens acima de 50.",
-      "category": "Prostate Health",
-      "why": "Leitor quer uma formula com saw palmetto e pode ser direcionado ao produto como opcao pronta."
-    },
-    {
-      "keyword": "keyslim drops reviews",
-      "product_id": "ds-keyslim",
-      "volume": null,
-      "difficulty": null,
-      "intent": "review",
-      "article_type": "review de produto",
-      "angle": "Review do Keyslim Drops explicando como funciona, o que os usuarios relatam e para quem e indicado acima de 40 anos.",
-      "category": "Weight Loss",
-      "why": "Quem busca reviews de gotas para emagrecer quer uma avaliacao antes de decidir a compra."
-    },
-    {
-      "keyword": "neuropathy supplements that work",
-      "product_id": "ds-nerve-fresh",
-      "volume": null,
-      "difficulty": null,
+      "volume": 5400,
+      "difficulty": 70,
       "intent": "commercial",
-      "article_type": "lista comparativa de suplementos",
-      "angle": "Ranking de suplementos para neuropatia com foco em formulas de saude dos nervos, destacando o Nerve Fresh para formigamento nos pes.",
+      "article_type": "comparison",
+      "angle": "Como escolher um suplemento de saw palmetto para a próspata e por que o Advanced Prostate Formula se destaca",
+      "category": "Prostate Health",
+      "why": "Leitor que compara suplementos de saw palmetto está em fase de decisão e pode ser levado à fórmula com saw palmetto."
+    },
+    {
+      "keyword": "keyslim drops review",
+      "product_id": "ds-keyslim",
+      "volume": 90,
+      "difficulty": 30,
+      "intent": "review",
+      "article_type": "review",
+      "angle": "Review do Keyslim Drops: como funciona, para quem é indicado e quais são as expectativas realistas",
+      "category": "Reviews",
+      "why": "Quem busca review do Keyslim já conhece o produto e quer validação antes de comprar."
+    },
+    {
+      "keyword": "nerve health supplements",
+      "product_id": "ds-nerve-fresh",
+      "volume": 1900,
+      "difficulty": 70,
+      "intent": "commercial",
+      "article_type": "comparison",
+      "angle": "Comparativo de suplementos para saúde dos nervos e onde o Nerve Fresh entra nessa lista",
       "category": "Nerve Health",
-      "why": "Quem busca suplementos que funcionam para neuropatia tem exatamente o problema que o Nerve Fresh atende."
+      "why": "Leitor buscando suplementos de nervos tem formigamento ou dormência e pode ser direcionado ao Nerve Fresh."
     },
     {
       "keyword": "igenics review",
       "product_id": "ds-igenics",
-      "volume": null,
-      "difficulty": null,
+      "volume": 480,
+      "difficulty": 30,
       "intent": "review",
-      "article_type": "review de produto",
-      "angle": "Review do iGenics cobrindo ingredientes para saude ocular, modo de uso e resultados relatados pelos usuarios.",
-      "category": "Eye Health",
-      "why": "Leitor que pesquisa review do iGenics esta avaliando o produto e precisa de uma analise completa."
+      "article_type": "review",
+      "angle": "Análise completa do iGenics: ingredientes para a visão, resultados esperados e quem deve evitar",
+      "category": "Reviews",
+      "why": "A busca direta por review mostra intenção de compra e precisa de avaliação honesta do produto."
     },
     {
       "keyword": "vertigo supplements",
@@ -74,54 +74,98 @@
       "volume": null,
       "difficulty": null,
       "intent": "commercial",
-      "article_type": "lista de suplementos",
-      "angle": "Panorama dos suplementos para vertigem e tontura, com o Vertigenics como opcao natural para quem busca equilibrio.",
-      "category": "Balance and Dizziness",
-      "why": "Quem procura suplementos para vertigem tem o problema de equilibrio que o Vertigenics atende."
+      "article_type": "comparison",
+      "angle": "Suplementos para vertigem: o que a ciência diz e como o Vertigenics se posiciona",
+      "category": "Balance & Dizziness",
+      "why": "Quem busca suplementos para vertigem tem o problema que o Vertigenics atende e está avaliando opções."
     },
     {
-      "keyword": "toenail fungus cream",
+      "keyword": "toenail fungus treatment",
       "product_id": "ds-kerassentials",
-      "volume": null,
-      "difficulty": null,
+      "volume": 60500,
+      "difficulty": 70,
       "intent": "commercial",
-      "article_type": "guia de compra",
-      "angle": "Compara cremes e tratamentos topicos para fungo nas unhas e apresenta o Kerassentials como alternativa em oleo.",
-      "category": "Foot Care",
-      "why": "Quem busca creme para fungo nas unhas quer uma solucao topica, que o Kerassentials oferece na forma de oleo."
+      "article_type": "comparison",
+      "angle": "Tratamentos para fungo nas unhas dos pés: opções tópicas, orais e naturais, incluindo o Kerassentials",
+      "category": "Nail Health",
+      "why": "Leitor com fungo nas unhas está buscando solução e pode ser levado ao Kerassentials como opção natural."
     },
     {
-      "keyword": "glp-1 plus reviews",
+      "keyword": "glp-1 supplement",
       "product_id": "ds-glp1-plus",
-      "volume": null,
-      "difficulty": null,
-      "intent": "review",
-      "article_type": "review de suplemento",
-      "angle": "Review do GLP-1 Plus analisando ingredientes, controle de apetite e o que esperar em comparacao com medicamentos.",
-      "category": "Weight Loss",
-      "why": "Quem pesquisa reviews do GLP-1 Plus quer avaliar se o suplemento cumpre o que promete antes de comprar."
-    },
-    {
-      "keyword": "prostate supplements that work",
-      "product_id": "np-nuprostate-us",
-      "volume": null,
-      "difficulty": null,
+      "volume": 22200,
+      "difficulty": 70,
       "intent": "commercial",
-      "article_type": "lista comparativa de suplementos",
-      "angle": "Ranking de suplementos para prostata que realmente funcionam, com o NuProstate como opcao para vontade de urinar a noite.",
-      "category": "Prostate Health",
-      "why": "Leitor que busca suplementos eficazes para prostata tem o problema que o NuProstate atende."
+      "article_type": "comparison",
+      "angle": "Suplementos GLP-1 naturais versus medicamentos: o que vale saber e como o GLP-1 Plus se encaixa",
+      "category": "Weight Management",
+      "why": "Quem busca alternativa natural ao GLP-1 quer controle de apetite e pode ser levado ao GLP-1 Plus."
     },
     {
-      "keyword": "urinary tract infection with e coli",
-      "product_id": "np-uticarin-us",
+      "keyword": "tinnitus",
+      "product_id": "ds-zeneara",
       "volume": null,
       "difficulty": null,
       "intent": "informational",
-      "article_type": "guia informativo",
-      "angle": "Explica a infeccao urinaria por E. coli, sinais de alerta e como o Uticarin pode apoiar a saude do trato urinario em prevencao.",
+      "article_type": "guide",
+      "angle": "Zumbido no ouvido: causas, opções de alívio e o papel de suplementos como o Zeneara",
+      "category": "Hearing Health",
+      "why": "Quem pesquisa zumbido sofre o problema que o Zeneara atende e pode buscar apoio em suplementos."
+    },
+    {
+      "keyword": "nuprostate review",
+      "product_id": "np-nuprostate-us",
+      "volume": null,
+      "difficulty": null,
+      "intent": "review",
+      "article_type": "review",
+      "angle": "Review do NuProstate: ingredientes, público-alvo e considerações antes de comprar",
+      "category": "Prostate Health",
+      "why": "Quem pesquisa review do NuProstate já tem interesse de compra e precisa de avaliação clara."
+    },
+    {
+      "keyword": "blood sugar support",
+      "product_id": "np-sugar-control-us",
+      "volume": 2900,
+      "difficulty": 50,
+      "intent": "commercial",
+      "article_type": "comparison",
+      "angle": "Como dar suporte ao açúcar no sangue naturalmente e como o NuviaLab Sugar Control pode ajudar",
+      "category": "Blood Sugar",
+      "why": "Leitor buscando suporte para glicemia é o público direto do NuviaLab Sugar Control."
+    },
+    {
+      "keyword": "nad booster",
+      "product_id": "np-endunad-us",
+      "volume": null,
+      "difficulty": null,
+      "intent": "commercial",
+      "article_type": "guide",
+      "angle": "O que é NAD+, para que serve e como o EnduNAD se posiciona como booster",
+      "category": "Healthy Aging",
+      "why": "Quem busca NAD booster quer aumentar energia e envelhecer melhor, perfil direto do EnduNAD."
+    },
+    {
+      "keyword": "lower cholesterol naturally",
+      "product_id": "np-lipid-control-us",
+      "volume": 14800,
+      "difficulty": 70,
+      "intent": "commercial",
+      "article_type": "guide",
+      "angle": "Formas naturais de baixar o colesterol e o papel do Lipid Control Plus nessa rotina",
+      "category": "Cholesterol",
+      "why": "Leitor que quer baixar colesterol naturalmente está buscando exatamente a solução que o Lipid Control Plus oferece."
+    },
+    {
+      "keyword": "uti prevention",
+      "product_id": "np-uticarin-us",
+      "volume": 9900,
+      "difficulty": 70,
+      "intent": "informational",
+      "article_type": "guide",
+      "angle": "Como prevenir infecções urinárias de forma natural e quando o Uticarin pode complementar a rotina",
       "category": "Urinary Health",
-      "why": "Quem pesquisa ITU por E. coli busca orientacao e pode ser levado a uma opcao de suporte natural como o Uticarin."
+      "why": "Quem busca prevenção de UTI tem o problema que o Uticarin atende e pode ser direcionado ao produto."
     }
   ]
 }

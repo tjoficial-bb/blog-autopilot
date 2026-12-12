@@ -1,12 +1,7 @@
 {
-  "atualizado": "2026-12-11T21:55:09",
+  "atualizado": "2026-12-12T04:01:55",
   "site": "https://mywebsiteofficial.com/",
   "serie": [
-    {
-      "data": "2026-09-11",
-      "cliques": 0,
-      "impressoes": 0
-    },
     {
       "data": "2026-09-12",
       "cliques": 0,
@@ -451,6 +446,11 @@
       "data": "2026-12-09",
       "cliques": 0,
       "impressoes": 0
+    },
+    {
+      "data": "2026-12-10",
+      "cliques": 0,
+      "impressoes": 0
     }
   ],
   "totais": {
@@ -603,16 +603,16 @@
     }
   ],
   "rastreamento": {
-    "data": "2026-12-10",
+    "data": "2026-12-11",
     "paginas_no_indice": 69,
-    "rastreadas": 7,
-    "erros": 2,
+    "rastreadas": 13,
+    "erros": 0,
     "bloqueadas_robots": 0,
     "links_recebidos": 3
   },
   "cota_envio": {
     "__type": "UrlSubmissionQuota:#Microsoft.Bing.Webmaster.Api",
     "DailyQuota": 100,
-    "MonthlyQuota": 2100
+    "MonthlyQuota": 2000
   }
 }

@@ -1,46 +1,82 @@
 {
-  "atualizado": "2026-12-11T04:30:07",
+  "atualizado": "2026-12-12T04:11:17",
   "paginas": [
     {
       "url": "https://desentupebh.com.br/",
-      "nota": 88,
-      "lcp": "3.7 s",
-      "cls": "0.021",
-      "tbt": "110 ms",
+      "nota": 100,
+      "lcp": "1.4 s",
+      "cls": "0",
+      "tbt": "0 ms",
       "fcp": "1.0 s",
       "dicas": [],
       "auditorias": {
-        "largest-contentful-paint": {
-          "titulo": "Largest Contentful Paint",
-          "valor": "3.7 s",
-          "nota": 0.57,
-          "itens": []
-        },
-        "image-delivery-insight": {
-          "titulo": "Improve image delivery",
-          "valor": "Est savings of 18 KiB",
+        "font-display-insight": {
+          "titulo": "Font display",
+          "valor": "Est savings of 200 ms",
           "nota": 0,
           "itens": [
-            "https://desentupebh.com.br/wp-content/uploads/2026/12/desentupebh-logo_site.png"
+            "https://desentupebh.com.br/wp-content/themes/twentytwentyfive/assets/fonts/manrope/Manrope-VariableFont_wght.woff2"
           ]
         },
-        "unused-javascript": {
-          "titulo": "Reduce unused JavaScript",
-          "valor": "Est savings of 200 KiB",
+        "network-dependency-tree-insight": {
+          "titulo": "Network dependency tree",
+          "valor": null,
           "nota": 0,
           "itens": [
-            "https://www.googletagmanager.com/gtag/js?id=G-F4XR8YYHSF",
-            "https://www.googletagmanager.com/gtag/js?id=G-F4XR8YYHSF"
+            "",
+            "",
+            ""
           ]
         }
       }
     },
     {
-      "url": "https://desentupebh.com.br/desentupidora-manual-belo-horizonte/",
+      "url": "https://desentupebh.com.br/como-limpar-caixa-dagua/",
+      "nota": 88,
+      "lcp": "3.9 s",
+      "cls": "0.021",
+      "tbt": "40 ms",
+      "fcp": "1.1 s",
+      "dicas": [],
+      "auditorias": {
+        "interactive": {
+          "titulo": "Time to Interactive",
+          "valor": "3.9 s",
+          "nota": 0.89,
+          "itens": []
+        },
+        "unused-javascript": {
+          "titulo": "Reduce unused JavaScript",
+          "valor": "Est savings of 199 KiB",
+          "nota": 0,
+          "itens": [
+            "https://www.googletagmanager.com/gtag/js?id=G-F4XR8YYHSF",
+            "https://www.googletagmanager.com/gtag/js?id=G-F4XR8YYHSF"
+          ]
+        },
+        "image-delivery-insight": {
+          "titulo": "Improve image delivery",
+          "valor": "Est savings of 28 KiB",
+          "nota": 0,
+          "itens": [
+            "https://desentupebh.com.br/wp-content/uploads/2026/12/desentupebh-logo_site.png",
+            "https://desentupebh.com.br/wp-content/uploads/2026/12/como-limpar-caixa-dagua-1.jpg"
+          ]
+        },
+        "largest-contentful-paint": {
+          "titulo": "Largest Contentful Paint",
+          "valor": "3.9 s",
+          "nota": 0.53,
+          "itens": []
+        }
+      }
+    },
+    {
+      "url": "https://desentupebh.com.br/como-limpar-rejunte-de-banheiro/",
       "nota": 100,
       "lcp": "1.1 s",
-      "cls": "0",
-      "tbt": "50 ms",
+      "cls": "0.021",
+      "tbt": "20 ms",
       "fcp": "1.1 s",
       "dicas": [
         "Reduce unused JavaScript"
@@ -56,7 +92,7 @@
         },
         "unused-javascript": {
           "titulo": "Reduce unused JavaScript",
-          "valor": "Est savings of 199 KiB",
+          "valor": "Est savings of 200 KiB",
           "nota": 0.5,
           "itens": [
             "https://www.googletagmanager.com/gtag/js?id=G-F4XR8YYHSF",
@@ -64,75 +100,20 @@
           ]
         }
       }
-    },
-    {
-      "url": "https://desentupebh.com.br/desentupimento-de-canos-bh-desentupidora-ou-encanador/",
-      "nota": 82,
-      "lcp": "4.0 s",
-      "cls": "0.021",
-      "tbt": "30 ms",
-      "fcp": "3.0 s",
-      "dicas": [],
-      "auditorias": {
-        "largest-contentful-paint": {
-          "titulo": "Largest Contentful Paint",
-          "valor": "4.0 s",
-          "nota": 0.49,
-          "itens": []
-        },
-        "unused-javascript": {
-          "titulo": "Reduce unused JavaScript",
-          "valor": "Est savings of 199 KiB",
-          "nota": 0,
-          "itens": [
-            "https://www.googletagmanager.com/gtag/js?id=G-F4XR8YYHSF",
-            "https://www.googletagmanager.com/gtag/js?id=G-F4XR8YYHSF"
-          ]
-        },
-        "interactive": {
-          "titulo": "Time to Interactive",
-          "valor": "4.0 s",
-          "nota": 0.87,
-          "itens": []
-        },
-        "forced-reflow-insight": {
-          "titulo": "Forced reflow",
-          "valor": null,
-          "nota": 0,
-          "itens": [
-            "",
-            ""
-          ]
-        },
-        "image-delivery-insight": {
-          "titulo": "Improve image delivery",
-          "valor": "Est savings of 18 KiB",
-          "nota": 0,
-          "itens": [
-            "https://desentupebh.com.br/wp-content/uploads/2026/12/desentupebh-logo_site.png"
-          ]
-        },
-        "first-contentful-paint": {
-          "titulo": "First Contentful Paint",
-          "valor": "3.0 s",
-          "nota": 0.51,
-          "itens": []
-        }
-      }
     }
   ],
   "antes": [
     {
       "url": "https://desentupebh.com.br/",
+      "nota": 88
+    },
+    {
+      "url": "https://desentupebh.com.br/desentupidora-manual-belo-horizonte/",
       "nota": 100
     },
     {
-      "url": "https://desentupebh.com.br/fossa-negra-belo-horizonte/",
-      "nota": 84
-    },
-    {
-      "url": "https://desentupebh.com.br/fossa-ecologica-belo-horizonte/",
-      "nota": 98
+      "url": "https://desentupebh.com.br/desentupimento-de-canos-bh-desentupidora-ou-encanador/",
+      "nota": 82
     }
   ],
   "correcoes": {

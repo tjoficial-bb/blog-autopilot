@@ -1,7 +1,13 @@
 {
-  "atualizado": "2026-12-11T22:00:19",
+  "atualizado": "2026-12-12T04:07:51",
   "site": "https://brasmed.com.mx/",
-  "serie": [],
+  "serie": [
+    {
+      "data": "2026-12-10",
+      "cliques": 0,
+      "impressoes": 0
+    }
+  ],
   "totais": {
     "cliques": 0,
     "impressoes": 0,
@@ -12,16 +18,16 @@
   "paginas_dia": [],
   "paginas": [],
   "rastreamento": {
-    "data": "",
-    "paginas_no_indice": null,
-    "rastreadas": null,
-    "erros": null,
-    "bloqueadas_robots": null,
-    "links_recebidos": null
+    "data": "2026-12-11",
+    "paginas_no_indice": 1,
+    "rastreadas": 1,
+    "erros": 0,
+    "bloqueadas_robots": 0,
+    "links_recebidos": 0
   },
   "cota_envio": {
     "__type": "UrlSubmissionQuota:#Microsoft.Bing.Webmaster.Api",
     "DailyQuota": 100,
-    "MonthlyQuota": 2100
+    "MonthlyQuota": 2000
   }
 }
