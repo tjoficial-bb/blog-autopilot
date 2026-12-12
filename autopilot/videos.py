@@ -37,17 +37,41 @@ SCHEMA = {"type": "object", "properties": {
     "required": ["titulo", "descricao", "cenas"], "additionalProperties": False}
 
 
+STOP = {
+    "de": {"und", "der", "die", "das", "nicht", "ist", "ein", "mit", "für", "bei", "sie", "zu", "den", "auf"},
+    "fr": {"et", "le", "la", "les", "des", "est", "pour", "une", "un", "pas", "que", "vous", "dans"},
+    "en": {"the", "and", "is", "of", "to", "for", "with", "you", "can", "that", "are", "in"},
+    "es": {"y", "el", "la", "los", "las", "de", "es", "para", "con", "una", "que", "no", "puede"},
+    "pt": {"e", "o", "a", "os", "as", "de", "é", "para", "com", "uma", "que", "não", "pode", "em"},
+}
+
+
+def _no_idioma(texto: str, lang: str) -> bool:
+    palavras = re.findall(r"[^\W\d_]+", texto.lower())
+    if len(palavras) < 8:
+        return True
+    pontos = {k: sum(1 for w in palavras if w in v) for k, v in STOP.items()}
+    return max(pontos, key=pontos.get) == lang
+
+
 def _roteiro(blog: Blog, titulo: str, texto: str, saude: bool) -> dict:
     lang = LANG.get(blog.language_code, "inglês")
-    return llm.structured(
-        f"Crie o roteiro de um video curto (45 a 70 segundos) em {lang} a partir deste artigo.\n"
-        "Formato: 5 cenas. Cena 1: gancho que prende a atencao (uma pergunta ou dado do artigo). Cenas 2 a 4: um ponto util cada, concreto. "
-        "Cena 5: fechamento convidando a ler o artigo completo.\n"
-        "Para cada cena: 'tela' = titulo curto na tela (ate 45 caracteres) e 'fala' = narracao (1 a 2 frases, ate 28 palavras, natural, falada).\n"
-        "Use SOMENTE informacoes que estao no artigo; nao invente numeros nem dosagens; nao prometa cura nem resultado garantido.\n"
-        "Tambem devolva 'titulo' do video (ate 70 caracteres) e 'descricao' (ate 200 caracteres).\n\n"
-        f"ARTIGO: {titulo}\n{texto[:7000]}",
-        SCHEMA, model=blog.model, max_tokens=2500, tag="video-roteiro")
+    for tentativa in (1, 2, 3):
+        r = llm.structured(
+            f"LANGUAGE RULE: write EVERY field of the answer (titulo, descricao, and each tela and fala) in {lang.upper()} only, "
+            f"the same language as the article. Never Portuguese unless the article is Portuguese.\n\n"
+            "Crie o roteiro de um video curto (45 a 70 segundos) a partir do artigo abaixo.\n"
+            "Formato: 5 cenas. Cena 1: gancho que prende a atencao (uma pergunta ou dado do artigo). Cenas 2 a 4: um ponto util cada, concreto. "
+            "Cena 5: fechamento convidando a ler o artigo completo.\n"
+            "Para cada cena: 'tela' = titulo curto na tela (ate 45 caracteres) e 'fala' = narracao (1 a 2 frases, ate 28 palavras, natural, falada).\n"
+            "Use SOMENTE informacoes que estao no artigo; nao invente numeros nem dosagens; nao prometa cura nem resultado garantido.\n"
+            "Tambem devolva 'titulo' do video (ate 70 caracteres) e 'descricao' (ate 200 caracteres).\n\n"
+            f"ARTIGO: {titulo}\n{texto[:7000]}",
+            SCHEMA, model=blog.model, max_tokens=2500, tag="video-roteiro")
+        todo = " ".join([r["titulo"], r["descricao"]] + [c["tela"] + " " + c["fala"] for c in r["cenas"]])
+        if _no_idioma(todo, blog.language_code):
+            return r
+    raise RuntimeError(f"o roteiro nao saiu em {lang} depois de 3 tentativas")
 
 
 async def _tts(texto: str, voz: str, saida: Path) -> None:
@@ -150,14 +174,37 @@ def _iso(seg: float) -> str:
     return f"PT{int(seg // 60)}M{int(seg % 60)}S"
 
 
-def _bloco(titulo: str, desc: str, url_video: str, url_poster: str, seg: float, pagina: str) -> str:
+def _cta(blog: Blog, raw: str) -> str:
+    """Botao logo abaixo do video: o mesmo link de afiliado que o artigo ja usa; em site de servico, o WhatsApp; senao, 'ler o artigo'."""
+    lang = blog.language_code
+    txt = {"de": "Jetzt ansehen", "fr": "Voir maintenant", "en": "Check it out", "es": "Ver ahora", "pt": "Chamar no WhatsApp"}
+    lerx = {"de": "Weiterlesen", "fr": "Continuer la lecture", "en": "Keep reading", "es": "Seguir leyendo", "pt": "Continuar lendo"}
+    estilo = ("display:inline-block;background:#e8590c;color:#fff;font-weight:800;font-size:17px;padding:14px 28px;border-radius:10px;"
+              "text-decoration:none;box-shadow:0 5px 0 #c2410c;line-height:1.2")
+    from .storage import read_json as _rj
+    lead = _rj(blog.data_dir / "preferencias.json", {}).get("lead") or {}
+    if lead.get("ativo") and lead.get("whatsapp"):
+        import urllib.parse as _u
+        href = f"https://wa.me/{lead['whatsapp']}?text=" + _u.quote(lead.get("mensagem") or "")
+        return f'<p class="bap-video-cta" style="text-align:center;margin:10px 0 24px"><a href="{href}" target="_blank" rel="noopener" style="{estilo}">{txt["pt"]} &rarr;</a></p>\n'
+    m = re.search(r'<a[^>]+class="bap-btn"[^>]*href="([^"]+)"[^>]*>(.*?)</a>', raw, re.S) or re.search(r'<a[^>]+href="([^"]+)"[^>]*class="bap-btn"[^>]*>(.*?)</a>', raw, re.S)
+    if m:
+        rotulo = _h.unescape(re.sub(r"<[^>]+>|&rarr;", "", m.group(2))).strip() or txt.get(lang, txt["en"])
+        return (f'<p class="bap-video-cta" style="text-align:center;margin:10px 0 24px"><a href="{m.group(1)}" target="_blank" rel="nofollow sponsored noopener" '
+                f'style="{estilo}">{_h.escape(rotulo)} &rarr;</a></p>\n')
+    h2 = re.search(r"<h2[^>]*>", raw)
+    return (f'<p class="bap-video-cta" style="text-align:center;margin:10px 0 24px"><a href="#" onclick="var h=document.querySelector(\'.entry-content h2\');if(h){{h.scrollIntoView({{behavior:\'smooth\'}})}}return false" '
+            f'style="{estilo}">{lerx.get(lang, lerx["en"])} &darr;</a></p>\n') if h2 else ""
+
+
+def _bloco(titulo: str, desc: str, url_video: str, url_poster: str, seg: float, pagina: str, cta: str = "") -> str:
     import json
     schema = {"@context": "https://schema.org", "@type": "VideoObject", "name": titulo, "description": desc, "thumbnailUrl": [url_poster],
               "uploadDate": datetime.now(timezone.utc).isoformat(timespec="seconds"), "duration": _iso(seg), "contentUrl": url_video,
               "embedUrl": pagina}
     return ('<!-- bap-video -->\n<figure class="bap-video" style="margin:22px 0"><video controls preload="none" playsinline '
             f'poster="{url_poster}" style="width:100%;border-radius:10px" src="{url_video}"></video>'
-            f'<figcaption style="font-size:.85rem;color:#5f6f66">{_h.escape(titulo)}</figcaption></figure>\n'
+            f'<figcaption style="font-size:.85rem;color:#5f6f66">{_h.escape(titulo)}</figcaption></figure>\n' + cta +
             f'<script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>\n<!-- /bap-video -->\n')
 
 
@@ -199,7 +246,7 @@ def criar(blog: Blog, post: dict, refazer: bool = False) -> str:
         m_v = wp.upload_media(mp4.read_bytes(), f"{slug}-video.mp4", alt=r["titulo"], mime="video/mp4")
         m_p = wp.upload_media(poster.read_bytes(), f"{slug}-video-poster.jpg", alt=r["titulo"])
     url_v, url_p = m_v["source_url"], m_p["source_url"]
-    wp.update_post(post["id"], {"content": _inserir(raw, _bloco(r["titulo"][:100], r["descricao"][:240], url_v, url_p, seg, full.get("link", "")))})
+    wp.update_post(post["id"], {"content": _inserir(raw, _bloco(r["titulo"][:100], r["descricao"][:240], url_v, url_p, seg, full.get("link", ""), _cta(blog, re.sub(r"<!-- bap-video -->.*?<!-- /bap-video -->", "", raw, flags=re.S))))})
     reg = read_json(blog.data_dir / "videos.json", {})
     reg[str(post["id"])] = {"quando": datetime.now().isoformat(timespec="seconds"), "url": full.get("link"), "video": url_v, "segundos": round(seg), "voz": voz, "titulo": r["titulo"]}
     write_json(blog.data_dir / "videos.json", reg)
@@ -242,6 +289,9 @@ def rodar(blog: Blog, kw: str = "", ate: float | None = None) -> list[str]:
     if kw.startswith("http"):
         wp = WordPress(blog)
         alvo = [{"id": p["id"], "link": p["link"]} for p in wp.all_posts() if p["link"].rstrip("/") == kw.rstrip("/")]
+    elif kw == "existentes":  # refaz os videos ja criados (idioma/CTA): todo post que tem o bloco de video
+        refazer = True
+        alvo = [{"id": p["id"], "link": p["link"]} for p in WordPress(blog).all_posts() if "bap-video" in ((p.get("content") or {}).get("rendered") or "")]
     elif kw == "todos":
         alvo = escolher(blog, 9999, so_sem_video=True)
     else:
