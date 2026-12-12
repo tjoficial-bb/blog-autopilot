@@ -1189,6 +1189,16 @@ def main() -> None:
         import time as _t
         from autopilot import backlinks as _bl, email_envio
         from autopilot.storage import read_json as _rj, registrar as _reg, write_json as _wj
+        if (args.kw or "").upper().startswith("TESTE"):  # e-mail de teste de verdade, so para a propria caixa (ou o endereco dado)
+            dest = (args.kw.split(":", 1)[1].strip() if ":" in args.kw else "") or email_envio.USUARIO
+            try:
+                smtp = email_envio.conectar()
+                smtp.send_message(email_envio.montar(dest, "Teste do sistema de backlinks", "Este e um e-mail de teste do Blog Autopilot. Se voce recebeu, o envio pela caixa da Hostinger esta funcionando.", nome="Blog Autopilot", responder_para=email_envio.USUARIO))
+                smtp.quit()
+                print(f"TESTE: e-mail enviado de {email_envio.USUARIO} para {dest}")
+            except Exception as e:  # noqa: BLE001
+                print(f"TESTE FALHOU: {type(e).__name__}: {str(e)[:300]}")
+            return
         LIMITE = 25  # por rodada: caixa nova que dispara muito vai para o spam
         for key, b in blogs.items():
             if args.blog and key != args.blog:
