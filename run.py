@@ -68,6 +68,15 @@ def cmd_check(blogs) -> None:
         print("Google Ads (cidade BH):", google_ads.testar_cidade())
     except Exception as e:  # noqa: BLE001
         print("✘ Google Ads:", e)
+    try:  # so entra na caixa de e-mail para testar a senha: nao envia nada
+        from autopilot import email_envio
+        if email_envio.configurado():
+            email_envio.conectar().quit()
+            print(f"E-mail ({email_envio.USUARIO}): login OK em {email_envio.HOST}")
+        else:
+            print("E-mail: falta o Secret SMTP_PASSWORD")
+    except Exception as e:  # noqa: BLE001
+        print("✘ E-mail:", str(e)[:200])
     try:
         from autopilot import bing
         if bing.enabled():
