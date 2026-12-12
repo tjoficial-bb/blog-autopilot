@@ -1,116 +1,61 @@
 {
   "fonte": "dataforseo",
-  "criado": "2026-12-11T00:35:28",
+  "criado": "2026-12-12T04:28:16",
   "pautas": [
     {
-      "keyword": "tratamiento para hemorroides",
+      "keyword": "tratamiento de hemorroides",
       "product_id": "dc-27517",
-      "volume": 9900,
-      "difficulty": 9,
-      "intent": "commercial",
+      "volume": 880,
+      "difficulty": 50,
+      "intent": "transactional",
       "article_type": "guía de tratamiento",
-      "angle": "opciones de tratamiento para hemorroides y cuándo considerar un producto de apoyo como Relifix",
-      "category": "Salud digestiva",
-      "why": "quien busca tratamiento para hemorroides tiene el problema que Relifix atiende y busca solución concreta"
+      "angle": "Opciones para tratar hemorroides y cuándo consultar al médico, con Relifix como alternativa de alivio",
+      "category": "Salud",
+      "why": "Quien busca tratamiento de hemorroides tiene el problema que Relifix atiende y busca una solución concreta"
     },
     {
-      "keyword": "hemorroides externas",
+      "keyword": "hemorroides internas",
       "product_id": "dc-27517",
-      "volume": 49500,
-      "difficulty": 18,
+      "volume": 9900,
+      "difficulty": 30,
       "intent": "informational",
-      "article_type": "artículo informativo",
-      "angle": "qué son las hemorroides externas, síntomas y opciones para aliviarlas",
-      "category": "Salud digestiva",
-      "why": "el lector con hemorroides externas busca alivio y puede llegar a Relifix como opción"
+      "article_type": "artículo explicativo",
+      "angle": "Síntomas de hemorroides internas, causas y cómo aliviarlas, presentando Relifix como opción de alivio",
+      "category": "Salud",
+      "why": "Búsqueda de alto volumen con dificultad baja y lector que necesita alivio para el problema que resuelve el producto"
+    },
+    {
+      "keyword": "piernas cansadas",
+      "product_id": "dc-28588",
+      "volume": 590,
+      "difficulty": 50,
+      "intent": "informational",
+      "article_type": "guía de síntomas y alivio",
+      "angle": "Causas de piernas cansadas y pesadas y hábitos para aliviarlas, con Bionica como apoyo para venas",
+      "category": "Salud",
+      "why": "Lector con molestias en las piernas que busca alivio y puede considerar un producto para circulación"
     },
     {
       "keyword": "várices",
       "product_id": "dc-28588",
       "volume": 33100,
-      "difficulty": 5,
-      "intent": "informational",
-      "article_type": "guía de salud venosa",
-      "angle": "causas, síntomas y cuidados de las várices y cómo apoyar la circulación con Bionica",
-      "category": "Salud venosa",
-      "why": "quien busca várices tiene el problema que Bionica atiende en piernas cansadas y circulación"
-    },
-    {
-      "keyword": "tratamiento para varices",
-      "product_id": "dc-28588",
-      "volume": 1900,
-      "difficulty": 8,
+      "difficulty": 30,
       "intent": "commercial",
       "article_type": "guía de tratamiento",
-      "angle": "opciones de tratamiento para varices y el papel de un suplemento de apoyo como Bionica",
-      "category": "Salud venosa",
-      "why": "la búsqueda de tratamiento indica intención de solución y lleva naturalmente a Bionica"
+      "angle": "Qué son las várices, opciones de tratamiento y cómo Bionica puede apoyar la salud venosa",
+      "category": "Salud",
+      "why": "Alto volumen y dificultad baja; el lector busca solución para las várices que Bionica atiende"
     },
     {
       "keyword": "dolor de rodilla",
       "product_id": "dc-25942",
       "volume": 12100,
-      "difficulty": 5,
+      "difficulty": 30,
       "intent": "informational",
-      "article_type": "guía de dolor articular",
-      "angle": "causas comunes del dolor de rodilla y opciones de cuidado articular como Artex",
-      "category": "Salud articular",
-      "why": "quien tiene dolor de rodilla busca alivio y Artex está pensado para dolor de articulaciones"
-    },
-    {
-      "keyword": "dolor de articulaciones",
-      "product_id": "dc-25942",
-      "volume": 2900,
-      "difficulty": 0,
-      "intent": "commercial",
-      "article_type": "artículo de solución",
-      "angle": "remedios y suplementos para el dolor de articulaciones, incluyendo Artex",
-      "category": "Salud articular",
-      "why": "quien busca dolor de articulaciones tiene exactamente el problema que Artex atiende"
-    },
-    {
-      "keyword": "estrés",
-      "product_id": "np-restilen-mx",
-      "volume": 33100,
-      "difficulty": 0,
-      "intent": "informational",
-      "article_type": "guía de manejo del estrés",
-      "angle": "síntomas del estrés y estrategias de relajación, con Restilen como apoyo",
-      "category": "Bienestar emocional",
-      "why": "el lector que busca estrés tiene el problema que Restilen atiende y puede buscar apoyo natural"
-    },
-    {
-      "keyword": "ansiedad",
-      "product_id": "np-restilen-mx",
-      "volume": 74000,
-      "difficulty": 1,
-      "intent": "informational",
-      "article_type": "guía de ansiedad",
-      "angle": "qué es la ansiedad, síntomas y cómo calmarla de forma natural, mencionando Restilen",
-      "category": "Bienestar emocional",
-      "why": "la búsqueda de ansiedad con dificultad muy baja tiene alta relación con el problema que Restilen atiende"
-    },
-    {
-      "keyword": "quemador de grasa",
-      "product_id": "np-fat-burn-mx",
-      "volume": 9900,
-      "difficulty": 0,
-      "intent": "commercial",
-      "article_type": "review de producto",
-      "angle": "qué buscar en un quemador de grasa y cómo funciona Fat Burn Active",
-      "category": "Pérdida de peso",
-      "why": "quien busca quemador de grasa quiere un producto concreto para bajar de peso"
-    },
-    {
-      "keyword": "quemar grasa abdominal",
-      "product_id": "np-fat-burn-mx",
-      "volume": 1000,
-      "difficulty": 3,
-      "intent": "transactional",
-      "article_type": "guía de solución",
-      "angle": "estrategias para perder grasa abdominal y el papel de Fat Burn Active como apoyo",
-      "category": "Pérdida de peso",
-      "why": "la intención de quemar grasa abdominal lleva directamente al producto enfocado en perder grasa"
+      "article_type": "guía de causas y alivio",
+      "angle": "Causas comunes del dolor de rodilla y medidas para aliviarlo, con Artex como opción de apoyo articular",
+      "category": "Salud",
+      "why": "Lector con dolor articular que busca alivio; Artex atiende directamente el dolor de articulaciones y rodilla"
     }
   ]
 }
