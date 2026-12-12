@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Blog Autopilot Helper
  * Description: Blog Autopilot: campos SEO (Rank Math/Yoast/All in One SEO) pela API, barra de CTA no celular, robots.txt liberado para IAs, /llms.txt e aviso IndexNow (Bing/ChatGPT) ao publicar.
- * Version: 1.70
+ * Version: 1.71
  *
  * Instalacao: envie este arquivo para wp-content/mu-plugins/ (crie a pasta se nao existir).
  * Ou compacte em .zip e instale em Plugins > Adicionar novo > Enviar plugin.
@@ -19,7 +19,7 @@ if (defined('BAP_CARREGADO') || function_exists('bap_indexnow_key')) {
     return;
 }
 define('BAP_CARREGADO', __FILE__);
-defined('BAP_VERSION') || define('BAP_VERSION', '1.70');
+defined('BAP_VERSION') || define('BAP_VERSION', '1.71');
 // Seguranca: se este arquivo causar um erro fatal, volta sozinho para a copia anterior (.bak) no proximo acesso
 register_shutdown_function(function () {
     $e = error_get_last();
@@ -1204,6 +1204,15 @@ add_action('rest_api_init', function () {
 function bap_serp_tem_plugin_seo() {
     return defined('RANK_MATH_VERSION') || defined('WPSEO_VERSION') || defined('AIOSEO_VERSION') || class_exists('RankMath');
 }
+
+// sem plugin de SEO, o titulo da aba/Google dos posts usa o titulo SEO (ate 60 caracteres) enviado pelo sistema
+add_filter('pre_get_document_title', function ($t) {
+    if (is_singular() && !bap_serp_tem_plugin_seo()) {
+        $m = get_post_meta(get_queried_object_id(), 'rank_math_title', true);
+        if ($m) return wp_strip_all_tags($m);
+    }
+    return $t;
+}, 19);
 
 add_filter('pre_get_document_title', function ($t) {
     $s = get_option('bap_serp');

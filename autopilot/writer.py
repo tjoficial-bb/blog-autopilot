@@ -16,9 +16,9 @@ ARTICLE_SCHEMA = {
     "type": "object",
     "properties": {
         "h1": {"type": "string", "description": "Titulo do artigo (H1)"},
-        "seo_title": {"type": "string", "description": "Title tag, max 60 caracteres, keyword no inicio"},
+        "seo_title": {"type": "string", "description": "Title tag, MAXIMO 60 caracteres, keyword no inicio, com um gatilho de clique honesto (numero, ano 2026, beneficio, passo a passo, pergunta)"},
         "slug": {"type": "string", "description": "slug curto, sem acentos, com a keyword"},
-        "meta_description": {"type": "string", "description": "120-155 caracteres, com beneficio e chamada"},
+        "meta_description": {"type": "string", "description": "120-155 caracteres, com beneficio concreto e uma chamada para clicar"},
         "excerpt": {"type": "string"},
         "html": {"type": "string", "description": "Corpo do artigo em HTML (sem H1)"},
         "faq": {"type": "array", "items": {"type": "object", "properties": {
@@ -183,6 +183,9 @@ FOCO LOCAL: o artigo e para quem mora ou precisa do servico em {pal['cidade']}{'
                        "'Testsieger' nem 'getestet' no h1/seo_title (a redacao analisa testes e dados de fabricantes, nao testa em laboratorio). "
                        "Varie o formato: 'X kaufen: N Modelle im Vergleich', 'Welche X ist die richtige? Ratgeber 2026', 'X Empfehlungen: so waehlst du richtig', "
                        "'Die besten X im Ueberblick'. No texto, diga com honestidade: 'Wir haben Testberichte, Herstellerangaben und Nutzerfeedback ausgewertet'.\n")
+    area_block += ("\nTITULO E DESCRICAO PARA CLIQUE (obrigatorio): o seo_title tem NO MAXIMO 60 caracteres (o Google corta acima disso), a palavra principal "
+                   "no inicio e um gatilho honesto (numero, o ano 2026, beneficio concreto, passo a passo, pergunta ou o que evitar). A meta_description tem 120 a 155 "
+                   "caracteres, com beneficio e chamada para clicar. Sem clickbait enganoso e sem prometer cura.\n")
     prompt = f"""Escreva o artigo completo.
 {refresh_block}
 {area_block}

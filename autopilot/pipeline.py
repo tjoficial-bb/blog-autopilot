@@ -9,6 +9,7 @@ from datetime import date
 from pathlib import Path
 from typing import Any
 
+from . import titulos as _titulos
 from . import compliance, cta, design, images, keywords, llm, writer
 from .config import Blog
 from .neuron import Neuron, brief_from_query, missing_terms
@@ -492,8 +493,8 @@ def run_one(blog: Blog, keyword: str | None = None, dry_run: bool = False,
         post = wp.create_post(
             title=("🔄 " + article["h1"]) if existing else article["h1"], content=final_html, slug=article["slug"], excerpt=article["excerpt"],
             status="publish" if (publicar and not existing) else blog.publish_status, category=pick_category(blog, item, article),
-            tags=article.get("tags"), seo_title=article["seo_title"],
-            meta_description=article["meta_description"], focus_keyword=item["keyword"],
+            tags=article.get("tags"), seo_title=_titulos.cortar(article["seo_title"], 60),
+            meta_description=_titulos.cortar(article["meta_description"], 155), focus_keyword=item["keyword"],
             featured_media=cover_id, replaces=existing["id"] if existing else None,
         )
         report.update({"wp_id": post["id"], "url": post.get("link"), "status": post.get("status")})
