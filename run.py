@@ -1256,7 +1256,7 @@ def main() -> None:
                 print(f"[{key}] busca semanal de backlinks desligada nos Ajustes")
                 continue
             try:
-                o = backlinks.run(b)
+                o = backlinks.run(b, forcar=(args.kw or "") == "novos")
                 m = o.get("monitor") or {}
                 print(f"[{key}] BACKLINKS: {m.get('total', m.get('erro'))} links de {len(m.get('dominios') or [])} sites (Bing)")
                 print(f"[{key}] diagnostico: {o.get('diagnostico')}")

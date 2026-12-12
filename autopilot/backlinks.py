@@ -110,7 +110,29 @@ def _url_real(it: dict) -> str | None:
     return None
 
 
+def _serp_claude(blog: Blog, q: str) -> list[dict]:
+    """Sem DataForSEO: a busca na web do proprio Claude (API da Anthropic, ~US$ 0,01 por busca) devolve os enderecos."""
+    llm.checar_orcamento()
+    resp = llm.client().messages.create(
+        model=blog.model, max_tokens=1500, thinking={"type": "disabled"},
+        tools=[{"type": blog.get("web_search_tool", "web_search_20250305"), "name": "web_search", "max_uses": 1}],
+        messages=[{"role": "user", "content": f"Pesquise exatamente isto no Google e liste so os sites que aparecem: {q}\n"
+                                              f"Idioma e pais dos resultados: {blog.language_code} / {blog.country}. Responda 'ok'."}])
+    llm.record(resp, blog.model, "backlinks-busca")
+    out = []
+    for b in resp.content:
+        if getattr(b, "type", "") == "web_search_tool_result" and isinstance(getattr(b, "content", None), list):
+            for it in b.content:
+                u = getattr(it, "url", None)
+                if u:
+                    out.append({"url": u, "titulo": getattr(it, "title", "") or "", "trecho": ""})
+    return out
+
+
 def _serp(blog: Blog, q: str) -> list[dict]:
+    from .concorrencia import _df_ok
+    if not (dataforseo.enabled() and _df_ok()):
+        return _serp_claude(blog, q)
     rows = dataforseo._post("serp/google/organic/live/regular", [{
         "keyword": q, "location_code": dataforseo.LOCATIONS.get(blog.country.upper(), 2840),
         "language_code": blog.language_code, "depth": 10}])
@@ -209,7 +231,9 @@ def oportunidades(blog: Blog, antigas: dict[str, dict], status: dict[str, str], 
     conc = read_json(blog.data_dir / "concorrencia.json", {})
     bloqueados |= {c["dominio"] for c in conc.get("concorrentes") or []}
     cands: dict[str, dict] = {}
-    buscas = [(tema, q, tipo) for tema in _temas(blog)[:6] for q, tipo in BUSCAS.get(blog.language_code, BUSCAS["en"])]
+    from .concorrencia import _df_ok
+    sem_df = not (dataforseo.enabled() and _df_ok())
+    buscas = [(tema, q, tipo) for tema in _temas(blog)[: (3 if sem_df else 6)] for q, tipo in BUSCAS.get(blog.language_code, BUSCAS["en"])]
 
     def _uma(b):
         try:
@@ -217,7 +241,7 @@ def oportunidades(blog: Blog, antigas: dict[str, dict], status: dict[str, str], 
         except Exception as e:  # noqa: BLE001
             log(blog.data_dir, f"backlinks serp '{b[0]} {b[1]}': {e}")
             return b, []
-    with ThreadPoolExecutor(8) as ex:  # buscas em paralelo: menos minutos do GitHub
+    with ThreadPoolExecutor(4 if sem_df else 8) as ex:  # buscas em paralelo: menos minutos do GitHub
         resultados = list(ex.map(_uma, buscas))
     for (tema, q, tipo), its in resultados:
         for it in its:
@@ -255,7 +279,7 @@ def oportunidades(blog: Blog, antigas: dict[str, dict], status: dict[str, str], 
     return novas[:max_novas]
 
 
-def run(blog: Blog) -> dict:
+def run(blog: Blog, forcar: bool = False) -> dict:
     anterior = read_json(blog.data_dir / "backlinks.json", {})
     status = read_json(blog.data_dir / "backlinks_status.json", {})
     out: dict = {"atualizado": datetime.now().isoformat(timespec="seconds")}
@@ -276,9 +300,9 @@ def run(blog: Blog) -> dict:
         if o["dominio"] in linkando and status.get(o["id"]) in ("enviado", None):
             status[o["id"]] = "conseguiu"
     novas = []
-    if dataforseo.enabled():
+    if True:  # sem saldo no DataForSEO, a busca usa o Claude com busca na web
         ativas = [o for o in antigas.values() if status.get(o["id"]) not in ("descartado", "conseguiu")]
-        if len([o for o in ativas if status.get(o["id"]) is None]) < 10:  # so busca mais quando a lista esta acabando
+        if forcar or len([o for o in ativas if status.get(o["id"]) is None]) < 10:  # so busca mais quando a lista esta acabando
             try:
                 novas = oportunidades(blog, antigas, status)
             except Exception as e:  # noqa: BLE001
