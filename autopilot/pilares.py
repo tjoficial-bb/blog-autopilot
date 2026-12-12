@@ -30,7 +30,7 @@ def _grupos(blog: Blog, posts: list[dict]) -> list[dict]:
     lista = "\n".join(f"{i}: {p['titulo']}" for i, p in enumerate(posts))
     d = llm.structured(
         f"Estes sao os artigos de um blog em {lang}. Agrupe-os por ASSUNTO (ex.: sono, joelho, emagrecimento). Devolva ate 6 grupos, cada um com 4 ou mais artigos "
-        "do mesmo assunto, o 'tema' e a 'keyword' principal de busca do assunto (no idioma do blog). Um artigo so entra em um grupo. Ignore os que nao se encaixam.\n\n" + lista,
+        "do mesmo assunto, o 'tema' e a 'keyword' principal de busca do assunto, AMBOS escritos em {lang} (o idioma do blog, nunca em portugues se o blog nao for em portugues). Um artigo so entra em um grupo. Ignore os que nao se encaixam.\n\n" + lista,
         SCHEMA_GRUPOS, model=blog.model, max_tokens=2500, tag="pilares-grupos")
     return [g for g in d["grupos"] if len([i for i in g["indices"] if 0 <= i < len(posts)]) >= 4]
 
@@ -48,23 +48,75 @@ def _criar(blog: Blog, wp: WordPress, g: dict, posts: list[dict]) -> dict | None
         SCHEMA_PILAR, model=blog.model, max_tokens=3500, tag="pilar")
     por = {it["indice"]: it["resumo"] for it in d["itens"]}
     li = "".join(f'<li><a href="{_h.escape(m["url"])}"><strong>{_h.escape(m["titulo"])}</strong></a> &ndash; {_h.escape(por.get(i, ""))}</li>' for i, m in enumerate(membros))
-    corpo = f'{d["intro"]}\n<h2>{_h.escape(LEIA.get(blog.language_code, LEIA["en"]))}: {_h.escape(g["tema"])}</h2>\n<ul>{li}</ul>\n{d["fecho"]}'
+    corpo = f'{d["intro"]}\n<h2>{_h.escape(LEIA.get(blog.language_code, LEIA["en"]))}</h2>\n<ul>{li}</ul>\n{d["fecho"]}'
     r = wp.create_post(title=d["titulo"], content=corpo, slug=re.sub(r"[^a-z0-9-]+", "-", d["slug"].lower()).strip("-")[:70] or "guia", excerpt=d["meta"][:155],
                        status=blog.publish_status, seo_title=cortar(d["seo_title"], 60), meta_description=cortar(d["meta"], 155), focus_keyword=g["keyword"])
-    return {"id": r.get("id"), "url": r.get("link"), "titulo": d["titulo"], "membros": [m["url"] for m in membros], "ids": [m["id"] for m in membros]}
+    return {"id": r.get("id"), "status": r.get("status"), "url": r.get("link"), "titulo": d["titulo"], "membros": [m["url"] for m in membros], "ids": [m["id"] for m in membros]}
+
+
+def _blocos(blog: Blog, pil: dict) -> str:
+    return (f'<!-- bap-pilar --><p class="bap-pilar" style="margin:26px 0;padding:14px 18px;border-left:4px solid #e8590c;background:#fff7ed">'
+            f'{_h.escape(LEIA.get(blog.language_code, LEIA["en"]))}: <a href="{_h.escape(pil["url"])}">{_h.escape(pil["titulo"])}</a></p><!-- /bap-pilar -->')
+
+
+def _tirar(wp: WordPress, ids: list[int]) -> None:
+    for pid in ids:
+        try:
+            raw = wp.get_post(pid)["content"]["raw"]
+            novo = re.sub(r"<!-- bap-pilar -->.*?<!-- /bap-pilar -->\s*", "", raw, flags=re.S)
+            if novo != raw:
+                wp.update_post(pid, {"content": novo})
+        except Exception:  # noqa: BLE001
+            pass
+
+
+def _ligar(blog: Blog, wp: WordPress, reg: dict) -> list[str]:
+    """Poe o link de volta nos artigos quando (e so quando) a pagina-pilar esta publicada."""
+    out = []
+    for tema, pil in reg.items():
+        if pil.get("ligado") or not pil.get("id"):
+            continue
+        try:
+            p = wp.get_post(pil["id"])
+        except Exception:  # noqa: BLE001
+            continue
+        if p.get("status") != "publish" or "?p=" in (p.get("link") or "?p="):
+            continue
+        pil["url"] = p["link"]
+        n = 0
+        for pid in pil["ids"]:
+            try:
+                raw = wp.get_post(pid)["content"]["raw"]
+                if "<!-- bap-pilar -->" not in raw:
+                    wp.update_post(pid, {"content": raw + "\n" + _blocos(blog, pil)})
+                    n += 1
+            except Exception:  # noqa: BLE001
+                pass
+        pil["ligado"] = True
+        out.append(f"{tema}: pilar publicado {pil['url']} ({n} artigos ligados)")
+    return out
 
 
 def rodar(blog: Blog, max_novos: int = 3) -> list[str]:
     wp = WordPress(blog)
+    reg = read_json(blog.data_dir / "pilares.json", {})
+    # pilares da primeira versao (titulo misturado de idiomas e links para rascunho): apaga o rascunho e refaz
+    for tema in [t for t, v in reg.items() if "ligado" not in v]:
+        v = reg.pop(tema)
+        _tirar(wp, v.get("ids", []))
+        try:
+            wp.session.delete(f"{wp.base}/posts/{v['id']}", params={"force": "true"}, timeout=60)
+        except Exception:  # noqa: BLE001
+            pass
+    out = _ligar(blog, wp, reg)
+    write_json(blog.data_dir / "pilares.json", reg)
     seo = read_json(blog.data_dir / "seo.json", {})
     por_url = {p["link"]: p["id"] for p in wp.all_posts()}
     posts = [{"url": p["url"], "titulo": _h.unescape(p.get("titulo") or ""), "id": por_url.get(p["url"])} for p in seo.get("posts") or [] if por_url.get(p["url"])]
-    reg = read_json(blog.data_dir / "pilares.json", {})
     usados = {u for v in reg.values() for u in v["membros"]}
     livres = [p for p in posts if p["url"] not in usados]
-    if len(livres) < 4:
-        return ["poucos artigos soltos para novos pilares"]
-    out = []
+    if len(livres) < 4 or len(reg) >= 6:
+        return out or ["poucos artigos soltos para novos pilares"]
     for g in _grupos(blog, livres)[:max_novos]:
         if g["tema"] in reg:
             continue
@@ -75,21 +127,12 @@ def rodar(blog: Blog, max_novos: int = 3) -> list[str]:
             continue
         if not pil or not pil["url"]:
             continue
+        pil["ligado"] = False
         reg[g["tema"]] = {**pil, "quando": datetime.now().isoformat(timespec="minutes")}
         write_json(blog.data_dir / "pilares.json", reg)
-        bloco = (f'<!-- bap-pilar --><p class="bap-pilar" style="margin:26px 0;padding:14px 18px;border-left:4px solid #e8590c;background:#fff7ed">'
-                 f'{_h.escape(LEIA.get(blog.language_code, LEIA["en"]))}: <a href="{_h.escape(pil["url"])}">{_h.escape(pil["titulo"])}</a></p><!-- /bap-pilar -->')
-        n = 0
-        for pid in pil["ids"]:  # link de volta em cada artigo do grupo
-            try:
-                raw = wp.get_post(pid)["content"]["raw"]
-                if "<!-- bap-pilar -->" in raw:
-                    continue
-                wp.update_post(pid, {"content": raw + "\n" + bloco})
-                n += 1
-            except Exception:  # noqa: BLE001
-                pass
-        out.append(f"{g['tema']}: pilar {pil['url']} ({n} artigos ligados)")
+        out.append(f"{g['tema']}: pilar criado como {pil.get('status')} ({pil['url']}); os links nos artigos entram quando ele for publicado")
+    out += _ligar(blog, wp, reg)
+    write_json(blog.data_dir / "pilares.json", reg)
     if out:
-        registrar(blog.data_dir, "paginas-pilar", f"{len([o for o in out if 'pilar http' in o])} paginas-pilar criadas e ligadas aos artigos", blog.url, out[:10])
+        registrar(blog.data_dir, "paginas-pilar", f"{len(out)} novidades nas paginas-pilar", blog.url, out[:10])
     return out or ["nenhum grupo novo"]
