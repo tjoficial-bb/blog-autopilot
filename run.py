@@ -258,7 +258,7 @@ def read_json_safe(p):
 
 def main() -> None:
     ap = argparse.ArgumentParser(description="Blog Autopilot")
-    ap.add_argument("acao", choices=["amazon-titulos","amazon-links","publicar-post","apagar-post","despublicar","amazon-pautas","check", "analisar", "pautas", "escrever", "diario", "pedidos", "atualizar", "nicho", "ofertas", "catalogo", "produto-pautas", "arrumar-wp", "rascunhos", "aprovar", "seo", "indexar", "capas", "config-site", "bing", "duplicados", "confianca", "links-internos", "minutos-registrar", "minutos-ok", "idioma", "concorrencia", "links", "trocar-link", "volumes", "expandir", "backlinks", "consumo", "lead-config", "aluguel-ranking", "aluguel-estrategia", "aluguel-conectar", "aluguel-relatorio", "dominio", "aluguel-landing", "corrigir-textos", "refazer-layout", "remover-trechos", "ga4", "plugin", "home", "indexar-auto", "acoes-auto", "conteudo-auto", "gsc-diario", "plataformas", "logo", "configuracoes", "velocidade", "ofertas-drcash", "temas", "temas-decidir", "velocidade-auto", "adsense-nichos", "dominios-expirados", "aluguel-palavras", "aluguel-cobertura", "adsense-pronto", "concorrentes-aluguel", "adulto-estrutura", "adulto-pesquisa", "adulto-serp", "mercados", "posicoes", "ativo-lote", "wp-teste", "tema", "marca", "serp", "fotos", "stats", "crm-acesso", "tendencias"])
+    ap.add_argument("acao", choices=["amazon-titulos","amazon-links","publicar-post","apagar-post","despublicar","amazon-pautas","check", "analisar", "pautas", "escrever", "diario", "pedidos", "atualizar", "nicho", "ofertas", "catalogo", "produto-pautas", "arrumar-wp", "rascunhos", "aprovar", "seo", "indexar", "capas", "config-site", "bing", "duplicados", "confianca", "links-internos", "minutos-registrar", "minutos-ok", "idioma", "concorrencia", "links", "trocar-link", "volumes", "expandir", "backlinks", "consumo", "lead-config", "aluguel-ranking", "aluguel-estrategia", "aluguel-conectar", "aluguel-relatorio", "dominio", "aluguel-landing", "corrigir-textos", "refazer-layout", "remover-trechos", "ga4", "plugin", "home", "indexar-auto", "acoes-auto", "conteudo-auto", "gsc-diario", "plataformas", "logo", "configuracoes", "velocidade", "ofertas-drcash", "temas", "temas-decidir", "velocidade-auto", "adsense-nichos", "dominios-expirados", "aluguel-palavras", "aluguel-cobertura", "adsense-pronto", "concorrentes-aluguel", "adulto-estrutura", "adulto-pesquisa", "adulto-serp", "mercados", "posicoes", "ativo-lote", "wp-teste", "tema", "marca", "serp", "fotos", "stats", "crm-acesso", "tendencias", "backlinks-enviar"])
     ap.add_argument("blog", nargs="?")
     ap.add_argument("--kw", help="palavra-chave especifica (pula a fila)")
     ap.add_argument("--n", type=int, default=30, help="quantas pautas gerar")
@@ -1173,6 +1173,66 @@ def main() -> None:
                 consumo.run()
             except Exception as e:  # noqa: BLE001
                 print("consumo:", e)
+        return
+
+    if args.acao == "backlinks-enviar":  # envia os e-mails de backlink escolhidos no painel, pela caixa da Hostinger
+        import random
+        import time as _t
+        from autopilot import backlinks as _bl, email_envio
+        from autopilot.storage import read_json as _rj, registrar as _reg, write_json as _wj
+        LIMITE = 25  # por rodada: caixa nova que dispara muito vai para o spam
+        for key, b in blogs.items():
+            if args.blog and key != args.blog:
+                continue
+            if not args.blog:
+                continue
+            dados = _rj(b.data_dir / "backlinks.json", {})
+            st = _rj(b.data_dir / "backlinks_status.json", {})
+            env = _rj(b.data_dir / "backlinks_envios.json", [])
+            ja = {e["email"].lower() for e in env if e.get("ok")}
+            pedidos = [x for x in (args.kw or "").split(",") if x.strip()]
+            todas = {o["id"]: o for o in dados.get("oportunidades") or []}
+            fila, pulados = [], []
+            for i_ in pedidos:
+                o = todas.get(i_.strip())
+                if not o:
+                    continue
+                mail = (o.get("email") or "").strip().lower()
+                if not mail or st.get(o["id"]) in ("enviado", "conseguiu") or mail in ja or not o.get("assunto") or not o.get("corpo"):
+                    pulados.append(o.get("dominio"))
+                    continue
+                fila.append(o)
+                ja.add(mail)
+            fila = fila[:LIMITE]
+            print(f"[{key}] ENVIO: {len(fila)} e-mails na fila (limite {LIMITE}), {len(pulados)} pulados (sem e-mail ou ja enviados)")
+            if not fila:
+                continue
+            nome = (b.get("nome_remetente") or b.url.replace("https://", "").replace("http://", "").strip("/"))
+            try:
+                smtp = email_envio.conectar()
+            except Exception as e:  # noqa: BLE001
+                print(f"[{key}] ERRO SMTP: {str(e)[:200]}")
+                continue
+            ok = 0
+            for n, o in enumerate(fila, 1):
+                try:
+                    smtp.send_message(email_envio.montar(o["email"], o["assunto"], o["corpo"], nome=nome, responder_para=email_envio.USUARIO))
+                    st[o["id"]] = "enviado"
+                    env.append({"quando": __import__("datetime").datetime.now().isoformat(timespec="seconds"), "id": o["id"], "dominio": o["dominio"], "email": o["email"], "ok": True})
+                    ok += 1
+                    print(f"[{key}] enviado {n}/{len(fila)}: {o['dominio']} -> {o['email']}")
+                except Exception as e:  # noqa: BLE001
+                    env.append({"quando": __import__("datetime").datetime.now().isoformat(timespec="seconds"), "id": o["id"], "dominio": o["dominio"], "email": o["email"], "ok": False, "erro": str(e)[:150]})
+                    print(f"[{key}] FALHOU {o['dominio']}: {str(e)[:150]}")
+                _wj(b.data_dir / "backlinks_status.json", st)
+                _wj(b.data_dir / "backlinks_envios.json", env[-500:])
+                if n < len(fila):
+                    _t.sleep(random.uniform(20, 45))  # intervalo humano entre envios
+            try:
+                smtp.quit()
+            except Exception:  # noqa: BLE001
+                pass
+            _reg(b.data_dir, "backlinks enviados", f"{ok} e-mails de backlink enviados por {email_envio.USUARIO}", detalhes=[x["dominio"] for x in fila])
         return
 
     if args.acao == "backlinks":

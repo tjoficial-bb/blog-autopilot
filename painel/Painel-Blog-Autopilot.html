@@ -360,6 +360,8 @@ h2{font-size:clamp(24px,3vw,32px);margin:8px 0 6px}
   <div class="kpis" id="blKpi" style="margin-top:14px"></div>
   <h2 style="margin-top:24px">Sites para contatar</h2>
   <div class="row" style="margin-bottom:10px"><select id="blF" style="max-width:240px"><option value="novo">Para enviar</option><option value="enviado">Já enviados</option><option value="conseguiu">Conseguiram o link</option><option value="descartado">Descartados</option><option value="">Todos</option></select><span class="mut" id="blN"></span></div>
+  <div class="card" id="blEnv" style="margin-bottom:12px"><p class="mut" style="margin:0 0 8px">Envio direto pela caixa de e-mail do site (Hostinger), sem abrir o e-mail. Marque os sites e clique em enviar. Cada rodada manda no máximo 25, com pausa de 20 a 45 segundos entre eles, para não cair no spam.</p>
+   <div class="row"><button class="b g s" id="blSelTodos">Selecionar todos com e-mail</button><button class="b g s" id="blSelNenhum">Limpar seleção</button><button class="b" id="blEnviar">Enviar selecionados</button></div><p class="mut" id="blSelN" style="margin:6px 0 0"></p></div>
   <div id="blOps"></div>
   <h2 style="margin-top:24px">Quem já linka para você</h2>
   <div class="scroll"><table class="stack"><thead><tr><th>Site</th><th class="n">Links</th></tr></thead><tbody id="blDom"></tbody></table></div>
@@ -550,7 +552,7 @@ async function pedido(nome,itens,msg){
   await gh(`/contents/pedidos/${stamp()}-${nome}.yaml`,{method:"PUT",body:JSON.stringify({message:"Pedido pelo painel: "+nome,content:b64(y),branch:"main"})});
   toast(msg||"Pedido enviado. O sistema começa em 1 a 2 minutos; acompanhe em Atividade.");setTimeout(loadRuns,8000);
 }
-const RAPIDAS=["tema","marca","plugin","status","bing","config-site","pedido-rapido","seo","links","concorrencia","trocar-link","backlinks"];
+const RAPIDAS=["tema","marca","plugin","status","bing","config-site","pedido-rapido","seo","links","concorrencia","trocar-link","backlinks","backlinks-enviar"];
 async function acao(acao,blog="",keyword="",msg){
   if(!RAPIDAS.includes(acao))return pedido((blog||"todos")+"-"+acao,[{blog,acao,...(keyword?{keyword}:{})}],msg||"Pedido na fila. Acompanhe em Início → Seus pedidos.");
   await gh("/actions/workflows/diario.yml/dispatches",{method:"POST",body:JSON.stringify({ref:"main",inputs:{acao,blog,keyword}})});
@@ -1323,6 +1325,10 @@ $("lBody").addEventListener("click",e=>{const x=e.target.closest("button[data-lx
   run(()=>acao("trocar-link",k,l.url+" => "+novo,"Trocando o link em todos os posts. Leva 1 a 2 minutos."))({currentTarget:b})});
 $("lAud").addEventListener("click",e=>{const b=e.target.closest("button[data-lm]");if(!b)return;const k=$("gBlog").value;run(()=>pedido(k+"-melhorar",[{blog:k,atualizar:b.dataset.lm}],"Melhorando o post. Acompanhe em Início → Seus pedidos."))({currentTarget:b})});
 const TIPO_BL={recursos:"página de links úteis",autoajuda:"grupo de autoajuda / associação",convidado:"aceita artigo de convidado"};
+const BLSEL=new Set();
+function blSelN(){const n=BLSEL.size;$("blSelN").textContent=n?`${n} selecionado${n>1?"s":""}. Serão enviados (até 25 por vez) por sac@brasmed.de.`:"Nenhum selecionado.";$("blEnviar").textContent=n?`Enviar ${Math.min(n,25)} selecionado${n>1?"s":""}`:"Enviar selecionados"}
+function blEnviarIds(k,ids,rotulo){if(!ids.length)return false;if(!confirm(`Enviar ${ids.length} e-mail${ids.length>1?"s":""} de backlink agora pela caixa sac@brasmed.de?\n\n${rotulo}\n\nO envio não pode ser desfeito. A senha da caixa precisa estar no GitHub (Secret SMTP_PASSWORD).`))return false;
+  return acao("backlinks-enviar",k,ids.slice(0,25).join(","),"Enviando os e-mails. Leva alguns minutos (pausa entre cada um). Depois clique em Atualizar dados para ver o status.")}
 function renderBl(){const k=$("gBlog").value,B=D.blogs[k]?.backlinks,S=D.blogs[k]?.backlinks_status||{};
   const ops=(B?.oportunidades||[]).map(o=>({...o,status:S[o.id]||o.status||"novo"}));const m=B?.monitor||{};
   $("blData").textContent=B?"Atualizado em "+quando(B.atualizado):"Ainda não buscado neste blog.";
@@ -1330,16 +1336,22 @@ function renderBl(){const k=$("gBlog").value,B=D.blogs[k]?.backlinks,S=D.blogs[k
   $("blKpi").innerHTML=B?kpi(m.erro?"–":num(m.total),"links para o site (Bing)")+kpi(num((m.dominios||[]).length),"sites que linkam"+(ant?` (antes ${ant.dominios})`:""))+kpi(num(cnt("novo")),"para enviar")+kpi(num(cnt("enviado")),"e-mails enviados")+kpi(num(cnt("conseguiu")),"links conquistados","ok"):"";
   const f=$("blF").value,L=ops.filter(o=>!f||o.status===f);$("blN").textContent=`${L.length} sites`;
   $("blOps").innerHTML=L.map(o=>{const mail=o.email?`mailto:${encodeURIComponent(o.email)}?subject=${encodeURIComponent(o.assunto||"")}&body=${encodeURIComponent(o.corpo||"")}`:"";
-    return `<div class="card" style="margin-bottom:12px"><div class="row" style="justify-content:space-between"><h3 style="word-break:break-all">${esc(o.dominio)}</h3><span class="tag">${esc(TIPO_BL[o.tipo]||o.tipo)}</span></div>
+    const sel=o.email&&o.status==="novo"?`<label style="display:flex;gap:8px;align-items:center;margin:0 0 6px"><input type="checkbox" data-blsel="${esc(o.id)}" ${BLSEL.has(o.id)?"checked":""} style="width:auto">Selecionar para envio</label>`:"";
+    return `<div class="card" style="margin-bottom:12px">${sel}<div class="row" style="justify-content:space-between"><h3 style="word-break:break-all">${esc(o.dominio)}</h3><span class="tag">${esc(TIPO_BL[o.tipo]||o.tipo)}</span></div>
     <p class="mut" style="margin:4px 0"><a href="${esc(o.url)}" target="_blank" rel="noopener">${esc(o.titulo||o.url)}</a> · ${esc(o.motivo||"")}</p>
     <p style="margin:4px 0">Artigo sugerido: <a href="${esc(o.artigo)}" target="_blank" rel="noopener">${esc(o.artigo_titulo||o.artigo)}</a></p>
     <p style="margin:4px 0">Para: <b>${esc(o.email||"sem e-mail — use o formulário de contato")}</b>${o.contato?` · <a href="${esc(o.contato)}" target="_blank" rel="noopener">página de contato</a>`:""}</p>
     <p style="margin:8px 0 4px"><b>${esc(o.assunto||"")}</b></p><textarea readonly rows="7" style="width:100%;font:inherit;font-size:14px">${esc(o.corpo||"")}</textarea>
-    <div class="row" style="margin-top:8px">${mail?`<a class="b s" href="${mail}">Abrir no e-mail</a>`:""}<button class="b g s" data-blc="${esc(o.id)}">Copiar texto</button>${o.status!=="enviado"?`<button class="b g s" data-bls="${esc(o.id)}" data-st="enviado">Marquei como enviado</button>`:""}${o.status!=="conseguiu"?`<button class="b g s" data-bls="${esc(o.id)}" data-st="conseguiu">Conseguiu o link</button>`:""}${o.status!=="descartado"?`<button class="b g s" data-bls="${esc(o.id)}" data-st="descartado">Descartar</button>`:""}</div></div>`}).join("")||`<p class="mut">${B?"Nada aqui.":"Clique em Buscar agora. Leva uns 3 minutos."}</p>`;
+    <div class="row" style="margin-top:8px">${o.email&&o.status==="novo"?`<button class="b s" data-blenv="${esc(o.id)}">Enviar por aqui</button>`:""}${mail?`<a class="b g s" href="${mail}">Abrir no e-mail</a>`:""}<button class="b g s" data-blc="${esc(o.id)}">Copiar texto</button>${o.status!=="enviado"?`<button class="b g s" data-bls="${esc(o.id)}" data-st="enviado">Marquei como enviado</button>`:""}${o.status!=="conseguiu"?`<button class="b g s" data-bls="${esc(o.id)}" data-st="conseguiu">Conseguiu o link</button>`:""}${o.status!=="descartado"?`<button class="b g s" data-bls="${esc(o.id)}" data-st="descartado">Descartar</button>`:""}</div></div>`}).join("")||`<p class="mut">${B?"Nada aqui.":"Clique em Buscar agora. Leva uns 3 minutos."}</p>`;
   $("blDom").innerHTML=(m.dominios||[]).map(d=>`<tr><td>${esc(d.dominio)}</td><td class="n">${num(d.links)}</td></tr>`).join("")||`<tr><td colspan="2" class="mut">${m.erro?esc(m.erro):"Nenhum link encontrado ainda pelo Bing."}</td></tr>`}
 $("blF").addEventListener("change",renderBl);
+$("blSelTodos").addEventListener("click",()=>{const k=$("gBlog").value,S=D.blogs[k]?.backlinks_status||{};(D.blogs[k]?.backlinks?.oportunidades||[]).forEach(o=>{if(o.email&&(S[o.id]||o.status||"novo")==="novo")BLSEL.add(o.id)});renderBl();blSelN()});
+$("blSelNenhum").addEventListener("click",()=>{BLSEL.clear();renderBl();blSelN()});
+$("blEnviar").addEventListener("click",run(()=>{const k=$("gBlog").value,ids=[...BLSEL];const r=blEnviarIds(k,ids,ids.length+" sites selecionados");if(r)BLSEL.clear();return r},()=>({key:"blenv:"+$("gBlog").value+":"+BLSEL.size,label:"Enviar backlinks"})));
+$("blOps").addEventListener("change",e=>{const c=e.target.closest("input[data-blsel]");if(!c)return;c.checked?BLSEL.add(c.dataset.blsel):BLSEL.delete(c.dataset.blsel);blSelN()});
 $("blUpd").addEventListener("click",run(()=>acao("backlinks",$("gBlog").value,"","Buscando sites para backlink. Em uns 3 minutos clique em Atualizar dados."),()=>({key:"bl:"+$("gBlog").value,label:"Backlinks: "+BLOGS[$("gBlog").value].nome})));
-$("blOps").addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;const k=$("gBlog").value;const o=(D.blogs[k]?.backlinks?.oportunidades||[]).find(x=>x.id===(b.dataset.blc||b.dataset.bls));if(!o)return;
+$("blOps").addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;const k=$("gBlog").value;
+  if(b.dataset.blenv){const o=(D.blogs[k]?.backlinks?.oportunidades||[]).find(x=>x.id===b.dataset.blenv);if(o)run(()=>blEnviarIds(k,[o.id],"Para: "+o.email+" ("+o.dominio+")"))({currentTarget:b});return}const o=(D.blogs[k]?.backlinks?.oportunidades||[]).find(x=>x.id===(b.dataset.blc||b.dataset.bls));if(!o)return;
   if(b.dataset.blc){try{await navigator.clipboard.writeText((o.assunto?o.assunto+"\n\n":"")+(o.corpo||""));toast("Texto copiado.")}catch(err){toast("Não deu para copiar; selecione o texto e copie.")}return}
   run(async()=>{const S=await readJSON(`data/${k}/backlinks_status.json`)||{};S[o.id]=b.dataset.st;await putFile(`data/${k}/backlinks_status.json`,JSON.stringify(S,null,2),"Backlink "+o.dominio+": "+b.dataset.st);D.blogs[k].backlinks_status=S;renderBl();toast("Salvo.")})({currentTarget:b})});
 function renderConsumo(){const C=D.consumo;if(!C){$("cnCards").innerHTML='<p class="mut">Ainda sem dados. Clique em Atualizar agora.</p>';return}
