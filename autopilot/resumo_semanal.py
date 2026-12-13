@@ -74,6 +74,9 @@ def _bloco(b: Blog) -> list[str]:
     pins = read_json(d / "pins.json", {})
     if pins:
         L.append(f"  Pinterest: {len(pins)} pins prontos (imagem vertical) | feed: {b.url.rstrip('/')}/feed/")
+    sa = read_json(d / "seo_saude.json", {})
+    if sa:
+        L.append("  SEO: " + ("; ".join(sa.get("problemas") or []) or "sem problemas") + f" ({sa.get('data', '')})")
     la = read_json(d / "links_afiliado.json", {})
     if la.get("problemas"):
         L.append(f"  ATENCAO: {len(la['problemas'])} link(s) de afiliado com problema (ver painel)")

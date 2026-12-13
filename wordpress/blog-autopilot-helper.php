@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Blog Autopilot Helper
  * Description: Blog Autopilot: campos SEO (Rank Math/Yoast/All in One SEO) pela API, barra de CTA no celular, robots.txt liberado para IAs, /llms.txt e aviso IndexNow (Bing/ChatGPT) ao publicar.
- * Version: 1.81
+ * Version: 1.82
  *
  * Instalacao: envie este arquivo para wp-content/mu-plugins/ (crie a pasta se nao existir).
  * Ou compacte em .zip e instale em Plugins > Adicionar novo > Enviar plugin.
@@ -19,7 +19,7 @@ if (defined('BAP_CARREGADO') || function_exists('bap_indexnow_key')) {
     return;
 }
 define('BAP_CARREGADO', __FILE__);
-defined('BAP_VERSION') || define('BAP_VERSION', '1.81');
+defined('BAP_VERSION') || define('BAP_VERSION', '1.82');
 // Seguranca: se este arquivo causar um erro fatal, volta sozinho para a copia anterior (.bak) no proximo acesso
 register_shutdown_function(function () {
     $e = error_get_last();
@@ -2143,6 +2143,15 @@ add_action('wp_head', function () {
     $logo = get_site_icon_url(512);
     $org = array('@type' => 'Organization', '@id' => $home . '#org', 'name' => $nome, 'url' => $home);
     if ($logo) $org['logo'] = array('@type' => 'ImageObject', 'url' => $logo);
+    $neg = get_option('bap_negocio');
+    if (is_array($neg) && !empty($neg['nome'])) {   // negocio local (aluguel de sites): LocalBusiness com cidade e contato
+        $org['@type'] = array('Organization', 'LocalBusiness');
+        $org['name'] = $neg['nome'];
+        if (!empty($neg['telefone'])) $org['telephone'] = $neg['telefone'];
+        $org['address'] = array('@type' => 'PostalAddress', 'addressLocality' => $neg['cidade'] ?? '', 'addressRegion' => $neg['uf'] ?? '', 'addressCountry' => $neg['pais'] ?? 'BR');
+        if (!empty($neg['cidade'])) $org['areaServed'] = array('@type' => 'City', 'name' => $neg['cidade']);
+        $org['openingHours'] = 'Mo-Su 00:00-23:59';
+    }
     $g[] = $org;
     $web = apply_filters('bap_website_schema', array('@type' => 'WebSite', '@id' => $home . '#site', 'url' => $home, 'name' => $nome,
         'inLanguage' => get_bloginfo('language'), 'publisher' => array('@id' => $home . '#org')));
@@ -2165,6 +2174,12 @@ add_action('wp_head', function () {
                 $a['image'] = $imgs;
             }
             $g[] = $a;
+        }
+        if (preg_match('#<ol[^>]*>(.*?)</ol>#is', $p->post_content, $ol) && preg_match_all('#<li[^>]*>(.*?)</li>#is', $ol[1], $li) && count($li[1]) >= 3
+            && preg_match('/^(how to|como|wie|c[oó]mo|comment)\b|passo a passo|step[- ]by[- ]step|schritt/i', wp_strip_all_tags($t))) {
+            $passos = array();
+            foreach (array_slice($li[1], 0, 12) as $i => $x) $passos[] = array('@type' => 'HowToStep', 'position' => $i + 1, 'text' => trim(wp_strip_all_tags($x)));
+            $g[] = array('@type' => 'HowTo', '@id' => $url . '#howto', 'name' => wp_strip_all_tags($t), 'step' => $passos);
         }
         $itens = array(array('@type' => 'ListItem', 'position' => 1, 'name' => $nome, 'item' => $home));
         $c = get_the_category($p->ID);
@@ -2249,4 +2264,52 @@ add_action('rest_api_init', function () {
                 'pings' => get_option('default_ping_status') === 'closed' && trim((string) get_option('ping_sites')) === ''));
         },
     ));
+});
+
+// ---------------------------------------------------------------------------------------------
+// 17. Redirect automatico ao mudar o endereco, log de 404 e relatorio de saude do SEO
+// ---------------------------------------------------------------------------------------------
+add_action('post_updated', function ($id, $depois, $antes) {
+    if ($depois->post_status !== 'publish' || $antes->post_status !== 'publish' || $depois->post_name === $antes->post_name) return;
+    $novo = '/' . trim((string) parse_url(get_permalink($depois), PHP_URL_PATH), '/');
+    $de = preg_replace('#/[^/]+$#', '/' . $antes->post_name, $novo);
+    $para = get_permalink($depois);
+    if ($de && $de !== '/' && $para) { $m = get_option('bap_redirects', array()); $m[$de] = $para; update_option('bap_redirects', $m, false); }
+}, 10, 3);
+add_action('template_redirect', function () {
+    if (!is_404()) return;
+    $c = parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH);
+    if (!$c || preg_match('#\.(php|jpg|jpeg|png|gif|webp|css|js|ico|map|txt|xml)$#i', $c) || preg_match('#wp-(admin|content|includes|json)#', $c)) return;
+    $l = get_option('bap_404', array());
+    $l[$c] = array('n' => ($l[$c]['n'] ?? 0) + 1, 'ultimo' => current_time('Y-m-d'));
+    if (count($l) > 300) { uasort($l, function ($a, $b) { return $b['n'] <=> $a['n']; }); $l = array_slice($l, 0, 200, true); }
+    update_option('bap_404', $l, false);
+}, 99);
+add_action('rest_api_init', function () {
+    $perm = function () { return current_user_can('manage_options'); };
+    register_rest_route('autopilot/v1', '/negocio', array('methods' => 'POST', 'permission_callback' => $perm, 'callback' => function ($req) {
+        $b = $req->get_json_params();
+        update_option('bap_negocio', array_map('sanitize_text_field', array_intersect_key((array) $b, array_flip(array('nome', 'telefone', 'cidade', 'uf', 'pais')))), false);
+        return array('ok' => true);
+    }));
+    register_rest_route('autopilot/v1', '/saude', array('methods' => 'GET', 'permission_callback' => $perm, 'callback' => function () {
+        $posts = get_posts(array('numberposts' => 1000, 'post_status' => 'publish', 'post_type' => array('post', 'page')));
+        $sem_desc = array(); $titulos = array(); $noindex = array(); $sem_img = array();
+        foreach ($posts as $p) {
+            $d = get_post_meta($p->ID, 'rank_math_description', true);
+            if (!$d && !has_excerpt($p)) $sem_desc[] = $p->ID;
+            $t = get_post_meta($p->ID, 'rank_math_title', true) ?: get_the_title($p);
+            $titulos[mb_strtolower(trim($t))][] = $p->ID;
+            $rb = get_post_meta($p->ID, 'rank_math_robots', true);
+            if ($rb && in_array('noindex', (array) $rb, true)) $noindex[] = $p->ID;
+            if ($p->post_type === 'post' && !has_post_thumbnail($p)) $sem_img[] = $p->ID;
+        }
+        $dup = array(); foreach ($titulos as $t => $ids) if (count($ids) > 1) $dup[] = $ids;
+        $l = get_option('bap_404', array()); uasort($l, function ($a, $b) { return $b['n'] <=> $a['n']; });
+        require_once ABSPATH . 'wp-admin/includes/plugin.php';
+        $seo = array(); foreach ((array) get_option('active_plugins', array()) as $f) if (preg_match('#^(all-in-one-seo|wordpress-seo|seo-by-rank-math)#', $f)) $seo[] = $f;
+        return array('versao' => defined('BAP_VERSION') ? BAP_VERSION : '', 'paginas' => count($posts), 'sem_descricao' => $sem_desc, 'titulos_duplicados' => $dup,
+            'noindex' => $noindex, 'sem_imagem' => $sem_img, 'top_404' => array_slice($l, 0, 15, true), 'redirects' => count((array) get_option('bap_redirects', array())),
+            'blog_public' => (int) get_option('blog_public'), 'permalinks' => get_option('permalink_structure'), 'seo_proprio' => bap_seo_on(), 'plugins_seo' => $seo);
+    }));
 });
