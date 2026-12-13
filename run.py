@@ -623,6 +623,11 @@ def main() -> None:
                 print(f"[{key}] ERRO ajustes-wp: {traceback.format_exc()[-300:]}")
         return
 
+    if args.acao == "seo-saude" and (args.kw or "") == "conteudo":
+        from autopilot import auditoria_conteudo
+        print("AUDITORIA DE CONTEUDO:", *auditoria_conteudo.rodar(blogs, args.blog or ""), sep="\n  ")
+        return
+
     if args.acao == "seo-saude":
         from autopilot import seo_saude
         print("SEO SAUDE:", *seo_saude.rodar(blogs, args.blog or "", (args.kw or "") != "ver"), sep="\n  ")
