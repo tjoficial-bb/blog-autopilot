@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Blog Autopilot Helper
  * Description: Blog Autopilot: campos SEO (Rank Math/Yoast/All in One SEO) pela API, barra de CTA no celular, robots.txt liberado para IAs, /llms.txt e aviso IndexNow (Bing/ChatGPT) ao publicar.
- * Version: 1.73
+ * Version: 1.74
  *
  * Instalacao: envie este arquivo para wp-content/mu-plugins/ (crie a pasta se nao existir).
  * Ou compacte em .zip e instale em Plugins > Adicionar novo > Enviar plugin.
@@ -19,7 +19,7 @@ if (defined('BAP_CARREGADO') || function_exists('bap_indexnow_key')) {
     return;
 }
 define('BAP_CARREGADO', __FILE__);
-defined('BAP_VERSION') || define('BAP_VERSION', '1.73');
+defined('BAP_VERSION') || define('BAP_VERSION', '1.74');
 // Seguranca: se este arquivo causar um erro fatal, volta sozinho para a copia anterior (.bak) no proximo acesso
 register_shutdown_function(function () {
     $e = error_get_last();
@@ -2074,3 +2074,9 @@ JS;
       . '<div class="foot" id="fim"></div></main>' . bap_manual_bloco() . '<script>var C=' . wp_json_encode($cfg) . ';' . $js . '</script><script>' . bap_manual_js() . '</script></body></html>';
     return $html;
 }
+
+
+// 15. Pinterest: confirmacao de posse do site (mesma conta para todos os sites)
+add_action('wp_head', function () {
+    echo '<meta name="p:domain_verify" content="218d55bae2a66ecc4a03b38f575b1324"/>' . "\n";
+}, 1);
