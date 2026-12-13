@@ -32,7 +32,8 @@ def mapear(blogs) -> list[dict]:
             continue
         try:
             lst = _posts(blogs[k])
-        except Exception:  # noqa: BLE001
+        except Exception as e:  # noqa: BLE001
+            print(f'[{k}] hreflang: nao consegui ler os artigos ({str(e)[:80]})')
             continue
         res = llm.structured(
             "Lista A (alemao, site base):\n" + "\n".join(f"{i}. {p['t']}" for i, p in enumerate(base)) +
@@ -40,11 +41,12 @@ def mapear(blogs) -> list[dict]:
             "\n\nLigue cada artigo da lista B ao artigo da lista A que trata do MESMO assunto (traducao/equivalente). "
             "So pares em que voce tem certeza; ignore o resto. Um artigo de A so pode ter um par.",
             SCHEMA, max_tokens=8000, tag="hreflang")
-        usados = set()
+        usados, usados_b = set(), set()
         for par in res.get("pares", []):
             a, b = par["base"], par["outro"]
-            if 0 <= a < len(base) and 0 <= b < len(lst) and a not in usados:
+            if 0 <= a < len(base) and 0 <= b < len(lst) and a not in usados and b not in usados_b:
                 usados.add(a)
+                usados_b.add(b)
                 grupos[a][k] = (lst[b]["id"], lst[b]["url"])
     return [g for g in grupos.values() if len(g) > 1]
 
