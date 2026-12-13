@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Blog Autopilot Helper
  * Description: Blog Autopilot: campos SEO (Rank Math/Yoast/All in One SEO) pela API, barra de CTA no celular, robots.txt liberado para IAs, /llms.txt e aviso IndexNow (Bing/ChatGPT) ao publicar.
- * Version: 1.78
+ * Version: 1.79
  *
  * Instalacao: envie este arquivo para wp-content/mu-plugins/ (crie a pasta se nao existir).
  * Ou compacte em .zip e instale em Plugins > Adicionar novo > Enviar plugin.
@@ -19,7 +19,7 @@ if (defined('BAP_CARREGADO') || function_exists('bap_indexnow_key')) {
     return;
 }
 define('BAP_CARREGADO', __FILE__);
-defined('BAP_VERSION') || define('BAP_VERSION', '1.78');
+defined('BAP_VERSION') || define('BAP_VERSION', '1.79');
 // Seguranca: se este arquivo causar um erro fatal, volta sozinho para a copia anterior (.bak) no proximo acesso
 register_shutdown_function(function () {
     $e = error_get_last();
@@ -1218,7 +1218,9 @@ add_action('rest_api_init', function () {
     ));
 });
 
+function bap_seo_on() { return (bool) get_option('bap_seo_proprio'); }
 function bap_serp_tem_plugin_seo() {
+    if (bap_seo_on()) return false;
     return defined('RANK_MATH_VERSION') || defined('WPSEO_VERSION') || defined('AIOSEO_VERSION') || class_exists('RankMath');
 }
 
@@ -2117,3 +2119,94 @@ add_action('rss2_item', function () {
 add_filter('rss_enclosure', function ($html) {
     return (strpos($html, 'video/') !== false || strpos($html, 'audio/') !== false) ? '' : $html;
 }, 20);
+
+// ---------------------------------------------------------------------------------------------
+// 15. SEO proprio (substitui All in One SEO / Rank Math / Yoast). So liga por /autopilot/v1/seo-proprio (on/off).
+//     Titulo/descricao/OG ja saem da secao 12; aqui entram robots meta, schema (Organization, WebSite, Article,
+//     BreadcrumbList, FAQPage), sitemap proprio do WordPress e /sitemap.xml redirecionando para ele.
+// ---------------------------------------------------------------------------------------------
+add_action('wp_head', function () {
+    if (!bap_seo_on()) return;
+    $r = 'index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1';
+    if (is_search() || is_404() || is_date() || is_author() || is_tag() || (is_paged() && !is_singular())) $r = 'noindex,follow';
+    echo '<meta name="robots" content="' . esc_attr($r) . '">' . "\n";
+    $g = array();
+    $nome = get_bloginfo('name'); $home = home_url('/');
+    $s = get_option('bap_serp'); if (is_array($s) && !empty($s['nome'])) $nome = $s['nome'];
+    $logo = get_site_icon_url(512);
+    $org = array('@type' => 'Organization', '@id' => $home . '#org', 'name' => $nome, 'url' => $home);
+    if ($logo) $org['logo'] = array('@type' => 'ImageObject', 'url' => $logo);
+    $g[] = $org;
+    $web = apply_filters('bap_website_schema', array('@type' => 'WebSite', '@id' => $home . '#site', 'url' => $home, 'name' => $nome,
+        'inLanguage' => get_bloginfo('language'), 'publisher' => array('@id' => $home . '#org')));
+    $g[] = $web;
+    if (is_singular()) {
+        $p = get_queried_object(); $url = get_permalink($p);
+        $desc = get_post_meta($p->ID, 'rank_math_description', true);
+        if (!$desc) $desc = has_excerpt($p) ? get_the_excerpt($p) : wp_trim_words(wp_strip_all_tags(strip_shortcodes($p->post_content)), 28, '');
+        $t = get_post_meta($p->ID, 'rank_math_title', true); if (!$t) $t = get_the_title($p);
+        if (is_singular('post')) {
+            $a = array('@type' => 'Article', '@id' => $url . '#article', 'headline' => mb_substr(wp_strip_all_tags($t), 0, 110),
+                'description' => trim(preg_replace('/\s+/', ' ', (string) $desc)), 'mainEntityOfPage' => $url, 'inLanguage' => get_bloginfo('language'),
+                'datePublished' => get_the_date('c', $p), 'dateModified' => get_the_modified_date('c', $p),
+                'author' => array('@type' => 'Person', 'name' => get_the_author_meta('display_name', $p->post_author)),
+                'publisher' => array('@id' => $home . '#org'));
+            if (has_post_thumbnail($p)) {
+                $aid = get_post_thumbnail_id($p); $imgs = array(wp_get_attachment_image_url($aid, 'full'));
+                $cr = function_exists('bap_img_crops') ? bap_img_crops($aid) : array();
+                foreach (array('4x3', '1x1') as $k) if (!empty($cr[$k])) $imgs[] = $cr[$k];
+                $a['image'] = $imgs;
+            }
+            $g[] = $a;
+        }
+        $itens = array(array('@type' => 'ListItem', 'position' => 1, 'name' => $nome, 'item' => $home));
+        $c = get_the_category($p->ID);
+        if ($c) $itens[] = array('@type' => 'ListItem', 'position' => 2, 'name' => $c[0]->name, 'item' => get_category_link($c[0]));
+        $itens[] = array('@type' => 'ListItem', 'position' => count($itens) + 1, 'name' => wp_strip_all_tags(get_the_title($p)), 'item' => $url);
+        $g[] = array('@type' => 'BreadcrumbList', '@id' => $url . '#bc', 'itemListElement' => $itens);
+        // FAQ: titulos terminados em "?" seguidos de paragrafo (so com 3 ou mais)
+        if (preg_match_all('#<h[23][^>]*>([^<]{8,160}\?)\s*</h[23]>\s*<p[^>]*>(.*?)</p>#is', $p->post_content, $m, PREG_SET_ORDER) && count($m) >= 3) {
+            $q = array();
+            foreach (array_slice($m, 0, 10) as $x) $q[] = array('@type' => 'Question', 'name' => wp_strip_all_tags($x[1]),
+                'acceptedAnswer' => array('@type' => 'Answer', 'text' => wp_strip_all_tags($x[2])));
+            $g[] = array('@type' => 'FAQPage', '@id' => $url . '#faq', 'mainEntity' => $q);
+        }
+    }
+    echo '<script type="application/ld+json">' . wp_json_encode(array('@context' => 'https://schema.org', '@graph' => $g), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . '</script>' . "\n";
+}, 6);
+
+// sitemap do WordPress: so posts, paginas e categorias (sem autores e tags); /sitemap.xml aponta para ele
+add_filter('wp_sitemaps_enabled', function ($e) { return bap_seo_on() ? true : $e; }, 99);
+add_filter('wp_sitemaps_add_provider', function ($p, $n) { return (bap_seo_on() && $n === 'users') ? false : $p; }, 10, 2);
+add_filter('wp_sitemaps_taxonomies', function ($t) { if (bap_seo_on()) unset($t['post_tag']); return $t; });
+add_action('init', function () {
+    if (!bap_seo_on()) return;
+    $path = trim(parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH), '/');
+    if ($path === 'sitemap.xml' || $path === 'sitemap_index.xml') { wp_redirect(home_url('/wp-sitemap.xml'), 301); exit; }
+}, 1);
+
+add_action('rest_api_init', function () {
+    register_rest_route('autopilot/v1', '/seo-proprio', array(
+        'methods' => array('GET', 'POST'), 'permission_callback' => function () { return current_user_can('manage_options'); },
+        'callback' => function ($req) {
+            require_once ABSPATH . 'wp-admin/includes/plugin.php';
+            $b = $req->get_json_params(); $acao = is_array($b) ? ($b['acao'] ?? '') : '';
+            $ativos = array();
+            foreach ((array) get_option('active_plugins', array()) as $f) {
+                if (preg_match('#^(all-in-one-seo|wordpress-seo|seo-by-rank-math)[^/]*/#', $f)) $ativos[] = $f;
+            }
+            if ($acao === 'on') {
+                if ($ativos) { update_option('bap_seo_plugins_antes', $ativos, false); deactivate_plugins($ativos); }
+                update_option('bap_seo_proprio', 1); flush_rewrite_rules(false);
+                if (function_exists('bap_limpar_cache')) bap_limpar_cache();
+            } elseif ($acao === 'off') {
+                update_option('bap_seo_proprio', 0);
+                $volta = (array) get_option('bap_seo_plugins_antes', array());
+                if ($volta) activate_plugins($volta);
+                flush_rewrite_rules(false);
+                if (function_exists('bap_limpar_cache')) bap_limpar_cache();
+            }
+            return array('ligado' => bap_seo_on(), 'plugins_seo_ativos' => $ativos, 'guardados' => get_option('bap_seo_plugins_antes', array()));
+        },
+    ));
+});
