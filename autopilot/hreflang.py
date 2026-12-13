@@ -87,6 +87,11 @@ def aplicar(blogs, so_ver: bool = False) -> list[str]:
             wp = WordPress(blogs[k])
             r = wp.session.post(f"{blogs[k].url.rstrip('/')}/wp-json/autopilot/v1/hreflang", json={"self": GRUPO[k], "mapa": m}, timeout=90)
             out.append(f"[{k}] hreflang enviado: HTTP {r.status_code} {r.text[:60]}")
+            import requests
+            pid = next(iter(m))
+            alvo = next(p["url"] for p in _posts(blogs[k]) if str(p["id"]) == str(pid))
+            h = requests.get(alvo, params={"bap": "1"}, timeout=40, headers={"User-Agent": "Mozilla/5.0"}).text
+            out.append(f"[{k}] conferencia ao vivo: {alvo} -> " + ("hreflang presente" if 'hreflang="' in h else "SEM hreflang no HTML"))
         except Exception as e:  # noqa: BLE001
             out.append(f"[{k}] hreflang nao enviado: {str(e)[:80]}")
     return out
