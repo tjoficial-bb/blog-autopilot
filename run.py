@@ -660,6 +660,9 @@ def main() -> None:
 
     if args.acao == "youtube":
         from autopilot import youtube
+        if (args.kw or "") == "canal":
+            print("YOUTUBE CANAL:", *youtube.configurar_canal(blogs), sep="\n  ")
+            return
         print("YOUTUBE:", *youtube.rodar(blogs, int(args.kw) if (args.kw or "").isdigit() else 5), sep="\n  ")
         return
 

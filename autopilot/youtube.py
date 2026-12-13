@@ -104,10 +104,10 @@ def rodar(blogs: dict[str, Blog], limite: int = 5) -> list[str]:
     hoje = datetime.now().strftime("%Y-%m-%d")
     resta = limite - sum(1 for v in est.values() if isinstance(v, dict) and str(v.get("quando", ""))[:10] == hoje)
     out: list[str] = []
-    if resta <= 0:
-        return ["limite do dia ja atingido"]
     tok = _token()
     _organizar(tok, est, blogs, out)
+    if resta <= 0:
+        return out + ["limite do dia ja atingido"]
     for key, b in blogs.items():
         vids = read_json(b.data_dir / "videos.json", {})
         for pid, v in vids.items():
@@ -131,3 +131,64 @@ def rodar(blogs: dict[str, Blog], limite: int = 5) -> list[str]:
     if any("youtu.be" in o for o in out):
         registrar(ROOT / "data", "youtube", f"{sum('youtu.be' in o for o in out)} videos publicados no YouTube", None, out[:8])
     return out or ["nada novo para publicar"]
+
+
+def _api(tok: str, metodo: str, url: str, corpo: dict | None = None) -> dict:
+    r = requests.request(metodo, url, timeout=40, headers={"Authorization": f"Bearer {tok}", "Content-Type": "application/json"},
+                         data=json.dumps(corpo) if corpo is not None else None)
+    if not r.ok:
+        raise RuntimeError(f"{metodo} {url.split('?')[0].split('/')[-1]} {r.status_code}: {r.text[:200]}")
+    return r.json() if r.text else {}
+
+
+def configurar_canal(blogs: dict[str, Blog]) -> list[str]:
+    """Descricao, palavras-chave, pais e idioma do canal; descricao das playlists; prateleiras de playlists na pagina do canal.
+    Nao mexe no nome nem na foto do canal (a API do YouTube nao deixa trocar a foto)."""
+    if not configurado():
+        return ["YouTube nao autorizado"]
+    tok = _token()
+    est = read_json(ARQ, {})
+    out: list[str] = []
+    _organizar(tok, est, blogs, out)
+    sites = []
+    for k, b in blogs.items():
+        if k in est.get("_playlists", {}):
+            sites.append((k, b.url.replace("https://", "").strip("/"), b))
+    lista = "\n".join(f"• {s}: https://{s}" for _, s, _ in sites)
+    desc = ("Videos curtos que resumem os artigos dos nossos sites de saude, bem-estar, animais e servicos. "
+            "Cada video tem o link do artigo completo na descricao. / Kurze Videos zu Gesundheit und Wohlbefinden. / "
+            "Short videos about health, wellness and pets.\n\nNossos sites:\n" + lista)
+    chave = " ".join(f'"{s}"' if "." in s else s for _, s, _ in sites) + " saude bem-estar gesundheit health dogs"
+    atual = _api(tok, "GET", "https://www.googleapis.com/youtube/v3/channels?part=brandingSettings&mine=true")
+    it = (atual.get("items") or [{}])[0]
+    if not it.get("id"):
+        return out + ["canal nao encontrado"]
+    br = it.get("brandingSettings", {})
+    ch = br.get("channel", {})
+    ch.update({"description": desc[:1000], "keywords": chave[:450], "defaultLanguage": "pt"})
+    br["channel"] = ch
+    try:
+        _api(tok, "PUT", "https://www.googleapis.com/youtube/v3/channels?part=brandingSettings", {"id": it["id"], "brandingSettings": br})
+        out.append("canal: descricao e palavras-chave atualizadas")
+    except Exception as e:  # noqa: BLE001
+        out.append(f"canal: {str(e)[:160]}")
+    # playlists: titulo/descricao por site
+    for k, s, b in sites:
+        pid = est["_playlists"][k]
+        try:
+            _api(tok, "PUT", "https://www.googleapis.com/youtube/v3/playlists?part=snippet", {"id": pid, "snippet": {
+                "title": s, "description": f"Videos do {s}. Artigo completo: https://{s}", "defaultLanguage": b.language_code}})
+        except Exception as e:  # noqa: BLE001
+            out.append(f"playlist {k}: {str(e)[:120]}")
+    # prateleiras na pagina inicial do canal (uma por site, so na primeira vez)
+    if not est.get("_secoes") and sites:
+        try:
+            _api(tok, "POST", "https://www.googleapis.com/youtube/v3/channelSections?part=snippet,contentDetails", {
+                "snippet": {"type": "multiplePlaylists", "style": "horizontalRow", "title": "Nossos sites", "position": 0},
+                "contentDetails": {"playlists": [est["_playlists"][k] for k, _, _ in sites][:20]}})
+            est["_secoes"] = True
+            write_json(ARQ, est)
+            out.append("pagina do canal: prateleira com as playlists criada")
+        except Exception as e:  # noqa: BLE001
+            out.append(f"prateleira: {str(e)[:160]}")
+    return out
