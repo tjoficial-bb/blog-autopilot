@@ -67,6 +67,10 @@ def _bloco(b: Blog) -> list[str]:
     if yt:
         ynov = sum(1 for v in yt.values() if str(v.get("quando", ""))[:10] >= sem7)
         L.append(f"  YouTube: {len(yt)} videos no canal ({ynov} novos na semana)")
+        est_yt = (read_json(DATA_DIR / "youtube_stats.json", {}).get("videos") or {})
+        mine = [v for k, v in est_yt.items() if k.startswith(b.key + ":")]
+        if mine:
+            L.append(f"  YouTube resultados: {sum(v['views'] for v in mine)} visualizacoes, {sum(v['likes'] for v in mine)} curtidas, {sum(v['comentarios'] for v in mine)} comentarios")
     pins = read_json(d / "pins.json", {})
     if pins:
         L.append(f"  Pinterest: {len(pins)} pins prontos (imagem vertical) | feed: {b.url.rstrip('/')}/feed/")

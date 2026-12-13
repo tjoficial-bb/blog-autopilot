@@ -110,29 +110,56 @@ def rodar(blogs: dict[str, Blog], limite: int = 5) -> list[str]:
     _organizar(tok, est, blogs, out)
     if resta <= 0:
         return out + ["limite do dia ja atingido"]
-    for key, b in blogs.items():
-        vids = read_json(b.data_dir / "videos.json", {})
-        for pid, v in vids.items():
-            k = f"{key}:{pid}"
-            if k in est or resta <= 0:  # (chaves com _ sao controle interno)
-                continue
-            try:
-                mp4 = requests.get(v["video"], timeout=120).content
-                site = b.url.replace("https://", "").strip("/")
-                desc = f"{v.get('titulo', '')}\n\nArtigo completo: {v['url']}\n\n{site}"
-                vid = _enviar(tok, mp4, v.get("titulo") or site, desc, [site, key.split("_")[0]], b.language_code)
-                est[k] = {"video_id": vid, "quando": datetime.now().isoformat(timespec="seconds"), "url": f"https://youtu.be/{vid}"}
-                write_json(ARQ, est)
-                _organizar(tok, est, blogs, out)
-                out.append(f"{key}: https://youtu.be/{vid}")
-                resta -= 1
-            except Exception as e:  # noqa: BLE001
-                out.append(f"{key}:{pid}: ERRO {str(e)[:120]}")
-                if "recusada" in str(e) or "quota" in str(e).lower():
-                    return out
+    # um video de cada blog por vez (senao o brasmed, que tem mais videos, ocupa toda a cota do dia)
+    filas = {key: [(pid, v) for pid, v in read_json(b.data_dir / "videos.json", {}).items() if f"{key}:{pid}" not in est] for key, b in blogs.items()}
+    ordem = []
+    while any(filas.values()):
+        for key in filas:
+            if filas[key]:
+                ordem.append((key, *filas[key].pop(0)))
+    for key, pid, v in ordem:
+        b = blogs[key]
+        k = f"{key}:{pid}"
+        if resta <= 0:
+            break
+        try:
+            mp4 = requests.get(v["video"], timeout=120).content
+            site = b.url.replace("https://", "").strip("/")
+            desc = f"{v.get('titulo', '')}\n\nArtigo completo: {v['url']}\n\n{site}"
+            vid = _enviar(tok, mp4, v.get("titulo") or site, desc, [site, key.split("_")[0]], b.language_code)
+            est[k] = {"video_id": vid, "quando": datetime.now().isoformat(timespec="seconds"), "url": f"https://youtu.be/{vid}"}
+            write_json(ARQ, est)
+            _organizar(tok, est, blogs, out)
+            out.append(f"{key}: https://youtu.be/{vid}")
+            resta -= 1
+        except Exception as e:  # noqa: BLE001
+            out.append(f"{key}:{pid}: ERRO {str(e)[:120]}")
+            if "recusada" in str(e) or "quota" in str(e).lower():
+                break
+    try:
+        out.append(estatisticas(tok, est))
+    except Exception as e:  # noqa: BLE001
+        out.append(f"estatisticas: erro {str(e)[:100]}")
     if any("youtu.be" in o for o in out):
         registrar(ROOT / "data", "youtube", f"{sum('youtu.be' in o for o in out)} videos publicados no YouTube", None, out[:8])
     return out or ["nada novo para publicar"]
+
+
+def estatisticas(tok: str, est: dict) -> str:
+    """Visualizacoes, curtidas e comentarios de cada video (YouTube Data API, 1 unidade de cota por 50 videos)."""
+    ids = {v["video_id"]: k for k, v in est.items() if isinstance(v, dict) and v.get("video_id")}
+    res = {}
+    lista = list(ids)
+    for i in range(0, len(lista), 50):
+        r = requests.get("https://www.googleapis.com/youtube/v3/videos", params={"part": "statistics", "id": ",".join(lista[i:i + 50])},
+                         headers={"Authorization": "Bearer " + tok}, timeout=60)
+        if not r.ok:
+            return f"estatisticas: HTTP {r.status_code} {r.text[:120]}"
+        for it in r.json().get("items", []):
+            st = it.get("statistics", {})
+            res[ids[it["id"]]] = {"views": int(st.get("viewCount", 0)), "likes": int(st.get("likeCount", 0)), "comentarios": int(st.get("commentCount", 0))}
+    write_json(ROOT / "data" / "youtube_stats.json", {"atualizado": datetime.now().isoformat(timespec="seconds"), "videos": res})
+    return f"estatisticas: {len(res)} videos, {sum(v['views'] for v in res.values())} visualizacoes"
 
 
 def _api(tok: str, metodo: str, url: str, corpo: dict | None = None) -> dict:
