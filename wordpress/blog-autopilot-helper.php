@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Blog Autopilot Helper
  * Description: Blog Autopilot: campos SEO (Rank Math/Yoast/All in One SEO) pela API, barra de CTA no celular, robots.txt liberado para IAs, /llms.txt e aviso IndexNow (Bing/ChatGPT) ao publicar.
- * Version: 1.77
+ * Version: 1.78
  *
  * Instalacao: envie este arquivo para wp-content/mu-plugins/ (crie a pasta se nao existir).
  * Ou compacte em .zip e instale em Plugins > Adicionar novo > Enviar plugin.
@@ -155,25 +155,33 @@ add_filter('determine_current_user', function ($user_id) {
 add_filter('robots_txt', function ($output, $public) {
     if (!$public) return $output;
     $bots = array('OAI-SearchBot', 'ChatGPT-User', 'GPTBot', 'PerplexityBot', 'ClaudeBot',
-                  'Claude-SearchBot', 'Google-Extended', 'Bingbot', 'Applebot-Extended');
+                  'Claude-SearchBot', 'Claude-User', 'Google-Extended', 'Bingbot', 'Applebot', 'Applebot-Extended',
+                  'DuckAssistBot', 'Amazonbot', 'meta-externalagent', 'MistralAI-User', 'cohere-ai');
     $out = "\n# Blog Autopilot: AI search crawlers\n";
     foreach ($bots as $b) { $out .= "User-agent: $b\nAllow: /\n\n"; }
     return $output . $out;
 }, 99, 2);
 
-// 4) /llms.txt: indice do site para modelos de IA (lista os 100 posts mais recentes)
+// 4) /llms.txt: indice do site para modelos de IA (prioridade 1: vence o llms.txt vazio de plugins de SEO)
 add_action('init', function () {
     $path = trim(parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH), '/');
     if ($path !== 'llms.txt') return;
+    nocache_headers();
     header('Content-Type: text/plain; charset=utf-8');
-    echo '# ' . get_bloginfo('name') . "\n\n> " . get_bloginfo('description') . "\n\n## Articles\n\n";
-    $posts = get_posts(array('numberposts' => 100, 'post_status' => 'publish'));
+    echo '# ' . get_bloginfo('name') . "\n\n> " . get_bloginfo('description') . "\n\n";
+    echo "## Sitemap\n\n- " . home_url('/sitemap.xml') . "\n\n";
+    $cats = get_categories(array('hide_empty' => true, 'number' => 30));
+    if ($cats) { echo "## Topics\n\n"; foreach ($cats as $c) { echo '- [' . $c->name . '](' . get_category_link($c) . ")\n"; } echo "\n"; }
+    $pages = get_pages(array('number' => 30));
+    if ($pages) { echo "## Pages\n\n"; foreach ($pages as $pg) { echo '- [' . html_entity_decode(get_the_title($pg)) . '](' . get_permalink($pg) . ")\n"; } echo "\n"; }
+    echo "## Articles\n\n";
+    $posts = get_posts(array('numberposts' => 200, 'post_status' => 'publish'));
     foreach ($posts as $p) {
         $desc = wp_strip_all_tags(get_the_excerpt($p));
         echo '- [' . html_entity_decode(get_the_title($p)) . '](' . get_permalink($p) . '): ' . mb_substr($desc, 0, 160) . "\n";
     }
     exit;
-});
+}, 1);
 
 // 5) IndexNow: avisa Bing (que alimenta o ChatGPT Search e o Copilot) quando um post e publicado
 if (!function_exists('bap_indexnow_key')) {
