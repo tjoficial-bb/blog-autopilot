@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Blog Autopilot Helper
  * Description: Blog Autopilot: campos SEO (Rank Math/Yoast/All in One SEO) pela API, barra de CTA no celular, robots.txt liberado para IAs, /llms.txt e aviso IndexNow (Bing/ChatGPT) ao publicar.
- * Version: 1.80
+ * Version: 1.81
  *
  * Instalacao: envie este arquivo para wp-content/mu-plugins/ (crie a pasta se nao existir).
  * Ou compacte em .zip e instale em Plugins > Adicionar novo > Enviar plugin.
@@ -19,7 +19,7 @@ if (defined('BAP_CARREGADO') || function_exists('bap_indexnow_key')) {
     return;
 }
 define('BAP_CARREGADO', __FILE__);
-defined('BAP_VERSION') || define('BAP_VERSION', '1.80');
+defined('BAP_VERSION') || define('BAP_VERSION', '1.81');
 // Seguranca: se este arquivo causar um erro fatal, volta sozinho para a copia anterior (.bak) no proximo acesso
 register_shutdown_function(function () {
     $e = error_get_last();
@@ -2224,6 +2224,29 @@ add_action('rest_api_init', function () {
                 if (function_exists('bap_limpar_cache')) bap_limpar_cache();
             }
             return array('ligado' => bap_seo_on(), 'plugins_seo_ativos' => $ativos, 'guardados' => get_option('bap_seo_plugins_antes', array()));
+        },
+    ));
+});
+
+// ---------------------------------------------------------------------------------------------
+// 16. Ajustes basicos do WordPress pelo painel: /autopilot/v1/ajustes  (acao: leitura | permalinks | pings | todos)
+// ---------------------------------------------------------------------------------------------
+add_action('rest_api_init', function () {
+    register_rest_route('autopilot/v1', '/ajustes', array(
+        'methods' => array('GET', 'POST'), 'permission_callback' => function () { return current_user_can('manage_options'); },
+        'callback' => function ($req) {
+            $b = $req->get_json_params(); $a = is_array($b) ? ($b['acao'] ?? '') : '';
+            $feito = array();
+            if ($a === 'leitura' || $a === 'todos') { update_option('blog_public', 1); $feito[] = 'leitura'; }
+            if ($a === 'permalinks' || $a === 'todos') {
+                if (get_option('permalink_structure') !== '/%postname%/') { update_option('permalink_structure', '/%postname%/'); flush_rewrite_rules(true); }
+                $feito[] = 'permalinks';
+            }
+            if ($a === 'pings' || $a === 'todos') { update_option('default_ping_status', 'closed'); update_option('ping_sites', ''); $feito[] = 'pings'; }
+            return array('feito' => $feito, 'estado' => array(
+                'leitura' => (int) get_option('blog_public') === 1,
+                'permalinks' => get_option('permalink_structure') === '/%postname%/',
+                'pings' => get_option('default_ping_status') === 'closed' && trim((string) get_option('ping_sites')) === ''));
         },
     ));
 });

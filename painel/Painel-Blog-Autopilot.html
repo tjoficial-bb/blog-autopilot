@@ -141,7 +141,7 @@ h2{font-size:clamp(24px,3vw,32px);margin:8px 0 6px}
     <div class="ini-main">
       <details class="sec" open><summary><h3>O que fazer agora</h3><span class="cnt" id="cntSug"></span></summary><div class="body"><div class="sug" id="sug"></div></div></details>
       <details class="sec" open><summary><h3>Rascunhos para aprovar</h3><span class="cnt" id="cntDr"></span></summary><div class="body"><p class="mut" style="margin:0 0 8px">Veja a prévia (precisa estar logado no WordPress) e aprove. Artigo novo é publicado; versão melhorada substitui o post antigo.</p><div class="scroll"><table class="stack"><thead><tr><th>Artigo</th><th>Blog</th><th>Tipo</th><th class="n">Nota</th><th></th></tr></thead><tbody id="dBody"></tbody></table></div></div></details>
-      <details class="sec"><summary><h3>Para você fazer no WordPress</h3><span class="cnt" id="cntMan"></span></summary><div class="body"><p class="mut" style="margin:0 0 6px">Coisas que o sistema não consegue mudar sozinho. Marque quando fizer.</p><div id="manual"></div></div></details>
+      <details class="sec"><summary><h3>Para você fazer no WordPress</h3><span class="cnt" id="cntMan"></span></summary><div class="body"><p class="mut" style="margin:0 0 6px">Marque quando fizer, ou toque em Executar para o sistema fazer por você.</p><button type="button" class="b" id="exTodos" style="margin:0 0 8px">Executar todos os ajustes</button><div id="manual"></div></div></details>
     </div>
     <div class="ini-side">
       <details class="sec" open><summary><h3>Desempenho no Google e no Bing</h3></summary><div class="body" id="novidades"></div></details>
@@ -569,7 +569,7 @@ async function pedido(nome,itens,msg){
   await gh(`/contents/pedidos/${stamp()}-${nome}.yaml`,{method:"PUT",body:JSON.stringify({message:"Pedido pelo painel: "+nome,content:b64(y),branch:"main"})});
   toast(msg||"Pedido enviado. O sistema começa em 1 a 2 minutos; acompanhe em Atividade.");setTimeout(loadRuns,8000);
 }
-const RAPIDAS=["tema","marca","plugin","status","bing","config-site","pedido-rapido","seo","links","concorrencia","trocar-link","backlinks","backlinks-enviar"];
+const RAPIDAS=["ajustes-wp","adsense-pronto","tema","marca","plugin","status","bing","config-site","pedido-rapido","seo","links","concorrencia","trocar-link","backlinks","backlinks-enviar"];
 async function acao(acao,blog="",keyword="",msg){
   if(!RAPIDAS.includes(acao))return pedido((blog||"todos")+"-"+acao,[{blog,acao,...(keyword?{keyword}:{})}],msg||"Pedido na fila. Acompanhe em Início → Seus pedidos.");
   await gh("/actions/workflows/diario.yml/dispatches",{method:"POST",body:JSON.stringify({ref:"main",inputs:{acao,blog,keyword}})});
@@ -696,12 +696,17 @@ function renderDrafts(){
   const rows=[];for(const k of escopo()){const b=TODOS[k];for(const d of(D.blogs[k]?.rascunhos?.itens||[]))rows.push({k,b,d})}$("cntDr").textContent=rows.length||"";
   $("dBody").innerHTML=rows.map(({k,b,d})=>`<tr><td><b>${esc(d.titulo)}</b><div class="mut">${d.palavras?num(d.palavras)+" palavras":""}${d.do_sistema?"":" · feito à mão"}</div></td><td>${esc(b.nome)}</td><td>${d.substitui?'<span class="tag">versão melhorada</span>':'<span class="tag">novo</span>'}</td><td class="n">${d.nota!=null?`<span class="tag ${d.nota>=70?"ok":"warn"}">${num(d.nota)}</span>`:"–"}</td>
   <td><div class="row"><a class="b g s" href="${esc(d.preview)}">Ver prévia</a><button class="b s" data-ap="${esc(d.id)}" data-bl="${k}" data-key="ap:${k}:${esc(d.id)}">Aprovar</button></div></td></tr>`).join("")||'<tr><td colspan="5" class="mut">Nenhum rascunho esperando. A lista é atualizada a cada execução do sistema.</td></tr>';
-  const man=[];let pend=0;for(const k of escopo()){const b=TODOS[k];for(const m of(D.blogs[k]?.wp_setup?.manual||[])){const id="bap_m_"+k+"_"+m.slice(0,40);man.push(`<label style="font-weight:400;display:flex;gap:10px;align-items:flex-start;margin:8px 0"><input type="checkbox" data-m="${esc(id)}" style="width:22px;min-height:22px;margin-top:2px" ${store.get(id)?"checked":""}><span><b>${esc(b.nome)}:</b> ${esc(m)}</span></label>`);if(!store.get(id))pend++}}
+  const man=[];let pend=0;
+  const ACAO_M=m=>/Leitura/.test(m)?["ajustes-wp","leitura"]:/Links permanentes/.test(m)?["ajustes-wp","permalinks"]:/Discussao/.test(m)?["ajustes-wp","pings"]:/Hello World/.test(m)?["ajustes-wp","hello"]:/IMPRESSUM|Politica de Privacidade/i.test(m)?["adsense-pronto","criar"]:null;
+  for(const k of escopo()){const b=TODOS[k];for(const m of(D.blogs[k]?.wp_setup?.manual||[])){const id="bap_m_"+k+"_"+m.slice(0,40);const ac=ACAO_M(m);man.push(`<label style="font-weight:400;display:flex;gap:10px;align-items:flex-start;margin:8px 0"><input type="checkbox" data-m="${esc(id)}" style="width:22px;min-height:22px;margin-top:2px" ${store.get(id)?"checked":""}><span style="flex:1"><b>${esc(b.nome)}:</b> ${esc(m)}</span>${ac?`<button type="button" class="b s" data-exm="${esc(id)}" data-ac="${ac[0]}" data-kw="${ac[1]}" data-bl="${esc(k)}" style="min-height:38px;padding:4px 12px;white-space:nowrap">Executar</button>`:""}</label>`);if(!store.get(id))pend++}}
   $("cntMan").textContent=pend||"";$("manual").innerHTML=man.length?man.join(""):'<p class="mut">Nada pendente.</p>';
 }
 $("dBody").addEventListener("click",e=>{const b=e.target.closest("[data-ap]");if(!b)return;
   if(!b.dataset.ok){b.dataset.ok=1;b.textContent="Confirmar?";setTimeout(()=>{delete b.dataset.ok;b.textContent="Aprovar"},5000);return}
   run(()=>acao("aprovar",b.dataset.bl,b.dataset.ap,"Aprovando. Em 1 a 2 minutos o post está no ar."))({currentTarget:b});b.closest("tr").style.opacity=.4});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-exm]");if(b){e.preventDefault();run(async()=>{await acao(b.dataset.ac,b.dataset.bl,b.dataset.kw,"Executando no WordPress. Em 1 a 2 minutos o item some da lista.");store.set(b.dataset.exm,"1")},()=>({key:"exm:"+b.dataset.exm,label:"Ajuste no WordPress"}))({currentTarget:b});return}
+  if(e.target.id==="exTodos"){const bls=[...new Set([...document.querySelectorAll("[data-exm][data-ac='ajustes-wp']")].map(x=>x.dataset.bl))];if(!bls.length){toast("Nada para executar.");return}
+    run(async()=>{for(const bl of bls)await acao("ajustes-wp",bl,"todos","Executando todos os ajustes. Em 1 a 2 minutos a lista atualiza.")},()=>({key:"exm:todos:"+Date.now().toString().slice(0,-6),label:"Todos os ajustes do WordPress"}))({currentTarget:e.target})}});
 document.addEventListener("change",e=>{const id=e.target.dataset?.m;if(id){e.target.checked?store.set(id,"1"):store.del(id)}});
 const hasAn=(k,u)=>{const i=D.blogs[k]?.analises||{};return !!(i[u]||Object.keys(i).some(x=>x.replace(/\/$/,"")===String(u).replace(/\/$/,"")))};
 const short=u=>{try{const x=new URL(u);return decodeURIComponent(x.pathname).replace(/\/$/,"")||"/"}catch(e){return u||""}};

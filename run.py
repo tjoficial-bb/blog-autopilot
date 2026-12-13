@@ -13,6 +13,7 @@ Exemplos:
 """
 from __future__ import annotations
 
+import html
 import os
 import argparse
 import subprocess
@@ -272,7 +273,7 @@ def read_json_safe(p):
 
 def main() -> None:
     ap = argparse.ArgumentParser(description="Blog Autopilot")
-    ap.add_argument("acao", choices=["pins","amazon-titulos","titulos-cliques","videos","impacto","links-afiliado","pilares","resumo-semanal","youtube","amazon-links","publicar-post","apagar-post","despublicar","amazon-pautas","check", "analisar", "pautas", "escrever", "diario", "pedidos", "atualizar", "nicho", "ofertas", "catalogo", "produto-pautas", "arrumar-wp", "rascunhos", "aprovar", "seo", "indexar", "capas", "config-site", "bing", "duplicados", "confianca", "links-internos", "minutos-registrar", "minutos-ok", "idioma", "concorrencia", "links", "trocar-link", "volumes", "expandir", "backlinks", "consumo", "lead-config", "aluguel-ranking", "aluguel-estrategia", "aluguel-conectar", "aluguel-relatorio", "dominio", "aluguel-landing", "corrigir-textos", "refazer-layout", "remover-trechos", "ga4", "plugin", "home", "indexar-auto", "acoes-auto", "conteudo-auto", "gsc-diario", "plataformas", "awin", "seo-proprio", "logo", "configuracoes", "velocidade", "ofertas-drcash", "temas", "temas-decidir", "velocidade-auto", "adsense-nichos", "dominios-expirados", "aluguel-palavras", "aluguel-cobertura", "adsense-pronto", "concorrentes-aluguel", "adulto-estrutura", "adulto-pesquisa", "adulto-serp", "mercados", "posicoes", "ativo-lote", "wp-teste", "tema", "marca", "serp", "fotos", "stats", "crm-acesso", "tendencias", "backlinks-enviar"])
+    ap.add_argument("acao", choices=["pins","amazon-titulos","titulos-cliques","videos","impacto","links-afiliado","pilares","resumo-semanal","youtube","amazon-links","publicar-post","apagar-post","despublicar","amazon-pautas","check", "analisar", "pautas", "escrever", "diario", "pedidos", "atualizar", "nicho", "ofertas", "catalogo", "produto-pautas", "arrumar-wp", "rascunhos", "aprovar", "seo", "indexar", "capas", "config-site", "bing", "duplicados", "confianca", "links-internos", "minutos-registrar", "minutos-ok", "idioma", "concorrencia", "links", "trocar-link", "volumes", "expandir", "backlinks", "consumo", "lead-config", "aluguel-ranking", "aluguel-estrategia", "aluguel-conectar", "aluguel-relatorio", "dominio", "aluguel-landing", "corrigir-textos", "refazer-layout", "remover-trechos", "ga4", "plugin", "home", "indexar-auto", "acoes-auto", "conteudo-auto", "gsc-diario", "plataformas", "awin", "seo-proprio", "ajustes-wp", "logo", "configuracoes", "velocidade", "ofertas-drcash", "temas", "temas-decidir", "velocidade-auto", "adsense-nichos", "dominios-expirados", "aluguel-palavras", "aluguel-cobertura", "adsense-pronto", "concorrentes-aluguel", "adulto-estrutura", "adulto-pesquisa", "adulto-serp", "mercados", "posicoes", "ativo-lote", "wp-teste", "tema", "marca", "serp", "fotos", "stats", "crm-acesso", "tendencias", "backlinks-enviar"])
     ap.add_argument("blog", nargs="?")
     ap.add_argument("--kw", help="palavra-chave especifica (pula a fila)")
     ap.add_argument("--n", type=int, default=30, help="quantas pautas gerar")
@@ -584,6 +585,42 @@ def main() -> None:
     if args.acao == "seo-proprio":
         from autopilot import seo_proprio
         print(f"[{args.blog}] SEO PROPRIO:", *seo_proprio.aplicar(blogs[args.blog], args.kw or "status"), sep="\n  - ")
+        return
+
+    if args.acao == "ajustes-wp":
+        # kw: leitura | permalinks | pings | hello | todos (padrao). Aplica pelo plugin 1.81 e tira o item da lista "Para voce fazer no WordPress".
+        from autopilot.wordpress import WordPress
+        kw = (args.kw or "todos").strip().lower()
+        chaves = {"leitura": "Leitura", "permalinks": "Links permanentes", "pings": "Discussao", "hello": "Hello World"}
+        for key, b in blogs.items():
+            if (args.blog and key != args.blog) or not os.getenv(b.get("wp_password_env") or "", ""):
+                continue
+            try:
+                wp = WordPress(b)
+                feito = []
+                if kw in ("leitura", "permalinks", "pings", "todos"):
+                    rr = wp.session.post(f"{b.url.rstrip('/')}/wp-json/autopilot/v1/ajustes", json={"acao": kw}, timeout=90)
+                    if not rr.ok:
+                        print(f"[{key}] AJUSTES: precisa do plugin 1.81 ({rr.status_code})")
+                        continue
+                    est = rr.json().get("estado", {})
+                    feito = [c for c in ("leitura", "permalinks", "pings") if est.get(c) and (kw == "todos" or kw == c)]
+                    print(f"[{key}] AJUSTES: {rr.json().get('feito')} -> estado {est}")
+                if kw in ("hello", "todos"):
+                    nomes = ("hello world!", "hallo welt!", "bonjour tout le monde !", "¡hola, mundo!", "olá, mundo!")
+                    ps = wp.session.get(f"{b.url.rstrip('/')}/wp-json/wp/v2/posts", params={"per_page": 100, "status": "any"}, timeout=60).json()
+                    for p in [p for p in ps if html.unescape(p["title"].get("rendered", "")).lower() in nomes]:
+                        wp.session.delete(f"{b.url.rstrip('/')}/wp-json/wp/v2/posts/{p['id']}", timeout=60)
+                        print(f"[{key}] AJUSTES: post de exemplo {p['id']} -> lixeira")
+                        feito.append("hello")
+                arq = b.data_dir / "wp_setup.json"
+                if arq.exists() and feito:
+                    from autopilot.storage import read_json as _rj, write_json as _wj
+                    d = _rj(arq, {})
+                    d["manual"] = [m for m in d.get("manual", []) if not any(chaves[c] in m for c in set(feito))]
+                    _wj(arq, d)
+            except Exception:  # noqa: BLE001
+                print(f"[{key}] ERRO ajustes-wp: {traceback.format_exc()[-300:]}")
         return
 
     if args.acao == "awin":
