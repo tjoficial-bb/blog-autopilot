@@ -583,7 +583,7 @@ def main() -> None:
 
     if args.acao == "awin":
         from autopilot import awin
-        print("[awin]", awin.run())
+        print("[awin]", awin.run(blogs))
         return
 
     if args.acao == "plataformas":

@@ -46,12 +46,31 @@ def feed(adv_id: int, locale: str = "de_DE", maximo: int = 300) -> int:
     return len(itens)
 
 
-def run() -> str:
+def avisar(novos: list, blogs) -> str:
+    from . import email_envio
+    from .resumo_semanal import DEST
+    cta = email_envio.conta(blogs["brasmed"])
+    if not email_envio.configurado(cta):
+        return "sem caixa para avisar"
+    texto = "A Awin aprovou novos programas:\n\n" + "\n".join(f"- {p['nome']} ({p.get('regiao')})" for p in novos) + \
+        "\n\nO feed de produtos deles ja foi baixado e fica disponivel no Blog Autopilot."
+    smtp = email_envio.conectar(cta)
+    smtp.send_message(email_envio.montar(cta, DEST, "Awin: programa aprovado", texto, nome="Blog Autopilot", responder_para=cta.usuario))
+    smtp.quit()
+    return "aviso enviado"
+
+
+def run(blogs=None) -> str:
     if not os.getenv("AWIN_API_TOKEN"):
         return "AWIN_API_TOKEN ausente (crie em ui.awin.com/awin-api e salve como Secret)"
     st = status()
     if "erro" in st:
         return st["erro"]
+    from .storage import read_json
+    antes = {p["id"] for p in read_json(DATA_DIR / "ofertas" / "awin_status.json", {}).get("joined", [])}
+    ja_havia = (DATA_DIR / "ofertas" / "awin_status.json").exists()
     write_json(DATA_DIR / "ofertas" / "awin_status.json", {"atualizado": now(), **st})
+    novos = [p for p in st["joined"] if p["id"] not in antes] if ja_havia else []
+    aviso = avisar(novos, blogs) if novos and blogs else ""
     n = {p["id"]: feed(p["id"]) for p in st["joined"] if p.get("regiao") in ("DE", "US", "GB", "MX", "ES")}
-    return f"aprovados {len(st['joined'])}, pendentes {len(st['pending'])}, recusados {len(st['rejected'])}; feeds {n}"
+    return f"aprovados {len(st['joined'])}, pendentes {len(st['pending'])}, recusados {len(st['rejected'])}; feeds {n} {aviso}"
