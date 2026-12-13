@@ -628,13 +628,14 @@ def main() -> None:
         print("AUDITORIA DE CONTEUDO:", *auditoria_conteudo.rodar(blogs, args.blog or ""), sep="\n  ")
         return
 
-    if args.acao == "seo-saude" and (args.kw or "") == "produtos":
+    if args.acao == "seo-saude" and (args.kw or "") in ("produtos", "produtos-desfazer"):
         from autopilot import produtos_em_artigos
         for key, b in blogs.items():
             if (args.blog and key != args.blog) or not os.getenv(b.get("wp_password_env") or "", ""):
                 continue
             try:
-                print(*produtos_em_artigos.run(b), sep="\n", flush=True)
+                f = produtos_em_artigos.desfazer if args.kw == "produtos-desfazer" else produtos_em_artigos.run
+                print(*f(b), sep="\n", flush=True)
             except Exception as e:  # noqa: BLE001
                 print(f"[{key}] ERRO produtos em artigos: {str(e)[:150]}")
         return

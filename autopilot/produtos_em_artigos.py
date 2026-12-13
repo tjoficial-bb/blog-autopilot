@@ -90,3 +90,38 @@ def run(blog, limite: int = 20) -> list[str]:
     write_json(blog.data_dir / "produtos_em_artigos.json", {"data": str(date.today()), "feitos": feitos, "sem_produto_compativel": sem_match})
     out.append(f"[{blog.key}] {len(feitos)} artigos com produto; {len(sem_match)} sem produto compativel no catalogo")
     return out
+
+
+def _tira_blocos(raw: str) -> str:
+    """Remove os blocos <div class="bap-cta ...">...</div> (com o aviso e o wrapper wp:html que a insercao colocou)."""
+    while True:
+        m = re.search(r'(?:<!-- wp:html -->\s*)?(?:<p style="font-size:12px;color:#78716c;margin:0">[^<]*</p>)?<div class="bap-cta', raw)
+        if not m:
+            return raw
+        i = raw.index('<div class="bap-cta', m.start())
+        depth, j = 0, i
+        for t in re.finditer(r"<div\b|</div>", raw[i:]):
+            depth += 1 if t.group(0) != "</div>" else -1
+            if depth == 0:
+                j = i + t.end()
+                break
+        fim = re.match(r"\s*<!-- /wp:html -->\s*", raw[j:])
+        raw = raw[:m.start()] + raw[j + (fim.end() if fim else 0):]
+
+
+def desfazer(blog, ids_slugs: list[str] | None = None) -> list[str]:
+    wp = WordPress(blog)
+    feitos = {x["slug"] for x in read_json(blog.data_dir / "produtos_em_artigos.json", {}).get("feitos", [])}
+    alvo = set(ids_slugs) if ids_slugs else feitos
+    out = []
+    for p in wp.all_posts():
+        if p["slug"] not in alvo:
+            continue
+        raw = wp.get_post(p["id"])["content"]["raw"]
+        novo = _tira_blocos(raw)
+        if novo != raw:
+            wp.update_post(p["id"], {"content": novo})
+            out.append(f"[{blog.key}] {p['slug']}: CTA removido")
+    write_json(blog.data_dir / "produtos_em_artigos.json", {"data": str(date.today()), "feitos": [], "desfeito": sorted(alvo)})
+    out.append(f"[{blog.key}] {len(out)} artigos revertidos")
+    return out
