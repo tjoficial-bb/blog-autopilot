@@ -112,8 +112,9 @@ def indexar_pendentes(blog: Blog, forcar_links: bool = False) -> list[str]:
         try:
             from . import links_internos
             r = links_internos.run(blog)
-            feitos.append(f"links internos: {len(r)} posts indexados agora apontam para os novos")
-            est["links_em"] = hoje
+            feitos.append(f"links internos: {len(r)} posts atualizados com links para posts relacionados")
+            if r:
+                est["links_em"] = hoje
         except Exception as e:  # noqa: BLE001
             feitos.append(f"links internos: {str(e)[:120]}")
     hist = est.get("pedidos") or {}

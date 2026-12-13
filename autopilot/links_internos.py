@@ -1,53 +1,80 @@
-"""Leva o Google dos posts que ele ja indexou para os posts novos: bloco 'Mehr zum Thema' com links relacionados."""
+"""Links internos: cada post ganha o bloco 'Mehr zum Thema' com ate 5 posts relacionados.
+Sem IA (gratis e estavel): relacao por categoria + palavras do titulo; posts que o Google ainda nao indexou
+sao favorecidos como destino (um link de um post indexado ajuda o Google a achar e indexar o novo)."""
 from __future__ import annotations
 
 import html
 import re
 
-from . import llm
+import requests
+
 from .config import Blog
 from .storage import read_json, registrar
 from .wordpress import WordPress
 
-TITULO = {"de": "Mehr zum Thema", "en": "Related articles", "es": "Más sobre el tema", "fr": "À lire aussi"}
-SCHEMA = {"type": "object", "properties": {"escolhas": {"type": "array", "items": {"type": "object", "properties": {
-    "origem": {"type": "integer"}, "destinos": {"type": "array", "items": {"type": "integer"}}},
-    "required": ["origem", "destinos"], "additionalProperties": False}}}, "required": ["escolhas"], "additionalProperties": False}
+TITULO = {"de": "Mehr zum Thema", "en": "Related articles", "es": "Más sobre el tema", "fr": "À lire aussi", "pt": "Leia também"}
+PARADAS = set("""para como que com uma uns das dos por mais sobre este esta isso quando onde qual quais ser ter fazer
+der die das und oder mit fur für von ist wie was wann ein eine einen nicht auch bei zum zur
+the and for with that this from what when how your are can does you not about best guide
+con los las una para por del que como cuando cual son este esta mas más
+les des une pour avec dans est que qui comment quand sont""".split())
 
 
-def run(blog: Blog, max_links: int = 5) -> list[str]:
+def _tokens(t: str) -> set[str]:
+    t = html.unescape(re.sub(r"<[^>]+>", " ", t)).lower()
+    return {w for w in re.findall(r"[a-zà-ÿ0-9]{4,}", t) if w not in PARADAS}
+
+
+def run(blog: Blog, max_links: int = 5, limite: int = 60) -> list[str]:
     wp = WordPress(blog)
     posts = wp.all_posts()
+    if len(posts) < 3:
+        return []
     seo = read_json(blog.data_dir / "seo.json", {})
     indexados = {i["url"].rstrip("/") for i in (seo.get("indexacao") or {}).get("inspecao", []) if i.get("veredito") == "PASS"}
-    origens = [p for p in posts if p["link"].rstrip("/") in indexados]
-    if not origens:
-        return ["Nenhum post indexado pelo Google ainda (rode 'Atualizar dados do Google')"]
-    lista = [{"i": i, "t": html.unescape(p["title"]["rendered"])} for i, p in enumerate(posts)]
-    res = llm.structured(
-        "Posts de um site:\n" + "\n".join(f"{x['i']}. {x['t']}" for x in lista) +
-        "\n\nPara cada post de ORIGEM abaixo, escolha ate " + str(max_links) + " outros posts da lista sobre temas "
-        "relacionados (que um leitor desse post gostaria de ler). Nunca o proprio post.\nORIGENS: " +
-        ", ".join(str(posts.index(o)) for o in origens), SCHEMA, max_tokens=2000, tag="links-internos")
-    feitos = []
-    tit = TITULO.get(blog.language_code, "Mehr zum Thema")
-    for e in res.get("escolhas", []):
-        if not 0 <= e["origem"] < len(posts):
+    pend = {u.rstrip("/") for u in (read_json(blog.data_dir / "indexacao_auto.json", {}).get("pendentes") or [])}
+    info = [{"p": p, "t": _tokens(p["title"]["rendered"]), "c": set(p.get("categories") or []), "u": p["link"].rstrip("/")} for p in posts]
+    # origens: posts indexados primeiro; se o Google ainda nao indexou nenhum, todos entram
+    ordem = sorted(info, key=lambda x: (x["u"] not in indexados, x["p"].get("modified", "")))
+    tit = TITULO.get(blog.language_code, "Related articles")
+    feitos: list[str] = []
+    for o in ordem:
+        if len(feitos) >= limite:
+            break
+        cand = []
+        for d in info:
+            if d is o:
+                continue
+            sc = len(o["t"] & d["t"]) + (2 if o["c"] & d["c"] else 0)
+            if sc <= 0:
+                continue
+            cand.append((sc + (1.5 if d["u"] in pend else 0), d))
+        cand.sort(key=lambda x: -x[0])
+        dest = [d["p"] for _, d in cand[:max_links]]
+        if len(dest) < 2:
             continue
-        o = posts[e["origem"]]
-        dest = [posts[d] for d in e["destinos"] if 0 <= d < len(posts) and d != e["origem"]][:max_links]
-        if not dest:
-            continue
-        raw = wp.get_post(o["id"])["content"]["raw"]
-        raw = re.sub(r'<div class="bap-related".*?</div>\s*', "", raw, flags=re.S)  # troca o bloco antigo
+        raw = wp.get_post(o["p"]["id"])["content"]["raw"]
+        antigo = re.search(r'<div class="bap-related".*?</div>\s*', raw, flags=re.S)
+        if antigo and all(d["link"] in antigo.group(0) for d in dest):
+            continue  # ja esta igual
+        base = re.sub(r'<div class="bap-related".*?</div>\s*', "", raw, flags=re.S)
         bloco = (f'<div class="bap-related" style="background:#f5f5f4;border-radius:12px;padding:16px 20px;margin:28px 0">'
                  f'<p style="font-weight:700;margin:0 0 8px">{tit}</p><ul style="margin:0;padding-left:20px">' +
                  "".join(f'<li><a href="{d["link"]}">{html.escape(html.unescape(d["title"]["rendered"]))}</a></li>' for d in dest) +
                  "</ul></div>")
-        # antes do FAQ/fontes se houver, senao no fim
-        m = re.search(r'<(?:h2|div)[^>]*>(?:\s*)(?:Häufige Fragen|FAQ|Quellen|Preguntas frecuentes|Sources|Perguntas frequentes|Fontes|Fuentes)', raw)
-        novo = raw[:m.start()] + bloco + raw[m.start():] if m else raw + bloco
-        wp.update_post(o["id"], {"content": novo})
-        feitos.append(f"{html.unescape(o['title']['rendered'])}: {len(dest)} links para posts relacionados")
-    registrar(blog.data_dir, "links internos", f"{len(feitos)} posts indexados agora levam aos posts novos", blog.url, feitos)
+        m = re.search(r'<(?:h2|div)[^>]*>(?:\s*)(?:Häufige Fragen|FAQ|Quellen|Preguntas frecuentes|Sources|Perguntas frequentes|Fontes|Fuentes)', base)
+        novo = base[:m.start()] + bloco + base[m.start():] if m else base + bloco
+        wp.update_post(o["p"]["id"], {"content": novo})
+        feitos.append(f"{html.unescape(o['p']['title']['rendered'])}: {len(dest)} links relacionados")
+    # confere ao vivo em 3 posts alterados
+    ok = 0
+    for o in ordem[:3]:
+        try:
+            if "bap-related" in requests.get(o["p"]["link"], timeout=40, headers={"User-Agent": "Mozilla/5.0"}).text:
+                ok += 1
+        except Exception:  # noqa: BLE001
+            pass
+    if feitos:
+        feitos.append(f"conferencia ao vivo: {ok} de 3 paginas ja mostram o bloco")
+        registrar(blog.data_dir, "links internos", f"{len(feitos) - 1} posts receberam links relacionados", blog.url, feitos[:12])
     return feitos

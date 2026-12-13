@@ -272,7 +272,7 @@ def run_one(blog: Blog, keyword: str | None = None, dry_run: bool = False,
     log(d, f"== Artigo: '{item['keyword']}'")
 
     product = cta.pick_product(blog.products, item.get("product_id"),
-                               item["keyword"] + " " + item.get("angle", ""))
+                               item["keyword"] + " " + (item.get("angle") or ""))
     log(d, f"Produto: {product.name if product else 'nenhum'}")
 
     if keyword and not existing and not dry_run:
