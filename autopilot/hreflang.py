@@ -21,11 +21,20 @@ def _posts(blog):
     return [{"id": p["id"], "url": p["link"], "t": html.unescape(p["title"]["rendered"])} for p in ps]
 
 
+ARQ_PARES = "hreflang_pares.json"
+SCHEMA2 = {"type": "object", "properties": {"pares": {"type": "array", "items": {"type": "object", "properties": {
+    "alvo": {"type": "integer"}, "base": {"type": "integer"}}, "required": ["alvo", "base"], "additionalProperties": False}}},
+    "required": ["pares"], "additionalProperties": False}
+
+
 def mapear(blogs) -> list[dict]:
-    """Casa os artigos do brasmed.de com os equivalentes dos outros idiomas (mesmo assunto), por titulo.
-    Devolve grupos: [{'brasmed': (id, url), 'brasmed_mx': (id, url), ...}]"""
+    """Casa os artigos do brasmed.de com os equivalentes dos outros idiomas. Pares ja confirmados ficam TRAVADOS em
+    data/hreflang_pares.json (nunca mudam); so artigos novos ainda sem par sao avaliados, em lotes pequenos."""
+    from .config import DATA_DIR
     base_k = "brasmed"
     base = _posts(blogs[base_k])
+    id2i = {p["id"]: i for i, p in enumerate(base)}
+    travados = read_json(DATA_DIR / ARQ_PARES, {})  # {site: {id_do_site: id_no_brasmed_de}}
     grupos = {i: {base_k: (p["id"], p["url"])} for i, p in enumerate(base)}
     for k in GRUPO:
         if k == base_k or k not in blogs:
@@ -33,21 +42,32 @@ def mapear(blogs) -> list[dict]:
         try:
             lst = _posts(blogs[k])
         except Exception as e:  # noqa: BLE001
-            print(f'[{k}] hreflang: nao consegui ler os artigos ({str(e)[:80]})')
+            print(f"[{k}] hreflang: nao consegui ler os artigos ({str(e)[:80]})")
             continue
-        res = llm.structured(
-            "Lista A (alemao, site base):\n" + "\n".join(f"{i}. {p['t']}" for i, p in enumerate(base)) +
-            f"\n\nLista B ({GRUPO[k]}):\n" + "\n".join(f"{i}. {p['t']}" for i, p in enumerate(lst)) +
-            "\n\nLigue cada artigo da lista B ao artigo da lista A que trata do MESMO assunto (traducao/equivalente). "
-            "So pares em que voce tem certeza; ignore o resto. Um artigo de A so pode ter um par.",
-            SCHEMA, max_tokens=8000, tag="hreflang")
-        usados, usados_b = set(), set()
-        for par in res.get("pares", []):
-            a, b = par["base"], par["outro"]
-            if 0 <= a < len(base) and 0 <= b < len(lst) and a not in usados and b not in usados_b:
-                usados.add(a)
-                usados_b.add(b)
-                grupos[a][k] = (lst[b]["id"], lst[b]["url"])
+        fixos = {int(a): int(b) for a, b in (travados.get(k) or {}).items()}
+        ids_lst = {p["id"]: j for j, p in enumerate(lst)}
+        usados_base = {b for a, b in fixos.items() if a in ids_lst}
+        for a, b in fixos.items():
+            if a in ids_lst and b in id2i:
+                grupos[id2i[b]][k] = (lst[ids_lst[a]]["id"], lst[ids_lst[a]]["url"])
+        livres_base = [i for i, p in enumerate(base) if p["id"] not in usados_base]
+        alvos = [j for j, p in enumerate(lst) if p["id"] not in fixos]
+        for ini in range(0, len(alvos), 15):
+            lote = alvos[ini:ini + 15]
+            res = llm.structured(
+                f"Artigos em {GRUPO[k]} (ALVOS):\n" + "\n".join(f"{j}. {lst[j]['t']}" for j in lote) +
+                "\n\nArtigos em alemao (BASE):\n" + "\n".join(f"{i}. {base[i]['t']}" for i in livres_base) +
+                "\n\nPara cada ALVO, diga qual BASE trata do MESMO assunto especifico (e o mesmo tema, so em outro idioma). "
+                "Se nao houver equivalente claro, NAO inclua o alvo. Cada BASE so pode ser usado uma vez.",
+                SCHEMA2, max_tokens=3000, tag="hreflang")
+            for par in res.get("pares", []):
+                j, i = par["alvo"], par["base"]
+                if j in lote and i in livres_base and i not in usados_base:
+                    usados_base.add(i)
+                    grupos[i][k] = (lst[j]["id"], lst[j]["url"])
+                    fixos[lst[j]["id"]] = base[i]["id"]
+        travados[k] = {str(a): b for a, b in fixos.items()}
+    write_json(DATA_DIR / ARQ_PARES, travados)
     return [g for g in grupos.values() if len(g) > 1]
 
 
