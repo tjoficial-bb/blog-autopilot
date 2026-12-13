@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Blog Autopilot Helper
  * Description: Blog Autopilot: campos SEO (Rank Math/Yoast/All in One SEO) pela API, barra de CTA no celular, robots.txt liberado para IAs, /llms.txt e aviso IndexNow (Bing/ChatGPT) ao publicar.
- * Version: 1.83
+ * Version: 1.84
  *
  * Instalacao: envie este arquivo para wp-content/mu-plugins/ (crie a pasta se nao existir).
  * Ou compacte em .zip e instale em Plugins > Adicionar novo > Enviar plugin.
@@ -19,7 +19,7 @@ if (defined('BAP_CARREGADO') || function_exists('bap_indexnow_key')) {
     return;
 }
 define('BAP_CARREGADO', __FILE__);
-defined('BAP_VERSION') || define('BAP_VERSION', '1.83');
+defined('BAP_VERSION') || define('BAP_VERSION', '1.84');
 // Seguranca: se este arquivo causar um erro fatal, volta sozinho para a copia anterior (.bak) no proximo acesso
 register_shutdown_function(function () {
     $e = error_get_last();
@@ -2324,4 +2324,32 @@ add_action('rest_api_init', function () {
             'noindex' => $noindex, 'sem_imagem' => $sem_img, 'top_404' => array_slice($l, 0, 15, true), 'redirects' => count((array) get_option('bap_redirects', array())),
             'blog_public' => (int) get_option('blog_public'), 'permalinks' => get_option('permalink_structure'), 'seo_proprio' => bap_seo_on(), 'plugins_seo' => $seo);
     }));
+});
+
+// ---------------------------------------------------------------------------------------------
+// 18. hreflang: versoes do mesmo artigo em outros idiomas/sites (mapa enviado pelo Blog Autopilot em /autopilot/v1/hreflang)
+// ---------------------------------------------------------------------------------------------
+add_action('wp_head', function () {
+    if (!is_singular()) return;
+    $m = get_option('bap_hreflang', array());
+    $id = get_queried_object_id();
+    if (empty($m[$id]) || !is_array($m[$id])) return;
+    $mine = get_option('bap_hreflang_self', '');
+    if ($mine) echo '<link rel="alternate" hreflang="' . esc_attr($mine) . '" href="' . esc_url(get_permalink($id)) . '">' . "\n";
+    foreach ($m[$id] as $lang => $url) echo '<link rel="alternate" hreflang="' . esc_attr($lang) . '" href="' . esc_url($url) . '">' . "\n";
+}, 3);
+add_action('rest_api_init', function () {
+    register_rest_route('autopilot/v1', '/hreflang', array('methods' => 'POST', 'permission_callback' => function () { return current_user_can('manage_options'); },
+        'callback' => function ($req) {
+            $b = $req->get_json_params();
+            if (!empty($b['self'])) update_option('bap_hreflang_self', sanitize_text_field($b['self']), false);
+            $map = array();
+            foreach ((array) ($b['mapa'] ?? array()) as $id => $alts) {
+                $limpo = array();
+                foreach ((array) $alts as $lang => $url) if (wp_http_validate_url($url)) $limpo[sanitize_text_field($lang)] = esc_url_raw($url);
+                if ($limpo) $map[(int) $id] = $limpo;
+            }
+            update_option('bap_hreflang', $map, false);
+            return array('posts' => count($map));
+        }));
 });
