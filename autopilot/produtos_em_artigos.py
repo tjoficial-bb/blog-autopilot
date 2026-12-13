@@ -48,13 +48,26 @@ def run(blog, limite: int = 20) -> list[str]:
             continue
         titulo = _h.unescape(re.sub(r"<[^>]+>", "", p["title"]["rendered"]))
         texto = titulo + " " + re.sub(r"<[^>]+>", " ", rend)
-        prod, low = None, texto.lower()
-        melhor = 0
-        for pr in prods:
-            sc = sum(low.count(t.lower()) for t in pr.topics)
-            if sc > melhor:
-                prod, melhor = pr, sc
-        if not prod or melhor < 4:
+        low = texto.lower()
+        ranque = sorted(((sum(low.count(t.lower()) for t in pr.topics), pr) for pr in prods), key=lambda x: -x[0])
+        prod = None
+        for sc, pr in ranque[:3]:
+            if sc < 3:
+                break
+            try:
+                v = llm.structured(
+                    f"Article title: '{titulo}'. Candidate product to recommend at the end: '{pr.name}' ({'; '.join(pr.selling_points[:3])}; topics: {', '.join(pr.topics[:6])}). "
+                    "Answer fit=true ONLY if a reader of this article would naturally want this exact product, the article's subject is the same health need, "
+                    "the article is not itself a review of a different named product, and the article is not about pets or animals unless the product is for pets. "
+                    "If unsure, fit=false.",
+                    {"type": "object", "properties": {"fit": {"type": "boolean"}, "reason": {"type": "string"}}, "required": ["fit", "reason"]},
+                    max_tokens=300, tag="cta-fit")
+            except Exception:  # noqa: BLE001
+                continue
+            if v.get("fit"):
+                prod = pr
+                break
+        if not prod:
             sem_match.append(p["slug"])
             continue
         try:
