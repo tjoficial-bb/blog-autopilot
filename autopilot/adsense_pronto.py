@@ -189,7 +189,7 @@ def criar_paginas(blog) -> list[str]:
     msgs = []
     wp = WordPress(blog)
     # confere de novo com o login (inclui rascunhos) para nunca duplicar uma pagina que ja existe
-    r0 = wp.session.get(f"{blog.url}/wp-json/wp/v2/pages", params={"per_page": 100, "status": "publish,draft,pending,private", "_fields": "id,slug,title,link"}, timeout=60)
+    r0 = wp.session.get(f"{blog.url}/wp-json/wp/v2/pages", params={"per_page": 100, "status": "publish,draft,pending,private", "_fields": "id,slug,title,link,status"}, timeout=60)
     if not r0.ok:
         return [f"não consegui ler as páginas do site ({r0.status_code}); nada foi criado"]
     existentes = r0.json()
@@ -197,8 +197,13 @@ def criar_paginas(blog) -> list[str]:
         if not it["id"].startswith("pg_") or it["ok"] or not it.get("criavel"):
             continue
         chave = it["id"][3:]
-        if _acha(existentes, PAGINAS[chave]["rx"]):
-            msgs.append(f"{it['rotulo']}: já existe (talvez como rascunho); não criei outra")
+        ex = _acha(existentes, PAGINAS[chave]["rx"])
+        if ex:
+            if ex.get("status") in ("draft", "pending", "private") and ex.get("id"):
+                rp = wp.session.post(f"{blog.url}/wp-json/wp/v2/pages/{ex['id']}", json={"status": "publish"}, timeout=60)
+                msgs.append(f"{it['rotulo']}: rascunho publicado ({ex.get('link')})" if rp.ok else f"{it['rotulo']}: não consegui publicar o rascunho (HTTP {rp.status_code})")
+            else:
+                msgs.append(f"{it['rotulo']}: já existe; não criei outra")
             continue
         nome = PAGINAS[chave]["nome"].get(lang) or PAGINAS[chave]["nome"]["en"]
         try:
