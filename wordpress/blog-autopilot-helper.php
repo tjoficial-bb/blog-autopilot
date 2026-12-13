@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Blog Autopilot Helper
  * Description: Blog Autopilot: campos SEO (Rank Math/Yoast/All in One SEO) pela API, barra de CTA no celular, robots.txt liberado para IAs, /llms.txt e aviso IndexNow (Bing/ChatGPT) ao publicar.
- * Version: 1.74
+ * Version: 1.75
  *
  * Instalacao: envie este arquivo para wp-content/mu-plugins/ (crie a pasta se nao existir).
  * Ou compacte em .zip e instale em Plugins > Adicionar novo > Enviar plugin.
@@ -19,7 +19,7 @@ if (defined('BAP_CARREGADO') || function_exists('bap_indexnow_key')) {
     return;
 }
 define('BAP_CARREGADO', __FILE__);
-defined('BAP_VERSION') || define('BAP_VERSION', '1.74');
+defined('BAP_VERSION') || define('BAP_VERSION', '1.75');
 // Seguranca: se este arquivo causar um erro fatal, volta sozinho para a copia anterior (.bak) no proximo acesso
 register_shutdown_function(function () {
     $e = error_get_last();
@@ -2080,3 +2080,22 @@ JS;
 add_action('wp_head', function () {
     echo '<meta name="p:domain_verify" content="218d55bae2a66ecc4a03b38f575b1324"/>' . "\n";
 }, 1);
+
+
+// 16. Feed RSS com a imagem do artigo (o Pinterest exige <enclosure> ou <media:content> em cada item)
+add_action('rss2_ns', function () {
+    echo 'xmlns:media="http://search.yahoo.com/mrss/" ';
+});
+add_action('rss2_item', function () {
+    $id = get_the_ID();
+    $tid = get_post_thumbnail_id($id);
+    if (!$tid) return;
+    $img = wp_get_attachment_image_src($tid, 'large');
+    if (!$img || empty($img[0])) return;
+    $url = esc_url($img[0]);
+    $file = get_attached_file($tid);
+    $len = ($file && file_exists($file)) ? filesize($file) : 0;
+    $mime = get_post_mime_type($tid) ?: 'image/jpeg';
+    echo '<enclosure url="' . $url . '" length="' . intval($len) . '" type="' . esc_attr($mime) . '" />' . "\n";
+    echo '<media:content url="' . $url . '" medium="image" type="' . esc_attr($mime) . '" width="' . intval($img[1]) . '" height="' . intval($img[2]) . '" />' . "\n";
+});
