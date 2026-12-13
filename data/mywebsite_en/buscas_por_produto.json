@@ -1,6 +1,6 @@
 {
   "fonte": "dataforseo",
-  "criado": "2026-12-12T04:28:30",
+  "criado": "2026-12-13T05:07:48",
   "pautas": [
     {
       "keyword": "prostadine review",
@@ -9,20 +9,9 @@
       "difficulty": 30,
       "intent": "review",
       "article_type": "review",
-      "angle": "Revisao honesta do Prostadine: ingredientes, para quem serve e o que esperar",
+      "angle": "Análise honesta do Prostadine: ingredientes, para quem serve e o que esperar",
       "category": "Prostate Health",
-      "why": "Quem busca 'prostadine review' ja conhece o produto e esta avaliando a compra; a review leva direto ao produto."
-    },
-    {
-      "keyword": "keyslim drops",
-      "product_id": "ds-keyslim",
-      "volume": 140,
-      "difficulty": 30,
-      "intent": "commercial",
-      "article_type": "product guide",
-      "angle": "Guia do Keyslim Drops: como funciona, uso diario e quem pode se beneficiar",
-      "category": "Weight Loss",
-      "why": "Busca de marca com intencao de compra; o artigo apresenta o produto como solucao para perda de peso."
+      "why": "Quem busca a review já está avaliando o produto e precisa de uma análise confiável para decidir a compra."
     },
     {
       "keyword": "igenics review",
@@ -31,20 +20,20 @@
       "difficulty": 30,
       "intent": "review",
       "article_type": "review",
-      "angle": "Analise do iGenics para saude ocular: formula, benefícios e pontos de atencao",
+      "angle": "Revisão do iGenics com foco em ingredientes para saúde ocular e sinais de qualidade",
       "category": "Eye Health",
-      "why": "Leitor pesquisando review do iGenics quer avaliacao antes de comprar, ideal para recomendar o produto."
+      "why": "Leitor em fase de decisão procura validação do produto antes de comprar um suplemento para os olhos."
     },
     {
-      "keyword": "tingly feet",
-      "product_id": "ds-nerve-fresh",
-      "volume": null,
-      "difficulty": null,
-      "intent": "informational",
-      "article_type": "listicle",
-      "angle": "Por que os pes formigam e como suplementos de saude nervosa como o Nerve Fresh podem ajudar",
-      "category": "Nerve Health",
-      "why": "Quem sente formigamento nos pes busca alivio; o artigo conecta o sintoma ao suplemento."
+      "keyword": "keyslim drops review",
+      "product_id": "ds-keyslim",
+      "volume": 90,
+      "difficulty": 30,
+      "intent": "review",
+      "article_type": "review",
+      "angle": "Keyslim Drops: o que a fórmula promete, ingredientes e limitações",
+      "category": "Weight Loss",
+      "why": "Quem pesquisa a review do Keyslim quer saber se vale a pena antes de testar as gotas."
     },
     {
       "keyword": "nerve health supplements",
@@ -52,76 +41,32 @@
       "volume": 1900,
       "difficulty": 70,
       "intent": "commercial",
-      "article_type": "comparison",
-      "angle": "Comparativo de suplementos para saude dos nervos com foco no Nerve Fresh",
-      "category": "Nerve Health",
-      "why": "Busca comercial por suplementos de nervo; o Nerve Fresh entra como opcao destacada."
-    },
-    {
-      "keyword": "vertigo supplements",
-      "product_id": "ds-vertigenics",
-      "volume": null,
-      "difficulty": null,
-      "intent": "commercial",
       "article_type": "listicle",
-      "angle": "Suplementos para vertigem e tontura: o que a pesquisa diz e o papel do Vertigenics",
-      "category": "Balance & Dizziness",
-      "why": "Quem busca suplementos para vertigem quer solucoes; o Vertigenics responde a essa necessidade."
+      "angle": "Comparativo de suplementos para saúde dos nervos, destacando o Nerve Fresh para formigamento nos pés",
+      "category": "Nerve Health",
+      "why": "Quem busca suplementos para nervos tem sintomas de formigamento e pode ser direcionado ao Nerve Fresh como opção."
     },
     {
       "keyword": "toenail fungus treatment",
       "product_id": "ds-kerassentials",
-      "volume": 60500,
+      "volume": 110000,
       "difficulty": 70,
       "intent": "commercial",
-      "article_type": "listicle",
-      "angle": "Tratamentos para fungo nas unhas dos pes, incluindo o Kerassentials como opcao topica",
-      "category": "Nail Care",
-      "why": "Busca de alto volume por tratamento; o Kerassentials aparece como solucao para fungo nas unhas."
+      "article_type": "guia",
+      "angle": "Guia de tratamentos para fungo nas unhas, incluindo o Kerassentials como opção natural",
+      "category": "Nail Health",
+      "why": "Quem tem fungo nas unhas procura tratamento e o Kerassentials se encaixa como solução tópica natural."
     },
     {
-      "keyword": "nad supplement",
-      "product_id": "np-endunad-us",
-      "volume": 74000,
-      "difficulty": 70,
-      "intent": "commercial",
-      "article_type": "guide",
-      "angle": "Guia de suplementos NAD+: beneficios, dosagem e o EnduNAD como opcao",
-      "category": "Longevity",
-      "why": "Leitor que busca suplemento NAD+ esta pronto para comparar opcoes, e o EnduNAD entra nessa comparacao."
-    },
-    {
-      "keyword": "best supplement for enlarged prostate",
-      "product_id": "np-nuprostate-us",
-      "volume": 880,
-      "difficulty": 70,
-      "intent": "commercial",
-      "article_type": "listicle",
-      "angle": "Melhores suplementos para prostata aumentada e o NuProstate como alternativa natural",
-      "category": "Prostate Health",
-      "why": "Busca por melhor suplemento para prostata aumentada e intencao de compra; o NuProstate responde a isso."
-    },
-    {
-      "keyword": "blood sugar supplement",
-      "product_id": "np-sugar-control-us",
-      "volume": 1600,
-      "difficulty": 70,
-      "intent": "commercial",
-      "article_type": "guide",
-      "angle": "Como escolher um suplemento para acucar no sangue e o papel do NuviaLab Sugar Control",
-      "category": "Blood Sugar",
-      "why": "Quem busca suplemento para acucar no sangue quer uma solucao; o produto se encaixa diretamente."
-    },
-    {
-      "keyword": "cholesterol supplement",
-      "product_id": "np-lipid-control-us",
-      "volume": 3600,
-      "difficulty": 70,
-      "intent": "commercial",
-      "article_type": "listicle",
-      "angle": "Suplementos para colesterol: o que funciona e como o Lipid Control Plus se compara",
-      "category": "Heart Health",
-      "why": "Busca comercial por suplemento de colesterol; o Lipid Control Plus e uma opcao natural a ser recomendada."
+      "keyword": "tinnitus",
+      "product_id": "ds-zeneara",
+      "volume": null,
+      "difficulty": null,
+      "intent": "informational",
+      "article_type": "guia",
+      "angle": "Zumbido no ouvido: causas e como suplementos como o Zeneara podem apoiar a audição",
+      "category": "Hearing Health",
+      "why": "Quem sofre de zumbido busca alívio, e o Zeneara é um suplemento relacionado a ringing in ears."
     }
   ]
 }

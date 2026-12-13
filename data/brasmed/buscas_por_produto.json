@@ -1,72 +1,28 @@
 {
   "fonte": "dataforseo",
-  "criado": "2026-12-12T04:27:57",
+  "criado": "2026-12-13T04:52:24",
   "pautas": [
     {
-      "keyword": "tinnitus",
+      "keyword": "tinnitus behandlung",
       "product_id": "ds-tinnitus-coach",
-      "volume": 40500,
-      "difficulty": 50,
-      "intent": "informational",
-      "article_type": "guia",
-      "angle": "Tinnitus verstehen und mit Selbsthilfe-Übungen im Alltag besser bewältigen, inklusive Empfehlung des Tinnitus Coach als strukturierte Hilfe",
-      "category": "Tinnitus",
-      "why": "Leser mit Ohrgeräuschen suchen nach Wegen zur Bewältigung; der Tinnitus Coach bietet genau diese strukturierte Selbsthilfe"
-    },
-    {
-      "keyword": "tinnitus symptome",
-      "product_id": "ds-tinnitus-coach",
-      "volume": 4400,
-      "difficulty": 50,
-      "intent": "informational",
-      "article_type": "artikel",
-      "angle": "Typische Tinnitus-Symptome erkennen, Unterschiede zu harmlosen Ohrgeräuschen und wann man zum Arzt geht, mit Hinweis auf den Tinnitus Coach als Ergänzung",
-      "category": "Tinnitus",
-      "why": "Betroffene, die Symptome einordnen wollen, landen danach auf der Suche nach konkreter Selbsthilfe"
-    },
-    {
-      "keyword": "tinnitus stress",
-      "product_id": "ds-tinnitus-coach",
-      "volume": 880,
-      "difficulty": 30,
-      "intent": "commercial",
-      "article_type": "ratgeber",
-      "angle": "Wie Stress Tinnitus verstärkt und welche Entspannungs- und Bewältigungsstrategien helfen, mit Empfehlung des Tinnitus Coach",
-      "category": "Tinnitus",
-      "why": "Die Verbindung Stress-Tinnitus macht den Tinnitus Coach als stressreduzierendes Selbsthilfeprogramm relevant"
-    },
-    {
-      "keyword": "angst",
-      "product_id": "ds-mission-angstfrei",
-      "volume": 14800,
-      "difficulty": 30,
-      "intent": "informational",
-      "article_type": "guia",
-      "angle": "Angst verstehen, körperliche und gedankliche Auslöser erklären und Wege zur Überwindung aufzeigen, mit Mission Angstfrei 2.0 als Programm",
-      "category": "Angst",
-      "why": "Breite Suche nach Angst führt Betroffene zu strukturierten Programmen zur Angstbewältigung"
-    },
-    {
-      "keyword": "panikattacken",
-      "product_id": "ds-mission-angstfrei",
-      "volume": 33100,
-      "difficulty": 30,
-      "intent": "informational",
-      "article_type": "guia",
-      "angle": "Was bei einer Panikattacke im Körper passiert, Sofortmaßnahmen und langfristige Strategien, Empfehlung Mission Angstfrei 2.0 zur nachhaltigen Bewältigung",
-      "category": "Panik",
-      "why": "Wer nach Panikattacken sucht, hat das Problem, das Mission Angstfrei 2.0 adressiert"
-    },
-    {
-      "keyword": "angststörung symptome",
-      "product_id": "ds-mission-angstfrei",
       "volume": 8100,
-      "difficulty": 30,
-      "intent": "informational",
-      "article_type": "artikel",
-      "angle": "Symptome einer Angststörung im Überblick und welche Schritte helfen, mit Hinweis auf Mission Angstfrei 2.0 als Begleitprogramm",
+      "difficulty": 70,
+      "intent": "commercial",
+      "article_type": "guia de selbsthilfe",
+      "angle": "Was bei Tinnitus wirklich hilft: Selbsthilfe-Strategien und ein strukturierter Begleitkurs als Einstieg",
+      "category": "Tinnitus",
+      "why": "Leser mit Tinnitus suchen aktiv nach Behandlung und Selbsthilfe, ein geführter Coaching-Kurs ist eine naheliegende Lösung."
+    },
+    {
+      "keyword": "angststörung behandlung",
+      "product_id": "ds-mission-angstfrei",
+      "volume": null,
+      "difficulty": null,
+      "intent": "commercial",
+      "article_type": "guia de solucao",
+      "angle": "Angststörung behandeln: Wege zur Besserung und ein begleiteter Online-Kurs zum Angst überwinden",
       "category": "Angst",
-      "why": "Betroffene, die Symptome erkennen, suchen anschließend nach einem Weg zur Behandlung"
+      "why": "Betroffene mit Angststörung suchen nach Behandlungswegen; ein strukturiertes Programm gegen Angst und Panik passt direkt zum Problem."
     },
     {
       "keyword": "yoga für anfänger",
@@ -74,21 +30,98 @@
       "volume": 6600,
       "difficulty": 30,
       "intent": "commercial",
-      "article_type": "ratgeber",
-      "angle": "Yoga für Einsteiger: Grundübungen, typische Anfängerfehler und wie ein Online-Präventionskurs strukturiert einsteigen hilft",
+      "article_type": "guia para iniciantes",
+      "angle": "Yoga für Anfänger: der richtige Einstieg zu Hause mit einem Online-Präventionskurs",
       "category": "Yoga",
-      "why": "Anfänger suchen nach einem strukturierten Einstieg, den der Yoga-Präventionskurs online bietet"
+      "why": "Anfänger suchen einen klaren Einstieg; ein Online-Präventionskurs bietet genau diese geführte Struktur."
     },
     {
-      "keyword": "rückenschmerzen übungen",
-      "product_id": "ds-yoga-praevention",
-      "volume": 2400,
+      "keyword": "prostata beschwerden",
+      "product_id": "dc-31400",
+      "volume": null,
+      "difficulty": null,
+      "intent": "commercial",
+      "article_type": "review/comparativo",
+      "angle": "Prostatabeschwerden: natürliche Unterstützung im Vergleich, u.a. ProstaOne",
+      "category": "Prostata",
+      "why": "Männer mit Prostatabeschwerden suchen nach Linderung; ProstaOne adressiert genau diese Beschwerden."
+    },
+    {
+      "keyword": "nervosität",
+      "product_id": "np-nuvialab-relax",
+      "volume": null,
+      "difficulty": null,
+      "intent": "commercial",
+      "article_type": "guia de solucao",
+      "angle": "Nervosität und innere Unruhe natürlich begegnen: Ursachen und unterstützende Ergänzung",
+      "category": "Stress & Entspannung",
+      "why": "Nervosität und innere Unruhe sind Kernprobleme, die NuviaLab Relax direkt anspricht."
+    },
+    {
+      "keyword": "abwehrkräfte",
+      "product_id": "np-nuvialab-immune",
+      "volume": 260,
+      "difficulty": 30,
+      "intent": "informational",
+      "article_type": "guia de solucao",
+      "angle": "Abwehrkräfte stärken: Was im Alltag hilft und wie eine gezielte Ergänzung unterstützen kann",
+      "category": "Immunsystem",
+      "why": "Wer seine Abwehrkräfte stärken will, sucht nach Lösungen; NuviaLab Immune bietet genau das."
+    },
+    {
+      "keyword": "blutfette",
+      "product_id": "np-lipid-control",
+      "volume": 1600,
+      "difficulty": 30,
+      "intent": "commercial",
+      "article_type": "guia de solucao",
+      "angle": "Blutfette senken natürlich: Ernährung, Alltag und unterstützende Ergänzung",
+      "category": "Herz & Gefäße",
+      "why": "Leser mit erhöhten Blutfetten suchen Wege zur Senkung; Lipid Control Plus passt zum Problem."
+    },
+    {
+      "keyword": "gelenke stärken",
+      "product_id": "dc-32035",
+      "volume": null,
+      "difficulty": null,
+      "intent": "commercial",
+      "article_type": "review/comparativo",
+      "angle": "Gelenke stärken: Ursachen von Gelenkschmerzen und unterstützende Präparate im Vergleich",
+      "category": "Gelenke",
+      "why": "Gelenkschmerzgeplagte suchen Stärkung der Gelenke; Osteomed ist auf diesen Bedarf ausgerichtet."
+    },
+    {
+      "keyword": "gelenkschmerzen",
+      "product_id": "np-nuvialab-flex",
+      "volume": 18100,
       "difficulty": 50,
-      "intent": "transactional",
-      "article_type": "guia",
-      "angle": "Sanfte Übungen gegen Rückenschmerzen zum Mitmachen zu Hause und wie ein Yoga-Präventionskurs online regelmäßiges Training unterstützt",
-      "category": "Rücken",
-      "why": "Wer Übungen gegen Rückenschmerzen sucht, kann mit einem geführten Präventionskurs direkt ins Training einsteigen"
+      "intent": "commercial",
+      "article_type": "guia de solucao",
+      "angle": "Gelenkschmerzen was hilft: Bewegung, Alltag und eine gezielte Ergänzung für beweglichere Gelenke",
+      "category": "Gelenke",
+      "why": "Gelenkschmerzen sind ein großes Suchthema; NuviaLab Flex adressiert Gelenkbeschwerden und Beweglichkeit."
+    },
+    {
+      "keyword": "verstopfung",
+      "product_id": "ds-magen-darm-edition",
+      "volume": 22200,
+      "difficulty": 50,
+      "intent": "commercial",
+      "article_type": "guia de solucao",
+      "angle": "Verstopfung lösen: Hausmittel, Ernährung und ein darmfreundliches Programm als Ergänzung",
+      "category": "Darmgesundheit",
+      "why": "Wer unter Verstopfung leidet sucht schnelle Hilfe; das Darm-Programm bietet eine naheliegende Lösung."
+    },
+    {
+      "keyword": "hoher blutdruck was tun",
+      "product_id": "dc-31409",
+      "volume": 9900,
+      "difficulty": 50,
+      "intent": "commercial",
+      "article_type": "review/comparativo",
+      "angle": "Hoher Blutdruck senken: Alltagsmaßnahmen und natürliche Unterstützung im Überblick",
+      "category": "Herz & Gefäße",
+      "why": "Menschen mit Bluthochdruck suchen aktiv nach Maßnahmen; Arteriten adressiert dieses Anliegen direkt."
     }
   ]
 }
