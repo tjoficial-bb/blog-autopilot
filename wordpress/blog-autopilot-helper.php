@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Blog Autopilot Helper
  * Description: Blog Autopilot: campos SEO (Rank Math/Yoast/All in One SEO) pela API, barra de CTA no celular, robots.txt liberado para IAs, /llms.txt e aviso IndexNow (Bing/ChatGPT) ao publicar.
- * Version: 1.75
+ * Version: 1.76
  *
  * Instalacao: envie este arquivo para wp-content/mu-plugins/ (crie a pasta se nao existir).
  * Ou compacte em .zip e instale em Plugins > Adicionar novo > Enviar plugin.
@@ -19,7 +19,7 @@ if (defined('BAP_CARREGADO') || function_exists('bap_indexnow_key')) {
     return;
 }
 define('BAP_CARREGADO', __FILE__);
-defined('BAP_VERSION') || define('BAP_VERSION', '1.75');
+defined('BAP_VERSION') || define('BAP_VERSION', '1.76');
 // Seguranca: se este arquivo causar um erro fatal, volta sozinho para a copia anterior (.bak) no proximo acesso
 register_shutdown_function(function () {
     $e = error_get_last();
@@ -2099,3 +2099,8 @@ add_action('rss2_item', function () {
     echo '<enclosure url="' . $url . '" length="' . intval($len) . '" type="' . esc_attr($mime) . '" />' . "\n";
     echo '<media:content url="' . $url . '" medium="image" type="' . esc_attr($mime) . '" width="' . intval($img[1]) . '" height="' . intval($img[2]) . '" />' . "\n";
 });
+
+// o WordPress poe o video do artigo como <enclosure>; o Pinterest leria o video no lugar da imagem
+add_filter('rss_enclosure', function ($html) {
+    return (strpos($html, 'video/') !== false || strpos($html, 'audio/') !== false) ? '' : $html;
+}, 20);
