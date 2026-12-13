@@ -272,7 +272,7 @@ def read_json_safe(p):
 
 def main() -> None:
     ap = argparse.ArgumentParser(description="Blog Autopilot")
-    ap.add_argument("acao", choices=["amazon-titulos","titulos-cliques","videos","impacto","links-afiliado","pilares","resumo-semanal","youtube","amazon-links","publicar-post","apagar-post","despublicar","amazon-pautas","check", "analisar", "pautas", "escrever", "diario", "pedidos", "atualizar", "nicho", "ofertas", "catalogo", "produto-pautas", "arrumar-wp", "rascunhos", "aprovar", "seo", "indexar", "capas", "config-site", "bing", "duplicados", "confianca", "links-internos", "minutos-registrar", "minutos-ok", "idioma", "concorrencia", "links", "trocar-link", "volumes", "expandir", "backlinks", "consumo", "lead-config", "aluguel-ranking", "aluguel-estrategia", "aluguel-conectar", "aluguel-relatorio", "dominio", "aluguel-landing", "corrigir-textos", "refazer-layout", "remover-trechos", "ga4", "plugin", "home", "indexar-auto", "acoes-auto", "conteudo-auto", "gsc-diario", "plataformas", "logo", "configuracoes", "velocidade", "ofertas-drcash", "temas", "temas-decidir", "velocidade-auto", "adsense-nichos", "dominios-expirados", "aluguel-palavras", "aluguel-cobertura", "adsense-pronto", "concorrentes-aluguel", "adulto-estrutura", "adulto-pesquisa", "adulto-serp", "mercados", "posicoes", "ativo-lote", "wp-teste", "tema", "marca", "serp", "fotos", "stats", "crm-acesso", "tendencias", "backlinks-enviar"])
+    ap.add_argument("acao", choices=["pins","amazon-titulos","titulos-cliques","videos","impacto","links-afiliado","pilares","resumo-semanal","youtube","amazon-links","publicar-post","apagar-post","despublicar","amazon-pautas","check", "analisar", "pautas", "escrever", "diario", "pedidos", "atualizar", "nicho", "ofertas", "catalogo", "produto-pautas", "arrumar-wp", "rascunhos", "aprovar", "seo", "indexar", "capas", "config-site", "bing", "duplicados", "confianca", "links-internos", "minutos-registrar", "minutos-ok", "idioma", "concorrencia", "links", "trocar-link", "volumes", "expandir", "backlinks", "consumo", "lead-config", "aluguel-ranking", "aluguel-estrategia", "aluguel-conectar", "aluguel-relatorio", "dominio", "aluguel-landing", "corrigir-textos", "refazer-layout", "remover-trechos", "ga4", "plugin", "home", "indexar-auto", "acoes-auto", "conteudo-auto", "gsc-diario", "plataformas", "logo", "configuracoes", "velocidade", "ofertas-drcash", "temas", "temas-decidir", "velocidade-auto", "adsense-nichos", "dominios-expirados", "aluguel-palavras", "aluguel-cobertura", "adsense-pronto", "concorrentes-aluguel", "adulto-estrutura", "adulto-pesquisa", "adulto-serp", "mercados", "posicoes", "ativo-lote", "wp-teste", "tema", "marca", "serp", "fotos", "stats", "crm-acesso", "tendencias", "backlinks-enviar"])
     ap.add_argument("blog", nargs="?")
     ap.add_argument("--kw", help="palavra-chave especifica (pula a fila)")
     ap.add_argument("--n", type=int, default=30, help="quantas pautas gerar")
@@ -1503,6 +1503,17 @@ def main() -> None:
                 registrar(b.data_dir, "site ajustado", f"Botao fixo de compra: {estilo}", b.url, [f"Estilo do CTA fixo: {estilo}"])
         return
 
+    if args.acao == "pins":
+        from autopilot import pins
+        for key, b in blogs.items():
+            if (args.blog and key != args.blog) or not os.getenv(b.get("wp_password_env") or "", ""):
+                continue
+            try:
+                print(f"[{key}] PINS:", *pins.garantir(b, int(args.kw) if (args.kw or "").isdigit() else 40), sep="\n  - ", flush=True)
+            except Exception:  # noqa: BLE001
+                print(f"[{key}] ERRO pins: {traceback.format_exc()[-400:]}")
+        return
+
     if args.acao == "capas":
         from autopilot import capas
         for key, b in blogs.items():
@@ -1674,6 +1685,14 @@ def main() -> None:
                             print(f"[{key}] CAPAS FALTANDO:", *_cr, sep="\n  ")
                 except Exception as e:  # noqa: BLE001
                     print(f"[{key}] capas faltando: {str(e)[:200]}")
+                try:  # pin vertical (Pinterest) dos artigos novos
+                    if os.getenv(blog.get("wp_password_env") or "", ""):
+                        from autopilot import pins as _pn
+                        _pr = _pn.garantir(blog, 10)
+                        if _pr and "ja tem" not in _pr[0]:
+                            print(f"[{key}] PINS:", *_pr, sep="\n  ")
+                except Exception as e:  # noqa: BLE001
+                    print(f"[{key}] pins: {str(e)[:200]}")
                 try:  # videos: ate 3 por dia por site (posts novos primeiro); desligue com video_auto=false nos Ajustes
                     from autopilot.pipeline import preferencias as _pfv
                     if _pfv(blog).get("video_auto") is not False and os.getenv(blog.get("wp_password_env") or "", ""):
