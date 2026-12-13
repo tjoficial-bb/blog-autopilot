@@ -28,7 +28,7 @@ def _envolve(bloco: str, raw: str) -> str:
 
 
 def run(blog, limite: int = 20) -> list[str]:
-    if blog.key == "desentupebh" or (blog.data_dir / "leads.json").exists():
+    if blog.key == "desentupebh":
         return []
     try:
         extra = {p["id"]: p for p in json.loads((blog.data_dir / "produtos.json").read_text(encoding="utf-8"))}

@@ -1881,8 +1881,13 @@ def main() -> None:
             print(f"{str(p['volume'] or '-'):>7}/mes  dif {str(p['difficulty'] or '-'):>4}  {p['keyword']:45}  -> {p['product_id']}")
     elif args.acao == "atualizar":
         from autopilot.refresh import refresh_one
-        rep = refresh_one(blog, post_url=args.url, dry_run=args.teste)
-        print("Pronto: rascunho de atualizacao", rep.get("wp_id"), "| palavras:", rep["words"])
+        import re as _re
+        for u in [x for x in _re.split(r"[,\s]+", args.url or "") if x] or [None]:  # varias URLs separadas por virgula
+            try:
+                rep = refresh_one(blog, post_url=u, dry_run=args.teste)
+                print("Pronto: rascunho de atualizacao", rep.get("wp_id"), "| palavras:", rep["words"], "|", u or "")
+            except Exception as e:  # noqa: BLE001
+                print(f"ERRO ao atualizar {u}: {str(e)[:150]}")
     elif args.acao == "escrever":
         from autopilot.pipeline import run_one
         rep = run_one(blog, keyword=args.kw, dry_run=args.teste)

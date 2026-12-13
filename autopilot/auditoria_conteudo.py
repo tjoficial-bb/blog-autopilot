@@ -49,7 +49,7 @@ def rodar(blogs, so: str = "") -> list[str]:
         if (so and key != so) or not os.getenv(b.get("wp_password_env") or "", ""):
             continue
         try:
-            lead = (b.data_dir / "leads.json").exists()
+            lead = key == "desentupebh"
             r = auditar(b, lead)
             out.append(f"[{key}] {r['total']} posts | mediana {r['mediana']} palavras | {len(r['curtos'])} abaixo de {MIN_PALAVRAS} | {len(r['sem_afiliado'])} sem link de afiliado")
             for i in r["curtos"][:12]:
