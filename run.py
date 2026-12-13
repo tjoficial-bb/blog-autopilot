@@ -625,7 +625,7 @@ def main() -> None:
 
     if args.acao == "seo-saude":
         from autopilot import seo_saude
-        print("SEO SAUDE:", *seo_saude.rodar(blogs, args.blog or ""), sep="\n  ")
+        print("SEO SAUDE:", *seo_saude.rodar(blogs, args.blog or "", (args.kw or "") != "ver"), sep="\n  ")
         return
 
     if args.acao == "awin":

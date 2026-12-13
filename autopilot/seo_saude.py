@@ -33,14 +33,15 @@ def problemas(r: dict) -> list[str]:
     return P
 
 
-def rodar(blogs, so: str = "") -> list[str]:
+def rodar(blogs, so: str = "", corrigir: bool = True) -> list[str]:
     out, novos = [], {}
     for key, b in blogs.items():
         if (so and key != so) or not os.getenv(b.get("wp_password_env") or "", ""):
             continue
         try:
             wp = WordPress(b)
-            r = wp.session.get(f"{b.url.rstrip('/')}/wp-json/autopilot/v1/saude", timeout=90)
+            url = f"{b.url.rstrip('/')}/wp-json/autopilot/v1/saude"
+            r = wp.session.post(url, json={}, timeout=120) if corrigir else wp.session.get(url, timeout=90)
             if not r.ok:
                 out.append(f"[{key}] saude: precisa do plugin 1.82 ({r.status_code})")
                 continue
@@ -49,6 +50,8 @@ def rodar(blogs, so: str = "") -> list[str]:
             P = problemas(d)
             antes = read_json(b.data_dir / "seo_saude.json", {}).get("problemas", [])
             write_json(b.data_dir / "seo_saude.json", {"data": str(date.today()), "problemas": P, **d})
+            if d.get("corrigidos"):
+                out.append(f"[{key}] descricao criada em {len(d['corrigidos'])} pagina(s): {d['corrigidos']}")
             out.append(f"[{key}] SEO saude: {d['paginas']} paginas | " + ("; ".join(P) if P else "tudo certo"))
             if [x for x in P if x not in antes]:
                 novos[key] = [x for x in P if x not in antes]

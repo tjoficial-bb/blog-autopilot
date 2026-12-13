@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Blog Autopilot Helper
  * Description: Blog Autopilot: campos SEO (Rank Math/Yoast/All in One SEO) pela API, barra de CTA no celular, robots.txt liberado para IAs, /llms.txt e aviso IndexNow (Bing/ChatGPT) ao publicar.
- * Version: 1.82
+ * Version: 1.83
  *
  * Instalacao: envie este arquivo para wp-content/mu-plugins/ (crie a pasta se nao existir).
  * Ou compacte em .zip e instale em Plugins > Adicionar novo > Enviar plugin.
@@ -19,7 +19,7 @@ if (defined('BAP_CARREGADO') || function_exists('bap_indexnow_key')) {
     return;
 }
 define('BAP_CARREGADO', __FILE__);
-defined('BAP_VERSION') || define('BAP_VERSION', '1.82');
+defined('BAP_VERSION') || define('BAP_VERSION', '1.83');
 // Seguranca: se este arquivo causar um erro fatal, volta sozinho para a copia anterior (.bak) no proximo acesso
 register_shutdown_function(function () {
     $e = error_get_last();
@@ -2292,7 +2292,19 @@ add_action('rest_api_init', function () {
         update_option('bap_negocio', array_map('sanitize_text_field', array_intersect_key((array) $b, array_flip(array('nome', 'telefone', 'cidade', 'uf', 'pais')))), false);
         return array('ok' => true);
     }));
-    register_rest_route('autopilot/v1', '/saude', array('methods' => 'GET', 'permission_callback' => $perm, 'callback' => function () {
+    register_rest_route('autopilot/v1', '/saude', array('methods' => array('GET', 'POST'), 'permission_callback' => $perm, 'callback' => function ($req) {
+        $corrigidos = array();
+        if ($req->get_method() === 'POST') {   // corrige o que e seguro: descricao vazia = primeira frase(s) do texto, ate 155 caracteres
+            foreach (get_posts(array('numberposts' => 1000, 'post_status' => 'publish', 'post_type' => array('post', 'page'))) as $p) {
+                if (get_post_meta($p->ID, 'rank_math_description', true) || has_excerpt($p)) continue;
+                $t = trim(preg_replace('/\s+/', ' ', wp_strip_all_tags(strip_shortcodes(preg_replace('#<(script|style)[^>]*>.*?</\1>#is', '', $p->post_content)))));
+                if (mb_strlen($t) < 40) continue;
+                $d = mb_substr($t, 0, 155);
+                if (mb_strlen($t) > 155) { $d = preg_replace('/\s+\S*$/u', '', $d); $d = rtrim($d, " ,;:-") . '...'; }
+                update_post_meta($p->ID, 'rank_math_description', $d); $corrigidos[] = $p->ID;
+            }
+            if ($corrigidos && function_exists('bap_limpar_cache')) bap_limpar_cache();
+        }
         $posts = get_posts(array('numberposts' => 1000, 'post_status' => 'publish', 'post_type' => array('post', 'page')));
         $sem_desc = array(); $titulos = array(); $noindex = array(); $sem_img = array();
         foreach ($posts as $p) {
@@ -2308,7 +2320,7 @@ add_action('rest_api_init', function () {
         $l = get_option('bap_404', array()); uasort($l, function ($a, $b) { return $b['n'] <=> $a['n']; });
         require_once ABSPATH . 'wp-admin/includes/plugin.php';
         $seo = array(); foreach ((array) get_option('active_plugins', array()) as $f) if (preg_match('#^(all-in-one-seo|wordpress-seo|seo-by-rank-math)#', $f)) $seo[] = $f;
-        return array('versao' => defined('BAP_VERSION') ? BAP_VERSION : '', 'paginas' => count($posts), 'sem_descricao' => $sem_desc, 'titulos_duplicados' => $dup,
+        return array('corrigidos' => $corrigidos, 'versao' => defined('BAP_VERSION') ? BAP_VERSION : '', 'paginas' => count($posts), 'sem_descricao' => $sem_desc, 'titulos_duplicados' => $dup,
             'noindex' => $noindex, 'sem_imagem' => $sem_img, 'top_404' => array_slice($l, 0, 15, true), 'redirects' => count((array) get_option('bap_redirects', array())),
             'blog_public' => (int) get_option('blog_public'), 'permalinks' => get_option('permalink_structure'), 'seo_proprio' => bap_seo_on(), 'plugins_seo' => $seo);
     }));
