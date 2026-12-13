@@ -1006,6 +1006,10 @@ def main() -> None:
                 if (args.kw or "") == "criar":
                     for m in adsense_pronto.criar_paginas(b):
                         print(f"[{key}] {m}")
+                elif (args.kw or "") == "rodape":
+                    print(f"[{key}] {adsense_pronto.ligar_rodape(b)}")
+                    r = adsense_pronto.check(b)
+                    print(f"[{key}] depois: " + "; ".join(i['rotulo'] + ' ' + ('OK' if i['ok'] else 'FALTA') for i in r['itens'] if i['id'] == 'menu'))
             except Exception:  # noqa: BLE001
                 print(f"[{key}] ERRO adsense-pronto: {traceback.format_exc()[-500:]}")
         return

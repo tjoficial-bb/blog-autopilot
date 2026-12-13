@@ -209,6 +209,29 @@ def criar_paginas(blog) -> list[str]:
             msgs.append(f"página criada: {d['titulo']} ({r.json().get('link')})")
         except Exception as e:  # noqa: BLE001
             msgs.append(f"{nome}: não consegui criar ({str(e)[:120]})")
-    if msgs:
-        check(blog)
-    return msgs or ["nenhuma página obrigatória para criar"]
+    try:
+        msgs.append(ligar_rodape(blog))
+    except Exception as e:  # noqa: BLE001
+        msgs.append(f"rodapé: erro ({str(e)[:100]})")
+    check(blog)
+    return msgs
+
+
+def ligar_rodape(blog) -> str:
+    """Poe as paginas obrigatorias (sobre, contato, privacidade, termos...) em um rodape legal, via plugin."""
+    from .wordpress import WordPress
+    exigidas = dict(PAGINAS)
+    if blog.language_code == "de":
+        exigidas["impressum"] = IMPRESSUM
+    paginas = _paginas_wp(blog)
+    links = []
+    for k, cfg in exigidas.items():
+        p = _acha(paginas, cfg["rx"])
+        if p and p.get("link"):
+            nome = ((p.get("title") or {}).get("rendered") if isinstance(p.get("title"), dict) else None) or cfg["nome"].get(blog.language_code) or cfg["nome"]["en"]
+            links.append({"t": re.sub(r"<[^>]+>", "", nome), "u": p["link"]})
+    if not links:
+        return "nenhuma página obrigatória encontrada para ligar"
+    wp = WordPress(blog)
+    r = wp.session.post(f"{blog.url.rstrip('/')}/wp-json/autopilot/v1/ajustes", json={"acao": "rodape", "links": links}, timeout=90)
+    return f"rodapé com {len(links)} páginas legais (HTTP {r.status_code})" if r.ok else f"não consegui ligar o rodapé (HTTP {r.status_code}); atualize o plugin"

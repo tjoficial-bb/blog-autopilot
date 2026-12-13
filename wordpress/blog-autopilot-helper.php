@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Blog Autopilot Helper
  * Description: Blog Autopilot: campos SEO (Rank Math/Yoast/All in One SEO) pela API, barra de CTA no celular, robots.txt liberado para IAs, /llms.txt e aviso IndexNow (Bing/ChatGPT) ao publicar.
- * Version: 1.85
+ * Version: 1.86
  *
  * Instalacao: envie este arquivo para wp-content/mu-plugins/ (crie a pasta se nao existir).
  * Ou compacte em .zip e instale em Plugins > Adicionar novo > Enviar plugin.
@@ -19,7 +19,7 @@ if (defined('BAP_CARREGADO') || function_exists('bap_indexnow_key')) {
     return;
 }
 define('BAP_CARREGADO', __FILE__);
-defined('BAP_VERSION') || define('BAP_VERSION', '1.85');
+defined('BAP_VERSION') || define('BAP_VERSION', '1.86');
 // Seguranca: se este arquivo causar um erro fatal, volta sozinho para a copia anterior (.bak) no proximo acesso
 register_shutdown_function(function () {
     $e = error_get_last();
@@ -2257,6 +2257,12 @@ add_action('rest_api_init', function () {
                 if (get_option('permalink_structure') !== '/%postname%/') { update_option('permalink_structure', '/%postname%/'); flush_rewrite_rules(true); }
                 $feito[] = 'permalinks';
             }
+            if ($a === 'rodape') {
+                $L = array();
+                foreach ((array) ($b['links'] ?? array()) as $l) { if (!empty($l['u']) && !empty($l['t'])) $L[] = array('t' => sanitize_text_field($l['t']), 'u' => esc_url_raw($l['u'])); }
+                update_option('bap_rodape_links', array_slice($L, 0, 8), false); $feito[] = 'rodape';
+                if (function_exists('bap_limpar_cache')) bap_limpar_cache();
+            }
             if ($a === 'pings' || $a === 'todos') { update_option('default_ping_status', 'closed'); update_option('ping_sites', ''); $feito[] = 'pings'; }
             return array('feito' => $feito, 'estado' => array(
                 'leitura' => (int) get_option('blog_public') === 1,
@@ -2265,6 +2271,14 @@ add_action('rest_api_init', function () {
         },
     ));
 });
+
+add_action('wp_footer', function () {
+    $L = get_option('bap_rodape_links', array());
+    if (!$L || !is_array($L)) return;
+    echo '<nav class="bap-legal" aria-label="Legal" style="text-align:center;padding:14px 10px;font-size:14px;line-height:2">';
+    $o = array(); foreach ($L as $l) $o[] = '<a href="' . esc_url($l['u']) . '" style="margin:0 10px">' . esc_html($l['t']) . '</a>';
+    echo implode('', $o) . '</nav>';
+}, 5);
 
 // ---------------------------------------------------------------------------------------------
 // 17. Redirect automatico ao mudar o endereco, log de 404 e relatorio de saude do SEO
