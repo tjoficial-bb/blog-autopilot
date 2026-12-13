@@ -71,6 +71,8 @@ def _na_lista(tok: str, lista: str, video: str) -> None:
                       data=json.dumps({"snippet": {"playlistId": lista, "resourceId": {"kind": "youtube#video", "videoId": video}}}))
     if r.status_code == 403:
         raise PermissionError("sem acesso para playlist")
+    if r.status_code == 409:  # ja esta na playlist
+        return
     if not r.ok:
         raise RuntimeError(f"playlist item {r.status_code}: {r.text[:150]}")
 
