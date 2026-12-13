@@ -1396,8 +1396,12 @@ def main() -> None:
                     if o.get("auditoria"):
                         print(f"    auditoria: nota media {round(sum(a['nota'] for a in o['auditoria']) / len(o['auditoria']))}")
                 else:
-                    de, _, para = (args.kw or "").partition(" =>")
                     from autopilot import saude_links
+                    if (args.kw or "").startswith("ADD:"):
+                        pid_, url_, txt_, nota_ = ((args.kw[4:].split("|") + ["", ""])[:4])
+                        print(f"[{key}] ADICIONAR LINK:", *saude_links.adicionar_link(b, int(pid_), url_, txt_, nota_), sep="\n  - ")
+                        continue
+                    de, _, para = (args.kw or "").partition(" =>")
                     print(f"[{key}] TROCA DE LINK:", *saude_links.trocar_link(b, de, para), sep="\n  - ")
             except Exception as e:  # noqa: BLE001
                 falhou = True

@@ -475,3 +475,19 @@ def trocar_link(blog: Blog, de: str, para: str) -> list[str]:
         write_json(blog.data_dir / "links.json", rel)
     registrar(blog.data_dir, "link trocado" if para else "link tirado", f"{de} -> {para or 'sem link'}", blog.url, feitos or ["nenhum post usava esse link"])
     return feitos or ["nenhum post usava esse link"]
+
+
+def adicionar_link(blog: Blog, post_id: int, url: str, texto: str, nota: str = "") -> list[str]:
+    """Poe uma linha com link de afiliado no fim do post (rel sponsored, nova aba)."""
+    wp = WordPress(blog)
+    raw = wp.get_post(post_id)["content"]["raw"]
+    if url in raw:
+        return [f"post {post_id}: ja tem o link"]
+    bloco = (f'\n<!-- wp:paragraph -->\n<p>{_html.escape(nota)} <a href="{url}" target="_blank" rel="sponsored nofollow noopener">'
+             f'{_html.escape(texto)}</a></p>\n<!-- /wp:paragraph -->\n')
+    wp.update_post(post_id, {"content": raw.rstrip() + bloco})
+    try:
+        wp.session.post(f"{blog.url}/wp-json/autopilot/v1/purge", timeout=60)
+    except Exception:  # noqa: BLE001
+        pass
+    return [f"post {post_id}: link adicionado"]
