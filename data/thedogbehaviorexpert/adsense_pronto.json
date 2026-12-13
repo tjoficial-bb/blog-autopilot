@@ -1,9 +1,9 @@
 {
-  "atualizado": "2026-12-13T13:53:15",
+  "atualizado": "2026-12-13T15:59:23",
   "publicados": 52,
   "meta": 30,
-  "pct": 90,
-  "pronto": false,
+  "pct": 100,
+  "pronto": true,
   "itens": [
     {
       "id": "artigos",
@@ -38,10 +38,10 @@
     {
       "id": "pg_privacidade",
       "rotulo": "Página: Privacy Policy",
-      "ok": false,
-      "detalhe": "falta",
+      "ok": true,
+      "detalhe": "https://thedogbehaviorexpert.com/privacy-policy/",
       "peso": 2,
-      "criavel": true
+      "criavel": false
     },
     {
       "id": "pg_termos",
@@ -69,7 +69,7 @@
       "id": "menu",
       "rotulo": "Páginas obrigatórias ligadas no menu ou no rodapé",
       "ok": true,
-      "detalhe": "3 de 3 aparecem na página inicial; coloque no menu ou rodapé (Aparência > Menus)",
+      "detalhe": "4 de 4 aparecem na página inicial; coloque no menu ou rodapé (Aparência > Menus)",
       "peso": 1
     },
     {
