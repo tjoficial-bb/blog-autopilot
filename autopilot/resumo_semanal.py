@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from datetime import date, datetime, timedelta
 
-from .config import Blog
+from .config import DATA_DIR, Blog
 from .storage import read_json, write_json
 
 DEST = "jadermourabh@gmail.com"
@@ -58,6 +58,18 @@ def _bloco(b: Blog) -> list[str]:
     conq = len(read_json(d / "backlinks_conquistas.json", []) or [])
     if env or resp or conq:
         L.append(f"  Backlinks: {len(env)} e-mails enviados na semana, {resp} respostas no total, {conq} links conquistados")
+    sem7 = str(date.today() - timedelta(days=7))
+    vids = read_json(d / "videos.json", {})
+    if vids:
+        novos = sum(1 for v in vids.values() if isinstance(v, dict) and str(v.get("quando", ""))[:10] >= sem7)
+        L.append(f"  Videos nos artigos: {len(vids)} no site ({novos} novos na semana)")
+    yt = {k: v for k, v in read_json(DATA_DIR / "youtube.json", {}).items() if k.startswith(b.key + ":") and isinstance(v, dict)}
+    if yt:
+        ynov = sum(1 for v in yt.values() if str(v.get("quando", ""))[:10] >= sem7)
+        L.append(f"  YouTube: {len(yt)} videos no canal ({ynov} novos na semana)")
+    pins = read_json(d / "pins.json", {})
+    if pins:
+        L.append(f"  Pinterest: {len(pins)} pins prontos (imagem vertical) | feed: {b.url.rstrip('/')}/feed/")
     la = read_json(d / "links_afiliado.json", {})
     if la.get("problemas"):
         L.append(f"  ATENCAO: {len(la['problemas'])} link(s) de afiliado com problema (ver painel)")
