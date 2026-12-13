@@ -47,6 +47,56 @@ def _enviar(tok: str, mp4: bytes, titulo: str, desc: str, tags: list[str], lang:
     return up.json()["id"]
 
 
+def _lista(tok: str, est: dict, key: str, b: Blog) -> str:
+    """Playlist do site (cria na primeira vez). Precisa do acesso 'youtube' (o 'youtube.upload' sozinho nao deixa criar playlist)."""
+    pl = est.setdefault("_playlists", {})
+    if key in pl:
+        return pl[key]
+    site = b.url.replace("https://", "").strip("/")
+    r = requests.post("https://www.googleapis.com/youtube/v3/playlists?part=snippet,status", timeout=40,
+                      headers={"Authorization": f"Bearer {tok}", "Content-Type": "application/json"},
+                      data=json.dumps({"snippet": {"title": site, "description": f"Videos do {site}", "defaultLanguage": b.language_code}, "status": {"privacyStatus": "public"}}))
+    if r.status_code == 403:
+        raise PermissionError("sem acesso para playlist: gere de novo o refresh token com o acesso youtube")
+    if not r.ok:
+        raise RuntimeError(f"playlist {r.status_code}: {r.text[:150]}")
+    pl[key] = r.json()["id"]
+    write_json(ARQ, est)
+    return pl[key]
+
+
+def _na_lista(tok: str, lista: str, video: str) -> None:
+    r = requests.post("https://www.googleapis.com/youtube/v3/playlistItems?part=snippet", timeout=40,
+                      headers={"Authorization": f"Bearer {tok}", "Content-Type": "application/json"},
+                      data=json.dumps({"snippet": {"playlistId": lista, "resourceId": {"kind": "youtube#video", "videoId": video}}}))
+    if r.status_code == 403:
+        raise PermissionError("sem acesso para playlist")
+    if not r.ok:
+        raise RuntimeError(f"playlist item {r.status_code}: {r.text[:150]}")
+
+
+def _organizar(tok: str, est: dict, blogs: dict[str, Blog], out: list[str]) -> None:
+    """Poe cada video na playlist do seu site (tambem os que subiram antes de existir a playlist)."""
+    if est.get("_sem_escopo"):
+        return
+    for k, v in est.items():
+        if k.startswith("_") or v.get("playlist"):
+            continue
+        blog = blogs.get(k.split(":")[0])
+        if not blog:
+            continue
+        try:
+            _na_lista(tok, _lista(tok, est, k.split(":")[0], blog), v["video_id"])
+            v["playlist"] = True
+        except PermissionError:
+            est["_sem_escopo"] = True
+            out.append("playlists: falta o acesso 'youtube' no refresh token (gere de novo no Playground com o acesso https://www.googleapis.com/auth/youtube)")
+            break
+        except Exception as e:  # noqa: BLE001
+            out.append(f"playlist {k}: {str(e)[:100]}")
+    write_json(ARQ, est)
+
+
 def rodar(blogs: dict[str, Blog], limite: int = 5) -> list[str]:
     if not configurado():
         return ["YouTube ainda nao autorizado (faltam os Secrets YT_CLIENT_ID, YT_CLIENT_SECRET e YT_REFRESH_TOKEN)"]
@@ -57,6 +107,7 @@ def rodar(blogs: dict[str, Blog], limite: int = 5) -> list[str]:
     if resta <= 0:
         return ["limite do dia ja atingido"]
     tok = _token()
+    _organizar(tok, est, blogs, out)
     for key, b in blogs.items():
         vids = read_json(b.data_dir / "videos.json", {})
         for pid, v in vids.items():
@@ -70,6 +121,7 @@ def rodar(blogs: dict[str, Blog], limite: int = 5) -> list[str]:
                 vid = _enviar(tok, mp4, v.get("titulo") or site, desc, [site, key.split("_")[0]], b.language_code)
                 est[k] = {"video_id": vid, "quando": datetime.now().isoformat(timespec="seconds"), "url": f"https://youtu.be/{vid}"}
                 write_json(ARQ, est)
+                _organizar(tok, est, blogs, out)
                 out.append(f"{key}: https://youtu.be/{vid}")
                 resta -= 1
             except Exception as e:  # noqa: BLE001
