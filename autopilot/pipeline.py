@@ -409,6 +409,13 @@ def run_one(blog: Blog, keyword: str | None = None, dry_run: bool = False,
     except Exception as e:  # noqa: BLE001
         cover_id, cover_url = None, None
         log(d, f"Imagens falharam (artigo segue sem): {e}")
+        try:  # todo post sai com imagem destacada: capa simples de reserva
+            if wp is not None:
+                m = wp.upload_media(images.make_cover(article["h1"], blog.url, None, label=""), f"{article['slug']}-cover.jpg", alt=article["h1"])
+                cover_id, cover_url = m.get("id"), m.get("source_url")
+                log(d, "Capa de reserva criada")
+        except Exception as e2:  # noqa: BLE001
+            log(d, f"Capa de reserva falhou: {e2}")
 
     tracking_id = f"{blog.key[:4]}{article['slug'][:18]}"
     if article.get("faq"):

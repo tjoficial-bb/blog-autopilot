@@ -53,3 +53,46 @@ def run(blog: Blog, so: str = "") -> list[str]:
     from .storage import registrar
     registrar(blog.data_dir, "capas refeitas", f"{len([f for f in feitos if 'ERRO' not in f])} capas no formato novo", blog.url, feitos)
     return feitos
+
+
+def _sem_capa(wp: WordPress) -> list[dict]:
+    """Posts (no ar, rascunho, agendados) que estao sem imagem destacada."""
+    out: list[dict] = []
+    for page in range(1, 11):
+        r = wp.session.get(f"{wp.base}/posts", timeout=60, params={
+            "per_page": 100, "page": page, "status": "publish,draft,future,pending", "context": "edit",
+            "_fields": "id,slug,title,featured_media,status"})
+        if r.status_code == 400:
+            break
+        r.raise_for_status()
+        lote = r.json()
+        out += [p for p in lote if not p.get("featured_media")]
+        if len(lote) < 100:
+            break
+    return out
+
+
+def garantir(blog: Blog) -> list[str]:
+    """Todo post precisa de imagem destacada: cria a capa dos que estao sem."""
+    from . import product_media  # noqa: F401
+    wp = WordPress(blog)
+    faltam = _sem_capa(wp)
+    if not faltam:
+        return ["todos os posts ja tem imagem destacada"]
+    titulos = [((p.get("title") or {}).get("raw") or p["slug"].replace("-", " ")) for p in faltam]
+    try:
+        queries = photo_queries(titulos, blog.get("niche") or ("servico local" if blog.get("tipo") == "local" else "saude"))
+    except Exception:  # noqa: BLE001
+        queries = [t for t in titulos]
+    feitos = []
+    for p, t, q in zip(faltam, titulos, queries):
+        try:
+            _, foto = images.escolher_foto(blog.data_dir, q, "large2x")
+            data = images.make_cover(t, blog.url, foto, label="")
+            m = wp.upload_media(data, f"{p['slug']}-capa.jpg", alt=t)
+            wp.update_post(p["id"], {"featured_media": m["id"]})
+            feitos.append(f"post {p['id']}: capa criada")
+        except Exception as e:  # noqa: BLE001
+            log(blog.data_dir, f"capa faltando {p['id']}: {e}")
+            feitos.append(f"post {p['id']}: ERRO {str(e)[:120]}")
+    return feitos

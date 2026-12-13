@@ -1508,6 +1508,12 @@ def main() -> None:
         for key, b in blogs.items():
             if (args.blog and key != args.blog) or not os.getenv(b.get("wp_password_env") or "", ""):
                 continue
+            if (args.kw or "") == "faltando":
+                try:
+                    print(f"[{key}] CAPAS FALTANDO:", *capas.garantir(b), sep="\n  - ", flush=True)
+                except Exception:  # noqa: BLE001
+                    print(f"[{key}] ERRO capas: {traceback.format_exc()[-400:]}")
+                continue
             print(f"[{key}] CAPAS:", *capas.run(b, args.kw or ""), sep="\n  - ")
         return
 
@@ -1660,6 +1666,14 @@ def main() -> None:
                         print("RESUMO SEMANAL:", _rs.enviar(blogs))
                     except Exception as e:  # noqa: BLE001
                         print(f"resumo semanal: {str(e)[:200]}")
+                try:  # todo post precisa de imagem destacada (o Pinterest e o Google usam)
+                    if os.getenv(blog.get("wp_password_env") or "", ""):
+                        from autopilot import capas as _cp
+                        _cr = _cp.garantir(blog)
+                        if _cr and "ja tem" not in _cr[0]:
+                            print(f"[{key}] CAPAS FALTANDO:", *_cr, sep="\n  ")
+                except Exception as e:  # noqa: BLE001
+                    print(f"[{key}] capas faltando: {str(e)[:200]}")
                 try:  # videos: ate 3 por dia por site (posts novos primeiro); desligue com video_auto=false nos Ajustes
                     from autopilot.pipeline import preferencias as _pfv
                     if _pfv(blog).get("video_auto") is not False and os.getenv(blog.get("wp_password_env") or "", ""):
