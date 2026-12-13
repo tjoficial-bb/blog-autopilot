@@ -238,5 +238,11 @@ def ligar_rodape(blog) -> str:
     if not links:
         return "nenhuma página obrigatória encontrada para ligar"
     wp = WordPress(blog)
+    ajustados = 0
+    for l, p in zip(links, [x for x in (_acha(paginas, c["rx"]) for c in exigidas.values()) if x and x.get("link")]):
+        if "page_id=" in (l["u"] or ""):  # rascunho antigo sem endereco amigavel: poe /nome-da-pagina/
+            rs = wp.session.post(f"{blog.url.rstrip('/')}/wp-json/wp/v2/pages/{p['id']}", json={"slug": slug_de(l["t"])}, timeout=60)
+            if rs.ok:
+                l["u"] = rs.json().get("link") or l["u"]; ajustados += 1
     r = wp.session.post(f"{blog.url.rstrip('/')}/wp-json/autopilot/v1/ajustes", json={"acao": "rodape", "links": links}, timeout=90)
-    return f"rodapé com {len(links)} páginas legais (HTTP {r.status_code})" if r.ok else f"não consegui ligar o rodapé (HTTP {r.status_code}); atualize o plugin"
+    return f"rodapé com {len(links)} páginas legais, {ajustados} endereço(s) arrumado(s): " + ", ".join(l["u"] for l in links) + f" (HTTP {r.status_code})" if r.ok else f"não consegui ligar o rodapé (HTTP {r.status_code}); atualize o plugin"
