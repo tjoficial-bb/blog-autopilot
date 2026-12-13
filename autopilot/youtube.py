@@ -79,8 +79,8 @@ def _organizar(tok: str, est: dict, blogs: dict[str, Blog], out: list[str]) -> N
     """Poe cada video na playlist do seu site (tambem os que subiram antes de existir a playlist)."""
     if est.get("_sem_escopo"):
         return
-    for k, v in est.items():
-        if k.startswith("_") or v.get("playlist"):
+    for k, v in list(est.items()):
+        if k.startswith("_") or not isinstance(v, dict) or v.get("playlist"):
             continue
         blog = blogs.get(k.split(":")[0])
         if not blog:
@@ -102,7 +102,7 @@ def rodar(blogs: dict[str, Blog], limite: int = 5) -> list[str]:
         return ["YouTube ainda nao autorizado (faltam os Secrets YT_CLIENT_ID, YT_CLIENT_SECRET e YT_REFRESH_TOKEN)"]
     est = read_json(ARQ, {})
     hoje = datetime.now().strftime("%Y-%m-%d")
-    resta = limite - sum(1 for v in est.values() if str(v.get("quando", ""))[:10] == hoje)
+    resta = limite - sum(1 for v in est.values() if isinstance(v, dict) and str(v.get("quando", ""))[:10] == hoje)
     out: list[str] = []
     if resta <= 0:
         return ["limite do dia ja atingido"]
@@ -112,7 +112,7 @@ def rodar(blogs: dict[str, Blog], limite: int = 5) -> list[str]:
         vids = read_json(b.data_dir / "videos.json", {})
         for pid, v in vids.items():
             k = f"{key}:{pid}"
-            if k in est or resta <= 0:
+            if k in est or resta <= 0:  # (chaves com _ sao controle interno)
                 continue
             try:
                 mp4 = requests.get(v["video"], timeout=120).content
