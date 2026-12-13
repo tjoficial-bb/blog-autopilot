@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Blog Autopilot Helper
  * Description: Blog Autopilot: campos SEO (Rank Math/Yoast/All in One SEO) pela API, barra de CTA no celular, robots.txt liberado para IAs, /llms.txt e aviso IndexNow (Bing/ChatGPT) ao publicar.
- * Version: 1.79
+ * Version: 1.80
  *
  * Instalacao: envie este arquivo para wp-content/mu-plugins/ (crie a pasta se nao existir).
  * Ou compacte em .zip e instale em Plugins > Adicionar novo > Enviar plugin.
@@ -19,7 +19,7 @@ if (defined('BAP_CARREGADO') || function_exists('bap_indexnow_key')) {
     return;
 }
 define('BAP_CARREGADO', __FILE__);
-defined('BAP_VERSION') || define('BAP_VERSION', '1.79');
+defined('BAP_VERSION') || define('BAP_VERSION', '1.80');
 // Seguranca: se este arquivo causar um erro fatal, volta sozinho para a copia anterior (.bak) no proximo acesso
 register_shutdown_function(function () {
     $e = error_get_last();
@@ -2125,11 +2125,18 @@ add_filter('rss_enclosure', function ($html) {
 //     Titulo/descricao/OG ja saem da secao 12; aqui entram robots meta, schema (Organization, WebSite, Article,
 //     BreadcrumbList, FAQPage), sitemap proprio do WordPress e /sitemap.xml redirecionando para ele.
 // ---------------------------------------------------------------------------------------------
+add_filter('wp_robots', function ($r) {
+    if (!bap_seo_on()) return $r;
+    if (is_search() || is_404() || is_date() || is_author() || is_tag() || (is_paged() && !is_singular())) return array('noindex' => true, 'follow' => true);
+    return array('index' => true, 'follow' => true, 'max-image-preview' => 'large', 'max-snippet' => '-1', 'max-video-preview' => '-1');
+}, 99);
+add_action('wp_head', function () {   // canonical da home e dos arquivos (os posts usam o do proprio WordPress)
+    if (!bap_seo_on() || is_singular() || is_search() || is_404() || is_paged()) return;
+    $u = is_front_page() ? home_url('/') : (is_category() ? get_category_link(get_queried_object_id()) : '');
+    if ($u) echo '<link rel="canonical" href="' . esc_url($u) . '">' . "\n";
+}, 2);
 add_action('wp_head', function () {
     if (!bap_seo_on()) return;
-    $r = 'index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1';
-    if (is_search() || is_404() || is_date() || is_author() || is_tag() || (is_paged() && !is_singular())) $r = 'noindex,follow';
-    echo '<meta name="robots" content="' . esc_attr($r) . '">' . "\n";
     $g = array();
     $nome = get_bloginfo('name'); $home = home_url('/');
     $s = get_option('bap_serp'); if (is_array($s) && !empty($s['nome'])) $nome = $s['nome'];
@@ -2175,14 +2182,24 @@ add_action('wp_head', function () {
     echo '<script type="application/ld+json">' . wp_json_encode(array('@context' => 'https://schema.org', '@graph' => $g), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . '</script>' . "\n";
 }, 6);
 
-// sitemap do WordPress: so posts, paginas e categorias (sem autores e tags); /sitemap.xml aponta para ele
-add_filter('wp_sitemaps_enabled', function ($e) { return bap_seo_on() ? true : $e; }, 99);
-add_filter('wp_sitemaps_add_provider', function ($p, $n) { return (bap_seo_on() && $n === 'users') ? false : $p; }, 10, 2);
-add_filter('wp_sitemaps_taxonomies', function ($t) { if (bap_seo_on()) unset($t['post_tag']); return $t; });
+// sitemap proprio em /sitemap.xml (e /wp-sitemap.xml): home, posts, paginas e categorias, sem depender de regras de reescrita
 add_action('init', function () {
     if (!bap_seo_on()) return;
     $path = trim(parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH), '/');
-    if ($path === 'sitemap.xml' || $path === 'sitemap_index.xml') { wp_redirect(home_url('/wp-sitemap.xml'), 301); exit; }
+    if (!in_array($path, array('sitemap.xml', 'wp-sitemap.xml', 'sitemap_index.xml'), true)) return;
+    nocache_headers();
+    header('Content-Type: application/xml; charset=utf-8');
+    $x = '<?xml version="1.0" encoding="UTF-8"?>' . "\n" . '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
+    $u = function ($loc, $mod = '') use (&$x) { $x .= '<url><loc>' . esc_url($loc) . '</loc>' . ($mod ? '<lastmod>' . mysql2date('c', $mod, false) . '</lastmod>' : '') . "</url>\n"; };
+    $u(home_url('/'));
+    foreach (get_posts(array('numberposts' => 2000, 'post_status' => 'publish', 'post_type' => array('post', 'page'), 'orderby' => 'modified', 'order' => 'DESC')) as $p) {
+        if (get_post_meta($p->ID, 'rank_math_robots', true) && in_array('noindex', (array) get_post_meta($p->ID, 'rank_math_robots', true), true)) continue;
+        if ((int) $p->ID === (int) get_option('page_on_front')) continue;
+        $u(get_permalink($p), $p->post_modified_gmt);
+    }
+    foreach (get_categories(array('hide_empty' => true)) as $c) $u(get_category_link($c));
+    echo $x . '</urlset>';
+    exit;
 }, 1);
 
 add_action('rest_api_init', function () {
