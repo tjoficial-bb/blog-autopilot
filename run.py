@@ -628,6 +628,17 @@ def main() -> None:
         print("AUDITORIA DE CONTEUDO:", *auditoria_conteudo.rodar(blogs, args.blog or ""), sep="\n  ")
         return
 
+    if args.acao == "seo-saude" and (args.kw or "") == "amazon-reviews-otimizar":
+        from autopilot import amazon_reviews
+        for key, b in blogs.items():
+            if (args.blog and key != args.blog) or not os.getenv(b.get("wp_password_env") or "", ""):
+                continue
+            try:
+                print(f"[{key}] OTIMIZAR REVIEWS:", *amazon_reviews.otimizar(b), sep="\n  ", flush=True)
+            except Exception as e:  # noqa: BLE001
+                print(f"[{key}] ERRO otimizar reviews: {str(e)[:150]}")
+        return
+
     if args.acao == "seo-saude" and (args.kw or "") == "amazon-reviews":
         from autopilot import amazon_reviews
         for key, b in blogs.items():

@@ -96,3 +96,43 @@ def enfileirar(blog: Blog, por_guia: int = 3) -> list[str]:
         write_json(d / "queue.json", q)
     write_json(d / "amazon_reviews.json", feitos)
     return msgs
+
+
+def _variantes(kw: str, lang: str) -> list[str]:
+    suf = SUFIXO.get(lang, "review")
+    base = kw[: -len(suf)].strip() if kw.lower().endswith(suf.lower()) else kw
+    pal = base.split()
+    cand = {" ".join(pal[:n]) for n in (2, 3, 4) if len(pal) >= n} | {base}
+    return [f"{c} {suf}" for c in sorted(cand, key=len)]
+
+
+def otimizar(blog: Blog) -> list[str]:
+    """Troca o titulo-palavra de cada review da fila pela forma que MAIS gente busca no Google (marca+modelo) e poe os de mais busca primeiro."""
+    from . import dataforseo
+    d = blog.data_dir
+    q = read_json(d / "queue.json", [])
+    lang = str(blog.language_code)[:2]
+    pos = [i for i, x in enumerate(q) if x.get("layout") == "produto" and str(x.get("origem") or "").startswith("amazon")]
+    if not pos:
+        return ["sem reviews Amazon na fila"]
+    todas: dict[int, list[str]] = {i: _variantes(q[i]["keyword"], lang) for i in pos}
+    kws = sorted({k for v in todas.values() for k in v})
+    vol = dataforseo.search_volume(kws, blog.country, lang)
+    vol = {k.lower(): v for k, v in vol.items()}
+    out = []
+    for i in pos:
+        v = sorted(todas[i], key=lambda k: (-(vol.get(k.lower()) or 0), len(k)))
+        melhor = v[0]
+        antigo = q[i]["keyword"]
+        q[i]["volume"] = vol.get(melhor.lower()) or 0
+        if melhor != antigo and (vol.get(melhor.lower()) or 0) > (vol.get(antigo.lower()) or 0):
+            q[i]["secondary"] = [antigo]
+            q[i]["keyword"] = melhor
+        out.append(f"{antigo} -> {q[i]['keyword']} ({q[i]['volume']} buscas/mes)")
+    itens = sorted((q[i] for i in pos), key=lambda x: -(x.get("volume") or 0))  # mais buscados primeiro, nas mesmas posicoes intercaladas
+    for i, it in zip(pos, itens):
+        q[i] = it
+        if (it.get("volume") or 0) == 0:
+            it["priority"] = 2  # ninguem busca: vai para depois
+    write_json(d / "queue.json", q)
+    return out
