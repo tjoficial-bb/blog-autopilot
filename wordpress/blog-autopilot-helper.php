@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Blog Autopilot Helper
  * Description: Blog Autopilot: campos SEO (Rank Math/Yoast/All in One SEO) pela API, barra de CTA no celular, robots.txt liberado para IAs, /llms.txt e aviso IndexNow (Bing/ChatGPT) ao publicar.
- * Version: 1.93
+ * Version: 1.94
  *
  * Instalacao: envie este arquivo para wp-content/mu-plugins/ (crie a pasta se nao existir).
  * Ou compacte em .zip e instale em Plugins > Adicionar novo > Enviar plugin.
@@ -19,7 +19,7 @@ if (defined('BAP_CARREGADO') || function_exists('bap_indexnow_key')) {
     return;
 }
 define('BAP_CARREGADO', __FILE__);
-defined('BAP_VERSION') || define('BAP_VERSION', '1.93');
+defined('BAP_VERSION') || define('BAP_VERSION', '1.94');
 // Seguranca: se este arquivo causar um erro fatal, volta sozinho para a copia anterior (.bak) no proximo acesso
 register_shutdown_function(function () {
     $e = error_get_last();
@@ -2440,11 +2440,12 @@ function bap_stat_conversao($r) {
     }
     // opcional: so=ID1,ID2 -> este site so conta as ofertas listadas (permite varias conexoes da mesma plataforma, uma por site)
     $so = (string) $r->get_param('so');
-    if ($so !== '' && !in_array((string) $r->get_param('oferta'), array_map('trim', explode(',', $so)), true)) return array('ok' => true, 'ignorado' => 'outro site');
+    if ($so !== '' && !in_array(strtolower((string) $r->get_param('oferta')), array_map('trim', explode(',', strtolower($so))), true)) return array('ok' => true, 'ignorado' => 'outro site');
     $tid = substr(preg_replace('/[^A-Za-z0-9_\-]/', '', (string) $r->get_param('id')), 0, 40);
     if ($tid !== '') { $vistos = get_option('bap_cv_ids', array()); if (!is_array($vistos)) $vistos = array(); $kk = $tid . '|' . strtolower((string) $r->get_param('status')); if (isset($vistos[$kk])) return array('ok' => true, 'repetido' => true); $vistos[$kk] = 1; update_option('bap_cv_ids', array_slice($vistos, -800, null, true), false); }
     $of = substr(sanitize_text_field((string) ($r->get_param('oferta') ?: $r->get_param('offer') ?: $r->get_param('sid') ?: 'geral')), 0, 60);
     $rede = strtolower(substr(preg_replace('/[^A-Za-z0-9_\-]/', '', (string) $r->get_param('rede')), 0, 24));
+    if ($rede === 'clickbank') $of = strtolower($of);
     if ($rede !== '') $of = $rede . '|' . $of;
     $st = strtolower(sanitize_key((string) ($r->get_param('status') ?: 'lead')));
     $pay = (float) str_replace(',', '.', (string) ($r->get_param('payout') ?: 0)); if ($pay < 0 || $pay > 2000) $pay = 0;
