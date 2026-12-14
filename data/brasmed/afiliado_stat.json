@@ -1,5 +1,23 @@
 {
+  "conv": {
+    "2026-12": {
+      "webvork|teste": {
+        "lead": 0,
+        "confirmed": 0,
+        "rejected": 1,
+        "receita": 0
+      }
+    }
+  },
+  "eventos": [
+    {
+      "t": "2026-12-14 06:18",
+      "oferta": "webvork|teste",
+      "status": "rejected",
+      "payout": 0
+    }
+  ],
   "chave": "Pfn2IDYoboTfeSML7QcloRDa",
-  "postback": "https://brasmed.de/wp-json/autopilot/v1/conversao?k=Pfn2IDYoboTfeSML7QcloRDa&rede=adcombo&oferta={offer_id}&status=confirmed&payout={revenue}",
-  "atualizado": "2026-12-14T06:12:25"
+  "postback": "https://brasmed.de/wp-json/autopilot/v1/conversao?rede=adcombo&oferta={offer_id}&status=confirmed&payout={revenue}",
+  "atualizado": "2026-12-14T06:57:17"
 }
