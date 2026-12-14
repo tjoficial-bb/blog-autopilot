@@ -673,6 +673,16 @@ def main() -> None:
                 print(f"  {_b.key}/{_p.id}: {'foto ok' if _d else 'sem foto'}", flush=True)
             print(f"PACKSHOTS {_b.key}: {_ok} com foto, {_no} sem", flush=True)
         return
+    if args.acao == "seo-saude" and (args.kw or "") == "fotos-produto":
+        from autopilot import fotos_produto
+        for _b in [x for x in blogs.values() if not args.blog or x.key == args.blog]:
+            if not os.getenv(_b.get("wp_password_env") or "", ""):
+                continue
+            try:
+                print("FOTOS-PRODUTO:", *fotos_produto.run(_b), sep="\n  ", flush=True)
+            except Exception as e:  # noqa: BLE001
+                print(f"FOTOS-PRODUTO {_b.key}: falhou ({type(e).__name__}: {e})", flush=True)
+        return
     if args.acao == "seo-saude" and (args.kw or "") == "paises":
         from autopilot import paises
         print("PAISES:", *paises.comparar(), sep="\n  ", flush=True)
