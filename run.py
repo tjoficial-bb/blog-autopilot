@@ -557,6 +557,33 @@ def main() -> None:
                 print(f"[{key}] ERRO velocidade: {traceback.format_exc()[-500:]}")
         return
 
+    if args.acao == "velocidade" and (args.kw or "").startswith("set|"):
+        # manual: --kw "set|cache_estatico=1,defer_js=0,sem_gravatar=1,sem_emoji=1,sem_embeds=0"
+        from autopilot.wordpress import WordPress
+        from autopilot.storage import read_json as _rj, write_json as _wj
+        flags = {kv.split("=")[0]: kv.split("=")[1] == "1" for kv in (args.kw[4:]).split(",") if "=" in kv}
+        for key, b in blogs.items():
+            if (args.blog and key != args.blog) or key == "brasmed_fr":
+                continue
+            try:
+                wp = WordPress(b)
+                r = wp.session.post(f"{b.url}/wp-json/autopilot/v1/velocidade", json=flags, timeout=60)
+                ok = r.ok
+                if ok:
+                    h = wp.session.get(b.url + "/?z=vel", timeout=60)
+                    ok = h.status_code == 200 and "</html>" in h.text.lower()
+                    if not ok:
+                        wp.session.post(f"{b.url}/wp-json/autopilot/v1/velocidade", json={k: False for k in flags}, timeout=60)
+                        print(f"[{key}] desfeito: o site nao abriu bem com {flags}")
+                        continue
+                d = _rj(b.data_dir / "velocidade.json", {})
+                d.setdefault("correcoes", {}).setdefault("ligadas", {}).update(flags)
+                d["correcoes"]["manual"] = True
+                _wj(b.data_dir / "velocidade.json", d)
+                print(f"[{key}] ajustes de velocidade gravados: {flags}" if ok else f"[{key}] falhou HTTP {r.status_code}")
+            except Exception as e:  # noqa: BLE001
+                print(f"[{key}] ERRO {str(e)[:120]}")
+        return
     if args.acao == "velocidade":
         from autopilot import saude_links
         from autopilot.wordpress import WordPress

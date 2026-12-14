@@ -404,6 +404,10 @@ h2{font-size:clamp(24px,3vw,32px);margin:8px 0 6px}
   <div class="row" style="margin-bottom:8px"><button class="b s" id="vdRecalc">Atualizar</button></div>
   <div id="vdBody"><p class="mut">Carregando...</p></div>
 </section>
+<section id="s-velocidade">
+  <h2>Velocidade do site</h2><p class="lead">Nota do Google PageSpeed no celular (início e 2 artigos) e as correções do plugin. <b>Automático</b>: o sistema mede, liga sozinho o que o Google apontou e desfaz se o site deixar de abrir. <b>Manual</b>: você liga e desliga cada correção.</p>
+  <div id="velBody"><p class="mut">Carregando...</p></div>
+</section>
 <section id="s-adsense">
   <h2>Nichos para blogs AdSense (e para vender depois)</h2><p class="lead">O sistema pesquisa as buscas reais de cada nicho e calcula: quantas palavras são fáceis de ranquear, quanto o anunciante paga (CPC, que puxa o ganho do AdSense), o tráfego possível em ~12 meses, a receita estimada e quanto o blog valeria numa venda. São <b>estimativas para comparar nichos</b>, não promessa de ganho.</p>
 
@@ -545,7 +549,7 @@ const emArea=(k,a)=>areaDe(k)===a||(a!=="aluguel"&&areaDe(k)!=="aluguel"&&(D.blo
 const areaDe=k=>{const t=D.blogs?.[k]?.preferencias?.tipo_site||TODOS[k]?.area||(TODOS[k]?.aluguel?"aluguel":"");return t==="aluguel"?"aluguel":t==="marketplace"?"marketplace":t==="ativo"?"ativo":"info"};
 let AREA=(()=>{try{return localStorage.getItem("bap_area")||"info"}catch(e){return "info"}})();
 const SO_AREA={adsense:["ativo"],adsites:["ativo"],produtos:["info"],mercados:["info","marketplace"],plataformas:["info","marketplace"],aluguel:["aluguel"],alsites:["aluguel"],alcontatos:["aluguel"]};
-const TABS=[["inicio","Início"],["relatorio","Relatório"],["artigos","Artigos"],["feito","Feito"],["agenda","Programação"],["escrever","Escrever"],["fila","Fila de pautas"],["auto","Piloto automático"],["produtos","Produtos"],["plataformas","Plataformas"],["melhorar","Melhorar posts"],["pesquisa","Pesquisar nicho"],["concorrentes","Concorrentes"],["google","Google"],["bing","Bing"],["saude","Links e SEO"],["backlinks","Backlinks"],["consumo","Consumo"],["simulador","Simulador AdSense"],["vendas","Vendas e cliques"],["adsense","Nichos AdSense"],["adsites","Sites AdSense"],["adulto","Saúde por afiliação"],["mercados","Novos países"],["aluguel","Nichos e estratégia"],["alsites","Sites de aluguel"],["alcontatos","Contatos e relatório"],["atividade","Atividade"],["ajustes","Ajustes"],["config","Conexão"]];
+const TABS=[["inicio","Início"],["relatorio","Relatório"],["artigos","Artigos"],["feito","Feito"],["agenda","Programação"],["escrever","Escrever"],["fila","Fila de pautas"],["auto","Piloto automático"],["produtos","Produtos"],["plataformas","Plataformas"],["melhorar","Melhorar posts"],["pesquisa","Pesquisar nicho"],["concorrentes","Concorrentes"],["google","Google"],["bing","Bing"],["saude","Links e SEO"],["backlinks","Backlinks"],["consumo","Consumo"],["simulador","Simulador AdSense"],["vendas","Vendas e cliques"],["velocidade","Velocidade do site"],["adsense","Nichos AdSense"],["adsites","Sites AdSense"],["adulto","Saúde por afiliação"],["mercados","Novos países"],["aluguel","Nichos e estratégia"],["alsites","Sites de aluguel"],["alcontatos","Contatos e relatório"],["atividade","Atividade"],["ajustes","Ajustes"],["config","Conexão"]];
 const NEURON_LIMIT=75;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -584,7 +588,7 @@ async function pedido(nome,itens,msg){
   await gh(`/contents/pedidos/${stamp()}-${nome}.yaml`,{method:"PUT",body:JSON.stringify({message:"Pedido pelo painel: "+nome,content:b64(y),branch:"main"})});
   toast(msg||"Pedido enviado. O sistema começa em 1 a 2 minutos; acompanhe em Atividade.");setTimeout(loadRuns,8000);
 }
-const RAPIDAS=["seo-saude","ajustes-wp","adsense-pronto","tema","marca","plugin","status","bing","config-site","pedido-rapido","seo","links","concorrencia","trocar-link","backlinks","backlinks-enviar"];
+const RAPIDAS=["velocidade","velocidade-auto","seo-saude","ajustes-wp","adsense-pronto","tema","marca","plugin","status","bing","config-site","pedido-rapido","seo","links","concorrencia","trocar-link","backlinks","backlinks-enviar"];
 async function acao(acao,blog="",keyword="",msg){
   if(!RAPIDAS.includes(acao))return pedido((blog||"todos")+"-"+acao,[{blog,acao,...(keyword?{keyword}:{})}],msg||"Pedido na fila. Acompanhe em Início → Seus pedidos.");
   await gh("/actions/workflows/diario.yml/dispatches",{method:"POST",body:JSON.stringify({ref:"main",inputs:{acao,blog,keyword}})});
@@ -660,7 +664,7 @@ const run=(fn,info)=>async e=>{const b=e.currentTarget;if(!tok()){show("config")
     else{b.classList.add("queued");b.textContent="⏳ Na fila — veja em Início";markSent();setTimeout(()=>{b.classList.remove("queued");b.textContent=orig;b.disabled=false},8000)}}
   else if(ok){b.classList.add("sent");b.textContent="✓ Feito";setTimeout(()=>{b.classList.remove("sent");b.textContent=orig;b.disabled=false},6000)}
   else{b.textContent=orig;b.disabled=false}};
-function show(id){if(id==="simulador")setTimeout(simCalc,0);if(id==="vendas")setTimeout(vdCalc,0);if(id==="relatorio")carregaTodas().then(()=>renderRelatorio()).catch(()=>{});if(id==="inicio")carregaTodas().then(()=>renderBlogs()).catch(()=>{});if(id==="mercados")setTimeout(()=>renderMercados().catch(()=>{}),0);if(id==="adulto")setTimeout(()=>renderAdulto().catch(()=>{}),0);for(const[k]of TABS){$("s-"+k).classList.toggle("on",k===id);document.querySelector(`nav [data-t=${k}]`).classList.toggle("on",k===id)}location.hash=id;}
+function show(id){if(id==="simulador")setTimeout(simCalc,0);if(id==="vendas")setTimeout(vdCalc,0);if(id==="velocidade")setTimeout(velCalc,0);if(id==="relatorio")carregaTodas().then(()=>renderRelatorio()).catch(()=>{});if(id==="inicio")carregaTodas().then(()=>renderBlogs()).catch(()=>{});if(id==="mercados")setTimeout(()=>renderMercados().catch(()=>{}),0);if(id==="adulto")setTimeout(()=>renderAdulto().catch(()=>{}),0);for(const[k]of TABS){$("s-"+k).classList.toggle("on",k===id);document.querySelector(`nav [data-t=${k}]`).classList.toggle("on",k===id)}location.hash=id;}
 const GRUPOS={simulador:"Ganhos",adsense:"Blogs AdSense",inicio:"Visão geral",escrever:"Conteúdo",google:"Desempenho",aluguel:"Aluguel de sites",atividade:"Sistema"};
 const ICON={"adsense":"<path d=\"M4 19V9M10 19V5M16 19v-7M22 19H2\"/>","plataformas":"<rect x=\"3\" y=\"4\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"14\" y=\"4\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"3\" y=\"14\" width=\"7\" height=\"7\" rx=\"1.5\"/><path d=\"M17.5 14v7M14 17.5h7\"/>","auto": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5l3 2\"/><path d=\"M3 12h2M19 12h2M12 3v2\"/>","adsites": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"M3 9h18M8 21h8\"/>", "alsites": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"M3 9h18M8 21h8\"/>", "alcontatos": "<path d=\"M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z\"/>", "aluguel": "<path d=\"M3 21h18M5 21V8l7-5 7 5v13\"/><path d=\"M10 21v-6h4v6\"/>", "consumo": "<path d=\"M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6\"/>", "backlinks": "<path d=\"M9 17H7A5 5 0 0 1 7 7h2M15 7h2a5 5 0 0 1 0 10h-2M8 12h8\"/>", "concorrentes": "<circle cx=\"9\" cy=\"8\" r=\"3\"/><circle cx=\"17\" cy=\"10\" r=\"2.5\"/><path d=\"M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M14 20c.3-2.5 1.8-4.5 4-4.5 2 0 3 1.5 3 4.5\"/>", "saude": "<path d=\"M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7\"/><path d=\"M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7\"/><path d=\"M4 4l16 16\"/>", "artigos": "<path d=\"M6 3h9l4 4v14H6z\"/><path d=\"M14 3v5h5M9 13h7M9 17h5\"/>", "relatorio": "<path d=\"M4 20V10M10 20V4M16 20v-7M22 20H2\"/>", "inicio": "<path d=\"M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z\"/>", "feito": "<path d=\"M20 6L9 17l-5-5\"/>", "agenda": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M16 3v4M8 3v4M3 10h18\"/>", "escrever": "<path d=\"M12 20h9\"/><path d=\"M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z\"/>", "fila": "<path d=\"M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01\"/>", "produtos": "<path d=\"M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z\"/><path d=\"M3 6h18M16 10a4 4 0 0 1-8 0\"/>", "melhorar": "<path d=\"M3 17l6-6 4 4 8-8\"/><path d=\"M14 7h7v7\"/>", "pesquisa": "<circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"M21 21l-4.3-4.3\"/>", "google": "<path d=\"M3 3v18h18\"/><path d=\"M7 14l4-4 4 4 5-6\"/>", "bing": "<path d=\"M5 3l4 1.5v12l5-3-2.5-1.2L10 9l9 4v4l-10 5-4-3z\"/>", "atividade": "<path d=\"M22 12h-4l-3 9L9 3l-3 9H2\"/>", "ajustes": "<circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z\"/>", "config": "<path d=\"M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7\"/><path d=\"M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7\"/>"};
 $("tabs").innerHTML=TABS.map(([k,v])=>(GRUPOS[k]?`<span class="grp">${GRUPOS[k]}</span>`:"")+`<button data-t="${k}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[k]||""}</svg><span>${v}</span></button>`).join("");
@@ -1847,45 +1851,63 @@ function simCtr(p){if(p<=1)return SIM_CTR[0][1];for(let i=1;i<SIM_CTR.length;i++
 let SIM_ST={};try{SIM_ST=JSON.parse(localStorage.getItem("bap_sim")||"{}")}catch(e){}
 const simSave=()=>{try{localStorage.setItem("bap_sim",JSON.stringify(SIM_ST))}catch(e){}};
 const usdS=v=>"US$ "+(v<10?v.toFixed(2):Math.round(v).toLocaleString("pt-BR"));
+const SIM_G={modo:"junto",fonte:"real",meses:12,ab:15,pv:1.4,afOn:false,afCtr:2,afConv:3,afCom:25};
+function simG(){return{...SIM_G,...(SIM_ST._g||{})}}
 function simSite(k){
   const d=D.blogs[k]||{},t=d.seo?.totais;if(!t)return null;
-  const [pais,rpm0]=SIM_PAIS[k]||["US",8],st=SIM_ST[k]||{};
-  const rpm=+st.rpm||rpm0,alvo=+st.alvo||8;
+  const G=simG(),[pais,rpm0]=SIM_PAIS[k]||["US",8],st=SIM_ST[k]||{};
+  const rpm=st.rpm!=null&&st.rpm!==""?+st.rpm:+(rpm0/1.4).toFixed(1),alvo=+st.alvo||8;
   const imp=t.impressoes||0,cli=t.cliques||0,pos=t.posicao||50,ant=t.anterior?.impressoes||0;
   const sess=Math.max(d.ga4_resumo?.d28?.sessoes||0,cli);
   const gReal=ant>0?Math.min(Math.max(imp/ant-1,0),1.5):null;
   const g=st.g!=null&&st.g!==""?(+st.g)/100:(gReal!=null?Math.min(gReal,.35):.12);
-  const mes=x=>x*30/28,rec=v=>v*rpm/1000;
-  const cen=(nome,impr,p,mesesTxt)=>{const c=impr*simCtr(p);const v=c;return{nome,impr:Math.round(impr),pos:p,vis:Math.round(mes(v)),rec:rec(mes(v)),meses:mesesTxt}};
-  const hoje={nome:"Hoje (dados reais)",impr:imp,pos,vis:Math.round(mes(sess)),rec:rec(mes(sess))};
-  const L=[hoje,
-    cen("Mesmas impressões, posição "+alvo,imp,alvo),
-    cen("Em 6 meses (+"+Math.round(g*100)+"%/mês, posição "+((pos+alvo)/2).toFixed(0)+")",imp*Math.pow(1+g,6),(pos+alvo)/2),
-    cen("Em 12 meses (+"+Math.round(g*100)+"%/mês, posição "+alvo+")",imp*Math.pow(1+g,12),alvo)];
-  L.forEach(x=>{x.pay=x.rec>0?Math.ceil(100/x.rec):null});
-  return{k,pais,rpm,alvo,g:Math.round(g*100),gReal,imp,cli,sess,pos,L,posts:d.seo?.posts_publicados}}
+  const manual=G.fonte==="manual"&&st.vis!=null&&st.vis!=="";
+  const vis0=manual?+st.vis:sess*30/28,H=G.meses,serie=[];
+  for(let m=0;m<=H;m++){
+    const pm=pos+(alvo-pos)*Math.min(m/H,1);
+    const v=manual?vis0*Math.pow(1+g,m):(m===0?vis0:imp*30/28*Math.pow(1+g,m)*simCtr(pm)*(vis0/Math.max(imp*30/28*simCtr(pos),1)>0&&sess>0&&imp*simCtr(pos)>0?Math.min(sess/(imp*simCtr(pos)),3):1));
+    const vv=Math.round(v),ad=vv*G.pv/1000*rpm*(1-G.ab/100),af=G.afOn?vv*G.afCtr/100*G.afConv/100*G.afCom:0;
+    serie.push({m,vis:vv,ad,af,tot:ad+af})}
+  return{k,pais,rpm,alvo,g:Math.round(g*100),gReal,imp,cli,sess,pos,vis0:Math.round(vis0),manual,serie,posts:d.seo?.posts_publicados,ativo:st.ativo!==false}}
+function simSoma(rs){const H=simG().meses,S=[];for(let m=0;m<=H;m++){const o={m,vis:0,ad:0,af:0,tot:0};rs.forEach(r=>{const x=r.serie[m];o.vis+=x.vis;o.ad+=x.ad;o.af+=x.af;o.tot+=x.tot});S.push(o)}return S}
+function simTabela(S,titulo){
+  const H=S.length-1,pts=[...new Set([0,3,6,9,H].filter(x=>x<=H))];let acu=0,pay=null;S.forEach(x=>{acu+=x.ad;if(pay==null&&acu>=100)pay=x.m});
+  const mx=Math.max(...S.map(x=>x.tot),.01);
+  const bars='<div style="display:flex;align-items:flex-end;gap:3px;height:56px;margin:8px 0">'+S.map(x=>`<div title="mês ${x.m}: ${usdS(x.tot)}" style="flex:1;background:#fb923c;height:${Math.max(2,Math.round(56*x.tot/mx))}px;border-radius:3px 3px 0 0"></div>`).join("")+'</div>';
+  return `<div style="font-weight:600">${titulo}</div>${bars}<table style="width:100%;font-size:13px"><thead><tr><th style="text-align:left">Quando</th><th>Visitas/mês</th><th>AdSense/mês</th>${S[0].af||S[H].af?"<th>Afiliado/mês</th>":""}<th>Total/mês</th></tr></thead><tbody>${pts.map(m=>{const x=S[m];return `<tr><td>${m===0?"Hoje":"Mês "+m}</td><td style="text-align:right">${num(x.vis)}</td><td style="text-align:right">${usdS(x.ad)}</td>${S[0].af||S[H].af?`<td style="text-align:right">${usdS(x.af)}</td>`:""}<td style="text-align:right"><b>${usdS(x.tot)}</b></td></tr>`}).join("")}</tbody></table><div class="mut" style="font-size:12px">Ganho acumulado em ${H} meses: <b>${usdS(S.reduce((a,x)=>a+x.tot,0))}</b> · AdSense chega a US$100 ${pay==null?"depois de "+H+" meses":pay===0?"já no primeiro mês":"no mês "+pay}</div>`}
 function renderSim(){
   const el=$("simBody");if(!el)return;
   const ks=Object.keys(todosSites()).filter(k=>SIM_PAIS[k]&&D.blogs[k]?.seo?.totais);
   if(!ks.length){el.innerHTML='<p class="mut">Sem dados do Google ainda. Toque em Atualizar dados.</p>';return}
-  let tot=[0,0,0,0];
-  const cards=ks.map(k=>{const r=simSite(k);r.L.forEach((x,i)=>tot[i]+=x.rec);
-    return `<div style="border:1px solid #e7e5e4;border-radius:12px;padding:12px;margin:10px 0"><b>${esc(TODOS[k].nome)}</b> <span class="mut">${r.pais} · ${num(r.posts)} artigos</span>
-    <div class="mut" style="margin:4px 0">Real (28 dias): ${num(r.imp)} impressões · ${num(r.cli)} cliques · ${num(r.sess)} visitas · posição média ${r.pos.toFixed(1)}${r.gReal!=null?` · impressões ${r.gReal>=0?"+":""}${Math.round(r.gReal*100)}% vs. período anterior`:""}</div>
-    <div class="row" style="gap:10px;flex-wrap:wrap;margin:6px 0"><label style="font-weight:400">RPM (US$/1000 visitas) <input type="number" step="0.5" min="0" value="${r.rpm}" data-sim="${k}:rpm" style="width:80px"></label>
-    <label style="font-weight:400">Posição alvo <input type="number" step="1" min="1" max="50" value="${r.alvo}" data-sim="${k}:alvo" style="width:70px"></label>
-    <label style="font-weight:400">Crescimento/mês % <input type="number" step="1" min="0" max="80" value="${r.g}" data-sim="${k}:g" style="width:70px"></label></div>
-    <table style="width:100%;font-size:13px"><thead><tr><th style="text-align:left">Cenário</th><th>Visitas/mês</th><th>Ganho/mês</th><th>US$100</th></tr></thead><tbody>
-    ${r.L.map(x=>`<tr><td>${esc(x.nome)}</td><td style="text-align:right">${num(x.vis)}</td><td style="text-align:right"><b>${usdS(x.rec)}</b></td><td style="text-align:right">${x.pay?(x.pay>36?">3 anos":x.pay+" m"):"–"}</td></tr>`).join("")}</tbody></table></div>`}).join("");
-  el.innerHTML=`<div style="background:#fff7ed;border-radius:12px;padding:12px;margin:0 0 6px"><b>Soma dos sites</b><br>Hoje ${usdS(tot[0])}/mês · posição alvo ${usdS(tot[1])} · em 6 meses ${usdS(tot[2])} · em 12 meses ${usdS(tot[3])}</div>`+cards+
-  `<p class="mut" style="font-size:12px">Como calcula: ganho = visitas ÷ 1000 × RPM. Cliques estimados = impressões × taxa de clique da posição (1ª ≈ 28%, 5ª ≈ 6,5%, 10ª ≈ 2,5%, 20ª ≈ 0,7%). RPM padrão por país (EUA 12, Alemanha 9, México 2,5): estimativa de mercado para blog de conteúdo; seu RPM real aparece no AdSense depois da aprovação. O AdSense só paga a partir de US$ 100 (coluna "US$100" = meses até chegar lá). Saúde pode ter limites de anúncios. O desentupebh fica de fora (aluguel de site, não AdSense).</p>`}
+  const G=simG(),all=ks.map(simSite).filter(Boolean),on=all.filter(r=>r.ativo);
+  const inp=(f,v,w,extra="")=>`<input type="number" step="any" value="${v}" data-sim="_g:${f}" style="width:${w}px" ${extra}>`;
+  const ctl=`<div style="background:#fff7ed;border-radius:12px;padding:12px;margin:0 0 10px"><div class="row" style="gap:12px;flex-wrap:wrap">
+   <label style="font-weight:400">Ver <select data-sim="_g:modo"><option value="junto"${G.modo==="junto"?" selected":""}>todos somados</option><option value="separado"${G.modo==="separado"?" selected":""}>cada site separado</option></select></label>
+   <label style="font-weight:400">Visitas <select data-sim="_g:fonte"><option value="real"${G.fonte==="real"?" selected":""}>dados reais do Google</option><option value="manual"${G.fonte==="manual"?" selected":""}>eu informo por mês</option></select></label>
+   <label style="font-weight:400">Projetar ${inp("meses",G.meses,60)} meses</label>
+   <label style="font-weight:400">Páginas por visita ${inp("pv",G.pv,60)}</label>
+   <label style="font-weight:400">Bloqueio de anúncios % ${inp("ab",G.ab,60)}</label></div>
+   <label style="font-weight:400;display:block;margin-top:8px"><input type="checkbox" data-simc="afOn" ${G.afOn?"checked":""}> Somar receita de <b>afiliado</b> (estimada)</label>
+   ${G.afOn?`<div class="row" style="gap:12px;flex-wrap:wrap;margin-top:6px"><label style="font-weight:400">Cliques em produtos % das visitas ${inp("afCtr",G.afCtr,60)}</label><label style="font-weight:400">Clique que vira venda/lead % ${inp("afConv",G.afConv,60)}</label><label style="font-weight:400">Comissão média US$ ${inp("afCom",G.afCom,60)}</label></div><div class="mut" style="font-size:12px">Quando a aba Vendas e cliques tiver dados reais, troque estes números pelos seus.</div>`:""}</div>`;
+  const ajuste=`<details style="margin:8px 0"><summary><b>Ajustar cada site</b> (RPM, visitas, crescimento, posição alvo, incluir ou não)</summary>${all.map(r=>`<div style="border:1px solid #e7e5e4;border-radius:10px;padding:8px;margin:6px 0"><b>${esc(TODOS[r.k].nome)}</b> <span class="mut">${r.pais} · real: ${num(r.sess)} visitas/28 dias · ${num(r.imp)} impressões · posição ${r.pos.toFixed(1)}${r.gReal!=null?` · impressões ${r.gReal>=0?"+":""}${Math.round(r.gReal*100)}%`:""}</span>
+   <div class="row" style="gap:10px;flex-wrap:wrap;margin-top:4px"><label style="font-weight:400"><input type="checkbox" data-simc="${r.k}:ativo" ${r.ativo?"checked":""}> incluir</label>
+   <label style="font-weight:400">RPM por 1000 páginas (US$) <input type="number" step="0.5" min="0" value="${r.rpm}" data-sim="${r.k}:rpm" style="width:70px"></label>
+   <label style="font-weight:400">Visitas/mês (manual) <input type="number" step="100" min="0" value="${SIM_ST[r.k]?.vis??""}" placeholder="${r.vis0}" data-sim="${r.k}:vis" style="width:90px"></label>
+   <label style="font-weight:400">Crescimento/mês % <input type="number" step="1" min="0" max="80" value="${r.g}" data-sim="${r.k}:g" style="width:65px"></label>
+   <label style="font-weight:400">Posição alvo <input type="number" step="1" min="1" max="50" value="${r.alvo}" data-sim="${r.k}:alvo" style="width:60px"></label></div></div>`).join("")}</details>`;
+  let corpo;
+  if(!on.length)corpo='<p class="mut">Nenhum site incluído.</p>';
+  else if(G.modo==="junto")corpo=`<div style="border:1px solid #e7e5e4;border-radius:12px;padding:12px">${simTabela(simSoma(on),"Soma de "+on.length+" site(s)")}</div>`;
+  else corpo=on.map(r=>`<div style="border:1px solid #e7e5e4;border-radius:12px;padding:12px;margin:10px 0"><b>${esc(TODOS[r.k].nome)}</b> <span class="mut">${r.pais} · ${num(r.posts)} artigos · ${r.manual?"visitas informadas":"base real"}: ${num(r.vis0)}/mês</span>${simTabela(r.serie,"")}</div>`).join("");
+  el.innerHTML=ctl+corpo+ajuste+`<p class="mut" style="font-size:12px">Como calcula: visitas × páginas por visita ÷ 1000 × RPM × (1 − bloqueio). Com "dados reais", as visitas futuras vêm das impressões do Google × taxa de clique da posição (1ª ≈ 28%, 5ª ≈ 6,5%, 10ª ≈ 2,5%, 20ª ≈ 0,7%), com a posição andando até a posição alvo. Com "eu informo", só o crescimento mensal é aplicado. RPM padrão por 1000 páginas: EUA 8,5, Alemanha 6,4, México 1,8 (estimativa de mercado; o real aparece no AdSense depois da aprovação). O AdSense só paga a partir de US$ 100. Saúde pode ter limites de anúncios. É uma projeção, não promessa.</p>`}
 function simCalc(){
   const el=$("simBody");if(!el)return;
   el.innerHTML='<p class="mut">Calculando com os dados dos sites...</p>';
   Promise.all(Object.keys(todosSites()).map(k=>Promise.resolve().then(()=>carregaSite(k)).catch(()=>null))).then(renderSim)
    .catch(err=>{const b=$("simBody");if(b)b.innerHTML='<p class="mut">Não consegui calcular ('+esc(String(err&&err.message||err))+'). Toque em Atualizar dados e abra de novo.</p>'})}
 document.addEventListener("click",e=>{if(e.target.id==="simRecalc"){Object.keys(todosSites()).forEach(k=>{if(D.blogs[k])D.blogs[k].__ok=false;delete _carga[k]});simCalc()}});
-document.addEventListener("change",e=>{const a=e.target.dataset?.sim;if(!a)return;const[k,f]=a.split(":");(SIM_ST[k]=SIM_ST[k]||{})[f]=e.target.value;simSave();renderSim()});
+document.addEventListener("change",e=>{const c=e.target.dataset?.simc;if(c){const[k,f]=c.includes(":")?c.split(":"):["_g",c];(SIM_ST[k]=SIM_ST[k]||{})[f]=e.target.checked;simSave();renderSim();return}
+  const a=e.target.dataset?.sim;if(!a)return;const[k,f]=a.split(":");const v=e.target.value;(SIM_ST[k]=SIM_ST[k]||{})[f]=(e.target.type==="number"&&v!==""&&k==="_g")?+v:v;simSave();renderSim()});
 
 /* ---------- Vendas e cliques (medicao de afiliados) ---------- */
 async function vdCalc(){
@@ -1904,6 +1926,26 @@ async function vdCalc(){
     <details><summary>URL de postback (cole na WebVork/AdCombo)</summary><div style="font-size:12px;word-break:break-all">${esc(d.postback||"")}<br><span class="mut">Troque {offer_id}, {status} e {payout} pelos códigos que a plataforma usa para oferta, status e pagamento. Página do site: /stat?k=${esc(d.chave||"")}</span></div></details></div>`}
   el.innerHTML=alg?html:'<p class="mut">Ainda sem dados. A leitura roda todo dia; depois do primeiro ciclo (ou rodando "medicao" em Ajustes avançados) os números aparecem aqui.</p>'}
 document.addEventListener("click",e=>{if(e.target.id==="vdRecalc")vdCalc()});
+
+
+/* ---------- Velocidade do site ---------- */
+const VEL_OPC=[["cache_estatico","Cache longo (1 ano) para CSS, JS, fontes e imagens"],["defer_js","Carregar scripts depois (defer), menos o jQuery"],["sem_gravatar","Sem avatar do Gravatar (pedido externo)"],["sem_emoji","Sem script de emoji do WordPress"],["sem_embeds","Sem script de embeds do WordPress"]];
+async function velCalc(){
+  const el=$("velBody");if(!el)return;el.innerHTML='<p class="mut">Lendo os sites...</p>';let html="";
+  for(const k of Object.keys(todosSites())){
+    let v=null;try{v=await readJSON(`data/${k}/velocidade.json`)}catch(e){}
+    const lig=v?.correcoes?.ligadas||{},pgs=v?.paginas||[],ant=v?.antes||[];
+    const nota=n=>`<span class="tag ${n>=90?"ok":n>=50?"warn":"bad"}">${n}</span>`;
+    html+=`<div style="border:1px solid #e7e5e4;border-radius:12px;padding:12px;margin:10px 0" data-velk="${k}"><b>${esc(TODOS[k]?.nome||BLOGS[k]?.nome||k)}</b> <span class="mut">${v?.atualizado?"medido em "+esc(v.atualizado.slice(0,16).replace("T"," ")):"ainda não medido"}</span>
+    <div style="margin:6px 0;font-size:13px">${pgs.length?pgs.map((p,i)=>`${esc((p.url||"").replace(/^https?:\/\/[^/]+/,"")||"/")}: ${p.erro?"erro":nota(p.nota)}${ant[i]?.nota!=null&&!p.erro?` <span class="mut">(antes ${ant[i].nota})</span>`:""}${p.lcp?` <span class="mut">LCP ${esc(p.lcp)}</span>`:""}`).join("<br>"):'<span class="mut">Toque em Medir agora.</span>'}</div>
+    <div style="margin:6px 0">${VEL_OPC.map(([f,t])=>`<label style="font-weight:400;display:block"><input type="checkbox" data-velf="${f}" ${lig[f]?"checked":""}> ${esc(t)}</label>`).join("")}</div>
+    <div class="row" style="gap:8px;flex-wrap:wrap"><button class="b s" data-velm="${k}">Medir agora</button><button class="b s" data-vela="${k}">Corrigir automático</button><button class="b g s" data-vels="${k}">Aplicar minhas escolhas</button></div></div>`}
+  el.innerHTML=html+'<p class="mut" style="font-size:12px">Medir e corrigir leva alguns minutos (o Google testa cada página). Acompanhe em Atividade e atualize esta aba depois. A correção automática diária fica em Piloto automático → Velocidade. Se uma correção deixar o site fora do ar, o sistema desfaz sozinho.</p>'}
+document.addEventListener("click",async e=>{const b=e.target.closest("[data-velm],[data-vela],[data-vels]");if(!b)return;
+  try{if(b.dataset.velm)await acao("velocidade",b.dataset.velm,"","Medição de velocidade enviada. Leva alguns minutos.");
+  else if(b.dataset.vela)await acao("velocidade-auto",b.dataset.vela,"","Correção automática enviada. Leva alguns minutos.");
+  else{const k=b.dataset.vels,box=b.closest("[data-velk]");const kv=[...box.querySelectorAll("[data-velf]")].map(i=>i.dataset.velf+"="+(i.checked?1:0)).join(",");await acao("velocidade",k,"set|"+kv,"Ajustes enviados. Se o site deixar de abrir, o sistema desfaz.")}}
+  catch(err){toast("Não consegui enviar: "+err.message)}});
 
 }
 </script>

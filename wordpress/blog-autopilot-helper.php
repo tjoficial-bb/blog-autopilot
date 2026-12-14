@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Blog Autopilot Helper
  * Description: Blog Autopilot: campos SEO (Rank Math/Yoast/All in One SEO) pela API, barra de CTA no celular, robots.txt liberado para IAs, /llms.txt e aviso IndexNow (Bing/ChatGPT) ao publicar.
- * Version: 1.87
+ * Version: 1.88
  *
  * Instalacao: envie este arquivo para wp-content/mu-plugins/ (crie a pasta se nao existir).
  * Ou compacte em .zip e instale em Plugins > Adicionar novo > Enviar plugin.
@@ -19,7 +19,7 @@ if (defined('BAP_CARREGADO') || function_exists('bap_indexnow_key')) {
     return;
 }
 define('BAP_CARREGADO', __FILE__);
-defined('BAP_VERSION') || define('BAP_VERSION', '1.87');
+defined('BAP_VERSION') || define('BAP_VERSION', '1.88');
 // Seguranca: se este arquivo causar um erro fatal, volta sozinho para a copia anterior (.bak) no proximo acesso
 register_shutdown_function(function () {
     $e = error_get_last();
@@ -945,7 +945,7 @@ add_action('rest_api_init', function () {
         'callback' => function ($r) {
             $o = get_option('bap_vel', array());
             if (!is_array($o)) $o = array();
-            foreach (array('cache_estatico', 'defer_js', 'sem_gravatar') as $k) {
+            foreach (array('cache_estatico', 'defer_js', 'sem_gravatar', 'sem_emoji', 'sem_embeds') as $k) {
                 $v = $r->get_param($k);
                 if ($v !== null) $o[$k] = (bool) $v;
             }
@@ -956,6 +956,18 @@ add_action('rest_api_init', function () {
         },
     ));
 });
+
+// extras de velocidade (ligados pelo painel): sem script de emoji e sem script de embeds do WordPress
+add_action('init', function () {
+    if (is_admin() || !function_exists('bap_vel')) return;
+    if (bap_vel('sem_emoji')) {
+        remove_action('wp_head', 'print_emoji_detection_script', 7);
+        remove_action('wp_print_styles', 'print_emoji_styles');
+    }
+}, 20);
+add_action('wp_footer', function () {
+    if (!is_admin() && function_exists('bap_vel') && bap_vel('sem_embeds')) wp_dequeue_script('wp-embed');
+}, 1);
 // scripts do tema/plugins com defer (menos o jQuery, de que scripts no meio da pagina dependem)
 add_filter('script_loader_tag', function ($tag, $h, $src) {
     if (is_admin() || !bap_vel('defer_js') || in_array($h, array('jquery', 'jquery-core', 'jquery-migrate'), true)) return $tag;
