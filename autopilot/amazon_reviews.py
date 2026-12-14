@@ -31,11 +31,17 @@ def produtos_do_guia(blog: Blog, url: str) -> list[str]:
     from bs4 import BeautifulSoup
     from .wordpress import WordPress
     wp = WordPress(blog)
-    slug = url.rstrip("/").split("/")[-1]
-    r = wp.session.get(f"{blog.url}/wp-json/wp/v2/posts", params={"slug": slug, "context": "edit", "_fields": "id,content"}, timeout=60)
-    if not r.ok or not r.json():
+    mid = re.search(r"[?&]p=(\d+)", url)
+    if mid:
+        r = wp.session.get(f"{blog.url}/wp-json/wp/v2/posts/{mid.group(1)}", params={"context": "edit", "_fields": "id,content"}, timeout=60)
+        corpo = r.json() if r.ok else None
+    else:
+        slug = url.rstrip("/").split("/")[-1]
+        r = wp.session.get(f"{blog.url}/wp-json/wp/v2/posts", params={"slug": slug, "context": "edit", "_fields": "id,content"}, timeout=60)
+        corpo = r.json()[0] if r.ok and r.json() else None
+    if not corpo:
         return []
-    sopa = BeautifulSoup(r.json()[0]["content"]["raw"], "html.parser")
+    sopa = BeautifulSoup(corpo["content"]["raw"], "html.parser")
     nomes = [x.get_text(" ", strip=True) for x in sopa.select(".bap-lx-rn")]
     if not nomes:
         nomes = [re.sub(r"^\d+\.\s*", "", x.get_text(" ", strip=True)) for x in sopa.select("h3.bap-lx-title")]
@@ -58,7 +64,7 @@ def enfileirar(blog: Blog, por_guia: int = 3) -> list[str]:
     msgs: list[str] = []
     for h in hist:
         url = str(h.get("url") or "")
-        if h.get("layout") not in GUIAS or h.get("status") != "publish" or not url or url in feitos["guias"] or "?p=" in url:
+        if h.get("layout") not in GUIAS or h.get("status") != "publish" or not url or url in feitos["guias"]:
             continue
         try:
             nomes = produtos_do_guia(blog, url)
