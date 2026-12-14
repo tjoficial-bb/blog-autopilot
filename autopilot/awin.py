@@ -37,10 +37,11 @@ def feedlist() -> list:
     if not k:
         print("[awin] AWIN_FEED_KEY ausente no ambiente")
         return []
-    r = requests.get(f"https://ui.awin.com/productdata-darwin-download/publisher/{_pub()}/{k}/1/feedList", timeout=120)
-    print(f"[awin] feedList HTTP {r.status_code}, {len(r.text)} bytes, tamanho da chave {len(k)}")
+    # aceita a URL inteira da "Lista de Feed" ou so a chave
+    url = k if k.startswith("http") else f"https://ui.awin.com/productdata-darwin-download/publisher/{_pub()}/{k}/1/feedList"
+    r = requests.get(url, timeout=120)
+    print(f"[awin] feedList HTTP {r.status_code}, {len(r.text)} bytes")
     if not r.ok:
-        print("[awin] resposta:", r.text[:200].replace(k, "***"))
         return []
     linhas = list(csv.DictReader(io.StringIO(r.text)))
     meta = [{c: l.get(c) for c in l if "url" not in c.lower()} for l in linhas]
