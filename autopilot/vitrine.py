@@ -46,7 +46,7 @@ def familia_do_artigo(blog: Blog, item: dict, product: Any) -> str | None:
     if ar == "marketplace":  # site de marketplace: artigo de compra sempre no modelo de loja/guia
         return "fisico" if (amazon.ativo(blog) or item.get("layout") in ("loja", "revista", "ranking", "comparador", "produto")) and \
             (amazon.eh_artigo_de_compra(item["keyword"], item.get("intent", "")) or item.get("layout")) else None
-    if item.get("origem") == "amazon_us" and item.get("layout") in ("loja", "revista", "ranking", "comparador", "produto") and amazon.ativo(blog):
+    if str(item.get("origem") or "").startswith("amazon") and item.get("layout") in ("loja", "revista", "ranking", "comparador", "produto") and amazon.ativo(blog):
         return "fisico"  # pauta de guia de compra da Amazon: sempre o modelo de loja, mesmo que o catalogo tenha um produto parecido
     rede0 = str(_attr(product, "network") or "").lower() if product else ""
     if item.get("layout") in ("loja", "revista", "ranking", "comparador", "produto") and amazon.ativo(blog) and rede0 not in DIGITAIS:
@@ -215,7 +215,7 @@ def refazer_layout(blog: Blog, post_url: str) -> str:
                 break
     except Exception:  # noqa: BLE001
         pass
-    if item.get("origem") == "amazon_us":  # guia de compra da Amazon: sem botoes de outras redes e sem caracteres de outro idioma
+    if str(item.get("origem") or "").startswith("amazon"):  # guia de compra da Amazon: sem botoes de outras redes e sem caracteres de outro idioma
         sopa2 = BeautifulSoup(limpo, "html.parser")
         for a in sopa2.find_all("a", href=re.compile(r"hop\.clickbank\.net|digistore24\.com/redir|buygoods|getdentabiome")):
             if a.decomposed or a.attrs is None:
