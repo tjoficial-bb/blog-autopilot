@@ -1845,7 +1845,7 @@ function simSite(k){
   return{k,pais,rpm,alvo,g:Math.round(g*100),gReal,imp,cli,sess,pos,L,posts:d.seo?.posts_publicados}}
 function renderSim(){
   const el=$("simBody");if(!el)return;
-  const ks=Object.keys(TODOS).filter(k=>SIM_PAIS[k]&&D.blogs[k]?.seo?.totais);
+  const ks=Object.keys(todosSites()).filter(k=>SIM_PAIS[k]&&D.blogs[k]?.seo?.totais);
   if(!ks.length){el.innerHTML='<p class="mut">Sem dados do Google ainda. Toque em Atualizar dados.</p>';return}
   let tot=[0,0,0,0];
   const cards=ks.map(k=>{const r=simSite(k);r.L.forEach((x,i)=>tot[i]+=x.rec);
@@ -1858,7 +1858,10 @@ function renderSim(){
     ${r.L.map(x=>`<tr><td>${esc(x.nome)}</td><td style="text-align:right">${num(x.vis)}</td><td style="text-align:right"><b>${usd(x.rec)}</b></td><td style="text-align:right">${x.pay?(x.pay>36?">3 anos":x.pay+" m"):"–"}</td></tr>`).join("")}</tbody></table></div>`}).join("");
   el.innerHTML=`<div style="background:#fff7ed;border-radius:12px;padding:12px;margin:0 0 6px"><b>Soma dos sites</b><br>Hoje ${usd(tot[0])}/mês · posição alvo ${usd(tot[1])} · em 6 meses ${usd(tot[2])} · em 12 meses ${usd(tot[3])}</div>`+cards+
   `<p class="mut" style="font-size:12px">Como calcula: ganho = visitas ÷ 1000 × RPM. Cliques estimados = impressões × taxa de clique da posição (1ª ≈ 28%, 5ª ≈ 6,5%, 10ª ≈ 2,5%, 20ª ≈ 0,7%). RPM padrão por país (EUA 12, Alemanha 9, México 2,5): estimativa de mercado para blog de conteúdo; seu RPM real aparece no AdSense depois da aprovação. O AdSense só paga a partir de US$ 100 (coluna "US$100" = meses até chegar lá). Saúde pode ter limites de anúncios. O desentupebh fica de fora (aluguel de site, não AdSense).</p>`}
-document.addEventListener("toggle",e=>{if(e.target.id==="simSec"&&e.target.open){Promise.all(Object.keys(TODOS).map(carregaSite)).then(renderSim)}},true);
+document.addEventListener("toggle",e=>{if(e.target.id==="simSec"&&e.target.open){
+  const el=$("simBody");if(el)el.innerHTML='<p class="mut">Calculando com os dados dos sites...</p>';
+  const ks=Object.keys(todosSites());
+  Promise.all(ks.map(k=>Promise.resolve().then(()=>carregaSite(k)).catch(()=>null))).then(renderSim).catch(err=>{const b=$("simBody");if(b)b.innerHTML='<p class="mut">Não consegui calcular ('+esc(String(err&&err.message||err))+'). Toque em Atualizar dados e abra de novo.</p>'})}},true);
 document.addEventListener("change",e=>{const a=e.target.dataset?.sim;if(!a)return;const[k,f]=a.split(":");(SIM_ST[k]=SIM_ST[k]||{})[f]=e.target.value;simSave();renderSim()});
 </script>
 </body>
