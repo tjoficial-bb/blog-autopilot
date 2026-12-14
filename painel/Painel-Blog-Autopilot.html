@@ -142,6 +142,7 @@ h2{font-size:clamp(24px,3vw,32px);margin:8px 0 6px}
       <details class="sec" open><summary><h3>O que fazer agora</h3><span class="cnt" id="cntSug"></span></summary><div class="body"><div class="sug" id="sug"></div></div></details>
       <details class="sec" open><summary><h3>Rascunhos para aprovar</h3><span class="cnt" id="cntDr"></span></summary><div class="body"><p class="mut" style="margin:0 0 8px">Veja a prévia (precisa estar logado no WordPress) e aprove. Artigo novo é publicado; versão melhorada substitui o post antigo.</p><div class="scroll"><table class="stack"><thead><tr><th>Artigo</th><th>Blog</th><th>Tipo</th><th class="n">Nota</th><th></th></tr></thead><tbody id="dBody"></tbody></table></div></div></details>
       <details class="sec"><summary><h3>Saúde do SEO</h3><span class="cnt" id="cntSeo"></span></summary><div class="body"><p class="mut" style="margin:0 0 6px">Teste diário de cada site. O botão corrige as descrições que faltam.</p><div id="seoSaude"></div><button type="button" class="b" id="seoCorrigir" style="margin-top:8px">Verificar e corrigir agora</button></div></details>
+      <details class="sec" id="simSec"><summary><h3>Simulador de ganhos AdSense</h3></summary><div class="body"><p class="mut" style="margin:0 0 8px">Usa os dados reais de cada site (Google Search Console e Analytics, últimos 28 dias) e estimativas de mercado. É uma <b>projeção</b>, não uma promessa de ganho. Altere os números para testar cenários.</p><div id="simBody"><p class="mut">Abra para calcular.</p></div></div></details>
       <details class="sec"><summary><h3>Para você fazer no WordPress</h3><span class="cnt" id="cntMan"></span></summary><div class="body"><p class="mut" style="margin:0 0 6px">Marque quando fizer, ou toque em Executar para o sistema fazer por você.</p><button type="button" class="b" id="exTodos" style="margin:0 0 8px">Executar todos os ajustes</button><div id="manual"></div></div></details>
     </div>
     <div class="ini-side">
@@ -1817,6 +1818,48 @@ $("repo").value=repo();
 const h=location.hash.slice(1);show(TABS.some(t=>t[0]===h)?h:"inicio");
 loadAll();setInterval(()=>{if(tok()&&!document.hidden)loadRuns()},60000);
 }
+
+/* ---------- Simulador de ganhos AdSense ---------- */
+const SIM_PAIS={brasmed:["DE",9],brasmed_mx:["MX",2.5],mywebsite_en:["US",12],thedogbehaviorexpert:["US",12],brasmed_fr:["FR",6]};
+const SIM_CTR=[[1,.28],[2,.15],[3,.11],[4,.08],[5,.065],[6,.05],[7,.04],[8,.033],[9,.028],[10,.025],[15,.012],[20,.007],[30,.003],[50,.001],[100,.0003]];
+function simCtr(p){if(p<=1)return SIM_CTR[0][1];for(let i=1;i<SIM_CTR.length;i++){if(p<=SIM_CTR[i][0]){const[a,b]=SIM_CTR[i-1],[c,d]=SIM_CTR[i];return b+(d-b)*(p-a)/(c-a)}}return .0002}
+let SIM_ST={};try{SIM_ST=JSON.parse(localStorage.getItem("bap_sim")||"{}")}catch(e){}
+const simSave=()=>{try{localStorage.setItem("bap_sim",JSON.stringify(SIM_ST))}catch(e){}};
+const usd=v=>"US$ "+(v<10?v.toFixed(2):Math.round(v).toLocaleString("pt-BR"));
+function simSite(k){
+  const d=D.blogs[k]||{},t=d.seo?.totais;if(!t)return null;
+  const [pais,rpm0]=SIM_PAIS[k]||["US",8],st=SIM_ST[k]||{};
+  const rpm=+st.rpm||rpm0,alvo=+st.alvo||8;
+  const imp=t.impressoes||0,cli=t.cliques||0,pos=t.posicao||50,ant=t.anterior?.impressoes||0;
+  const sess=Math.max(d.ga4_resumo?.d28?.sessoes||0,cli);
+  const gReal=ant>0?Math.min(Math.max(imp/ant-1,0),1.5):null;
+  const g=st.g!=null&&st.g!==""?(+st.g)/100:(gReal!=null?Math.min(gReal,.35):.12);
+  const mes=x=>x*30/28,rec=v=>v*rpm/1000;
+  const cen=(nome,impr,p,mesesTxt)=>{const c=impr*simCtr(p);const v=c;return{nome,impr:Math.round(impr),pos:p,vis:Math.round(mes(v)),rec:rec(mes(v)),meses:mesesTxt}};
+  const hoje={nome:"Hoje (dados reais)",impr:imp,pos,vis:Math.round(mes(sess)),rec:rec(mes(sess))};
+  const L=[hoje,
+    cen("Mesmas impressões, posição "+alvo,imp,alvo),
+    cen("Em 6 meses (+"+Math.round(g*100)+"%/mês, posição "+((pos+alvo)/2).toFixed(0)+")",imp*Math.pow(1+g,6),(pos+alvo)/2),
+    cen("Em 12 meses (+"+Math.round(g*100)+"%/mês, posição "+alvo+")",imp*Math.pow(1+g,12),alvo)];
+  L.forEach(x=>{x.pay=x.rec>0?Math.ceil(100/x.rec):null});
+  return{k,pais,rpm,alvo,g:Math.round(g*100),gReal,imp,cli,sess,pos,L,posts:d.seo?.posts_publicados}}
+function renderSim(){
+  const el=$("simBody");if(!el)return;
+  const ks=Object.keys(TODOS).filter(k=>SIM_PAIS[k]&&D.blogs[k]?.seo?.totais);
+  if(!ks.length){el.innerHTML='<p class="mut">Sem dados do Google ainda. Toque em Atualizar dados.</p>';return}
+  let tot=[0,0,0,0];
+  const cards=ks.map(k=>{const r=simSite(k);r.L.forEach((x,i)=>tot[i]+=x.rec);
+    return `<div style="border:1px solid #e7e5e4;border-radius:12px;padding:12px;margin:10px 0"><b>${esc(TODOS[k].nome)}</b> <span class="mut">${r.pais} · ${num(r.posts)} artigos</span>
+    <div class="mut" style="margin:4px 0">Real (28 dias): ${num(r.imp)} impressões · ${num(r.cli)} cliques · ${num(r.sess)} visitas · posição média ${r.pos.toFixed(1)}${r.gReal!=null?` · impressões ${r.gReal>=0?"+":""}${Math.round(r.gReal*100)}% vs. período anterior`:""}</div>
+    <div class="row" style="gap:10px;flex-wrap:wrap;margin:6px 0"><label style="font-weight:400">RPM (US$/1000 visitas) <input type="number" step="0.5" min="0" value="${r.rpm}" data-sim="${k}:rpm" style="width:80px"></label>
+    <label style="font-weight:400">Posição alvo <input type="number" step="1" min="1" max="50" value="${r.alvo}" data-sim="${k}:alvo" style="width:70px"></label>
+    <label style="font-weight:400">Crescimento/mês % <input type="number" step="1" min="0" max="80" value="${r.g}" data-sim="${k}:g" style="width:70px"></label></div>
+    <table style="width:100%;font-size:13px"><thead><tr><th style="text-align:left">Cenário</th><th>Visitas/mês</th><th>Ganho/mês</th><th>US$100</th></tr></thead><tbody>
+    ${r.L.map(x=>`<tr><td>${esc(x.nome)}</td><td style="text-align:right">${num(x.vis)}</td><td style="text-align:right"><b>${usd(x.rec)}</b></td><td style="text-align:right">${x.pay?(x.pay>36?">3 anos":x.pay+" m"):"–"}</td></tr>`).join("")}</tbody></table></div>`}).join("");
+  el.innerHTML=`<div style="background:#fff7ed;border-radius:12px;padding:12px;margin:0 0 6px"><b>Soma dos sites</b><br>Hoje ${usd(tot[0])}/mês · posição alvo ${usd(tot[1])} · em 6 meses ${usd(tot[2])} · em 12 meses ${usd(tot[3])}</div>`+cards+
+  `<p class="mut" style="font-size:12px">Como calcula: ganho = visitas ÷ 1000 × RPM. Cliques estimados = impressões × taxa de clique da posição (1ª ≈ 28%, 5ª ≈ 6,5%, 10ª ≈ 2,5%, 20ª ≈ 0,7%). RPM padrão por país (EUA 12, Alemanha 9, México 2,5): estimativa de mercado para blog de conteúdo; seu RPM real aparece no AdSense depois da aprovação. O AdSense só paga a partir de US$ 100 (coluna "US$100" = meses até chegar lá). Saúde pode ter limites de anúncios. O desentupebh fica de fora (aluguel de site, não AdSense).</p>`}
+document.addEventListener("toggle",e=>{if(e.target.id==="simSec"&&e.target.open){Promise.all(Object.keys(TODOS).map(carregaSite)).then(renderSim)}},true);
+document.addEventListener("change",e=>{const a=e.target.dataset?.sim;if(!a)return;const[k,f]=a.split(":");(SIM_ST[k]=SIM_ST[k]||{})[f]=e.target.value;simSave();renderSim()});
 </script>
 </body>
 </html>
