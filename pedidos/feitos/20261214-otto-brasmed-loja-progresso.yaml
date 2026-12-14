@@ -143,3 +143,13 @@ resultados:
     , line 711, in send\n    raise ConnectionError(err, request=request)\nrequests.exceptions.ConnectionError:\
     \ ('Connection aborted.', RemoteDisconnected('Remote end closed connection without\
     \ response'))\n"
+- blog: brasmed
+  keyword: luftbefeuchter test
+  produto: otto-luftbefeuchter
+  publicar: sim
+  erro: "(\"produto\"), publicar=publicar,\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\
+    \  File \"/home/runner/work/blog-autopilot/blog-autopilot/autopilot/pipeline.py\"\
+    , line 288, in run_one\n    raise RuntimeError(f\"'{item['keyword']}' tem a mesma\
+    \ intencao de busca do post {canibal}: \"\nRuntimeError: 'luftbefeuchter test'\
+    \ tem a mesma intencao de busca do post https://brasmed.de/?p=2843: melhore aquele\
+    \ em vez de criar outro (evita canibalizacao no Google)\n"
