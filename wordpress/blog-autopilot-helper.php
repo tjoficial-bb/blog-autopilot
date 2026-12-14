@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Blog Autopilot Helper
  * Description: Blog Autopilot: campos SEO (Rank Math/Yoast/All in One SEO) pela API, barra de CTA no celular, robots.txt liberado para IAs, /llms.txt e aviso IndexNow (Bing/ChatGPT) ao publicar.
- * Version: 1.88
+ * Version: 1.89
  *
  * Instalacao: envie este arquivo para wp-content/mu-plugins/ (crie a pasta se nao existir).
  * Ou compacte em .zip e instale em Plugins > Adicionar novo > Enviar plugin.
@@ -19,7 +19,7 @@ if (defined('BAP_CARREGADO') || function_exists('bap_indexnow_key')) {
     return;
 }
 define('BAP_CARREGADO', __FILE__);
-defined('BAP_VERSION') || define('BAP_VERSION', '1.88');
+defined('BAP_VERSION') || define('BAP_VERSION', '1.89');
 // Seguranca: se este arquivo causar um erro fatal, volta sozinho para a copia anterior (.bak) no proximo acesso
 register_shutdown_function(function () {
     $e = error_get_last();
@@ -2432,6 +2432,8 @@ function bap_stat_clique($r) {
 function bap_stat_conversao($r) {
     if (!bap_stat_chave_ok($r)) return new WP_Error('nao', 'chave invalida', array('status' => 403));
     $of = substr(sanitize_text_field((string) ($r->get_param('oferta') ?: $r->get_param('offer') ?: $r->get_param('sid') ?: 'geral')), 0, 60);
+    $rede = strtolower(substr(preg_replace('/[^A-Za-z0-9_\-]/', '', (string) $r->get_param('rede')), 0, 24));
+    if ($rede !== '') $of = $rede . '|' . $of;
     $st = strtolower(sanitize_key((string) ($r->get_param('status') ?: 'lead')));
     $pay = (float) str_replace(',', '.', (string) ($r->get_param('payout') ?: 0));
     $s = get_option('bap_stat', array());
@@ -2458,7 +2460,7 @@ add_action('rest_api_init', function () {
     register_rest_route('autopilot/v1', '/clique', array('methods' => 'POST', 'permission_callback' => '__return_true', 'callback' => 'bap_stat_clique'));
     register_rest_route('autopilot/v1', '/conversao', array('methods' => array('GET', 'POST'), 'permission_callback' => '__return_true', 'callback' => 'bap_stat_conversao'));
     register_rest_route('autopilot/v1', '/stat-dados', array('methods' => 'GET', 'permission_callback' => function () { return current_user_can('manage_options'); },
-        'callback' => function () { $d = bap_stat_dados(); $d['chave'] = bap_stat_chave(); $d['postback'] = esc_url_raw(rest_url('autopilot/v1/conversao')) . '?k=' . bap_stat_chave() . '&oferta={offer_id}&status={status}&payout={payout}'; return $d; }));
+        'callback' => function () { $d = bap_stat_dados(); $d['chave'] = bap_stat_chave(); $d['postback'] = esc_url_raw(rest_url('autopilot/v1/conversao')) . '?k=' . bap_stat_chave() . '&rede=adcombo&oferta={offer_id}&status=confirmed&payout={revenue}'; return $d; }));
 });
 add_action('wp_footer', function () {
     if (is_admin() || is_user_logged_in() || is_preview()) return;
