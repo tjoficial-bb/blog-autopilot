@@ -26,24 +26,73 @@ def status() -> dict:
     return out
 
 
-def feed(adv_id: int, locale: str = "de_DE", maximo: int = 300) -> int:
-    """Baixa o feed jsonl de um anunciante aprovado (imagem, link, preco) para data/ofertas/awin_feed_<id>.json"""
-    url = f"{BASE}/publishers/{_pub()}/awinfeeds/download/{adv_id}-retail-{locale}.jsonl"
-    r = requests.get(url, headers=_h(), timeout=120, stream=True)
+def _feedkey():
+    return os.getenv("AWIN_FEED_KEY", "").strip()
+
+
+def feedlist() -> list:
+    """Lista de feeds do publisher (CSV). Guarda so metadados (sem a URL, que carrega a chave)."""
+    import csv, io
+    k = _feedkey()
+    if not k:
+        return []
+    r = requests.get(f"https://ui.awin.com/productdata-darwin-download/publisher/{_pub()}/{k}/1/feedList", timeout=120)
+    if not r.ok:
+        return []
+    linhas = list(csv.DictReader(io.StringIO(r.text)))
+    meta = [{c: l.get(c) for c in l if "url" not in c.lower()} for l in linhas]
+    write_json(DATA_DIR / "ofertas" / "awin_feedlist.json", {"atualizado": now(), "feeds": meta})
+    return linhas
+
+
+def _col(l, *nomes):
+    for c in l:
+        if c.lower().replace(" ", "_").replace("-", "_") in nomes:
+            return l[c]
+    return ""
+
+
+def feed(adv_id: int, locale: str = "de_DE", maximo: int = 300, termos: dict = None) -> int:
+    """Baixa o feed (CSV) do anunciante aprovado: nome, foto, link, descricao, categoria, preco.
+    termos={slug: [palavras]} guarda ate 12 itens com foto por termo (para os artigos de produto)."""
+    import csv, io, gzip, json
+    linhas = [l for l in feedlist() if str(_col(l, "advertiser_id", "merchant_id")) == str(adv_id)]
+    if not linhas:
+        return 0
+    url = _col(linhas[0], "url", "feed_url", "download_url")
+    if not url:
+        return 0
+    r = requests.get(url, timeout=600, stream=True)
     if not r.ok:
         return 0
-    import json
-    itens = []
-    for linha in r.iter_lines():
-        if not linha:
-            continue
-        d = json.loads(linha)
-        itens.append({k: d.get(k) for k in ("product_name", "aw_deep_link", "aw_image_url", "search_price", "currency",
-                                            "merchant_category", "description")})
-        if len(itens) >= maximo:
+    raw = r.raw
+    raw.decode_content = True
+    txt = io.TextIOWrapper(gzip.GzipFile(fileobj=raw) if url.endswith("gzip") or "compression/gzip" in url else raw, encoding="utf-8", errors="replace", newline="")
+    itens, por_termo, lidos = [], {k: [] for k in (termos or {})}, 0
+    for d in csv.DictReader(txt):
+        lidos += 1
+        it = {k: d.get(k) for k in ("product_name", "aw_deep_link", "aw_image_url", "merchant_image_url", "search_price",
+                                    "currency", "merchant_category", "category_name", "description", "brand_name")}
+        nome = (d.get("product_name") or "").lower() + " " + (d.get("merchant_category") or d.get("category_name") or "").lower()
+        if termos:
+            for slug, palavras in termos.items():
+                if len(por_termo[slug]) < 12 and (d.get("aw_image_url") or d.get("merchant_image_url")) and any(w in nome for w in palavras):
+                    por_termo[slug].append(it)
+        elif len(itens) < maximo:
+            itens.append(it)
+        if lidos >= 3000000:
             break
-    write_json(DATA_DIR / "ofertas" / f"awin_feed_{adv_id}.json", {"atualizado": now(), "itens": itens})
+    if termos:
+        write_json(DATA_DIR / "ofertas" / f"awin_feed_{adv_id}.json", {"atualizado": now(), "lidos": lidos, "por_termo": por_termo})
+        return sum(len(v) for v in por_termo.values())
+    write_json(DATA_DIR / "ofertas" / f"awin_feed_{adv_id}.json", {"atualizado": now(), "lidos": lidos, "itens": itens})
     return len(itens)
+
+
+def _termos_otto() -> dict:
+    import json
+    d = json.load(open(DATA_DIR / "brasmed" / "produtos.json", encoding="utf-8"))
+    return {p["id"]: [p["id"][5:].replace("ae", "ä").replace("ue", "ü").replace("oe", "ö"), p["id"][5:]] for p in d if str(p.get("id", "")).startswith("otto-")}
 
 
 def avisar(novos: list, blogs) -> str:
@@ -72,5 +121,5 @@ def run(blogs=None) -> str:
     write_json(DATA_DIR / "ofertas" / "awin_status.json", {"atualizado": now(), **st})
     novos = [p for p in st["joined"] if p["id"] not in antes] if ja_havia else []
     aviso = avisar(novos, blogs) if novos and blogs else ""
-    n = {p["id"]: feed(p["id"]) for p in st["joined"] if p.get("regiao") in ("DE", "US", "GB", "MX", "ES")}
+    n = {p["id"]: feed(p["id"], termos=(_termos_otto() if p["id"] == 14336 else None)) for p in st["joined"] if p.get("regiao") in ("DE", "US", "GB", "MX", "ES")}
     return f"aprovados {len(st['joined'])}, pendentes {len(st['pending'])}, recusados {len(st['rejected'])}; feeds {n} {aviso}"
