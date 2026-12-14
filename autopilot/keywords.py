@@ -192,7 +192,23 @@ def next_item(blog: Blog) -> dict[str, Any] | None:
     if not queue:
         plan(blog)
         queue = read_json(blog.data_dir / "queue.json", [])
+    if queue:
+        ordem = sorted(queue, key=ordem_pauta)  # estavel: empates mantem a ordem da fila
+        if [q.get("keyword") for q in ordem] != [q.get("keyword") for q in queue]:
+            write_json(blog.data_dir / "queue.json", ordem)
+        queue = ordem
     return queue[0] if queue else None
+
+
+def ordem_pauta(q: dict[str, Any]) -> tuple:
+    """Quem vai primeiro: 1) tem produto para vender (catalogo ou guia Amazon); 2) mais buscas por mes; 3) prioridade manual."""
+    amazon = str(q.get("origem", "")).startswith("amazon")  # guias de compra ja escolhidos por volume
+    tem_produto = bool(q.get("product_id")) or amazon
+    try:
+        vol = int(q.get("volume") or 0)
+    except (TypeError, ValueError):
+        vol = 0
+    return (0 if amazon else 1 if tem_produto else 2, -vol, q.get("priority", 5) if isinstance(q.get("priority"), int) else 5)
 
 
 def pop_item(blog: Blog, keyword: str) -> None:
