@@ -1834,7 +1834,6 @@ $("reload").addEventListener("click",async e=>{const b=e.currentTarget;b.disable
 $("repo").value=repo();
 const h=location.hash.slice(1);show(TABS.some(t=>t[0]===h)?h:"inicio");
 loadAll();setInterval(()=>{if(tok()&&!document.hidden)loadRuns()},60000);
-}
 
 /* ---------- Simulador de ganhos AdSense ---------- */
 const SIM_PAIS={brasmed:["DE",9],brasmed_mx:["MX",2.5],mywebsite_en:["US",12],thedogbehaviorexpert:["US",12],brasmed_fr:["FR",6]};
@@ -1842,7 +1841,7 @@ const SIM_CTR=[[1,.28],[2,.15],[3,.11],[4,.08],[5,.065],[6,.05],[7,.04],[8,.033]
 function simCtr(p){if(p<=1)return SIM_CTR[0][1];for(let i=1;i<SIM_CTR.length;i++){if(p<=SIM_CTR[i][0]){const[a,b]=SIM_CTR[i-1],[c,d]=SIM_CTR[i];return b+(d-b)*(p-a)/(c-a)}}return .0002}
 let SIM_ST={};try{SIM_ST=JSON.parse(localStorage.getItem("bap_sim")||"{}")}catch(e){}
 const simSave=()=>{try{localStorage.setItem("bap_sim",JSON.stringify(SIM_ST))}catch(e){}};
-const usd=v=>"US$ "+(v<10?v.toFixed(2):Math.round(v).toLocaleString("pt-BR"));
+const usdS=v=>"US$ "+(v<10?v.toFixed(2):Math.round(v).toLocaleString("pt-BR"));
 function simSite(k){
   const d=D.blogs[k]||{},t=d.seo?.totais;if(!t)return null;
   const [pais,rpm0]=SIM_PAIS[k]||["US",8],st=SIM_ST[k]||{};
@@ -1872,8 +1871,8 @@ function renderSim(){
     <label style="font-weight:400">Posição alvo <input type="number" step="1" min="1" max="50" value="${r.alvo}" data-sim="${k}:alvo" style="width:70px"></label>
     <label style="font-weight:400">Crescimento/mês % <input type="number" step="1" min="0" max="80" value="${r.g}" data-sim="${k}:g" style="width:70px"></label></div>
     <table style="width:100%;font-size:13px"><thead><tr><th style="text-align:left">Cenário</th><th>Visitas/mês</th><th>Ganho/mês</th><th>US$100</th></tr></thead><tbody>
-    ${r.L.map(x=>`<tr><td>${esc(x.nome)}</td><td style="text-align:right">${num(x.vis)}</td><td style="text-align:right"><b>${usd(x.rec)}</b></td><td style="text-align:right">${x.pay?(x.pay>36?">3 anos":x.pay+" m"):"–"}</td></tr>`).join("")}</tbody></table></div>`}).join("");
-  el.innerHTML=`<div style="background:#fff7ed;border-radius:12px;padding:12px;margin:0 0 6px"><b>Soma dos sites</b><br>Hoje ${usd(tot[0])}/mês · posição alvo ${usd(tot[1])} · em 6 meses ${usd(tot[2])} · em 12 meses ${usd(tot[3])}</div>`+cards+
+    ${r.L.map(x=>`<tr><td>${esc(x.nome)}</td><td style="text-align:right">${num(x.vis)}</td><td style="text-align:right"><b>${usdS(x.rec)}</b></td><td style="text-align:right">${x.pay?(x.pay>36?">3 anos":x.pay+" m"):"–"}</td></tr>`).join("")}</tbody></table></div>`}).join("");
+  el.innerHTML=`<div style="background:#fff7ed;border-radius:12px;padding:12px;margin:0 0 6px"><b>Soma dos sites</b><br>Hoje ${usdS(tot[0])}/mês · posição alvo ${usdS(tot[1])} · em 6 meses ${usdS(tot[2])} · em 12 meses ${usdS(tot[3])}</div>`+cards+
   `<p class="mut" style="font-size:12px">Como calcula: ganho = visitas ÷ 1000 × RPM. Cliques estimados = impressões × taxa de clique da posição (1ª ≈ 28%, 5ª ≈ 6,5%, 10ª ≈ 2,5%, 20ª ≈ 0,7%). RPM padrão por país (EUA 12, Alemanha 9, México 2,5): estimativa de mercado para blog de conteúdo; seu RPM real aparece no AdSense depois da aprovação. O AdSense só paga a partir de US$ 100 (coluna "US$100" = meses até chegar lá). Saúde pode ter limites de anúncios. O desentupebh fica de fora (aluguel de site, não AdSense).</p>`}
 function simCalc(){
   const el=$("simBody");if(!el)return;
@@ -1882,6 +1881,7 @@ function simCalc(){
    .catch(err=>{const b=$("simBody");if(b)b.innerHTML='<p class="mut">Não consegui calcular ('+esc(String(err&&err.message||err))+'). Toque em Atualizar dados e abra de novo.</p>'})}
 document.addEventListener("click",e=>{if(e.target.id==="simRecalc"){Object.keys(todosSites()).forEach(k=>{if(D.blogs[k])D.blogs[k].__ok=false;delete _carga[k]});simCalc()}});
 document.addEventListener("change",e=>{const a=e.target.dataset?.sim;if(!a)return;const[k,f]=a.split(":");(SIM_ST[k]=SIM_ST[k]||{})[f]=e.target.value;simSave();renderSim()});
+}
 </script>
 </body>
 </html>
