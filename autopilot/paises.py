@@ -34,7 +34,7 @@ def comparar() -> list[str]:
         det = {t: m.get(t.lower(), {}) for t in TEMAS[lg]}
         vol = sum(int(v.get("volume") or 0) for v in det.values())
         cpcs = [v.get("cpc") or 0 for v in det.values() if v.get("volume")]
-        idx = [v.get("indice") for v in det.values() if v.get("indice") is not None]
+        idx = [v.get("indice") for v in det.values() if isinstance(v.get("indice"), (int, float))]
         out[pais] = {"idioma": lg, "volume_10_temas": vol, "cpc_medio": round(sum(cpcs) / len(cpcs), 2) if cpcs else None,
                      "concorrencia_anuncios_media": round(sum(idx) / len(idx)) if idx else None,
                      "payout_webvork_eur": PAYOUT_WEBVORK.get(pais), "por_tema": {t: int(v.get("volume") or 0) for t, v in det.items()}}

@@ -630,7 +630,7 @@ def main() -> None:
 
     if args.acao == "seo-saude" and (args.kw or "") == "packshots":
         from autopilot import product_media
-        for _b in [x for x in blogs if not args.blog or x.key == args.blog]:
+        for _b in [x for x in blogs.values() if not args.blog or x.key == args.blog]:
             _ok = _no = 0
             for _p in _b.products:
                 try:
