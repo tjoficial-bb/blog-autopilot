@@ -1,7 +1,7 @@
 """Poe a foto OFICIAL do produto (feed da rede ou packshot do material do produtor) nos artigos ja publicados.
 
-Fontes, na ordem: feed do NutriProfits (foto oficial) -> image_url do catalogo -> packshot da pagina oficial do produtor.
-So para redes que distribuem esse material aos afiliados (NutriProfits e Digistore24). Outras redes ficam de fora ate o dono confirmar os termos.
+Fontes, na ordem: feed do NutriProfits (foto oficial) -> imagem do catalogo -> packshot da pagina oficial do produtor.
+Redes: NutriProfits, Digistore24, ClickBank, BuyGoods, MaxWeb, WebVork, AdCombo (o dono confirmou que ha autorizacao dos produtores).
 A foto leva para o link de afiliado (rel sponsored nofollow) e entra antes do primeiro bloco com o link do produto.
 """
 from __future__ import annotations
@@ -17,7 +17,7 @@ from . import nutriprofits, product_media
 from .storage import read_json, write_json
 from .wordpress import WordPress
 
-REDES = ("nutriprofits", "digistore24")
+REDES = ("nutriprofits", "digistore24", "clickbank", "buygoods", "maxweb", "webvork", "adcombo")  # dono autorizou em 14/12
 LEGENDA = {"de": "Produktbild: Hersteller", "en": "Product image: manufacturer", "es": "Imagen del producto: fabricante", "fr": "Image du produit : fabricant"}
 
 
@@ -29,7 +29,9 @@ def _imagem_wp(blog, p, wp) -> str:
     url = ""
     if p.network == "nutriprofits":
         url = nutriprofits.por_link(p.hoplink).get("imagem", "") or nutriprofits.por_nome(p.name).get("imagem", "")
-    url = url or p.image_url
+    if not url:
+        raw_cat = next((x for x in read_json(blog.data_dir / "produtos.json", []) if x.get("id") == p.id), {})
+        url = p.image_url or raw_cat.get("imagem") or raw_cat.get("image_url") or ""
     if url:
         try:
             r = requests.get(url, timeout=40, headers=product_media.UA)

@@ -29,6 +29,15 @@ def sales_page_url(product: Product) -> str | None:
     page = getattr(product, "sales_page", "") or ""
     if page:
         return page
+    hl = product.hoplink or ""
+    m = re.search(r"\.([a-z0-9]+)\.hop\.clickbank\.net", hl)
+    if m:  # ClickBank: abre a pagina do vendedor com um apelido de afiliado generico (nao gera clique do dono)
+        try:
+            return requests.get(f"http://semafiliado.{m.group(1)}.hop.clickbank.net", headers=UA, timeout=30, allow_redirects=True).url
+        except Exception:  # noqa: BLE001
+            return None
+    if "buygoods" in hl or str(getattr(product, "network", "")) == "buygoods":
+        return hl.split("?")[0]
     m = re.search(r"checkout-ds24\.com/redir/(\d+)", product.hoplink or "")
     if m:  # Digistore24: o redir sem afiliado leva a pagina do produtor
         try:
