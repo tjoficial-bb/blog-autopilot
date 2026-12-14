@@ -210,7 +210,7 @@ def refazer_layout(blog: Blog, post_url: str) -> str:
         fold = lambda t: _re.sub(r"[^a-z0-9]+", "-", str(t).lower().translate(str.maketrans({"ä": "a", "ö": "o", "ü": "u", "ß": "ss"}))).strip("-")  # noqa: E731
         slug = post_url.rstrip("/").split("/")[-1]
         for x in _rj(blog.data_dir / "queue.json", []) + _rj(blog.data_dir / "history.json", []):
-            if x.get("layout") and (fold(x.get("keyword")) == slug or str(x.get("url", "")).rstrip("/") == post_url.rstrip("/")):
+            if x.get("layout") and (fold(x.get("keyword")) == slug or x.get("slug") == slug or str(x.get("url", "")).rstrip("/") == post_url.rstrip("/")):
                 item = {**item, "keyword": x["keyword"], "layout": x["layout"], "origem": x.get("origem")}
                 break
     except Exception:  # noqa: BLE001
