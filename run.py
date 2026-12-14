@@ -642,6 +642,10 @@ def main() -> None:
                 print(f"  {_b.key}/{_p.id}: {'foto ok' if _d else 'sem foto'}", flush=True)
             print(f"PACKSHOTS {_b.key}: {_ok} com foto, {_no} sem", flush=True)
         return
+    if args.acao == "seo-saude" and (args.kw or "") == "paises":
+        from autopilot import paises
+        print("PAISES:", *paises.comparar(), sep="\n  ", flush=True)
+        return
     if args.acao == "seo-saude" and (args.kw or "") == "adcombo":
         from autopilot import adcombo
         print("ADCOMBO:", *adcombo.sync(), sep="\n  ", flush=True)
