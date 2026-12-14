@@ -121,13 +121,92 @@ h2{font-size:clamp(24px,3vw,32px);margin:8px 0 6px}
 .alert{border-left:4px solid var(--bad);background:var(--zone);padding:12px 14px;border-radius:6px;margin-bottom:14px}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
 @media(prefers-reduced-motion:no-preference){.card{transition:transform .15s}.sug .card:hover{transform:translateY(-2px)}}
+
+/* ===== POLIMENTO: formularios, cartoes, menu e celular ===== */
+input[type=checkbox],input[type=radio]{width:18px;height:18px;min-height:0;padding:0;margin:0;accent-color:var(--co);flex:none;cursor:pointer}
+label:has(>input[type=checkbox]),label:has(>input[type=radio]){display:flex;align-items:center;gap:8px;font-weight:500;margin:6px 0}
+th>input[type=checkbox],td>input[type=checkbox]{display:block;margin:auto}
+.row>label{margin:0}
+.row>select,.row>input:not([type=checkbox]):not([type=radio]){width:auto;flex:1 1 180px;max-width:340px}
+section>h2{font-size:clamp(22px,3vw,30px);letter-spacing:-.01em;margin-bottom:6px}
+.lead{font-size:15px;line-height:1.55}
+.card,.kpi{border-radius:16px}
+table{width:100%;border-collapse:separate;border-spacing:0}
+thead th{position:sticky;top:0;background:var(--zone);font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);padding:10px 12px;text-align:left;border-bottom:1px solid var(--line)}
+tbody td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+tbody tr:hover td{background:color-mix(in srgb,var(--zone) 60%,transparent)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.scroll{border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:auto}
+.scroll table{margin:0}
+details.sec,details{border-radius:12px}
+/* simulador e telas com campos soltos: campos viram colunas alinhadas */
+#simBody div[style*="fff7ed"]{background:var(--zone)!important;border:1px solid var(--line);border-radius:14px!important;padding:16px!important}
+#simBody div[style*="fff7ed"] .row{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px!important}
+#simBody label:not(:has(>input[type=checkbox])){display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;color:var(--mut);margin:0!important}
+#simBody label input[type=number],#simBody label select{width:100%!important}
+#simBody div[style*="e7e5e4"]{border-color:var(--line)!important;background:var(--card)}
+#simBody details>div .row{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px!important}
+#vdBody .row,#vdBody .fil{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+#vdBody select{width:100%}
+#vdBody label{margin:0;font-size:13px;color:var(--mut)}
+#menuBtn{display:none}
+nav .grp{letter-spacing:.08em}
+@media(max-width:959px){
+  .strip{padding:10px 14px;gap:8px}
+  .strip h1{font-size:19px}
+  .strip small#sub{display:none}
+  .areas{width:100%;overflow-x:auto;scrollbar-width:none}
+  .areas::-webkit-scrollbar{display:none}
+  .areas button{flex:1 0 auto;white-space:nowrap;padding:8px 12px}
+  .areas small{display:none}
+  .strip>.row{width:100%;flex-wrap:nowrap}
+  .strip>.row select{flex:1 1 auto;min-width:0}
+  .strip>.row .chip{display:none}
+  #menuBtn{display:inline-flex;flex:none;font-weight:700}
+  #menuBtn span{max-width:34vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  nav#tabs{position:fixed!important;inset:0;top:0!important;z-index:15;background:var(--bg)!important;overflow:auto;display:none!important;flex-direction:row;flex-wrap:wrap;gap:8px;align-content:flex-start;padding:90px 14px 40px!important;border:0}
+  body.menu-open nav#tabs{display:flex!important}
+  body.menu-open{overflow:hidden}
+  nav#tabs .grp{display:block!important;flex:1 0 100%;font-size:11px;font-weight:700;color:var(--mut);text-transform:uppercase;margin:14px 2px 0;padding:0;border:0}
+  nav#tabs button{flex:1 1 calc(50% - 8px);border:1px solid var(--line)!important;border-radius:12px;background:var(--card);color:var(--ink)!important;min-height:50px;padding:10px 12px!important;font-size:14px;text-align:left;justify-content:flex-start;opacity:1}
+  nav#tabs button.on{background:var(--co);border-color:var(--co)!important;color:#fff!important}
+  nav#tabs svg{display:block!important}
+  main{padding:14px 12px 80px}
+  section>h2{font-size:22px}
+  .lead{font-size:14px}
+  .row{gap:8px}
+  .row>button.b,.row>a.b{flex:1 1 auto}
+  .row>select,.row>input:not([type=checkbox]):not([type=radio]){flex:1 1 100%;max-width:none!important}
+  .card{padding:14px}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .kpi{padding:12px}
+  .cols2,.ini2{grid-template-columns:1fr}
+  .abas{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-12px;padding-inline:12px}
+  .abas::-webkit-scrollbar{display:none}
+  .abas button{flex:none;white-space:nowrap;padding:8px 14px;min-height:38px}
+  .scroll{border-radius:12px}
+  .stack tbody tr{border-bottom:1px solid var(--line)}
+  .stack td{border:0}
+  .funil .fr{grid-template-columns:minmax(90px,130px) minmax(0,1fr) 54px}
+}
+@media(max-width:420px){.kpis{grid-template-columns:1fr 1fr}.kpi b{font-size:22px}nav#tabs button{flex:1 1 100%}}
+
+@media(min-width:960px){
+  .strip{flex-wrap:nowrap;gap:16px;padding:10px max(3vw,16px)}
+  .strip h1{font-size:22px;white-space:nowrap}
+  .strip small#sub{display:block;max-width:300px;font-size:12px;opacity:.85;line-height:1.3}
+  .areas{flex:0 1 auto}.areas button{padding:7px 12px}.areas small{font-size:10px}
+  .strip>.row{flex-wrap:nowrap;flex:none}
+  .strip>.row select{max-width:230px}
+}
+@media(min-width:960px) and (max-width:1499px){.areas small{display:none}.areas button{white-space:nowrap}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 <div class="strip"><div><h1>Painel Blog Autopilot</h1><small id="sub">Escolha o que fazer; o sistema trabalha na nuvem e salva tudo como rascunho.</small></div>
 <div class="areas" id="areas" role="tablist" aria-label="Área"><button data-area="info">Infoprodutos<small>ClickBank · Digistore · MaxWeb</small></button><button data-area="marketplace">Marketplaces<small>Amazon · Shein · Mercado Livre</small></button><button data-area="ativo">Blogs AdSense<small>ranquear, monetizar e vender</small></button><button data-area="aluguel">Aluguel de sites<small>contatos para empresas locais</small></button></div>
-<div class="row"><select id="gSel" aria-label="Blog"></select><span class="chip" id="fila">…</span><button class="b g s" style="color:#fff;border-color:#fff8" id="reload">Atualizar dados</button></div></div>
+<div class="row"><button type="button" class="b g s" id="menuBtn" aria-label="Abrir menu" style="color:#fff;border-color:#fff8">☰ <span>Início</span></button><select id="gSel" aria-label="Blog"></select><span class="chip" id="fila">…</span><button class="b g s" style="color:#fff;border-color:#fff8" id="reload">Atualizar dados</button></div></div>
 <div class="layout"><nav id="tabs"></nav>
 <main>
 <section id="s-inicio">
@@ -322,8 +401,8 @@ h2{font-size:clamp(24px,3vw,32px);margin:8px 0 6px}
   <div class="scroll" style="margin-top:8px"><table class="stack"><thead><tr><th>Oferta</th><th>Tema</th><th class="n">Preço</th><th class="n">Aprovação</th><th class="n">Paga</th><th class="n">≈ por pedido</th><th>Situação</th></tr></thead><tbody id="dcBody"></tbody></table></div>
   <h2 style="margin-top:28px">Temas do blog ainda sem produto</h2><p class="lead">Categorias e nichos que já têm (ou vão ter) artigos, mas nenhum produto ligado. É dinheiro na mesa: veja onde procurar.</p>
   <div id="pSem"></div>
-  <h2 style="margin-top:28px">Plataformas de afiliado</h2><p class="lead">O que já está ligado e o que dá para somar a este blog, com o nível de automação possível.</p>
-  <div class="scroll"><table class="stack"><thead><tr><th>Plataforma</th><th>Bom para</th><th>Automação</th><th>Situação</th><th>O que precisa</th></tr></thead><tbody id="pPlat"></tbody></table></div>
+  <p class="mut" style="margin-top:22px">Plataformas ligadas e o que falta conectar: veja a tela <a href="#" data-go="plataformas"><b>Plataformas</b></a>.</p>
+  <div class="scroll" hidden><table class="stack"><thead><tr><th>Plataforma</th><th>Bom para</th><th>Automação</th><th>Situação</th><th>O que precisa</th></tr></thead><tbody id="pPlat"></tbody></table></div>
 </section>
 <section id="s-melhorar">
   <h2>Melhorar posts e arrumar o site</h2><p class="lead">O sistema reescreve posts antigos com mais conteúdo, CTAs e visual novo, e salva a versão nova como rascunho para você aprovar.</p>
@@ -549,7 +628,7 @@ const emArea=(k,a)=>areaDe(k)===a||(a!=="aluguel"&&areaDe(k)!=="aluguel"&&(D.blo
 const areaDe=k=>{const t=D.blogs?.[k]?.preferencias?.tipo_site||TODOS[k]?.area||(TODOS[k]?.aluguel?"aluguel":"");return t==="aluguel"?"aluguel":t==="marketplace"?"marketplace":t==="ativo"?"ativo":"info"};
 let AREA=(()=>{try{return localStorage.getItem("bap_area")||"info"}catch(e){return "info"}})();
 const SO_AREA={adsense:["ativo"],adsites:["ativo"],produtos:["info"],mercados:["info","marketplace"],plataformas:["info","marketplace"],aluguel:["aluguel"],alsites:["aluguel"],alcontatos:["aluguel"]};
-const TABS=[["inicio","Início"],["relatorio","Relatório"],["artigos","Artigos"],["feito","Feito"],["agenda","Programação"],["escrever","Escrever"],["fila","Fila de pautas"],["auto","Piloto automático"],["produtos","Produtos"],["plataformas","Plataformas"],["melhorar","Melhorar posts"],["pesquisa","Pesquisar nicho"],["concorrentes","Concorrentes"],["google","Google"],["bing","Bing"],["saude","Links e SEO"],["backlinks","Backlinks"],["consumo","Consumo"],["simulador","Simulador AdSense"],["vendas","Vendas e cliques"],["velocidade","Velocidade do site"],["adsense","Nichos AdSense"],["adsites","Sites AdSense"],["adulto","Saúde por afiliação"],["mercados","Novos países"],["aluguel","Nichos e estratégia"],["alsites","Sites de aluguel"],["alcontatos","Contatos e relatório"],["atividade","Atividade"],["ajustes","Ajustes"],["config","Conexão"]];
+const TABS=[["inicio","Início"],["relatorio","Relatório"],["artigos","Artigos"],["feito","Histórico"],["escrever","Escrever"],["fila","Fila e programação"],["auto","Piloto automático"],["produtos","Produtos"],["plataformas","Plataformas"],["melhorar","Melhorar posts"],["pesquisa","Pesquisar nicho"],["concorrentes","Concorrentes"],["google","Google e Bing"],["saude","Links e SEO"],["backlinks","Backlinks"],["consumo","Consumo"],["simulador","Simulador AdSense"],["vendas","Vendas e cliques"],["adsense","Nichos AdSense"],["adsites","Sites AdSense"],["adulto","Saúde por afiliação"],["mercados","Novos países"],["aluguel","Nichos e estratégia"],["alsites","Sites de aluguel"],["alcontatos","Contatos e relatório"],["ajustes","Ajustes"],["config","Conexão"]];
 const NEURON_LIMIT=75;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -664,10 +743,12 @@ const run=(fn,info)=>async e=>{const b=e.currentTarget;if(!tok()){show("config")
     else{b.classList.add("queued");b.textContent="⏳ Na fila — veja em Início";markSent();setTimeout(()=>{b.classList.remove("queued");b.textContent=orig;b.disabled=false},8000)}}
   else if(ok){b.classList.add("sent");b.textContent="✓ Feito";setTimeout(()=>{b.classList.remove("sent");b.textContent=orig;b.disabled=false},6000)}
   else{b.textContent=orig;b.disabled=false}};
-function show(id){if(id==="simulador")setTimeout(simCalc,0);if(id==="vendas")setTimeout(vdCalc,0);if(id==="velocidade")setTimeout(velCalc,0);if(id==="relatorio")carregaTodas().then(()=>renderRelatorio()).catch(()=>{});if(id==="inicio")carregaTodas().then(()=>renderBlogs()).catch(()=>{});if(id==="mercados")setTimeout(()=>renderMercados().catch(()=>{}),0);if(id==="adulto")setTimeout(()=>renderAdulto().catch(()=>{}),0);for(const[k]of TABS){$("s-"+k).classList.toggle("on",k===id);document.querySelector(`nav [data-t=${k}]`).classList.toggle("on",k===id)}location.hash=id;}
-const GRUPOS={simulador:"Ganhos",adsense:"Blogs AdSense",inicio:"Visão geral",escrever:"Conteúdo",google:"Desempenho",aluguel:"Aluguel de sites",atividade:"Sistema"};
-const ICON={"adsense":"<path d=\"M4 19V9M10 19V5M16 19v-7M22 19H2\"/>","plataformas":"<rect x=\"3\" y=\"4\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"14\" y=\"4\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"3\" y=\"14\" width=\"7\" height=\"7\" rx=\"1.5\"/><path d=\"M17.5 14v7M14 17.5h7\"/>","auto": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5l3 2\"/><path d=\"M3 12h2M19 12h2M12 3v2\"/>","adsites": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"M3 9h18M8 21h8\"/>", "alsites": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"M3 9h18M8 21h8\"/>", "alcontatos": "<path d=\"M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z\"/>", "aluguel": "<path d=\"M3 21h18M5 21V8l7-5 7 5v13\"/><path d=\"M10 21v-6h4v6\"/>", "consumo": "<path d=\"M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6\"/>", "backlinks": "<path d=\"M9 17H7A5 5 0 0 1 7 7h2M15 7h2a5 5 0 0 1 0 10h-2M8 12h8\"/>", "concorrentes": "<circle cx=\"9\" cy=\"8\" r=\"3\"/><circle cx=\"17\" cy=\"10\" r=\"2.5\"/><path d=\"M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M14 20c.3-2.5 1.8-4.5 4-4.5 2 0 3 1.5 3 4.5\"/>", "saude": "<path d=\"M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7\"/><path d=\"M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7\"/><path d=\"M4 4l16 16\"/>", "artigos": "<path d=\"M6 3h9l4 4v14H6z\"/><path d=\"M14 3v5h5M9 13h7M9 17h5\"/>", "relatorio": "<path d=\"M4 20V10M10 20V4M16 20v-7M22 20H2\"/>", "inicio": "<path d=\"M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z\"/>", "feito": "<path d=\"M20 6L9 17l-5-5\"/>", "agenda": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M16 3v4M8 3v4M3 10h18\"/>", "escrever": "<path d=\"M12 20h9\"/><path d=\"M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z\"/>", "fila": "<path d=\"M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01\"/>", "produtos": "<path d=\"M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z\"/><path d=\"M3 6h18M16 10a4 4 0 0 1-8 0\"/>", "melhorar": "<path d=\"M3 17l6-6 4 4 8-8\"/><path d=\"M14 7h7v7\"/>", "pesquisa": "<circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"M21 21l-4.3-4.3\"/>", "google": "<path d=\"M3 3v18h18\"/><path d=\"M7 14l4-4 4 4 5-6\"/>", "bing": "<path d=\"M5 3l4 1.5v12l5-3-2.5-1.2L10 9l9 4v4l-10 5-4-3z\"/>", "atividade": "<path d=\"M22 12h-4l-3 9L9 3l-3 9H2\"/>", "ajustes": "<circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z\"/>", "config": "<path d=\"M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7\"/><path d=\"M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7\"/>"};
+const FUNDIDAS={atividade:["feito","Execuções na nuvem"],agenda:["fila","Programação dos 30 dias"],bing:["google","Bing"],velocidade:["saude","Velocidade do site"]};
+function show(id){const fu=FUNDIDAS[id];if(fu){try{store.set("aba_"+fu[0],fu[1])}catch(e){}if(id==="velocidade")setTimeout(velCalc,0);const s=document.getElementById("s-"+fu[0]);show(fu[0]);try{abas(s)}catch(e){}return}if(id==="saude")setTimeout(()=>{try{velCalc()}catch(e){}},0);document.body.classList.remove("menu-open");try{const n=TABS.find(x=>x[0]===id);const mb=document.getElementById("menuBtn");if(mb&&n)mb.querySelector("span").textContent=n[1]}catch(e){}if(id==="simulador")setTimeout(simCalc,0);if(id==="vendas")setTimeout(vdCalc,0);if(id==="velocidade")setTimeout(velCalc,0);if(id==="relatorio")carregaTodas().then(()=>renderRelatorio()).catch(()=>{});if(id==="inicio")carregaTodas().then(()=>renderBlogs()).catch(()=>{});if(id==="mercados")setTimeout(()=>renderMercados().catch(()=>{}),0);if(id==="adulto")setTimeout(()=>renderAdulto().catch(()=>{}),0);for(const[k]of TABS){$("s-"+k).classList.toggle("on",k===id);document.querySelector(`nav [data-t=${k}]`).classList.toggle("on",k===id)}location.hash=id;}
+const GRUPOS={simulador:"Ganhos",adsense:"Blogs AdSense",inicio:"Visão geral",escrever:"Conteúdo",google:"Desempenho",aluguel:"Aluguel de sites",ajustes:"Sistema"};
+const ICON={"simulador":"<rect x=\"4\" y=\"3\" width=\"16\" height=\"18\" rx=\"2\"/><path d=\"M8 7h8M8 12h2M12 12h2M16 12h0M8 16h2M12 16h2M16 16h0\"/>","vendas":"<path d=\"M3 5h2l2.2 10h10.6L20 8H6.5\"/><circle cx=\"9\" cy=\"19\" r=\"1.3\"/><circle cx=\"17\" cy=\"19\" r=\"1.3\"/>","mercados":"<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18\"/>","adulto":"<path d=\"M12 21s-7-4.5-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.5-9 9-9 9z\"/>","adsense":"<path d=\"M4 19V9M10 19V5M16 19v-7M22 19H2\"/>","plataformas":"<rect x=\"3\" y=\"4\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"14\" y=\"4\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"3\" y=\"14\" width=\"7\" height=\"7\" rx=\"1.5\"/><path d=\"M17.5 14v7M14 17.5h7\"/>","auto": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5l3 2\"/><path d=\"M3 12h2M19 12h2M12 3v2\"/>","adsites": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"M3 9h18M8 21h8\"/>", "alsites": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"M3 9h18M8 21h8\"/>", "alcontatos": "<path d=\"M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z\"/>", "aluguel": "<path d=\"M3 21h18M5 21V8l7-5 7 5v13\"/><path d=\"M10 21v-6h4v6\"/>", "consumo": "<path d=\"M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6\"/>", "backlinks": "<path d=\"M9 17H7A5 5 0 0 1 7 7h2M15 7h2a5 5 0 0 1 0 10h-2M8 12h8\"/>", "concorrentes": "<circle cx=\"9\" cy=\"8\" r=\"3\"/><circle cx=\"17\" cy=\"10\" r=\"2.5\"/><path d=\"M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M14 20c.3-2.5 1.8-4.5 4-4.5 2 0 3 1.5 3 4.5\"/>", "saude": "<path d=\"M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7\"/><path d=\"M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7\"/><path d=\"M4 4l16 16\"/>", "artigos": "<path d=\"M6 3h9l4 4v14H6z\"/><path d=\"M14 3v5h5M9 13h7M9 17h5\"/>", "relatorio": "<path d=\"M4 20V10M10 20V4M16 20v-7M22 20H2\"/>", "inicio": "<path d=\"M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z\"/>", "feito": "<path d=\"M20 6L9 17l-5-5\"/>", "agenda": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M16 3v4M8 3v4M3 10h18\"/>", "escrever": "<path d=\"M12 20h9\"/><path d=\"M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z\"/>", "fila": "<path d=\"M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01\"/>", "produtos": "<path d=\"M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z\"/><path d=\"M3 6h18M16 10a4 4 0 0 1-8 0\"/>", "melhorar": "<path d=\"M3 17l6-6 4 4 8-8\"/><path d=\"M14 7h7v7\"/>", "pesquisa": "<circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"M21 21l-4.3-4.3\"/>", "google": "<path d=\"M3 3v18h18\"/><path d=\"M7 14l4-4 4 4 5-6\"/>", "bing": "<path d=\"M5 3l4 1.5v12l5-3-2.5-1.2L10 9l9 4v4l-10 5-4-3z\"/>", "atividade": "<path d=\"M22 12h-4l-3 9L9 3l-3 9H2\"/>", "ajustes": "<circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z\"/>", "config": "<path d=\"M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7\"/><path d=\"M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7\"/>"};
 $("tabs").innerHTML=TABS.map(([k,v])=>(GRUPOS[k]?`<span class="grp">${GRUPOS[k]}</span>`:"")+`<button data-t="${k}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[k]||""}</svg><span>${v}</span></button>`).join("");
+$("menuBtn")?.addEventListener("click",()=>{const o=document.body.classList.toggle("menu-open");if(o)$("tabs").style.paddingTop=(document.querySelector(".strip").offsetHeight+12)+"px"});
 $("tabs").addEventListener("click",e=>{const t=e.target.closest("[data-t]")?.dataset.t;if(t){show(t);scrollTo({top:0})}});
 const opts=()=>Object.entries(BLOGS).map(([k,b])=>`<option value="${k}">${b.nome} (${b.pais})</option>`).join("");
 let VER_TODOS=false;try{VER_TODOS=localStorage.getItem("bap_ver_todos")==="1"}catch(e){}
@@ -941,7 +1022,19 @@ agrupar(document.querySelector("#s-ajustes .form"),"h3","Publicação",{fixosIni
 agrupar($("s-google"),"h2","Visão geral",{fixosIni:3,nomes:{"Oportunidades para subir":"Oportunidades","Palavras em que o blog aparece":"Palavras","Indexação e plugins":"Indexação"}});
 agrupar($("s-saude"),"h2","Resumo",{fixosIni:3,nomes:{"Links com problema":"Links","Velocidade no celular":"Velocidade","Checagem técnica de cada post":"Checagem técnica"}});
 agrupar($("s-backlinks"),"h2","Resumo",{fixosIni:3,nomes:{"Sites para contatar":"Sites para contatar","Quem já linka para você":"Quem já linka"}});
-for(const id of["s-ajustes","s-google","s-saude","s-backlinks","s-auto","s-alcontatos"])abas($(id));
+
+// ---- telas repetidas viram abas dentro de uma so ----
+function fundir(dest,orig,nome,nomeDest){const d=$("s-"+dest),o=$("s-"+orig);if(!d||!o||o.dataset.fundida)return;o.dataset.fundida=1;
+  let box=d.querySelector(":scope > [data-aba]")?null:null;
+  const jaTem=[...d.children].some(c=>c.dataset&&c.dataset.aba);
+  if(!jaTem){const w=document.createElement("div");w.dataset.aba=nomeDest;[...d.children].forEach(c=>w.appendChild(c));d.appendChild(w)}
+  if(!d.querySelector("[data-abas]")){const ph=document.createElement("div");ph.dataset.abas=dest;d.prepend(ph)}
+  const g=document.createElement("div");g.dataset.aba=nome;[...o.children].forEach(c=>g.appendChild(c));d.appendChild(g)}
+fundir("feito","atividade","Execuções na nuvem","O que foi feito");
+fundir("fila","agenda","Programação dos 30 dias","Fila de pautas");
+fundir("google","bing","Bing","Google");
+{const sv=document.querySelector('#s-saude [data-aba="Velocidade"]'),vo=$("s-velocidade");if(sv&&vo){[...vo.children].forEach(c=>sv.appendChild(c));vo.dataset.fundida=1}}
+for(const id of["s-ajustes","s-google","s-saude","s-backlinks","s-auto","s-alcontatos","s-feito","s-fila"])abas($(id));
 
 // ---- escrever em massa: caixinhas nas tabelas + uma barra com "Escrever selecionados" ----
 const loteBar=(id,label="Escrever selecionados")=>`<div class="row lote" data-lotebar="${id}" style="background:#eef2ff;border:1px solid #c7d2fe;border-radius:12px;padding:8px 12px;margin:10px 0"><label style="font-weight:600;display:flex;gap:8px;align-items:center;margin:0"><input type="checkbox" data-loteall="${id}" style="width:20px;min-height:20px"> Selecionar todos</label><span class="mut" data-lotecount="${id}">nenhum selecionado</span><label style="font-weight:400;display:flex;gap:8px;align-items:center;margin:0"><input type="checkbox" data-lotepub="${id}" style="width:20px;min-height:20px" checked> Publicar direto</label><button class="b s" type="button" data-lotego="${id}">${label}</button></div>`;
@@ -1667,7 +1760,7 @@ function aplicarArea(a,rerender=true){AREA=AREAS[a]?a:"info";if(AREA==="ativo")s
   BLOGS={};for(const k of Object.keys(TODOS))if(emArea(k,AREA)&&!(k==="brasmed_fr"&&AREA!=="info"))BLOGS[k]=TODOS[k];
   document.querySelectorAll("#areas [data-area]").forEach(b=>b.classList.toggle("on",b.dataset.area===AREA));
   const vis=TABS.filter(([k])=>!SO_AREA[k]||SO_AREA[k].includes(AREA));const vazio=!Object.keys(BLOGS).length;
-  const visF=vazio?vis.filter(([k])=>["adsense","adsites","inicio","consumo","atividade","ajustes","config"].includes(k)):vis;
+  const visF=vazio?vis.filter(([k])=>["adsense","adsites","inicio","consumo","feito","ajustes","config"].includes(k)):vis;
   for(const[k]of TABS){const b=document.querySelector(`nav [data-t=${k}]`);if(b)b.style.display=visF.some(([x])=>x===k)?"":"none"}
   document.querySelectorAll("nav .grp").forEach(g=>{let n=g.nextElementSibling,on=false;while(n&&!n.classList.contains("grp")){if(n.style.display!=="none")on=true;n=n.nextElementSibling}g.style.display=on?"":"none"});
   $("areaVazia").style.display=vazio?"":"none";
