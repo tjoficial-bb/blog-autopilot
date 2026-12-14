@@ -541,6 +541,7 @@ def run_one(blog: Blog, keyword: str | None = None, dry_run: bool = False,
             from . import amazon_reviews
             for m in amazon_reviews.enfileirar(blog):
                 log(d, f"Reviews Amazon: {m}")
+            amazon_reviews.otimizar(blog)  # so ficam na fila os reviews que alguem busca (marca+modelo)
         except Exception as e:  # noqa: BLE001
             log(d, f"Reviews Amazon: nao enfileirado ({str(e)[:100]})")
     return report

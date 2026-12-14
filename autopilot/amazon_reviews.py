@@ -106,7 +106,7 @@ def _variantes(kw: str, lang: str) -> list[str]:
     return [f"{c} {suf}" for c in sorted(cand, key=len)]
 
 
-def otimizar(blog: Blog) -> list[str]:
+def otimizar(blog: Blog, minimo: int = 30) -> list[str]:
     """Troca o titulo-palavra de cada review da fila pela forma que MAIS gente busca no Google (marca+modelo) e poe os de mais busca primeiro."""
     from . import dataforseo
     d = blog.data_dir
@@ -134,5 +134,15 @@ def otimizar(blog: Blog) -> list[str]:
         q[i] = it
         if (it.get("volume") or 0) == 0:
             it["priority"] = 2  # ninguem busca: vai para depois
-    write_json(d / "queue.json", q)
+    # review que ninguem busca nao ocupa vaga de publicacao: vai para a reserva (reaparece se o volume subir)
+    reserva = read_json(d / "amazon_reviews_reserva.json", [])
+    fica = []
+    for x in q:
+        if x.get("layout") == "produto" and str(x.get("origem") or "").startswith("amazon") and (x.get("volume") or 0) < minimo:
+            reserva.append({"keyword": x["keyword"], "volume": x.get("volume") or 0, "item": x})
+            out.append(f"RESERVA (menos de {minimo} buscas): {x['keyword']}")
+        else:
+            fica.append(x)
+    write_json(d / "queue.json", fica)
+    write_json(d / "amazon_reviews_reserva.json", reserva)
     return out
