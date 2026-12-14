@@ -227,6 +227,10 @@ nav .grp{letter-spacing:.08em}
 .sc-g label{margin:0!important;font-size:12px!important;font-weight:600!important;color:var(--mut)!important;display:flex!important;flex-direction:column;gap:4px}
 .sc-g input{width:100%!important}
 @media(max-width:560px){.sc-st{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+#simBody table th{text-align:center}
+#simBody table th:first-child,#simBody table td:first-child{text-align:left}
+#simBody table td{padding:10px 8px;font-variant-numeric:tabular-nums}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -1995,7 +1999,7 @@ function simTabela(S,titulo){
   const H=S.length-1,pts=[...new Set([0,3,6,9,H].filter(x=>x<=H))];let acu=0,pay=null;S.forEach(x=>{acu+=x.ad;if(pay==null&&acu>=100)pay=x.m});
   const mx=Math.max(...S.map(x=>x.tot),.01);
   const bars='<div style="display:flex;align-items:flex-end;gap:3px;height:56px;margin:8px 0">'+S.map(x=>`<div title="mês ${x.m}: ${usdS(x.tot)}" style="flex:1;background:#fb923c;height:${Math.max(2,Math.round(56*x.tot/mx))}px;border-radius:3px 3px 0 0"></div>`).join("")+'</div>';
-  return `<div style="font-weight:600">${titulo}</div>${bars}<table style="width:100%;font-size:13px"><thead><tr><th style="text-align:left">Quando</th><th>Visitas/mês</th><th>AdSense/mês</th>${S[0].af||S[H].af?"<th>Afiliado/mês</th>":""}<th>Total/mês</th></tr></thead><tbody>${pts.map(m=>{const x=S[m];return `<tr><td>${m===0?"Hoje":"Mês "+m}</td><td style="text-align:right">${num(x.vis)}</td><td style="text-align:right">${usdS(x.ad)}</td>${S[0].af||S[H].af?`<td style="text-align:right">${usdS(x.af)}</td>`:""}<td style="text-align:right"><b>${usdS(x.tot)}</b></td></tr>`}).join("")}</tbody></table><div class="mut" style="font-size:12px">Ganho acumulado em ${H} meses: <b>${usdS(S.reduce((a,x)=>a+x.tot,0))}</b> · AdSense chega a US$100 ${pay==null?"depois de "+H+" meses":pay===0?"já no primeiro mês":"no mês "+pay}</div>`}
+  return `<div style="font-weight:600">${titulo}</div>${bars}<table style="width:100%;font-size:13px"><thead><tr><th style="text-align:left">Quando</th><th>Visitas/mês</th><th>AdSense/mês</th>${S[0].af||S[H].af?"<th>Afiliado/mês</th>":""}<th>Total/mês</th></tr></thead><tbody>${pts.map(m=>{const x=S[m];return `<tr><td>${m===0?"Hoje":"Mês "+m}</td><td style="text-align:center">${num(x.vis)}</td><td style="text-align:center">${usdS(x.ad)}</td>${S[0].af||S[H].af?`<td style="text-align:center">${usdS(x.af)}</td>`:""}<td style="text-align:center"><b>${usdS(x.tot)}</b></td></tr>`}).join("")}</tbody></table><div class="mut" style="font-size:12px">Ganho acumulado em ${H} meses: <b>${usdS(S.reduce((a,x)=>a+x.tot,0))}</b> · AdSense chega a US$100 ${pay==null?"depois de "+H+" meses":pay===0?"já no primeiro mês":"no mês "+pay}</div>`}
 function renderSim(){
   const el=$("simBody");if(!el)return;
   const ks=Object.keys(todosSites()).filter(k=>SIM_PAIS[k]&&D.blogs[k]?.seo?.totais);
