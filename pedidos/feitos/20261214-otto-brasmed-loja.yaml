@@ -1,0 +1,281 @@
+artigos:
+- blog: brasmed
+  keyword: blutdruckmessgerät für senioren
+  produto: otto-blutdruckmessgeraet
+  publicar: sim
+- blog: brasmed
+  keyword: blutdruckmessgerät mit app bluetooth
+  produto: otto-blutdruckmessgeraet
+  publicar: sim
+- blog: brasmed
+  keyword: massagepistole test
+  produto: otto-massagepistole
+  publicar: sim
+- blog: brasmed
+  keyword: massagepistole für anfänger
+  produto: otto-massagepistole
+  publicar: sim
+- blog: brasmed
+  keyword: heizkissen testsieger
+  produto: otto-heizkissen
+  publicar: sim
+- blog: brasmed
+  keyword: heizkissen mit abschaltautomatik
+  produto: otto-heizkissen
+  publicar: sim
+- blog: brasmed
+  keyword: nackenkissen test
+  produto: otto-nackenkissen
+  publicar: sim
+- blog: brasmed
+  keyword: nackenkissen reise flugzeug
+  produto: otto-nackenkissen
+  publicar: sim
+- blog: brasmed
+  keyword: pulsoximeter test
+  produto: otto-pulsoximeter
+  publicar: sim
+- blog: brasmed
+  keyword: fieberthermometer baby
+  produto: otto-fieberthermometer
+  publicar: sim
+- blog: brasmed
+  keyword: kniebandage test
+  produto: otto-kniebandage
+  publicar: sim
+- blog: brasmed
+  keyword: kniebandage sport
+  produto: otto-kniebandage
+  publicar: sim
+- blog: brasmed
+  keyword: bürostuhl test
+  produto: otto-buerostuhl
+  publicar: sim
+- blog: brasmed
+  keyword: bürostuhl für langes sitzen
+  produto: otto-buerostuhl
+  publicar: sim
+- blog: brasmed
+  keyword: faszienrolle test
+  produto: otto-faszienrolle
+  publicar: sim
+- blog: brasmed
+  keyword: nackenmassagegerät test
+  produto: otto-nackenmassagegeraet
+  publicar: sim
+- blog: brasmed
+  keyword: tageslichtlampe test
+  produto: otto-tageslichtlampe
+  publicar: sim
+- blog: brasmed
+  keyword: luftbefeuchter test
+  produto: otto-luftbefeuchter
+  publicar: sim
+- blog: brasmed
+  keyword: seitenschläferkissen test
+  produto: otto-seitenschlaeferkissen
+  publicar: sim
+- blog: brasmed
+  keyword: körperanalysewaage test
+  produto: otto-koerperanalysewaage
+  publicar: sim
+- blog: brasmed
+  keyword: lendenkissen bürostuhl rückenstütze
+  produto: otto-rueckenstuetze
+  publicar: sim
+- blog: brasmed
+  keyword: stehschreibtisch test
+  produto: otto-stehschreibtisch
+  publicar: sim
+resultados:
+- blog: brasmed
+  keyword: blutdruckmessgerät für senioren
+  produto: otto-blutdruckmessgeraet
+  publicar: sim
+  erro: " publicar=publicar,\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\
+    \  File \"/home/runner/work/blog-autopilot/blog-autopilot/autopilot/pipeline.py\"\
+    , line 288, in run_one\n    raise RuntimeError(f\"'{item['keyword']}' tem a mesma\
+    \ intencao de busca do post {canibal}: \"\nRuntimeError: 'blutdruckmessgerät für\
+    \ senioren' tem a mesma intencao de busca do post https://brasmed.de/?p=1542:\
+    \ melhore aquele em vez de criar outro (evita canibalizacao no Google)\n"
+- blog: brasmed
+  keyword: blutdruckmessgerät mit app bluetooth
+  produto: otto-blutdruckmessgeraet
+  publicar: sim
+  erro: "icar=publicar,\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\
+    \  File \"/home/runner/work/blog-autopilot/blog-autopilot/autopilot/pipeline.py\"\
+    , line 288, in run_one\n    raise RuntimeError(f\"'{item['keyword']}' tem a mesma\
+    \ intencao de busca do post {canibal}: \"\nRuntimeError: 'blutdruckmessgerät mit\
+    \ app bluetooth' tem a mesma intencao de busca do post https://brasmed.de/?p=1542:\
+    \ melhore aquele em vez de criar outro (evita canibalizacao no Google)\n"
+- blog: brasmed
+  keyword: massagepistole test
+  produto: otto-massagepistole
+  publicar: sim
+  erro: "(\"produto\"), publicar=publicar,\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\
+    \  File \"/home/runner/work/blog-autopilot/blog-autopilot/autopilot/pipeline.py\"\
+    , line 288, in run_one\n    raise RuntimeError(f\"'{item['keyword']}' tem a mesma\
+    \ intencao de busca do post {canibal}: \"\nRuntimeError: 'massagepistole test'\
+    \ tem a mesma intencao de busca do post https://brasmed.de/?p=2760: melhore aquele\
+    \ em vez de criar outro (evita canibalizacao no Google)\n"
+- blog: brasmed
+  keyword: massagepistole für anfänger
+  produto: otto-massagepistole
+  publicar: sim
+  url: https://brasmed.de/massagepistole-fuer-anfaenger/
+  palavras: 2050
+  nota: 98.8
+- blog: brasmed
+  keyword: heizkissen testsieger
+  produto: otto-heizkissen
+  publicar: sim
+  url: https://brasmed.de/heizkissen-testsieger/
+  palavras: 2185
+  nota: 93.9
+- blog: brasmed
+  keyword: heizkissen mit abschaltautomatik
+  produto: otto-heizkissen
+  publicar: sim
+  erro: "publicar=publicar,\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\
+    \  File \"/home/runner/work/blog-autopilot/blog-autopilot/autopilot/pipeline.py\"\
+    , line 288, in run_one\n    raise RuntimeError(f\"'{item['keyword']}' tem a mesma\
+    \ intencao de busca do post {canibal}: \"\nRuntimeError: 'heizkissen mit abschaltautomatik'\
+    \ tem a mesma intencao de busca do post https://brasmed.de/?p=1552: melhore aquele\
+    \ em vez de criar outro (evita canibalizacao no Google)\n"
+- blog: brasmed
+  keyword: nackenkissen test
+  produto: otto-nackenkissen
+  publicar: sim
+  erro: "et(\"produto\"), publicar=publicar,\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\
+    \  File \"/home/runner/work/blog-autopilot/blog-autopilot/autopilot/pipeline.py\"\
+    , line 288, in run_one\n    raise RuntimeError(f\"'{item['keyword']}' tem a mesma\
+    \ intencao de busca do post {canibal}: \"\nRuntimeError: 'nackenkissen test' tem\
+    \ a mesma intencao de busca do post https://brasmed.de/?p=2770: melhore aquele\
+    \ em vez de criar outro (evita canibalizacao no Google)\n"
+- blog: brasmed
+  keyword: nackenkissen reise flugzeug
+  produto: otto-nackenkissen
+  publicar: sim
+  url: https://brasmed.de/nackenkissen-flugzeug-kaufberatung/
+  palavras: 1777
+  nota: 89.3
+- blog: brasmed
+  keyword: pulsoximeter test
+  produto: otto-pulsoximeter
+  publicar: sim
+  url: https://brasmed.de/pulsoximeter-test/
+  palavras: 1661
+  nota: 90.6
+- blog: brasmed
+  keyword: fieberthermometer baby
+  produto: otto-fieberthermometer
+  publicar: sim
+  erro: "roduto\"), publicar=publicar,\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\
+    \  File \"/home/runner/work/blog-autopilot/blog-autopilot/autopilot/pipeline.py\"\
+    , line 288, in run_one\n    raise RuntimeError(f\"'{item['keyword']}' tem a mesma\
+    \ intencao de busca do post {canibal}: \"\nRuntimeError: 'fieberthermometer baby'\
+    \ tem a mesma intencao de busca do post https://brasmed.de/?p=2785: melhore aquele\
+    \ em vez de criar outro (evita canibalizacao no Google)\n"
+- blog: brasmed
+  keyword: kniebandage test
+  produto: otto-kniebandage
+  publicar: sim
+  erro: "get(\"produto\"), publicar=publicar,\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\
+    \  File \"/home/runner/work/blog-autopilot/blog-autopilot/autopilot/pipeline.py\"\
+    , line 288, in run_one\n    raise RuntimeError(f\"'{item['keyword']}' tem a mesma\
+    \ intencao de busca do post {canibal}: \"\nRuntimeError: 'kniebandage test' tem\
+    \ a mesma intencao de busca do post https://brasmed.de/?p=2790: melhore aquele\
+    \ em vez de criar outro (evita canibalizacao no Google)\n"
+- blog: brasmed
+  keyword: kniebandage sport
+  produto: otto-kniebandage
+  publicar: sim
+  erro: "licar,\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\
+    \  File \"/home/runner/work/blog-autopilot/blog-autopilot/autopilot/pipeline.py\"\
+    , line 288, in run_one\n    raise RuntimeError(f\"'{item['keyword']}' tem a mesma\
+    \ intencao de busca do post {canibal}: \"\nRuntimeError: 'kniebandage sport' tem\
+    \ a mesma intencao de busca do post https://brasmed.de/kniebandage-kompression-vergleich/:\
+    \ melhore aquele em vez de criar outro (evita canibalizacao no Google)\n"
+- blog: brasmed
+  keyword: bürostuhl test
+  produto: otto-buerostuhl
+  publicar: sim
+  url: https://brasmed.de/buerostuhl-test-2026-vergleich/
+  palavras: 2173
+  nota: 93.2
+- blog: brasmed
+  keyword: bürostuhl für langes sitzen
+  produto: otto-buerostuhl
+  publicar: sim
+  url: https://brasmed.de/buerostuhl-fuer-langes-sitzen/
+  palavras: 2129
+  nota: 94.6
+- blog: brasmed
+  keyword: faszienrolle test
+  produto: otto-faszienrolle
+  publicar: sim
+  pulado: ja existe artigo para essa palavra (https://brasmed.de/faszienrolle-test/)
+- blog: brasmed
+  keyword: nackenmassagegerät test
+  produto: otto-nackenmassagegeraet
+  publicar: sim
+  url: https://brasmed.de/nackenmassagegeraet-test/
+  palavras: 2406
+  nota: 97.4
+- blog: brasmed
+  keyword: tageslichtlampe test
+  produto: otto-tageslichtlampe
+  publicar: sim
+  erro: "^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/requests/sessions.py\"\
+    , line 784, in send\n    r = adapter.send(request, **kwargs)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\
+    \  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/requests/adapters.py\"\
+    , line 711, in send\n    raise ConnectionError(err, request=request)\nrequests.exceptions.ConnectionError:\
+    \ ('Connection aborted.', RemoteDisconnected('Remote end closed connection without\
+    \ response'))\n"
+- blog: brasmed
+  keyword: luftbefeuchter test
+  produto: otto-luftbefeuchter
+  publicar: sim
+  erro: "(\"produto\"), publicar=publicar,\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\
+    \  File \"/home/runner/work/blog-autopilot/blog-autopilot/autopilot/pipeline.py\"\
+    , line 288, in run_one\n    raise RuntimeError(f\"'{item['keyword']}' tem a mesma\
+    \ intencao de busca do post {canibal}: \"\nRuntimeError: 'luftbefeuchter test'\
+    \ tem a mesma intencao de busca do post https://brasmed.de/?p=2843: melhore aquele\
+    \ em vez de criar outro (evita canibalizacao no Google)\n"
+- blog: brasmed
+  keyword: seitenschläferkissen test
+  produto: otto-seitenschlaeferkissen
+  publicar: sim
+  erro: "   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\
+    \  File \"/home/runner/work/blog-autopilot/blog-autopilot/autopilot/pipeline.py\"\
+    , line 288, in run_one\n    raise RuntimeError(f\"'{item['keyword']}' tem a mesma\
+    \ intencao de busca do post {canibal}: \"\nRuntimeError: 'seitenschläferkissen\
+    \ test' tem a mesma intencao de busca do post https://brasmed.de/moskitonetz-test-vergleich-kaufberatung/:\
+    \ melhore aquele em vez de criar outro (evita canibalizacao no Google)\n"
+- blog: brasmed
+  keyword: körperanalysewaage test
+  produto: otto-koerperanalysewaage
+  publicar: sim
+  erro: "oduto\"), publicar=publicar,\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\
+    \  File \"/home/runner/work/blog-autopilot/blog-autopilot/autopilot/pipeline.py\"\
+    , line 288, in run_one\n    raise RuntimeError(f\"'{item['keyword']}' tem a mesma\
+    \ intencao de busca do post {canibal}: \"\nRuntimeError: 'körperanalysewaage test'\
+    \ tem a mesma intencao de busca do post https://brasmed.de/?p=2873: melhore aquele\
+    \ em vez de criar outro (evita canibalizacao no Google)\n"
+- blog: brasmed
+  keyword: lendenkissen bürostuhl rückenstütze
+  produto: otto-rueckenstuetze
+  publicar: sim
+  erro: "licar=publicar,\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\
+    \  File \"/home/runner/work/blog-autopilot/blog-autopilot/autopilot/pipeline.py\"\
+    , line 288, in run_one\n    raise RuntimeError(f\"'{item['keyword']}' tem a mesma\
+    \ intencao de busca do post {canibal}: \"\nRuntimeError: 'lendenkissen bürostuhl\
+    \ rückenstütze' tem a mesma intencao de busca do post https://brasmed.de/?p=2795:\
+    \ melhore aquele em vez de criar outro (evita canibalizacao no Google)\n"
+- blog: brasmed
+  keyword: stehschreibtisch test
+  produto: otto-stehschreibtisch
+  publicar: sim
+  url: https://brasmed.de/stehschreibtisch-test-2026/
+  palavras: 2263
+  nota: 100.0
