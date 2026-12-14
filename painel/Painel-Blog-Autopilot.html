@@ -205,6 +205,28 @@ nav .grp{letter-spacing:.08em}
 #vdBody td,#vdBody th{padding:10px 8px}
 #vdBody td[style*="text-align:center"]{font-variant-numeric:tabular-nums}
 #vdBody table{table-layout:auto}
+
+.sc-top{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;background:var(--zone);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:14px 0 10px}
+.sc-lista{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.sc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:var(--shadow);display:grid;gap:10px}
+.sc.off{opacity:.55}
+.sc-h{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.sw{display:flex!important;align-items:center;gap:10px;font-weight:700!important;font-size:16px!important;color:var(--ink)!important;margin:0!important}
+.sc-st{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.sc-st div{background:var(--zone);border-radius:10px;padding:8px 10px;text-align:center}
+.sc-st small{display:block;font-size:11px;color:var(--mut);line-height:1.2}
+.sc-st b{font:700 18px "Space Grotesk",Inter,sans-serif}
+.sc-pre{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.chip2{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 14px;min-height:36px;font:600 13px Inter;cursor:pointer}
+.chip2.on{background:var(--co);border-color:var(--co);color:#fff}
+.sc-res{font-size:14px;background:color-mix(in srgb,var(--ok) 10%,transparent);border-radius:10px;padding:9px 12px}
+.sc-av{font-size:13px;color:var(--warn);background:color-mix(in srgb,var(--warn) 12%,transparent);border-radius:10px;padding:9px 12px}
+.sc-av .b{margin-top:6px}
+.sc-fino summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--co)}
+.sc-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:8px}
+.sc-g label{margin:0!important;font-size:12px!important;font-weight:600!important;color:var(--mut)!important;display:flex!important;flex-direction:column;gap:4px}
+.sc-g input{width:100%!important}
+@media(max-width:560px){.sc-st{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -1950,6 +1972,7 @@ let SIM_ST={};try{SIM_ST=JSON.parse(localStorage.getItem("bap_sim")||"{}")}catch
 const simSave=()=>{try{localStorage.setItem("bap_sim",JSON.stringify(SIM_ST))}catch(e){}};
 const usdS=v=>"US$ "+(v<10?v.toFixed(2):Math.round(v).toLocaleString("pt-BR"));
 const SIM_G={modo:"junto",fonte:"real",meses:12,ab:15,pv:1.4,afOn:false,afCtr:2,afConv:3,afCom:25};
+const SIM_PRE={conservador:{nome:"Conservador",g:10,alvo:15,dica:"Cresce devagar e chega perto da 15ª posição"},realista:{nome:"Realista",g:20,alvo:8,dica:"Crescimento médio e 8ª posição"},otimista:{nome:"Otimista",g:35,alvo:3,dica:"Cresce rápido e chega ao top 3"}};
 function simG(){return{...SIM_G,...(SIM_ST._g||{})}}
 function simSite(k){
   const d=D.blogs[k]||{},t=d.seo?.totais;if(!t)return null;
@@ -1987,12 +2010,22 @@ function renderSim(){
    <label style="font-weight:400">Bloqueio de anúncios % ${inp("ab",G.ab,60)}</label></div>
    <label style="font-weight:400;display:block;margin-top:8px"><input type="checkbox" data-simc="afOn" ${G.afOn?"checked":""}> Somar receita de <b>afiliado</b> (estimada)</label>
    ${G.afOn?`<div class="row" style="gap:12px;flex-wrap:wrap;margin-top:6px"><label style="font-weight:400">Cliques em produtos % das visitas ${inp("afCtr",G.afCtr,60)}</label><label style="font-weight:400">Clique que vira venda/lead % ${inp("afConv",G.afConv,60)}</label><label style="font-weight:400">Comissão média US$ ${inp("afCom",G.afCom,60)}</label></div><div class="mut" style="font-size:12px">Quando a aba Vendas e cliques tiver dados reais, troque estes números pelos seus.</div>`:""}</div>`;
-  const ajuste=`<details style="margin:8px 0"><summary><b>Ajustar cada site</b> (RPM, visitas, crescimento, posição alvo, incluir ou não)</summary>${all.map(r=>`<div style="border:1px solid #e7e5e4;border-radius:10px;padding:8px;margin:6px 0"><b>${esc(TODOS[r.k].nome)}</b> <span class="mut">${r.pais} · real: ${num(r.sess)} visitas/28 dias · ${num(r.imp)} impressões · posição ${r.pos.toFixed(1)}${r.gReal!=null?` · impressões ${r.gReal>=0?"+":""}${Math.round(r.gReal*100)}%`:""}</span>
-   <div class="row" style="gap:10px;flex-wrap:wrap;margin-top:4px"><label style="font-weight:400"><input type="checkbox" data-simc="${r.k}:ativo" ${r.ativo?"checked":""}> incluir</label>
-   <label style="font-weight:400">RPM por 1000 páginas (US$) <input type="number" step="0.5" min="0" value="${r.rpm}" data-sim="${r.k}:rpm" style="width:70px"></label>
-   <label style="font-weight:400">Visitas/mês (manual) <input type="number" step="100" min="0" value="${SIM_ST[r.k]?.vis??""}" placeholder="${r.vis0}" data-sim="${r.k}:vis" style="width:90px"></label>
-   <label style="font-weight:400">Crescimento/mês % <input type="number" step="1" min="0" max="80" value="${r.g}" data-sim="${r.k}:g" style="width:65px"></label>
-   <label style="font-weight:400">Posição alvo <input type="number" step="1" min="1" max="50" value="${r.alvo}" data-sim="${r.k}:alvo" style="width:60px"></label></div></div>`).join("")}</details>`;
+  const PRE=SIM_PRE,iguala=(r,n)=>r.g===PRE[n].g&&r.alvo===PRE[n].alvo;
+  const chips=(k,r)=>Object.entries(PRE).map(([n,v])=>`<button type="button" class="chip2${r&&iguala(r,n)?" on":""}" data-simpre="${k}:${n}" title="${v.dica}">${v.nome}</button>`).join("");
+  const fim=r=>r.serie[r.serie.length-1];
+  const cartao=r=>{const f=fim(r),avisoVis=r.manual&&r.sess>0&&r.vis0>r.sess*30/28*10;
+   return `<div class="sc${r.ativo?"":" off"}"><div class="sc-h"><label class="sw"><input type="checkbox" data-simc="${r.k}:ativo" ${r.ativo?"checked":""}><span>${esc(TODOS[r.k].nome)}</span></label><span class="mut">${r.pais}</span></div>
+   <div class="sc-st"><div><small>Visitas (28 dias)</small><b>${num(r.sess)}</b></div><div><small>Impressões no Google</small><b>${num(r.imp)}</b></div><div><small>Posição média</small><b>${r.pos.toFixed(1)}</b></div><div><small>Tendência</small><b>${r.gReal!=null?(r.gReal>=0?"+":"")+Math.round(r.gReal*100)+"%":"–"}</b></div></div>
+   <div class="sc-pre"><span class="mut">Cenário:</span>${chips(r.k,r)}</div>
+   <div class="sc-res">Em ${G.meses} meses: posição <b>${r.alvo}</b>, crescimento <b>${r.g}%</b>/mês → <b>${num(f.vis)}</b> visitas e <b>${usdS(f.tot)}</b>/mês</div>
+   ${avisoVis?`<div class="sc-av">⚠ Você informou ${num(r.vis0)} visitas/mês, mas o Google mostra ${num(Math.round(r.sess*30/28))}. A projeção usa o seu número. <button type="button" class="b g s" data-simreal="${r.k}">Usar dados reais</button></div>`:""}
+   <details class="sc-fino"><summary>Ajuste fino</summary><div class="sc-g">
+    <label>RPM (US$ por 1000 páginas)<input type="number" step="0.5" min="0" value="${r.rpm}" data-sim="${r.k}:rpm"></label>
+    <label>Crescimento por mês (%)<input type="number" step="1" min="0" max="80" value="${r.g}" data-sim="${r.k}:g"></label>
+    <label>Posição alvo no Google<input type="number" step="1" min="1" max="50" value="${r.alvo}" data-sim="${r.k}:alvo"></label>
+    <label>Visitas por mês (opcional)<input type="number" step="100" min="0" value="${SIM_ST[r.k]?.vis??""}" placeholder="${r.vis0} (real)" data-sim="${r.k}:vis"></label></div>
+    <p class="mut">Deixe as visitas em branco para usar os dados reais do Google.</p></details></div>`};
+  const ajuste=`<div class="sc-top"><b>Cenário para todos os sites</b><div class="sc-pre">${chips("_all",null)}</div><span class="mut">Escolha um cenário e depois refine cada site, se quiser.</span></div><div class="sc-lista">${all.map(cartao).join("")}</div>`;
   let corpo;
   if(!on.length)corpo='<p class="mut">Nenhum site incluído.</p>';
   else if(G.modo==="junto")corpo=`<div style="border:1px solid #e7e5e4;border-radius:12px;padding:12px">${simTabela(simSoma(on),"Soma de "+on.length+" site(s)")}</div>`;
@@ -2004,6 +2037,8 @@ function simCalc(){
   Promise.all(Object.keys(todosSites()).map(k=>Promise.resolve().then(()=>carregaSite(k)).catch(()=>null))).then(renderSim)
    .catch(err=>{const b=$("simBody");if(b)b.innerHTML='<p class="mut">Não consegui calcular ('+esc(String(err&&err.message||err))+'). Toque em Atualizar dados e abra de novo.</p>'})}
 document.addEventListener("click",e=>{if(e.target.id==="simRecalc"){Object.keys(todosSites()).forEach(k=>{if(D.blogs[k])D.blogs[k].__ok=false;delete _carga[k]});simCalc()}});
+document.addEventListener("click",e=>{const pr=e.target.closest("[data-simpre]");if(pr){const[k,n]=pr.dataset.simpre.split(":");const v=SIM_PRE[n];if(!v)return;const ks=k==="_all"?Object.keys(todosSites()):[k];ks.forEach(x=>{const s=(SIM_ST[x]=SIM_ST[x]||{});s.g=v.g;s.alvo=v.alvo});simSave();renderSim();return}
+  const rl=e.target.closest("[data-simreal]");if(rl){const s=(SIM_ST[rl.dataset.simreal]=SIM_ST[rl.dataset.simreal]||{});s.vis="";simSave();renderSim()}});
 document.addEventListener("change",e=>{const c=e.target.dataset?.simc;if(c){const[k,f]=c.includes(":")?c.split(":"):["_g",c];(SIM_ST[k]=SIM_ST[k]||{})[f]=e.target.checked;simSave();renderSim();return}
   const a=e.target.dataset?.sim;if(!a)return;const[k,f]=a.split(":");const v=e.target.value;(SIM_ST[k]=SIM_ST[k]||{})[f]=(e.target.type==="number"&&v!==""&&k==="_g")?+v:v;simSave();renderSim()});
 
