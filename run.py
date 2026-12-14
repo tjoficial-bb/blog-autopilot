@@ -628,6 +628,11 @@ def main() -> None:
         print("AUDITORIA DE CONTEUDO:", *auditoria_conteudo.rodar(blogs, args.blog or ""), sep="\n  ")
         return
 
+    if args.acao == "seo-saude" and (args.kw or "") == "webvork":
+        from autopilot import webvork
+        print("WEBVORK:", *webvork.sync(), sep="\n  ", flush=True)
+        return
+
     if args.acao == "seo-saude" and ((args.kw or "").startswith(("cta|", "meta|")) or (args.kw or "") == "reparos"):
         from autopilot import artigo_reparos
         kw = args.kw or ""
