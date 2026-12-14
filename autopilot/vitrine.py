@@ -253,6 +253,7 @@ def refazer_layout(blog: Blog, post_url: str) -> str:
             else:
                 (a.find_parent("p") or a).decompose()
         limpo = re.sub(r"[\u3400-\u9fff]+", "position", str(sopa2))
+        limpo = limpo.replace("Erros comunes", "Errores comunes")
     novo, modelo = aplicar(blog, item, None, limpo)
     if not modelo:
         raise RuntimeError("Este site nao esta marcado como site de aluguel (Ajustes > Tipo deste site)")

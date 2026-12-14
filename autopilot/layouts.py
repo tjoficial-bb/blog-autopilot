@@ -196,7 +196,7 @@ def _loja(lang, d, link):
            f'<th>{_e(t["nota"])}</th><th>{_e(t["ideal"])}</th><th></th></tr></thead><tbody>' +
            "".join(f'<tr><td><b>{_e(p["nome"])}</b><br>{_selo(p, t)}</td><td>{_nota(p)}</td><td>{_e(p.get("ideal_para"))}</td>'
                    f'<td>{_btn(link(p), t["ver"], "bap-lx-sm")}</td></tr>' for p in ps) + "</tbody></table></div></div>")
-    cards = "".join(f'<div class="bap-lx bap-lx-card" id="produto-{i + 1}">{_selo(p, t)}<h3 class="bap-lx-title">{i + 1}. {_e(p["nome"])}</h3>{_pimg(p, link)}'
+    cards = "".join(f'<div class="bap-lx bap-lx-card" id="product-{i + 1}">{_selo(p, t)}<h3 class="bap-lx-title">{i + 1}. {_e(p["nome"])}</h3>{_pimg(p, link)}'
                     f'<p>{_nota(p)} <span class="bap-lx-mut">· {_e(t["nota"])}</span></p><p>{_e(p.get("resumo"))}</p>'
                     f'<p class="bap-lx-for"><b>{_e(t["ideal"])}:</b> {_e(p.get("ideal_para"))}</p>{_pc(p, t)}{_specs(p, t)}'
                     f'{_btn(link(p), t["botao"], "bap-lx-big")}</div>' for i, p in enumerate(ps))
@@ -235,10 +235,10 @@ def _ranking(lang, d, link):
     t, ps = _t(lang), d.get("produtos") or []
     ps = sorted(ps, key=lambda p: -float(p.get("nota") or 0))
     topo = _hero(lang, ps, link, t, d.get("imagem", "")) + (f'<div class="bap-lx bap-lx-rank-top"><p class="bap-lx-h">{_e(t["ranking"])}</p><ol class="bap-lx-ol">' +
-            "".join(f'<li><a href="#produto-{i + 1}"><span class="bap-lx-n">{i + 1}</span><span class="bap-lx-rn">{_e(p["nome"])}</span>'
+            "".join(f'<li><a href="#product-{i + 1}"><span class="bap-lx-n">{i + 1}</span><span class="bap-lx-rn">{_e(p["nome"])}</span>'
                     f'<span class="bap-lx-score">{float(p.get("nota") or 0) * 2:.1f}</span></a></li>' for i, p in enumerate(ps)) +
             f'</ol>{_aviso(t["aviso_amz"])}</div>')
-    corpo = "".join(f'<div class="bap-lx bap-lx-card bap-lx-rank-card" id="produto-{i + 1}"><div class="bap-lx-rhead"><span class="bap-lx-big-n">{i + 1}</span>'
+    corpo = "".join(f'<div class="bap-lx bap-lx-card bap-lx-rank-card" id="product-{i + 1}"><div class="bap-lx-rhead"><span class="bap-lx-big-n">{i + 1}</span>'
                     f'<div><h3 class="bap-lx-title">{_e(p["nome"])}</h3>{_selo(p, t)}</div><span class="bap-lx-score bap-lx-score-big">{float(p.get("nota") or 0) * 2:.1f}</span></div>{_pimg(p, link)}'
                     f'<p>{_e(p.get("resumo"))}</p>{_barras(p)}<p class="bap-lx-for"><b>{_e(t["ideal"])}:</b> {_e(p.get("ideal_para"))}</p>'
                     f'{_pc(p, t)}{_btn(link(p), t["botao"], "bap-lx-big")}</div>' for i, p in enumerate(ps))

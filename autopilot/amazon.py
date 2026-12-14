@@ -223,7 +223,7 @@ def blocos(blog: Blog, dados: dict) -> dict[str, str]:
                       f'<td><a class="bap-amz-btn bap-amz-sm" href="{_e(link(blog, p))}" {rel}>{_e(t["ver"])}</a></td></tr>' for p in prods) +
               "</tbody></table></div></div>")
     cartoes = "".join(
-        f'<div class="bap-amz bap-amz-card" id="produto-{i + 1}">'
+        f'<div class="bap-amz bap-amz-card" id="product-{i + 1}">'
         f'{_selo(p, sel)}'
         f'<h3 class="bap-amz-title">{i + 1}. {_e(p["nome"])}</h3>'
         f'<p class="bap-amz-stars">{_estrelas(p.get("nota"))} <b>{float(p.get("nota") or 0):.1f}/5</b> <span>· {_e(t["nota"])}</span></p>'
