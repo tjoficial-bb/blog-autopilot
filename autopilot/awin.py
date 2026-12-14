@@ -63,29 +63,33 @@ def feed(adv_id: int, locale: str = "de_DE", maximo: int = 300, termos: dict = N
     linhas = [l for l in feedlist() if str(_col(l, "advertiser_id", "merchant_id")) == str(adv_id)]
     if not linhas:
         return 0
-    url = _col(linhas[0], "url", "feed_url", "download_url")
-    if not url:
-        return 0
-    r = requests.get(url, timeout=600, stream=True)
-    if not r.ok:
-        return 0
-    raw = r.raw
-    raw.decode_content = True
-    txt = io.TextIOWrapper(gzip.GzipFile(fileobj=raw) if url.endswith("gzip") or "compression/gzip" in url else raw, encoding="utf-8", errors="replace", newline="")
     itens, por_termo, lidos = [], {k: [] for k in (termos or {})}, 0
-    for d in csv.DictReader(txt):
-        lidos += 1
-        it = {k: d.get(k) for k in ("product_name", "aw_deep_link", "aw_image_url", "merchant_image_url", "search_price",
-                                    "currency", "merchant_category", "category_name", "description", "brand_name")}
-        nome = (d.get("product_name") or "").lower() + " " + (d.get("merchant_category") or d.get("category_name") or "").lower()
-        if termos:
-            for slug, palavras in termos.items():
-                if len(por_termo[slug]) < 12 and (d.get("aw_image_url") or d.get("merchant_image_url")) and any(w in nome for w in palavras):
-                    por_termo[slug].append(it)
-        elif len(itens) < maximo:
-            itens.append(it)
-        if lidos >= 3000000:
-            break
+    RUIDO = ("ersatz", "zubehör", "zubehor", "filter für", "bezug", "ersatzteil", "adapter", "netzteil", "batterie", "kabel ", "hülle", "schutzfolie")
+    for linha in linhas:
+        url = _col(linha, "url", "feed_url", "download_url")
+        if not url:
+            continue
+        r = requests.get(url, timeout=900, stream=True)
+        if not r.ok:
+            continue
+        raw = r.raw
+        raw.decode_content = True
+        txt = io.TextIOWrapper(gzip.GzipFile(fileobj=raw) if url.endswith("gzip") or "compression/gzip" in url else raw, encoding="utf-8", errors="replace", newline="")
+        for d in csv.DictReader(txt):
+            lidos += 1
+            img = d.get("aw_image_url") or d.get("merchant_image_url")
+            nome = (d.get("product_name") or "").lower()
+            cat = (d.get("merchant_category") or d.get("category_name") or "").lower()
+            if termos:
+                if not img or any(x in nome for x in RUIDO):
+                    continue
+                for slug, palavras in termos.items():
+                    if len(por_termo[slug]) < 40 and any(w in nome or w in cat for w in palavras):
+                        por_termo[slug].append({k: d.get(k) for k in ("product_name", "aw_deep_link", "aw_image_url", "merchant_image_url", "search_price", "currency", "merchant_category", "category_name", "description", "brand_name", "aw_product_id")})
+            elif len(itens) < maximo:
+                itens.append({k: d.get(k) for k in ("product_name", "aw_deep_link", "aw_image_url", "search_price", "currency", "merchant_category", "description")})
+            if lidos >= 3000000:
+                break
     if termos:
         write_json(DATA_DIR / "ofertas" / f"awin_feed_{adv_id}.json", {"atualizado": now(), "lidos": lidos, "por_termo": por_termo})
         return sum(len(v) for v in por_termo.values())
