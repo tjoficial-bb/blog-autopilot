@@ -129,7 +129,7 @@ def aplicar(blog: Blog, item: dict, product: Any, final_html: str) -> tuple[str,
         awin_ = fam == "fisico" and bool(product) and str(_attr(product, "network") or "").lower() == "awin"
         if awin_:
             from . import otto
-            dados = otto.escolher_produtos(blog, item["keyword"], str(_attr(product, "id") or ""), n=5)
+            dados = otto.escolher_produtos(blog, item["keyword"], str(_attr(product, "id") or ""), n=4 if modelo == "produto" else 5, foco=(modelo == "produto"))
             if len(dados.get("produtos") or []) < 3:
                 print(f"  Layout OTTO: so {len(dados.get('produtos') or [])} produtos no feed (minimo 3)", flush=True)
                 log(blog.data_dir, f"Layout OTTO: so {len(dados.get('produtos') or [])} produtos para '{item['keyword']}'")

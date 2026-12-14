@@ -52,7 +52,11 @@ def escolher_produtos(blog: Blog, keyword: str, produto_id: str, n: int = 5, foc
     lista = "\n".join(f"[{i}] {c['product_name']} | marca: {c.get('brand_name') or '-'} | categoria: {c.get('merchant_category') or c.get('category_name') or '-'} | "
                       f"preco: {c.get('search_price')} {c.get('currency') or ''} | descricao: {(c.get('description') or '')[:450]}"
                       for i, c in enumerate(cands))
-    prompt = (f"Voce e especialista em SEO e redator de guias de compra em ALEMAO (blog {blog.url}). A pessoa pesquisa no Google: '{keyword}'.\n"
+    extra = ""
+    if foco:
+        extra = (f"\nATENCAO: a busca e por UM produto especifico ('{keyword}'). O PRIMEIRO item deve ser exatamente esse produto da lista (selo 'melhor'); "
+                 "os demais sao 2 a 3 alternativas proximas.\n")
+    prompt = (extra + f"Voce e especialista em SEO e redator de guias de compra em ALEMAO (blog {blog.url}). A pessoa pesquisa no Google: '{keyword}'.\n"
               f"Escolha {n} produtos da lista abaixo (feed oficial do OTTO) que melhor respondem a essa busca: variados em faixa e tipo, sem acessorios, "
               "sem refis/filtros de reposicao, sem duplicatas da mesma linha. 'idx' = numero entre colchetes.\n"
               "Para cada um (tudo em alemao, so com base na descricao do feed; nada inventado, nada de promessa de cura ou de resultado medico):\n"
@@ -96,3 +100,39 @@ def trocar_textos(partes: dict[str, str], lang: str = "de") -> dict[str, str]:
         v = v.replace("Preis auf Amazon prüfen", "Bei OTTO ansehen").replace("Aktuellen Preis auf Amazon ansehen", "Aktuellen Preis bei OTTO ansehen")
         out[k] = v.replace("Amazon", "OTTO")
     return out
+
+
+def pautas_individuais(blog: Blog, n: int = 20, minimo: int = 30) -> list[str]:
+    """Artigos de UM produto do feed ("Modelo Erfahrungen"), so os que o Planejador mostra que alguem busca."""
+    import math
+    from datetime import datetime
+    from . import dataforseo, keywords
+    from .storage import write_json
+    d = read_json(DATA_DIR / "ofertas" / "awin_feed_14336.json", {}).get("por_termo") or {}
+    cand = []
+    for pid, itens in d.items():
+        vistos = set()
+        for it in itens:
+            nome = re.split(r"[,(]| - ", str(it.get("product_name") or ""))[0].strip()
+            if not (2 <= len(nome.split()) <= 6) or nome.lower() in vistos or re.search(r"ersatz|zubehör|set \d|\dx", nome, re.I):
+                continue
+            vistos.add(nome.lower())
+            cand.append({"produto": pid, "nome": nome, "keywords": [f"{nome} erfahrungen", f"{nome} test"]})
+    todas = [k for c in cand for k in c["keywords"]]
+    vols = dataforseo.search_volume(todas, blog.country, blog.language_code)
+    fila = read_json(blog.data_dir / "queue.json", [])
+    ja = {keywords._norm(q.get("keyword", "")) for q in fila}
+    pautas = []
+    for c in cand:
+        k = max(c["keywords"], key=lambda x: vols.get(x) or 0)
+        v = vols.get(k) or 0
+        if v >= minimo and keywords._norm(k) not in ja:
+            pautas.append((v, k, c))
+    pautas.sort(key=lambda x: -x[0])
+    agora = datetime.now().isoformat(timespec="seconds")
+    novas = [{"keyword": k, "secondary": [], "intent": "commercial", "article_type": "review de produto", "layout": "produto",
+              "angle": f"Review independente do produto: {c['nome']}", "why": f"Planejador: {v} buscas/mes", "priority": 100,
+              "product_id": c["produto"], "category": "", "volume": v, "difficulty": None, "cpc": None, "origem": "otto-produto", "added_at": agora}
+             for v, k, c in pautas[:n]]
+    write_json(blog.data_dir / "queue.json", novas + fila)
+    return [f"{blog.key}: {len(cand)} produtos do feed avaliados; {len(novas)} artigos individuais na fila"] + [f"  {q['volume']:>5}/mes  {q['keyword']}" for q in novas]

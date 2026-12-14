@@ -693,6 +693,10 @@ def main() -> None:
         from autopilot import awin
         print("AWIN-PETS:", *awin.procurar(), sep="\n  ", flush=True)
         return
+    if args.acao == "seo-saude" and (args.kw or "") == "otto-individuais":
+        from autopilot import otto
+        print("OTTO-INDIVIDUAIS:", *otto.pautas_individuais(blogs[args.blog or "brasmed"]), sep="\n  ", flush=True)
+        return
     if args.acao == "seo-saude" and (args.kw or "") == "planner-fila":
         from autopilot import planner
         for _b in [x for x in blogs.values() if not args.blog or x.key == args.blog]:

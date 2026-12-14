@@ -59,13 +59,22 @@ def pesquisar(blog: Blog, n: int = 30, geral: bool = False, unico: bool = False)
     lang, pais = str(blog.language_code)[:2], str(blog.country)
     pts = {"baixa": 0, "media": 1, "alta": 2}
     cand: list[dict[str, Any]] = []
+    try:  # volume mensal real do Planejador de Palavras-chave
+        from . import dataforseo
+        vols = dataforseo.search_volume([i["keyword"] for i in d["itens"]], blog.country, blog.language_code)
+    except Exception:  # noqa: BLE001
+        vols = {}
+    import math
     for it in d["itens"]:
         k = it["keyword"].strip()
         if not k or k.lower() in existentes:
             continue
         sug = keywords.autocomplete(k, lang, pais, expand=False)
-        score = len(sug) + 4 * pts[it["demanda"]] + 5 * (2 - pts[it["dificuldade"]])
-        cand.append({**it, "autocomplete": len(sug), "score": score})
+        vol = vols.get(it["keyword"])
+        if vols and (vol or 0) < 20:  # ninguem busca (Planejador): nao vale um artigo
+            continue
+        score = len(sug) + 4 * pts[it["demanda"]] + 5 * (2 - pts[it["dificuldade"]]) + 4 * math.log10((vol or 0) + 10)
+        cand.append({**it, "autocomplete": len(sug), "volume": vol, "score": score})
     cand.sort(key=lambda x: -x["score"])
     novos = cand[:n]
     agora = datetime.now().isoformat(timespec="seconds")
