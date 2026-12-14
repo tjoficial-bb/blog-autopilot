@@ -1,6 +1,6 @@
 {
   "blog": "brasmed_mx",
-  "atualizado": "2026-12-14T04:43:00",
+  "atualizado": "2026-12-14T06:10:36",
   "fonte": "search_console",
   "avisos": [
     "DataForSEO: DataForSEO dataforseo_labs/google/ranked_keywords/live: HTTP 402 {\"version\":\"0.1.20261210\",\"status_code\":20000,\"status_message\":\"Ok.\",\"time\":\"0 sec.\",\"cost\":0,\"tasks_count\":1,\"tasks_error\":1,\"tasks\":["
@@ -11,8 +11,8 @@
     "sitemaps": [
       {
         "url": "https://brasmed.com.mx/wp-sitemap.xml",
-        "enviado": "2026-12-14T03:23:21.511Z",
-        "lido": "2026-12-14T03:23:23.487Z",
+        "enviado": "2026-12-14T05:51:28.053Z",
+        "lido": "2026-12-14T05:51:30.891Z",
         "erros": 0,
         "avisos": 0
       },
@@ -178,7 +178,7 @@
       {
         "url": "https://brasmed.com.mx/como-acomodar-la-pantalla-de-la-computadora-para-la-vista/",
         "veredito": "NEUTRAL",
-        "estado": "Discovered - currently not indexed",
+        "estado": "URL is unknown to Google",
         "ultimo_rastreio": null
       },
       {
@@ -248,6 +248,18 @@
         "ultimo_rastreio": "2026-12-13T12:44:10Z"
       },
       {
+        "url": "https://brasmed.com.mx/cuidado-de-la-vista/",
+        "veredito": "NEUTRAL",
+        "estado": "URL is unknown to Google",
+        "ultimo_rastreio": null
+      },
+      {
+        "url": "https://brasmed.com.mx/es-normal-que-se-caiga-el-cabello-todos-los-dias/",
+        "veredito": "NEUTRAL",
+        "estado": "URL is unknown to Google",
+        "ultimo_rastreio": null
+      },
+      {
         "url": "https://brasmed.com.mx/tensiometro-digital-guia-de-compra/",
         "veredito": "NEUTRAL",
         "estado": "URL is unknown to Google",
@@ -255,15 +267,28 @@
       }
     ]
   },
-  "posts_publicados": 38,
+  "posts_publicados": 40,
   "posts": [
+    {
+      "id": 710,
+      "url": "https://brasmed.com.mx/cuidado-de-la-vista/",
+      "titulo": "Salud ocular y cuidado de la vista: guía práctica para tus ojos",
+      "data": "2026-12-14",
+      "palavras": 335
+    },
+    {
+      "id": 730,
+      "url": "https://brasmed.com.mx/es-normal-que-se-caiga-el-cabello-todos-los-dias/",
+      "titulo": "Es normal que se caiga el cabello todos los días: cuánto es normal y cuándo preocuparse",
+      "data": "2026-12-14",
+      "palavras": 4213
+    },
     {
       "id": 679,
       "url": "https://brasmed.com.mx/tensiometro-digital-guia-de-compra/",
       "titulo": "Tensiómetro digital: guía de compra 2026, brazo vs. muñeca y cómo elegir el correcto",
       "data": "2026-12-14",
-      "palavras": 5197,
-      "produto": ""
+      "palavras": 5287
     },
     {
       "id": 586,
@@ -278,16 +303,14 @@
       "url": "https://brasmed.com.mx/piernas-cansadas-causas-y-como-aliviar/",
       "titulo": "Piernas cansadas: causas, síntomas y hábitos para aliviar la pesadez en 2026",
       "data": "2026-12-13",
-      "palavras": 4454,
-      "produto": "dc-28588"
+      "palavras": 4547
     },
     {
       "id": 593,
       "url": "https://brasmed.com.mx/tratamiento-de-hemorroides-opciones-y-cuando-ir-al-medico/",
       "titulo": "Tratamiento de hemorroides: opciones, remedios caseros y cuándo acudir al médico",
       "data": "2026-12-13",
-      "palavras": 4022,
-      "produto": "dc-27517"
+      "palavras": 4116
     },
     {
       "id": 359,
@@ -358,8 +381,7 @@
       "url": "https://brasmed.com.mx/precio-consulta-oftalmologica-mexico/",
       "titulo": "Precio consulta oftalmológica México 2026: cuánto cuesta una consulta con oftalmólogo",
       "data": "2026-12-06",
-      "palavras": 4648,
-      "produto": ""
+      "palavras": 4642
     },
     {
       "id": 250,
@@ -382,16 +404,14 @@
       "url": "https://brasmed.com.mx/sindrome-visual-informatico-que-es-sintomas-causas/",
       "titulo": "Síndrome visual informático: qué es, síntomas, causas y cómo cuidar tus ojos frente a la pantalla",
       "data": "2026-12-06",
-      "palavras": 4786,
-      "produto": ""
+      "palavras": 4819
     },
     {
       "id": 242,
       "url": "https://brasmed.com.mx/parpadeo-al-usar-celular-causas-y-como-cuidar-tus-ojos/",
       "titulo": "Parpadeo al usar celular: por qué pasa, qué dice la ciencia y cómo cuidar tus ojos",
       "data": "2026-12-06",
-      "palavras": 4655,
-      "produto": ""
+      "palavras": 4688
     },
     {
       "id": 237,
@@ -406,8 +426,7 @@
       "url": "https://brasmed.com.mx/como-acomodar-la-pantalla-de-la-computadora-para-la-vista/",
       "titulo": "Cómo acomodar la pantalla de la computadora para la vista: guía de ajuste paso a paso",
       "data": "2026-12-06",
-      "palavras": 4314,
-      "produto": ""
+      "palavras": 4347
     },
     {
       "id": 226,
@@ -430,8 +449,7 @@
       "url": "https://brasmed.com.mx/alimentos-buenos-para-la-vista/",
       "titulo": "Alimentos buenos para la vista: guía completa para cuidar tus ojos en 2026",
       "data": "2026-12-06",
-      "palavras": 3755,
-      "produto": ""
+      "palavras": 3788
     },
     {
       "id": 200,
@@ -462,16 +480,14 @@
       "url": "https://brasmed.com.mx/luteina-zeaxantina-astaxantina-para-que-sirve/",
       "titulo": "Luteína, zeaxantina y astaxantina: para qué sirve cada una",
       "data": "2026-12-05",
-      "palavras": 4848,
-      "produto": ""
+      "palavras": 4881
     },
     {
       "id": 169,
       "url": "https://brasmed.com.mx/gotas-para-ojos-cansados-como-elegir/",
       "titulo": "Gotas para ojos cansados: cómo elegir las mejores según ingredientes y uso",
       "data": "2026-12-05",
-      "palavras": 4977,
-      "produto": ""
+      "palavras": 5010
     },
     {
       "id": 164,
@@ -518,16 +534,14 @@
       "url": "https://brasmed.com.mx/luteina-y-zeaxantina-que-es-la-luteina-y-para-que-sirve/",
       "titulo": "Luteína y zeaxantina: qué es la luteína, para qué sirve y qué dice la evidencia",
       "data": "2026-09-04",
-      "palavras": 4465,
-      "produto": ""
+      "palavras": 4498
     },
     {
       "id": 59,
       "url": "https://brasmed.com.mx/ojos-cansados-fatiga-ocular-sintomas-y-causas/",
       "titulo": "Fatiga ocular: síntomas, causas y cómo aliviarla",
       "data": "2026-09-04",
-      "palavras": 5804,
-      "produto": ""
+      "palavras": 5837
     },
     {
       "id": 55,
@@ -542,8 +556,7 @@
       "url": "https://brasmed.com.mx/ojo-seco-sintomas-y-tratamiento-ojos-secos-al-despertar/",
       "titulo": "Ojo seco: síntomas y tratamiento, ojos secos al despertar",
       "data": "2026-09-04",
-      "palavras": 5468,
-      "produto": ""
+      "palavras": 5501
     },
     {
       "id": 46,
@@ -558,8 +571,7 @@
       "url": "https://brasmed.com.mx/vitaminas-para-los-ojos-suplemento-para-mejorar-la-vista/",
       "titulo": "Vitaminas para los ojos: ¿suplemento para mejorar la vista?",
       "data": "2026-09-04",
-      "palavras": 5230,
-      "produto": ""
+      "palavras": 5263
     }
   ],
   "plugins": [
@@ -571,7 +583,7 @@
     {
       "nome": "Blog Autopilot Helper",
       "ativo": true,
-      "versao": "1.86"
+      "versao": "1.88"
     },
     {
       "nome": "Kirki",
@@ -2607,6 +2619,14 @@
     "impressoes": 0
   },
   "kw_principal": {
+    "https://brasmed.com.mx/cuidado-de-la-vista/": {
+      "kw": "salud ocular y cuidado de la vista",
+      "vol": 0
+    },
+    "https://brasmed.com.mx/es-normal-que-se-caiga-el-cabello-todos-los-dias/": {
+      "kw": "es normal que se caiga el cabello todos los días",
+      "vol": 30
+    },
     "https://brasmed.com.mx/tensiometro-digital-guia-de-compra/": {
       "kw": "tensiómetro digital",
       "vol": 1600
@@ -2823,6 +2843,20 @@
       "impressoes": 1,
       "volume": null,
       "acao": "Esta em 7o. Melhorar o post com os termos e perguntas que os concorrentes do topo cobrem, resposta direta no inicio e FAQ. Subir para o top 3 pode multiplicar os cliques."
+    },
+    {
+      "tipo": "sem_trafego",
+      "keyword": null,
+      "url": "https://brasmed.com.mx/cuidado-de-la-vista/",
+      "posicao": null,
+      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
+    },
+    {
+      "tipo": "sem_trafego",
+      "keyword": null,
+      "url": "https://brasmed.com.mx/es-normal-que-se-caiga-el-cabello-todos-los-dias/",
+      "posicao": null,
+      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
     },
     {
       "tipo": "sem_trafego",

@@ -1,11 +1,34 @@
 {
-  "atualizado": "2026-12-14T02:43:33",
+  "atualizado": "2026-12-14T06:26:15",
   "programas": [
+    {
+      "description": "Wir bieten dir mit dem OTTO-Marktplatz eine breite Auswahl von Produkten – von Multimedia  Haushaltselektronik über Mode  Wäsche für Damen, Herren und Kinder bis zu Möbeln, Wohnaccessoires und Baumarktartikeln.",
+      "clickThroughUrl": "https://www.awin1.com/awclick.php?mid=14336&id=2693662",
+      "displayUrl": "https://www.otto.de",
+      "logoUrl": "https://ui.awin.com/images/upload/merchant/profile/14336.png",
+      "id": 14336,
+      "name": "OTTO DE",
+      "currencyCode": "EUR",
+      "primaryRegion": {
+        "name": "Germany",
+        "countryCode": "DE"
+      },
+      "status": "Active",
+      "primarySector": "Home & Garden",
+      "validDomains": [
+        {
+          "domain": "*.otto.de"
+        },
+        {
+          "domain": "otto.de"
+        }
+      ]
+    },
     {
       "description": "Get $200 for every host and $5 for every $1 Dreamer, up to $3,750 on bigger plans. Hosts pay $99 a month to contact travelers who posted what they will pay. 180-day cookie, renewals credited, all traffic welcome except spam and brand bidding.",
       "clickThroughUrl": "https://www.awin1.com/awclick.php?mid=131403&id=2693662",
-      "logoUrl": "https://ui.awin.com/images/upload/merchant/profile/131403.png",
       "displayUrl": "https://www.planbrentals.com/",
+      "logoUrl": "https://ui.awin.com/images/upload/merchant/profile/131403.png",
       "id": 131403,
       "name": "Plan B Rentals",
       "currencyCode": "USD",
@@ -22,8 +45,7 @@
         {
           "domain": "*.planbrentals.com"
         }
-      ],
-      "linkStatus": "online"
+      ]
     }
   ]
 }

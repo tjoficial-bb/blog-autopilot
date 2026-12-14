@@ -1,30 +1,48 @@
 {
   "data": "2026-12-14",
   "problemas": [
-    "enderecos com muitos erros 404: /blutzucker-senken-natuerlich-was-wirklich-hilft/, /"
+    "enderecos com muitos erros 404: /blutzucker-senken-natuerlich-was-wirklich-hilft/, /, /panikattacke-symptome-ursachen-was-im-akutfall-hilft/"
   ],
   "corrigidos": [],
-  "versao": "1.86",
-  "paginas": 131,
+  "versao": "1.90",
+  "paginas": 134,
   "sem_descricao": [],
   "titulos_duplicados": [],
   "noindex": [],
   "sem_imagem": [],
   "top_404": {
     "/blutzucker-senken-natuerlich-was-wirklich-hilft/": {
-      "n": 12,
+      "n": 19,
       "ultimo": "2026-12-14"
     },
     "/": {
-      "n": 4,
-      "ultimo": "2026-12-13"
+      "n": 5,
+      "ultimo": "2026-12-14"
+    },
+    "/panikattacke-symptome-ursachen-was-im-akutfall-hilft/": {
+      "n": 3,
+      "ultimo": "2026-12-14"
+    },
+    "/.well-known/ard.json": {
+      "n": 2,
+      "ultimo": "2026-12-14"
+    },
+    "/.well-known/ai-catalog.json": {
+      "n": 2,
+      "ultimo": "2026-12-14"
+    },
+    "/stats": {
+      "n": 1,
+      "ultimo": "2026-12-14"
+    },
+    "/stat": {
+      "n": 1,
+      "ultimo": "2026-12-14"
     }
   },
   "redirects": 25,
   "blog_public": 1,
   "permalinks": "/%postname%/",
-  "seo_proprio": false,
-  "plugins_seo": [
-    "all-in-one-seo-pack-pro/all_in_one_seo_pack.php"
-  ]
+  "seo_proprio": true,
+  "plugins_seo": []
 }

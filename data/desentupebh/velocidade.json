@@ -1,65 +1,25 @@
 {
-  "atualizado": "2026-12-14T06:19:14",
+  "atualizado": "2026-12-14T05:20:27",
   "paginas": [
     {
       "url": "https://desentupebh.com.br/",
-      "nota": 91,
-      "lcp": "2.8 s",
-      "cls": "0",
-      "tbt": "20 ms",
-      "fcp": "2.8 s",
+      "nota": 86,
+      "lcp": "3.5 s",
+      "cls": "0.002",
+      "tbt": "10 ms",
+      "fcp": "2.7 s",
       "dicas": [],
       "auditorias": {
-        "first-contentful-paint": {
-          "titulo": "First Contentful Paint",
-          "valor": "2.8 s",
-          "nota": 0.56,
-          "itens": []
-        },
-        "image-delivery-insight": {
-          "titulo": "Improve image delivery",
-          "valor": "Est savings of 18 KiB",
-          "nota": 0.5,
-          "itens": [
-            "https://desentupebh.com.br/wp-content/uploads/2026/12/desentupebh-logo_site.png"
-          ]
-        },
-        "unused-javascript": {
-          "titulo": "Reduce unused JavaScript",
-          "valor": "Est savings of 200 KiB",
-          "nota": 0,
-          "itens": [
-            "https://www.googletagmanager.com/gtag/js?id=G-F4XR8YYHSF",
-            "https://www.googletagmanager.com/gtag/js?id=G-F4XR8YYHSF"
-          ]
-        },
         "largest-contentful-paint": {
           "titulo": "Largest Contentful Paint",
-          "valor": "2.8 s",
-          "nota": 0.83,
-          "itens": []
-        }
-      }
-    },
-    {
-      "url": "https://desentupebh.com.br/como-desentupir-pia-da-cozinha-rapido/",
-      "nota": 89,
-      "lcp": "3.0 s",
-      "cls": "0",
-      "tbt": "40 ms",
-      "fcp": "3.0 s",
-      "dicas": [],
-      "auditorias": {
-        "first-contentful-paint": {
-          "titulo": "First Contentful Paint",
-          "valor": "3.0 s",
-          "nota": 0.51,
+          "valor": "3.5 s",
+          "nota": 0.64,
           "itens": []
         },
-        "largest-contentful-paint": {
-          "titulo": "Largest Contentful Paint",
-          "valor": "3.0 s",
-          "nota": 0.79,
+        "first-contentful-paint": {
+          "titulo": "First Contentful Paint",
+          "valor": "2.7 s",
+          "nota": 0.58,
           "itens": []
         },
         "forced-reflow-insight": {
@@ -73,16 +33,15 @@
         },
         "image-delivery-insight": {
           "titulo": "Improve image delivery",
-          "valor": "Est savings of 23 KiB",
+          "valor": "Est savings of 18 KiB",
           "nota": 0.5,
           "itens": [
-            "https://desentupebh.com.br/wp-content/uploads/2026/12/desentupebh-logo_site.png",
-            "https://desentupebh.com.br/wp-content/uploads/2026/12/como-desentupir-pia-da-cozinha-rapido-1.jpg"
+            "https://desentupebh.com.br/wp-content/uploads/2026/12/desentupebh-logo_site.png"
           ]
         },
         "unused-javascript": {
           "titulo": "Reduce unused JavaScript",
-          "valor": "Est savings of 200 KiB",
+          "valor": "Est savings of 199 KiB",
           "nota": 0,
           "itens": [
             "https://www.googletagmanager.com/gtag/js?id=G-F4XR8YYHSF",
@@ -96,7 +55,7 @@
       "nota": 100,
       "lcp": "0.9 s",
       "cls": "0.021",
-      "tbt": "20 ms",
+      "tbt": "50 ms",
       "fcp": "0.9 s",
       "dicas": [
         "Reduce unused JavaScript"
@@ -104,7 +63,7 @@
       "auditorias": {
         "unused-javascript": {
           "titulo": "Reduce unused JavaScript",
-          "valor": "Est savings of 200 KiB",
+          "valor": "Est savings of 199 KiB",
           "nota": 0.5,
           "itens": [
             "https://www.googletagmanager.com/gtag/js?id=G-F4XR8YYHSF",
@@ -120,6 +79,77 @@
           ]
         }
       }
+    },
+    {
+      "url": "https://desentupebh.com.br/como-limpar-quintal-area-de-servico-com-lavadora/",
+      "nota": 87,
+      "lcp": "3.1 s",
+      "cls": "0",
+      "tbt": "100 ms",
+      "fcp": "3.1 s",
+      "dicas": [],
+      "auditorias": {
+        "unused-javascript": {
+          "titulo": "Reduce unused JavaScript",
+          "valor": "Est savings of 199 KiB",
+          "nota": 0,
+          "itens": [
+            "https://www.googletagmanager.com/gtag/js?id=G-F4XR8YYHSF",
+            "https://www.googletagmanager.com/gtag/js?id=G-F4XR8YYHSF"
+          ]
+        },
+        "first-contentful-paint": {
+          "titulo": "First Contentful Paint",
+          "valor": "3.1 s",
+          "nota": 0.47,
+          "itens": []
+        },
+        "image-delivery-insight": {
+          "titulo": "Improve image delivery",
+          "valor": "Est savings of 18 KiB",
+          "nota": 0.5,
+          "itens": [
+            "https://desentupebh.com.br/wp-content/uploads/2026/12/desentupebh-logo_site.png"
+          ]
+        },
+        "forced-reflow-insight": {
+          "titulo": "Forced reflow",
+          "valor": null,
+          "nota": 0,
+          "itens": [
+            "",
+            ""
+          ]
+        },
+        "largest-contentful-paint": {
+          "titulo": "Largest Contentful Paint",
+          "valor": "3.1 s",
+          "nota": 0.76,
+          "itens": []
+        }
+      }
     }
-  ]
+  ],
+  "antes": [
+    {
+      "url": "https://desentupebh.com.br/",
+      "nota": 91
+    },
+    {
+      "url": "https://desentupebh.com.br/como-usar-lavadora-de-alta-pressao/",
+      "nota": 85
+    },
+    {
+      "url": "https://desentupebh.com.br/como-consertar-torneira-pingando/",
+      "nota": 86
+    }
+  ],
+  "correcoes": {
+    "ligadas": {
+      "cache_estatico": true
+    },
+    "motivos": [
+      "arquivos sem cache longo: cache de 1 ano para CSS, JS, fontes e imagens"
+    ]
+  }
 }

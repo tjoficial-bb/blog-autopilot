@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-13T04:57:16",
+  "atualizado": "2026-12-14T04:06:11",
   "paginas": [
     {
       "url": "https://brasmed.de/",
@@ -8,18 +8,8 @@
       "cls": "0.031",
       "tbt": "0 ms",
       "fcp": "1.1 s",
-      "dicas": [
-        "Reduce unused JavaScript"
-      ],
+      "dicas": [],
       "auditorias": {
-        "image-delivery-insight": {
-          "titulo": "Improve image delivery",
-          "valor": "Est savings of 14 KiB",
-          "nota": 0.5,
-          "itens": [
-            "https://brasmed.de/wp-content/uploads/2026/12/brasmed-logo_marca-3.png"
-          ]
-        },
         "network-dependency-tree-insight": {
           "titulo": "Network dependency tree",
           "valor": null,
@@ -28,6 +18,14 @@
             "",
             "",
             ""
+          ]
+        },
+        "image-delivery-insight": {
+          "titulo": "Improve image delivery",
+          "valor": "Est savings of 30 KiB",
+          "nota": 0.5,
+          "itens": [
+            "https://brasmed.de/wp-content/uploads/2026/12/brasmed-logo_marca-3.png"
           ]
         },
         "unsized-images": {
@@ -43,87 +41,21 @@
           "valor": "Est savings of 130 ms",
           "nota": 0,
           "itens": [
-            "https://brasmed.de/wp-content/cache/min/1/wp-content/themes/generatepress/assets/css/components/font-icons.min.css?ver=1797137728",
-            "https://brasmed.de/wp-content/themes/generatepress/assets/css/style.min.css?ver=3.6.1",
             "https://brasmed.de/wp-content/themes/generatepress/assets/css/mobile.min.css?ver=3.6.1",
+            "https://brasmed.de/wp-content/themes/generatepress/assets/css/style.min.css?ver=3.6.1",
+            "https://brasmed.de/wp-content/cache/min/1/wp-content/themes/generatepress/assets/css/components/font-icons.min.css?ver=1797221072",
             "https://brasmed.de/wp-content/themes/generatepress/assets/css/unsemantic-grid.min.css?ver=3.6.1"
-          ]
-        },
-        "unused-javascript": {
-          "titulo": "Reduce unused JavaScript",
-          "valor": "Est savings of 69 KiB",
-          "nota": 0.5,
-          "itens": [
-            "https://www.googletagmanager.com/gtag/js?id=G-5D5YSQTVW5"
           ]
         }
       }
     },
     {
-      "url": "https://brasmed.de/knieschmerzen-behandlung/",
+      "url": "https://brasmed.de/blutzuckermessgeraet-test-kaufberatung/",
       "nota": 100,
-      "lcp": "1.1 s",
-      "cls": "0.031",
-      "tbt": "0 ms",
-      "fcp": "1.1 s",
-      "dicas": [
-        "Reduce unused JavaScript"
-      ],
-      "auditorias": {
-        "network-dependency-tree-insight": {
-          "titulo": "Network dependency tree",
-          "valor": null,
-          "nota": 0,
-          "itens": [
-            "",
-            "",
-            ""
-          ]
-        },
-        "image-delivery-insight": {
-          "titulo": "Improve image delivery",
-          "valor": "Est savings of 14 KiB",
-          "nota": 0.5,
-          "itens": [
-            "https://brasmed.de/wp-content/uploads/2026/12/brasmed-logo_marca-3.png"
-          ]
-        },
-        "render-blocking-insight": {
-          "titulo": "Render-blocking requests",
-          "valor": "Est savings of 120 ms",
-          "nota": 0,
-          "itens": [
-            "https://brasmed.de/wp-content/themes/generatepress/assets/css/style.min.css?ver=3.6.1",
-            "https://brasmed.de/wp-content/themes/generatepress/assets/css/mobile.min.css?ver=3.6.1",
-            "https://brasmed.de/wp-content/cache/min/1/wp-content/themes/generatepress/assets/css/components/font-icons.min.css?ver=1797137728",
-            "https://brasmed.de/wp-content/themes/generatepress/assets/css/unsemantic-grid.min.css?ver=3.6.1"
-          ]
-        },
-        "unused-javascript": {
-          "titulo": "Reduce unused JavaScript",
-          "valor": "Est savings of 69 KiB",
-          "nota": 0.5,
-          "itens": [
-            "https://www.googletagmanager.com/gtag/js?id=G-5D5YSQTVW5"
-          ]
-        },
-        "unsized-images": {
-          "titulo": "Image elements do not have explicit `width` and `height`",
-          "valor": null,
-          "nota": 0.5,
-          "itens": [
-            "https://brasmed.de/wp-content/uploads/2026/12/brasmed-logo_marca-3.png"
-          ]
-        }
-      }
-    },
-    {
-      "url": "https://brasmed.de/abnehmen-stoffwechsel/",
-      "nota": 100,
-      "lcp": "1.1 s",
+      "lcp": "1.2 s",
       "cls": "0",
       "tbt": "0 ms",
-      "fcp": "1.1 s",
+      "fcp": "1.2 s",
       "dicas": [
         "Reduce unused JavaScript"
       ],
@@ -136,23 +68,108 @@
             "https://brasmed.de/wp-content/uploads/2026/12/brasmed-logo_marca-3.png"
           ]
         },
+        "network-dependency-tree-insight": {
+          "titulo": "Network dependency tree",
+          "valor": null,
+          "nota": 0,
+          "itens": [
+            "",
+            "",
+            ""
+          ]
+        },
         "image-delivery-insight": {
           "titulo": "Improve image delivery",
-          "valor": "Est savings of 14 KiB",
+          "valor": "Est savings of 24 KiB",
           "nota": 0.5,
           "itens": [
-            "https://brasmed.de/wp-content/uploads/2026/12/brasmed-logo_marca-3.png"
+            "https://brasmed.de/wp-content/uploads/2026/12/brasmed-logo_marca-3.png",
+            "https://brasmed.de/wp-content/uploads/2026/12/blutzuckermessgeraet-test-kaufberatung-video-poster.jpg",
+            "https://brasmed.de/wp-content/uploads/2026/12/blutzuckermessgerat-test-top-2.jpg"
           ]
         },
         "render-blocking-insight": {
           "titulo": "Render-blocking requests",
-          "valor": "Est savings of 130 ms",
+          "valor": "Est savings of 90 ms",
           "nota": 0,
           "itens": [
             "https://brasmed.de/wp-content/themes/generatepress/assets/css/mobile.min.css?ver=3.6.1",
             "https://brasmed.de/wp-content/themes/generatepress/assets/css/unsemantic-grid.min.css?ver=3.6.1",
             "https://brasmed.de/wp-content/themes/generatepress/assets/css/style.min.css?ver=3.6.1",
-            "https://brasmed.de/wp-content/cache/min/1/wp-content/themes/generatepress/assets/css/components/font-icons.min.css?ver=1797137728"
+            "https://brasmed.de/wp-content/cache/min/1/wp-content/themes/generatepress/assets/css/components/font-icons.min.css?ver=1797221072"
+          ]
+        },
+        "unused-javascript": {
+          "titulo": "Reduce unused JavaScript",
+          "valor": "Est savings of 69 KiB",
+          "nota": 0.5,
+          "itens": [
+            "https://www.googletagmanager.com/gtag/js?id=G-5D5YSQTVW5"
+          ]
+        },
+        "cache-insight": {
+          "titulo": "Use efficient cache lifetimes",
+          "valor": "Est savings of 1 KiB",
+          "nota": 0.5,
+          "itens": [
+            "https://brasmed.de/wp-content/plugins/wp-rocket/assets/js/wpr-beacon.min.js"
+          ]
+        }
+      }
+    },
+    {
+      "url": "https://brasmed.de/kreatin-test-2026-welches-kreatin-ist-das-beste/",
+      "nota": 100,
+      "lcp": "1.3 s",
+      "cls": "0",
+      "tbt": "0 ms",
+      "fcp": "1.2 s",
+      "dicas": [
+        "Reduce unused JavaScript"
+      ],
+      "auditorias": {
+        "cache-insight": {
+          "titulo": "Use efficient cache lifetimes",
+          "valor": "Est savings of 1 KiB",
+          "nota": 0.5,
+          "itens": [
+            "https://brasmed.de/wp-content/plugins/wp-rocket/assets/js/wpr-beacon.min.js"
+          ]
+        },
+        "image-delivery-insight": {
+          "titulo": "Improve image delivery",
+          "valor": "Est savings of 20 KiB",
+          "nota": 0.5,
+          "itens": [
+            "https://brasmed.de/wp-content/uploads/2026/12/brasmed-logo_marca-3.png",
+            "https://brasmed.de/wp-content/uploads/2026/12/kreatin-test-top-2.jpg"
+          ]
+        },
+        "unused-javascript": {
+          "titulo": "Reduce unused JavaScript",
+          "valor": "Est savings of 104 KiB",
+          "nota": 0.5,
+          "itens": [
+            "https://www.googletagmanager.com/gtag/js?id=G-5D5YSQTVW5"
+          ]
+        },
+        "render-blocking-insight": {
+          "titulo": "Render-blocking requests",
+          "valor": "Est savings of 110 ms",
+          "nota": 0,
+          "itens": [
+            "https://brasmed.de/wp-content/cache/min/1/wp-content/themes/generatepress/assets/css/components/font-icons.min.css?ver=1797221072",
+            "https://brasmed.de/wp-content/themes/generatepress/assets/css/mobile.min.css?ver=3.6.1",
+            "https://brasmed.de/wp-content/themes/generatepress/assets/css/style.min.css?ver=3.6.1",
+            "https://brasmed.de/wp-content/themes/generatepress/assets/css/unsemantic-grid.min.css?ver=3.6.1"
+          ]
+        },
+        "unsized-images": {
+          "titulo": "Image elements do not have explicit `width` and `height`",
+          "valor": null,
+          "nota": 0.5,
+          "itens": [
+            "https://brasmed.de/wp-content/uploads/2026/12/brasmed-logo_marca-3.png"
           ]
         },
         "network-dependency-tree-insight": {
@@ -163,14 +180,6 @@
             "",
             "",
             ""
-          ]
-        },
-        "unused-javascript": {
-          "titulo": "Reduce unused JavaScript",
-          "valor": "Est savings of 69 KiB",
-          "nota": 0.5,
-          "itens": [
-            "https://www.googletagmanager.com/gtag/js?id=G-5D5YSQTVW5"
           ]
         }
       }
@@ -182,11 +191,11 @@
       "nota": 100
     },
     {
-      "url": "https://brasmed.de/vitamin-d3-k2-zusammen-einnehmen/",
+      "url": "https://brasmed.de/knieschmerzen-behandlung/",
       "nota": 100
     },
     {
-      "url": "https://brasmed.de/magnesiumglycinat-wirkung/",
+      "url": "https://brasmed.de/abnehmen-stoffwechsel/",
       "nota": 100
     }
   ],

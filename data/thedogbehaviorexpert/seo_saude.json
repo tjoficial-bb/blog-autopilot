@@ -2,13 +2,21 @@
   "data": "2026-12-14",
   "problemas": [],
   "corrigidos": [],
-  "versao": "1.86",
-  "paginas": 56,
+  "versao": "1.90",
+  "paginas": 57,
   "sem_descricao": [],
   "titulos_duplicados": [],
   "noindex": [],
   "sem_imagem": [],
   "top_404": {
+    "/.well-known/ard.json": {
+      "n": 2,
+      "ultimo": "2026-12-14"
+    },
+    "/.well-known/ai-catalog.json": {
+      "n": 2,
+      "ultimo": "2026-12-14"
+    },
     "/sitemap": {
       "n": 1,
       "ultimo": "2026-12-13"
@@ -60,15 +68,11 @@
     "/wordpress": {
       "n": 1,
       "ultimo": "2026-12-13"
-    },
-    "/wp": {
-      "n": 1,
-      "ultimo": "2026-12-13"
     }
   },
   "redirects": 0,
   "blog_public": 1,
   "permalinks": "/%postname%/",
-  "seo_proprio": false,
+  "seo_proprio": true,
   "plugins_seo": []
 }

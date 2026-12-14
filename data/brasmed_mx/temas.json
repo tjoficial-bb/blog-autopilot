@@ -1,5 +1,5 @@
 {
-  "nucleo": "Saúde ocular para adultos 40+ e usuários de telas no México: sintomas, causas e cuidados com a visão.",
+  "nucleo": "Salud ocular y bienestar de la vista para adultos de 40 años en adelante y usuarios de pantallas en México y Latinoamérica",
   "proibidos": [
     "financas, investimentos, previdencia, emprestimos, cartao de credito, ganhar dinheiro",
     "criptomoedas e apostas",
@@ -8,7 +8,7 @@
     "armas, drogas e medicamentos com receita para compra",
     "assuntos sem relacao com o publico do site (carros, tecnologia, games, viagens)"
   ],
-  "atualizado": "2026-12-04T21:23:55",
+  "atualizado": "2026-12-14T05:01:16",
   "propostas": [
     {
       "categoria": "Dinero y Retiro",
@@ -246,6 +246,214 @@
       "sugerido": "2026-12-04T21:23:55",
       "automatico": false,
       "decidido": "2026-12-14T00:46:33"
+    },
+    {
+      "categoria": "Enfermedades de los Ojos",
+      "descricao": "Guía sobre cataratas, glaucoma, degeneración macular y otras afecciones frecuentes de la vista después de los 40.",
+      "distancia": 1,
+      "por_que": "Quien se preocupa por la vista cansada y la visión borrosa suele buscar después las enfermedades graves que podrían explicarla. Es el mismo lector, con más urgencia.",
+      "seeds": [
+        "síntomas de cataratas",
+        "cómo saber si tengo glaucoma",
+        "degeneración macular síntomas",
+        "visión borrosa de un ojo causas",
+        "manchas flotantes en la vista"
+      ],
+      "produtos": "Suplementos para la vista en Dr.Cash (oferta Eyesight, pago contra entrega). Hay poco volumen de ofertas fuera de esa red.",
+      "buscas": 1110,
+      "status": "ativo",
+      "sugerido": "2026-12-14T05:01:16",
+      "automatico": true,
+      "decidido": "2026-12-14T05:01:16"
+    },
+    {
+      "categoria": "Lentes y Cuidado de la Vista Diaria",
+      "descricao": "Cómo elegir lentes, filtros de luz azul y lentes progresivos, y cómo cuidar los ojos en el día a día.",
+      "distancia": 1,
+      "por_que": "La presbicia lleva a la persona a elegir lentes de lectura o progresivos, y el mismo lector ya busca soluciones prácticas para la fatiga visual.",
+      "seeds": [
+        "lentes para presbicia cómo elegir",
+        "lentes progresivos adaptación",
+        "lentes con filtro de luz azul sirven",
+        "gotas para ojo seco cuáles usar",
+        "cada cuánto cambiar los lentes"
+      ],
+      "produtos": "Suplementos oculares y productos para la vista en Dr.Cash (Eyesight). Los lentes y accesorios dependen de otras redes que no están conectadas hoy.",
+      "buscas": 0,
+      "status": "proposta",
+      "sugerido": "2026-12-14T05:01:16"
+    },
+    {
+      "categoria": "Salud Ocular en Diabetes e Hipertensión",
+      "descricao": "Cómo la glucosa alta y la presión arterial afectan la retina y la visión, y qué hábitos ayudan a prevenir daños.",
+      "distancia": 1,
+      "por_que": "Muchos adultos de 40 años en adelante tienen diabetes o hipertensión y temen perder la vista. Este tema conecta el núcleo con el catálogo de afiliados de glucosa.",
+      "seeds": [
+        "retinopatía diabética síntomas",
+        "diabetes y visión borrosa",
+        "hipertensión afecta la vista",
+        "cómo cuidar los ojos si soy diabético",
+        "azúcar alta y ojos"
+      ],
+      "produtos": "Productos para diabetes en Dr.Cash (Diabetes), además de Clave Diabetes y NuviaLab Sugar Control del catálogo actual.",
+      "buscas": 230,
+      "status": "ativo",
+      "sugerido": "2026-12-14T05:01:16",
+      "automatico": true,
+      "decidido": "2026-12-14T05:01:16"
+    },
+    {
+      "categoria": "Memoria y Salud Cerebral",
+      "descricao": "Pérdida de memoria, concentración, niebla mental y hábitos para mantener el cerebro activo con la edad.",
+      "distancia": 2,
+      "por_que": "El lector de 40 años en adelante, que nota cambios en la vista, también nota olvidos y falta de concentración, y busca soluciones naturales.",
+      "seeds": [
+        "cómo mejorar la memoria después de los 40",
+        "vitaminas para la memoria y concentración",
+        "niebla mental causas",
+        "alimentos buenos para el cerebro",
+        "olvidos frecuentes es normal"
+      ],
+      "produtos": "Suplementos para memoria y concentración. No hay una oferta específica en Dr.Cash, así que habría que buscar una oferta cognitiva en otras redes.",
+      "buscas": 1510,
+      "status": "proposta",
+      "sugerido": "2026-12-14T05:01:16"
+    },
+    {
+      "categoria": "Energía y Cansancio",
+      "descricao": "Causas del cansancio constante, falta de energía y fatiga, con vitaminas y hábitos que ayudan.",
+      "distancia": 2,
+      "por_que": "Quien pasa muchas horas frente a pantallas reporta cansancio general además del visual, y es una búsqueda con mucho volumen.",
+      "seeds": [
+        "por qué siempre estoy cansado",
+        "vitaminas para el cansancio y la fatiga",
+        "falta de energía después de los 40",
+        "cansancio constante causas",
+        "cómo tener más energía durante el día"
+      ],
+      "produtos": "Suplementos de energía y vitaminas. Se puede apoyar parcialmente en Restilen (estrés) del catálogo actual.",
+      "buscas": 950,
+      "status": "proposta",
+      "sugerido": "2026-12-14T05:01:16"
+    },
+    {
+      "categoria": "Colesterol y Salud del Corazón",
+      "descricao": "Colesterol alto, triglicéridos y hábitos para cuidar el corazón en la madurez.",
+      "distancia": 2,
+      "por_que": "Es el mismo público de adultos con preocupaciones crónicas (presión, glucosa, vista). El colesterol suele aparecer en los mismos chequeos médicos.",
+      "seeds": [
+        "cómo bajar el colesterol naturalmente",
+        "síntomas de colesterol alto",
+        "alimentos que bajan los triglicéridos",
+        "colesterol bueno y malo diferencia",
+        "remedios caseros para el colesterol"
+      ],
+      "produtos": "Suplementos para colesterol y corazón. Dr.Cash solo tiene Hypertension como oferta cercana, y esa categoría ya existe en el sitio.",
+      "buscas": 16370,
+      "status": "proposta",
+      "sugerido": "2026-12-14T05:01:16"
+    },
+    {
+      "categoria": "Salud de la Mujer y Menopausia",
+      "descricao": "Menopausia, sofocos, cambios hormonales y bienestar femenino después de los 40.",
+      "distancia": 2,
+      "por_que": "Las lectoras de 40 años en adelante enfrentan síntomas de la menopausia, incluido el ojo seco hormonal, y buscan información fiable.",
+      "seeds": [
+        "síntomas de la menopausia",
+        "cómo aliviar los sofocos",
+        "menopausia y ojo seco",
+        "suplementos para la menopausia",
+        "cambios hormonales después de los 40"
+      ],
+      "produtos": "Productos de salud femenina en Dr.Cash (oferta Women's Health, pago contra entrega).",
+      "buscas": 19010,
+      "status": "proposta",
+      "sugerido": "2026-12-14T05:01:16"
+    },
+    {
+      "categoria": "Hemorroides",
+      "descricao": "Síntomas, causas, remedios y prevención de las hemorroides.",
+      "distancia": 2,
+      "por_que": "Es un problema muy común entre adultos sedentarios por el uso prolongado de pantallas, con alto volumen de búsqueda y pocas fuentes confiables.",
+      "seeds": [
+        "cómo curar las hemorroides",
+        "hemorroides síntomas",
+        "remedios caseros para hemorroides",
+        "hemorroides externas tratamiento",
+        "crema para hemorroides cuál es buena"
+      ],
+      "produtos": "Relifix (haemorrhoids) del catálogo actual y la oferta Haemorrhoids de Dr.Cash.",
+      "buscas": 15000,
+      "status": "proposta",
+      "sugerido": "2026-12-14T05:01:16"
+    },
+    {
+      "categoria": "Hongos en Uñas y Pies",
+      "descricao": "Cómo identificar y tratar hongos en uñas, pie de atleta y micosis.",
+      "distancia": 2,
+      "por_que": "Complementa la categoría de cuidado de los pies y atrae al mismo público adulto y mayor que busca soluciones prácticas.",
+      "seeds": [
+        "cómo eliminar hongos en las uñas",
+        "hongos en uñas de los pies remedios",
+        "pie de atleta tratamiento",
+        "uñas amarillas causas",
+        "vinagre para hongos en uñas funciona"
+      ],
+      "produtos": "Productos antihongos en Dr.Cash (oferta Fungus, pago contra entrega).",
+      "buscas": 8440,
+      "status": "proposta",
+      "sugerido": "2026-12-14T05:01:16"
+    },
+    {
+      "categoria": "Psoriasis y Piel Irritada",
+      "descricao": "Psoriasis, resequedad y piel sensible: síntomas, desencadenantes y cuidados diarios.",
+      "distancia": 2,
+      "por_que": "Complementa Cabello y Piel con una condición crónica que genera muchas búsquedas de soluciones y suele aparecer junto con el estrés.",
+      "seeds": [
+        "psoriasis síntomas y causas",
+        "cómo controlar la psoriasis",
+        "psoriasis en el cuero cabelludo tratamiento",
+        "remedios naturales para la psoriasis",
+        "psoriasis y estrés relación"
+      ],
+      "produtos": "Productos para la piel en Dr.Cash (oferta Psoriasis, pago contra entrega).",
+      "buscas": 810,
+      "status": "proposta",
+      "sugerido": "2026-12-14T05:01:16"
+    },
+    {
+      "categoria": "Salud Urinaria y Próstata",
+      "descricao": "Problemas urinarios, inflamación de la próstata y cuidados preventivos en hombres maduros.",
+      "distancia": 2,
+      "por_que": "Los hombres de 40 años en adelante que se informan sobre salud buscan señales de alerta urinarias. Se mantiene en un enfoque preventivo, sin tocar temas de potencia sexual.",
+      "seeds": [
+        "síntomas de próstata inflamada",
+        "por qué me levanto a orinar de noche",
+        "prostatitis causas y tratamiento",
+        "alimentos buenos para la próstata",
+        "cada cuánto revisar la próstata"
+      ],
+      "produtos": "Productos para la próstata en Dr.Cash (oferta Prostatitis, pago contra entrega). Hay que cuidar el enfoque para no caer en potencia sexual.",
+      "buscas": 5520,
+      "status": "proposta",
+      "sugerido": "2026-12-14T05:01:16"
+    },
+    {
+      "categoria": "Ejercicio en Casa después de los 40",
+      "descricao": "Rutinas suaves, estiramientos y caminatas para personas sedentarias o con molestias, sin salir de casa.",
+      "distancia": 2,
+      "por_que": "Es el complemento natural para quien trabaja frente a pantallas y busca moverse sin lesionarse, y conecta con peso, circulación y articulaciones.",
+      "seeds": [
+        "ejercicios en casa para mayores de 40",
+        "rutina de estiramientos para oficina",
+        "cómo empezar a hacer ejercicio en casa",
+        "ejercicios suaves para bajar de peso",
+        "caminar 30 minutos al día beneficios"
+      ],
+      "produtos": "Casi no hay oferta en las redes conectadas. Se puede enlazar a Fat Burn Active y Piperinox (peso) y a Artex (articulaciones) como apoyo.",
+      "buscas": 220,
+      "status": "proposta",
+      "sugerido": "2026-12-14T05:01:16"
     }
   ]
 }

@@ -1,14 +1,24 @@
 {
   "data": "2026-12-14",
-  "problemas": [],
+  "problemas": [
+    "enderecos com muitos erros 404: /.well-known/ard.json, /.well-known/ai-catalog.json, /.well-known/traffic-advice"
+  ],
   "corrigidos": [],
-  "versao": "1.86",
-  "paginas": 31,
+  "versao": "1.90",
+  "paginas": 32,
   "sem_descricao": [],
   "titulos_duplicados": [],
   "noindex": [],
   "sem_imagem": [],
   "top_404": {
+    "/.well-known/ard.json": {
+      "n": 6,
+      "ultimo": "2026-12-14"
+    },
+    "/.well-known/ai-catalog.json": {
+      "n": 5,
+      "ultimo": "2026-12-14"
+    },
     "/.well-known/traffic-advice": {
       "n": 1,
       "ultimo": "2026-12-13"
