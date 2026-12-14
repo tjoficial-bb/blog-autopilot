@@ -23,3 +23,13 @@ resultados:
   url: https://brasmed.de/?p=2755
   palavras: 1812
   nota: 94.8
+- blog: brasmed
+  keyword: massagepistole kaufen worauf achten
+  produto: otto-massagepistole
+  publicar: nao
+  erro: "licar=publicar,\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\
+    \  File \"/home/runner/work/blog-autopilot/blog-autopilot/autopilot/pipeline.py\"\
+    , line 288, in run_one\n    raise RuntimeError(f\"'{item['keyword']}' tem a mesma\
+    \ intencao de busca do post {canibal}: \"\nRuntimeError: 'massagepistole kaufen\
+    \ worauf achten' tem a mesma intencao de busca do post https://brasmed.de/?p=2755:\
+    \ melhore aquele em vez de criar outro (evita canibalizacao no Google)\n"
