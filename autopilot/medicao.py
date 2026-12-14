@@ -8,9 +8,9 @@ from .wordpress import WordPress
 def sync(blogs: dict) -> list[str]:
     out = []
     for k, b in blogs.items():
-        if getattr(b, "aluguel", False) or not getattr(b, "wp_password", ""):
-            continue
         try:
+            if getattr(b, "aluguel", False) or not b.wp_password:
+                continue
             r = WordPress(b).session.get(f"{b.url}/wp-json/autopilot/v1/stat-dados", timeout=60)
             if r.status_code != 200:
                 out.append(f"{k}: HTTP {r.status_code}")
