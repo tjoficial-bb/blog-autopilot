@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-04T18:11:48",
+  "atualizado": "2026-12-14T02:43:33",
   "plataformas": [
     {
       "id": "digistore24",
@@ -28,7 +28,7 @@
         "brasmed_mx",
         "mywebsite_en"
       ],
-      "artigos": 9,
+      "artigos": 17,
       "links_quebrados": 0,
       "ofertas_coletadas": 0,
       "ofertas_em": "2026-12-03T00:30:47"
@@ -50,9 +50,12 @@
       "tenho_conta": true,
       "estado": "sem_chave",
       "detalhe": "falta o secret CLICKBANK_API_KEY",
-      "produtos": 0,
-      "sites": [],
-      "artigos": 0,
+      "produtos": 18,
+      "sites": [
+        "mywebsite_en",
+        "thedogbehaviorexpert"
+      ],
+      "artigos": 34,
       "links_quebrados": 0,
       "ofertas_coletadas": 0,
       "ofertas_em": null
@@ -82,7 +85,7 @@
         "brasmed_mx",
         "mywebsite_en"
       ],
-      "artigos": 11,
+      "artigos": 21,
       "links_quebrados": 1,
       "ofertas_coletadas": 0,
       "ofertas_em": null
@@ -102,11 +105,13 @@
       "tenho_conta": true,
       "estado": "sem_api",
       "detalhe": "só postback de vendas (sem API de ofertas)",
-      "produtos": 0,
-      "sites": [],
+      "produtos": 2,
+      "sites": [
+        "mywebsite_en"
+      ],
       "artigos": 0,
       "links_quebrados": 0,
-      "ofertas_coletadas": 0,
+      "ofertas_coletadas": 25,
       "ofertas_em": null
     },
     {
@@ -124,9 +129,11 @@
       "tenho_conta": true,
       "estado": "sem_api",
       "detalhe": "só postback de vendas (sem API de ofertas)",
-      "produtos": 0,
-      "sites": [],
-      "artigos": 0,
+      "produtos": 2,
+      "sites": [
+        "thedogbehaviorexpert"
+      ],
+      "artigos": 13,
       "links_quebrados": 0,
       "ofertas_coletadas": 0,
       "ofertas_em": null
@@ -165,19 +172,22 @@
         "FR"
       ],
       "chaves": [],
-      "api": "API só para enviar pedidos (leads); a vitrine de ofertas fica no painel deles",
-      "ofertas": "coletadas pelo seu navegador logado (filtro por país)",
-      "como": "escolha a oferta, crie o fluxo e use o link gerado",
+      "api": "catálogo público de ofertas (o sistema busca sozinho toda segunda)",
+      "ofertas": "automático (catálogo público por país)",
+      "como": "escolha a oferta, crie o fluxo no painel da Dr.Cash e cole o link no sistema",
       "modelo": "CPA por pedido aprovado (pagamento na entrega / COD); produtos físicos de saúde e beleza",
       "tenho_conta": true,
       "estado": "sem_api",
-      "detalhe": "API só para enviar pedidos (leads); a vitrine de ofertas fica no painel deles",
-      "produtos": 0,
-      "sites": [],
-      "artigos": 0,
-      "links_quebrados": 0,
-      "ofertas_coletadas": 0,
-      "ofertas_em": null
+      "detalhe": "catálogo público de ofertas (o sistema busca sozinho toda segunda)",
+      "produtos": 11,
+      "sites": [
+        "brasmed",
+        "brasmed_mx"
+      ],
+      "artigos": 6,
+      "links_quebrados": 1,
+      "ofertas_coletadas": 480,
+      "ofertas_em": "2026-12-14T02:43:26"
     },
     {
       "id": "terraleads",
@@ -311,7 +321,7 @@
       "modelo": "",
       "tenho_conta": true,
       "estado": "conectada",
-      "detalhe": "0 programas aprovados",
+      "detalhe": "1 programas aprovados",
       "produtos": 0,
       "sites": [],
       "artigos": 0,

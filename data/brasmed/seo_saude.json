@@ -1,21 +1,25 @@
 {
-  "data": "2026-12-13",
-  "problemas": [],
-  "corrigidos": [
-    1555,
-    978,
-    719,
-    717,
-    199,
-    72
+  "data": "2026-12-14",
+  "problemas": [
+    "enderecos com muitos erros 404: /blutzucker-senken-natuerlich-was-wirklich-hilft/, /"
   ],
-  "versao": "1.83",
-  "paginas": 129,
+  "corrigidos": [],
+  "versao": "1.86",
+  "paginas": 131,
   "sem_descricao": [],
   "titulos_duplicados": [],
   "noindex": [],
   "sem_imagem": [],
-  "top_404": [],
+  "top_404": {
+    "/blutzucker-senken-natuerlich-was-wirklich-hilft/": {
+      "n": 9,
+      "ultimo": "2026-12-13"
+    },
+    "/": {
+      "n": 4,
+      "ultimo": "2026-12-13"
+    }
+  },
   "redirects": 25,
   "blog_public": 1,
   "permalinks": "/%postname%/",

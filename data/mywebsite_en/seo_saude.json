@@ -1,22 +1,41 @@
 {
-  "data": "2026-12-13",
-  "problemas": [],
-  "corrigidos": [
-    1156,
-    1155,
-    1154,
-    1043,
-    1042,
-    1041,
-    711
+  "data": "2026-12-14",
+  "problemas": [
+    "enderecos com muitos erros 404: /, /sitemap.rss, /ig_message/black-cyber-special-offer-3-2-2-5-4-2-2/"
   ],
-  "versao": "1.83",
-  "paginas": 59,
+  "corrigidos": [],
+  "versao": "1.86",
+  "paginas": 62,
   "sem_descricao": [],
   "titulos_duplicados": [],
   "noindex": [],
   "sem_imagem": [],
-  "top_404": [],
+  "top_404": {
+    "/": {
+      "n": 25,
+      "ultimo": "2026-12-13"
+    },
+    "/sitemap.rss": {
+      "n": 2,
+      "ultimo": "2026-12-13"
+    },
+    "/ig_message/black-cyber-special-offer-3-2-2-5-4-2-2/": {
+      "n": 1,
+      "ultimo": "2026-12-13"
+    },
+    "/ig_campaign/black-cyber-special-offer-2-2-2-2-3-2-2-2-3-2-2/": {
+      "n": 1,
+      "ultimo": "2026-12-13"
+    },
+    "/post-sitemap.xml/page/3/": {
+      "n": 1,
+      "ultimo": "2026-12-13"
+    },
+    "/sitemap-misc.xml/page/2/": {
+      "n": 1,
+      "ultimo": "2026-12-13"
+    }
+  },
   "redirects": 0,
   "blog_public": 1,
   "permalinks": "/%postname%/",

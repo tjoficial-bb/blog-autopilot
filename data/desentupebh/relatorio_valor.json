@@ -1,51 +1,204 @@
 {
-  "atualizado": "2026-12-04T15:10:43",
+  "atualizado": "2026-12-14T02:43:09",
   "site": "https://desentupebh.com.br",
   "periodo": "ultimos 28-30 dias",
-  "visitas_30d": 41,
+  "visitas_30d": 177,
   "visitas_dia": [
     {
       "data": "2026-12-04",
-      "visitas": 41
+      "visitas": 78
+    },
+    {
+      "data": "2026-12-05",
+      "visitas": 10
+    },
+    {
+      "data": "2026-12-06",
+      "visitas": 28
+    },
+    {
+      "data": "2026-12-07",
+      "visitas": 2
+    },
+    {
+      "data": "2026-12-08",
+      "visitas": 4
+    },
+    {
+      "data": "2026-12-09",
+      "visitas": 18
+    },
+    {
+      "data": "2026-12-10",
+      "visitas": 20
+    },
+    {
+      "data": "2026-12-11",
+      "visitas": 7
+    },
+    {
+      "data": "2026-12-12",
+      "visitas": 5
+    },
+    {
+      "data": "2026-12-13",
+      "visitas": 5
     }
   ],
   "fontes_mes": {
-    "direto": 20,
-    "outros_sites": 21
+    "direto": 104,
+    "outros_sites": 68,
+    "google": 5
   },
   "paginas_mes": {
-    "/": 32,
-    "/desentupidora-de-vaso/": 8,
-    "/desentupidora-de-pia/": 1
+    "/": 117,
+    "/desentupidora-de-vaso/": 13,
+    "/desentupidora-de-pia/": 10,
+    "/desentupidora-de-esgoto/": 23,
+    "/desentupidora-de-ralo/": 1,
+    "/category/servicos/": 2,
+    "/category/dicas/": 5,
+    "/desentupidora-em-belo-horizonte/": 2,
+    "/fossa-para-esgoto/": 3,
+    "/limpa-fossa/": 1
   },
   "google": {
-    "cliques": 0,
-    "impressoes": 0,
-    "posicao": 0.0,
-    "ctr": 0.0
+    "cliques": 3,
+    "impressoes": 190,
+    "posicao": 18.5,
+    "ctr": 1.58
   },
   "contatos_mes": {
-    "whatsapp": 0,
-    "telefone": 0,
+    "whatsapp": 1,
+    "telefone": 3,
     "formulario": 0,
-    "total": 0
+    "total": 4
   },
-  "contatos_por_mes": {},
-  "buscas": [],
-  "valor_anuncios_usd": 0,
-  "custo_por_contato_usd": null,
-  "posts_publicados": 9,
+  "contatos_por_mes": {
+    "2026-12": 4
+  },
+  "buscas": [
+    {
+      "busca": "desentupidora",
+      "cliques": 2,
+      "impressoes": 89,
+      "posicao": 12.4,
+      "cpc": 15.79,
+      "valor": 31.58
+    },
+    {
+      "busca": "fossa de esgoto",
+      "cliques": 1,
+      "impressoes": 2,
+      "posicao": 5.5,
+      "cpc": 0.0,
+      "valor": 0.0
+    }
+  ],
+  "valor_anuncios_usd": 31.58,
+  "custo_por_contato_usd": 7.89,
+  "posts_publicados": 27,
   "ga4": {
     "periodo_dias": 28,
-    "usuarios": 0,
-    "sessoes": 0,
-    "visualizacoes": 0,
-    "sessoes_engajadas": 0,
-    "eventos_chave": 0,
-    "canais": {},
-    "usuarios_dia": [],
-    "contatos": {},
-    "paginas": {},
+    "usuarios": 40,
+    "sessoes": 57,
+    "visualizacoes": 101,
+    "sessoes_engajadas": 25,
+    "eventos_chave": 3,
+    "canais": {
+      "Direct": 49,
+      "Organic Search": 8
+    },
+    "usuarios_dia": [
+      {
+        "data": "2026-12-04",
+        "usuarios": 6
+      },
+      {
+        "data": "2026-12-05",
+        "usuarios": 2
+      },
+      {
+        "data": "2026-12-06",
+        "usuarios": 4
+      },
+      {
+        "data": "2026-12-07",
+        "usuarios": 2
+      },
+      {
+        "data": "2026-12-08",
+        "usuarios": 2
+      },
+      {
+        "data": "2026-12-09",
+        "usuarios": 12
+      },
+      {
+        "data": "2026-12-10",
+        "usuarios": 7
+      },
+      {
+        "data": "2026-12-11",
+        "usuarios": 4
+      },
+      {
+        "data": "2026-12-12",
+        "usuarios": 4
+      },
+      {
+        "data": "2026-12-13",
+        "usuarios": 2
+      }
+    ],
+    "contatos": {
+      "clique_telefone": 2,
+      "clique_whatsapp": 1
+    },
+    "paginas": {
+      "/": 44,
+      "/desentupidora-de-esgoto/": 19,
+      "/crm/": 12,
+      "/desentupidora-de-pia/": 8,
+      "/category/dicas/": 5,
+      "/desentupidora-de-vaso/": 4,
+      "/fossa-para-esgoto/": 3,
+      "/category/servicos/": 2,
+      "/desentupidora-em-belo-horizonte/": 2,
+      "/desentupidora-de-ralo/": 1
+    },
+    "horas": [
+      {
+        "h": "2026121203",
+        "sessoes": 1,
+        "usuarios": 1
+      },
+      {
+        "h": "2026121216",
+        "sessoes": 1,
+        "usuarios": 1
+      },
+      {
+        "h": "2026121220",
+        "sessoes": 1,
+        "usuarios": 1
+      },
+      {
+        "h": "2026121221",
+        "sessoes": 1,
+        "usuarios": 1
+      },
+      {
+        "h": "2026121313",
+        "sessoes": 1,
+        "usuarios": 1
+      },
+      {
+        "h": "2026121317",
+        "sessoes": 1,
+        "usuarios": 1
+      }
+    ],
     "measurement_id": "G-F4XR8YYHSF",
     "property_id": "567366642",
     "account_id": "359552158"
@@ -57,28 +210,28 @@
   "search_console_url": "https://search.google.com/search-console/performance/search-analytics?resource_id=sc-domain%3Adesentupebh.com.br",
   "posts_perfil_google": [
     {
-      "titulo": "Desentupidora em Belo Horizonte: quando chamar um profissional",
-      "texto": "Vaso sanitário entupido, água subindo no ralo ou cheiro de esgoto dentro de casa são sinais de que o problema pode estar além do alcance de um desentupidor caseiro. Forçar a passagem com produtos químicos pode piorar a obstrução e danificar a tubulação. Em caso de dúvida, vale pedir uma avaliação técnica antes de agir.",
+      "titulo": "Cheiro de esgoto no banheiro? Veja as causas",
+      "texto": "Cheiro de esgoto no banheiro costuma vir de ralos sem água no sifão, vazamentos ou ventilação ruim da tubulação. Antes de tudo, derrame água no ralo pouco usado para fechar o sifão e observe se o odor diminui. Se o problema persistir, vale investigar com calma. Nossa equipe em Belo Horizonte pode ajudar a identificar a causa.",
       "botao": "Saiba mais",
-      "link": "https://desentupebh.com.br/desentupidora-de-vaso/"
+      "link": "https://desentupebh.com.br/cheiro-de-esgoto-no-banheiro/"
     },
     {
-      "titulo": "Caixa de gordura: não jogue óleo na pia",
-      "texto": "A gordura de cozinha esfria nos canos e forma crostas que entopem a tubulação com o tempo. Dica simples: recolha o óleo usado em um recipiente e descarte no lixo. Limpe a caixa de gordura periodicamente e, se a água já estiver demorando a escoar, procure um profissional para avaliar.",
+      "titulo": "Como limpar o ralo de banheiro sem complicação",
+      "texto": "Ralos entupidos geralmente começam com fios de cabelo e resíduos de sabonete. Uma dica útil é remover a grelha e retirar os resíduos visíveis com um arame flexível, seguido de água quente. Faça isso uma vez por mês para evitar acúmulo. Se a água continuar escoando devagar, chame um profissional.",
       "botao": "Saiba mais",
-      "link": "https://desentupebh.com.br/desentupidora-de-caixa-de-gordura/"
+      "link": "https://desentupebh.com.br/como-limpar-ralo-de-banheiro/"
     },
     {
-      "titulo": "Ralo entupido em casa: o que fazer primeiro",
-      "texto": "Antes de qualquer intervenção, retire a tampa do ralo e remova os resíduos visíveis, como cabelo e sabão. Água quente ajuda a soltar sujeira leve. Se a água continuar parada ou voltar pelo ralo, o melhor é chamar um profissional para evitar danos na tubulação.",
-      "botao": "Saiba mais",
-      "link": "https://desentupebh.com.br/desentupidora-de-ralo/"
-    },
-    {
-      "titulo": "Desentupidora 24 horas em BH: atendimento de emergência",
-      "texto": "Entupimentos costumam acontecer em horários inesperados, como à noite ou em fins de semana. Ter um número de contato à mão ajuda a agir mais rápido. Antes de ligar, anote o local exato e o tipo de problema para agilizar o diagnóstico.",
+      "titulo": "Fossa em Belo Horizonte: manutenção que evita problemas",
+      "texto": "A fossa residencial precisa de manutenção periódica para funcionar bem. Evite jogar papel não biodegradável, óleo e produtos químicos fortes no vaso e na pia. Observe sinais como odor forte no quintal ou demora no escoamento. Podemos orientar sobre a manutenção adequada para o seu imóvel.",
       "botao": "Ligar agora",
-      "link": "https://desentupebh.com.br/desentupidora-24-horas/"
+      "link": "https://desentupebh.com.br/desentupimento-manutencao-fossas/"
+    },
+    {
+      "titulo": "Desentupidora em Belo Horizonte: quando chamar",
+      "texto": "Se o vaso, a pia ou o ralo entupiram e os métodos caseiros não resolvem, é hora de buscar ajuda profissional. Quanto antes o problema for tratado, menor o risco de danos na tubulação. Atendemos diversos bairros da capital. Entre em contato para tirar dúvidas e pedir um orçamento sem compromisso.",
+      "botao": "Ligar agora",
+      "link": "https://desentupebh.com.br/desentupidora-em-belo-horizonte/"
     }
   ]
 }
