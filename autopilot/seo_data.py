@@ -170,8 +170,17 @@ def wordpress_info(blog: Blog, out: dict) -> list[dict]:
                 raise
             _t.sleep(20 * (tentativa + 1))
     out["posts_publicados"] = len(posts)
+    def _produto_no_texto(html: str) -> str:
+        """Id do produto do catalogo cujo link aparece no texto (o historico nem sempre sabe)."""
+        low = html.lower()
+        for pr in blog.products:
+            hl = (pr.hoplink or "").lower().split("?")[0].rstrip("/")
+            if hl and hl.replace("https://", "").replace("http://", "") in low:
+                return pr.id
+        return ""
     out["posts"] = [{"id": p["id"], "url": p["link"], "titulo": p["title"]["rendered"], "data": p["date"][:10],
-                     "palavras": len(str(p["content"]["rendered"]).split())} for p in posts]
+                     "palavras": len(str(p["content"]["rendered"]).split()),
+                     "produto": _produto_no_texto(str(p["content"]["rendered"]))} for p in posts]
     try:
         r = wp.session.get(f"{blog.url}/wp-json/wp/v2/plugins", params={"_fields": "plugin,name,status,version"}, timeout=60)
         if r.ok:
