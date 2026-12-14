@@ -215,7 +215,7 @@ def aplicar(blog: Blog, item: dict, product: Any, final_html: str) -> tuple[str,
         return final_html, None
 
 
-def refazer_layout(blog: Blog, post_url: str) -> str:
+def refazer_layout(blog: Blog, post_url: str, produto_id: str = "") -> str:
     """Troca so o layout de um post ja publicado (sem reescrever o texto): tira as caixas antigas e poe as do modelo atual."""
     from bs4 import BeautifulSoup
     from .wordpress import WordPress
@@ -268,7 +268,11 @@ def refazer_layout(blog: Blog, post_url: str) -> str:
                 (a.find_parent("p") or a).decompose()
         limpo = re.sub(r"[\u3400-\u9fff]+", "position", str(sopa2))
         limpo = limpo.replace("Erros comunes", "Errores comunes")
-    novo, modelo = aplicar(blog, item, None, limpo)
+    prod = None
+    if produto_id:  # produto do catalogo (ex.: OTTO/Awin): usa os dados do feed no modelo de loja
+        from .storage import read_json as _rj2
+        prod = next((x for x in _rj2(blog.data_dir / "produtos.json", []) if x.get("id") == produto_id), None)
+    novo, modelo = aplicar(blog, item, prod, limpo)
     if not modelo:
         raise RuntimeError("Este site nao esta marcado como site de aluguel (Ajustes > Tipo deste site)")
     wp.update_post(alvo["id"], {"content": novo})

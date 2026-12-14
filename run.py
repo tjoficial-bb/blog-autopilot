@@ -308,7 +308,11 @@ def main() -> None:
         from autopilot import vitrine
         for u in (args.kw or "").split(";"):
             if u.strip():
-                print(f"[{args.blog}] LAYOUT {u.strip()}: {vitrine.refazer_layout(blogs[args.blog], u.strip())}")
+                u0, _, pid = u.strip().partition("|")  # "url|produto_id" (produto do catalogo, ex.: otto-heizkissen)
+                try:
+                    print(f"[{args.blog}] LAYOUT {u0}: {vitrine.refazer_layout(blogs[args.blog], u0, pid.strip())}")
+                except Exception as e:  # noqa: BLE001
+                    print(f"[{args.blog}] LAYOUT {u0}: FALHOU ({type(e).__name__}: {e})")
         return
 
     if args.acao == "remover-trechos":
