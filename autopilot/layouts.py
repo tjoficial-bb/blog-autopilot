@@ -147,7 +147,7 @@ def _nota(p: dict) -> str:
 def _pimg(p: dict, link) -> str:
     """Imagem do produto (desenhada pelo sistema), clicavel para o link de afiliado."""
     u = p.get("imagem")
-    return (f'<a class="bap-lx-pimg" href="{_e(link(p))}" {REL}><img src="{_e(u)}" alt="{_e(p["nome"])}" loading="lazy" width="1200" height="630"></a>' if u else "")
+    return (f'<a class="bap-lx-pimg" href="{_e(link(p))}" {REL}><img src="{_e(u)}" alt="{_e(p["nome"])}" loading="lazy" {'width="200" height="200" style="max-width:220px;height:auto"' if p.get("quadrada") else 'width="1200" height="630"'}></a>' if u else "")
 
 
 def _aviso(txt: str) -> str:
@@ -175,7 +175,7 @@ def _hero(lang: str, ps: list, link, t: dict, img: str = "", ordenar: bool = Tru
     if not ps:
         return ""
     top, outros = ps[0], ps[1:3]
-    foto = (f'<a class="bap-hr-img" href="{_e(link(top))}" {REL}><img src="{_e(img)}" alt="{_e(top["nome"])}" loading="eager"></a>' if img else "")
+    foto = (f'<a class="bap-hr-img" href="{_e(link(top))}" {REL}><img src="{_e(img)}" alt="{_e(top["nome"])}" loading="eager"{' style="object-fit:contain;background:#fff;padding:8px"' if top.get("quadrada") else ""}></a>' if img else "")
     chips = "".join(f"<li>{_e(c)}</li>" for c in h["chips"])
     alt = "".join(f'<div class="bap-hr-mini">{_selo(p, t)}<b>{_e(p["nome"])}</b><span>{_nota(p)}</span>'
                   f'<a class="bap-hr-go bap-hr-go2" href="{_e(link(p))}" {REL}>{_e(h["btn2"])}</a></div>' for p in outros)

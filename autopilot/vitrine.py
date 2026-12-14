@@ -46,6 +46,8 @@ def familia_do_artigo(blog: Blog, item: dict, product: Any) -> str | None:
     if ar == "marketplace":  # site de marketplace: artigo de compra sempre no modelo de loja/guia
         return "fisico" if (amazon.ativo(blog) or item.get("layout") in ("loja", "revista", "ranking", "comparador", "produto")) and \
             (amazon.eh_artigo_de_compra(item["keyword"], item.get("intent", "")) or item.get("layout")) else None
+    if product and str(_attr(product, "network") or "").lower() == "awin":
+        return "fisico"  # produto OTTO/Awin: guia de compra no modelo de loja, com dados e fotos do feed
     if str(item.get("origem") or "").startswith("amazon") and item.get("layout") in ("loja", "revista", "ranking", "comparador", "produto") and amazon.ativo(blog):
         return "fisico"  # pauta de guia de compra da Amazon: sempre o modelo de loja, mesmo que o catalogo tenha um produto parecido
     rede0 = str(_attr(product, "network") or "").lower() if product else ""
@@ -113,7 +115,16 @@ def aplicar(blog: Blog, item: dict, product: Any, final_html: str) -> tuple[str,
     pref = None if pref in (None, "", "auto") else pref
     modelo = layouts.escolher(fam, item["keyword"], pref)
     try:
-        if fam == "fisico":
+        awin_ = fam == "fisico" and bool(product) and str(_attr(product, "network") or "").lower() == "awin"
+        if awin_:
+            from . import otto
+            dados = otto.escolher_produtos(blog, item["keyword"], str(_attr(product, "id") or ""), n=5)
+            if len(dados.get("produtos") or []) < 3:
+                print(f"  Layout OTTO: so {len(dados.get('produtos') or [])} produtos no feed (minimo 3)", flush=True)
+                log(blog.data_dir, f"Layout OTTO: so {len(dados.get('produtos') or [])} produtos para '{item['keyword']}'")
+                return final_html, None
+            link = lambda pr: pr["link"]  # noqa: E731
+        elif fam == "fisico":
             from . import amazon
             unico = modelo == "produto"
             dados = amazon.escolher_produtos(blog, item["keyword"], n=4 if unico else 5, foco=unico)
@@ -178,6 +189,9 @@ def aplicar(blog: Blog, item: dict, product: Any, final_html: str) -> tuple[str,
             dados["cidade"] = (p.get("lead") or {}).get("cidade") or ""
             link = lambda pr: "#bap-wa"  # noqa: E731
         partes = layouts.render(modelo, blog.language_code, dados, link)
+        if awin_:
+            from . import otto
+            partes = otto.trocar_textos(partes, str(blog.language_code)[:2])
         log(blog.data_dir, f"Layout '{modelo}' ({fam}) aplicado no artigo")
         novo = layouts.inserir(final_html, partes)
         if fam == "fisico":  # guia de compra: sem fotos de banco de imagens no corpo (nao mostram o produto); so as imagens dos produtos
