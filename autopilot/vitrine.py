@@ -46,6 +46,8 @@ def familia_do_artigo(blog: Blog, item: dict, product: Any) -> str | None:
     if ar == "marketplace":  # site de marketplace: artigo de compra sempre no modelo de loja/guia
         return "fisico" if (amazon.ativo(blog) or item.get("layout") in ("loja", "revista", "ranking", "comparador", "produto")) and \
             (amazon.eh_artigo_de_compra(item["keyword"], item.get("intent", "")) or item.get("layout")) else None
+    if item.get("origem") == "amazon_us" and item.get("layout") in ("loja", "revista", "ranking", "comparador", "produto") and amazon.ativo(blog):
+        return "fisico"  # pauta de guia de compra da Amazon: sempre o modelo de loja, mesmo que o catalogo tenha um produto parecido
     rede0 = str(_attr(product, "network") or "").lower() if product else ""
     if item.get("layout") in ("loja", "revista", "ranking", "comparador", "produto") and amazon.ativo(blog) and rede0 not in DIGITAIS:
         return "fisico"  # pauta de guia de compra da Amazon em site de conteudo (ex.: brasmed.de)
@@ -209,7 +211,7 @@ def refazer_layout(blog: Blog, post_url: str) -> str:
         slug = post_url.rstrip("/").split("/")[-1]
         for x in _rj(blog.data_dir / "queue.json", []) + _rj(blog.data_dir / "history.json", []):
             if x.get("layout") and (fold(x.get("keyword")) == slug or str(x.get("url", "")).rstrip("/") == post_url.rstrip("/")):
-                item = {**item, "keyword": x["keyword"], "layout": x["layout"]}
+                item = {**item, "keyword": x["keyword"], "layout": x["layout"], "origem": x.get("origem")}
                 break
     except Exception:  # noqa: BLE001
         pass
