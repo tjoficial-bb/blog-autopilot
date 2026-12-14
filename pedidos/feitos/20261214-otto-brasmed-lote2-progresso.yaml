@@ -1,42 +1,8 @@
 resultados:
 - blog: brasmed
-  keyword: faszienrolle richtig anwenden für den rücken
-  produto: otto-faszienrolle
-  publicar: nao
-  erro: "      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\
-    \  File \"/home/runner/work/blog-autopilot/blog-autopilot/autopilot/pipeline.py\"\
-    , line 288, in run_one\n    raise RuntimeError(f\"'{item['keyword']}' tem a mesma\
-    \ intencao de busca do post {canibal}: \"\nRuntimeError: 'faszienrolle richtig\
-    \ anwenden für den rücken' tem a mesma intencao de busca do post https://brasmed.de/faszienrolle-test/:\
-    \ melhore aquele em vez de criar outro (evita canibalizacao no Google)\n"
-- blog: brasmed
-  keyword: faszienrolle hart oder weich welche passt
-  produto: otto-faszienrolle
-  publicar: nao
-  erro: "         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\
-    \  File \"/home/runner/work/blog-autopilot/blog-autopilot/autopilot/pipeline.py\"\
-    , line 288, in run_one\n    raise RuntimeError(f\"'{item['keyword']}' tem a mesma\
-    \ intencao de busca do post {canibal}: \"\nRuntimeError: 'faszienrolle hart oder\
-    \ weich welche passt' tem a mesma intencao de busca do post https://brasmed.de/faszienrolle-test/:\
-    \ melhore aquele em vez de criar outro (evita canibalizacao no Google)\n"
-- blog: brasmed
-  keyword: fußmassagegerät shiatsu oder vibration unterschied
-  produto: otto-fussmassagegeraet
-  publicar: nao
-  url: https://brasmed.de/?p=2810
-  palavras: 1471
-  nota: 66.7
-- blog: brasmed
-  keyword: fußmassage nach langem stehen zuhause
-  produto: otto-fussmassagegeraet
-  publicar: nao
-  url: https://brasmed.de/?p=2815
-  palavras: 2193
-  nota: 95.7
-- blog: brasmed
-  keyword: nackenmassagegerät mit wärme vergleich
+  keyword: nackenmassage bei bildschirmarbeit
   produto: otto-nackenmassagegeraet
   publicar: nao
-  url: https://brasmed.de/?p=2820
-  palavras: 1975
-  nota: 77.6
+  url: https://brasmed.de/?p=2828
+  palavras: 2278
+  nota: 87.3
