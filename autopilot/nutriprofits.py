@@ -46,3 +46,15 @@ def por_link(link: str) -> dict:
         if x["link"].rstrip("/").endswith("/" + cod):
             return x
     return {}
+
+
+def por_nome(nome: str) -> dict:
+    """Plano B: item do feed com o mesmo nome (ex.: o link do catalogo e de outro pais)."""
+    n = re.sub(r"^nuvialab\s+|[^a-z0-9 ]", "", str(nome or "").lower()).strip()
+    if len(n) < 4:
+        return {}
+    for x in read_json(ARQ, {}).get("itens", []):
+        t = re.sub(r"^nuvialab\s+|[^a-z0-9 ]", "", x["titulo"].lower()).strip()
+        if t == n or t.startswith(n) or n.startswith(t):
+            return x
+    return {}

@@ -28,7 +28,7 @@ def _imagem_wp(blog, p, wp) -> str:
     data, mime = None, "image/jpeg"
     url = ""
     if p.network == "nutriprofits":
-        url = nutriprofits.por_link(p.hoplink).get("imagem", "")
+        url = nutriprofits.por_link(p.hoplink).get("imagem", "") or nutriprofits.por_nome(p.name).get("imagem", "")
     url = url or p.image_url
     if url:
         try:
