@@ -222,6 +222,12 @@ def cmd_pedidos(blogs, arquivo: str | None = None) -> None:
                     else:
                         if not item.get("keyword") and item.get("produto"):
                             item["keyword"] = _palavra_do_produto(blog, item["produto"])
+                        try:  # Planejador de Palavras-chave: anota o volume mensal da busca no resultado
+                            from autopilot import planner as _pl
+                            item["volume_planner"] = _pl.volume(blog, item["keyword"])
+                            print(f"[{blog.key}] Planejador: '{item['keyword']}' = {item['volume_planner']} buscas/mes", flush=True)
+                        except Exception:  # noqa: BLE001
+                            pass
                         rep = run_one(blog, keyword=item["keyword"], product_id=item.get("produto"), publicar=publicar,
                                       layout=item.get("layout") or None)
                     resultados.append({**item, "url": rep.get("url"), "palavras": rep["words"],
@@ -686,6 +692,15 @@ def main() -> None:
     if args.acao == "seo-saude" and (args.kw or "") == "awin-pets":
         from autopilot import awin
         print("AWIN-PETS:", *awin.procurar(), sep="\n  ", flush=True)
+        return
+    if args.acao == "seo-saude" and (args.kw or "").startswith("planner"):
+        from autopilot import planner
+        _sem = [s for s in (args.kw or "").partition("|")[2].split(";") if s.strip()]
+        for _b in [x for x in blogs.values() if not args.blog or x.key == args.blog]:
+            try:
+                print("PLANNER:", *planner.pesquisar(_b, _sem), sep="\n  ", flush=True)
+            except Exception as e:  # noqa: BLE001
+                print(f"PLANNER {_b.key}: falhou ({type(e).__name__}: {e})", flush=True)
         return
     if args.acao == "seo-saude" and (args.kw or "") == "paises":
         from autopilot import paises
