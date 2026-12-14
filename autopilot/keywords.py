@@ -277,14 +277,14 @@ def product_keywords(blog: Blog, per_product: int = 3, add_to_queue: bool = True
     products = blog.products
     if not products:
         return []
-    seeds_by_product = {p.id: [t for t in p.topics[:3]] for p in products}
+    seeds_by_product = {p.id: [t for t in p.topics[:5]] for p in products}
     all_seeds = list(dict.fromkeys(t for ts in seeds_by_product.values() for t in ts))
     data: list[dict[str, Any]] = []
     source = "autocomplete"
     if dataforseo.enabled():
         try:
             for i in range(0, len(all_seeds), 20):
-                data += dataforseo.opportunities(all_seeds[i:i + 20], blog.country, blog.language_code, top=120)
+                data += dataforseo.opportunities(all_seeds[i:i + 20], blog.country, blog.language_code, top=150)
             source = "dataforseo"
         except Exception as e:  # noqa: BLE001
             log(blog.data_dir, f"DataForSEO falhou ({e}); usando autocomplete")

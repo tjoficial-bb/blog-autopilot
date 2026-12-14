@@ -628,6 +628,20 @@ def main() -> None:
         print("AUDITORIA DE CONTEUDO:", *auditoria_conteudo.rodar(blogs, args.blog or ""), sep="\n  ")
         return
 
+    if args.acao == "seo-saude" and (args.kw or "") == "packshots":
+        from autopilot import product_media
+        for _b in [x for x in blogs if not args.blog or x.key == args.blog]:
+            _ok = _no = 0
+            for _p in _b.products:
+                try:
+                    _d = product_media.get_packshot(_b, _p)
+                except Exception:  # noqa: BLE001
+                    _d = None
+                _ok += 1 if _d else 0
+                _no += 0 if _d else 1
+                print(f"  {_b.key}/{_p.id}: {'foto ok' if _d else 'sem foto'}", flush=True)
+            print(f"PACKSHOTS {_b.key}: {_ok} com foto, {_no} sem", flush=True)
+        return
     if args.acao == "seo-saude" and (args.kw or "") == "adcombo":
         from autopilot import adcombo
         print("ADCOMBO:", *adcombo.sync(), sep="\n  ", flush=True)
@@ -1927,7 +1941,8 @@ def main() -> None:
                 print(i)
     elif args.acao == "produto-pautas":
         from autopilot.keywords import product_keywords
-        for p in product_keywords(blog):
+        _n = int(args.kw) if (args.kw or '').isdigit() else 8
+        for p in product_keywords(blog, per_product=_n):
             print(f"{str(p['volume'] or '-'):>7}/mes  dif {str(p['difficulty'] or '-'):>4}  {p['keyword']:45}  -> {p['product_id']}")
     elif args.acao == "atualizar":
         from autopilot.refresh import refresh_one

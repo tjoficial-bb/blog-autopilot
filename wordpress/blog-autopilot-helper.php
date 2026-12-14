@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Blog Autopilot Helper
  * Description: Blog Autopilot: campos SEO (Rank Math/Yoast/All in One SEO) pela API, barra de CTA no celular, robots.txt liberado para IAs, /llms.txt e aviso IndexNow (Bing/ChatGPT) ao publicar.
- * Version: 1.86
+ * Version: 1.87
  *
  * Instalacao: envie este arquivo para wp-content/mu-plugins/ (crie a pasta se nao existir).
  * Ou compacte em .zip e instale em Plugins > Adicionar novo > Enviar plugin.
@@ -19,7 +19,7 @@ if (defined('BAP_CARREGADO') || function_exists('bap_indexnow_key')) {
     return;
 }
 define('BAP_CARREGADO', __FILE__);
-defined('BAP_VERSION') || define('BAP_VERSION', '1.86');
+defined('BAP_VERSION') || define('BAP_VERSION', '1.87');
 // Seguranca: se este arquivo causar um erro fatal, volta sozinho para a copia anterior (.bak) no proximo acesso
 register_shutdown_function(function () {
     $e = error_get_last();
@@ -2368,3 +2368,118 @@ add_action('rest_api_init', function () {
             return array('posts' => count($map));
         }));
 });
+
+// 8) Medicao de afiliados: cliques por link/artigo, conversoes por postback e pagina /stat (so para o dono)
+//    - cliques: script no rodape (sem cookie, sem dado pessoal) conta clicks em links externos de afiliado
+//    - conversoes: a plataforma (WebVork, AdCombo...) chama /wp-json/autopilot/v1/conversao?k=CHAVE&oferta=..&status=..&payout=..
+//    - /stat?k=CHAVE (ou logado como administrador) mostra tudo; o painel le /wp-json/autopilot/v1/stat-dados
+if (!function_exists('bap_stat_chave')) {
+function bap_stat_chave() {
+    $k = get_option('bap_stat_key', '');
+    if (!is_string($k) || strlen($k) < 16) { $k = wp_generate_password(24, false, false); update_option('bap_stat_key', $k, false); }
+    return $k;
+}
+function bap_stat_chave_ok($r = null) {
+    $k = $r ? (string) $r->get_param('k') : (isset($_GET['k']) ? (string) $_GET['k'] : '');
+    return $k !== '' && hash_equals(bap_stat_chave(), $k);
+}
+function bap_stat_afiliado($url) {
+    $h = strtolower((string) parse_url($url, PHP_URL_HOST));
+    $meu = strtolower((string) parse_url(home_url('/'), PHP_URL_HOST));
+    if ($h === '' || $h === $meu || substr($h, -strlen($meu)) === $meu) return false;
+    return true;
+}
+function bap_stat_clique($r) {
+    $ua = isset($_SERVER['HTTP_USER_AGENT']) ? strtolower((string) $_SERVER['HTTP_USER_AGENT']) : '';
+    if ($ua === '' || preg_match('/bot|crawl|spider|slurp|preview|headless|lighthouse|curl|wget|python/', $ua)) return array('ok' => true);
+    $u = esc_url_raw((string) $r->get_param('u'));
+    if (!$u || !bap_stat_afiliado($u)) return array('ok' => true);
+    $host = strtolower((string) parse_url($u, PHP_URL_HOST));
+    $path = (string) parse_url($u, PHP_URL_PATH);
+    $q = array(); parse_str((string) parse_url($u, PHP_URL_QUERY), $q);
+    $sid = '';
+    foreach (array('utm_source', 'sub1', 'sub_id', 'subid', 't', 'aff_sub') as $c) { if (!empty($q[$c])) { $sid = substr(preg_replace('/[^A-Za-z0-9_\-]/', '', (string) $q[$c]), 0, 40); break; } }
+    $chave = substr($host . $path . ($sid !== '' ? '#' . $sid : ''), 0, 120);
+    $pag = substr((string) parse_url(esc_url_raw((string) $r->get_param('p')), PHP_URL_PATH), 0, 140);
+    $s = get_option('bap_stat', array());
+    if (!is_array($s)) $s = array();
+    $d = gmdate('Y-m-d'); $m = gmdate('Y-m');
+    $s['dias'][$d] = (isset($s['dias'][$d]) ? (int) $s['dias'][$d] : 0) + 1;
+    $s['dias'] = array_slice($s['dias'], -400, null, true);
+    $s['links'][$m][$chave] = (isset($s['links'][$m][$chave]) ? (int) $s['links'][$m][$chave] : 0) + 1;
+    if ($pag !== '') {
+        $s['pags'][$m][$pag][$chave] = (isset($s['pags'][$m][$pag][$chave]) ? (int) $s['pags'][$m][$pag][$chave] : 0) + 1;
+        if (count($s['pags'][$m]) > 250) { uasort($s['pags'][$m], function ($a, $b) { return array_sum($b) - array_sum($a); }); $s['pags'][$m] = array_slice($s['pags'][$m], 0, 200, true); }
+    }
+    if (count($s['links'][$m]) > 300) { arsort($s['links'][$m]); $s['links'][$m] = array_slice($s['links'][$m], 0, 200, true); }
+    $s['links'] = array_slice($s['links'], -13, null, true);
+    $s['pags'] = isset($s['pags']) ? array_slice($s['pags'], -13, null, true) : array();
+    update_option('bap_stat', $s, false);
+    return array('ok' => true);
+}
+function bap_stat_conversao($r) {
+    if (!bap_stat_chave_ok($r)) return new WP_Error('nao', 'chave invalida', array('status' => 403));
+    $of = substr(sanitize_text_field((string) ($r->get_param('oferta') ?: $r->get_param('offer') ?: $r->get_param('sid') ?: 'geral')), 0, 60);
+    $st = strtolower(sanitize_key((string) ($r->get_param('status') ?: 'lead')));
+    $pay = (float) str_replace(',', '.', (string) ($r->get_param('payout') ?: 0));
+    $s = get_option('bap_stat', array());
+    if (!is_array($s)) $s = array();
+    $m = gmdate('Y-m');
+    $c = isset($s['conv'][$m][$of]) ? $s['conv'][$m][$of] : array('lead' => 0, 'confirmed' => 0, 'rejected' => 0, 'receita' => 0);
+    $tipo = in_array($st, array('confirmed', 'approved', 'confirmado', 'aprovado', 'paid', 'sale'), true) ? 'confirmed' : (in_array($st, array('rejected', 'cancelled', 'canceled', 'trash', 'rejeitado'), true) ? 'rejected' : 'lead');
+    $c[$tipo] = (int) $c[$tipo] + 1;
+    if ($tipo === 'confirmed') $c['receita'] = round((float) $c['receita'] + $pay, 2);
+    $s['conv'][$m][$of] = $c;
+    $s['conv'] = array_slice($s['conv'], -13, null, true);
+    $ev = isset($s['eventos']) && is_array($s['eventos']) ? $s['eventos'] : array();
+    array_unshift($ev, array('t' => gmdate('Y-m-d H:i'), 'oferta' => $of, 'status' => $tipo, 'payout' => $pay));
+    $s['eventos'] = array_slice($ev, 0, 100);
+    update_option('bap_stat', $s, false);
+    return array('ok' => true);
+}
+function bap_stat_dados() {
+    $s = get_option('bap_stat', array());
+    return is_array($s) ? $s : array();
+}
+}
+add_action('rest_api_init', function () {
+    register_rest_route('autopilot/v1', '/clique', array('methods' => 'POST', 'permission_callback' => '__return_true', 'callback' => 'bap_stat_clique'));
+    register_rest_route('autopilot/v1', '/conversao', array('methods' => array('GET', 'POST'), 'permission_callback' => '__return_true', 'callback' => 'bap_stat_conversao'));
+    register_rest_route('autopilot/v1', '/stat-dados', array('methods' => 'GET', 'permission_callback' => function () { return current_user_can('manage_options'); },
+        'callback' => function () { $d = bap_stat_dados(); $d['chave'] = bap_stat_chave(); $d['postback'] = esc_url_raw(rest_url('autopilot/v1/conversao')) . '?k=' . bap_stat_chave() . '&oferta={offer_id}&status={status}&payout={payout}'; return $d; }));
+});
+add_action('wp_footer', function () {
+    if (is_admin() || is_user_logged_in() || is_preview()) return;
+    echo '<script id="bap-clique">(function(){try{var u=' . wp_json_encode(esc_url_raw(rest_url('autopilot/v1/clique'))) . ',h=location.hostname;'
+       . 'document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a)return;var x;try{x=new URL(a.href,location.href)}catch(_){return}'
+       . 'if(!/^https?:$/.test(x.protocol)||x.hostname===h||x.hostname.slice(-h.length)===h)return;'
+       . 'var d=JSON.stringify({u:x.href,p:location.pathname});if(!(navigator.sendBeacon&&navigator.sendBeacon(u,new Blob([d],{type:"application/json"}))))fetch(u,{method:"POST",headers:{"Content-Type":"application/json"},body:d,keepalive:true})},true)}catch(_){}})();</script>';
+}, 41);
+add_action('template_redirect', function () {
+    $p = trim((string) parse_url(isset($_SERVER['REQUEST_URI']) ? $_SERVER['REQUEST_URI'] : '', PHP_URL_PATH), '/');
+    if ($p !== 'stat') return;
+    if (!current_user_can('manage_options') && !bap_stat_chave_ok()) return;
+    nocache_headers(); header('X-Robots-Tag: noindex, nofollow'); header('Content-Type: text/html; charset=utf-8');
+    $s = bap_stat_dados(); $m = gmdate('Y-m');
+    $links = isset($s['links'][$m]) ? $s['links'][$m] : array(); arsort($links);
+    $conv = isset($s['conv'][$m]) ? $s['conv'][$m] : array();
+    $pags = array(); if (isset($s['pags'][$m])) foreach ($s['pags'][$m] as $pg => $ls) $pags[$pg] = array_sum($ls); arsort($pags);
+    $dias = isset($s['dias']) ? array_slice($s['dias'], -14, null, true) : array();
+    $tc = array_sum($links); $tl = 0; $tcf = 0; $rec = 0;
+    foreach ($conv as $c) { $tl += $c['lead'] + $c['confirmed']; $tcf += $c['confirmed']; $rec += $c['receita']; }
+    $e = function ($x) { return esc_html((string) $x); };
+    echo '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Stat</title><style>body{font-family:system-ui,sans-serif;margin:16px;max-width:900px;color:#1c1917}table{border-collapse:collapse;width:100%;margin:8px 0 20px}td,th{border-bottom:1px solid #e7e5e4;padding:6px 8px;text-align:left;font-size:14px}th{background:#fafaf9}.k{display:flex;gap:12px;flex-wrap:wrap}.k div{background:#f5f5f4;border-radius:10px;padding:10px 14px}.k b{font-size:22px;display:block}small{color:#78716c}</style></head><body>';
+    echo '<h1>Stat · ' . $e(wp_parse_url(home_url('/'), PHP_URL_HOST)) . '</h1><small>Mês ' . $e($m) . ' (UTC)</small>';
+    echo '<div class="k"><div><b>' . (int) $tc . '</b>cliques em links de afiliado</div><div><b>' . (int) $tl . '</b>leads/pedidos</div><div><b>' . (int) $tcf . '</b>confirmados</div><div><b>' . $e(number_format($rec, 2)) . '</b>receita (moeda da plataforma)</div><div><b>' . ($tc ? $e(round(100 * $tl / $tc, 1)) : '0') . '%</b>conversão clique→lead</div></div>';
+    echo '<h2>Conversões por oferta</h2><table><tr><th>Oferta</th><th>Leads</th><th>Confirmados</th><th>Recusados</th><th>Receita</th></tr>';
+    foreach ($conv as $o => $c) echo '<tr><td>' . $e($o) . '</td><td>' . (int) $c['lead'] . '</td><td>' . (int) $c['confirmed'] . '</td><td>' . (int) $c['rejected'] . '</td><td>' . $e($c['receita']) . '</td></tr>';
+    if (!$conv) echo '<tr><td colspan="5"><small>Nenhuma ainda. Cadastre a URL de postback da plataforma (veja o painel).</small></td></tr>';
+    echo '</table><h2>Cliques por link</h2><table><tr><th>Link</th><th>Cliques</th></tr>';
+    foreach (array_slice($links, 0, 25, true) as $l => $n) echo '<tr><td>' . $e($l) . '</td><td>' . (int) $n . '</td></tr>';
+    echo '</table><h2>Artigos que mais levam ao clique</h2><table><tr><th>Página</th><th>Cliques</th></tr>';
+    foreach (array_slice($pags, 0, 25, true) as $l => $n) echo '<tr><td>' . $e($l) . '</td><td>' . (int) $n . '</td></tr>';
+    echo '</table><h2>Últimos 14 dias</h2><table><tr><th>Dia</th><th>Cliques</th></tr>';
+    foreach (array_reverse($dias, true) as $d => $n) echo '<tr><td>' . $e($d) . '</td><td>' . (int) $n . '</td></tr>';
+    echo '</table></body></html>';
+    exit;
+}, 1);
