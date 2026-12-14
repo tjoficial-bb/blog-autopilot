@@ -117,15 +117,15 @@ def pautas_individuais(blog: Blog, n: int = 20, minimo: int = 30) -> list[str]:
             if not (2 <= len(nome.split()) <= 6) or nome.lower() in vistos or re.search(r"ersatz|zubehör|set \d|\dx", nome, re.I):
                 continue
             vistos.add(nome.lower())
-            cand.append({"produto": pid, "nome": nome, "keywords": [f"{nome} erfahrungen", f"{nome} test"]})
-    todas = [k for c in cand for k in c["keywords"]]
+            cand.append({"produto": pid, "nome": nome, "keywords": [f"{nome} erfahrungen", f"{nome} test"], "nome_busca": nome})
+    todas = [k for c in cand for k in c["keywords"] + [c["nome_busca"]]]
     vols = dataforseo.search_volume(todas, blog.country, blog.language_code)
     fila = read_json(blog.data_dir / "queue.json", [])
     ja = {keywords._norm(q.get("keyword", "")) for q in fila}
     pautas = []
     for c in cand:
-        k = max(c["keywords"], key=lambda x: vols.get(x) or 0)
-        v = vols.get(k) or 0
+        k = c["keywords"][0]
+        v = max([vols.get(x) or 0 for x in c["keywords"] + [c["nome_busca"]]])  # busca pelo nome do produto tambem conta
         if v >= minimo and keywords._norm(k) not in ja:
             pautas.append((v, k, c))
     pautas.sort(key=lambda x: -x[0])
