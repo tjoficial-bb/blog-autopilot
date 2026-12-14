@@ -646,6 +646,10 @@ def main() -> None:
         from autopilot import paises
         print("PAISES:", *paises.comparar(), sep="\n  ", flush=True)
         return
+    if args.acao == "seo-saude" and (args.kw or "") == "medicao":
+        from autopilot import medicao
+        print("MEDICAO:", *medicao.sync(blogs), sep="\n  ", flush=True)
+        return
     if args.acao == "seo-saude" and (args.kw or "") == "adcombo":
         from autopilot import adcombo
         print("ADCOMBO:", *adcombo.sync(), sep="\n  ", flush=True)
