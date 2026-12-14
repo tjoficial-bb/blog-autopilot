@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Blog Autopilot Helper
  * Description: Blog Autopilot: campos SEO (Rank Math/Yoast/All in One SEO) pela API, barra de CTA no celular, robots.txt liberado para IAs, /llms.txt e aviso IndexNow (Bing/ChatGPT) ao publicar.
- * Version: 1.91
+ * Version: 1.92
  *
  * Instalacao: envie este arquivo para wp-content/mu-plugins/ (crie a pasta se nao existir).
  * Ou compacte em .zip e instale em Plugins > Adicionar novo > Enviar plugin.
@@ -19,7 +19,7 @@ if (defined('BAP_CARREGADO') || function_exists('bap_indexnow_key')) {
     return;
 }
 define('BAP_CARREGADO', __FILE__);
-defined('BAP_VERSION') || define('BAP_VERSION', '1.91');
+defined('BAP_VERSION') || define('BAP_VERSION', '1.92');
 // Seguranca: se este arquivo causar um erro fatal, volta sozinho para a copia anterior (.bak) no proximo acesso
 register_shutdown_function(function () {
     $e = error_get_last();
@@ -2449,7 +2449,7 @@ function bap_stat_conversao($r) {
     if (!is_array($s)) $s = array();
     $m = gmdate('Y-m');
     $c = isset($s['conv'][$m][$of]) ? $s['conv'][$m][$of] : array('lead' => 0, 'confirmed' => 0, 'rejected' => 0, 'receita' => 0);
-    $tipo = in_array($st, array('confirmed', 'approved', 'confirmado', 'aprovado', 'paid', 'sale'), true) ? 'confirmed' : (in_array($st, array('rejected', 'cancelled', 'canceled', 'trash', 'rejeitado'), true) ? 'rejected' : 'lead');
+    $tipo = in_array($st, array('confirmed', 'approved', 'confirmado', 'aprovado', 'paid', 'sale', 'payment'), true) ? 'confirmed' : (in_array($st, array('rejected', 'cancelled', 'canceled', 'trash', 'rejeitado', 'refund', 'chargeback'), true) ? 'rejected' : 'lead');
     $c[$tipo] = (int) $c[$tipo] + 1;
     if ($tipo === 'confirmed') $c['receita'] = round((float) $c['receita'] + $pay, 2);
     $s['conv'][$m][$of] = $c;
