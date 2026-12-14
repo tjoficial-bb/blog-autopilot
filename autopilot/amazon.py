@@ -170,8 +170,17 @@ def escolher_produtos(blog: Blog, keyword: str, n: int = 5, foco: bool = False) 
     regra = ("Use os produtos que aparecem nas anotacoes. Se as anotacoes forem curtas ou vazias, complete com produtos reais e bem conhecidos "
              f"desse mercado em {loja} (marca + modelo que voce tem certeza que existem), com asin '' (o link vai para a busca da Amazon). "
              f"Entregue exatamente {n} produtos. Nao invente marcas nem modelos.")
+    idioma = {"en": "INGLES", "de": "ALEMAO", "es": "ESPANHOL (Mexico)", "fr": "FRANCES", "pt": "PORTUGUES"}.get(str(blog.language_code)[:2], str(blog.language_code))
+    regra += (f"\nIDIOMA OBRIGATORIO: TODOS os textos de saida (nome do criterio, resumo, ideal_para, veredito, pros, contras, dados, como_escolhemos) "
+              f"devem estar em {idioma}. Nada em portugues (as instrucoes estao em portugues, a saida NAO).")
     dados = llm.structured(prompt + "\n\n" + regra + "\n\nANOTACOES DA PESQUISA:\n" + (notas or "nenhuma"),
                            ESQUEMA, model=blog.model, max_tokens=8000, tag="amazon-produtos")
+    if str(blog.language_code)[:2] != "pt":  # trava: portugues escapou na saida -> uma segunda tentativa
+        import json as _j
+        if re.search(r"[ãõç]|\b(não|você|opção|preço)\b", _j.dumps(dados, ensure_ascii=False), re.I):
+            print("  (Amazon: texto em portugues na saida; refazendo no idioma do blog)", flush=True)
+            dados = llm.structured(prompt + "\n\n" + regra + f"\nATENCAO: a saida anterior veio em portugues. Reescreva TUDO em {idioma}.\n\nANOTACOES DA PESQUISA:\n" + (notas or "nenhuma"),
+                                   ESQUEMA, model=blog.model, max_tokens=8000, tag="amazon-produtos")
     for p in dados.get("produtos") or []:  # ASIN inventado nao vale: so os que apareceram nos resultados
         a = str(p.get("asin") or "").strip().upper()
         p["asin"] = a if a in vistos else ""
