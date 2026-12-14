@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Blog Autopilot Helper
  * Description: Blog Autopilot: campos SEO (Rank Math/Yoast/All in One SEO) pela API, barra de CTA no celular, robots.txt liberado para IAs, /llms.txt e aviso IndexNow (Bing/ChatGPT) ao publicar.
- * Version: 1.90
+ * Version: 1.91
  *
  * Instalacao: envie este arquivo para wp-content/mu-plugins/ (crie a pasta se nao existir).
  * Ou compacte em .zip e instale em Plugins > Adicionar novo > Enviar plugin.
@@ -19,7 +19,7 @@ if (defined('BAP_CARREGADO') || function_exists('bap_indexnow_key')) {
     return;
 }
 define('BAP_CARREGADO', __FILE__);
-defined('BAP_VERSION') || define('BAP_VERSION', '1.90');
+defined('BAP_VERSION') || define('BAP_VERSION', '1.91');
 // Seguranca: se este arquivo causar um erro fatal, volta sozinho para a copia anterior (.bak) no proximo acesso
 register_shutdown_function(function () {
     $e = error_get_last();
@@ -2460,6 +2460,30 @@ function bap_stat_conversao($r) {
     update_option('bap_stat', $s, false);
     return array('ok' => true);
 }
+function bap_stat_ipn_digistore($r) {
+    // IPN do Digistore24 (GET ou POST). Se a opcao bap_ds_pass existir, confere a assinatura sha_sign; sem ela aceita com limite de chamadas.
+    $p = array_merge((array) $r->get_query_params(), (array) $r->get_body_params());
+    $pass = (string) get_option('bap_ds_pass', '');
+    if ($pass !== '') {
+        $sig = isset($p['sha_sign']) ? strtoupper((string) $p['sha_sign']) : '';
+        $q = $p; unset($q['sha_sign']); ksort($q); $txt = '';
+        foreach ($q as $k => $v) { if (is_array($v) || (string) $v === '') continue; $txt .= $k . '=' . $v . $pass; }
+        if ($sig === '' || !hash_equals(strtoupper(hash('sha512', $txt)), $sig)) return new WP_Error('nao', 'assinatura invalida', array('status' => 403));
+    } else {
+        $n = (int) get_transient('bap_cv_rl'); if ($n >= 60) return new WP_Error('nao', 'muitas chamadas', array('status' => 429));
+        set_transient('bap_cv_rl', $n + 1, 60);
+    }
+    $ev = strtolower((string) (isset($p['event']) ? $p['event'] : ''));
+    $st = ($ev === 'on_payment') ? 'confirmed' : (in_array($ev, array('on_refund', 'on_chargeback', 'on_payment_missed'), true) ? 'rejected' : '');
+    if ($st === '') return array('ok' => true, 'ignorado' => $ev);
+    $of = preg_replace('/[^A-Za-z0-9_\-]/', '', (string) (isset($p['product_id']) ? $p['product_id'] : 'geral'));
+    $oid = preg_replace('/[^A-Za-z0-9_\-]/', '', (string) (isset($p['order_id']) ? $p['order_id'] : ''));
+    $amt = isset($p['affiliate_amount']) ? $p['affiliate_amount'] : (isset($p['earned_amount']) ? $p['earned_amount'] : 0);
+    $q2 = new WP_REST_Request('GET', '/autopilot/v1/conversao');
+    $q2->set_query_params(array('rede' => 'digistore24', 'oferta' => ($of ?: 'geral'), 'status' => $st, 'payout' => $amt, 'id' => $oid, 'k' => bap_stat_chave()));
+    $res = bap_stat_conversao($q2);
+    return is_wp_error($res) ? $res : 'OK';
+}
 function bap_stat_dados() {
     $s = get_option('bap_stat', array());
     return is_array($s) ? $s : array();
@@ -2468,6 +2492,7 @@ function bap_stat_dados() {
 add_action('rest_api_init', function () {
     register_rest_route('autopilot/v1', '/clique', array('methods' => 'POST', 'permission_callback' => '__return_true', 'callback' => 'bap_stat_clique'));
     register_rest_route('autopilot/v1', '/conversao', array('methods' => array('GET', 'POST'), 'permission_callback' => '__return_true', 'callback' => 'bap_stat_conversao'));
+    register_rest_route('autopilot/v1', '/ipn-digistore', array('methods' => array('GET', 'POST'), 'permission_callback' => '__return_true', 'callback' => 'bap_stat_ipn_digistore'));
     register_rest_route('autopilot/v1', '/stat-dados', array('methods' => 'GET', 'permission_callback' => function () { return current_user_can('manage_options'); },
         'callback' => function () { $d = bap_stat_dados(); $d['chave'] = bap_stat_chave(); $d['postback'] = esc_url_raw(rest_url('autopilot/v1/conversao')) . '?rede=adcombo&oferta={offer_id}&status=confirmed&payout={revenue}'; return $d; }));
 });
