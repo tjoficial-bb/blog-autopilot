@@ -693,6 +693,14 @@ def main() -> None:
         from autopilot import awin
         print("AWIN-PETS:", *awin.procurar(), sep="\n  ", flush=True)
         return
+    if args.acao == "seo-saude" and (args.kw or "") == "planner-fila":
+        from autopilot import planner
+        for _b in [x for x in blogs.values() if not args.blog or x.key == args.blog]:
+            try:
+                print("PLANNER-FILA:", *planner.enfileirar(_b), sep="\n  ", flush=True)
+            except Exception as e:  # noqa: BLE001
+                print(f"PLANNER-FILA {_b.key}: falhou ({type(e).__name__}: {e})", flush=True)
+        return
     if args.acao == "seo-saude" and (args.kw or "").startswith("planner"):
         from autopilot import planner
         _sem = [s for s in (args.kw or "").partition("|")[2].split(";") if s.strip()]

@@ -60,3 +60,40 @@ def pesquisar(blog: Blog, seeds: list[str] | None = None, n: int = 40, minimo: i
     write_json(blog.data_dir / "planner.json", {"atualizado": now(), "sementes": seeds, "itens": itens})
     return [f"{blog.key}: {len(ideias)} ideias do Planejador; {len(itens)} com volume >= {minimo}"] + \
            [f"{'$' if x['compra'] else ' '} {x['volume']:>6}/mes  cpc {x['cpc'] or '-'}  {x['keyword']}" for x in itens]
+
+
+PROIBIDOS = re.compile(r"abnehmspritze|ozempic|wegovy|mounjaro|semaglut|glp[- ]?1|spritze|rezeptfrei|medikament|viagra|steroid|anabol|"
+                       r"inyecci|receta|sin receta|injection|prescription|\bdrug|cbd|cannab|hanf|tobacco|vape", re.I)
+
+
+def _tokens(k: str) -> set:
+    return {w for w in keywords._norm(k).split() if len(w) > 2 and w not in ("best", "the", "for", "with", "and", "mejor", "beste", "und", "con")}
+
+
+def enfileirar(blog: Blog, n: int = 15, minimo: int = 150) -> list[str]:
+    """Poe na FRENTE da fila as melhores buscas de compra do planner.json (sem repetir a mesma busca com palavras trocadas)."""
+    from datetime import datetime
+    base = read_json(blog.data_dir / "planner.json", {}).get("itens", [])
+    escolhidos: list[dict] = []
+    for x in sorted([i for i in base if i["compra"] and i["volume"] >= minimo and not PROIBIDOS.search(i["keyword"])], key=lambda i: -i["volume"]):
+        tk = _tokens(x["keyword"])
+        if any(len(tk & _tokens(y["keyword"])) / max(1, len(tk | _tokens(y["keyword"]))) >= 0.6 for y in escolhidos):
+            continue
+        escolhidos.append(x)
+        if len(escolhidos) >= n:
+            break
+    fila = read_json(blog.data_dir / "queue.json", [])
+    ja = {keywords._norm(q.get("keyword", "")) for q in fila}
+    agora = datetime.now().isoformat(timespec="seconds")
+    novas = []
+    for x in escolhidos:
+        if keywords._norm(x["keyword"]) in ja:
+            continue
+        rel = [y["keyword"] for y in base if y["keyword"] != x["keyword"] and _tokens(y["keyword"]) & _tokens(x["keyword"])][:4]
+        novas.append({"keyword": x["keyword"], "secondary": rel, "intent": "commercial", "article_type": "guia de compra",
+                      "layout": "ranking" if re.search(r"best|top|test|beste|mejor|mejores|meilleur", x["keyword"], re.I) else "loja",
+                      "angle": f"Guia de compra independente: {x['keyword']}", "why": f"Planejador: {x['volume']} buscas/mes, CPC {x['cpc'] or '-'}",
+                      "priority": 100, "product_id": "", "category": "", "volume": x["volume"], "difficulty": None, "cpc": x["cpc"],
+                      "origem": "amazon", "added_at": agora})
+    write_json(blog.data_dir / "queue.json", novas + fila)
+    return [f"{blog.key}: {len(novas)} guias de compra na frente da fila"] + [f"  {q['volume']:>6}/mes  {q['keyword']}" for q in novas]
