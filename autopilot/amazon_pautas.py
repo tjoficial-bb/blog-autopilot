@@ -7,6 +7,7 @@
 """
 from __future__ import annotations
 
+import re
 from datetime import datetime
 from typing import Any
 
@@ -27,12 +28,16 @@ def pesquisar(blog: Blog, n: int = 30, geral: bool = False, unico: bool = False)
     hist = read_json(blog.data_dir / "history.json", [])
     existentes = {str(x.get("keyword", "")).lower() for x in fila} | {str(x.get("keyword", "")).lower() for x in (hist if isinstance(hist, list) else [])}
     if unico:
-        prompt = (f"Voce e estrategista de afiliados da Amazon. Site {blog.url} (idioma {blog.language_code}, pais {blog.country}, nicho: "
-                  f"{blog.get('niche') or 'saude e bem-estar'}). Pesquise na web e liste {n + 10} PRODUTOS ESPECIFICOS (marca + modelo) vendidos na Amazon "
-                  "do pais, do nicho do site, que as pessoas procuram pelo nome (ex.: 'Blackroll Standard Faszienrolle Erfahrungen', 'Omron M500 Erfahrungen'). "
-                  "Prefira produtos populares com muitas avaliacoes, concorrencia fraca na pagina 1 para a busca 'Marca Modelo Erfahrungen' e ticket de 25 a 200 euros. "
-                  "Inclua tambem alguns suplementos em capsulas/comprimidos populares (ex.: Magnesium, Vitamin D3, Omega-3, Zink, Ashwagandha, Kollagen) que as pessoas procuram pelo nome; "
-                  "nada de medicamento nem produto com promessa de cura ou alegacao de saude proibida (EU Health Claims). Em 'keyword' use 'Marca Modelo Erfahrungen' (ou 'Bewertung'); 'produto' e o nome completo; "
+        suf = {"de": "Erfahrungen", "en": "review", "es": "opiniones", "fr": "avis", "pt": "review"}.get(str(blog.language_code)[:2], "review")
+        nicho = str(blog.get("niche") or "saude e bem-estar")
+        pet = bool(re.search(r"dog|pet|perr|cachorro|chien|hund|cão|cao", nicho + " " + blog.url, re.I))
+        sup = "" if pet else ("Inclua tambem alguns suplementos em capsulas/comprimidos populares (ex.: Magnesium, Vitamin D3, Omega-3, Zink, Ashwagandha, Kollagen) que as pessoas procuram pelo nome; "
+                              "nada de medicamento nem produto com promessa de cura ou alegacao de saude proibida (EU Health Claims). ")
+        prompt = (f"Voce e estrategista de afiliados da Amazon. Site {blog.url} (idioma {blog.language_code}, pais {blog.country}, nicho: {nicho}). "
+                  f"Pesquise na web e liste {n + 10} PRODUTOS ESPECIFICOS (marca + modelo) vendidos na Amazon do pais, ESTRITAMENTE do nicho do site (nada fora do nicho), "
+                  f"que as pessoas procuram pelo nome (ex.: 'Marca Modelo {suf}'). "
+                  f"Prefira produtos populares com muitas avaliacoes, concorrencia fraca na pagina 1 e ticket de 25 a 200 (moeda do pais). " + sup +
+                  f"Em 'keyword' use 'Marca Modelo {suf}' NO IDIOMA DO SITE ({blog.language_code}); 'produto' e o nome completo (marca + modelo, que tambem sera conferido no Planejador de Palavras-chave); "
                   "'layout' sempre 'produto'. Evite: " + ", ".join(sorted(existentes)[:60]) + ". Em 'porque' 1 frase (demanda x dificuldade); em 'secundarias' 3 buscas relacionadas.")
     else:
       prompt = (f"Voce e estrategista de afiliados da Amazon. Site {blog.url} (idioma {blog.language_code}, pais {blog.country}, nicho: "
