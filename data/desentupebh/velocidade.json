@@ -1,28 +1,19 @@
 {
-  "atualizado": "2026-12-13T05:26:46",
+  "atualizado": "2026-12-14T06:19:14",
   "paginas": [
     {
       "url": "https://desentupebh.com.br/",
       "nota": 91,
-      "lcp": "3.5 s",
-      "cls": "0.023",
-      "tbt": "10 ms",
-      "fcp": "1.0 s",
+      "lcp": "2.8 s",
+      "cls": "0",
+      "tbt": "20 ms",
+      "fcp": "2.8 s",
       "dicas": [],
       "auditorias": {
-        "unused-javascript": {
-          "titulo": "Reduce unused JavaScript",
-          "valor": "Est savings of 199 KiB",
-          "nota": 0,
-          "itens": [
-            "https://www.googletagmanager.com/gtag/js?id=G-F4XR8YYHSF",
-            "https://www.googletagmanager.com/gtag/js?id=G-F4XR8YYHSF"
-          ]
-        },
-        "largest-contentful-paint": {
-          "titulo": "Largest Contentful Paint",
-          "valor": "3.5 s",
-          "nota": 0.64,
+        "first-contentful-paint": {
+          "titulo": "First Contentful Paint",
+          "valor": "2.8 s",
+          "nota": 0.56,
           "itens": []
         },
         "image-delivery-insight": {
@@ -32,38 +23,6 @@
           "itens": [
             "https://desentupebh.com.br/wp-content/uploads/2026/12/desentupebh-logo_site.png"
           ]
-        }
-      }
-    },
-    {
-      "url": "https://desentupebh.com.br/como-usar-lavadora-de-alta-pressao/",
-      "nota": 85,
-      "lcp": "4.3 s",
-      "cls": "0.021",
-      "tbt": "50 ms",
-      "fcp": "1.1 s",
-      "dicas": [],
-      "auditorias": {
-        "image-delivery-insight": {
-          "titulo": "Improve image delivery",
-          "valor": "Est savings of 25 KiB",
-          "nota": 0.5,
-          "itens": [
-            "https://desentupebh.com.br/wp-content/uploads/2026/12/desentupebh-logo_site.png",
-            "https://desentupebh.com.br/wp-content/uploads/2026/12/como-usar-lavadora-de-alta-pressao-video-poster.jpg"
-          ]
-        },
-        "interactive": {
-          "titulo": "Time to Interactive",
-          "valor": "4.3 s",
-          "nota": 0.84,
-          "itens": []
-        },
-        "largest-contentful-paint": {
-          "titulo": "Largest Contentful Paint",
-          "valor": "4.3 s",
-          "nota": 0.41,
-          "itens": []
         },
         "unused-javascript": {
           "titulo": "Reduce unused JavaScript",
@@ -73,37 +32,34 @@
             "https://www.googletagmanager.com/gtag/js?id=G-F4XR8YYHSF",
             "https://www.googletagmanager.com/gtag/js?id=G-F4XR8YYHSF"
           ]
+        },
+        "largest-contentful-paint": {
+          "titulo": "Largest Contentful Paint",
+          "valor": "2.8 s",
+          "nota": 0.83,
+          "itens": []
         }
       }
     },
     {
-      "url": "https://desentupebh.com.br/como-consertar-torneira-pingando/",
-      "nota": 86,
-      "lcp": "3.5 s",
+      "url": "https://desentupebh.com.br/como-desentupir-pia-da-cozinha-rapido/",
+      "nota": 89,
+      "lcp": "3.0 s",
       "cls": "0",
-      "tbt": "10 ms",
-      "fcp": "2.9 s",
+      "tbt": "40 ms",
+      "fcp": "3.0 s",
       "dicas": [],
       "auditorias": {
-        "largest-contentful-paint": {
-          "titulo": "Largest Contentful Paint",
-          "valor": "3.5 s",
-          "nota": 0.64,
-          "itens": []
-        },
-        "unused-javascript": {
-          "titulo": "Reduce unused JavaScript",
-          "valor": "Est savings of 203 KiB",
-          "nota": 0,
-          "itens": [
-            "https://www.googletagmanager.com/gtag/js?id=G-F4XR8YYHSF",
-            "https://www.googletagmanager.com/gtag/js?id=G-F4XR8YYHSF"
-          ]
-        },
         "first-contentful-paint": {
           "titulo": "First Contentful Paint",
-          "valor": "2.9 s",
-          "nota": 0.53,
+          "valor": "3.0 s",
+          "nota": 0.51,
+          "itens": []
+        },
+        "largest-contentful-paint": {
+          "titulo": "Largest Contentful Paint",
+          "valor": "3.0 s",
+          "nota": 0.79,
           "itens": []
         },
         "forced-reflow-insight": {
@@ -121,32 +77,49 @@
           "nota": 0.5,
           "itens": [
             "https://desentupebh.com.br/wp-content/uploads/2026/12/desentupebh-logo_site.png",
-            "https://desentupebh.com.br/wp-content/uploads/2026/12/como-consertar-torneira-pingando-video-poster.jpg"
+            "https://desentupebh.com.br/wp-content/uploads/2026/12/como-desentupir-pia-da-cozinha-rapido-1.jpg"
+          ]
+        },
+        "unused-javascript": {
+          "titulo": "Reduce unused JavaScript",
+          "valor": "Est savings of 200 KiB",
+          "nota": 0,
+          "itens": [
+            "https://www.googletagmanager.com/gtag/js?id=G-F4XR8YYHSF",
+            "https://www.googletagmanager.com/gtag/js?id=G-F4XR8YYHSF"
+          ]
+        }
+      }
+    },
+    {
+      "url": "https://desentupebh.com.br/desentupimento-manutencao-fossas/",
+      "nota": 100,
+      "lcp": "0.9 s",
+      "cls": "0.021",
+      "tbt": "20 ms",
+      "fcp": "0.9 s",
+      "dicas": [
+        "Reduce unused JavaScript"
+      ],
+      "auditorias": {
+        "unused-javascript": {
+          "titulo": "Reduce unused JavaScript",
+          "valor": "Est savings of 200 KiB",
+          "nota": 0.5,
+          "itens": [
+            "https://www.googletagmanager.com/gtag/js?id=G-F4XR8YYHSF",
+            "https://www.googletagmanager.com/gtag/js?id=G-F4XR8YYHSF"
+          ]
+        },
+        "image-delivery-insight": {
+          "titulo": "Improve image delivery",
+          "valor": "Est savings of 18 KiB",
+          "nota": 0.5,
+          "itens": [
+            "https://desentupebh.com.br/wp-content/uploads/2026/12/desentupebh-logo_site.png"
           ]
         }
       }
     }
-  ],
-  "antes": [
-    {
-      "url": "https://desentupebh.com.br/",
-      "nota": 100
-    },
-    {
-      "url": "https://desentupebh.com.br/como-limpar-caixa-dagua/",
-      "nota": 88
-    },
-    {
-      "url": "https://desentupebh.com.br/como-limpar-rejunte-de-banheiro/",
-      "nota": 100
-    }
-  ],
-  "correcoes": {
-    "ligadas": {
-      "cache_estatico": true
-    },
-    "motivos": [
-      "arquivos sem cache longo: cache de 1 ano para CSS, JS, fontes e imagens"
-    ]
-  }
+  ]
 }
