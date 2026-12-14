@@ -536,6 +536,13 @@ def run_one(blog: Blog, keyword: str | None = None, dry_run: bool = False,
                 pass
         else:
             registrar(d, "artigo novo (rascunho)", article["h1"], report.get("url"), mudancas)
+    if not existing and not dry_run:  # guia da Amazon publicado -> reviews dos melhores produtos entram na fila, intercalados
+        try:
+            from . import amazon_reviews
+            for m in amazon_reviews.enfileirar(blog):
+                log(d, f"Reviews Amazon: {m}")
+        except Exception as e:  # noqa: BLE001
+            log(d, f"Reviews Amazon: nao enfileirado ({str(e)[:100]})")
     return report
 
 
