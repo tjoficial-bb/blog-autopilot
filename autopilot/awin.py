@@ -130,4 +130,9 @@ def run(blogs=None) -> str:
     novos = [p for p in st["joined"] if p["id"] not in antes] if ja_havia else []
     aviso = avisar(novos, blogs) if novos and blogs else ""
     n = {p["id"]: feed(p["id"], termos=(_termos_otto() if p["id"] == 14336 else None)) for p in st["joined"] if p.get("regiao") in ("DE", "US", "GB", "MX", "ES")}
-    return f"aprovados {len(st['joined'])}, pendentes {len(st['pending'])}, recusados {len(st['rejected'])}; feeds {n} {aviso}"
+    try:
+        from . import nutriprofits
+        npf = f"; nutriprofits feed {nutriprofits.baixar()} itens"
+    except Exception as e:  # noqa: BLE001
+        npf = f"; nutriprofits feed falhou ({e})"
+    return f"aprovados {len(st['joined'])}, pendentes {len(st['pending'])}, recusados {len(st['rejected'])}; feeds {n} {aviso}{npf}"

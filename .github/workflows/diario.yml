@@ -50,6 +50,7 @@ jobs:
       AWIN_API_TOKEN: ${{ secrets.AWIN_API_TOKEN }}
       AWIN_PUBLISHER_ID: ${{ secrets.AWIN_PUBLISHER_ID }}
       AWIN_FEED_KEY: ${{ secrets.AWIN_FEED_KEY }}
+      NUTRIPROFITS_FEED_URL: ${{ secrets.NUTRIPROFITS_FEED_URL }}
       BING_API_KEY: ${{ secrets.BING_API_KEY }}
       ANTHROPIC_ADMIN_KEY: ${{ secrets.ANTHROPIC_ADMIN_KEY }}
       PAGESPEED_API_KEY: ${{ secrets.PAGESPEED_API_KEY }}

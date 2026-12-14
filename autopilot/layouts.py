@@ -299,7 +299,8 @@ def _review(lang, d, link):
     p = d.get("produto") or {}
     href = link(p)
     lista = lambda xs: "<ul>" + "".join(f"<li>{_e(x)}</li>" for x in xs or []) + "</ul>"  # noqa: E731
-    topo = (f'<div class="bap-lx bap-lx-dig"><div class="bap-lx-dhead"><div><p class="bap-lx-kicker">{_e(t["resumo"])}</p>'
+    foto = (f'<a class="bap-lx-pimg" href="{_e(href)}" {REL}><img src="{_e(d.get("imagem"))}" alt="{_e(p.get("nome"))}" loading="lazy" width="200" style="max-width:220px;height:auto;margin:0 0 12px"></a>' if d.get("imagem") else "")
+    topo = (f'<div class="bap-lx bap-lx-dig">{foto}<div class="bap-lx-dhead"><div><p class="bap-lx-kicker">{_e(t["resumo"])}</p>'
             f'<h3 class="bap-lx-title">{_e(p.get("nome"))}</h3><p>{_e(p.get("oque_e"))}</p></div>'
             f'<div class="bap-lx-dscore"><b>{float(p.get("nota") or 0):.1f}</b><span>{_estrelas(p.get("nota"))}</span><small>{_e(t["nota"])}</small></div></div>'
             f'{_btn(href, t["botao_dig"], "bap-lx-big bap-lx-green")}{_aviso(t["aviso_dig"])}</div>')

@@ -62,12 +62,23 @@ def familia_do_artigo(blog: Blog, item: dict, product: Any) -> str | None:
 
 def _dados_digital(blog: Blog, item: dict, product: Any) -> dict:
     info = {k: _attr(product, k) for k in ("name", "selling_points", "guarantee", "offer", "topics")}
-    return llm.structured(
+    feed = {}
+    try:  # feed do NutriProfits: descricao e foto oficiais do produto
+        from . import nutriprofits
+        feed = nutriprofits.por_link(_attr(product, "hoplink")) if str(_attr(product, "network") or "").lower() == "nutriprofits" else {}
+    except Exception:  # noqa: BLE001
+        feed = {}
+    if feed.get("descricao"):
+        info["descricao_oficial_do_feed"] = feed["descricao"][:900]
+    d = llm.structured(
         f"Produto digital de afiliado: {info}\nArtigo do blog {blog.url} (idioma {blog.language_code}) sobre '{item['keyword']}'.\n"
         "Monte o resumo honesto do produto para o leitor, no idioma do blog: o que e, o problema que resolve, o que a pessoa recebe "
         "(so o que constar nas informacoes), para quem e e para quem nao e, garantia (vazio se nao houver), 3 pros e 2 contras reais, "
         "nota da redacao 1.0-5.0 e veredito de 1-2 frases. Nada de promessa de cura ou resultado garantido; nada inventado.",
         ESQ_DIG, model=blog.model, max_tokens=3000, tag="vitrine-digital")
+    if feed.get("imagem"):
+        d["imagem"] = feed["imagem"]
+    return d
 
 
 def _dados_local(blog: Blog, item: dict) -> dict:
