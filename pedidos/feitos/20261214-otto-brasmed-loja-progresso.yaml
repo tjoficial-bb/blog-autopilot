@@ -133,3 +133,13 @@ resultados:
   url: https://brasmed.de/nackenmassagegeraet-test/
   palavras: 2406
   nota: 97.4
+- blog: brasmed
+  keyword: tageslichtlampe test
+  produto: otto-tageslichtlampe
+  publicar: sim
+  erro: "^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/requests/sessions.py\"\
+    , line 784, in send\n    r = adapter.send(request, **kwargs)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\
+    \  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/requests/adapters.py\"\
+    , line 711, in send\n    raise ConnectionError(err, request=request)\nrequests.exceptions.ConnectionError:\
+    \ ('Connection aborted.', RemoteDisconnected('Remote end closed connection without\
+    \ response'))\n"
