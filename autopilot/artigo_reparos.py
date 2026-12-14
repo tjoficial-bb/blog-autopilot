@@ -9,6 +9,7 @@ from __future__ import annotations
 import html as _h
 import json
 import re
+from pathlib import Path
 from datetime import date, datetime
 
 from . import cta, llm
@@ -90,7 +91,7 @@ def _externo(blog: Blog, titulo: str) -> tuple[object | None, list[str]]:
         except Exception as e:  # noqa: BLE001
             sug.append(f"(busca externa falhou: {str(e)[:80]})")
     for arq in ("buygoods", "digistore24", "drcash"):
-        d = read_json(f"data/ofertas/{arq}.json", {})
+        d = read_json(Path(f"data/ofertas/{arq}.json"), {})
         for o in (d.get("ofertas", []) if isinstance(d, dict) else [])[:40]:
             n = str(o.get("nome") or o.get("name") or "")
             if n and any(w in titulo.lower() for w in re.split(r"\W+", str(o.get("nicho", "")).lower()) if len(w) > 4):
