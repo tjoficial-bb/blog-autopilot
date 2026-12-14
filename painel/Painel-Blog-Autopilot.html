@@ -1910,21 +1910,22 @@ document.addEventListener("change",e=>{const c=e.target.dataset?.simc;if(c){cons
   const a=e.target.dataset?.sim;if(!a)return;const[k,f]=a.split(":");const v=e.target.value;(SIM_ST[k]=SIM_ST[k]||{})[f]=(e.target.type==="number"&&v!==""&&k==="_g")?+v:v;simSave();renderSim()});
 
 /* ---------- Vendas e cliques (todas as plataformas de afiliado) ---------- */
-const VD_REDES={webvork:"WebVork",adcombo:"AdCombo",drcash:"Dr Cash",nutriprofits:"NutriProfits",digistore24:"Digistore24",clickbank:"ClickBank",buygoods:"BuyGoods",amazon:"Amazon",awin:"Awin",outras:"Outras"};
+const VD_REDES={webvork:"WebVork",adcombo:"AdCombo",drcash:"Dr Cash",nutriprofits:"NutriProfits",digistore24:"Digistore24",clickbank:"ClickBank",buygoods:"BuyGoods",maxweb:"MaxWeb",amazon:"Amazon",awin:"Awin",outras:"Outras"};
 let VD={f:{site:"todos",rede:"todas",per:"mes",vis:"rede"},dados:null};
 const vdNorm=h=>{try{const u=new URL(h);let sid="";for(const c of["utm_source","sub1","sub_id","subid","t","aff_sub"]){const v=u.searchParams.get(c);if(v){sid=v.replace(/[^A-Za-z0-9_\-]/g,"").slice(0,40);break}}return(u.hostname.toLowerCase()+u.pathname+(sid?"#"+sid:"")).slice(0,120)}catch(e){return""}};
-const vdRedeHost=k=>{const h=k.split("/")[0];return/nplink\.net|nutriprofits/.test(h)?"nutriprofits":/dr\.cash|doctor|drcash/.test(h)?"drcash":/erhhewrh|adcombo/.test(h)?"adcombo":/clickbank/.test(h)?"clickbank":/digistore24|checkout-ds24/.test(h)?"digistore24":/buygoods/.test(h)?"buygoods":/amzn|amazon/.test(h)?"amazon":/awin1|awin\.com/.test(h)?"awin":/#\d{5,}$/.test(k)?"webvork":"outras"};
+const vdRedeHost=k=>{const h=k.split("/")[0];return/nplink\.net|nutriprofits/.test(h)?"nutriprofits":/dr\.cash|doctor|drcash/.test(h)?"drcash":/erhhewrh|adcombo/.test(h)?"adcombo":/clickbank/.test(h)?"clickbank":/digistore24|checkout-ds24/.test(h)?"digistore24":/buygoods/.test(h)?"buygoods":/maxweb|mwzenith/.test(h)?"maxweb":/amzn|amazon/.test(h)?"amazon":/awin1|awin\.com/.test(h)?"awin":/#\d{5,}$/.test(k)?"webvork":"outras"};
 function vdMapa(k){const m={},m2={};(D.blogs[k]?.produtos||[]).forEach(p=>{if(!p.hoplink)return;const n=vdNorm(p.hoplink);if(n){m[n]=p;m2[n.split("#")[0]]=m2[n.split("#")[0]]||p}});return{m,m2}}
 async function vdCarrega(){
-  const R={links:[],arts:[],conv:[],sites:[],meses:new Set(),postbacks:{}};
+  const R={links:[],arts:[],conv:[],sites:[],meses:new Set(),postbacks:{},ev:[],cfg:{},atual:{}};
+  try{R.cfg=(await readJSON('data/plataformas_postback.json')).plataformas||{}}catch(e){}
   for(const k of Object.keys(todosSites())){
     let d=null;try{d=await readJSON(`data/${k}/afiliado_stat.json`)}catch(e){}
     try{await carregaSite(k)}catch(e){}
-    if(!d)continue;R.sites.push(k);const{m,m2}=vdMapa(k);R.postbacks[k]=d.postback||"";
+    if(!d)continue;R.sites.push(k);R.atual[k]=d.atualizado||"";(d.eventos||[]).forEach(e=>{if(!/\|teste$/.test(e.oferta||""))R.ev.push({k,...e})});const{m,m2}=vdMapa(k);R.postbacks[k]=d.postback||"";
     const cls=key=>{const p=m[key]||m2[key.split("#")[0]];return{prod:p?p.name:"(link fora do catálogo)",rede:p?(p.network||"").replace(/[^a-z0-9]/gi,"").toLowerCase()||vdRedeHost(key):vdRedeHost(key)}};
     for(const[mes,o]of Object.entries(d.links||{})){R.meses.add(mes);for(const[key,n]of Object.entries(o))R.links.push({k,mes,key,n,...cls(key)})}
     for(const[mes,o]of Object.entries(d.pags||{}))for(const[pg,ls]of Object.entries(o))for(const[key,n]of Object.entries(ls))R.arts.push({k,mes,pg,key,n,...cls(key)});
-    for(const[mes,o]of Object.entries(d.conv||{}))for(const[ch,c]of Object.entries(o)){const[rd,of]=ch.includes("|")?ch.split("|"):["",ch];const p=(D.blogs[k]?.produtos||[]).find(x=>String(x.offer_id)===String(of)&&(!rd||(x.network||"").toLowerCase().includes(rd)));R.conv.push({k,mes,rede:rd||(p?(p.network||"").toLowerCase():"outras"),of,prod:p?p.name:"oferta "+of,...c})}}
+    for(const[mes,o]of Object.entries(d.conv||{}))for(const[ch,c]of Object.entries(o)){const[rd,of]=ch.includes("|")?ch.split("|"):["",ch];if(of==="teste")continue;const p=(D.blogs[k]?.produtos||[]).find(x=>String(x.offer_id)===String(of)&&(!rd||(x.network||"").toLowerCase().includes(rd)));R.conv.push({k,mes,rede:rd||(p?(p.network||"").toLowerCase():"outras"),of,prod:p?p.name:"oferta "+of,...c})}}
   VD.dados=R;return R}
 function vdMeses(per){const hoje=new Date(),f=d=>d.toISOString().slice(0,7);const a=new Date(hoje.getFullYear(),hoje.getMonth(),1),b=new Date(hoje.getFullYear(),hoje.getMonth()-1,1),c=new Date(hoje.getFullYear(),hoje.getMonth()-2,1);return per==="mes"?[f(a)]:per==="ant"?[f(b)]:[f(a),f(b),f(c)]}
 function vdRender(){
@@ -1935,10 +1936,10 @@ function vdRender(){
   const cl=L.reduce((a,x)=>a+x.n,0),le=C.reduce((a,x)=>a+x.lead,0),cf=C.reduce((a,x)=>a+x.confirmed,0),rj=C.reduce((a,x)=>a+x.rejected,0),rec=C.reduce((a,x)=>a+x.receita,0),pd=Math.max(le,cf);
   const agr=(rows,fk)=>{const o={};rows.forEach(x=>{const k=fk(x);(o[k]=o[k]||{n:0})["n"]+=x.n});return o};
   const cv=(rows,fk)=>{const o={};rows.forEach(x=>{const k=fk(x);const t=(o[k]=o[k]||{lead:0,confirmed:0,rejected:0,receita:0});t.lead+=x.lead;t.confirmed+=x.confirmed;t.rejected+=x.rejected;t.receita+=x.receita});return o};
-  function tabela(fkL,fkC,tit,fkA){const a=agr(L,fkL),c=cv(C,fkC),ks=[...new Set([...Object.keys(a),...Object.keys(c)])].sort((x,y)=>((a[y]?.n||0)+(c[y]?.confirmed||0)*20)-((a[x]?.n||0)+(c[x]?.confirmed||0)*20));
+  function tabela(fkL,fkC,tit,fkA,extra){const a=agr(L,fkL),c=cv(C,fkC),ks=[...new Set([...Object.keys(a),...Object.keys(c),...(extra||[])])].sort((x,y)=>((a[y]?.n||0)+(c[y]?.confirmed||0)*20)-((a[x]?.n||0)+(c[x]?.confirmed||0)*20));
     return `<table style="width:100%;font-size:13px"><thead><tr><th style="text-align:left">${tit}</th><th>Cliques</th><th>Leads</th><th>Confirm.</th><th>Receita</th><th>Cliq→venda</th></tr></thead><tbody>${ks.slice(0,60).map(k=>{const n=a[k]?.n||0,x=c[k]||{lead:0,confirmed:0,receita:0};return`<tr><td>${esc(fkA?fkA(k):k)}</td><td style="text-align:right">${n}</td><td style="text-align:right">${x.lead}</td><td style="text-align:right">${x.confirmed}</td><td style="text-align:right">${x.receita?x.receita.toFixed(2):"–"}</td><td style="text-align:right">${n&&x.confirmed?(100*x.confirmed/n).toFixed(1)+"%":"–"}</td></tr>`}).join("")||'<tr><td colspan="6" class="mut">Sem dados neste filtro.</td></tr>'}</tbody></table>`}
   let corpo="";
-  if(F.vis==="rede")corpo=tabela(x=>x.rede,x=>x.rede,"Plataforma",k=>VD_REDES[k]||k);
+  if(F.vis==="rede")corpo=tabela(x=>x.rede,x=>x.rede,"Plataforma",k=>VD_REDES[k]||k,(F.rede==="todas"?Object.keys(R.cfg):[]));
   else if(F.vis==="prod")corpo=tabela(x=>x.prod,x=>x.prod,"Produto");
   else if(F.vis==="site")corpo=tabela(x=>x.k,x=>x.k,"Site",k=>TODOS[k]?.nome||k);
   else{const o={};A.forEach(x=>{const t=(o[x.pg]=o[x.pg]||{n:0,p:{}});t.n+=x.n;t.p[x.prod]=(t.p[x.prod]||0)+x.n});corpo=`<table style="width:100%;font-size:13px"><thead><tr><th style="text-align:left">Artigo</th><th>Cliques</th><th style="text-align:left">Produto mais clicado</th></tr></thead><tbody>${Object.entries(o).sort((a,b)=>b[1].n-a[1].n).slice(0,60).map(([pg,t])=>`<tr><td style="word-break:break-all">${esc(pg)}</td><td style="text-align:right">${t.n}</td><td>${esc(Object.entries(t.p).sort((a,b)=>b[1]-a[1])[0][0])}</td></tr>`).join("")||'<tr><td colspan="3" class="mut">Sem dados neste filtro.</td></tr>'}</tbody></table><div class="mut" style="font-size:12px">Receita por artigo não existe: a venda é registrada na oferta, não no artigo. Aqui vê quais artigos geram clique.</div>`}
@@ -1951,8 +1952,18 @@ function vdRender(){
    <div class="row" style="gap:6px;flex-wrap:wrap;margin-bottom:8px">${chip("rede","Por plataforma")}${chip("prod","Por produto")}${chip("art","Por artigo")}${chip("site","Por site")}</div>
    <div style="background:#fff7ed;border-radius:12px;padding:10px 12px;margin-bottom:8px"><b>${cl}</b> cliques · <b>${pd}</b> leads/pedidos · <b>${cf}</b> confirmados · <b>${rj}</b> recusados · receita <b>${rec.toFixed(2)}</b> <span class="mut">(na moeda de cada plataforma)</span> · clique→venda ${cl&&cf?(100*cf/cl).toFixed(1):0}%</div>
    ${corpo}
-   <details style="margin-top:12px"><summary><b>Ligar as vendas (postback)</b>: sem isso só aparecem cliques</summary><div style="font-size:13px">${vdPostbacks(R)}</div></details>
-   <p class="mut" style="font-size:12px">Cliques: contados em cada site, para qualquer plataforma (só links de afiliado, sem cookie). Vendas: chegam por postback da plataforma; a Amazon, o Digistore24, o ClickBank, o NutriProfits e o Dr Cash entram só com cliques por enquanto.</p>`}
+   ${vdStatus(R)}
+   <details style="margin-top:12px"><summary><b>Como as vendas chegam (postback)</b></summary><div style="font-size:13px">${vdPostbacks(R)}</div></details>
+   <p class="mut" style="font-size:12px">Cliques: contados em cada site, para qualquer plataforma (só links de afiliado, sem cookie). Vendas: chegam por postback da plataforma. Só a Amazon, a Awin e o NutriProfits ficam apenas com cliques (não avisam venda por URL).</p>`}
+function vdStatus(R){
+  const rec={};R.conv.forEach(x=>{rec[x.rede]=(rec[x.rede]||0)+x.lead+x.confirmed+x.rejected});
+  const ls=Object.entries(R.cfg).map(([r,c])=>`<tr><td>${esc(VD_REDES[r]||r)}</td><td>${c.ligado?'<span class="tag ok">ligado</span>':'<span class="tag">só cliques</span>'}</td><td style="font-size:12px">${esc(c.destino||"–")}</td><td style="text-align:right">${c.ligado?(rec[r]||0):"–"}</td></tr>`).join("");
+  const ev=R.ev.sort((a,b)=>(b.t||"").localeCompare(a.t||"")).slice(0,10).map(e=>`<tr><td>${esc(e.t||"")}</td><td>${esc(TODOS[e.k]?.nome||e.k)}</td><td>${esc(e.oferta||"")}</td><td>${esc(e.status||"")}</td><td style="text-align:right">${e.payout||"–"}</td></tr>`).join("");
+  const at=Object.entries(R.atual).map(([k,v])=>`${esc(TODOS[k]?.nome||k)} ${esc((v||"").replace("T"," ").slice(0,16))}`).join(" · ");
+  return `<h3 style="margin:14px 0 6px">Plataformas ligadas</h3><table style="width:100%;font-size:13px"><thead><tr><th style="text-align:left">Plataforma</th><th>Postback</th><th style="text-align:left">Vai para</th><th>Eventos no mês</th></tr></thead><tbody>${ls||'<tr><td colspan="4" class="mut">Sem configuração.</td></tr>'}</tbody></table>
+  <h3 style="margin:14px 0 6px">Últimas vendas e leads recebidos</h3>${ev?`<table style="width:100%;font-size:13px"><thead><tr><th style="text-align:left">Quando (UTC)</th><th style="text-align:left">Site</th><th style="text-align:left">Oferta</th><th>Status</th><th>Valor</th></tr></thead><tbody>${ev}</tbody></table>`:'<p class="mut" style="margin:0">Nenhum evento chegou ainda. Os postbacks foram ligados em 14/12; a primeira venda de cada plataforma aparece aqui.</p>'}
+  <p class="mut" style="font-size:12px;margin:8px 0 0">Última leitura dos sites: ${at||"–"}. A leitura roda todo dia; para ver agora, use Medir agora abaixo.</p>
+  <button class="b s" id="vdMedir" style="margin-top:6px">Medir agora</button>`}
 function vdPostbacks(R){
   const k0=R.sites.find(k=>R.postbacks[k]);if(!k0)return'<span class="mut">Disponível depois da primeira leitura dos sites.</span>';
   const base=R.postbacks[k0].split("?")[0]+"?";
@@ -1961,7 +1972,7 @@ function vdPostbacks(R){
   h+=`<p><b>WebVork</b>: cada stream tem 4 campos de postback (criação, confirmação, rejeição, lixo). Use a URL com o código da oferta e o status certo. Exemplo para ${esc(wv[0]?.name||"uma oferta")}:<br><code style="word-break:break-all">${esc(base)}rede=webvork&oferta=${esc(wv[0]?.offer_id||"ID")}&status=confirmed&payout=${esc(wv[0]?.pagamento||"")}</code><br>Criação: status=lead · Confirmação: status=confirmed · Rejeição e lixo: status=rejected. Troque o código da oferta em cada stream (${wv.map(p=>esc(p.name)+" "+p.offer_id).join(", ")||"—"}).</p>`;
   return h+`<p class="mut">A URL não leva chave: o site só aceita redes conhecidas e limita as chamadas.</p>`}
 document.addEventListener("change",e=>{const f=e.target.dataset?.vdf;if(!f)return;VD.f[f]=e.target.value;vdRender()});
-document.addEventListener("click",e=>{const v=e.target.dataset?.vdv;if(v){VD.f.vis=v;vdRender()}if(e.target.id==="vdRecalc")vdCalc()});
+document.addEventListener("click",e=>{const v=e.target.dataset?.vdv;if(v){VD.f.vis=v;vdRender()}if(e.target.id==="vdRecalc")vdCalc();if(e.target.id==="vdMedir")acao("seo-saude","brasmed","medicao")});
 async function vdCalc(){const el=$("vdBody");if(!el)return;el.innerHTML='<p class="mut">Lendo os sites...</p>';try{await vdCarrega();if(!VD.dados.sites.length){el.innerHTML='<p class="mut">Ainda sem dados. A leitura roda todo dia; para já, rode "medicao" (ações rápidas) e volte aqui.</p>';return}vdRender()}catch(err){el.innerHTML='<p class="mut">Não consegui ler ('+esc(String(err.message||err))+').</p>'}}
 /* ---------- Velocidade do site ---------- */
 const VEL_OPC=[["cache_estatico","Cache longo (1 ano) para CSS, JS, fontes e imagens"],["defer_js","Carregar scripts depois (defer), menos o jQuery"],["sem_gravatar","Sem avatar do Gravatar (pedido externo)"],["sem_emoji","Sem script de emoji do WordPress"],["sem_embeds","Sem script de embeds do WordPress"]];

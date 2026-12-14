@@ -1,0 +1,55 @@
+{
+ "atualizado": "2026-12-14",
+ "plataformas": {
+  "webvork": {
+   "ligado": true,
+   "destino": "brasmed.de",
+   "obs": "14 streams, postback de lead, confirmação e rejeição"
+  },
+  "adcombo": {
+   "ligado": true,
+   "destino": "brasmed.com.mx",
+   "obs": "postback global (o filtrify.io deixou de receber)"
+  },
+  "drcash": {
+   "ligado": true,
+   "destino": "brasmed.de",
+   "obs": "postback global; vendas do México também caem no brasmed.de"
+  },
+  "digistore24": {
+   "ligado": true,
+   "destino": "brasmed.de, brasmed.com.mx e mywebsiteofficial.com",
+   "obs": "uma conexão por site, filtrada pelos produtos de cada um"
+  },
+  "clickbank": {
+   "ligado": true,
+   "destino": "mywebsiteofficial.com e thedogbehaviorexpert.com",
+   "obs": "compra e upsell; reembolso o ClickBank não avisa"
+  },
+  "buygoods": {
+   "ligado": true,
+   "destino": "mywebsiteofficial.com",
+   "obs": "compra e reembolso, sem separar produto"
+  },
+  "maxweb": {
+   "ligado": true,
+   "destino": "thedogbehaviorexpert.com",
+   "obs": "compra e reembolso, sem separar produto"
+  },
+  "nutriprofits": {
+   "ligado": false,
+   "destino": "",
+   "obs": "a plataforma só aceita Pixel e Google Tag Manager; só cliques"
+  },
+  "amazon": {
+   "ligado": false,
+   "destino": "",
+   "obs": "não avisa venda por URL; só cliques"
+  },
+  "awin": {
+   "ligado": false,
+   "destino": "",
+   "obs": "não avisa venda por URL; só cliques"
+  }
+ }
+}
