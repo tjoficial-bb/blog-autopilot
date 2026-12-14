@@ -1,6 +1,6 @@
 {
   "blog": "brasmed_mx",
-  "atualizado": "2026-12-14T06:10:36",
+  "atualizado": "2026-12-14T11:31:55",
   "fonte": "search_console",
   "avisos": [
     "DataForSEO: DataForSEO dataforseo_labs/google/ranked_keywords/live: HTTP 402 {\"version\":\"0.1.20261210\",\"status_code\":20000,\"status_message\":\"Ok.\",\"time\":\"0 sec.\",\"cost\":0,\"tasks_count\":1,\"tasks_error\":1,\"tasks\":["
@@ -9,6 +9,13 @@
     "robots_bloqueia": false,
     "noindex_no_site": false,
     "sitemaps": [
+      {
+        "url": "https://brasmed.com.mx/sitemap_index.xml",
+        "enviado": "2026-12-14T06:39:12.377Z",
+        "lido": "2026-12-14T06:39:13.883Z",
+        "erros": 0,
+        "avisos": 0
+      },
       {
         "url": "https://brasmed.com.mx/wp-sitemap.xml",
         "enviado": "2026-12-14T05:51:28.053Z",
@@ -172,7 +179,7 @@
       {
         "url": "https://brasmed.com.mx/cafe-para-bajar-de-peso-mct-recetas/",
         "veredito": "NEUTRAL",
-        "estado": "URL is unknown to Google",
+        "estado": "Discovered - currently not indexed",
         "ultimo_rastreio": null
       },
       {
@@ -249,21 +256,21 @@
       },
       {
         "url": "https://brasmed.com.mx/cuidado-de-la-vista/",
-        "veredito": "NEUTRAL",
-        "estado": "URL is unknown to Google",
-        "ultimo_rastreio": null
+        "veredito": "PASS",
+        "estado": "Submitted and indexed",
+        "ultimo_rastreio": "2026-12-14T07:20:43Z"
       },
       {
         "url": "https://brasmed.com.mx/es-normal-que-se-caiga-el-cabello-todos-los-dias/",
-        "veredito": "NEUTRAL",
-        "estado": "URL is unknown to Google",
-        "ultimo_rastreio": null
+        "veredito": "PASS",
+        "estado": "Submitted and indexed",
+        "ultimo_rastreio": "2026-12-14T07:16:06Z"
       },
       {
         "url": "https://brasmed.com.mx/tensiometro-digital-guia-de-compra/",
-        "veredito": "NEUTRAL",
-        "estado": "URL is unknown to Google",
-        "ultimo_rastreio": null
+        "veredito": "PASS",
+        "estado": "Submitted and indexed",
+        "ultimo_rastreio": "2026-12-14T07:15:53Z"
       }
     ]
   },
@@ -274,43 +281,48 @@
       "url": "https://brasmed.com.mx/cuidado-de-la-vista/",
       "titulo": "Salud ocular y cuidado de la vista: guía práctica para tus ojos",
       "data": "2026-12-14",
-      "palavras": 335
+      "palavras": 335,
+      "produto": ""
     },
     {
       "id": 730,
       "url": "https://brasmed.com.mx/es-normal-que-se-caiga-el-cabello-todos-los-dias/",
       "titulo": "Es normal que se caiga el cabello todos los días: cuánto es normal y cuándo preocuparse",
       "data": "2026-12-14",
-      "palavras": 4213
+      "palavras": 4420,
+      "produto": "np-folisin-mx"
     },
     {
       "id": 679,
       "url": "https://brasmed.com.mx/tensiometro-digital-guia-de-compra/",
       "titulo": "Tensiómetro digital: guía de compra 2026, brazo vs. muñeca y cómo elegir el correcto",
       "data": "2026-12-14",
-      "palavras": 5287
+      "palavras": 5287,
+      "produto": ""
     },
     {
       "id": 586,
       "url": "https://brasmed.com.mx/salud-ocular-cuidado-de-los-ojos/",
-      "titulo": "Salud ocular y cuidado de los ojos: cómo cuidar la vista en la vida diaria",
+      "titulo": "Salud ocular: guía completa para cuidar tus ojos en 2026",
       "data": "2026-12-13",
-      "palavras": 686,
-      "produto": ""
+      "palavras": 3924,
+      "produto": "dc-oculax"
     },
     {
       "id": 598,
       "url": "https://brasmed.com.mx/piernas-cansadas-causas-y-como-aliviar/",
       "titulo": "Piernas cansadas: causas, síntomas y hábitos para aliviar la pesadez en 2026",
       "data": "2026-12-13",
-      "palavras": 4547
+      "palavras": 4547,
+      "produto": "dc-28588"
     },
     {
       "id": 593,
       "url": "https://brasmed.com.mx/tratamiento-de-hemorroides-opciones-y-cuando-ir-al-medico/",
       "titulo": "Tratamiento de hemorroides: opciones, remedios caseros y cuándo acudir al médico",
       "data": "2026-12-13",
-      "palavras": 4116
+      "palavras": 4116,
+      "produto": "dc-27517"
     },
     {
       "id": 359,
@@ -358,7 +370,7 @@
       "titulo": "Suplementos para bajar de peso: qué dice la ciencia, qué ingredientes sirven y cómo elegir con seguridad",
       "data": "2026-12-06",
       "palavras": 5819,
-      "produto": "np-piperinox-mx"
+      "produto": "np-fat-burn-mx"
     },
     {
       "id": 272,
@@ -381,7 +393,8 @@
       "url": "https://brasmed.com.mx/precio-consulta-oftalmologica-mexico/",
       "titulo": "Precio consulta oftalmológica México 2026: cuánto cuesta una consulta con oftalmólogo",
       "data": "2026-12-06",
-      "palavras": 4642
+      "palavras": 4642,
+      "produto": ""
     },
     {
       "id": 250,
@@ -404,14 +417,16 @@
       "url": "https://brasmed.com.mx/sindrome-visual-informatico-que-es-sintomas-causas/",
       "titulo": "Síndrome visual informático: qué es, síntomas, causas y cómo cuidar tus ojos frente a la pantalla",
       "data": "2026-12-06",
-      "palavras": 4819
+      "palavras": 4819,
+      "produto": ""
     },
     {
       "id": 242,
       "url": "https://brasmed.com.mx/parpadeo-al-usar-celular-causas-y-como-cuidar-tus-ojos/",
       "titulo": "Parpadeo al usar celular: por qué pasa, qué dice la ciencia y cómo cuidar tus ojos",
       "data": "2026-12-06",
-      "palavras": 4688
+      "palavras": 4688,
+      "produto": ""
     },
     {
       "id": 237,
@@ -426,7 +441,8 @@
       "url": "https://brasmed.com.mx/como-acomodar-la-pantalla-de-la-computadora-para-la-vista/",
       "titulo": "Cómo acomodar la pantalla de la computadora para la vista: guía de ajuste paso a paso",
       "data": "2026-12-06",
-      "palavras": 4347
+      "palavras": 4347,
+      "produto": ""
     },
     {
       "id": 226,
@@ -449,7 +465,8 @@
       "url": "https://brasmed.com.mx/alimentos-buenos-para-la-vista/",
       "titulo": "Alimentos buenos para la vista: guía completa para cuidar tus ojos en 2026",
       "data": "2026-12-06",
-      "palavras": 3788
+      "palavras": 3788,
+      "produto": ""
     },
     {
       "id": 200,
@@ -480,14 +497,16 @@
       "url": "https://brasmed.com.mx/luteina-zeaxantina-astaxantina-para-que-sirve/",
       "titulo": "Luteína, zeaxantina y astaxantina: para qué sirve cada una",
       "data": "2026-12-05",
-      "palavras": 4881
+      "palavras": 4881,
+      "produto": ""
     },
     {
       "id": 169,
       "url": "https://brasmed.com.mx/gotas-para-ojos-cansados-como-elegir/",
       "titulo": "Gotas para ojos cansados: cómo elegir las mejores según ingredientes y uso",
       "data": "2026-12-05",
-      "palavras": 5010
+      "palavras": 5010,
+      "produto": ""
     },
     {
       "id": 164,
@@ -534,14 +553,16 @@
       "url": "https://brasmed.com.mx/luteina-y-zeaxantina-que-es-la-luteina-y-para-que-sirve/",
       "titulo": "Luteína y zeaxantina: qué es la luteína, para qué sirve y qué dice la evidencia",
       "data": "2026-09-04",
-      "palavras": 4498
+      "palavras": 4498,
+      "produto": ""
     },
     {
       "id": 59,
       "url": "https://brasmed.com.mx/ojos-cansados-fatiga-ocular-sintomas-y-causas/",
       "titulo": "Fatiga ocular: síntomas, causas y cómo aliviarla",
       "data": "2026-09-04",
-      "palavras": 5837
+      "palavras": 5837,
+      "produto": ""
     },
     {
       "id": 55,
@@ -556,7 +577,8 @@
       "url": "https://brasmed.com.mx/ojo-seco-sintomas-y-tratamiento-ojos-secos-al-despertar/",
       "titulo": "Ojo seco: síntomas y tratamiento, ojos secos al despertar",
       "data": "2026-09-04",
-      "palavras": 5501
+      "palavras": 5501,
+      "produto": ""
     },
     {
       "id": 46,
@@ -571,7 +593,8 @@
       "url": "https://brasmed.com.mx/vitaminas-para-los-ojos-suplemento-para-mejorar-la-vista/",
       "titulo": "Vitaminas para los ojos: ¿suplemento para mejorar la vista?",
       "data": "2026-09-04",
-      "palavras": 5263
+      "palavras": 5263,
+      "produto": ""
     }
   ],
   "plugins": [
@@ -583,7 +606,7 @@
     {
       "nome": "Blog Autopilot Helper",
       "ativo": true,
-      "versao": "1.88"
+      "versao": "1.95"
     },
     {
       "nome": "Kirki",
@@ -2632,8 +2655,8 @@
       "vol": 1600
     },
     "https://brasmed.com.mx/salud-ocular-cuidado-de-los-ojos/": {
-      "kw": "salud ocular y cuidado de los ojos",
-      "vol": 0
+      "kw": "salud ocular",
+      "vol": 260
     },
     "https://brasmed.com.mx/piernas-cansadas-causas-y-como-aliviar/": {
       "kw": "piernas cansadas",
