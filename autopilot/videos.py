@@ -261,7 +261,8 @@ def escolher(blog: Blog, n: int, so_sem_video: bool = False) -> list[dict]:
     reg = read_json(blog.data_dir / "videos.json", {})
     posts = [p for p in wp.all_posts() if not (so_sem_video and str(p["id"]) in reg)]
     recente = (datetime.now() - timedelta(days=7)).strftime("%Y-%m-%d")
-    ordem = sorted(posts, key=lambda p: (str(p.get("date", ""))[:10] < recente, -((kp.get(p["link"]) or {}).get("vol") or 0)))
+    guia = lambda p: "bap-lx" in str((p.get("content") or {}).get("rendered") or "") or "bap-amz" in str((p.get("content") or {}).get("rendered") or "")  # noqa: E731
+    ordem = sorted(posts, key=lambda p: (not guia(p), str(p.get("date", ""))[:10] < recente, -((kp.get(p["link"]) or {}).get("vol") or 0)))  # guias de compra primeiro
     return [{"id": p["id"], "link": p["link"]} for p in ordem[:n]]
 
 

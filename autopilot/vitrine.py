@@ -77,6 +77,29 @@ def _dados_local(blog: Blog, item: dict) -> dict:
         ESQ_LOCAL, model=blog.model, max_tokens=2500, tag="vitrine-local")
 
 
+def _schema_guia(blog: Blog, item: dict, dados: dict) -> str:
+    """JSON-LD do guia de compra: ItemList de produtos, cada um com avaliacao EDITORIAL da redacao (sem preco nem estrelas da Amazon)."""
+    import json as _json
+    ps = sorted(dados.get("produtos") or [], key=lambda x: -float(x.get("nota") or 0))
+    if len(ps) < 2:
+        return ""
+    org = {"@type": "Organization", "name": str(blog.get("name") or blog.url), "url": blog.url}
+    itens = []
+    for i, pr in enumerate(ps, 1):
+        nota = float(pr.get("nota") or 0)
+        escala = 5 if nota <= 5 else 10
+        prod = {"@type": "Product", "name": pr["nome"], "brand": {"@type": "Brand", "name": pr.get("marca") or pr["nome"].split()[0]},
+                "description": (pr.get("resumo") or "")[:300],
+                "review": {"@type": "Review", "author": org, "reviewBody": (pr.get("veredito") or pr.get("resumo") or "")[:300],
+                           "reviewRating": {"@type": "Rating", "ratingValue": round(nota, 1), "bestRating": escala, "worstRating": 1}}}
+        if pr.get("imagem"):
+            prod["image"] = pr["imagem"]
+        itens.append({"@type": "ListItem", "position": i, "item": prod})
+    ld = {"@context": "https://schema.org", "@type": "ItemList", "name": item.get("keyword") or "", "itemListOrder": "https://schema.org/ItemListOrderDescending",
+          "numberOfItems": len(itens), "itemListElement": itens}
+    return '\n<script type="application/ld+json">' + _json.dumps(ld, ensure_ascii=False).replace("</", "<\\/") + "</script>"
+
+
 def aplicar(blog: Blog, item: dict, product: Any, final_html: str) -> tuple[str, str | None]:
     """Devolve (html, modelo usado ou None)."""
     fam = familia_do_artigo(blog, item, product)
@@ -159,6 +182,7 @@ def aplicar(blog: Blog, item: dict, product: Any, final_html: str) -> tuple[str,
         novo = layouts.inserir(final_html, partes)
         if fam == "fisico":  # guia de compra: sem fotos de banco de imagens no corpo (nao mostram o produto); so as imagens dos produtos
             novo = re.sub(r'<figure class="bap-figure">.*?</figure>', "", novo, flags=re.S)
+            novo += _schema_guia(blog, item, dados)  # ItemList + Product/Review editorial: estrelas e lista no Google
         if False:  # (desativado) fotos do corpo com link
             try:
                 top = dados["produtos"][0] if modelo == "produto" else sorted(dados["produtos"], key=lambda x: -float(x.get("nota") or 0))[0]
@@ -202,6 +226,9 @@ def refazer_layout(blog: Blog, post_url: str) -> str:
         if ("bap-lx" in cls or "bap-sv-" in cls) and not div.find_parent(lambda t: t.name == "div" and "bap-lx" in " ".join(t.get("class") or [])):
             div.decompose()
             tirados += 1
+    for sc in sopa.find_all("script", attrs={"type": "application/ld+json"}):
+        if '"ItemList"' in sc.get_text() and '"Review"' in sc.get_text():
+            sc.decompose()
     limpo = str(sopa)
     item = {"keyword": alvo["title"]["rendered"], "intent": "transactional", "layout": None}
     try:  # pauta de guia de compra da Amazon: usa os dados da fila (palavra-chave e layout)
