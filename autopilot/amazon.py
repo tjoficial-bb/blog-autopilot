@@ -135,7 +135,7 @@ def escolher_produtos(blog: Blog, keyword: str, n: int = 5, foco: bool = False) 
               "- nota: nota da redacao de 1.0 a 5.0 (criterio proprio, nunca as estrelas da Amazon).\n"
               "- dados: 3 a 5 especificacoes objetivas (tamanho, potencia, dose, material...). Nunca preco.\n"
               "- veredito: 1 frase de conclusao da redacao sobre o produto.\n"
-              "- criterios: 4 notas de 0 a 10 com os MESMOS nomes para todos os produtos (ex.: precisao, uso, recursos, custo-beneficio).\n"
+              "- criterios: 4 notas de 0 a 10 com os MESMOS nomes para todos os produtos (escritos SEMPRE no idioma do blog; ex. em ingles: accuracy, ease of use, features, value for money; em alemao: Genauigkeit, Bedienung, Funktionen, Preis-Leistung; em espanhol: precision, facilidad de uso, funciones, relacion calidad-precio).\n"
               "- dados: use as MESMAS chaves para todos os produtos (para a tabela comparativa); recurso sim/nao como 'ja'/'yes'/'sí'.\n"
               "- pros 3, contras 2, honestos. Nada de promessa de cura. Textos no idioma do blog.\n"
               "- como_escolhemos: 2 frases no idioma do blog explicando os criterios.")

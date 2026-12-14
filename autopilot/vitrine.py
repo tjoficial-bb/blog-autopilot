@@ -215,6 +215,17 @@ def refazer_layout(blog: Blog, post_url: str) -> str:
                 break
     except Exception:  # noqa: BLE001
         pass
+    if item.get("origem") == "amazon_us":  # guia de compra da Amazon: sem botoes de outras redes e sem caracteres de outro idioma
+        sopa2 = BeautifulSoup(limpo, "html.parser")
+        for a in sopa2.find_all("a", href=re.compile(r"hop\.clickbank\.net|digistore24\.com/redir|buygoods|getdentabiome")):
+            if a.decomposed or a.attrs is None:
+                continue
+            nó = a.find_parent("div", class_=lambda c: bool(c) and any(x.startswith("bap-") for x in c.split()))
+            if nó is not None:
+                nó.decompose()
+            else:
+                (a.find_parent("p") or a).decompose()
+        limpo = re.sub(r"[\u3400-\u9fff]+", "position", str(sopa2))
     novo, modelo = aplicar(blog, item, None, limpo)
     if not modelo:
         raise RuntimeError("Este site nao esta marcado como site de aluguel (Ajustes > Tipo deste site)")
