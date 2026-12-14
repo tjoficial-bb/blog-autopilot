@@ -628,6 +628,25 @@ def main() -> None:
         print("AUDITORIA DE CONTEUDO:", *auditoria_conteudo.rodar(blogs, args.blog or ""), sep="\n  ")
         return
 
+    if args.acao == "seo-saude" and ((args.kw or "").startswith(("cta|", "meta|")) or (args.kw or "") == "reparos"):
+        from autopilot import artigo_reparos
+        kw = args.kw or ""
+        for key, b in blogs.items():
+            if (args.blog and key != args.blog) or not os.getenv(b.get("wp_password_env") or "", ""):
+                continue
+            try:
+                if kw == "reparos":
+                    res = artigo_reparos.automatico(b)
+                elif kw.startswith("cta|"):
+                    _, u, pid = (kw.split("|") + ["auto"])[:3]
+                    res = artigo_reparos.ligar(b, u.strip(), (pid or "auto").strip())
+                else:
+                    res = artigo_reparos.meta(b, kw.split("|", 1)[1].strip())
+                print(f"[{key}] REPAROS:", *res, sep="\n  ", flush=True)
+            except Exception:  # noqa: BLE001
+                print(f"[{key}] ERRO reparos: {traceback.format_exc()[-400:]}")
+        return
+
     if args.acao == "seo-saude" and (args.kw or "") == "amazon-reviews-otimizar":
         from autopilot import amazon_reviews
         for key, b in blogs.items():

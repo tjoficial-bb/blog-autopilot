@@ -49,14 +49,17 @@ def _plano(blog: Blog, lote: list[dict], kws: dict[str, str]) -> list[dict]:
     return d.get("itens") or []
 
 
-def melhorar(blog: Blog, refazer: bool = False, limite: int = 400) -> list[str]:
+def melhorar(blog: Blog, refazer: bool = False, limite: int = 400, so_url: str = "") -> list[str]:
     wp = WordPress(blog)
     feitos = read_json(blog.data_dir / "titulos_cliques.json", {})
     kp = (read_json(blog.data_dir / "seo.json", {}).get("kw_principal") or {})
     kws = {u: (v or {}).get("kw", "") for u, v in kp.items()}
     posts = []
+    alvo = so_url.rstrip("/")
     for p in wp.all_posts():
         pid = str(p["id"])
+        if alvo and p["link"].rstrip("/") != alvo and not (alvo.endswith(f"?p={pid}")):
+            continue
         if pid in feitos and not refazer:
             continue
         posts.append({"id": p["id"], "link": p["link"], "titulo": _h.unescape(re.sub(r"<[^>]+>", "", p["title"]["rendered"])).strip()})
