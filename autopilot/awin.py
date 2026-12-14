@@ -136,3 +136,24 @@ def run(blogs=None) -> str:
     except Exception as e:  # noqa: BLE001
         npf = f"; nutriprofits feed falhou ({e})"
     return f"aprovados {len(st['joined'])}, pendentes {len(st['pending'])}, recusados {len(st['rejected'])}; feeds {n} {aviso}{npf}"
+
+
+def procurar(regioes=("US",), palavras=("pet", "dog", "puppy", "canine", "animal", "paw")) -> list[str]:
+    """Programas que o publisher ainda nao ingressou, filtrados por regiao e palavras (nome, descricao, setor)."""
+    out = []
+    ach = []
+    for rel in ("notjoined",):
+        r = requests.get(f"{BASE}/publishers/{_pub()}/programmes", params={"relationship": rel}, headers=_h(), timeout=120)
+        if not r.ok:
+            return [f"erro HTTP {r.status_code}"]
+        todos = r.json()
+        out.append(f"{len(todos)} programas {rel}")
+        for p in todos:
+            reg = (p.get("primaryRegion") or {}).get("countryCode")
+            txt = " ".join(str(p.get(k) or "") for k in ("name", "description", "displayUrl", "primarySector", "sector")).lower()
+            if reg in regioes and any(w in txt for w in palavras):
+                ach.append({"id": p.get("id"), "nome": p.get("name"), "regiao": reg, "url": p.get("displayUrl"),
+                            "setor": p.get("primarySector") or p.get("sector"), "descricao": (p.get("description") or "")[:200]})
+    write_json(DATA_DIR / "ofertas" / "awin_pets_us.json", {"atualizado": now(), "programas": ach})
+    out += [f"{a['id']} | {a['nome']} | {a['url']} | {a['setor']}" for a in ach]
+    return out

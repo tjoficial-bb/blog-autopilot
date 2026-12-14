@@ -683,6 +683,10 @@ def main() -> None:
             except Exception as e:  # noqa: BLE001
                 print(f"FOTOS-PRODUTO {_b.key}: falhou ({type(e).__name__}: {e})", flush=True)
         return
+    if args.acao == "seo-saude" and (args.kw or "") == "awin-pets":
+        from autopilot import awin
+        print("AWIN-PETS:", *awin.procurar(), sep="\n  ", flush=True)
+        return
     if args.acao == "seo-saude" and (args.kw or "") == "paises":
         from autopilot import paises
         print("PAISES:", *paises.comparar(), sep="\n  ", flush=True)
