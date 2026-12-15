@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Blog Autopilot Helper
  * Description: Blog Autopilot: campos SEO (Rank Math/Yoast/All in One SEO) pela API, barra de CTA no celular, robots.txt liberado para IAs, /llms.txt e aviso IndexNow (Bing/ChatGPT) ao publicar.
- * Version: 2.0
+ * Version: 2.1
  *
  * Instalacao: envie este arquivo para wp-content/mu-plugins/ (crie a pasta se nao existir).
  * Ou compacte em .zip e instale em Plugins > Adicionar novo > Enviar plugin.
@@ -19,7 +19,7 @@ if (defined('BAP_CARREGADO') || function_exists('bap_indexnow_key')) {
     return;
 }
 define('BAP_CARREGADO', __FILE__);
-defined('BAP_VERSION') || define('BAP_VERSION', '2.0');
+defined('BAP_VERSION') || define('BAP_VERSION', '2.1');
 // Seguranca: se este arquivo causar um erro fatal, volta sozinho para a copia anterior (.bak) no proximo acesso
 register_shutdown_function(function () {
     $e = error_get_last();
@@ -2562,7 +2562,7 @@ add_action('wp_footer', function () {
        . 'document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a)return;var x;try{x=new URL(a.href,location.href)}catch(_){return}'
        . 'if(!/^https?:$/.test(x.protocol)||x.hostname===h||x.hostname.slice(-h.length)===h)return;'
        . 'var i=Math.random().toString(36).slice(2,8)+Date.now().toString(36).slice(-4),ps=' . wp_json_encode(bap_cid_params()) . ',pn="";for(var q in ps){if(x.hostname.indexOf(q)>-1){pn=ps[q];break}}'
-       . 'var d=JSON.stringify({u:x.href,p:location.pathname,i:i});if(!pn&&(x.searchParams.get("target")||"").length>30&&!x.searchParams.get("subid"))pn="subid";if(!pn&&/^\\d{5,7}$/.test(x.searchParams.get("utm_source")||"")&&!x.searchParams.get("utm_content"))pn="utm_content";if(pn){try{x.searchParams.set(pn,i);a.href=x.href}catch(_){}}if(!(navigator.sendBeacon&&navigator.sendBeacon(u,new Blob([d],{type:"application/json"}))))fetch(u,{method:"POST",headers:{"Content-Type":"application/json"},body:d,keepalive:true})},true)}catch(_){}})();</script>';
+       . 'var d=JSON.stringify({u:x.href,p:location.pathname,i:i});if(!pn&&x.searchParams.get("sub1")&&!x.searchParams.get("sub2"))pn="sub2";if(!pn&&(x.searchParams.get("target")||"").length>30&&!x.searchParams.get("subid"))pn="subid";if(!pn&&/^\\d{5,7}$/.test(x.searchParams.get("utm_source")||"")&&!x.searchParams.get("utm_content"))pn="utm_content";if(pn){try{x.searchParams.set(pn,i);a.href=x.href}catch(_){}}if(!(navigator.sendBeacon&&navigator.sendBeacon(u,new Blob([d],{type:"application/json"}))))fetch(u,{method:"POST",headers:{"Content-Type":"application/json"},body:d,keepalive:true})},true)}catch(_){}})();</script>';
 }, 41);
 add_action('template_redirect', function () {
     $p = trim((string) parse_url(isset($_SERVER['REQUEST_URI']) ? $_SERVER['REQUEST_URI'] : '', PHP_URL_PATH), '/');
