@@ -195,3 +195,45 @@ def automatico(blog: Blog, limite: int = 3) -> list[str]:
     except Exception as e:  # noqa: BLE001
         out.append(f"titulos: {str(e)[:100]}")
     return out
+
+
+def _tem_cta(rend: str) -> bool:
+    return bool(AFF.search(rend) or any(m in rend for m in ("bap-cta", "bap-lx", "bap-amz", "bap-pfoto", "bap-figure", "bap-hm")))
+
+
+def sem_cta(blog: Blog, corrigir: bool = False, limite: int = 15) -> list[str]:
+    """Auditoria: artigos publicados sem nenhum CTA/link de afiliado. Com corrigir, liga produto + CTA (ate `limite` por rodada)."""
+    if blog.key == "desentupebh" or not _catalogo(blog):
+        return ["site sem afiliado: nada a fazer"]
+    wp = WordPress(blog)
+    sem = []
+    total = 0
+    for p in wp.all_posts():
+        total += 1
+        rend = (p.get("content") or {}).get("rendered", "")
+        if not _tem_cta(rend):
+            sem.append(p)
+    out = [f"{len(sem)} de {total} artigos sem CTA/link de afiliado"]
+    feitos = 0
+    sem_produto: list[str] = []
+    for p in sem:
+        titulo = _h.unescape(re.sub(r"<[^>]+>", "", p["title"]["rendered"]))
+        if not corrigir:
+            out.append(f"  - {titulo[:70]} | {p['link']}")
+            continue
+        if feitos >= limite:
+            break
+        try:
+            r = ligar(blog, p["link"], "auto")
+        except Exception as e:  # noqa: BLE001
+            r = [f"{p['link']}: erro {str(e)[:80]}"]
+        feitos += 1
+        if any("nenhum produto" in x for x in r):
+            sem_produto.append(f"{titulo[:60]} | {p['link']}")
+        else:
+            out += r
+    if corrigir:
+        out.append(f"processados {feitos}; sem produto no catalogo: {len(sem_produto)}")
+        out += [f"  sem produto: {s}" for s in sem_produto[:30]]
+        out.append(f"faltam {max(0, len(sem) - feitos)} para as proximas rodadas")
+    return out

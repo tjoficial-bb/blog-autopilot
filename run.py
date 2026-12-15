@@ -731,6 +731,20 @@ def main() -> None:
         print("WEBVORK:", *webvork.sync(), sep="\n  ", flush=True)
         return
 
+    if args.acao == "seo-saude" and (args.kw or "").startswith("sem-cta"):
+        from autopilot import artigo_reparos
+        parts = (args.kw or "").split("|")
+        corrigir = len(parts) > 1 and parts[1] == "corrigir"
+        lim = int(parts[2]) if len(parts) > 2 and parts[2].isdigit() else 15
+        for key, b in blogs.items():
+            if (args.blog and key != args.blog) or not os.getenv(b.get("wp_password_env") or "", ""):
+                continue
+            try:
+                print(f"[{key}] SEM CTA:", *artigo_reparos.sem_cta(b, corrigir, lim), sep="\n  ", flush=True)
+            except Exception:  # noqa: BLE001
+                print(f"[{key}] ERRO sem-cta: {traceback.format_exc()[-400:]}")
+        return
+
     if args.acao == "seo-saude" and ((args.kw or "").startswith(("cta|", "meta|")) or (args.kw or "") == "reparos"):
         from autopilot import artigo_reparos
         kw = args.kw or ""
