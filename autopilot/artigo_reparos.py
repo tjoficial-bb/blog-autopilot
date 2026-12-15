@@ -340,3 +340,37 @@ def _tirar_cta(raw: str) -> tuple[str, int]:
         raw = raw[:ini] + raw[fim:]
         n += 1
     return raw, n
+
+
+_REV_RX = re.compile(r"(?i)(test|testbericht|review|bewertung|erfahrung|opini[oó]n|opiniones|rese[nñ]a|avis|vale a pena|an[aá]lise|avalia)")
+_NOTA_RX = re.compile(r"(?:^|[\s(:])(\d(?:[.,]\d)?)\s*(?:/|von|out of|de|sur)\s*(5|10)\b", re.I)
+
+
+def rico(blog: Blog) -> list[str]:
+    """Auditoria de resultados enriquecidos: video, FAQ, passo a passo, review/estrelas por artigo publicado."""
+    wp = WordPress(blog)
+    tot = vid = faq = cta = rev = nota = 0
+    sem_nota: list[str] = []
+    sem_video: list[str] = []
+    for p in wp.all_posts():
+        tot += 1
+        rend = (p.get("content") or {}).get("rendered", "")
+        titulo = _h.unescape(re.sub(r"<[^>]+>", "", p["title"]["rendered"]))
+        txt = re.sub(r"<[^>]+>", " ", rend)
+        if "bap-video" in rend or "VideoObject" in rend:
+            vid += 1
+        else:
+            sem_video.append(p["link"])
+        if re.search(r"(?i)faq|h[aä]ufige fragen|preguntas frecuentes|perguntas frequentes|frequently asked|<details", rend):
+            faq += 1
+        if "bap-cta" in rend:
+            cta += 1
+            if _REV_RX.search(titulo):
+                rev += 1
+                if _NOTA_RX.search(txt):
+                    nota += 1
+                else:
+                    sem_nota.append(f"  - {titulo[:60]} | {p['link']}")
+    out = [f"{tot} artigos | com video {vid} ({tot - vid} sem) | com FAQ {faq} | com botao de produto {cta}",
+           f"posts de teste/review com botao: {rev} | com nota X/5 no texto (elegiveis a estrelas): {nota} | sem nota: {rev - nota}"]
+    return out + sem_nota[:25]

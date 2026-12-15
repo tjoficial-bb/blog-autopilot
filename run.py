@@ -750,6 +750,15 @@ def main() -> None:
                 except Exception:  # noqa: BLE001
                     print(f"[{key}] ERRO botao: {traceback.format_exc()[-400:]}")
             return
+        if len(parts) > 1 and parts[1] == "rico":
+            for key, b in blogs.items():
+                if (args.blog and key != args.blog) or not os.getenv(b.get("wp_password_env") or "", ""):
+                    continue
+                try:
+                    print(f"[{key}] RICO:", *artigo_reparos.rico(b), sep="\n  ", flush=True)
+                except Exception:  # noqa: BLE001
+                    print(f"[{key}] ERRO rico: {traceback.format_exc()[-400:]}")
+            return
         if len(parts) > 1 and parts[1] == "botao":
             for key, b in blogs.items():
                 if (args.blog and key != args.blog) or not os.getenv(b.get("wp_password_env") or "", ""):
