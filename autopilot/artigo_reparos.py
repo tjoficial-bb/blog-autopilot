@@ -300,7 +300,7 @@ def desfazer_botao(blog: Blog, urls: list[str]) -> list[str]:
             out.append(f"post nao encontrado: {u}")
             continue
         raw = p["content"]["raw"]
-        novo, n = re.subn(r"<!-- wp:html -->\s*(?:(?!<!-- /wp:html -->).)*?bap-cta(?:(?!<!-- /wp:html -->).)*?<!-- /wp:html -->\n?", "", raw, flags=re.S)
+        novo, n = _tirar_cta(raw)
         if n and novo != raw:
             wp.update_post(p["id"], {"content": novo})
             hist = read_json(blog.data_dir / "history.json", [])
@@ -310,3 +310,33 @@ def desfazer_botao(blog: Blog, urls: list[str]) -> list[str]:
             write_json(blog.data_dir / "history.json", hist)
         out.append(f"{u}: {n} blocos removidos")
     return out
+
+
+def _tirar_cta(raw: str) -> tuple[str, int]:
+    """Remove os <div class="bap-cta ..."> (com divs aninhados) e os comentarios wp:html que os envolvem."""
+    n = 0
+    while True:
+        m = re.search(r'<div class="bap-cta[^"]*"', raw)
+        if not m:
+            break
+        i, depth, pos = m.start(), 0, m.start()
+        fim = None
+        for tag in re.finditer(r"<div\b|</div>", raw[i:]):
+            depth += 1 if tag.group(0) != "</div>" else -1
+            if depth == 0:
+                fim = i + tag.end()
+                break
+        if fim is None:
+            break
+        ini = i
+        pre = re.search(r"(?:<!-- wp:html -->\s*)(?:<p style=\"font-size:12px;color:#78716c;margin:0\">[^<]*</p>)?$", raw[:ini])
+        if pre:
+            ini = pre.start()
+        pos_ = re.match(r"\s*<!-- /wp:html -->\n?", raw[fim:])
+        if pos_:
+            fim += pos_.end()
+        elif pre:
+            ini = i
+        raw = raw[:ini] + raw[fim:]
+        n += 1
+    return raw, n
