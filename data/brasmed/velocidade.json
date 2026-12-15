@@ -1,15 +1,26 @@
 {
-  "atualizado": "2026-12-14T04:06:11",
+  "atualizado": "2026-12-15T08:05:46",
   "paginas": [
     {
       "url": "https://brasmed.de/",
       "nota": 100,
-      "lcp": "1.1 s",
-      "cls": "0.031",
+      "lcp": "1.2 s",
+      "cls": "0",
       "tbt": "0 ms",
       "fcp": "1.1 s",
       "dicas": [],
       "auditorias": {
+        "render-blocking-insight": {
+          "titulo": "Render-blocking requests",
+          "valor": "Est savings of 120 ms",
+          "nota": 0,
+          "itens": [
+            "https://brasmed.de/wp-content/cache/min/1/wp-content/themes/generatepress/assets/css/components/font-icons.min.css?ver=1797321794",
+            "https://brasmed.de/wp-content/themes/generatepress/assets/css/mobile.min.css?ver=3.6.1",
+            "https://brasmed.de/wp-content/themes/generatepress/assets/css/unsemantic-grid.min.css?ver=3.6.1",
+            "https://brasmed.de/wp-content/themes/generatepress/assets/css/style.min.css?ver=3.6.1"
+          ]
+        },
         "network-dependency-tree-insight": {
           "titulo": "Network dependency tree",
           "valor": null,
@@ -20,12 +31,61 @@
             ""
           ]
         },
-        "image-delivery-insight": {
-          "titulo": "Improve image delivery",
-          "valor": "Est savings of 30 KiB",
+        "unsized-images": {
+          "titulo": "Image elements do not have explicit `width` and `height`",
+          "valor": null,
           "nota": 0.5,
           "itens": [
             "https://brasmed.de/wp-content/uploads/2026/12/brasmed-logo_marca-3.png"
+          ]
+        },
+        "image-delivery-insight": {
+          "titulo": "Improve image delivery",
+          "valor": "Est savings of 14 KiB",
+          "nota": 0.5,
+          "itens": [
+            "https://brasmed.de/wp-content/uploads/2026/12/brasmed-logo_marca-3.png"
+          ]
+        }
+      }
+    },
+    {
+      "url": "https://brasmed.de/baker-zyste-symptome-ursachen-behandlung/",
+      "nota": 100,
+      "lcp": "1.2 s",
+      "cls": "0",
+      "tbt": "0 ms",
+      "fcp": "1.1 s",
+      "dicas": [],
+      "auditorias": {
+        "render-blocking-insight": {
+          "titulo": "Render-blocking requests",
+          "valor": "Est savings of 110 ms",
+          "nota": 0,
+          "itens": [
+            "https://brasmed.de/wp-content/cache/min/1/wp-content/themes/generatepress/assets/css/components/font-icons.min.css?ver=1797321794",
+            "https://brasmed.de/wp-content/themes/generatepress/assets/css/mobile.min.css?ver=3.6.1",
+            "https://brasmed.de/wp-content/themes/generatepress/assets/css/style.min.css?ver=3.6.1",
+            "https://brasmed.de/wp-content/themes/generatepress/assets/css/unsemantic-grid.min.css?ver=3.6.1"
+          ]
+        },
+        "image-delivery-insight": {
+          "titulo": "Improve image delivery",
+          "valor": "Est savings of 22 KiB",
+          "nota": 0.5,
+          "itens": [
+            "https://brasmed.de/wp-content/uploads/2026/12/brasmed-logo_marca-3.png",
+            "https://brasmed.de/wp-content/uploads/2026/12/baker-zyste-symptome-ursachen-behandlung-1.jpg"
+          ]
+        },
+        "network-dependency-tree-insight": {
+          "titulo": "Network dependency tree",
+          "valor": null,
+          "nota": 0,
+          "itens": [
+            "",
+            "",
+            ""
           ]
         },
         "unsized-images": {
@@ -33,6 +93,26 @@
           "valor": null,
           "nota": 0.5,
           "itens": [
+            "https://brasmed.de/wp-content/uploads/2026/12/brasmed-logo_marca-3.png"
+          ]
+        }
+      }
+    },
+    {
+      "url": "https://brasmed.de/zink-gegen-erkaeltung-wirkung-dosierung/",
+      "nota": 100,
+      "lcp": "1.1 s",
+      "cls": "0.031",
+      "tbt": "0 ms",
+      "fcp": "1.1 s",
+      "dicas": [],
+      "auditorias": {
+        "image-delivery-insight": {
+          "titulo": "Improve image delivery",
+          "valor": "Est savings of 33 KiB",
+          "nota": 0.5,
+          "itens": [
+            "https://brasmed.de/wp-content/uploads/2026/12/zink-gegen-erkaeltung-wirkung-dosierung-2.jpg",
             "https://brasmed.de/wp-content/uploads/2026/12/brasmed-logo_marca-3.png"
           ]
         },
@@ -41,31 +121,10 @@
           "valor": "Est savings of 130 ms",
           "nota": 0,
           "itens": [
-            "https://brasmed.de/wp-content/themes/generatepress/assets/css/mobile.min.css?ver=3.6.1",
             "https://brasmed.de/wp-content/themes/generatepress/assets/css/style.min.css?ver=3.6.1",
-            "https://brasmed.de/wp-content/cache/min/1/wp-content/themes/generatepress/assets/css/components/font-icons.min.css?ver=1797221072",
+            "https://brasmed.de/wp-content/themes/generatepress/assets/css/mobile.min.css?ver=3.6.1",
+            "https://brasmed.de/wp-content/cache/min/1/wp-content/themes/generatepress/assets/css/components/font-icons.min.css?ver=1797321794",
             "https://brasmed.de/wp-content/themes/generatepress/assets/css/unsemantic-grid.min.css?ver=3.6.1"
-          ]
-        }
-      }
-    },
-    {
-      "url": "https://brasmed.de/blutzuckermessgeraet-test-kaufberatung/",
-      "nota": 100,
-      "lcp": "1.2 s",
-      "cls": "0",
-      "tbt": "0 ms",
-      "fcp": "1.2 s",
-      "dicas": [
-        "Reduce unused JavaScript"
-      ],
-      "auditorias": {
-        "unsized-images": {
-          "titulo": "Image elements do not have explicit `width` and `height`",
-          "valor": null,
-          "nota": 0.5,
-          "itens": [
-            "https://brasmed.de/wp-content/uploads/2026/12/brasmed-logo_marca-3.png"
           ]
         },
         "network-dependency-tree-insight": {
@@ -78,108 +137,12 @@
             ""
           ]
         },
-        "image-delivery-insight": {
-          "titulo": "Improve image delivery",
-          "valor": "Est savings of 24 KiB",
-          "nota": 0.5,
-          "itens": [
-            "https://brasmed.de/wp-content/uploads/2026/12/brasmed-logo_marca-3.png",
-            "https://brasmed.de/wp-content/uploads/2026/12/blutzuckermessgeraet-test-kaufberatung-video-poster.jpg",
-            "https://brasmed.de/wp-content/uploads/2026/12/blutzuckermessgerat-test-top-2.jpg"
-          ]
-        },
-        "render-blocking-insight": {
-          "titulo": "Render-blocking requests",
-          "valor": "Est savings of 90 ms",
-          "nota": 0,
-          "itens": [
-            "https://brasmed.de/wp-content/themes/generatepress/assets/css/mobile.min.css?ver=3.6.1",
-            "https://brasmed.de/wp-content/themes/generatepress/assets/css/unsemantic-grid.min.css?ver=3.6.1",
-            "https://brasmed.de/wp-content/themes/generatepress/assets/css/style.min.css?ver=3.6.1",
-            "https://brasmed.de/wp-content/cache/min/1/wp-content/themes/generatepress/assets/css/components/font-icons.min.css?ver=1797221072"
-          ]
-        },
-        "unused-javascript": {
-          "titulo": "Reduce unused JavaScript",
-          "valor": "Est savings of 69 KiB",
-          "nota": 0.5,
-          "itens": [
-            "https://www.googletagmanager.com/gtag/js?id=G-5D5YSQTVW5"
-          ]
-        },
-        "cache-insight": {
-          "titulo": "Use efficient cache lifetimes",
-          "valor": "Est savings of 1 KiB",
-          "nota": 0.5,
-          "itens": [
-            "https://brasmed.de/wp-content/plugins/wp-rocket/assets/js/wpr-beacon.min.js"
-          ]
-        }
-      }
-    },
-    {
-      "url": "https://brasmed.de/kreatin-test-2026-welches-kreatin-ist-das-beste/",
-      "nota": 100,
-      "lcp": "1.3 s",
-      "cls": "0",
-      "tbt": "0 ms",
-      "fcp": "1.2 s",
-      "dicas": [
-        "Reduce unused JavaScript"
-      ],
-      "auditorias": {
-        "cache-insight": {
-          "titulo": "Use efficient cache lifetimes",
-          "valor": "Est savings of 1 KiB",
-          "nota": 0.5,
-          "itens": [
-            "https://brasmed.de/wp-content/plugins/wp-rocket/assets/js/wpr-beacon.min.js"
-          ]
-        },
-        "image-delivery-insight": {
-          "titulo": "Improve image delivery",
-          "valor": "Est savings of 20 KiB",
-          "nota": 0.5,
-          "itens": [
-            "https://brasmed.de/wp-content/uploads/2026/12/brasmed-logo_marca-3.png",
-            "https://brasmed.de/wp-content/uploads/2026/12/kreatin-test-top-2.jpg"
-          ]
-        },
-        "unused-javascript": {
-          "titulo": "Reduce unused JavaScript",
-          "valor": "Est savings of 104 KiB",
-          "nota": 0.5,
-          "itens": [
-            "https://www.googletagmanager.com/gtag/js?id=G-5D5YSQTVW5"
-          ]
-        },
-        "render-blocking-insight": {
-          "titulo": "Render-blocking requests",
-          "valor": "Est savings of 110 ms",
-          "nota": 0,
-          "itens": [
-            "https://brasmed.de/wp-content/cache/min/1/wp-content/themes/generatepress/assets/css/components/font-icons.min.css?ver=1797221072",
-            "https://brasmed.de/wp-content/themes/generatepress/assets/css/mobile.min.css?ver=3.6.1",
-            "https://brasmed.de/wp-content/themes/generatepress/assets/css/style.min.css?ver=3.6.1",
-            "https://brasmed.de/wp-content/themes/generatepress/assets/css/unsemantic-grid.min.css?ver=3.6.1"
-          ]
-        },
         "unsized-images": {
           "titulo": "Image elements do not have explicit `width` and `height`",
           "valor": null,
           "nota": 0.5,
           "itens": [
             "https://brasmed.de/wp-content/uploads/2026/12/brasmed-logo_marca-3.png"
-          ]
-        },
-        "network-dependency-tree-insight": {
-          "titulo": "Network dependency tree",
-          "valor": null,
-          "nota": 0,
-          "itens": [
-            "",
-            "",
-            ""
           ]
         }
       }
@@ -191,11 +154,11 @@
       "nota": 100
     },
     {
-      "url": "https://brasmed.de/knieschmerzen-behandlung/",
+      "url": "https://brasmed.de/blutzuckermessgeraet-test-kaufberatung/",
       "nota": 100
     },
     {
-      "url": "https://brasmed.de/abnehmen-stoffwechsel/",
+      "url": "https://brasmed.de/kreatin-test-2026-welches-kreatin-ist-das-beste/",
       "nota": 100
     }
   ],

@@ -1,5 +1,5 @@
 {
-  "nucleo": "Blog de saúde e bem-estar em alemão para adultos de 30 a 65 anos que buscam informação sobre sintomas, suplementos naturais, saúde mental e exercícios leves.",
+  "nucleo": "Blog de saúde e bem-estar em alemão para adultos de 30 a 65 anos que buscam informação sobre sintomas, suplementos naturais, equilíbrio emocional e movimento leve.",
   "proibidos": [
     "financas, investimentos, previdencia, emprestimos, cartao de credito, ganhar dinheiro",
     "criptomoedas e apostas",
@@ -8,7 +8,7 @@
     "armas, drogas e medicamentos com receita para compra",
     "assuntos sem relacao com o publico do site (carros, tecnologia, games, viagens)"
   ],
-  "atualizado": "2026-12-11T03:56:40",
+  "atualizado": "2026-12-15T08:04:42",
   "propostas": [
     {
       "categoria": "Prostata & Männergesundheit",
@@ -465,6 +465,214 @@
       "sugerido": "2026-12-11T03:56:40",
       "automatico": false,
       "decidido": "2026-12-14T00:49:13"
+    },
+    {
+      "categoria": "Cholesterin & Blutfette",
+      "descricao": "Ursachen hoher Cholesterinwerte, Ernährung und natürliche Unterstützung für gesunde Blutfette.",
+      "distancia": 1,
+      "por_que": "O leitor que se preocupa com coração, pressão e glicemia costuma ter também colesterol alto e busca como baixá-lo naturalmente.",
+      "seeds": [
+        "Cholesterin senken natürlich",
+        "LDL Cholesterin Normalwerte",
+        "Cholesterin senken Ernährung",
+        "was tun bei hohem Cholesterin",
+        "Cholesterin Nahrungsergänzung Erfahrungen"
+      ],
+      "produtos": "Suplemento para colesterol: Lipid Control Plus, já no portfólio. Também Dr.Cash (General health, Hypertension) para produtos físicos com pagamento na entrega.",
+      "buscas": 8900,
+      "status": "ativo",
+      "sugerido": "2026-12-15T08:04:42",
+      "automatico": true,
+      "decidido": "2026-12-15T08:04:42"
+    },
+    {
+      "categoria": "Schilddrüse & Hormonhaushalt",
+      "descricao": "Symptome einer Schilddrüsenstörung, Ernährung, Nährstoffe und Alltagstipps bei Hormonschwankungen.",
+      "distancia": 1,
+      "por_que": "Cansaço, ganho de peso e queda de cabelo levam o mesmo público a pesquisar tireoide, tema ligado a metabolismo e energia.",
+      "seeds": [
+        "Schilddrüsenunterfunktion Symptome",
+        "Schilddrüse natürlich unterstützen",
+        "Hashimoto Ernährung",
+        "Jod Selen Schilddrüse",
+        "Schilddrüse Müdigkeit Gewichtszunahme"
+      ],
+      "produtos": "Suplemento para tireoide: Thyrolin, já no portfólio. Também Dr.Cash (General health).",
+      "buscas": 65950,
+      "status": "ativo",
+      "sugerido": "2026-12-15T08:04:42",
+      "automatico": true,
+      "decidido": "2026-12-15T08:04:42"
+    },
+    {
+      "categoria": "Psoriasis & Neurodermitis",
+      "descricao": "Informationen zu chronischen Hauterkrankungen, Auslösern, Hautpflege und unterstützenden Maßnahmen.",
+      "distancia": 2,
+      "por_que": "Quem já lê sobre pele e saúde geral procura soluções para doenças de pele crônicas, com muita busca e leitor motivado.",
+      "seeds": [
+        "Schuppenflechte was hilft",
+        "Psoriasis Auslöser Ernährung",
+        "Neurodermitis Hausmittel",
+        "Schuppenflechte Kopfhaut behandeln",
+        "Psoriasis natürliche Pflege"
+      ],
+      "produtos": "Dr.Cash tem a vertical Psoriasis (produto físico, pagamento na entrega). Também Anti-aging cosmetics para cuidados com a pele.",
+      "buscas": 2660,
+      "status": "proposta",
+      "sugerido": "2026-12-15T08:04:42"
+    },
+    {
+      "categoria": "Schnarchen & Atmung",
+      "descricao": "Ursachen von Schnarchen, besser atmen im Schlaf und Tipps für ruhigere Nächte.",
+      "distancia": 1,
+      "por_que": "Quem busca sono melhor e saúde em geral muitas vezes lida com ronco, seu ou do parceiro, o que também afeta o relacionamento.",
+      "seeds": [
+        "Schnarchen was hilft",
+        "Schnarchen Ursachen Mann",
+        "Schnarchen Hausmittel",
+        "Schlafapnoe Symptome",
+        "Schnarchen aufhören natürlich"
+      ],
+      "produtos": "Snoran Plus, já no portfólio. Também Dr.Cash (General health).",
+      "buscas": 7420,
+      "status": "proposta",
+      "sugerido": "2026-12-15T08:04:42"
+    },
+    {
+      "categoria": "Kopfschmerzen & Migräne",
+      "descricao": "Auslöser, Hausmittel und Alltagstipps bei Spannungskopfschmerz und Migräne.",
+      "distancia": 2,
+      "por_que": "Estresse, tensão no pescoço e zumbido costumam vir com dor de cabeça, tema com altíssimo volume de busca entre os mesmos leitores.",
+      "seeds": [
+        "Migräne was hilft sofort",
+        "Spannungskopfschmerz Hausmittel",
+        "Kopfschmerzen Nacken Ursache",
+        "Migräne Auslöser vermeiden",
+        "Magnesium bei Kopfschmerzen"
+      ],
+      "produtos": "NuviaLab Relax (estresse/sono) e magnésio/relaxamento. Dr.Cash (Nerves, General health). Awin OTTO DE para tapetes de acupressão, almofadas térmicas e massageadores.",
+      "buscas": 1850,
+      "status": "proposta",
+      "sugerido": "2026-12-15T08:04:42"
+    },
+    {
+      "categoria": "Allergien & Heuschnupfen",
+      "descricao": "Pollenallergie, Hausstauballergie und natürliche Wege, Beschwerden im Alltag zu lindern.",
+      "distancia": 2,
+      "por_que": "É um tema sazonal de grande busca, ligado a imunidade e vitalidade, que interessa ao mesmo leitor de saúde geral.",
+      "seeds": [
+        "Heuschnupfen was hilft",
+        "Pollenallergie Symptome",
+        "Hausstauballergie Tipps Schlafzimmer",
+        "Allergie Immunsystem stärken",
+        "Heuschnupfen natürliche Hausmittel"
+      ],
+      "produtos": "NuviaLab Immune, já no portfólio. Awin OTTO DE para purificadores de ar, capas anti-ácaros e roupa de cama para alérgicos.",
+      "buscas": 8710,
+      "status": "proposta",
+      "sugerido": "2026-12-15T08:04:42"
+    },
+    {
+      "categoria": "Zahngesundheit & Mundpflege",
+      "descricao": "Zahnfleischprobleme, Mundhygiene, Zahnpflege-Hilfsmittel und Vorbeugung im Alter.",
+      "distancia": 2,
+      "por_que": "É um tema de saúde cotidiana e prevenção que atrai o público 40+, ligado a envelhecimento e cuidados pessoais.",
+      "seeds": [
+        "Zahnfleischentzündung was hilft",
+        "elektrische Zahnbürste Test",
+        "Mundgeruch Ursachen",
+        "Zahnfleischbluten Hausmittel",
+        "Mundspülung ohne Alkohol sinnvoll"
+      ],
+      "produtos": "Awin OTTO DE para escovas elétricas, irrigadores bucais e itens de higiene oral (comissão por venda na loja).",
+      "buscas": 35970,
+      "status": "proposta",
+      "sugerido": "2026-12-15T08:04:42"
+    },
+    {
+      "categoria": "Hausmittel & Heilpflanzen",
+      "descricao": "Bewährte Hausmittel, Kräutertees und Heilpflanzen für den Alltag erklärt.",
+      "distancia": 2,
+      "por_que": "O leitor que já se interessa por moringa e suplementos naturais busca também remédios caseiros e plantas medicinais.",
+      "seeds": [
+        "Hausmittel gegen Erkältung",
+        "Heilpflanzen Wirkung Liste",
+        "Kräutertee bei Magenproblemen",
+        "Ingwer Kurkuma Wirkung",
+        "Moringa Tee Wirkung"
+      ],
+      "produtos": "Moringa Actives, já no portfólio. Awin OTTO DE para chaleiras, infusores, garrafas térmicas e acessórios de chá. Dr.Cash (General health).",
+      "buscas": 3210,
+      "status": "proposta",
+      "sugerido": "2026-12-15T08:04:42"
+    },
+    {
+      "categoria": "Gesundes Wohnen & Raumklima",
+      "descricao": "Luftqualität, Schlafzimmer, Luftreiniger, Luftbefeuchter und ein gesundes Zuhause.",
+      "distancia": 2,
+      "por_que": "Quem cuida de sono, alergias e imunidade tende a se interessar por um ambiente doméstico mais saudável.",
+      "seeds": [
+        "Luftreiniger Allergiker Test",
+        "Luftfeuchtigkeit Wohnung ideal",
+        "Schimmel vermeiden Wohnung",
+        "Schlafzimmer gesund einrichten",
+        "Luftbefeuchter sinnvoll"
+      ],
+      "produtos": "Awin OTTO DE (purificadores, umidificadores, colchões, roupa de cama e itens para casa).",
+      "buscas": 610,
+      "status": "proposta",
+      "sugerido": "2026-12-15T08:04:42"
+    },
+    {
+      "categoria": "Walking & Wandern ab 50",
+      "descricao": "Gelenkschonende Bewegung an der frischen Luft: Walken, Nordic Walking und Spazieren für Einsteiger.",
+      "distancia": 2,
+      "por_que": "Complementa o público de Pilates e yoga leve com movimento ao ar livre, adequado a quem tem articulações sensíveis.",
+      "seeds": [
+        "Nordic Walking für Anfänger",
+        "Walken abnehmen Anleitung",
+        "Wandern Gelenke schonen",
+        "wie viele Schritte am Tag gesund",
+        "Walking Schuhe Damen Herren Empfehlung"
+      ],
+      "produtos": "Awin OTTO DE para tênis de caminhada, bastões, mochilas e roupas esportivas. Complementa Flexomore, ProFlexen e NuviaLab Flex (articulações).",
+      "buscas": 310,
+      "status": "proposta",
+      "sugerido": "2026-12-15T08:04:42"
+    },
+    {
+      "categoria": "Gesund kochen & Küchenhelfer",
+      "descricao": "Einfache gesunde Rezepte, Meal Prep und praktische Küchengeräte für eine ausgewogene Ernährung.",
+      "distancia": 2,
+      "por_que": "Quem busca emagrecer, controlar glicemia e colesterol precisa de receitas práticas e utensílios para cozinhar em casa.",
+      "seeds": [
+        "gesunde Rezepte unter 30 Minuten",
+        "Heißluftfriteuse gesund kochen",
+        "Meal Prep für die Woche",
+        "Rezepte bei Diabetes",
+        "Smoothie Mixer Test"
+      ],
+      "produtos": "Awin OTTO DE para airfryers, liquidificadores, panelas e balanças de cozinha. Apoia as ofertas de emagrecimento (Schlank ohne Diät, MetaboSana).",
+      "buscas": 4810,
+      "status": "proposta",
+      "sugerido": "2026-12-15T08:04:42"
+    },
+    {
+      "categoria": "Resilienz & Selbstwert",
+      "descricao": "Innere Stärke aufbauen, Selbstzweifel überwinden und emotional stabiler werden.",
+      "distancia": 2,
+      "por_que": "Os posts sobre medo de vínculo, medo de perda e inquietação interna mostram um leitor que busca autoconhecimento e estabilidade emocional.",
+      "seeds": [
+        "Selbstwert stärken Übungen",
+        "Resilienz aufbauen Alltag",
+        "Selbstzweifel überwinden",
+        "innere Ruhe finden",
+        "Verlustangst überwinden Tipps"
+      ],
+      "produtos": "Mission Angstfrei 2.0 (ansiedade/pânico) e NuviaLab Relax, já no portfólio. Dr.Cash (Nerves) como apoio.",
+      "buscas": 1300,
+      "status": "proposta",
+      "sugerido": "2026-12-15T08:04:42"
     }
   ]
 }

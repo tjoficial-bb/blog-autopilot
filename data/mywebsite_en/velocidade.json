@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-14T04:34:53",
+  "atualizado": "2026-12-15T08:34:33",
   "paginas": [
     {
       "url": "https://mywebsiteofficial.com/",
@@ -10,6 +10,16 @@
       "fcp": "1.1 s",
       "dicas": [],
       "auditorias": {
+        "network-dependency-tree-insight": {
+          "titulo": "Network dependency tree",
+          "valor": null,
+          "nota": 0,
+          "itens": [
+            "",
+            "",
+            ""
+          ]
+        },
         "lcp-discovery-insight": {
           "titulo": "LCP request discovery",
           "valor": null,
@@ -19,12 +29,93 @@
             ""
           ]
         },
+        "render-blocking-insight": {
+          "titulo": "Render-blocking requests",
+          "valor": "Est savings of 110 ms",
+          "nota": 0,
+          "itens": [
+            "https://mywebsiteofficial.com/wp-content/themes/generatepress/assets/css/mobile.min.css?ver=3.6.1",
+            "https://mywebsiteofficial.com/wp-content/themes/generatepress/assets/css/style.min.css?ver=3.6.1",
+            "https://mywebsiteofficial.com/wp-content/themes/generatepress/assets/css/unsemantic-grid.min.css?ver=3.6.1",
+            "https://mywebsiteofficial.com/wp-content/cache/min/1/wp-content/themes/generatepress/assets/css/components/font-icons.min.css?ver=1797310547"
+          ]
+        },
+        "image-delivery-insight": {
+          "titulo": "Improve image delivery",
+          "valor": "Est savings of 7 KiB",
+          "nota": 0.5,
+          "itens": [
+            "https://mywebsiteofficial.com/wp-content/uploads/2026/12/mywebsite-en-logo_marca-3.png"
+          ]
+        }
+      }
+    },
+    {
+      "url": "https://mywebsiteofficial.com/5x55-manifestation-method-guide/",
+      "nota": 100,
+      "lcp": "1.4 s",
+      "cls": "0.031",
+      "tbt": "0 ms",
+      "fcp": "1.2 s",
+      "dicas": [],
+      "auditorias": {
+        "network-dependency-tree-insight": {
+          "titulo": "Network dependency tree",
+          "valor": null,
+          "nota": 0,
+          "itens": [
+            "",
+            "",
+            ""
+          ]
+        },
+        "image-delivery-insight": {
+          "titulo": "Improve image delivery",
+          "valor": "Est savings of 31 KiB",
+          "nota": 0,
+          "itens": [
+            "https://mywebsiteofficial.com/wp-content/uploads/2026/12/5x55-manifestation-method-guide-cover.jpg",
+            "https://mywebsiteofficial.com/wp-content/uploads/2026/12/mywebsite-en-logo_marca-3.png"
+          ]
+        },
+        "render-blocking-insight": {
+          "titulo": "Render-blocking requests",
+          "valor": "Est savings of 70 ms",
+          "nota": 0,
+          "itens": [
+            "https://mywebsiteofficial.com/wp-content/themes/generatepress/assets/css/style.min.css?ver=3.6.1",
+            "https://mywebsiteofficial.com/wp-content/themes/generatepress/assets/css/mobile.min.css?ver=3.6.1",
+            "https://mywebsiteofficial.com/wp-content/cache/min/1/wp-content/themes/generatepress/assets/css/components/font-icons.min.css?ver=1797310547",
+            "https://mywebsiteofficial.com/wp-content/themes/generatepress/assets/css/unsemantic-grid.min.css?ver=3.6.1"
+          ]
+        }
+      }
+    },
+    {
+      "url": "https://mywebsiteofficial.com/hair-loss-treatment/",
+      "nota": 100,
+      "lcp": "1.1 s",
+      "cls": "0.031",
+      "tbt": "0 ms",
+      "fcp": "1.1 s",
+      "dicas": [],
+      "auditorias": {
+        "network-dependency-tree-insight": {
+          "titulo": "Network dependency tree",
+          "valor": null,
+          "nota": 0,
+          "itens": [
+            "",
+            "",
+            ""
+          ]
+        },
         "image-delivery-insight": {
           "titulo": "Improve image delivery",
           "valor": "Est savings of 29 KiB",
-          "nota": 0,
+          "nota": 0.5,
           "itens": [
-            "https://mywebsiteofficial.com/wp-content/uploads/2026/12/best-omega-3-supplement-2026-buyers-guide-cover-768x432.jpg",
+            "https://mywebsiteofficial.com/wp-content/uploads/2026/12/hair-loss-treatment-capa-768x432.jpg",
             "https://mywebsiteofficial.com/wp-content/uploads/2026/12/mywebsite-en-logo_marca-3.png"
           ]
         },
@@ -33,104 +124,10 @@
           "valor": "Est savings of 130 ms",
           "nota": 0,
           "itens": [
-            "https://mywebsiteofficial.com/wp-content/cache/min/1/wp-content/themes/generatepress/assets/css/components/font-icons.min.css?ver=1797222730",
             "https://mywebsiteofficial.com/wp-content/themes/generatepress/assets/css/style.min.css?ver=3.6.1",
+            "https://mywebsiteofficial.com/wp-content/cache/min/1/wp-content/themes/generatepress/assets/css/components/font-icons.min.css?ver=1797310547",
             "https://mywebsiteofficial.com/wp-content/themes/generatepress/assets/css/mobile.min.css?ver=3.6.1",
             "https://mywebsiteofficial.com/wp-content/themes/generatepress/assets/css/unsemantic-grid.min.css?ver=3.6.1"
-          ]
-        },
-        "network-dependency-tree-insight": {
-          "titulo": "Network dependency tree",
-          "valor": null,
-          "nota": 0,
-          "itens": [
-            "",
-            "",
-            ""
-          ]
-        }
-      }
-    },
-    {
-      "url": "https://mywebsiteofficial.com/best-omega-3-supplement-2026-buyers-guide/",
-      "nota": 100,
-      "lcp": "1.5 s",
-      "cls": "0.031",
-      "tbt": "0 ms",
-      "fcp": "1.2 s",
-      "dicas": [],
-      "auditorias": {
-        "render-blocking-insight": {
-          "titulo": "Render-blocking requests",
-          "valor": "Est savings of 110 ms",
-          "nota": 0,
-          "itens": [
-            "https://mywebsiteofficial.com/wp-content/cache/min/1/wp-content/themes/generatepress/assets/css/components/font-icons.min.css?ver=1797222730",
-            "https://mywebsiteofficial.com/wp-content/themes/generatepress/assets/css/unsemantic-grid.min.css?ver=3.6.1",
-            "https://mywebsiteofficial.com/wp-content/themes/generatepress/assets/css/style.min.css?ver=3.6.1",
-            "https://mywebsiteofficial.com/wp-content/themes/generatepress/assets/css/mobile.min.css?ver=3.6.1"
-          ]
-        },
-        "image-delivery-insight": {
-          "titulo": "Improve image delivery",
-          "valor": "Est savings of 46 KiB",
-          "nota": 0,
-          "itens": [
-            "https://mywebsiteofficial.com/wp-content/uploads/2026/12/best-omega-3-supplement-2026-buyers-guide-cover.jpg",
-            "https://mywebsiteofficial.com/wp-content/uploads/2026/12/mywebsite-en-logo_marca-3.png",
-            "https://mywebsiteofficial.com/wp-content/uploads/2026/12/best-omega-3-supplement-top.jpg"
-          ]
-        },
-        "network-dependency-tree-insight": {
-          "titulo": "Network dependency tree",
-          "valor": null,
-          "nota": 0,
-          "itens": [
-            "",
-            "",
-            ""
-          ]
-        }
-      }
-    },
-    {
-      "url": "https://mywebsiteofficial.com/best-blood-pressure-monitors-home-use/",
-      "nota": 100,
-      "lcp": "1.5 s",
-      "cls": "0.031",
-      "tbt": "0 ms",
-      "fcp": "1.2 s",
-      "dicas": [],
-      "auditorias": {
-        "render-blocking-insight": {
-          "titulo": "Render-blocking requests",
-          "valor": "Est savings of 80 ms",
-          "nota": 0,
-          "itens": [
-            "https://mywebsiteofficial.com/wp-content/themes/generatepress/assets/css/style.min.css?ver=3.6.1",
-            "https://mywebsiteofficial.com/wp-content/themes/generatepress/assets/css/mobile.min.css?ver=3.6.1",
-            "https://mywebsiteofficial.com/wp-content/cache/min/1/wp-content/themes/generatepress/assets/css/components/font-icons.min.css?ver=1797222730",
-            "https://mywebsiteofficial.com/wp-content/themes/generatepress/assets/css/unsemantic-grid.min.css?ver=3.6.1"
-          ]
-        },
-        "image-delivery-insight": {
-          "titulo": "Improve image delivery",
-          "valor": "Est savings of 22 KiB",
-          "nota": 0.5,
-          "itens": [
-            "https://mywebsiteofficial.com/wp-content/uploads/2026/12/best-blood-pressure-monitors-for-home-use-top-2.jpg",
-            "https://mywebsiteofficial.com/wp-content/uploads/2026/12/mywebsite-en-logo_marca-3.png",
-            "https://mywebsiteofficial.com/wp-content/uploads/2026/12/best-blood-pressure-monitors-home-use-video-poster.jpg"
-          ]
-        },
-        "network-dependency-tree-insight": {
-          "titulo": "Network dependency tree",
-          "valor": null,
-          "nota": 0,
-          "itens": [
-            "",
-            "",
-            ""
           ]
         }
       }
@@ -142,11 +139,11 @@
       "nota": 100
     },
     {
-      "url": "https://mywebsiteofficial.com/viriflow-reviews-complaints/",
+      "url": "https://mywebsiteofficial.com/best-omega-3-supplement-2026-buyers-guide/",
       "nota": 100
     },
     {
-      "url": "https://mywebsiteofficial.com/tingly-feet-causes-symptoms-when-to-see-a-doctor/",
+      "url": "https://mywebsiteofficial.com/best-blood-pressure-monitors-home-use/",
       "nota": 100
     }
   ],

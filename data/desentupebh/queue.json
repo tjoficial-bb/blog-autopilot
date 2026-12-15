@@ -1,5 +1,593 @@
 [
   {
+    "keyword": "como limpar caixa de gordura",
+    "secondary": [
+      "como limpar a caixa de gordura",
+      "como limpar caixa gordura",
+      "como lavar caixa de gordura",
+      "como fazer a limpeza da caixa de gordura"
+    ],
+    "intent": "informational",
+    "article_type": "guia completo passo a passo",
+    "angle": "Passo a passo para limpar a caixa de gordura da cozinha com materiais comuns, com retirada da gordura sólida, lavagem e cuidados antes de usar qualquer produto químico",
+    "why": "Maior volume do segmento (3.600 buscas/mês), dificuldade 0 e CPC de US$1,29; é a pauta-mãe da categoria e abre espaço para links internos para as demais pautas",
+    "priority": 1,
+    "category": "Caixa de Gordura",
+    "product_id": null,
+    "volume": 3600,
+    "difficulty": 0,
+    "cpc": 1.29,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-08T00:06:32"
+  },
+  {
+    "keyword": "como desentupir ralo",
+    "secondary": [
+      "como desentupir um ralo",
+      "como desentupir o ralo"
+    ],
+    "intent": "informational",
+    "article_type": "Guia completo",
+    "angle": "Panorama do desentupimento caseiro de ralos em casa: quais ralos existem, como identificar a causa, passo a passo com ferramentas simples e quando é hora de parar e chamar um profissional",
+    "why": "Termo de maior volume da categoria (1.900 buscas/mês, CPC US$ 1,30, dificuldade 0), ideal como pilar que liga os demais artigos",
+    "priority": 1,
+    "category": "Desentupimento Caseiro",
+    "product_id": null,
+    "volume": 1900,
+    "difficulty": 0,
+    "cpc": 1.3,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-08T00:06:05"
+  },
+  {
+    "keyword": "produto para limpar caixa de gordura",
+    "secondary": [
+      "produto limpar caixa de gordura",
+      "produto limpeza caixa de gordura",
+      "produto para limpeza caixa de gordura",
+      "produto caseiro para limpar caixa de gordura"
+    ],
+    "intent": "commercial",
+    "article_type": "lista comparativa de produtos",
+    "angle": "Lista dos tipos de produto (enzimático, biológico, desengordurante e caseiro) com o que cada um faz, o que se espera de cada um e quando não é indicado; sem promessas de resultado",
+    "why": "1.900 buscas/mês com dificuldade 0 a 10 e CPC de US$0,39; intenção de compra clara e espaço para AdSense com foco em produtos de limpeza",
+    "priority": 2,
+    "category": "Caixa de Gordura",
+    "product_id": null,
+    "volume": 1900,
+    "difficulty": 0,
+    "cpc": 0.39,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-08T00:06:32"
+  },
+  {
+    "keyword": "como desentupir ralo do chuveiro",
+    "secondary": [
+      "como desentupir ralo chuveiro",
+      "como desentupir ralo de chuveiro"
+    ],
+    "intent": "informational",
+    "article_type": "Lista de passos",
+    "angle": "Sequência prática para limpar o ralo do chuveiro com a mão e ferramentas básicas, com foco na remoção de cabelo e sabonete acumulado e na prevenção",
+    "why": "1.300 buscas/mês, CPC US$ 0,80 e dificuldade 0; tema distinto dos ralos de pia e de banheiro já cobertos",
+    "priority": 3,
+    "category": "Desentupimento Caseiro",
+    "product_id": null,
+    "volume": 1300,
+    "difficulty": 0,
+    "cpc": 0.8,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-08T00:06:05"
+  },
+  {
+    "keyword": "como tirar mau cheiro do ralo do banheiro",
+    "secondary": [
+      "como tirar o mau cheiro do ralo do banheiro",
+      "mau cheiro ralo banheiro",
+      "como eliminar mau cheiro no ralo do banheiro"
+    ],
+    "intent": "informational",
+    "article_type": "tutorial passo a passo",
+    "angle": "Método caseiro e seguro de limpeza do ralo com bicarbonato, vinagre e água quente, com cuidados sobre o que não usar",
+    "why": "Volume 1000/mês com dificuldade 0 e alta intenção de solução imediata; ótimo para capturar buscas de resolução rápida",
+    "priority": 2,
+    "category": "Mau Cheiro e Esgoto",
+    "product_id": null,
+    "volume": 1000,
+    "difficulty": 0,
+    "cpc": 0.27,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-08T00:06:51"
+  },
+  {
+    "keyword": "banheiro voltando cheiro de esgoto",
+    "secondary": [
+      "cheiro de fossa no banheiro",
+      "o que fazer para não voltar cheiro do esgoto",
+      "cheiro de fossa no banheiro o que fazer"
+    ],
+    "intent": "informational",
+    "article_type": "guia de diagnóstico",
+    "angle": "Por que o cheiro volta depois de limpar: selo d'água evaporado, ventilação entupida e vazamentos, com checklist para diagnóstico",
+    "why": "Volume 880/mês, CPC US$0,87 e dificuldade 0; problema recorrente que gera leitores engajados",
+    "priority": 3,
+    "category": "Mau Cheiro e Esgoto",
+    "product_id": null,
+    "volume": 880,
+    "difficulty": 0,
+    "cpc": 0.87,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-08T00:06:51"
+  },
+  {
+    "keyword": "fossa septica",
+    "secondary": [
+      "fossa séptica",
+      "fossa septica preço",
+      "preço fossa septica"
+    ],
+    "intent": "transactional",
+    "article_type": "pagina de servico",
+    "angle": "Fossa septica em Belo Horizonte: responder as buscas reais da cidade (1540 buscas/mes somando as variacoes)",
+    "product_id": null,
+    "category": "Serviços",
+    "priority": 1,
+    "why": "busca real da cidade sem pagina",
+    "volume": 720,
+    "cpc": 3.14,
+    "layout": "servico",
+    "added_at": "2026-12-14T05:20:28",
+    "origem": "aluguel-cobertura"
+  },
+  {
+    "keyword": "como desentupir vaso sem desentupidor",
+    "secondary": [
+      "como desentupir vaso sanitário sem desentupidor",
+      "como desentupir privada sem desentupidor"
+    ],
+    "intent": "informational",
+    "article_type": "Lista de métodos",
+    "angle": "Alternativas caseiras para vaso entupido quando não há desentupidor, em ordem de tentativa, com o que evitar para não danificar a louça e a tubulação",
+    "why": "720 buscas/mês com concorrência baixa e dificuldade 0; público que precisa de solução imediata antes de pagar um serviço",
+    "priority": 5,
+    "category": "Desentupimento Caseiro",
+    "product_id": null,
+    "volume": 720,
+    "difficulty": 0,
+    "cpc": 0.19,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-08T00:06:05"
+  },
+  {
+    "keyword": "limpador de caixa de gordura",
+    "secondary": [
+      "limpador caixa de gordura",
+      "melhor produto para desentupir caixa de gordura",
+      "produto biologico para caixa de gordura"
+    ],
+    "intent": "comparison",
+    "article_type": "comparativo",
+    "angle": "Comparativo entre limpadores químicos, biológicos e caseiros: composição geral, tempo de ação, cuidados com tubulação e custo-benefício, com aviso de que a eficácia depende do estado da caixa",
+    "why": "CPC de US$5,08 (o maior do grupo) com 590 buscas/mês e dificuldade 11; alto potencial de receita publicitária e intenção comparativa",
+    "priority": 3,
+    "category": "Caixa de Gordura",
+    "product_id": null,
+    "volume": 590,
+    "difficulty": 11,
+    "cpc": 5.08,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-08T00:06:32"
+  },
+  {
+    "keyword": "removedor de sujeira pesada mágico",
+    "secondary": [
+      "removedor de gordura pesada",
+      "desengordurante forte para cozinha",
+      "limpeza de coifa e fogão"
+    ],
+    "intent": "review",
+    "article_type": "comparativo",
+    "angle": "Comparativo honesto entre tipos de removedores de sujeira pesada (alcalinos, enzimáticos, solventes) para gordura de fogão, coifa e piso, com indicação de uso seguro",
+    "why": "Maior volume da lista (480/mês) com CPC de US$0,44 e dificuldade 70; o ângulo comparativo diferencia de páginas de marketing de produto",
+    "priority": 2,
+    "category": "Cozinha de Restaurantes e Lanchonetes",
+    "product_id": null,
+    "volume": 480,
+    "difficulty": 70,
+    "cpc": 0.44,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-14T00:49:57"
+  },
+  {
+    "keyword": "como instalar sifão de pia",
+    "secondary": [
+      "como instalar sifao pia",
+      "como montar o sifão da pia",
+      "como instalar um sifão na pia"
+    ],
+    "intent": "transactional",
+    "article_type": "tutorial com lista de materiais",
+    "angle": "Passo a passo para montar e instalar sifão em pia de cozinha e banheiro, com checagem de vazamento",
+    "why": "480 buscas/mês, dificuldade 30 e baixa concorrência; pequeno reparo muito buscado e relacionado a ferramentas e materiais.",
+    "priority": 2,
+    "category": "Encanamento e Instalação",
+    "product_id": null,
+    "volume": 480,
+    "difficulty": 30,
+    "cpc": null,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-14T00:49:40"
+  },
+  {
+    "keyword": "cesto caixa de gordura tigre",
+    "secondary": [
+      "caixa de gordura tigre",
+      "caixa de gordura tigre como limpar",
+      "cesto para caixa de gordura"
+    ],
+    "intent": "commercial",
+    "article_type": "guia de escolha de produto",
+    "angle": "Como escolher caixa de gordura e cesto de retenção: função do cesto, material, tamanho para a pia e manutenção, usando a Tigre como referência sem recomendação exclusiva",
+    "why": "480 buscas/mês com dificuldade 0; público que está comprando ou trocando a peça, boa oportunidade para guia de compra",
+    "priority": 6,
+    "category": "Caixa de Gordura",
+    "product_id": null,
+    "volume": 480,
+    "difficulty": 0,
+    "cpc": 0.1,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-08T00:06:32"
+  },
+  {
+    "keyword": "como instalar torneira gourmet de parede",
+    "secondary": [
+      "como instalar torneira gourmet parede",
+      "como instalar torneira flexível de parede",
+      "como instalar torneira gourmet na parede"
+    ],
+    "intent": "transactional",
+    "article_type": "guia completo",
+    "angle": "Instalação de torneira gourmet de parede: altura, tubulação embutida, fixação e itens que precisam estar prontos antes",
+    "why": "390 buscas/mês com dificuldade 30; público de reforma com ticket alto e boa oportunidade de conteúdo com potencial de anúncio.",
+    "priority": 3,
+    "category": "Encanamento e Instalação",
+    "product_id": null,
+    "volume": 390,
+    "difficulty": 30,
+    "cpc": null,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-14T00:49:40"
+  },
+  {
+    "keyword": "como usar veda rosca",
+    "secondary": [
+      "como usar o veda rosca",
+      "veda rosca como usar",
+      "como usar fita veda rosca"
+    ],
+    "intent": "informational",
+    "article_type": "tutorial prático com fotos",
+    "angle": "Como aplicar fita veda rosca corretamente em conexões de água, quantas voltas dar, sentido de enrolamento e erros comuns que causam vazamento",
+    "why": "390/mês com dificuldade 0-1 e concorrência baixa; ótimo para conexões e reparos de vazamento em registros e chuveiros",
+    "priority": 3,
+    "category": "Vazamentos e Reparos Hidráulicos",
+    "product_id": null,
+    "volume": 390,
+    "difficulty": 1,
+    "cpc": 0.14,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-08T00:07:06"
+  },
+  {
+    "keyword": "como desentupir banheira",
+    "secondary": [
+      "como desentupir banheira com cabelo",
+      "como desentupir ralo da banheira"
+    ],
+    "intent": "informational",
+    "article_type": "Guia prático",
+    "angle": "Passo a passo para desentupir banheira com cabelo e sabão acumulados, incluindo a remoção da tampa do ralo e a limpeza da válvula de escoamento",
+    "why": "390 buscas/mês, CPC US$ 0,97 e concorrência baixa com dificuldade 0; subtema pouco explorado da categoria",
+    "priority": 6,
+    "category": "Desentupimento Caseiro",
+    "product_id": null,
+    "volume": 390,
+    "difficulty": 0,
+    "cpc": 0.97,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-08T00:06:05"
+  },
+  {
+    "keyword": "como usar diabo verde no ralo",
+    "secondary": [
+      "como usar soda cáustica para desentupir ralo",
+      "como desentupir ralo de banheiro com soda caustica"
+    ],
+    "intent": "comparison",
+    "article_type": "Comparativo de produtos",
+    "angle": "Comparação entre diabo verde e soda cáustica: como cada um atua, cuidados de segurança com a pele e os canos, misturas proibidas e por que o produto nunca deve ser usado junto com outros químicos",
+    "why": "Dois termos de baixa dificuldade (0) com CPC acima de US$ 1,10 e volume somado de cerca de 640 buscas/mês; tema sensível à saúde, então o foco é informativo e honesto",
+    "priority": 4,
+    "category": "Desentupimento Caseiro",
+    "product_id": null,
+    "volume": 320,
+    "difficulty": 0,
+    "cpc": 1.13,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-08T00:06:05"
+  },
+  {
+    "keyword": "como instalar sifão de pia de cozinha",
+    "secondary": [
+      "como instalar sifão de pia de banheiro",
+      "como colocar o sifão na pia da cozinha",
+      "como instalar o sifão da pia"
+    ],
+    "intent": "informational",
+    "article_type": "guia comparativo de materiais",
+    "angle": "Sifão de PVC ou metal para pia de cozinha e banheiro: materiais, custo, instalação e manutenção",
+    "why": "Termo com CPC de US$ 1,22 e volume de 320 buscas/mês, unindo intenção de compra de materiais e informação para reparo.",
+    "priority": 8,
+    "category": "Encanamento e Instalação",
+    "product_id": null,
+    "volume": 320,
+    "difficulty": 50,
+    "cpc": 1.22,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-14T00:49:40"
+  },
+  {
+    "keyword": "como consertar cano furado",
+    "secondary": [
+      "como consertar cano furado na parede",
+      "como tapar cano furado",
+      "como arrumar cano furado"
+    ],
+    "intent": "informational",
+    "article_type": "guia de emergência e reparo",
+    "angle": "O que fazer imediatamente ao descobrir um cano furado (fechar o registro geral), medidas provisórias de contenção e opções de reparo definitivo, com orientação honesta sobre quando é preciso um profissional",
+    "why": "Tema sensível de dano na casa e custo; volume de 260/mês com CPC de US$0,11 e pouca oferta de conteúdo claro e honesto",
+    "priority": 4,
+    "category": "Vazamentos e Reparos Hidráulicos",
+    "product_id": null,
+    "volume": 260,
+    "difficulty": 0,
+    "cpc": 0.11,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-08T00:07:06"
+  },
+  {
+    "keyword": "ralo sifonado como funciona",
+    "secondary": [
+      "como funciona o ralo sifonado",
+      "ralo sifonado para que serve"
+    ],
+    "intent": "informational",
+    "article_type": "explicativo com diagrama",
+    "angle": "Explicar o funcionamento do sifão e do selo d'água e por que ele impede o retorno de gases do esgoto",
+    "why": "Volume 210/mês, dificuldade 0 e base sólida para linkar outras pautas da categoria",
+    "priority": 4,
+    "category": "Mau Cheiro e Esgoto",
+    "product_id": null,
+    "volume": 210,
+    "difficulty": 0,
+    "cpc": 0.09,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-08T00:06:51"
+  },
+  {
+    "keyword": "como detectar vazamento de água na parede",
+    "secondary": [
+      "vazamento de água na parede sinais",
+      "como saber se tem vazamento escondido"
+    ],
+    "intent": "informational",
+    "article_type": "guia de diagnóstico",
+    "angle": "Sinais de vazamento oculto (mofo, manchas, conta de água alta, barulho de água) e testes caseiros simples como o teste do relógio do hidrômetro, sem promessas de localização exata",
+    "why": "210/mês com CPC de US$0,31 e dificuldade 0; tema de alto valor para o leitor, que pode evitar grandes danos",
+    "priority": 5,
+    "category": "Vazamentos e Reparos Hidráulicos",
+    "product_id": null,
+    "volume": 210,
+    "difficulty": 0,
+    "cpc": 0.31,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-08T00:07:06"
+  },
+  {
+    "keyword": "cheiro de esgoto na pia da cozinha",
+    "secondary": [
+      "mau cheiro na pia da cozinha em apartamento",
+      "cheiro de esgoto na pia"
+    ],
+    "intent": "informational",
+    "article_type": "lista de causas e soluções",
+    "angle": "Cheiro de esgoto na pia da cozinha: gordura acumulada, sifão, caixa de gordura e ventilação, com soluções por causa",
+    "why": "Volume 210/mês, CPC US$0,65 e dificuldade 0; cobre a área da cozinha da categoria",
+    "priority": 5,
+    "category": "Mau Cheiro e Esgoto",
+    "product_id": null,
+    "volume": 210,
+    "difficulty": 0,
+    "cpc": 0.65,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-08T00:06:51"
+  },
+  {
+    "keyword": "como consertar torneira deca pingando",
+    "secondary": [
+      "torneira deca pingando como consertar",
+      "como consertar torneira pingando deca"
+    ],
+    "intent": "transactional",
+    "article_type": "guia específico por marca",
+    "angle": "Passo a passo para reparar torneiras Deca, identificando o modelo, o kit de reparo correto e como trocar a vedação sem desmontar a bancada",
+    "why": "210/mês com CPC de US$0,27 e dificuldade 0; público de marca específica tende a comprar peças, o que favorece monetização",
+    "priority": 6,
+    "category": "Vazamentos e Reparos Hidráulicos",
+    "product_id": null,
+    "volume": 210,
+    "difficulty": 0,
+    "cpc": 0.27,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-08T00:07:06"
+  },
+  {
+    "keyword": "como instalar torneira de bancada",
+    "secondary": [
+      "como instalar torneira de bancada cozinha",
+      "como instalar torneira de pia de cozinha",
+      "como colocar torneira na pia da cozinha"
+    ],
+    "intent": "informational",
+    "article_type": "tutorial com checklist",
+    "angle": "Instalação de torneira de bancada: medidas da pia, furação, conexões flexíveis e teste de pressão",
+    "why": "Somatória de múltiplas variações com dificuldade 30 e volume consistente (210 buscas/mês em duas variações), com boa base para guia completo.",
+    "priority": 7,
+    "category": "Encanamento e Instalação",
+    "product_id": null,
+    "volume": 210,
+    "difficulty": 30,
+    "cpc": null,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-14T00:49:40"
+  },
+  {
+    "keyword": "como desentupir pia cheia de água",
+    "secondary": [
+      "como desentupir pia de cozinha cheia de água",
+      "pia entupida"
+    ],
+    "intent": "informational",
+    "article_type": "Guia de diagnóstico",
+    "angle": "Como diferenciar entupimento de problema no sifão ou na ventilação, o que testar primeiro sem ferramentas e sinais de que o problema pode estar na tubulação",
+    "why": "CPC alto (US$ 3,21) e dificuldade 0 com 170 buscas/mês; público com urgência e alto potencial de anúncio",
+    "priority": 2,
+    "category": "Desentupimento Caseiro",
+    "product_id": null,
+    "volume": 170,
+    "difficulty": 0,
+    "cpc": 3.21,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-08T00:06:05"
+  },
+  {
+    "keyword": "caixa de gordura entupida o que fazer",
+    "secondary": [
+      "caixa de gordura entupida",
+      "como limpar caixa de gordura entupida",
+      "o que fazer para desentupir caixa de gordura"
+    ],
+    "intent": "informational",
+    "article_type": "guia de solução de problemas",
+    "angle": "Checklist de diagnóstico: sinais de entupimento, causas mais comuns, o que pode ser feito pelo morador e quando chamar um profissional, sem prometer solução imediata",
+    "why": "CPC de US$3,17 com 170 buscas/mês e dificuldade 0; problema urgente com boa intenção de busca de orientação",
+    "priority": 4,
+    "category": "Caixa de Gordura",
+    "product_id": null,
+    "volume": 170,
+    "difficulty": 0,
+    "cpc": 3.17,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-08T00:06:32"
+  },
+  {
+    "keyword": "torneira gourmet como instalar",
+    "secondary": [
+      "como instalar a torneira gourmet",
+      "como montar torneira gourmet",
+      "como instalar torneira gourmet"
+    ],
+    "intent": "comparison",
+    "article_type": "guia comparativo",
+    "angle": "Torneira gourmet de bancada ou de parede: diferenças de instalação, custo de materiais e o que considerar antes de comprar",
+    "why": "Combina termos de volume alto (1300 buscas/mês para torneira gourmet) com intenção comercial, abrindo espaço para comparativos e listas de materiais.",
+    "priority": 5,
+    "category": "Encanamento e Instalação",
+    "product_id": null,
+    "volume": 170,
+    "difficulty": 50,
+    "cpc": null,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-14T00:49:40"
+  },
+  {
+    "keyword": "banheiro com cheiro de esgoto o que fazer",
+    "secondary": [
+      "cheiro esgoto banheiro",
+      "banheiro cheirando esgoto"
+    ],
+    "intent": "comparison",
+    "article_type": "comparativo de soluções",
+    "angle": "Comparar soluções caseiras, troca de vedação e chamada de profissional, indicando quando cada uma faz sentido e os sinais de alerta",
+    "why": "CPC US$0,41 e dificuldade 5; ajuda o leitor a decidir entre tentar sozinho ou contratar, sem promessas",
+    "priority": 6,
+    "category": "Mau Cheiro e Esgoto",
+    "product_id": null,
+    "volume": 170,
+    "difficulty": 5,
+    "cpc": 0.41,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-08T00:06:51"
+  },
+  {
+    "keyword": "cheiro de esgoto em casa",
+    "secondary": [
+      "cheiro de esgoto na casa",
+      "cheiro de esgoto"
+    ],
+    "intent": "informational",
+    "article_type": "lista de verificação",
+    "angle": "Checklist por cômodo para localizar a origem do cheiro de esgoto dentro de casa, incluindo quando é risco à saúde e buscar ajuda",
+    "why": "Volume 170/mês, CPC US$0,66 e dificuldade 0; tema com aspecto de saúde tratado de forma informativa e honesta",
+    "priority": 7,
+    "category": "Mau Cheiro e Esgoto",
+    "product_id": null,
+    "volume": 170,
+    "difficulty": 0,
+    "cpc": 0.66,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-08T00:06:51"
+  },
+  {
+    "keyword": "como desentupir esgoto da cozinha",
+    "secondary": [
+      "esgoto retornando pia da cozinha",
+      "mau cheiro no ralo da cozinha"
+    ],
+    "intent": "informational",
+    "article_type": "Guia de segurança",
+    "angle": "Sinais de que o problema é no esgoto e não só no ralo, riscos de gases e bactérias para a saúde, cuidados ao mexer na tubulação e a partir de que ponto vale procurar um profissional",
+    "why": "CPC US$ 1,30 e dificuldade 0; tema de saúde e de segurança, por isso o texto deve ser honesto e sem promessas de resultado",
+    "priority": 7,
+    "category": "Desentupimento Caseiro",
+    "product_id": null,
+    "volume": 170,
+    "difficulty": 0,
+    "cpc": 1.3,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-08T00:06:05"
+  },
+  {
+    "keyword": "torneira da cozinha pingando",
+    "secondary": [
+      "torneira cozinha pingando",
+      "como arrumar torneira pingando da cozinha"
+    ],
+    "intent": "review",
+    "article_type": "lista de kits e peças de reparo",
+    "angle": "Lista de kits de reparo e peças de reposição para torneiras de cozinha, com critérios de escolha (material, compatibilidade e tipo de torneira) sem indicação de marca específica",
+    "why": "170/mês com CPC de US$0,08 a 0,28; leitor próximo da compra de peças, bom para monetização com afiliados e de baixa dificuldade",
+    "priority": 8,
+    "category": "Vazamentos e Reparos Hidráulicos",
+    "product_id": null,
+    "volume": 170,
+    "difficulty": 0,
+    "cpc": 0.08,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-08T00:07:06"
+  },
+  {
     "keyword": "limpeza caixa de gordura",
     "secondary": [
       "limpeza de caixa de gordura",
@@ -17,174 +605,6 @@
     "layout": "servico",
     "added_at": "2026-12-14T05:20:28",
     "origem": "aluguel-cobertura"
-  },
-  {
-    "keyword": "biodigestor fossa séptica",
-    "secondary": [
-      "fossa séptica biodigestora",
-      "fossa séptica biodigestor"
-    ],
-    "intent": "transactional",
-    "article_type": "pagina de servico",
-    "angle": "Biodigestor fossa séptica em Belo Horizonte: responder as buscas reais da cidade (270 buscas/mes somando as variacoes)",
-    "product_id": null,
-    "category": "Serviços",
-    "priority": 1,
-    "why": "busca real da cidade sem pagina",
-    "volume": 90,
-    "cpc": 1.15,
-    "layout": "servico",
-    "added_at": "2026-12-14T05:20:28",
-    "origem": "aluguel-cobertura"
-  },
-  {
-    "keyword": "fossa biodigestora",
-    "secondary": [],
-    "intent": "transactional",
-    "article_type": "pagina de servico",
-    "angle": "Fossa biodigestora em Belo Horizonte: responder as buscas reais da cidade (70 buscas/mes somando as variacoes)",
-    "product_id": null,
-    "category": "Serviços",
-    "priority": 1,
-    "why": "busca real da cidade sem pagina",
-    "volume": 70,
-    "cpc": 1.4,
-    "layout": "servico",
-    "added_at": "2026-12-14T05:20:28",
-    "origem": "aluguel-cobertura"
-  },
-  {
-    "keyword": "limpeza de fossa",
-    "secondary": [
-      "limpeza de fossas"
-    ],
-    "intent": "transactional",
-    "article_type": "pagina de servico",
-    "angle": "Limpeza de fossa em Belo Horizonte: responder as buscas reais da cidade (60 buscas/mes somando as variacoes)",
-    "product_id": null,
-    "category": "Serviços",
-    "priority": 1,
-    "why": "busca real da cidade sem pagina",
-    "volume": 30,
-    "cpc": 29.13,
-    "layout": "servico",
-    "added_at": "2026-12-14T05:20:28",
-    "origem": "aluguel-cobertura"
-  },
-  {
-    "keyword": "vaso entupido",
-    "secondary": [],
-    "intent": "transactional",
-    "article_type": "pagina de servico",
-    "angle": "Vaso entupido em Belo Horizonte: responder as buscas reais da cidade (50 buscas/mes somando as variacoes)",
-    "product_id": null,
-    "category": "Serviços",
-    "priority": 1,
-    "why": "busca real da cidade sem pagina",
-    "volume": 50,
-    "cpc": 32.07,
-    "layout": "servico",
-    "added_at": "2026-12-14T05:20:28",
-    "origem": "aluguel-cobertura"
-  },
-  {
-    "keyword": "qual a melhor caixa d'água de fibra ou polietileno",
-    "secondary": [
-      "caixa d'água fibra ou polietileno",
-      "caixa d'água de fibra vantagens",
-      "caixa d'água polietileno vantagens"
-    ],
-    "intent": "comparison",
-    "article_type": "comparativo",
-    "angle": "Comparação objetiva entre fibra de vidro e polietileno em custo, durabilidade, peso, instalação e manutenção, com tabela e recomendação por perfil de uso.",
-    "why": "Intenção comercial/comparativa com termo de compra; keyword de alta concorrência, mas útil para atrair leitores em fase de escolha e gerar receita de afiliados e AdSense.",
-    "priority": 4,
-    "category": "Caixa d'Água",
-    "product_id": null,
-    "volume": null,
-    "difficulty": null,
-    "cpc": null,
-    "origem": "nicho-novo",
-    "added_at": "2026-12-08T00:07:26"
-  },
-  {
-    "keyword": "como tirar limo do rejunte do banheiro",
-    "secondary": [
-      "como tirar lodo do rejunte do banheiro",
-      "como limpar rejunte de banheiro com mofo"
-    ],
-    "intent": "informational",
-    "article_type": "guia de problema e solução",
-    "angle": "Diferença entre limo, lodo e mofo em rejuntes, com o tratamento adequado para cada caso e cuidados com produtos químicos e ventilação",
-    "why": "Dificuldade 13 a 16 com volume de 140 buscas/mês e CPC de US$0,24, fechando o conjunto com uma pauta ainda acessível e de tema informativo e seguro",
-    "priority": 8,
-    "category": "Limpeza Pesada da Casa",
-    "product_id": null,
-    "volume": 140,
-    "difficulty": 16,
-    "cpc": 0.24,
-    "origem": "nicho-novo",
-    "added_at": "2026-12-08T00:07:40"
-  },
-  {
-    "keyword": "como evitar baratas no ralo da cozinha",
-    "secondary": [
-      "baratas saindo do ralo",
-      "como fechar ralo contra baratas",
-      "barata no ralo do banheiro"
-    ],
-    "intent": "informational",
-    "article_type": "guia completo",
-    "angle": "Por que as baratas sobem pelos ralos e quais medidas simples de vedação e higiene ajudam a prevenir a infestação em casa",
-    "why": "Tema de prevenção com busca recorrente de moradores; conteúdo informativo e honesto, sem promessas de eliminação total",
-    "priority": 1,
-    "category": "Dedetização e Pragas",
-    "product_id": null,
-    "volume": null,
-    "difficulty": null,
-    "cpc": null,
-    "origem": "nicho-novo",
-    "added_at": "2026-12-14T00:50:45"
-  },
-  {
-    "keyword": "checklist de manutenção predial",
-    "secondary": [
-      "check list manutenção predial",
-      "check list para manutenção predial",
-      "modelo de checklist manutenção predial"
-    ],
-    "intent": "informational",
-    "article_type": "guia completo",
-    "angle": "Passo a passo para o síndico montar um checklist mensal, trimestral e anual de manutenção predial, com itens por área comum.",
-    "why": "Dificuldade 50 com volume e CPC altos; é a palavra-chave central da categoria e o público de síndicos busca modelos prontos.",
-    "priority": 1,
-    "category": "Gestão de Condomínios",
-    "product_id": null,
-    "volume": 30,
-    "difficulty": 50,
-    "cpc": 4.81,
-    "origem": "nicho-novo",
-    "added_at": "2026-12-14T00:50:29"
-  },
-  {
-    "keyword": "produtos para afastar baratas de esgoto",
-    "secondary": [
-      "repelente de barata para esgoto",
-      "armadilha de barata para ralo",
-      "gel para baratas"
-    ],
-    "intent": "comparison",
-    "article_type": "comparativo",
-    "angle": "Comparar tipos de produtos (gel, isca, armadilha, repelente) usados contra baratas vindas do esgoto, com prós e contras de cada um",
-    "why": "Intenção comercial com CPC relevante e espaço para monetização via afiliados e AdSense",
-    "priority": 2,
-    "category": "Dedetização e Pragas",
-    "product_id": null,
-    "volume": null,
-    "difficulty": null,
-    "cpc": null,
-    "origem": "nicho-novo",
-    "added_at": "2026-12-14T00:50:45"
   },
   {
     "keyword": "como drenar água da chuva no quintal",
@@ -207,63 +627,121 @@
     "added_at": "2026-12-14T00:50:13"
   },
   {
-    "keyword": "ratos entrando pelo esgoto como impedir",
+    "keyword": "ralo linear para cozinha industrial",
     "secondary": [
-      "rato pelo ralo",
-      "rato no vaso sanitário",
-      "tampa para ralo contra rato"
+      "ralo linear inox",
+      "ralo linear em restaurante",
+      "instalação de ralo linear"
     ],
-    "intent": "informational",
+    "intent": "commercial",
     "article_type": "guia completo",
-    "angle": "Como ratos usam tubulações e ralos como caminho, e quais barreiras físicas e cuidados com o quintal reduzem essa entrada",
-    "why": "Tema de pragas urbanas com interesse amplo e baixa concorrência em conteúdo prático em português",
+    "angle": "Guia de escolha do ralo linear para cozinha industrial: vantagens sobre o ralo pontual, medidas, material inox e manutenção para evitar entupimento por gordura",
+    "why": "CPC alto (US$5,73) e tema ligado diretamente a ralos, gordura e esgoto, foco da categoria",
     "priority": 3,
-    "category": "Dedetização e Pragas",
+    "category": "Cozinha de Restaurantes e Lanchonetes",
     "product_id": null,
-    "volume": null,
-    "difficulty": null,
-    "cpc": null,
+    "volume": 140,
+    "difficulty": 70,
+    "cpc": 5.73,
     "origem": "nicho-novo",
-    "added_at": "2026-12-14T00:50:45"
+    "added_at": "2026-12-14T00:49:57"
   },
   {
-    "keyword": "check list manutenção predial excel grátis",
+    "keyword": "como tirar limo do rejunte do banheiro",
     "secondary": [
-      "planilha manutenção predial excel",
-      "modelo excel manutenção predial grátis"
+      "como tirar lodo do rejunte do banheiro",
+      "como limpar rejunte de banheiro com mofo"
+    ],
+    "intent": "informational",
+    "article_type": "guia de problema e solução",
+    "angle": "Diferença entre limo, lodo e mofo em rejuntes, com o tratamento adequado para cada caso e cuidados com produtos químicos e ventilação",
+    "why": "Dificuldade 13 a 16 com volume de 140 buscas/mês e CPC de US$0,24, fechando o conjunto com uma pauta ainda acessível e de tema informativo e seguro",
+    "priority": 8,
+    "category": "Limpeza Pesada da Casa",
+    "product_id": null,
+    "volume": 140,
+    "difficulty": 16,
+    "cpc": 0.24,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-08T00:07:40"
+  },
+  {
+    "keyword": "ralo linear cozinha industrial",
+    "secondary": [
+      "ralo linear cozinha comercial",
+      "ralo linear vantagens",
+      "grelha ralo linear inox"
+    ],
+    "intent": "commercial",
+    "article_type": "guia completo",
+    "angle": "Quando o ralo linear compensa em cozinhas de lanchonetes: fluxo de água, inclinação do piso, limpeza diária e erros comuns de instalação",
+    "why": "CPC de US$8,76, o mais alto da lista, com alta intenção de compra; ângulo de uso prático diferencia do artigo de escolha acima",
+    "priority": 4,
+    "category": "Cozinha de Restaurantes e Lanchonetes",
+    "product_id": null,
+    "volume": 110,
+    "difficulty": 70,
+    "cpc": 8.76,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-14T00:49:57"
+  },
+  {
+    "keyword": "como trocar registro de água",
+    "secondary": [
+      "como trocar um registro de agua",
+      "como trocar o registro de agua"
+    ],
+    "intent": "informational",
+    "article_type": "tutorial prático",
+    "angle": "Como trocar um registro de água sem perder o restante da instalação: fechamento do fluxo, ferramentas e teste final",
+    "why": "110 buscas/mês com dificuldade 30 e termo ligado a reparos domésticos essenciais, com boa aderência a materiais e ferramentas.",
+    "priority": 4,
+    "category": "Encanamento e Instalação",
+    "product_id": null,
+    "volume": 110,
+    "difficulty": 30,
+    "cpc": null,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-14T00:49:40"
+  },
+  {
+    "keyword": "como desentupir caixa de gordura com soda cáustica",
+    "secondary": [
+      "como limpar caixa de gordura com soda caustica",
+      "soda caustica caixa de gordura",
+      "cuidados soda caustica caixa de gordura"
+    ],
+    "intent": "informational",
+    "article_type": "guia de segurança",
+    "angle": "Explica o que é a soda cáustica, por que pode danificar tubos de PVC, canos e pele, e quais precauções e equipamentos de proteção são indicados; deixa claro que o uso exige cautela e que em caso de dúvida o indicado é procurar um profissional",
+    "why": "Tema sensível de segurança: a abordagem informativa e honesta protege o leitor e o blog; 110 buscas/mês, dificuldade 5 e CPC de US$0,41",
+    "priority": 5,
+    "category": "Caixa de Gordura",
+    "product_id": null,
+    "volume": 110,
+    "difficulty": 5,
+    "cpc": 0.41,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-08T00:06:32"
+  },
+  {
+    "keyword": "biodigestor fossa séptica",
+    "secondary": [
+      "fossa séptica biodigestora",
+      "fossa séptica biodigestor"
     ],
     "intent": "transactional",
-    "article_type": "lista com modelo para download",
-    "angle": "Como estruturar uma planilha de manutenção predial no Excel, com colunas de responsável, periodicidade e status, e o que incluir em cada aba.",
-    "why": "Dificuldade 30 (baixa), CPC de US$ 3,96 e intenção clara de baixar material gratuito, ideal para captar leitores.",
-    "priority": 2,
-    "category": "Gestão de Condomínios",
+    "article_type": "pagina de servico",
+    "angle": "Biodigestor fossa séptica em Belo Horizonte: responder as buscas reais da cidade (270 buscas/mes somando as variacoes)",
     "product_id": null,
-    "volume": 40,
-    "difficulty": 30,
-    "cpc": 3.96,
-    "origem": "nicho-novo",
-    "added_at": "2026-12-14T00:50:29"
-  },
-  {
-    "keyword": "lista de sinais de infestação de baratas na casa",
-    "secondary": [
-      "sinais de barata no esgoto",
-      "como saber se tem barata na parede",
-      "fezes de barata"
-    ],
-    "intent": "informational",
-    "article_type": "lista",
-    "angle": "Lista de sinais que indicam infestação de insetos vindos de ralos, esgotos e caixas de gordura, para o leitor identificar o problema cedo",
-    "why": "Formato de lista fácil de consumir, útil para decisão de procurar ajuda profissional e com bom potencial de compartilhamento",
-    "priority": 4,
-    "category": "Dedetização e Pragas",
-    "product_id": null,
-    "volume": null,
-    "difficulty": null,
-    "cpc": null,
-    "origem": "nicho-novo",
-    "added_at": "2026-12-14T00:50:45"
+    "category": "Serviços",
+    "priority": 1,
+    "why": "busca real da cidade sem pagina",
+    "volume": 90,
+    "cpc": 1.15,
+    "layout": "servico",
+    "added_at": "2026-12-14T05:20:28",
+    "origem": "aluguel-cobertura"
   },
   {
     "keyword": "produtos de limpeza para cozinha industrial",
@@ -286,63 +764,108 @@
     "added_at": "2026-12-14T00:49:57"
   },
   {
-    "keyword": "caixa de gordura atrai baratas o que fazer",
+    "keyword": "kit ferramentas para encanador",
     "secondary": [
-      "baratas na caixa de gordura",
-      "mau cheiro e insetos caixa de gordura",
-      "tampa caixa de gordura inseto"
-    ],
-    "intent": "informational",
-    "article_type": "guia completo",
-    "angle": "Relação entre resíduos de gordura acumulados e a presença de insetos, com orientações de manutenção preventiva e quando chamar um profissional",
-    "why": "Conecta o tema de pragas à manutenção hidráulica já coberta pelo blog, com demanda consistente",
-    "priority": 5,
-    "category": "Dedetização e Pragas",
-    "product_id": null,
-    "volume": null,
-    "difficulty": null,
-    "cpc": null,
-    "origem": "nicho-novo",
-    "added_at": "2026-12-14T00:50:45"
-  },
-  {
-    "keyword": "manutenção preventiva em condomínio o que é obrigatório",
-    "secondary": [
-      "normas de manutenção predial ABNT NBR 5674",
-      "rotinas de manutenção preventiva condomínio"
-    ],
-    "intent": "informational",
-    "article_type": "guia completo",
-    "angle": "Explica a diferença entre manutenção preventiva e corretiva e cita a NBR 5674 de forma geral, sem prometer conformidade jurídica.",
-    "why": "Tema de norma e responsabilidade do síndico com boa busca e tom informativo e honesto, sem promessas.",
-    "priority": 3,
-    "category": "Gestão de Condomínios",
-    "product_id": null,
-    "volume": null,
-    "difficulty": null,
-    "cpc": null,
-    "origem": "nicho-novo",
-    "added_at": "2026-12-14T00:50:29"
-  },
-  {
-    "keyword": "dedetização residencial quanto custa",
-    "secondary": [
-      "preço dedetização casa",
-      "dedetização por metro quadrado",
-      "dedetização caixa d'água"
+      "kit ferramentas encanador",
+      "kit ferramentas para encanador caseiro"
     ],
     "intent": "commercial",
-    "article_type": "guia de custos",
-    "angle": "Fatores que influenciam o preço de uma dedetização residencial (metragem, tipo de praga, produtos) e como comparar orçamentos com transparência",
-    "why": "Palavra de forte intenção comercial com CPC alto; tema sensível a dinheiro, tratado de forma informativa e sem promessas",
+    "article_type": "lista de ferramentas",
+    "angle": "Lista das ferramentas essenciais para encanamento doméstico e o que vale comprar para pequenos reparos e reformas",
+    "why": "90 buscas/mês com CPC de US$ 0,48, potencial de monetização via afiliados e alinhamento direto com a nova categoria de ferramentas.",
     "priority": 6,
-    "category": "Dedetização e Pragas",
+    "category": "Encanamento e Instalação",
     "product_id": null,
-    "volume": null,
-    "difficulty": null,
-    "cpc": null,
+    "volume": 90,
+    "difficulty": 70,
+    "cpc": 0.48,
     "origem": "nicho-novo",
-    "added_at": "2026-12-14T00:50:45"
+    "added_at": "2026-12-14T00:49:40"
+  },
+  {
+    "keyword": "fossa biodigestora",
+    "secondary": [],
+    "intent": "transactional",
+    "article_type": "pagina de servico",
+    "angle": "Fossa biodigestora em Belo Horizonte: responder as buscas reais da cidade (70 buscas/mes somando as variacoes)",
+    "product_id": null,
+    "category": "Serviços",
+    "priority": 1,
+    "why": "busca real da cidade sem pagina",
+    "volume": 70,
+    "cpc": 1.4,
+    "layout": "servico",
+    "added_at": "2026-12-14T05:20:28",
+    "origem": "aluguel-cobertura"
+  },
+  {
+    "keyword": "desentupidora nova lima",
+    "secondary": [
+      "desentupidora em nova lima"
+    ],
+    "intent": "transactional",
+    "article_type": "pagina de servico",
+    "angle": "Desentupidora nova lima em Belo Horizonte: responder as buscas reais da cidade (140 buscas/mes somando as variacoes)",
+    "product_id": null,
+    "category": "Serviços",
+    "priority": 1,
+    "why": "busca real da cidade sem pagina",
+    "volume": 70,
+    "cpc": 34.26,
+    "layout": "servico",
+    "added_at": "2026-12-11T04:30:07",
+    "origem": "aluguel-cobertura"
+  },
+  {
+    "keyword": "o que fazer para não voltar cheiro do esgoto",
+    "secondary": [
+      "como acabar com cheiro de esgoto no banheiro",
+      "como acabar com mau cheiro no ralo do banheiro"
+    ],
+    "intent": "informational",
+    "article_type": "lista de dicas de prevenção",
+    "angle": "Rotina de manutenção preventiva mensal para ralos, sifões e ventilação, evitando que o cheiro retorne",
+    "why": "Volume 70/mês com dificuldade 0 e foco em prevenção, que complementa os guias de solução e gera tráfego recorrente",
+    "priority": 8,
+    "category": "Mau Cheiro e Esgoto",
+    "product_id": null,
+    "volume": 70,
+    "difficulty": 0,
+    "cpc": 0.08,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-08T00:06:51"
+  },
+  {
+    "keyword": "vaso entupido",
+    "secondary": [],
+    "intent": "transactional",
+    "article_type": "pagina de servico",
+    "angle": "Vaso entupido em Belo Horizonte: responder as buscas reais da cidade (50 buscas/mes somando as variacoes)",
+    "product_id": null,
+    "category": "Serviços",
+    "priority": 1,
+    "why": "busca real da cidade sem pagina",
+    "volume": 50,
+    "cpc": 32.07,
+    "layout": "servico",
+    "added_at": "2026-12-14T05:20:28",
+    "origem": "aluguel-cobertura"
+  },
+  {
+    "keyword": "soda caustica desentupir vaso",
+    "secondary": [],
+    "intent": "transactional",
+    "article_type": "pagina de servico",
+    "angle": "Soda caustica desentupir vaso em Belo Horizonte: responder as buscas reais da cidade (50 buscas/mes somando as variacoes)",
+    "product_id": null,
+    "category": "Serviços",
+    "priority": 1,
+    "why": "busca real da cidade sem pagina",
+    "volume": 50,
+    "cpc": 13.54,
+    "layout": "servico",
+    "added_at": "2026-12-11T04:30:07",
+    "origem": "aluguel-cobertura"
   },
   {
     "keyword": "como limpar calha de telhado",
@@ -365,56 +888,146 @@
     "added_at": "2026-12-14T00:50:13"
   },
   {
-    "keyword": "dedetização ou controle de pragas caseiro qual escolher",
+    "keyword": "como limpar caixa de gordura em apartamento",
     "secondary": [
-      "dedetização profissional vale a pena",
-      "controle de pragas faça você mesmo",
-      "dedetização é segura para crianças"
-    ],
-    "intent": "comparison",
-    "article_type": "comparativo",
-    "angle": "Comparar o controle caseiro com a dedetização profissional em termos de alcance, segurança e custo, indicando quando cada opção faz sentido",
-    "why": "Comparativo útil para decisão do leitor, com tom honesto sobre limites do DIY e segurança de produtos",
-    "priority": 7,
-    "category": "Dedetização e Pragas",
-    "product_id": null,
-    "volume": null,
-    "difficulty": null,
-    "cpc": null,
-    "origem": "nicho-novo",
-    "added_at": "2026-12-14T00:50:45"
-  },
-  {
-    "keyword": "rotina de manutenção para síndico",
-    "secondary": [
-      "tarefas do síndico manutenção predial",
-      "calendário de manutenção condomínio"
+      "como limpar caixa de gordura apartamento",
+      "limpeza caixa de gordura prédio",
+      "caixa de gordura condomínio"
     ],
     "intent": "informational",
-    "article_type": "lista",
-    "angle": "Lista de tarefas diárias, semanais, mensais e anuais que o síndico deve acompanhar nas áreas comuns, da caixa d'água à garagem.",
-    "why": "Atende diretamente a rotina do síndico, com baixa concorrência e forte potencial de leitura recorrente.",
-    "priority": 4,
+    "article_type": "guia para moradores de prédios",
+    "angle": "Diferenças entre a caixa de gordura individual do apartamento e a caixa coletiva do prédio, quando é responsabilidade do morador ou do condomínio e como combinar a limpeza com a administração",
+    "why": "CPC de US$1,96 com 50 buscas/mês; cobre o público de prédios da categoria, com dificuldade não informada que deve ser verificada",
+    "priority": 8,
+    "category": "Caixa de Gordura",
+    "product_id": null,
+    "volume": 50,
+    "difficulty": null,
+    "cpc": 1.96,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-08T00:06:32"
+  },
+  {
+    "keyword": "check list manutenção predial excel grátis",
+    "secondary": [
+      "planilha manutenção predial excel",
+      "modelo excel manutenção predial grátis"
+    ],
+    "intent": "transactional",
+    "article_type": "lista com modelo para download",
+    "angle": "Como estruturar uma planilha de manutenção predial no Excel, com colunas de responsável, periodicidade e status, e o que incluir em cada aba.",
+    "why": "Dificuldade 30 (baixa), CPC de US$ 3,96 e intenção clara de baixar material gratuito, ideal para captar leitores.",
+    "priority": 2,
     "category": "Gestão de Condomínios",
     "product_id": null,
-    "volume": null,
-    "difficulty": null,
-    "cpc": null,
+    "volume": 40,
+    "difficulty": 30,
+    "cpc": 3.96,
     "origem": "nicho-novo",
     "added_at": "2026-12-14T00:50:29"
   },
   {
-    "keyword": "como limpar ralo para evitar pragas",
+    "keyword": "de quanto em quanto tempo limpar caixa de gordura",
     "secondary": [
-      "limpeza preventiva de ralos",
-      "produtos naturais para ralo",
-      "bicarbonato e vinagre no ralo contra insetos"
+      "com que frequência limpar caixa de gordura",
+      "manutenção caixa de gordura",
+      "quando limpar caixa de gordura"
     ],
     "intent": "informational",
-    "article_type": "tutorial",
-    "angle": "Passo a passo de limpeza preventiva de ralos e sifões para reduzir matéria orgânica que atrai insetos, com cuidados de segurança",
-    "why": "Tutorial prático com baixa dificuldade de ranqueamento e alinhamento direto com a categoria Dedetização e Pragas",
-    "priority": 8,
+    "article_type": "guia de manutenção com calendário",
+    "angle": "Frequência orientativa de limpeza de acordo com o uso da cozinha (residencial, familiar, uso intenso) e sinais que indicam que é hora de limpar antes do prazo",
+    "why": "Baixa concorrência (LOW) e dificuldade não informada, mas pauta recorrente que gera tráfego contínuo e atende a manutenção preventiva",
+    "priority": 7,
+    "category": "Caixa de Gordura",
+    "product_id": null,
+    "volume": 40,
+    "difficulty": null,
+    "cpc": null,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-08T00:06:32"
+  },
+  {
+    "keyword": "limpeza de fossa",
+    "secondary": [
+      "limpeza de fossas"
+    ],
+    "intent": "transactional",
+    "article_type": "pagina de servico",
+    "angle": "Limpeza de fossa em Belo Horizonte: responder as buscas reais da cidade (60 buscas/mes somando as variacoes)",
+    "product_id": null,
+    "category": "Serviços",
+    "priority": 1,
+    "why": "busca real da cidade sem pagina",
+    "volume": 30,
+    "cpc": 29.13,
+    "layout": "servico",
+    "added_at": "2026-12-14T05:20:28",
+    "origem": "aluguel-cobertura"
+  },
+  {
+    "keyword": "checklist de manutenção predial",
+    "secondary": [
+      "check list manutenção predial",
+      "check list para manutenção predial",
+      "modelo de checklist manutenção predial"
+    ],
+    "intent": "informational",
+    "article_type": "guia completo",
+    "angle": "Passo a passo para o síndico montar um checklist mensal, trimestral e anual de manutenção predial, com itens por área comum.",
+    "why": "Dificuldade 50 com volume e CPC altos; é a palavra-chave central da categoria e o público de síndicos busca modelos prontos.",
+    "priority": 1,
+    "category": "Gestão de Condomínios",
+    "product_id": null,
+    "volume": 30,
+    "difficulty": 50,
+    "cpc": 4.81,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-14T00:50:29"
+  },
+  {
+    "keyword": "tirar mau cheiro do ralo do banheiro",
+    "secondary": [],
+    "intent": "informational",
+    "article_type": null,
+    "angle": null,
+    "why": "Em alta no Google (BR, Keyword Planner, 3 meses): +51%, relacionada a 'cheiro de esgoto no banheiro'",
+    "priority": 0,
+    "category": "Mau Cheiro e Esgoto",
+    "product_id": null,
+    "volume": null,
+    "difficulty": null,
+    "cpc": null,
+    "origem": "tendencias",
+    "added_at": "2026-12-14T02:22:27"
+  },
+  {
+    "keyword": "tirar mau cheiro ralo banheiro",
+    "secondary": [],
+    "intent": "informational",
+    "article_type": null,
+    "angle": null,
+    "why": "Em alta no Google (BR, Keyword Planner, 3 meses): +51%, relacionada a 'cheiro de esgoto no banheiro'",
+    "priority": 0,
+    "category": "Mau Cheiro e Esgoto",
+    "product_id": null,
+    "volume": null,
+    "difficulty": null,
+    "cpc": null,
+    "origem": "tendencias",
+    "added_at": "2026-12-14T02:22:27"
+  },
+  {
+    "keyword": "como evitar baratas no ralo da cozinha",
+    "secondary": [
+      "baratas saindo do ralo",
+      "como fechar ralo contra baratas",
+      "barata no ralo do banheiro"
+    ],
+    "intent": "informational",
+    "article_type": "guia completo",
+    "angle": "Por que as baratas sobem pelos ralos e quais medidas simples de vedação e higiene ajudam a prevenir a infestação em casa",
+    "why": "Tema de prevenção com busca recorrente de moradores; conteúdo informativo e honesto, sem promessas de eliminação total",
+    "priority": 1,
     "category": "Dedetização e Pragas",
     "product_id": null,
     "volume": null,
@@ -443,16 +1056,56 @@
     "added_at": "2026-12-14T00:49:40"
   },
   {
-    "keyword": "checklist manutenção predial ou plano de manutenção: qual usar",
+    "keyword": "produtos para afastar baratas de esgoto",
     "secondary": [
-      "plano de manutenção predial",
-      "diferença checklist e plano de manutenção"
+      "repelente de barata para esgoto",
+      "armadilha de barata para ralo",
+      "gel para baratas"
     ],
     "intent": "comparison",
     "article_type": "comparativo",
-    "angle": "Compara checklist e plano de manutenção predial, mostrando quando cada um serve no dia a dia do condomínio.",
-    "why": "Formato comparativo com intenção comercial indireta, bom para monetização e para orientar a escolha de ferramentas.",
-    "priority": 5,
+    "angle": "Comparar tipos de produtos (gel, isca, armadilha, repelente) usados contra baratas vindas do esgoto, com prós e contras de cada um",
+    "why": "Intenção comercial com CPC relevante e espaço para monetização via afiliados e AdSense",
+    "priority": 2,
+    "category": "Dedetização e Pragas",
+    "product_id": null,
+    "volume": null,
+    "difficulty": null,
+    "cpc": null,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-14T00:50:45"
+  },
+  {
+    "keyword": "ratos entrando pelo esgoto como impedir",
+    "secondary": [
+      "rato pelo ralo",
+      "rato no vaso sanitário",
+      "tampa para ralo contra rato"
+    ],
+    "intent": "informational",
+    "article_type": "guia completo",
+    "angle": "Como ratos usam tubulações e ralos como caminho, e quais barreiras físicas e cuidados com o quintal reduzem essa entrada",
+    "why": "Tema de pragas urbanas com interesse amplo e baixa concorrência em conteúdo prático em português",
+    "priority": 3,
+    "category": "Dedetização e Pragas",
+    "product_id": null,
+    "volume": null,
+    "difficulty": null,
+    "cpc": null,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-14T00:50:45"
+  },
+  {
+    "keyword": "manutenção preventiva em condomínio o que é obrigatório",
+    "secondary": [
+      "normas de manutenção predial ABNT NBR 5674",
+      "rotinas de manutenção preventiva condomínio"
+    ],
+    "intent": "informational",
+    "article_type": "guia completo",
+    "angle": "Explica a diferença entre manutenção preventiva e corretiva e cita a NBR 5674 de forma geral, sem prometer conformidade jurídica.",
+    "why": "Tema de norma e responsabilidade do síndico com boa busca e tom informativo e honesto, sem promessas.",
+    "priority": 3,
     "category": "Gestão de Condomínios",
     "product_id": null,
     "volume": null,
@@ -482,55 +1135,56 @@
     "added_at": "2026-12-14T00:50:13"
   },
   {
-    "keyword": "quanto custa manutenção predial em condomínio",
+    "keyword": "qual a melhor caixa d'água de fibra ou polietileno",
     "secondary": [
-      "custo manutenção condomínio por mês",
-      "orçamento manutenção predial"
+      "caixa d'água fibra ou polietileno",
+      "caixa d'água de fibra vantagens",
+      "caixa d'água polietileno vantagens"
     ],
-    "intent": "informational",
-    "article_type": "guia de custos",
-    "angle": "Como estimar o custo da manutenção preventiva por área comum e montar um fundo de reserva, sem valores fixos prometidos.",
-    "why": "Tema de dinheiro com CPC potencialmente alto; abordagem honesta evita promessas e atende decisões financeiras do síndico.",
-    "priority": 6,
-    "category": "Gestão de Condomínios",
+    "intent": "comparison",
+    "article_type": "comparativo",
+    "angle": "Comparação objetiva entre fibra de vidro e polietileno em custo, durabilidade, peso, instalação e manutenção, com tabela e recomendação por perfil de uso.",
+    "why": "Intenção comercial/comparativa com termo de compra; keyword de alta concorrência, mas útil para atrair leitores em fase de escolha e gerar receita de afiliados e AdSense.",
+    "priority": 4,
+    "category": "Caixa d'Água",
     "product_id": null,
     "volume": null,
     "difficulty": null,
     "cpc": null,
     "origem": "nicho-novo",
-    "added_at": "2026-12-14T00:50:29"
+    "added_at": "2026-12-08T00:07:26"
   },
   {
-    "keyword": "removedor de sujeira pesada mágico",
+    "keyword": "lista de sinais de infestação de baratas na casa",
     "secondary": [
-      "removedor de gordura pesada",
-      "desengordurante forte para cozinha",
-      "limpeza de coifa e fogão"
-    ],
-    "intent": "review",
-    "article_type": "comparativo",
-    "angle": "Comparativo honesto entre tipos de removedores de sujeira pesada (alcalinos, enzimáticos, solventes) para gordura de fogão, coifa e piso, com indicação de uso seguro",
-    "why": "Maior volume da lista (480/mês) com CPC de US$0,44 e dificuldade 70; o ângulo comparativo diferencia de páginas de marketing de produto",
-    "priority": 2,
-    "category": "Cozinha de Restaurantes e Lanchonetes",
-    "product_id": null,
-    "volume": 480,
-    "difficulty": 70,
-    "cpc": 0.44,
-    "origem": "nicho-novo",
-    "added_at": "2026-12-14T00:49:57"
-  },
-  {
-    "keyword": "inspeção predial condomínio como fazer",
-    "secondary": [
-      "laudo de inspeção predial",
-      "vistoria predial síndico"
+      "sinais de barata no esgoto",
+      "como saber se tem barata na parede",
+      "fezes de barata"
     ],
     "intent": "informational",
-    "article_type": "tutorial",
-    "angle": "Roteiro de vistoria visual das áreas comuns para o síndico identificar sinais de desgaste antes de chamar um profissional.",
-    "why": "Conecta o tema a segurança do prédio com linguagem informativa, sem substituir o laudo técnico de engenheiro.",
-    "priority": 7,
+    "article_type": "lista",
+    "angle": "Lista de sinais que indicam infestação de insetos vindos de ralos, esgotos e caixas de gordura, para o leitor identificar o problema cedo",
+    "why": "Formato de lista fácil de consumir, útil para decisão de procurar ajuda profissional e com bom potencial de compartilhamento",
+    "priority": 4,
+    "category": "Dedetização e Pragas",
+    "product_id": null,
+    "volume": null,
+    "difficulty": null,
+    "cpc": null,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-14T00:50:45"
+  },
+  {
+    "keyword": "rotina de manutenção para síndico",
+    "secondary": [
+      "tarefas do síndico manutenção predial",
+      "calendário de manutenção condomínio"
+    ],
+    "intent": "informational",
+    "article_type": "lista",
+    "angle": "Lista de tarefas diárias, semanais, mensais e anuais que o síndico deve acompanhar nas áreas comuns, da caixa d'água à garagem.",
+    "why": "Atende diretamente a rotina do síndico, com baixa concorrência e forte potencial de leitura recorrente.",
+    "priority": 4,
     "category": "Gestão de Condomínios",
     "product_id": null,
     "volume": null,
@@ -560,16 +1214,36 @@
     "added_at": "2026-12-14T00:50:13"
   },
   {
-    "keyword": "manutenção de caixa d'água condomínio periodicidade",
+    "keyword": "caixa de gordura atrai baratas o que fazer",
     "secondary": [
-      "limpeza caixa d'água condomínio frequência",
-      "manutenção preventiva reservatório"
+      "baratas na caixa de gordura",
+      "mau cheiro e insetos caixa de gordura",
+      "tampa caixa de gordura inseto"
     ],
     "intent": "informational",
-    "article_type": "guia de rotina",
-    "angle": "Frequência recomendada de limpeza e inspeção de reservatórios em condomínios, com orientação para registrar cada serviço no checklist.",
-    "why": "Dificuldade baixa, tema de saúde pública tratado de forma informativa e forte relevância para a rotina de síndicos.",
-    "priority": 8,
+    "article_type": "guia completo",
+    "angle": "Relação entre resíduos de gordura acumulados e a presença de insetos, com orientações de manutenção preventiva e quando chamar um profissional",
+    "why": "Conecta o tema de pragas à manutenção hidráulica já coberta pelo blog, com demanda consistente",
+    "priority": 5,
+    "category": "Dedetização e Pragas",
+    "product_id": null,
+    "volume": null,
+    "difficulty": null,
+    "cpc": null,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-14T00:50:45"
+  },
+  {
+    "keyword": "checklist manutenção predial ou plano de manutenção: qual usar",
+    "secondary": [
+      "plano de manutenção predial",
+      "diferença checklist e plano de manutenção"
+    ],
+    "intent": "comparison",
+    "article_type": "comparativo",
+    "angle": "Compara checklist e plano de manutenção predial, mostrando quando cada um serve no dia a dia do condomínio.",
+    "why": "Formato comparativo com intenção comercial indireta, bom para monetização e para orientar a escolha de ferramentas.",
+    "priority": 5,
     "category": "Gestão de Condomínios",
     "product_id": null,
     "volume": null,
@@ -577,27 +1251,6 @@
     "cpc": null,
     "origem": "nicho-novo",
     "added_at": "2026-12-14T00:50:29"
-  },
-  {
-    "keyword": "como limpar caixa de gordura",
-    "secondary": [
-      "como limpar a caixa de gordura",
-      "como limpar caixa gordura",
-      "como lavar caixa de gordura",
-      "como fazer a limpeza da caixa de gordura"
-    ],
-    "intent": "informational",
-    "article_type": "guia completo passo a passo",
-    "angle": "Passo a passo para limpar a caixa de gordura da cozinha com materiais comuns, com retirada da gordura sólida, lavagem e cuidados antes de usar qualquer produto químico",
-    "why": "Maior volume do segmento (3.600 buscas/mês), dificuldade 0 e CPC de US$1,29; é a pauta-mãe da categoria e abre espaço para links internos para as demais pautas",
-    "priority": 1,
-    "category": "Caixa de Gordura",
-    "product_id": null,
-    "volume": 3600,
-    "difficulty": 0,
-    "cpc": 1.29,
-    "origem": "nicho-novo",
-    "added_at": "2026-12-08T00:06:32"
   },
   {
     "keyword": "quanto custa desentupir ralo de garagem",
@@ -611,126 +1264,6 @@
     "angle": "Explica os fatores que influenciam o custo de drenagem e limpeza de garagens e quintais, com faixas de referência e orientações para pedir orçamento",
     "why": "Tema de dinheiro com intenção comercial e CPC relevante; abordagem informativa, sem prometer valores fixos",
     "priority": 5,
-    "category": "Enchentes e Chuvas",
-    "product_id": null,
-    "volume": null,
-    "difficulty": null,
-    "cpc": null,
-    "origem": "nicho-novo",
-    "added_at": "2026-12-14T00:50:13"
-  },
-  {
-    "keyword": "ralo linear para cozinha industrial",
-    "secondary": [
-      "ralo linear inox",
-      "ralo linear em restaurante",
-      "instalação de ralo linear"
-    ],
-    "intent": "commercial",
-    "article_type": "guia completo",
-    "angle": "Guia de escolha do ralo linear para cozinha industrial: vantagens sobre o ralo pontual, medidas, material inox e manutenção para evitar entupimento por gordura",
-    "why": "CPC alto (US$5,73) e tema ligado diretamente a ralos, gordura e esgoto, foco da categoria",
-    "priority": 3,
-    "category": "Cozinha de Restaurantes e Lanchonetes",
-    "product_id": null,
-    "volume": 140,
-    "difficulty": 70,
-    "cpc": 5.73,
-    "origem": "nicho-novo",
-    "added_at": "2026-12-14T00:49:57"
-  },
-  {
-    "keyword": "como fazer um dreno de brita no quintal",
-    "secondary": [
-      "dreno francês",
-      "drenagem com brita",
-      "dreno para terreno encharcado"
-    ],
-    "intent": "informational",
-    "article_type": "tutorial",
-    "angle": "Explicação de como funciona um dreno de brita, quando ele é indicado e quais erros evitar na execução",
-    "why": "Complementa a pauta principal com um ângulo técnico próprio, atacando a variação de dreno sem repetir a mesma palavra",
-    "priority": 6,
-    "category": "Enchentes e Chuvas",
-    "product_id": null,
-    "volume": null,
-    "difficulty": null,
-    "cpc": null,
-    "origem": "nicho-novo",
-    "added_at": "2026-12-14T00:50:13"
-  },
-  {
-    "keyword": "como instalar sifão de pia",
-    "secondary": [
-      "como instalar sifao pia",
-      "como montar o sifão da pia",
-      "como instalar um sifão na pia"
-    ],
-    "intent": "transactional",
-    "article_type": "tutorial com lista de materiais",
-    "angle": "Passo a passo para montar e instalar sifão em pia de cozinha e banheiro, com checagem de vazamento",
-    "why": "480 buscas/mês, dificuldade 30 e baixa concorrência; pequeno reparo muito buscado e relacionado a ferramentas e materiais.",
-    "priority": 2,
-    "category": "Encanamento e Instalação",
-    "product_id": null,
-    "volume": 480,
-    "difficulty": 30,
-    "cpc": null,
-    "origem": "nicho-novo",
-    "added_at": "2026-12-14T00:49:40"
-  },
-  {
-    "keyword": "o que fazer quando a garagem alaga na chuva",
-    "secondary": [
-      "garagem alagando",
-      "impermeabilização de garagem",
-      "soleira contra água"
-    ],
-    "intent": "informational",
-    "article_type": "guia completo",
-    "angle": "Orientações de prevenção e ações imediatas para garagens que recebem água, incluindo soleiras, ralos e caimento do piso",
-    "why": "Dificuldade baixa para pauta local, cobre prevenção de alagamentos em BH e fortalece a categoria",
-    "priority": 7,
-    "category": "Enchentes e Chuvas",
-    "product_id": null,
-    "volume": null,
-    "difficulty": null,
-    "cpc": null,
-    "origem": "nicho-novo",
-    "added_at": "2026-12-14T00:50:13"
-  },
-  {
-    "keyword": "ralo linear cozinha industrial",
-    "secondary": [
-      "ralo linear cozinha comercial",
-      "ralo linear vantagens",
-      "grelha ralo linear inox"
-    ],
-    "intent": "commercial",
-    "article_type": "guia completo",
-    "angle": "Quando o ralo linear compensa em cozinhas de lanchonetes: fluxo de água, inclinação do piso, limpeza diária e erros comuns de instalação",
-    "why": "CPC de US$8,76, o mais alto da lista, com alta intenção de compra; ângulo de uso prático diferencia do artigo de escolha acima",
-    "priority": 4,
-    "category": "Cozinha de Restaurantes e Lanchonetes",
-    "product_id": null,
-    "volume": 110,
-    "difficulty": 70,
-    "cpc": 8.76,
-    "origem": "nicho-novo",
-    "added_at": "2026-12-14T00:49:57"
-  },
-  {
-    "keyword": "quando chamar um especialista para drenagem residencial",
-    "secondary": [
-      "sinais de problema de drenagem",
-      "empresa de drenagem BH",
-      "avaliação de alagamento"
-    ],
-    "intent": "review",
-    "article_type": "lista",
-    "angle": "Lista de sinais que indicam necessidade de avaliação profissional em drenagem e alagamentos, com orientação para escolher prestadores de forma criteriosa",
-    "why": "Pauta de avaliação com intenção de decisão, útil para conversão e para reforçar confiança no blog",
-    "priority": 8,
     "category": "Enchentes e Chuvas",
     "product_id": null,
     "volume": null,
@@ -780,24 +1313,63 @@
     "added_at": "2026-12-14T00:49:57"
   },
   {
-    "keyword": "como instalar torneira gourmet de parede",
+    "keyword": "dedetização residencial quanto custa",
     "secondary": [
-      "como instalar torneira gourmet parede",
-      "como instalar torneira flexível de parede",
-      "como instalar torneira gourmet na parede"
+      "preço dedetização casa",
+      "dedetização por metro quadrado",
+      "dedetização caixa d'água"
     ],
-    "intent": "transactional",
-    "article_type": "guia completo",
-    "angle": "Instalação de torneira gourmet de parede: altura, tubulação embutida, fixação e itens que precisam estar prontos antes",
-    "why": "390 buscas/mês com dificuldade 30; público de reforma com ticket alto e boa oportunidade de conteúdo com potencial de anúncio.",
-    "priority": 3,
-    "category": "Encanamento e Instalação",
+    "intent": "commercial",
+    "article_type": "guia de custos",
+    "angle": "Fatores que influenciam o preço de uma dedetização residencial (metragem, tipo de praga, produtos) e como comparar orçamentos com transparência",
+    "why": "Palavra de forte intenção comercial com CPC alto; tema sensível a dinheiro, tratado de forma informativa e sem promessas",
+    "priority": 6,
+    "category": "Dedetização e Pragas",
     "product_id": null,
-    "volume": 390,
-    "difficulty": 30,
+    "volume": null,
+    "difficulty": null,
     "cpc": null,
     "origem": "nicho-novo",
-    "added_at": "2026-12-14T00:49:40"
+    "added_at": "2026-12-14T00:50:45"
+  },
+  {
+    "keyword": "quanto custa manutenção predial em condomínio",
+    "secondary": [
+      "custo manutenção condomínio por mês",
+      "orçamento manutenção predial"
+    ],
+    "intent": "informational",
+    "article_type": "guia de custos",
+    "angle": "Como estimar o custo da manutenção preventiva por área comum e montar um fundo de reserva, sem valores fixos prometidos.",
+    "why": "Tema de dinheiro com CPC potencialmente alto; abordagem honesta evita promessas e atende decisões financeiras do síndico.",
+    "priority": 6,
+    "category": "Gestão de Condomínios",
+    "product_id": null,
+    "volume": null,
+    "difficulty": null,
+    "cpc": null,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-14T00:50:29"
+  },
+  {
+    "keyword": "como fazer um dreno de brita no quintal",
+    "secondary": [
+      "dreno francês",
+      "drenagem com brita",
+      "dreno para terreno encharcado"
+    ],
+    "intent": "informational",
+    "article_type": "tutorial",
+    "angle": "Explicação de como funciona um dreno de brita, quando ele é indicado e quais erros evitar na execução",
+    "why": "Complementa a pauta principal com um ângulo técnico próprio, atacando a variação de dreno sem repetir a mesma palavra",
+    "priority": 6,
+    "category": "Enchentes e Chuvas",
+    "product_id": null,
+    "volume": null,
+    "difficulty": null,
+    "cpc": null,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-14T00:50:13"
   },
   {
     "keyword": "frequência de limpeza de coifa em restaurante",
@@ -811,85 +1383,6 @@
     "angle": "Calendário de limpeza de coifa, filtros e exaustão em restaurantes e lanchonetes, com orientação para checar normas sanitárias locais",
     "why": "Tema de segurança contra incêndio e vigilância sanitária, com busca informativa recorrente e público-alvo claro da categoria",
     "priority": 6,
-    "category": "Cozinha de Restaurantes e Lanchonetes",
-    "product_id": null,
-    "volume": null,
-    "difficulty": null,
-    "cpc": null,
-    "origem": "nicho-novo",
-    "added_at": "2026-12-14T00:49:57"
-  },
-  {
-    "keyword": "como usar veda rosca",
-    "secondary": [
-      "como usar o veda rosca",
-      "veda rosca como usar",
-      "como usar fita veda rosca"
-    ],
-    "intent": "informational",
-    "article_type": "tutorial prático com fotos",
-    "angle": "Como aplicar fita veda rosca corretamente em conexões de água, quantas voltas dar, sentido de enrolamento e erros comuns que causam vazamento",
-    "why": "390/mês com dificuldade 0-1 e concorrência baixa; ótimo para conexões e reparos de vazamento em registros e chuveiros",
-    "priority": 3,
-    "category": "Vazamentos e Reparos Hidráulicos",
-    "product_id": null,
-    "volume": 390,
-    "difficulty": 1,
-    "cpc": 0.14,
-    "origem": "nicho-novo",
-    "added_at": "2026-12-08T00:07:06"
-  },
-  {
-    "keyword": "manutenção de caixa de gordura em restaurante",
-    "secondary": [
-      "caixa de gordura comercial",
-      "limpeza periódica caixa de gordura industrial",
-      "sinais de caixa de gordura cheia"
-    ],
-    "intent": "informational",
-    "article_type": "guia de manutenção",
-    "angle": "Rotina de manutenção da caixa de gordura em cozinhas comerciais: frequência por volume de uso, sinais de saturação e quando chamar profissional",
-    "why": "Conecta a categoria aos serviços do blog (esgoto e gordura) e atende dor real de restaurantes; tema informativo sem promessa de resultado",
-    "priority": 7,
-    "category": "Cozinha de Restaurantes e Lanchonetes",
-    "product_id": null,
-    "volume": null,
-    "difficulty": null,
-    "cpc": null,
-    "origem": "nicho-novo",
-    "added_at": "2026-12-14T00:49:57"
-  },
-  {
-    "keyword": "como trocar registro de água",
-    "secondary": [
-      "como trocar um registro de agua",
-      "como trocar o registro de agua"
-    ],
-    "intent": "informational",
-    "article_type": "tutorial prático",
-    "angle": "Como trocar um registro de água sem perder o restante da instalação: fechamento do fluxo, ferramentas e teste final",
-    "why": "110 buscas/mês com dificuldade 30 e termo ligado a reparos domésticos essenciais, com boa aderência a materiais e ferramentas.",
-    "priority": 4,
-    "category": "Encanamento e Instalação",
-    "product_id": null,
-    "volume": 110,
-    "difficulty": 30,
-    "cpc": null,
-    "origem": "nicho-novo",
-    "added_at": "2026-12-14T00:49:40"
-  },
-  {
-    "keyword": "equipamentos de higiene para cozinha industrial",
-    "secondary": [
-      "lavador de alta pressão para cozinha",
-      "carrinho de limpeza para restaurante",
-      "kit de limpeza para lanchonete"
-    ],
-    "intent": "comparison",
-    "article_type": "lista comparativa",
-    "angle": "Lista de equipamentos de higiene para cozinha comercial (lavadoras, carrinhos, escovas, dosadores) comparando custo-benefício para lanchonete pequena e restaurante grande",
-    "why": "Fecha a cobertura da categoria com foco em equipamentos, pedido na pauta, com potencial de afiliados e CPC comercial",
-    "priority": 8,
     "category": "Cozinha de Restaurantes e Lanchonetes",
     "product_id": null,
     "volume": null,
@@ -919,63 +1412,83 @@
     "added_at": "2026-12-08T00:07:26"
   },
   {
-    "keyword": "torneira gourmet como instalar",
+    "keyword": "dedetização ou controle de pragas caseiro qual escolher",
     "secondary": [
-      "como instalar a torneira gourmet",
-      "como montar torneira gourmet",
-      "como instalar torneira gourmet"
+      "dedetização profissional vale a pena",
+      "controle de pragas faça você mesmo",
+      "dedetização é segura para crianças"
     ],
     "intent": "comparison",
-    "article_type": "guia comparativo",
-    "angle": "Torneira gourmet de bancada ou de parede: diferenças de instalação, custo de materiais e o que considerar antes de comprar",
-    "why": "Combina termos de volume alto (1300 buscas/mês para torneira gourmet) com intenção comercial, abrindo espaço para comparativos e listas de materiais.",
-    "priority": 5,
-    "category": "Encanamento e Instalação",
+    "article_type": "comparativo",
+    "angle": "Comparar o controle caseiro com a dedetização profissional em termos de alcance, segurança e custo, indicando quando cada opção faz sentido",
+    "why": "Comparativo útil para decisão do leitor, com tom honesto sobre limites do DIY e segurança de produtos",
+    "priority": 7,
+    "category": "Dedetização e Pragas",
     "product_id": null,
-    "volume": 170,
-    "difficulty": 50,
+    "volume": null,
+    "difficulty": null,
     "cpc": null,
     "origem": "nicho-novo",
-    "added_at": "2026-12-14T00:49:40"
+    "added_at": "2026-12-14T00:50:45"
   },
   {
-    "keyword": "como tirar mau cheiro do ralo do banheiro",
+    "keyword": "inspeção predial condomínio como fazer",
     "secondary": [
-      "como tirar o mau cheiro do ralo do banheiro",
-      "mau cheiro ralo banheiro",
-      "como eliminar mau cheiro no ralo do banheiro"
+      "laudo de inspeção predial",
+      "vistoria predial síndico"
     ],
     "intent": "informational",
-    "article_type": "tutorial passo a passo",
-    "angle": "Método caseiro e seguro de limpeza do ralo com bicarbonato, vinagre e água quente, com cuidados sobre o que não usar",
-    "why": "Volume 1000/mês com dificuldade 0 e alta intenção de solução imediata; ótimo para capturar buscas de resolução rápida",
-    "priority": 2,
-    "category": "Mau Cheiro e Esgoto",
+    "article_type": "tutorial",
+    "angle": "Roteiro de vistoria visual das áreas comuns para o síndico identificar sinais de desgaste antes de chamar um profissional.",
+    "why": "Conecta o tema a segurança do prédio com linguagem informativa, sem substituir o laudo técnico de engenheiro.",
+    "priority": 7,
+    "category": "Gestão de Condomínios",
     "product_id": null,
-    "volume": 1000,
-    "difficulty": 0,
-    "cpc": 0.27,
+    "volume": null,
+    "difficulty": null,
+    "cpc": null,
     "origem": "nicho-novo",
-    "added_at": "2026-12-08T00:06:51"
+    "added_at": "2026-12-14T00:50:29"
   },
   {
-    "keyword": "kit ferramentas para encanador",
+    "keyword": "o que fazer quando a garagem alaga na chuva",
     "secondary": [
-      "kit ferramentas encanador",
-      "kit ferramentas para encanador caseiro"
+      "garagem alagando",
+      "impermeabilização de garagem",
+      "soleira contra água"
     ],
-    "intent": "commercial",
-    "article_type": "lista de ferramentas",
-    "angle": "Lista das ferramentas essenciais para encanamento doméstico e o que vale comprar para pequenos reparos e reformas",
-    "why": "90 buscas/mês com CPC de US$ 0,48, potencial de monetização via afiliados e alinhamento direto com a nova categoria de ferramentas.",
-    "priority": 6,
-    "category": "Encanamento e Instalação",
+    "intent": "informational",
+    "article_type": "guia completo",
+    "angle": "Orientações de prevenção e ações imediatas para garagens que recebem água, incluindo soleiras, ralos e caimento do piso",
+    "why": "Dificuldade baixa para pauta local, cobre prevenção de alagamentos em BH e fortalece a categoria",
+    "priority": 7,
+    "category": "Enchentes e Chuvas",
     "product_id": null,
-    "volume": 90,
-    "difficulty": 70,
-    "cpc": 0.48,
+    "volume": null,
+    "difficulty": null,
+    "cpc": null,
     "origem": "nicho-novo",
-    "added_at": "2026-12-14T00:49:40"
+    "added_at": "2026-12-14T00:50:13"
+  },
+  {
+    "keyword": "manutenção de caixa de gordura em restaurante",
+    "secondary": [
+      "caixa de gordura comercial",
+      "limpeza periódica caixa de gordura industrial",
+      "sinais de caixa de gordura cheia"
+    ],
+    "intent": "informational",
+    "article_type": "guia de manutenção",
+    "angle": "Rotina de manutenção da caixa de gordura em cozinhas comerciais: frequência por volume de uso, sinais de saturação e quando chamar profissional",
+    "why": "Conecta a categoria aos serviços do blog (esgoto e gordura) e atende dor real de restaurantes; tema informativo sem promessa de resultado",
+    "priority": 7,
+    "category": "Cozinha de Restaurantes e Lanchonetes",
+    "product_id": null,
+    "volume": null,
+    "difficulty": null,
+    "cpc": null,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-14T00:49:57"
   },
   {
     "keyword": "como limpar caixa d'água de amianto",
@@ -998,64 +1511,102 @@
     "added_at": "2026-12-08T00:07:26"
   },
   {
-    "keyword": "como instalar torneira de bancada",
+    "keyword": "torneira pingando ou torneira gourmet",
     "secondary": [
-      "como instalar torneira de bancada cozinha",
-      "como instalar torneira de pia de cozinha",
-      "como colocar torneira na pia da cozinha"
+      "melhor torneira para cozinha que não pinga",
+      "torneira monocomando vale a pena"
     ],
-    "intent": "informational",
-    "article_type": "tutorial com checklist",
-    "angle": "Instalação de torneira de bancada: medidas da pia, furação, conexões flexíveis e teste de pressão",
-    "why": "Somatória de múltiplas variações com dificuldade 30 e volume consistente (210 buscas/mês em duas variações), com boa base para guia completo.",
+    "intent": "comparison",
+    "article_type": "comparativo de tipos de torneira",
+    "angle": "Comparação entre torneiras convencionais e monocomando quanto à durabilidade, facilidade de reparo e custo de manutenção, para ajudar na escolha ou na decisão de trocar",
+    "why": "Intenção comercial com CPC maior e pouca concorrência nesse nicho de manutenção; cria conteúdo de decisão para quem está pensando em trocar a torneira",
     "priority": 7,
-    "category": "Encanamento e Instalação",
-    "product_id": null,
-    "volume": 210,
-    "difficulty": 30,
-    "cpc": null,
-    "origem": "nicho-novo",
-    "added_at": "2026-12-14T00:49:40"
-  },
-  {
-    "keyword": "como consertar cano furado",
-    "secondary": [
-      "como consertar cano furado na parede",
-      "como tapar cano furado",
-      "como arrumar cano furado"
-    ],
-    "intent": "informational",
-    "article_type": "guia de emergência e reparo",
-    "angle": "O que fazer imediatamente ao descobrir um cano furado (fechar o registro geral), medidas provisórias de contenção e opções de reparo definitivo, com orientação honesta sobre quando é preciso um profissional",
-    "why": "Tema sensível de dano na casa e custo; volume de 260/mês com CPC de US$0,11 e pouca oferta de conteúdo claro e honesto",
-    "priority": 4,
     "category": "Vazamentos e Reparos Hidráulicos",
     "product_id": null,
-    "volume": 260,
-    "difficulty": 0,
-    "cpc": 0.11,
+    "volume": null,
+    "difficulty": null,
+    "cpc": null,
     "origem": "nicho-novo",
     "added_at": "2026-12-08T00:07:06"
   },
   {
-    "keyword": "como instalar sifão de pia de cozinha",
+    "keyword": "como limpar ralo para evitar pragas",
     "secondary": [
-      "como instalar sifão de pia de banheiro",
-      "como colocar o sifão na pia da cozinha",
-      "como instalar o sifão da pia"
+      "limpeza preventiva de ralos",
+      "produtos naturais para ralo",
+      "bicarbonato e vinagre no ralo contra insetos"
     ],
     "intent": "informational",
-    "article_type": "guia comparativo de materiais",
-    "angle": "Sifão de PVC ou metal para pia de cozinha e banheiro: materiais, custo, instalação e manutenção",
-    "why": "Termo com CPC de US$ 1,22 e volume de 320 buscas/mês, unindo intenção de compra de materiais e informação para reparo.",
+    "article_type": "tutorial",
+    "angle": "Passo a passo de limpeza preventiva de ralos e sifões para reduzir matéria orgânica que atrai insetos, com cuidados de segurança",
+    "why": "Tutorial prático com baixa dificuldade de ranqueamento e alinhamento direto com a categoria Dedetização e Pragas",
     "priority": 8,
-    "category": "Encanamento e Instalação",
+    "category": "Dedetização e Pragas",
     "product_id": null,
-    "volume": 320,
-    "difficulty": 50,
-    "cpc": 1.22,
+    "volume": null,
+    "difficulty": null,
+    "cpc": null,
     "origem": "nicho-novo",
-    "added_at": "2026-12-14T00:49:40"
+    "added_at": "2026-12-14T00:50:45"
+  },
+  {
+    "keyword": "manutenção de caixa d'água condomínio periodicidade",
+    "secondary": [
+      "limpeza caixa d'água condomínio frequência",
+      "manutenção preventiva reservatório"
+    ],
+    "intent": "informational",
+    "article_type": "guia de rotina",
+    "angle": "Frequência recomendada de limpeza e inspeção de reservatórios em condomínios, com orientação para registrar cada serviço no checklist.",
+    "why": "Dificuldade baixa, tema de saúde pública tratado de forma informativa e forte relevância para a rotina de síndicos.",
+    "priority": 8,
+    "category": "Gestão de Condomínios",
+    "product_id": null,
+    "volume": null,
+    "difficulty": null,
+    "cpc": null,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-14T00:50:29"
+  },
+  {
+    "keyword": "quando chamar um especialista para drenagem residencial",
+    "secondary": [
+      "sinais de problema de drenagem",
+      "empresa de drenagem BH",
+      "avaliação de alagamento"
+    ],
+    "intent": "review",
+    "article_type": "lista",
+    "angle": "Lista de sinais que indicam necessidade de avaliação profissional em drenagem e alagamentos, com orientação para escolher prestadores de forma criteriosa",
+    "why": "Pauta de avaliação com intenção de decisão, útil para conversão e para reforçar confiança no blog",
+    "priority": 8,
+    "category": "Enchentes e Chuvas",
+    "product_id": null,
+    "volume": null,
+    "difficulty": null,
+    "cpc": null,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-14T00:50:13"
+  },
+  {
+    "keyword": "equipamentos de higiene para cozinha industrial",
+    "secondary": [
+      "lavador de alta pressão para cozinha",
+      "carrinho de limpeza para restaurante",
+      "kit de limpeza para lanchonete"
+    ],
+    "intent": "comparison",
+    "article_type": "lista comparativa",
+    "angle": "Lista de equipamentos de higiene para cozinha comercial (lavadoras, carrinhos, escovas, dosadores) comparando custo-benefício para lanchonete pequena e restaurante grande",
+    "why": "Fecha a cobertura da categoria com foco em equipamentos, pedido na pauta, com potencial de afiliados e CPC comercial",
+    "priority": 8,
+    "category": "Cozinha de Restaurantes e Lanchonetes",
+    "product_id": null,
+    "volume": null,
+    "difficulty": null,
+    "cpc": null,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-14T00:49:57"
   },
   {
     "keyword": "caixa d'água residencial ou de condomínio qual escolher",
@@ -1078,471 +1629,6 @@
     "added_at": "2026-12-08T00:07:26"
   },
   {
-    "keyword": "como desentupir ralo",
-    "secondary": [
-      "como desentupir um ralo",
-      "como desentupir o ralo"
-    ],
-    "intent": "informational",
-    "article_type": "Guia completo",
-    "angle": "Panorama do desentupimento caseiro de ralos em casa: quais ralos existem, como identificar a causa, passo a passo com ferramentas simples e quando é hora de parar e chamar um profissional",
-    "why": "Termo de maior volume da categoria (1.900 buscas/mês, CPC US$ 1,30, dificuldade 0), ideal como pilar que liga os demais artigos",
-    "priority": 1,
-    "category": "Desentupimento Caseiro",
-    "product_id": null,
-    "volume": 1900,
-    "difficulty": 0,
-    "cpc": 1.3,
-    "origem": "nicho-novo",
-    "added_at": "2026-12-08T00:06:05"
-  },
-  {
-    "keyword": "como detectar vazamento de água na parede",
-    "secondary": [
-      "vazamento de água na parede sinais",
-      "como saber se tem vazamento escondido"
-    ],
-    "intent": "informational",
-    "article_type": "guia de diagnóstico",
-    "angle": "Sinais de vazamento oculto (mofo, manchas, conta de água alta, barulho de água) e testes caseiros simples como o teste do relógio do hidrômetro, sem promessas de localização exata",
-    "why": "210/mês com CPC de US$0,31 e dificuldade 0; tema de alto valor para o leitor, que pode evitar grandes danos",
-    "priority": 5,
-    "category": "Vazamentos e Reparos Hidráulicos",
-    "product_id": null,
-    "volume": 210,
-    "difficulty": 0,
-    "cpc": 0.31,
-    "origem": "nicho-novo",
-    "added_at": "2026-12-08T00:07:06"
-  },
-  {
-    "keyword": "banheiro voltando cheiro de esgoto",
-    "secondary": [
-      "cheiro de fossa no banheiro",
-      "o que fazer para não voltar cheiro do esgoto",
-      "cheiro de fossa no banheiro o que fazer"
-    ],
-    "intent": "informational",
-    "article_type": "guia de diagnóstico",
-    "angle": "Por que o cheiro volta depois de limpar: selo d'água evaporado, ventilação entupida e vazamentos, com checklist para diagnóstico",
-    "why": "Volume 880/mês, CPC US$0,87 e dificuldade 0; problema recorrente que gera leitores engajados",
-    "priority": 3,
-    "category": "Mau Cheiro e Esgoto",
-    "product_id": null,
-    "volume": 880,
-    "difficulty": 0,
-    "cpc": 0.87,
-    "origem": "nicho-novo",
-    "added_at": "2026-12-08T00:06:51"
-  },
-  {
-    "keyword": "como consertar torneira deca pingando",
-    "secondary": [
-      "torneira deca pingando como consertar",
-      "como consertar torneira pingando deca"
-    ],
-    "intent": "transactional",
-    "article_type": "guia específico por marca",
-    "angle": "Passo a passo para reparar torneiras Deca, identificando o modelo, o kit de reparo correto e como trocar a vedação sem desmontar a bancada",
-    "why": "210/mês com CPC de US$0,27 e dificuldade 0; público de marca específica tende a comprar peças, o que favorece monetização",
-    "priority": 6,
-    "category": "Vazamentos e Reparos Hidráulicos",
-    "product_id": null,
-    "volume": 210,
-    "difficulty": 0,
-    "cpc": 0.27,
-    "origem": "nicho-novo",
-    "added_at": "2026-12-08T00:07:06"
-  },
-  {
-    "keyword": "produto para limpar caixa de gordura",
-    "secondary": [
-      "produto limpar caixa de gordura",
-      "produto limpeza caixa de gordura",
-      "produto para limpeza caixa de gordura",
-      "produto caseiro para limpar caixa de gordura"
-    ],
-    "intent": "commercial",
-    "article_type": "lista comparativa de produtos",
-    "angle": "Lista dos tipos de produto (enzimático, biológico, desengordurante e caseiro) com o que cada um faz, o que se espera de cada um e quando não é indicado; sem promessas de resultado",
-    "why": "1.900 buscas/mês com dificuldade 0 a 10 e CPC de US$0,39; intenção de compra clara e espaço para AdSense com foco em produtos de limpeza",
-    "priority": 2,
-    "category": "Caixa de Gordura",
-    "product_id": null,
-    "volume": 1900,
-    "difficulty": 0,
-    "cpc": 0.39,
-    "origem": "nicho-novo",
-    "added_at": "2026-12-08T00:06:32"
-  },
-  {
-    "keyword": "torneira pingando ou torneira gourmet",
-    "secondary": [
-      "melhor torneira para cozinha que não pinga",
-      "torneira monocomando vale a pena"
-    ],
-    "intent": "comparison",
-    "article_type": "comparativo de tipos de torneira",
-    "angle": "Comparação entre torneiras convencionais e monocomando quanto à durabilidade, facilidade de reparo e custo de manutenção, para ajudar na escolha ou na decisão de trocar",
-    "why": "Intenção comercial com CPC maior e pouca concorrência nesse nicho de manutenção; cria conteúdo de decisão para quem está pensando em trocar a torneira",
-    "priority": 7,
-    "category": "Vazamentos e Reparos Hidráulicos",
-    "product_id": null,
-    "volume": null,
-    "difficulty": null,
-    "cpc": null,
-    "origem": "nicho-novo",
-    "added_at": "2026-12-08T00:07:06"
-  },
-  {
-    "keyword": "ralo sifonado como funciona",
-    "secondary": [
-      "como funciona o ralo sifonado",
-      "ralo sifonado para que serve"
-    ],
-    "intent": "informational",
-    "article_type": "explicativo com diagrama",
-    "angle": "Explicar o funcionamento do sifão e do selo d'água e por que ele impede o retorno de gases do esgoto",
-    "why": "Volume 210/mês, dificuldade 0 e base sólida para linkar outras pautas da categoria",
-    "priority": 4,
-    "category": "Mau Cheiro e Esgoto",
-    "product_id": null,
-    "volume": 210,
-    "difficulty": 0,
-    "cpc": 0.09,
-    "origem": "nicho-novo",
-    "added_at": "2026-12-08T00:06:51"
-  },
-  {
-    "keyword": "torneira da cozinha pingando",
-    "secondary": [
-      "torneira cozinha pingando",
-      "como arrumar torneira pingando da cozinha"
-    ],
-    "intent": "review",
-    "article_type": "lista de kits e peças de reparo",
-    "angle": "Lista de kits de reparo e peças de reposição para torneiras de cozinha, com critérios de escolha (material, compatibilidade e tipo de torneira) sem indicação de marca específica",
-    "why": "170/mês com CPC de US$0,08 a 0,28; leitor próximo da compra de peças, bom para monetização com afiliados e de baixa dificuldade",
-    "priority": 8,
-    "category": "Vazamentos e Reparos Hidráulicos",
-    "product_id": null,
-    "volume": 170,
-    "difficulty": 0,
-    "cpc": 0.08,
-    "origem": "nicho-novo",
-    "added_at": "2026-12-08T00:07:06"
-  },
-  {
-    "keyword": "cheiro de esgoto na pia da cozinha",
-    "secondary": [
-      "mau cheiro na pia da cozinha em apartamento",
-      "cheiro de esgoto na pia"
-    ],
-    "intent": "informational",
-    "article_type": "lista de causas e soluções",
-    "angle": "Cheiro de esgoto na pia da cozinha: gordura acumulada, sifão, caixa de gordura e ventilação, com soluções por causa",
-    "why": "Volume 210/mês, CPC US$0,65 e dificuldade 0; cobre a área da cozinha da categoria",
-    "priority": 5,
-    "category": "Mau Cheiro e Esgoto",
-    "product_id": null,
-    "volume": 210,
-    "difficulty": 0,
-    "cpc": 0.65,
-    "origem": "nicho-novo",
-    "added_at": "2026-12-08T00:06:51"
-  },
-  {
-    "keyword": "limpador de caixa de gordura",
-    "secondary": [
-      "limpador caixa de gordura",
-      "melhor produto para desentupir caixa de gordura",
-      "produto biologico para caixa de gordura"
-    ],
-    "intent": "comparison",
-    "article_type": "comparativo",
-    "angle": "Comparativo entre limpadores químicos, biológicos e caseiros: composição geral, tempo de ação, cuidados com tubulação e custo-benefício, com aviso de que a eficácia depende do estado da caixa",
-    "why": "CPC de US$5,08 (o maior do grupo) com 590 buscas/mês e dificuldade 11; alto potencial de receita publicitária e intenção comparativa",
-    "priority": 3,
-    "category": "Caixa de Gordura",
-    "product_id": null,
-    "volume": 590,
-    "difficulty": 11,
-    "cpc": 5.08,
-    "origem": "nicho-novo",
-    "added_at": "2026-12-08T00:06:32"
-  },
-  {
-    "keyword": "banheiro com cheiro de esgoto o que fazer",
-    "secondary": [
-      "cheiro esgoto banheiro",
-      "banheiro cheirando esgoto"
-    ],
-    "intent": "comparison",
-    "article_type": "comparativo de soluções",
-    "angle": "Comparar soluções caseiras, troca de vedação e chamada de profissional, indicando quando cada uma faz sentido e os sinais de alerta",
-    "why": "CPC US$0,41 e dificuldade 5; ajuda o leitor a decidir entre tentar sozinho ou contratar, sem promessas",
-    "priority": 6,
-    "category": "Mau Cheiro e Esgoto",
-    "product_id": null,
-    "volume": 170,
-    "difficulty": 5,
-    "cpc": 0.41,
-    "origem": "nicho-novo",
-    "added_at": "2026-12-08T00:06:51"
-  },
-  {
-    "keyword": "como desentupir pia cheia de água",
-    "secondary": [
-      "como desentupir pia de cozinha cheia de água",
-      "pia entupida"
-    ],
-    "intent": "informational",
-    "article_type": "Guia de diagnóstico",
-    "angle": "Como diferenciar entupimento de problema no sifão ou na ventilação, o que testar primeiro sem ferramentas e sinais de que o problema pode estar na tubulação",
-    "why": "CPC alto (US$ 3,21) e dificuldade 0 com 170 buscas/mês; público com urgência e alto potencial de anúncio",
-    "priority": 2,
-    "category": "Desentupimento Caseiro",
-    "product_id": null,
-    "volume": 170,
-    "difficulty": 0,
-    "cpc": 3.21,
-    "origem": "nicho-novo",
-    "added_at": "2026-12-08T00:06:05"
-  },
-  {
-    "keyword": "cheiro de esgoto em casa",
-    "secondary": [
-      "cheiro de esgoto na casa",
-      "cheiro de esgoto"
-    ],
-    "intent": "informational",
-    "article_type": "lista de verificação",
-    "angle": "Checklist por cômodo para localizar a origem do cheiro de esgoto dentro de casa, incluindo quando é risco à saúde e buscar ajuda",
-    "why": "Volume 170/mês, CPC US$0,66 e dificuldade 0; tema com aspecto de saúde tratado de forma informativa e honesta",
-    "priority": 7,
-    "category": "Mau Cheiro e Esgoto",
-    "product_id": null,
-    "volume": 170,
-    "difficulty": 0,
-    "cpc": 0.66,
-    "origem": "nicho-novo",
-    "added_at": "2026-12-08T00:06:51"
-  },
-  {
-    "keyword": "caixa de gordura entupida o que fazer",
-    "secondary": [
-      "caixa de gordura entupida",
-      "como limpar caixa de gordura entupida",
-      "o que fazer para desentupir caixa de gordura"
-    ],
-    "intent": "informational",
-    "article_type": "guia de solução de problemas",
-    "angle": "Checklist de diagnóstico: sinais de entupimento, causas mais comuns, o que pode ser feito pelo morador e quando chamar um profissional, sem prometer solução imediata",
-    "why": "CPC de US$3,17 com 170 buscas/mês e dificuldade 0; problema urgente com boa intenção de busca de orientação",
-    "priority": 4,
-    "category": "Caixa de Gordura",
-    "product_id": null,
-    "volume": 170,
-    "difficulty": 0,
-    "cpc": 3.17,
-    "origem": "nicho-novo",
-    "added_at": "2026-12-08T00:06:32"
-  },
-  {
-    "keyword": "o que fazer para não voltar cheiro do esgoto",
-    "secondary": [
-      "como acabar com cheiro de esgoto no banheiro",
-      "como acabar com mau cheiro no ralo do banheiro"
-    ],
-    "intent": "informational",
-    "article_type": "lista de dicas de prevenção",
-    "angle": "Rotina de manutenção preventiva mensal para ralos, sifões e ventilação, evitando que o cheiro retorne",
-    "why": "Volume 70/mês com dificuldade 0 e foco em prevenção, que complementa os guias de solução e gera tráfego recorrente",
-    "priority": 8,
-    "category": "Mau Cheiro e Esgoto",
-    "product_id": null,
-    "volume": 70,
-    "difficulty": 0,
-    "cpc": 0.08,
-    "origem": "nicho-novo",
-    "added_at": "2026-12-08T00:06:51"
-  },
-  {
-    "keyword": "como desentupir caixa de gordura com soda cáustica",
-    "secondary": [
-      "como limpar caixa de gordura com soda caustica",
-      "soda caustica caixa de gordura",
-      "cuidados soda caustica caixa de gordura"
-    ],
-    "intent": "informational",
-    "article_type": "guia de segurança",
-    "angle": "Explica o que é a soda cáustica, por que pode danificar tubos de PVC, canos e pele, e quais precauções e equipamentos de proteção são indicados; deixa claro que o uso exige cautela e que em caso de dúvida o indicado é procurar um profissional",
-    "why": "Tema sensível de segurança: a abordagem informativa e honesta protege o leitor e o blog; 110 buscas/mês, dificuldade 5 e CPC de US$0,41",
-    "priority": 5,
-    "category": "Caixa de Gordura",
-    "product_id": null,
-    "volume": 110,
-    "difficulty": 5,
-    "cpc": 0.41,
-    "origem": "nicho-novo",
-    "added_at": "2026-12-08T00:06:32"
-  },
-  {
-    "keyword": "como desentupir ralo do chuveiro",
-    "secondary": [
-      "como desentupir ralo chuveiro",
-      "como desentupir ralo de chuveiro"
-    ],
-    "intent": "informational",
-    "article_type": "Lista de passos",
-    "angle": "Sequência prática para limpar o ralo do chuveiro com a mão e ferramentas básicas, com foco na remoção de cabelo e sabonete acumulado e na prevenção",
-    "why": "1.300 buscas/mês, CPC US$ 0,80 e dificuldade 0; tema distinto dos ralos de pia e de banheiro já cobertos",
-    "priority": 3,
-    "category": "Desentupimento Caseiro",
-    "product_id": null,
-    "volume": 1300,
-    "difficulty": 0,
-    "cpc": 0.8,
-    "origem": "nicho-novo",
-    "added_at": "2026-12-08T00:06:05"
-  },
-  {
-    "keyword": "cesto caixa de gordura tigre",
-    "secondary": [
-      "caixa de gordura tigre",
-      "caixa de gordura tigre como limpar",
-      "cesto para caixa de gordura"
-    ],
-    "intent": "commercial",
-    "article_type": "guia de escolha de produto",
-    "angle": "Como escolher caixa de gordura e cesto de retenção: função do cesto, material, tamanho para a pia e manutenção, usando a Tigre como referência sem recomendação exclusiva",
-    "why": "480 buscas/mês com dificuldade 0; público que está comprando ou trocando a peça, boa oportunidade para guia de compra",
-    "priority": 6,
-    "category": "Caixa de Gordura",
-    "product_id": null,
-    "volume": 480,
-    "difficulty": 0,
-    "cpc": 0.1,
-    "origem": "nicho-novo",
-    "added_at": "2026-12-08T00:06:32"
-  },
-  {
-    "keyword": "de quanto em quanto tempo limpar caixa de gordura",
-    "secondary": [
-      "com que frequência limpar caixa de gordura",
-      "manutenção caixa de gordura",
-      "quando limpar caixa de gordura"
-    ],
-    "intent": "informational",
-    "article_type": "guia de manutenção com calendário",
-    "angle": "Frequência orientativa de limpeza de acordo com o uso da cozinha (residencial, familiar, uso intenso) e sinais que indicam que é hora de limpar antes do prazo",
-    "why": "Baixa concorrência (LOW) e dificuldade não informada, mas pauta recorrente que gera tráfego contínuo e atende a manutenção preventiva",
-    "priority": 7,
-    "category": "Caixa de Gordura",
-    "product_id": null,
-    "volume": 40,
-    "difficulty": null,
-    "cpc": null,
-    "origem": "nicho-novo",
-    "added_at": "2026-12-08T00:06:32"
-  },
-  {
-    "keyword": "como usar diabo verde no ralo",
-    "secondary": [
-      "como usar soda cáustica para desentupir ralo",
-      "como desentupir ralo de banheiro com soda caustica"
-    ],
-    "intent": "comparison",
-    "article_type": "Comparativo de produtos",
-    "angle": "Comparação entre diabo verde e soda cáustica: como cada um atua, cuidados de segurança com a pele e os canos, misturas proibidas e por que o produto nunca deve ser usado junto com outros químicos",
-    "why": "Dois termos de baixa dificuldade (0) com CPC acima de US$ 1,10 e volume somado de cerca de 640 buscas/mês; tema sensível à saúde, então o foco é informativo e honesto",
-    "priority": 4,
-    "category": "Desentupimento Caseiro",
-    "product_id": null,
-    "volume": 320,
-    "difficulty": 0,
-    "cpc": 1.13,
-    "origem": "nicho-novo",
-    "added_at": "2026-12-08T00:06:05"
-  },
-  {
-    "keyword": "como limpar caixa de gordura em apartamento",
-    "secondary": [
-      "como limpar caixa de gordura apartamento",
-      "limpeza caixa de gordura prédio",
-      "caixa de gordura condomínio"
-    ],
-    "intent": "informational",
-    "article_type": "guia para moradores de prédios",
-    "angle": "Diferenças entre a caixa de gordura individual do apartamento e a caixa coletiva do prédio, quando é responsabilidade do morador ou do condomínio e como combinar a limpeza com a administração",
-    "why": "CPC de US$1,96 com 50 buscas/mês; cobre o público de prédios da categoria, com dificuldade não informada que deve ser verificada",
-    "priority": 8,
-    "category": "Caixa de Gordura",
-    "product_id": null,
-    "volume": 50,
-    "difficulty": null,
-    "cpc": 1.96,
-    "origem": "nicho-novo",
-    "added_at": "2026-12-08T00:06:32"
-  },
-  {
-    "keyword": "como desentupir vaso sem desentupidor",
-    "secondary": [
-      "como desentupir vaso sanitário sem desentupidor",
-      "como desentupir privada sem desentupidor"
-    ],
-    "intent": "informational",
-    "article_type": "Lista de métodos",
-    "angle": "Alternativas caseiras para vaso entupido quando não há desentupidor, em ordem de tentativa, com o que evitar para não danificar a louça e a tubulação",
-    "why": "720 buscas/mês com concorrência baixa e dificuldade 0; público que precisa de solução imediata antes de pagar um serviço",
-    "priority": 5,
-    "category": "Desentupimento Caseiro",
-    "product_id": null,
-    "volume": 720,
-    "difficulty": 0,
-    "cpc": 0.19,
-    "origem": "nicho-novo",
-    "added_at": "2026-12-08T00:06:05"
-  },
-  {
-    "keyword": "como desentupir banheira",
-    "secondary": [
-      "como desentupir banheira com cabelo",
-      "como desentupir ralo da banheira"
-    ],
-    "intent": "informational",
-    "article_type": "Guia prático",
-    "angle": "Passo a passo para desentupir banheira com cabelo e sabão acumulados, incluindo a remoção da tampa do ralo e a limpeza da válvula de escoamento",
-    "why": "390 buscas/mês, CPC US$ 0,97 e concorrência baixa com dificuldade 0; subtema pouco explorado da categoria",
-    "priority": 6,
-    "category": "Desentupimento Caseiro",
-    "product_id": null,
-    "volume": 390,
-    "difficulty": 0,
-    "cpc": 0.97,
-    "origem": "nicho-novo",
-    "added_at": "2026-12-08T00:06:05"
-  },
-  {
-    "keyword": "como desentupir esgoto da cozinha",
-    "secondary": [
-      "esgoto retornando pia da cozinha",
-      "mau cheiro no ralo da cozinha"
-    ],
-    "intent": "informational",
-    "article_type": "Guia de segurança",
-    "angle": "Sinais de que o problema é no esgoto e não só no ralo, riscos de gases e bactérias para a saúde, cuidados ao mexer na tubulação e a partir de que ponto vale procurar um profissional",
-    "why": "CPC US$ 1,30 e dificuldade 0; tema de saúde e de segurança, por isso o texto deve ser honesto e sem promessas de resultado",
-    "priority": 7,
-    "category": "Desentupimento Caseiro",
-    "product_id": null,
-    "volume": 170,
-    "difficulty": 0,
-    "cpc": 1.3,
-    "origem": "nicho-novo",
-    "added_at": "2026-12-08T00:06:05"
-  },
-  {
     "keyword": "produtos para desentupir ralo de cozinha",
     "secondary": [
       "como desentupir ralo de cozinha",
@@ -1560,91 +1646,5 @@
     "cpc": null,
     "origem": "nicho-novo",
     "added_at": "2026-12-08T00:06:05"
-  },
-  {
-    "keyword": "desentupidora nova lima",
-    "secondary": [
-      "desentupidora em nova lima"
-    ],
-    "intent": "transactional",
-    "article_type": "pagina de servico",
-    "angle": "Desentupidora nova lima em Belo Horizonte: responder as buscas reais da cidade (140 buscas/mes somando as variacoes)",
-    "product_id": null,
-    "category": "Serviços",
-    "priority": 1,
-    "why": "busca real da cidade sem pagina",
-    "volume": 70,
-    "cpc": 34.26,
-    "layout": "servico",
-    "added_at": "2026-12-11T04:30:07",
-    "origem": "aluguel-cobertura"
-  },
-  {
-    "keyword": "soda caustica desentupir vaso",
-    "secondary": [],
-    "intent": "transactional",
-    "article_type": "pagina de servico",
-    "angle": "Soda caustica desentupir vaso em Belo Horizonte: responder as buscas reais da cidade (50 buscas/mes somando as variacoes)",
-    "product_id": null,
-    "category": "Serviços",
-    "priority": 1,
-    "why": "busca real da cidade sem pagina",
-    "volume": 50,
-    "cpc": 13.54,
-    "layout": "servico",
-    "added_at": "2026-12-11T04:30:07",
-    "origem": "aluguel-cobertura"
-  },
-  {
-    "keyword": "tirar mau cheiro do ralo do banheiro",
-    "secondary": [],
-    "intent": "informational",
-    "article_type": null,
-    "angle": null,
-    "why": "Em alta no Google (BR, Keyword Planner, 3 meses): +51%, relacionada a 'cheiro de esgoto no banheiro'",
-    "priority": 0,
-    "category": "Mau Cheiro e Esgoto",
-    "product_id": null,
-    "volume": null,
-    "difficulty": null,
-    "cpc": null,
-    "origem": "tendencias",
-    "added_at": "2026-12-14T02:22:27"
-  },
-  {
-    "keyword": "tirar mau cheiro ralo banheiro",
-    "secondary": [],
-    "intent": "informational",
-    "article_type": null,
-    "angle": null,
-    "why": "Em alta no Google (BR, Keyword Planner, 3 meses): +51%, relacionada a 'cheiro de esgoto no banheiro'",
-    "priority": 0,
-    "category": "Mau Cheiro e Esgoto",
-    "product_id": null,
-    "volume": null,
-    "difficulty": null,
-    "cpc": null,
-    "origem": "tendencias",
-    "added_at": "2026-12-14T02:22:27"
-  },
-  {
-    "keyword": "fossa septica",
-    "secondary": [
-      "fossa séptica",
-      "fossa septica preço",
-      "preço fossa septica"
-    ],
-    "intent": "transactional",
-    "article_type": "pagina de servico",
-    "angle": "Fossa septica em Belo Horizonte: responder as buscas reais da cidade (1540 buscas/mes somando as variacoes)",
-    "product_id": null,
-    "category": "Serviços",
-    "priority": 1,
-    "why": "busca real da cidade sem pagina",
-    "volume": 720,
-    "cpc": 3.14,
-    "layout": "servico",
-    "added_at": "2026-12-14T05:20:28",
-    "origem": "aluguel-cobertura"
   }
 ]
