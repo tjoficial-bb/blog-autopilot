@@ -228,3 +228,14 @@ resultados:
   url: https://brasmed.de/vitamin-d-mit-k2-wirkung-dosierung/
   palavras: 1944
   nota: 93.4
+- blog: brasmed
+  keyword: stoffwechsel diät
+  produto: ds-metabosana
+  publicar: sim
+  volume_planner: 5400
+  erro: "publicar=publicar,\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\
+    \  File \"/home/runner/work/blog-autopilot/blog-autopilot/autopilot/pipeline.py\"\
+    , line 288, in run_one\n    raise RuntimeError(f\"'{item['keyword']}' tem a mesma\
+    \ intencao de busca do post {canibal}: \"\nRuntimeError: 'stoffwechsel diät' tem\
+    \ a mesma intencao de busca do post https://brasmed.de/abnehmen-stoffwechsel/:\
+    \ melhore aquele em vez de criar outro (evita canibalizacao no Google)\n"
