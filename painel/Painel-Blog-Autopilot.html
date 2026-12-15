@@ -1382,7 +1382,7 @@ function renderRelatorio0(){const sel=$("rBlog").value;const ks=sel?[sel]:Object
   // recomendacoes
   const rec=[];const sT=S(r=>r.semTrafego),q=S(r=>r.q1120),ras=S(r=>r.rasc),cn=canib.length;
   const RA=[];window.RECA=RA;  // botoes de executar: cada sugestao pode ter acoes por blog
-  const nm=k=>BLOGS[k].nome;
+  const nm=k=>(todosSites()[k]||TODOS[k]||{}).nome||k;
   const act=(label,key,f)=>{RA.push({f,key,label});return `<button class="b s" data-recact="${RA.length-1}" data-key="${esc(key)}">${esc(label)}</button>`};
   const okAsk=m=>{if(!confirm(m))return false;return true};
   const urlsQ=k=>[...new Set((R.find(([x])=>x===k)?.[1].pal||[]).filter(p=>p.posicao>10&&p.posicao<=20&&p.url).map(p=>p.url))].slice(0,8);
