@@ -1,192 +1,636 @@
 {
   "pais": "CA",
   "idioma": "en",
-  "data": "2026-12-05",
-  "buscas_mes_top60": 83560,
-  "dificuldade_media": 8,
-  "grandes_pct_top10": 8,
-  "top": [
+  "data": "2026-12-15",
+  "temas": [
     {
-      "keyword": "mass gainer",
-      "volume": 8100,
-      "competition": "HIGH",
-      "cpc": 0.49,
-      "difficulty": 0,
-      "score": 3.908
+      "tema": "prostata",
+      "volume": 24140,
+      "cpc": 2.32,
+      "grandes_pct": null,
+      "melhores": [
+        {
+          "keyword": "nocturia",
+          "volume": 4400
+        },
+        {
+          "keyword": "enlarged prostate treatment",
+          "volume": 3600
+        },
+        {
+          "keyword": "swollen prostate treatment",
+          "volume": 3600
+        },
+        {
+          "keyword": "prostate gland enlargement treatment",
+          "volume": 3600
+        }
+      ]
     },
     {
-      "keyword": "super beta prostate",
-      "volume": 2900,
-      "competition": "HIGH",
-      "cpc": 0.32,
-      "difficulty": 0,
-      "score": 3.462
+      "tema": "glicemia",
+      "volume": 12530,
+      "cpc": 4.29,
+      "grandes_pct": null,
+      "melhores": [
+        {
+          "keyword": "prediabetes diet",
+          "volume": 2900
+        },
+        {
+          "keyword": "pre diabetes diet",
+          "volume": 1900
+        },
+        {
+          "keyword": "borderline diabetic diet",
+          "volume": 1900
+        },
+        {
+          "keyword": "food for prediabetes",
+          "volume": 1900
+        }
+      ]
     },
     {
-      "keyword": "genacol pain relief",
-      "volume": 2400,
-      "competition": "HIGH",
-      "cpc": 0.37,
-      "difficulty": 0,
-      "score": 3.38
+      "tema": "articulacoes",
+      "volume": 39400,
+      "cpc": 3.39,
+      "grandes_pct": null,
+      "melhores": [
+        {
+          "keyword": "knee joint pain treatment",
+          "volume": 8100
+        },
+        {
+          "keyword": "knee pain relief",
+          "volume": 4400
+        },
+        {
+          "keyword": "knee joint pain relief",
+          "volume": 4400
+        },
+        {
+          "keyword": "knee strengthening exercises",
+          "volume": 3600
+        }
+      ]
     },
     {
-      "keyword": "mutant mass gainer",
-      "volume": 1900,
-      "competition": "HIGH",
-      "cpc": 0.44,
-      "difficulty": 0,
-      "score": 3.279
+      "tema": "zumbido-audicao",
+      "volume": 114960,
+      "cpc": 2.42,
+      "grandes_pct": null,
+      "melhores": [
+        {
+          "keyword": "ringing in ears",
+          "volume": 40500
+        },
+        {
+          "keyword": "tinnitus",
+          "volume": 40500
+        },
+        {
+          "keyword": "tinnitus treatment",
+          "volume": 6600
+        },
+        {
+          "keyword": "hearing aids for tinnitus",
+          "volume": 4400
+        }
+      ]
     },
     {
-      "keyword": "weight gainers",
-      "volume": 2900,
-      "competition": "MEDIUM",
-      "cpc": 0.71,
-      "difficulty": 3,
-      "score": 3.258
+      "tema": "emagrecer",
+      "volume": 39380,
+      "cpc": 10.75,
+      "grandes_pct": null,
+      "melhores": [
+        {
+          "keyword": "mass gainer",
+          "volume": 8100
+        },
+        {
+          "keyword": "how to lose belly fat",
+          "volume": 5400
+        },
+        {
+          "keyword": "weight loss pills",
+          "volume": 5400
+        },
+        {
+          "keyword": "fat burner",
+          "volume": 2900
+        }
+      ]
     },
     {
-      "keyword": "meal replacement drinks",
-      "volume": 1300,
-      "competition": "HIGH",
-      "cpc": 0.56,
-      "difficulty": 0,
-      "score": 3.114
+      "tema": "sono",
+      "volume": 38390,
+      "cpc": 3.6,
+      "grandes_pct": null,
+      "melhores": [
+        {
+          "keyword": "how to fall asleep fast",
+          "volume": 8100
+        },
+        {
+          "keyword": "how to fall asleep quickly",
+          "volume": 8100
+        },
+        {
+          "keyword": "how can i fall asleep fast",
+          "volume": 8100
+        },
+        {
+          "keyword": "how to sleep faster",
+          "volume": 2900
+        }
+      ]
     },
     {
-      "keyword": "meal replacement shake",
-      "volume": 2400,
-      "competition": "HIGH",
-      "cpc": 0.99,
-      "difficulty": 5,
-      "score": 3.051
+      "tema": "visao",
+      "volume": 28240,
+      "cpc": 4.55,
+      "grandes_pct": null,
+      "melhores": [
+        {
+          "keyword": "dry eyes treatment",
+          "volume": 2900
+        },
+        {
+          "keyword": "dry eye drops",
+          "volume": 2900
+        },
+        {
+          "keyword": "best dry eye drops",
+          "volume": 2900
+        },
+        {
+          "keyword": "warm compress for eyes",
+          "volume": 2900
+        }
+      ]
     },
     {
-      "keyword": "physical therapy for knee pain",
-      "volume": 2900,
-      "competition": "LOW",
-      "cpc": 0.09,
-      "difficulty": 7,
-      "score": 2.995
+      "tema": "queda-cabelo",
+      "volume": 92700,
+      "cpc": 19.16,
+      "grandes_pct": null,
+      "melhores": [
+        {
+          "keyword": "hair loss treatment",
+          "volume": 14800
+        },
+        {
+          "keyword": "hair treatment for hair loss",
+          "volume": 14800
+        },
+        {
+          "keyword": "hair growth serum",
+          "volume": 12100
+        },
+        {
+          "keyword": "rogaine for men",
+          "volume": 8100
+        }
+      ]
     },
     {
-      "keyword": "protein powder for weight loss",
-      "volume": 1900,
-      "competition": "HIGH",
-      "cpc": 0.8,
-      "difficulty": 6,
-      "score": 2.897
+      "tema": "pele-antiidade",
+      "volume": 9610,
+      "cpc": 5.95,
+      "grandes_pct": null,
+      "melhores": [
+        {
+          "keyword": "hyper pigmentation treatment",
+          "volume": 1900
+        },
+        {
+          "keyword": "dark spots removal",
+          "volume": 1000
+        },
+        {
+          "keyword": "dark spot remover for face",
+          "volume": 1000
+        },
+        {
+          "keyword": "black spot remover",
+          "volume": 1000
+        }
+      ]
     },
     {
-      "keyword": "protein powder and weight loss",
-      "volume": 1900,
-      "competition": "HIGH",
-      "cpc": 0.8,
-      "difficulty": 6,
-      "score": 2.897
+      "tema": "memoria",
+      "volume": 6320,
+      "cpc": 12.02,
+      "grandes_pct": null,
+      "melhores": [
+        {
+          "keyword": "brain fog remedies",
+          "volume": 880
+        },
+        {
+          "keyword": "brain health supplements",
+          "volume": 720
+        },
+        {
+          "keyword": "memory supplement",
+          "volume": 590
+        },
+        {
+          "keyword": "brain supplements",
+          "volume": 590
+        }
+      ]
     },
     {
-      "keyword": "knee joint pain treatment",
-      "volume": 8100,
-      "competition": "HIGH",
+      "tema": "circulacao-varizes",
+      "volume": 6410,
+      "cpc": 1.51,
+      "grandes_pct": null,
+      "melhores": [
+        {
+          "keyword": "poor circulation in feet",
+          "volume": 880
+        },
+        {
+          "keyword": "treatment for swelling in legs and feet",
+          "volume": 720
+        },
+        {
+          "keyword": "swollen legs and feet treatment",
+          "volume": 720
+        },
+        {
+          "keyword": "poor circulation legs",
+          "volume": 590
+        }
+      ]
+    },
+    {
+      "tema": "digestao",
+      "volume": 43760,
+      "cpc": 4.49,
+      "grandes_pct": null,
+      "melhores": [
+        {
+          "keyword": "gut health probiotic",
+          "volume": 14800
+        },
+        {
+          "keyword": "acid reflux remedies",
+          "volume": 4400
+        },
+        {
+          "keyword": "prebiotics",
+          "volume": 2900
+        },
+        {
+          "keyword": "home remedies for heartburn",
+          "volume": 2900
+        }
+      ]
+    },
+    {
+      "tema": "dor-nas-costas",
+      "volume": 51860,
+      "cpc": 2.82,
+      "grandes_pct": null,
+      "melhores": [
+        {
+          "keyword": "sciatica stretches",
+          "volume": 6600
+        },
+        {
+          "keyword": "physical therapy for sciatica",
+          "volume": 6600
+        },
+        {
+          "keyword": "lower back pain relief",
+          "volume": 5400
+        },
+        {
+          "keyword": "posture corrector",
+          "volume": 5400
+        }
+      ]
+    },
+    {
+      "tema": "caes",
+      "volume": 22420,
+      "cpc": 8.55,
+      "grandes_pct": null,
+      "melhores": [
+        {
+          "keyword": "dog training classes",
+          "volume": 4400
+        },
+        {
+          "keyword": "puppy training",
+          "volume": 3600
+        },
+        {
+          "keyword": "dog obedience training",
+          "volume": 1600
+        },
+        {
+          "keyword": "obedience classes for dogs",
+          "volume": 1600
+        }
+      ]
+    },
+    {
+      "tema": "gatos",
+      "volume": 7070,
+      "cpc": 7.76,
+      "grandes_pct": null,
+      "melhores": [
+        {
+          "keyword": "cat behavior",
+          "volume": 1900
+        },
+        {
+          "keyword": "cat dental care",
+          "volume": 1000
+        },
+        {
+          "keyword": "how to stop cats from scratching furniture",
+          "volume": 720
+        },
+        {
+          "keyword": "dental cat food",
+          "volume": 480
+        }
+      ]
+    },
+    {
+      "tema": "jardim-plantas",
+      "volume": 87800,
       "cpc": 1.45,
-      "difficulty": 14,
-      "score": 2.891
+      "grandes_pct": null,
+      "melhores": [
+        {
+          "keyword": "devil's ivy",
+          "volume": 18100
+        },
+        {
+          "keyword": "plant indoor",
+          "volume": 14800
+        },
+        {
+          "keyword": "dieffenbachia",
+          "volume": 8100
+        },
+        {
+          "keyword": "dieffenbachia plant",
+          "volume": 8100
+        }
+      ]
     },
     {
-      "keyword": "protein shakes weight gain",
-      "volume": 720,
-      "competition": "HIGH",
-      "cpc": 0.44,
-      "difficulty": 0,
-      "score": 2.857
+      "tema": "diy-casa",
+      "volume": 13500,
+      "cpc": 3.03,
+      "grandes_pct": null,
+      "melhores": [
+        {
+          "keyword": "shed plans",
+          "volume": 1600
+        },
+        {
+          "keyword": "garden shed plans",
+          "volume": 1600
+        },
+        {
+          "keyword": "storage shed plans",
+          "volume": 1600
+        },
+        {
+          "keyword": "shed blueprints",
+          "volume": 1600
+        }
+      ]
     },
     {
-      "keyword": "low calorie protein powder",
-      "volume": 590,
-      "competition": "HIGH",
-      "cpc": 0.71,
-      "difficulty": 0,
-      "score": 2.771
+      "tema": "sobrevivencia",
+      "volume": 2480,
+      "cpc": 3.19,
+      "grandes_pct": null,
+      "melhores": [
+        {
+          "keyword": "solar panels for off grid living",
+          "volume": 880
+        },
+        {
+          "keyword": "off grid living",
+          "volume": 590
+        },
+        {
+          "keyword": "survival skills",
+          "volume": 320
+        },
+        {
+          "keyword": "off grid homes",
+          "volume": 260
+        }
+      ]
     },
     {
-      "keyword": "pgx daily weight control",
-      "volume": 590,
-      "competition": "HIGH",
-      "cpc": 0.56,
-      "difficulty": 0,
-      "score": 2.771
+      "tema": "idiomas-cursos",
+      "volume": 8570,
+      "cpc": 12.94,
+      "grandes_pct": null,
+      "melhores": [
+        {
+          "keyword": "learn to draw",
+          "volume": 1000
+        },
+        {
+          "keyword": "learn guitar online",
+          "volume": 880
+        },
+        {
+          "keyword": "online guitar lessons",
+          "volume": 880
+        },
+        {
+          "keyword": "online guitar classes",
+          "volume": 880
+        }
+      ]
     },
     {
-      "keyword": "protein supplements for weight loss",
-      "volume": 1900,
-      "competition": "HIGH",
-      "cpc": 0.8,
-      "difficulty": 9,
-      "score": 2.715
+      "tema": "relacionamento",
+      "volume": 2240,
+      "cpc": 10.38,
+      "grandes_pct": null,
+      "melhores": [
+        {
+          "keyword": "how to get ex back",
+          "volume": 480
+        },
+        {
+          "keyword": "how to get your ex back",
+          "volume": 480
+        },
+        {
+          "keyword": "how do i get my ex back",
+          "volume": 480
+        },
+        {
+          "keyword": "how to get my ex back",
+          "volume": 110
+        }
+      ]
+    },
+    {
+      "tema": "bebes-pais",
+      "volume": 34300,
+      "cpc": 4.98,
+      "grandes_pct": null,
+      "melhores": [
+        {
+          "keyword": "portable potty",
+          "volume": 9900
+        },
+        {
+          "keyword": "potty training",
+          "volume": 4400
+        },
+        {
+          "keyword": "potty training seat",
+          "volume": 3600
+        },
+        {
+          "keyword": "potty",
+          "volume": 2900
+        }
+      ]
+    },
+    {
+      "tema": "treino-casa",
+      "volume": 7320,
+      "cpc": 12.42,
+      "grandes_pct": null,
+      "melhores": [
+        {
+          "keyword": "yoga for beginners",
+          "volume": 1900
+        },
+        {
+          "keyword": "beginner yoga classes near me",
+          "volume": 720
+        },
+        {
+          "keyword": "dumbbell workout plan",
+          "volume": 720
+        },
+        {
+          "keyword": "yoga class for beginners",
+          "volume": 590
+        }
+      ]
+    },
+    {
+      "tema": "culinaria-dieta",
+      "volume": 56200,
+      "cpc": 2.42,
+      "grandes_pct": null,
+      "melhores": [
+        {
+          "keyword": "air fryer recipes",
+          "volume": 22200
+        },
+        {
+          "keyword": "mediterranean diet meal plan",
+          "volume": 4400
+        },
+        {
+          "keyword": "keto diet meal plan",
+          "volume": 4400
+        },
+        {
+          "keyword": "keto diet recipes",
+          "volume": 3600
+        }
+      ]
+    },
+    {
+      "tema": "idosos",
+      "volume": 43250,
+      "cpc": 19.45,
+      "grandes_pct": null,
+      "melhores": [
+        {
+          "keyword": "retirement home near me",
+          "volume": 14800
+        },
+        {
+          "keyword": "retirement homes",
+          "volume": 12100
+        },
+        {
+          "keyword": "senior home near me",
+          "volume": 2900
+        },
+        {
+          "keyword": "old age home near me",
+          "volume": 1900
+        }
+      ]
+    },
+    {
+      "tema": "pragas-casa",
+      "volume": 68360,
+      "cpc": 20.24,
+      "grandes_pct": null,
+      "melhores": [
+        {
+          "keyword": "bed bugs treatment",
+          "volume": 18100
+        },
+        {
+          "keyword": "bed bug control",
+          "volume": 9900
+        },
+        {
+          "keyword": "bed bug exterminator",
+          "volume": 8100
+        },
+        {
+          "keyword": "bed bug pest control",
+          "volume": 8100
+        }
+      ]
+    },
+    {
+      "tema": "energia-casa",
+      "volume": 55100,
+      "cpc": 13.52,
+      "grandes_pct": null,
+      "melhores": [
+        {
+          "keyword": "solar panels for home",
+          "volume": 6600
+        },
+        {
+          "keyword": "solar panels for house",
+          "volume": 6600
+        },
+        {
+          "keyword": "solar panel installation cost",
+          "volume": 6600
+        },
+        {
+          "keyword": "solar panels for your home",
+          "volume": 6600
+        }
+      ]
     }
   ],
-  "serp": [
-    {
-      "palavra": "mass gainer",
-      "volume": 8100,
-      "grandes": 0,
-      "top3": [
-        "supplementsource.ca",
-        "supplementsource.ca",
-        "ebay.ca"
-      ]
-    },
-    {
-      "palavra": "super beta prostate",
-      "volume": 2900,
-      "grandes": 0,
-      "top3": [
-        "m.ebay.ca",
-        "healthwebmagazine.com",
-        "rixwholesale.com"
-      ]
-    },
-    {
-      "palavra": "genacol pain relief",
-      "volume": 2400,
-      "grandes": 1,
-      "top3": [
-        "wellvishealth.ca",
-        "wellvishealth.ca",
-        "goodcaring.ca"
-      ]
-    },
-    {
-      "palavra": "mutant mass gainer",
-      "volume": 1900,
-      "grandes": 1,
-      "top3": [
-        "mutantnation.ca",
-        "amazon.ca",
-        "canadiantire.ca"
-      ]
-    },
-    {
-      "palavra": "weight gainers",
-      "volume": 2900,
-      "grandes": 2,
-      "top3": [
-        "nakednutrition.ca",
-        "amazon.ca",
-        "well.ca"
-      ]
-    },
-    {
-      "palavra": "meal replacement drinks",
-      "volume": 1300,
-      "grandes": 1,
-      "top3": [
-        "shoppersdrugmart.ca",
-        "walmart.ca",
-        "goodcaring.ca"
-      ]
-    }
-  ]
+  "buscas_mes": 916310,
+  "temas_feitos": 26,
+  "temas_total": 26,
+  "completo": true,
+  "grandes_pct_medio": null
 }
