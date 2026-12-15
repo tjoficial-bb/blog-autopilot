@@ -91,3 +91,13 @@ resultados:
     \ intencao de busca do post {canibal}: \"\nRuntimeError: 'vitamin d wieviel am\
     \ tag' tem a mesma intencao de busca do post https://brasmed.de/wie-viel-vitamin-d-am-tag/:\
     \ melhore aquele em vez de criar outro (evita canibalizacao no Google)\n"
+- blog: brasmed
+  keyword: bauchfett reduzieren
+  publicar: sim
+  volume_planner: 8100
+  erro: "ublicar=publicar,\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\
+    \  File \"/home/runner/work/blog-autopilot/blog-autopilot/autopilot/pipeline.py\"\
+    , line 288, in run_one\n    raise RuntimeError(f\"'{item['keyword']}' tem a mesma\
+    \ intencao de busca do post {canibal}: \"\nRuntimeError: 'bauchfett reduzieren'\
+    \ tem a mesma intencao de busca do post https://brasmed.de/bauchfett-verlieren/:\
+    \ melhore aquele em vez de criar outro (evita canibalizacao no Google)\n"
