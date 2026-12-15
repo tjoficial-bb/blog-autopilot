@@ -9,7 +9,7 @@ from . import layouts, llm
 from .config import Blog
 from .storage import log
 
-DIGITAIS = ("digistore24", "clickbank", "hotmart", "nutriprofits", "buygoods", "maxweb")
+DIGITAIS = ("digistore24", "clickbank", "hotmart", "nutriprofits", "buygoods", "maxweb", "smartadv")
 
 ESQ_DIG = {"type": "object", "properties": {"produto": {"type": "object", "properties": {
     "nome": {"type": "string"}, "oque_e": {"type": "string"}, "problema": {"type": "string"}, "nota": {"type": "number"},

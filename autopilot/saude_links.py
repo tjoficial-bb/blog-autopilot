@@ -35,7 +35,7 @@ UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.3
 
 AFILIADO = ("hop.clickbank.net", "clickbank", "digistore24", "checkout-ds24", "ds24.", "buygoods", "maxweb",
             "awin1.com", "amzn.to", "amazon.", "shareasale", "impact.com", "partnerize", "/go/", "/recommends/",
-            "/refer/", "/out/", "/link/", "hoplink", "nplink.net", "bit.ly", "tinyurl.com", "rebrand.ly", "linktr.ee", "aff_id=", "affiliate", "?aff=", "&aff=")
+            "/refer/", "/out/", "/link/", "hoplink", "nplink.net", "incorport.com", "bit.ly", "tinyurl.com", "rebrand.ly", "linktr.ee", "aff_id=", "affiliate", "?aff=", "&aff=")
 
 # textos de pagina final que indicam oferta morta (so olhados em links de afiliado)
 MORTO = ("product is no longer available", "this product is not available", "product not found", "offer has expired",

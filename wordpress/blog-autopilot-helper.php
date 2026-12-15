@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Blog Autopilot Helper
  * Description: Blog Autopilot: campos SEO (Rank Math/Yoast/All in One SEO) pela API, barra de CTA no celular, robots.txt liberado para IAs, /llms.txt e aviso IndexNow (Bing/ChatGPT) ao publicar.
- * Version: 2.5
+ * Version: 2.6
  *
  * Instalacao: envie este arquivo para wp-content/mu-plugins/ (crie a pasta se nao existir).
  * Ou compacte em .zip e instale em Plugins > Adicionar novo > Enviar plugin.
@@ -19,7 +19,7 @@ if (defined('BAP_CARREGADO') || function_exists('bap_indexnow_key')) {
     return;
 }
 define('BAP_CARREGADO', __FILE__);
-defined('BAP_VERSION') || define('BAP_VERSION', '2.5');
+defined('BAP_VERSION') || define('BAP_VERSION', '2.6');
 // Seguranca: se este arquivo causar um erro fatal, volta sozinho para a copia anterior (.bak) no proximo acesso
 register_shutdown_function(function () {
     $e = error_get_last();
@@ -2476,7 +2476,7 @@ function bap_stat_conversao($r) {
     if (!bap_stat_chave_ok($r)) {
         $rd = strtolower((string) $r->get_param('rede'));
         $of0 = (string) ($r->get_param('oferta') ?: '');
-        if (!in_array($rd, array('webvork', 'adcombo', 'drcash', 'nutriprofits', 'digistore24', 'clickbank', 'buygoods', 'maxweb', 'awin'), true) || !preg_match('/^[A-Za-z0-9_\-]{1,30}$/', $of0)) return new WP_Error('nao', 'recusado', array('status' => 403));
+        if (!in_array($rd, array('webvork', 'adcombo', 'drcash', 'nutriprofits', 'digistore24', 'clickbank', 'buygoods', 'maxweb', 'awin', 'smartadv'), true) || !preg_match('/^[A-Za-z0-9_\-]{1,30}$/', $of0)) return new WP_Error('nao', 'recusado', array('status' => 403));
         $n = (int) get_transient('bap_cv_rl'); if ($n >= 60) return new WP_Error('nao', 'muitas chamadas', array('status' => 429));
         set_transient('bap_cv_rl', $n + 1, 60);
     }
@@ -2540,7 +2540,7 @@ function bap_stat_ipn_digistore($r) {
 }
 function bap_cid_params() {
     // plataformas em que o codigo do clique volta no postback/relatorio: host (parte) => nome do parametro do link
-    $d = array('nplink.net' => 'param', 'nutriprofits' => 'param', 'awin1.com' => 'clickref', 'mwzenith' => 'subid', 'maxweb' => 'subid');
+    $d = array('nplink.net' => 'param', 'nutriprofits' => 'param', 'awin1.com' => 'clickref', 'mwzenith' => 'subid', 'maxweb' => 'subid', 'incorport.com' => 'sub2');
     $o = get_option('bap_cid_params', array());
     return is_array($o) && $o ? array_merge($d, $o) : $d;
 }

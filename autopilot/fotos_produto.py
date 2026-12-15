@@ -17,7 +17,7 @@ from . import nutriprofits, product_media
 from .storage import read_json, write_json
 from .wordpress import WordPress
 
-REDES = ("nutriprofits", "digistore24", "clickbank", "buygoods", "maxweb", "webvork", "adcombo")  # dono autorizou em 14/12
+REDES = ("nutriprofits", "digistore24", "clickbank", "buygoods", "maxweb", "webvork", "adcombo", "smartadv")  # dono autorizou em 14/12
 LEGENDA = {"de": "Produktbild: Hersteller", "en": "Product image: manufacturer", "es": "Imagen del producto: fabricante", "fr": "Image du produit : fabricant"}
 
 
