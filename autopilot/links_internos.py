@@ -25,6 +25,19 @@ def _tokens(t: str) -> set[str]:
     return {w for w in re.findall(r"[a-zà-ÿ0-9]{4,}", t) if w not in PARADAS}
 
 
+def _post_que_vende(wp: WordPress, blog: Blog) -> str:
+    """Link do post que mais levou cliques para afiliados (contador do plugin, ultimos 2 meses). Vazio se nao houver dados."""
+    try:
+        d = wp.session.get(f"{blog.url}/wp-json/autopilot/v1/stat-dados", timeout=60).json()
+    except Exception:  # noqa: BLE001
+        return ""
+    tot: dict[str, int] = {}
+    for m in sorted((d.get("pags") or {}))[-2:]:
+        for pag, ls in d["pags"][m].items():
+            tot[pag.rstrip("/")] = tot.get(pag.rstrip("/"), 0) + sum(ls.values())
+    return max(tot, key=tot.get) if tot and max(tot.values()) >= 3 else ""
+
+
 def run(blog: Blog, max_links: int = 5, limite: int = 60) -> list[str]:
     wp = WordPress(blog)
     posts = wp.all_posts()
@@ -33,6 +46,7 @@ def run(blog: Blog, max_links: int = 5, limite: int = 60) -> list[str]:
     seo = read_json(blog.data_dir / "seo.json", {})
     indexados = {i["url"].rstrip("/") for i in (seo.get("indexacao") or {}).get("inspecao", []) if i.get("veredito") == "PASS"}
     pend = {u.rstrip("/") for u in (read_json(blog.data_dir / "indexacao_auto.json", {}).get("pendentes") or [])}
+    vende = _post_que_vende(wp, blog)
     info = [{"p": p, "t": _tokens(p["title"]["rendered"]), "c": set(p.get("categories") or []), "u": p["link"].rstrip("/")} for p in posts]
     # origens: posts indexados primeiro; se o Google ainda nao indexou nenhum, todos entram
     ordem = sorted(info, key=lambda x: (x["u"] not in indexados, x["p"].get("modified", "")))
@@ -51,6 +65,10 @@ def run(blog: Blog, max_links: int = 5, limite: int = 60) -> list[str]:
             cand.append((sc + (1.5 if d["u"] in pend else 0), d))
         cand.sort(key=lambda x: -x[0])
         dest = [d["p"] for _, d in cand[:max_links]]
+        if vende:  # o post que mais gera clique de afiliado entra sempre, em primeiro
+            mv = next((d["p"] for d in info if d["u"].endswith(vende.lower()) and d is not o), None)
+            if mv and mv not in dest:
+                dest = [mv] + dest[: max_links - 1]
         if len(dest) < 2:
             continue
         raw = wp.get_post(o["p"]["id"])["content"]["raw"]

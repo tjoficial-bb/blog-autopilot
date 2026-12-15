@@ -54,6 +54,16 @@ def _do_gsc(blog, alvos, est, hoje) -> int:
 
 
 def rodar(blog, max_por_dia: int = 15) -> list[str]:
+    r = _rodar(blog, max_por_dia)
+    try:
+        from . import quedas
+        r = list(r) + quedas.analisar(blog)
+    except Exception as e:  # noqa: BLE001
+        r = list(r) + [f"quedas: {str(e)[:100]}"]
+    return r
+
+
+def _rodar(blog, max_por_dia: int = 15) -> list[str]:
     arq = blog.data_dir / "posicoes.json"
     est = read_json(arq, {})
     hist = read_json(blog.data_dir / "history.json", [])

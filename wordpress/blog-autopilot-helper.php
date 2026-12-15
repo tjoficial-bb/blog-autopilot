@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Blog Autopilot Helper
  * Description: Blog Autopilot: campos SEO (Rank Math/Yoast/All in One SEO) pela API, barra de CTA no celular, robots.txt liberado para IAs, /llms.txt e aviso IndexNow (Bing/ChatGPT) ao publicar.
- * Version: 1.95
+ * Version: 1.96
  *
  * Instalacao: envie este arquivo para wp-content/mu-plugins/ (crie a pasta se nao existir).
  * Ou compacte em .zip e instale em Plugins > Adicionar novo > Enviar plugin.
@@ -19,7 +19,7 @@ if (defined('BAP_CARREGADO') || function_exists('bap_indexnow_key')) {
     return;
 }
 define('BAP_CARREGADO', __FILE__);
-defined('BAP_VERSION') || define('BAP_VERSION', '1.95');
+defined('BAP_VERSION') || define('BAP_VERSION', '1.96');
 // Seguranca: se este arquivo causar um erro fatal, volta sozinho para a copia anterior (.bak) no proximo acesso
 register_shutdown_function(function () {
     $e = error_get_last();
@@ -2205,6 +2205,38 @@ add_action('wp_head', function () {
                 'acceptedAnswer' => array('@type' => 'Answer', 'text' => wp_strip_all_tags($x[2])));
             $g[] = array('@type' => 'FAQPage', '@id' => $url . '#faq', 'mainEntity' => $q);
         }
+        // Review/Product: so em posts de teste/avaliacao com botao de produto. A nota so entra se o proprio artigo trouxer (ex.: 4,5/5): nunca inventamos estrelas.
+        if (is_singular('post') && strpos($p->post_content, 'bap-cta') !== false
+            && preg_match('/\b(test|testbericht|review|bewertung|erfahrung|opini[oó]n|opiniones|rese[nñ]a|avis|vale a pena|an[aá]lise|avalia)/iu', wp_strip_all_tags($t))) {
+            $nomeprod = '';
+            if (preg_match('#bap-top.*?&middot;\s*([^<]{2,80})</p>#is', $p->post_content, $np) || preg_match('#bap-top.*?·\s*([^<]{2,80})</p>#isu', $p->post_content, $np)) $nomeprod = trim(html_entity_decode($np[1]));
+            if ($nomeprod !== '') {
+                $prod = array('@type' => 'Product', '@id' => $url . '#produto', 'name' => $nomeprod, 'description' => trim(preg_replace('/\s+/', ' ', (string) $desc)));
+                if (preg_match('#bap-(?:top|box)[^>]*>.*?<img[^>]+src="([^"]+)"#is', $p->post_content, $im)) $prod['image'] = $im[1];
+                $texto = wp_strip_all_tags($p->post_content);
+                if (preg_match('#(?:^|[\s(:])(\d(?:[.,]\d)?)\s*(?:/|von|out of|de|sur)\s*(5|10)\b#iu', $texto, $nt)) {
+                    $val = (float) str_replace(',', '.', $nt[1]); $max = (int) $nt[2];
+                    if ($val > 0 && $val <= $max) {
+                        $rv = array('@type' => 'Review', '@id' => $url . '#review', 'name' => wp_strip_all_tags($t), 'itemReviewed' => array('@id' => $url . '#produto'),
+                            'reviewRating' => array('@type' => 'Rating', 'ratingValue' => $val, 'bestRating' => $max, 'worstRating' => 1),
+                            'author' => array('@type' => 'Person', 'name' => get_the_author_meta('display_name', $p->post_author)),
+                            'datePublished' => get_the_date('c', $p), 'publisher' => array('@id' => $home . '#org'));
+                        $lista = function ($rx) use ($p) {
+                            if (!preg_match('#<h[23][^>]*>[^<]*(?:' . $rx . ')[^<]*</h[23]>\s*<ul[^>]*>(.*?)</ul>#isu', $p->post_content, $ul) || !preg_match_all('#<li[^>]*>(.*?)</li>#is', $ul[1], $li)) return null;
+                            $it = array(); foreach (array_slice($li[1], 0, 8) as $i => $x) $it[] = array('@type' => 'ListItem', 'position' => $i + 1, 'name' => trim(wp_strip_all_tags($x)));
+                            return count($it) >= 2 ? array('@type' => 'ItemList', 'itemListElement' => $it) : null;
+                        };
+                        $pos = $lista('Vorteile|Pros|Vantagens|Ventajas|Avantages|Pr[oó]s');
+                        $neg = $lista('Nachteile|Cons|Desvantagens|Desventajas|Inconv[eé]nients|Contras');
+                        if ($pos) $rv['positiveNotes'] = $pos;
+                        if ($neg) $rv['negativeNotes'] = $neg;
+                        $prod['review'] = array('@id' => $url . '#review');
+                        $g[] = $rv;
+                    }
+                }
+                $g[] = $prod;
+            }
+        }
     }
     echo '<script type="application/ld+json">' . wp_json_encode(array('@context' => 'https://schema.org', '@graph' => $g), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . '</script>' . "\n";
 }, 6);
@@ -2532,6 +2564,51 @@ add_action('template_redirect', function () {
     foreach (array_slice($pags, 0, 25, true) as $l => $n) echo '<tr><td>' . $e($l) . '</td><td>' . (int) $n . '</td></tr>';
     echo '</table><h2>Últimos 14 dias</h2><table><tr><th>Dia</th><th>Cliques</th></tr>';
     foreach (array_reverse($dias, true) as $d => $n) echo '<tr><td>' . $e($d) . '</td><td>' . (int) $n . '</td></tr>';
+    $ab = array('A' => array('views' => 0, 'clicks' => 0), 'B' => array('views' => 0, 'clicks' => 0));
+    if (isset($s['ab'][$m])) foreach ($s['ab'][$m] as $vv => $c) if (isset($ab[$vv])) $ab[$vv] = array('views' => (int) $c['views'], 'clicks' => (int) $c['clicks']);
+    echo '</table><h2>Teste A/B do botão de compra</h2><table><tr><th>Versão</th><th>Visitas com botão</th><th>Cliques</th><th>Taxa</th></tr>';
+    foreach ($ab as $vv => $c) echo '<tr><td>' . $e($vv === 'A' ? 'A (texto original, laranja)' : 'B (texto de preço/oferta, verde)') . '</td><td>' . (int) $c['views'] . '</td><td>' . (int) $c['clicks'] . '</td><td>' . ($c['views'] ? $e(number_format(100 * $c['clicks'] / $c['views'], 1)) . '%' : '-') . '</td></tr>';
     echo '</table></body></html>';
     exit;
 }, 1);
+
+// ---------------------------------------------------------------------------------------------
+// 15. Teste A/B do botao de compra (v1.96): metade dos visitantes ve o botao original (A, laranja), a outra metade um texto de
+//     preco/oferta em verde (B). Conta visitas e cliques por versao; depois de dados suficientes, a versao melhor passa a receber 85% do trafego.
+//     Funciona com cache de pagina (a escolha e feita no navegador). Desligar: opcao bap_ab_off = 1.
+// ---------------------------------------------------------------------------------------------
+function bap_ab_pesos() {
+    $s = get_option('bap_stat', array()); $v = array('A' => array(0, 0), 'B' => array(0, 0));
+    if (is_array($s) && !empty($s['ab'])) foreach (array_slice($s['ab'], -2, null, true) as $mes) foreach (array('A', 'B') as $k) if (isset($mes[$k])) { $v[$k][0] += (int) $mes[$k]['views']; $v[$k][1] += (int) $mes[$k]['clicks']; }
+    $pB = 0.5;
+    if ($v['A'][0] >= 200 && $v['B'][0] >= 200 && ($v['A'][1] + $v['B'][1]) >= 15) {
+        $ca = $v['A'][1] / $v['A'][0]; $cb = $v['B'][1] / $v['B'][0];
+        if ($cb >= 1.25 * $ca) $pB = 0.85; elseif ($ca >= 1.25 * $cb) $pB = 0.15;
+    }
+    return $pB;
+}
+add_action('rest_api_init', function () {
+    register_rest_route('autopilot/v1', '/ab', array('methods' => 'POST', 'permission_callback' => '__return_true', 'callback' => function ($r) {
+        $ua = isset($_SERVER['HTTP_USER_AGENT']) ? strtolower((string) $_SERVER['HTTP_USER_AGENT']) : '';
+        if ($ua === '' || preg_match('/bot|crawl|spider|slurp|preview|headless|lighthouse|curl|wget|python/', $ua)) return array('ok' => true);
+        $v = (string) $r->get_param('v'); $e = (string) $r->get_param('e');
+        if (!in_array($v, array('A', 'B'), true) || !in_array($e, array('view', 'click'), true)) return array('ok' => true);
+        $s = get_option('bap_stat', array()); if (!is_array($s)) $s = array();
+        $m = gmdate('Y-m');
+        if (!isset($s['ab'][$m][$v])) $s['ab'][$m][$v] = array('views' => 0, 'clicks' => 0);
+        $s['ab'][$m][$v][$e === 'view' ? 'views' : 'clicks']++;
+        $s['ab'] = array_slice($s['ab'], -13, null, true);
+        update_option('bap_stat', $s, false);
+        return array('ok' => true);
+    }));
+});
+add_action('wp_footer', function () {
+    if (is_admin() || is_user_logged_in() || is_preview() || !is_singular('post') || get_option('bap_ab_off')) return;
+    $L = array('de' => 'Jetzt Preis und Angebot prüfen', 'en' => "Check today's price and offer", 'es' => 'Ver precio y oferta de hoy', 'fr' => "Voir le prix et l'offre du jour", 'pt' => 'Ver preço e oferta de hoje');
+    $l = substr(get_locale(), 0, 2); $txt = isset($L[$l]) ? $L[$l] : $L['en'];
+    echo '<script id="bap-ab">(function(){try{if(!document.querySelector(".bap-cta .bap-btn"))return;var u=' . wp_json_encode(esc_url_raw(rest_url('autopilot/v1/ab'))) . ',t=' . wp_json_encode($txt) . ',pB=' . (float) bap_ab_pesos() . ',v;'
+       . 'try{v=localStorage.getItem("bap_ab")}catch(_){}if(v!=="A"&&v!=="B"){v=Math.random()<pB?"B":"A";try{localStorage.setItem("bap_ab",v)}catch(_){}}'
+       . 'if(v==="B"){document.querySelectorAll(".bap-cta .bap-btn").forEach(function(a){a.textContent=t+" →";a.style.background="#16a34a";a.style.boxShadow="0 6px 0 #166534"})}'
+       . 'function s(e){var d=JSON.stringify({v:v,e:e});if(!(navigator.sendBeacon&&navigator.sendBeacon(u,new Blob([d],{type:"application/json"}))))fetch(u,{method:"POST",headers:{"Content-Type":"application/json"},body:d,keepalive:true})}'
+       . 's("view");document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest(".bap-cta .bap-btn,.bap-sticky a");if(a)s("click")})}catch(_){}})();</script>' . "\n";
+}, 43);

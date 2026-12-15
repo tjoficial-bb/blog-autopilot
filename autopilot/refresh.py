@@ -61,8 +61,13 @@ def candidates(blog: Blog, ignorar_recentes: bool = False) -> list[dict[str, Any
             "date": p.get("date"), "impressions": g.get("impressions", 0),
             "gsc_keyword": g.get("best_query"),
         })
-    # prioridade: impressoes no Google; depois os mais curtos
-    return sorted(out, key=lambda c: (-c["impressions"], c["words"]))
+    # prioridade: artigos que cairam de posicao, depois os que estao na posicao 4-15, depois impressoes no Google e os mais curtos
+    try:
+        from .quedas import prioridade
+        pr = prioridade(blog)
+    except Exception:  # noqa: BLE001
+        pr = {}
+    return sorted(out, key=lambda c: (-pr.get(_norm(c["url"]), 0), -c["impressions"], c["words"]))
 
 
 def refresh_one(blog: Blog, post_url: str | None = None, dry_run: bool = False,
