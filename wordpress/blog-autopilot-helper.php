@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Blog Autopilot Helper
  * Description: Blog Autopilot: campos SEO (Rank Math/Yoast/All in One SEO) pela API, barra de CTA no celular, robots.txt liberado para IAs, /llms.txt e aviso IndexNow (Bing/ChatGPT) ao publicar.
- * Version: 1.96
+ * Version: 1.97
  *
  * Instalacao: envie este arquivo para wp-content/mu-plugins/ (crie a pasta se nao existir).
  * Ou compacte em .zip e instale em Plugins > Adicionar novo > Enviar plugin.
@@ -19,7 +19,7 @@ if (defined('BAP_CARREGADO') || function_exists('bap_indexnow_key')) {
     return;
 }
 define('BAP_CARREGADO', __FILE__);
-defined('BAP_VERSION') || define('BAP_VERSION', '1.96');
+defined('BAP_VERSION') || define('BAP_VERSION', '1.97');
 // Seguranca: se este arquivo causar um erro fatal, volta sozinho para a copia anterior (.bak) no proximo acesso
 register_shutdown_function(function () {
     $e = error_get_last();
@@ -2456,6 +2456,15 @@ function bap_stat_clique($r) {
         if (count($s['pags'][$m]) > 250) { uasort($s['pags'][$m], function ($a, $b) { return array_sum($b) - array_sum($a); }); $s['pags'][$m] = array_slice($s['pags'][$m], 0, 200, true); }
     }
     if (count($s['links'][$m]) > 300) { arsort($s['links'][$m]); $s['links'][$m] = array_slice($s['links'][$m], 0, 200, true); }
+    // log dos ultimos cliques: dia/hora, pais, pagina e link (pais: cabecalho da CDN/hospedagem; sem ele, regiao do idioma do navegador, marcada com ~)
+    $pais = '';
+    foreach (array('HTTP_CF_IPCOUNTRY', 'HTTP_X_COUNTRY_CODE', 'HTTP_X_GEO_COUNTRY', 'HTTP_X_VERCEL_IP_COUNTRY', 'HTTP_CLOUDFRONT_VIEWER_COUNTRY', 'GEOIP_COUNTRY_CODE', 'HTTP_X_APPENGINE_COUNTRY') as $hc) {
+        if (!empty($_SERVER[$hc]) && preg_match('/^[A-Za-z]{2}$/', (string) $_SERVER[$hc]) && strtoupper($_SERVER[$hc]) !== 'XX') { $pais = strtoupper((string) $_SERVER[$hc]); break; }
+    }
+    if ($pais === '' && !empty($_SERVER['HTTP_ACCEPT_LANGUAGE']) && preg_match('/^[a-z]{2,3}-([A-Za-z]{2})\b/', (string) $_SERVER['HTTP_ACCEPT_LANGUAGE'], $lg)) $pais = '~' . strtoupper($lg[1]);
+    $lg2 = isset($s['log']) && is_array($s['log']) ? $s['log'] : array();
+    $lg2[] = array('t' => gmdate('Y-m-d H:i'), 'c' => $pais, 'p' => $pag, 'k' => $chave);
+    $s['log'] = array_slice($lg2, -1500);
     $s['links'] = array_slice($s['links'], -13, null, true);
     $s['pags'] = isset($s['pags']) ? array_slice($s['pags'], -13, null, true) : array();
     update_option('bap_stat', $s, false);

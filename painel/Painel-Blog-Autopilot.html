@@ -2048,27 +2048,36 @@ document.addEventListener("change",e=>{const c=e.target.dataset?.simc;if(c){cons
 
 /* ---------- Vendas e cliques (todas as plataformas de afiliado) ---------- */
 const VD_REDES={webvork:"WebVork",adcombo:"AdCombo",drcash:"Dr Cash",nutriprofits:"NutriProfits",digistore24:"Digistore24",clickbank:"ClickBank",buygoods:"BuyGoods",maxweb:"MaxWeb",amazon:"Amazon",awin:"Awin",outras:"Outras"};
-let VD={f:{site:"todos",rede:"todas",per:"mes",vis:"rede"},dados:null};
+let VD={f:{site:"todos",rede:"todas",per:"mes",vis:"rede",pais:"todos",q:""},dados:null};
+const vdPaisNome=c=>{if(!c)return"Não identificado";const e=c[0]==="~",cc=e?c.slice(1):c;let n=cc;try{n=new Intl.DisplayNames(["pt-BR"],{type:"region"}).of(cc)||cc}catch(x){}return n+" ("+cc+")"+(e?" · estimado pelo idioma":"")};
+const vdSlug=p=>String(p||"").split("/").filter(Boolean).pop()||"";
 const vdNorm=h=>{try{const u=new URL(h);let sid="";for(const c of["utm_source","sub1","sub_id","subid","t","aff_sub"]){const v=u.searchParams.get(c);if(v){sid=v.replace(/[^A-Za-z0-9_\-]/g,"").slice(0,40);break}}return(u.hostname.toLowerCase()+u.pathname+(sid?"#"+sid:"")).slice(0,120)}catch(e){return""}};
 const vdRedeHost=k=>{const h=k.split("/")[0];return/nplink\.net|nutriprofits/.test(h)?"nutriprofits":/dr\.cash|doctor|drcash/.test(h)?"drcash":/erhhewrh|adcombo/.test(h)?"adcombo":/clickbank/.test(h)?"clickbank":/digistore24|checkout-ds24/.test(h)?"digistore24":/buygoods/.test(h)?"buygoods":/maxweb|mwzenith/.test(h)?"maxweb":/amzn|amazon/.test(h)?"amazon":/awin1|awin\.com/.test(h)?"awin":/#\d{5,}$/.test(k)?"webvork":"outras"};
 function vdMapa(k){const m={},m2={};(D.blogs[k]?.produtos||[]).forEach(p=>{if(!p.hoplink)return;const n=vdNorm(p.hoplink);if(n){m[n]=p;m2[n.split("#")[0]]=m2[n.split("#")[0]]||p}});return{m,m2}}
 async function vdCarrega(){
-  const R={links:[],arts:[],conv:[],sites:[],meses:new Set(),postbacks:{},ev:[],cfg:{},atual:{}};
+  const R={links:[],arts:[],conv:[],sites:[],meses:new Set(),postbacks:{},ev:[],cfg:{},atual:{},log:[]};
   try{R.cfg=(await readJSON('data/plataformas_postback.json')).plataformas||{}}catch(e){}
   for(const k of Object.keys(todosSites())){
     let d=null;try{d=await readJSON(`data/${k}/afiliado_stat.json`)}catch(e){}
     try{await carregaSite(k)}catch(e){}
     if(!d)continue;R.sites.push(k);R.atual[k]=d.atualizado||"";(d.eventos||[]).forEach(e=>{if(!/\|teste$/.test(e.oferta||""))R.ev.push({k,...e})});const{m,m2}=vdMapa(k);R.postbacks[k]=d.postback||"";
     const cls=key=>{const p=m[key]||m2[key.split("#")[0]];return{prod:p?p.name:"(link fora do catálogo)",rede:p?(p.network||"").replace(/[^a-z0-9]/gi,"").toLowerCase()||vdRedeHost(key):vdRedeHost(key)}};
+    const kwm={};(D.blogs[k]?.history||[]).forEach(h=>{if(h.slug&&h.keyword)kwm[h.slug]=h.keyword});
+    (d.log||[]).forEach(l=>{const c=cls(l.k);R.log.push({k,mes:String(l.t||"").slice(0,7),t:l.t,c:l.c||"",pg:l.p||"",kw:kwm[vdSlug(l.p)]||"",key:l.k,n:1,...c})});
     for(const[mes,o]of Object.entries(d.links||{})){R.meses.add(mes);for(const[key,n]of Object.entries(o))R.links.push({k,mes,key,n,...cls(key)})}
-    for(const[mes,o]of Object.entries(d.pags||{}))for(const[pg,ls]of Object.entries(o))for(const[key,n]of Object.entries(ls))R.arts.push({k,mes,pg,key,n,...cls(key)});
+    for(const[mes,o]of Object.entries(d.pags||{}))for(const[pg,ls]of Object.entries(o))for(const[key,n]of Object.entries(ls))R.arts.push({k,mes,pg,key,n,kw:kwm[vdSlug(pg)]||"",...cls(key)});
     for(const[mes,o]of Object.entries(d.conv||{}))for(const[ch,c]of Object.entries(o)){const[rd,of]=ch.includes("|")?ch.split("|"):["",ch];if(of==="teste")continue;const p=(D.blogs[k]?.produtos||[]).find(x=>String(x.offer_id)===String(of)&&(!rd||(x.network||"").toLowerCase().includes(rd)));R.conv.push({k,mes,rede:rd||(p?(p.network||"").toLowerCase():"outras"),of,prod:p?p.name:"oferta "+of,...c})}}
   VD.dados=R;return R}
 function vdMeses(per){const hoje=new Date(),f=d=>d.toISOString().slice(0,7);const a=new Date(hoje.getFullYear(),hoje.getMonth(),1),b=new Date(hoje.getFullYear(),hoje.getMonth()-1,1),c=new Date(hoje.getFullYear(),hoje.getMonth()-2,1);return per==="mes"?[f(a)]:per==="ant"?[f(b)]:[f(a),f(b),f(c)]}
 function vdRender(){
   const el=$("vdBody"),R=VD.dados;if(!el||!R)return;const F=VD.f,ms=vdMeses(F.per);
   const ok=x=>(F.site==="todos"||x.k===F.site)&&(F.rede==="todas"||x.rede===F.rede)&&ms.includes(x.mes);
-  const L=R.links.filter(ok),A=R.arts.filter(ok),C=R.conv.filter(ok);
+  const qq=(F.q||"").trim().toLowerCase(),porLog=F.pais!=="todos"||!!qq;
+  const okLog=x=>ok(x)&&(F.pais==="todos"||(x.c||"")===F.pais)&&(!qq||(x.pg+" "+x.kw+" "+x.prod).toLowerCase().includes(qq));
+  const LG=R.log.filter(okLog);
+  let L=R.links.filter(ok),A=R.arts.filter(ok).filter(x=>!qq||(x.pg+" "+x.kw+" "+x.prod).toLowerCase().includes(qq)),C=R.conv.filter(ok);
+  if(porLog){L=LG;A=LG;C=[]}
+  const paises=[...new Set(R.log.map(x=>x.c||""))].sort();
   const redes=[...new Set([...R.links,...R.conv].map(x=>x.rede))].sort();
   const cl=L.reduce((a,x)=>a+x.n,0),le=C.reduce((a,x)=>a+x.lead,0),cf=C.reduce((a,x)=>a+x.confirmed,0),rj=C.reduce((a,x)=>a+x.rejected,0),rec=C.reduce((a,x)=>a+x.receita,0),pd=Math.max(le,cf);
   const agr=(rows,fk)=>{const o={};rows.forEach(x=>{const k=fk(x);(o[k]=o[k]||{n:0})["n"]+=x.n});return o};
@@ -2079,15 +2088,22 @@ function vdRender(){
   if(F.vis==="rede")corpo=tabela(x=>x.rede,x=>x.rede,"Plataforma",k=>VD_REDES[k]||k,(F.rede==="todas"?Object.keys(R.cfg):[]));
   else if(F.vis==="prod")corpo=tabela(x=>x.prod,x=>x.prod,"Produto");
   else if(F.vis==="site")corpo=tabela(x=>x.k,x=>x.k,"Site",k=>TODOS[k]?.nome||k);
-  else{const o={};A.forEach(x=>{const t=(o[x.pg]=o[x.pg]||{n:0,p:{}});t.n+=x.n;t.p[x.prod]=(t.p[x.prod]||0)+x.n});corpo=`<table style="width:100%;font-size:13px"><thead><tr><th style="text-align:left">Artigo</th><th>Cliques</th><th style="text-align:left">Produto mais clicado</th></tr></thead><tbody>${Object.entries(o).sort((a,b)=>b[1].n-a[1].n).slice(0,60).map(([pg,t])=>`<tr><td style="word-break:break-all">${esc(pg)}</td><td style="text-align:center">${t.n}</td><td>${esc(Object.entries(t.p).sort((a,b)=>b[1]-a[1])[0][0])}</td></tr>`).join("")||'<tr><td colspan="3" class="mut">Sem dados neste filtro.</td></tr>'}</tbody></table><div class="mut" style="font-size:12px">Receita por artigo não existe: a venda é registrada na oferta, não no artigo. Aqui vê quais artigos geram clique.</div>`}
+  else if(F.vis==="pais"){const o={};LG.forEach(x=>{const t=(o[x.c||""]=o[x.c||""]||{n:0,p:{},g:{}});t.n++;t.p[x.prod]=(t.p[x.prod]||0)+1;const g=x.kw||x.pg;t.g[g]=(t.g[g]||0)+1});
+    const top=m=>{const e=Object.entries(m).sort((a,b)=>b[1]-a[1])[0];return e?esc(e[0])+" ("+e[1]+")":"–"};
+    corpo=`<table style="width:100%;font-size:13px"><thead><tr><th style="text-align:left">País</th><th>Cliques</th><th style="text-align:left">Produto mais clicado</th><th style="text-align:left">Palavra-chave / página</th></tr></thead><tbody>${Object.entries(o).sort((a,b)=>b[1].n-a[1].n).map(([c,t])=>`<tr><td>${esc(vdPaisNome(c))}</td><td style="text-align:center">${t.n}</td><td>${top(t.p)}</td><td style="word-break:break-all">${top(t.g)}</td></tr>`).join("")||'<tr><td colspan="4" class="mut">Ainda sem cliques com país. O registro começa depois que o plugin 1.97 estiver instalado nos sites.</td></tr>'}</tbody></table><div class="mut" style="font-size:12px">País vem da hospedagem/CDN do site. Quando ela não informa, uso a região do idioma do navegador (marcado como estimado).</div>`}
+  else if(F.vis==="log"){corpo=`<table style="width:100%;font-size:13px"><thead><tr><th style="text-align:left">Quando (UTC)</th><th style="text-align:left">País</th><th style="text-align:left">Palavra-chave</th><th style="text-align:left">Página</th><th style="text-align:left">Produto</th></tr></thead><tbody>${[...LG].sort((a,b)=>(b.t||"").localeCompare(a.t||"")).slice(0,80).map(x=>`<tr><td>${esc(x.t||"")}</td><td>${esc(vdPaisNome(x.c))}</td><td>${esc(x.kw||"–")}</td><td style="word-break:break-all">${esc(x.pg||"–")}</td><td>${esc(x.prod)}</td></tr>`).join("")||'<tr><td colspan="5" class="mut">Sem cliques registrados neste filtro.</td></tr>'}</tbody></table>`}
+  else{const o={};A.forEach(x=>{const t=(o[x.pg]=o[x.pg]||{n:0,p:{},kw:x.kw});t.n+=x.n;t.p[x.prod]=(t.p[x.prod]||0)+x.n});corpo=`<table style="width:100%;font-size:13px"><thead><tr><th style="text-align:left">Artigo</th><th style="text-align:left">Palavra-chave</th><th>Cliques</th><th style="text-align:left">Produto mais clicado</th></tr></thead><tbody>${Object.entries(o).sort((a,b)=>b[1].n-a[1].n).slice(0,60).map(([pg,t])=>`<tr><td style="word-break:break-all">${esc(pg)}</td><td>${esc(t.kw||"–")}</td><td style="text-align:center">${t.n}</td><td>${esc(Object.entries(t.p).sort((a,b)=>b[1]-a[1])[0][0])}</td></tr>`).join("")||'<tr><td colspan="4" class="mut">Sem dados neste filtro.</td></tr>'}</tbody></table><div class="mut" style="font-size:12px">Receita por artigo não existe: a venda é registrada na oferta, não no artigo. Aqui vê quais artigos geram clique.</div>`}
   const sel=(id,val,ops)=>`<select data-vdf="${id}">${ops.map(([v,t])=>`<option value="${v}"${v===val?" selected":""}>${esc(t)}</option>`).join("")}</select>`;
   const chip=(v,t)=>`<button class="b ${F.vis===v?"":"g"} s" data-vdv="${v}">${t}</button>`;
   el.innerHTML=`<div class="row" style="gap:8px;flex-wrap:wrap;margin-bottom:8px">
    <label style="font-weight:400">Site ${sel("site",F.site,[["todos","Todos juntos"],...R.sites.map(k=>[k,TODOS[k]?.nome||k])])}</label>
    <label style="font-weight:400">Plataforma ${sel("rede",F.rede,[["todas","Todas juntas"],...redes.map(r=>[r,VD_REDES[r]||r])])}</label>
-   <label style="font-weight:400">Período ${sel("per",F.per,[["mes","Este mês"],["ant","Mês passado"],["3m","Últimos 3 meses"]])}</label></div>
-   <div class="row" style="gap:6px;flex-wrap:wrap;margin-bottom:8px">${chip("rede","Por plataforma")}${chip("prod","Por produto")}${chip("art","Por artigo")}${chip("site","Por site")}</div>
+   <label style="font-weight:400">Período ${sel("per",F.per,[["mes","Este mês"],["ant","Mês passado"],["3m","Últimos 3 meses"]])}</label>
+   <label style="font-weight:400">País ${sel("pais",F.pais,[["todos","Todos"],...paises.map(c=>[c,vdPaisNome(c)])])}</label>
+   <label style="font-weight:400">Palavra-chave ou página <input data-vdf="q" value="${esc(F.q||"")}" placeholder="ex.: tinnitus ou /blutdruck" style="min-width:180px"></label></div>
+   <div class="row" style="gap:6px;flex-wrap:wrap;margin-bottom:8px">${chip("rede","Por plataforma")}${chip("prod","Por produto")}${chip("pais","Por país")}${chip("art","Por artigo")}${chip("site","Por site")}${chip("log","Cliques recentes")}</div>
    <div style="background:#fff7ed;border-radius:12px;padding:10px 12px;margin-bottom:8px"><b>${cl}</b> cliques · <b>${pd}</b> leads/pedidos · <b>${cf}</b> confirmados · <b>${rj}</b> recusados · receita <b>${rec.toFixed(2)}</b> <span class="mut">(na moeda de cada plataforma)</span> · clique→venda ${cl&&cf?(100*cf/cl).toFixed(1):0}%</div>
+   ${porLog?`<p class="mut" style="font-size:12px;margin:0 0 6px">Filtro de país ou palavra-chave: mostro os cliques com detalhe (últimos 1.500 por site, desde a versão 1.97 do plugin). Vendas não carregam país nem página, por isso ficam fora deste filtro.</p>`:""}
    ${corpo}
    ${vdStatus(R)}
    <details style="margin-top:12px"><summary><b>Como as vendas chegam (postback)</b></summary><div style="font-size:13px">${vdPostbacks(R)}</div></details>
