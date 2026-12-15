@@ -22,6 +22,8 @@ def _posts(blog):
 
 
 ARQ_PARES = "hreflang_pares.json"
+SCHEMA_AUD = {"type": "object", "properties": {"errados": {"type": "array", "items": {"type": "integer"}}},
+              "required": ["errados"], "additionalProperties": False}
 SCHEMA2 = {"type": "object", "properties": {"pares": {"type": "array", "items": {"type": "object", "properties": {
     "alvo": {"type": "integer"}, "base": {"type": "integer"}}, "required": ["alvo", "base"], "additionalProperties": False}}},
     "required": ["pares"], "additionalProperties": False}
@@ -46,6 +48,24 @@ def mapear(blogs) -> list[dict]:
             continue
         fixos = {int(a): int(b) for a, b in (travados.get(k) or {}).items()}
         ids_lst = {p["id"]: j for j, p in enumerate(lst)}
+        # auditoria: pares travados ainda nao verificados sao conferidos (mesmo assunto?); os errados saem e voltam a ser avaliados
+        ok = {int(x) for x in (travados.get("_ok") or {}).get(k, [])}
+        pend = [a for a in fixos if a in ids_lst and a not in ok and fixos[a] in id2i]
+        for ini in range(0, len(pend), 20):
+            lote = pend[ini:ini + 20]
+            res = llm.structured(
+                "Cada linha e um par de artigos do mesmo site em idiomas diferentes. Liste em 'errados' o numero dos pares que NAO tratam do "
+                "mesmo assunto especifico (ex.: melatonina x vitamina D3 = errado). Pares corretos NAO entram.\n" +
+                "\n".join(f"{n}. {lst[ids_lst[a]]['t']}  ||  {base[id2i[fixos[a]]]['t']}" for n, a in enumerate(lote)),
+                SCHEMA_AUD, max_tokens=800, tag="hreflang")
+            erros = {lote[n] for n in res.get("errados", []) if isinstance(n, int) and 0 <= n < len(lote)}
+            for a in lote:
+                if a in erros:
+                    print(f"[{k}] hreflang: par errado removido: {lst[ids_lst[a]]['t'][:50]} x {base[id2i[fixos[a]]]['t'][:50]}")
+                    fixos.pop(a)
+                else:
+                    ok.add(a)
+        travados.setdefault("_ok", {})[k] = sorted(ok)
         usados_base = {b for a, b in fixos.items() if a in ids_lst}
         for a, b in fixos.items():
             if a in ids_lst and b in id2i:
