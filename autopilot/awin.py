@@ -157,3 +157,47 @@ def procurar(regioes=("US",), palavras=("pet", "dog", "puppy", "canine", "animal
     write_json(DATA_DIR / "ofertas" / "awin_pets_us.json", {"atualizado": now(), "programas": ach})
     out += [f"{a['id']} | {a['nome']} | {a['url']} | {a['setor']}" for a in ach]
     return out
+
+
+def vendas(blogs: dict, dias: int = 30) -> list[str]:
+    """Vendas da Awin (API de transacoes) ligadas ao clique pelo clickref (codigo do clique gravado pelo plugin 1.98).
+    Cada venda e enviada ao site onde o clique aconteceu; o id da transacao evita duplicar."""
+    import requests
+    from datetime import datetime, timedelta, timezone
+    from .storage import read_json
+    if not os.getenv("AWIN_API_TOKEN"):
+        return ["AWIN_API_TOKEN ausente"]
+    fim = datetime.now(timezone.utc)
+    ini = fim - timedelta(days=min(dias, 30))
+    try:
+        r = requests.get(f"{BASE}/publishers/{_pub()}/transactions/", headers=_h(), timeout=60, params={
+            "startDate": ini.strftime("%Y-%m-%dT%H:%M:%S"), "endDate": fim.strftime("%Y-%m-%dT%H:%M:%S"), "timezone": "UTC"})
+    except Exception as e:  # noqa: BLE001
+        return [f"transacoes falhou ({str(e)[:80]})"]
+    if r.status_code != 200:
+        return [f"transacoes HTTP {r.status_code}: {r.text[:120]}"]
+    tr = r.json() if isinstance(r.json(), list) else []
+    por_clique: dict[str, str] = {}
+    for k, b in blogs.items():
+        for l in (read_json(b.data_dir / "afiliado_stat.json", {}) or {}).get("log", []):
+            if l.get("i"):
+                por_clique[l["i"]] = k
+    ok = sem = 0
+    for t in tr:
+        ref = ""
+        cr = t.get("clickRefs") or {}
+        ref = str(cr.get("clickRef") or t.get("clickRef") or "").strip()
+        k = por_clique.get(ref)
+        if not ref or not k:
+            sem += 1
+            continue
+        st = {"approved": "confirmed", "pending": "lead", "declined": "rejected", "deleted": "rejected"}.get(str(t.get("commissionStatus", "")).lower(), "lead")
+        pay = (t.get("commissionAmount") or {}).get("amount", 0)
+        b = blogs[k]
+        try:
+            rr = requests.get(f"{b.url}/wp-json/autopilot/v1/conversao", timeout=30, params={
+                "rede": "awin", "oferta": str(t.get("advertiserId", "geral")), "status": st, "payout": pay, "id": str(t.get("id", "")), "cid": ref})
+            ok += rr.status_code == 200
+        except Exception:  # noqa: BLE001
+            pass
+    return [f"{len(tr)} transacoes nos ultimos {dias} dias; {ok} ligadas a um clique e enviadas; {sem} sem codigo de clique (compras antes do rastreio ou sem clickref)"]

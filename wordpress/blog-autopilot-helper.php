@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Blog Autopilot Helper
  * Description: Blog Autopilot: campos SEO (Rank Math/Yoast/All in One SEO) pela API, barra de CTA no celular, robots.txt liberado para IAs, /llms.txt e aviso IndexNow (Bing/ChatGPT) ao publicar.
- * Version: 1.97
+ * Version: 1.98
  *
  * Instalacao: envie este arquivo para wp-content/mu-plugins/ (crie a pasta se nao existir).
  * Ou compacte em .zip e instale em Plugins > Adicionar novo > Enviar plugin.
@@ -19,7 +19,7 @@ if (defined('BAP_CARREGADO') || function_exists('bap_indexnow_key')) {
     return;
 }
 define('BAP_CARREGADO', __FILE__);
-defined('BAP_VERSION') || define('BAP_VERSION', '1.97');
+defined('BAP_VERSION') || define('BAP_VERSION', '1.98');
 // Seguranca: se este arquivo causar um erro fatal, volta sozinho para a copia anterior (.bak) no proximo acesso
 register_shutdown_function(function () {
     $e = error_get_last();
@@ -2463,8 +2463,9 @@ function bap_stat_clique($r) {
     }
     if ($pais === '' && !empty($_SERVER['HTTP_ACCEPT_LANGUAGE']) && preg_match('/^[a-z]{2,3}-([A-Za-z]{2})\b/', (string) $_SERVER['HTTP_ACCEPT_LANGUAGE'], $lg)) $pais = '~' . strtoupper($lg[1]);
     $lg2 = isset($s['log']) && is_array($s['log']) ? $s['log'] : array();
-    $lg2[] = array('t' => gmdate('Y-m-d H:i'), 'c' => $pais, 'p' => $pag, 'k' => $chave);
-    $s['log'] = array_slice($lg2, -1500);
+    $cid = substr(preg_replace('/[^A-Za-z0-9]/', '', (string) $r->get_param('i')), 0, 16);
+    $lg2[] = array('t' => gmdate('Y-m-d H:i'), 'c' => $pais, 'p' => $pag, 'k' => $chave, 'i' => $cid);
+    $s['log'] = array_slice($lg2, -5000);
     $s['links'] = array_slice($s['links'], -13, null, true);
     $s['pags'] = isset($s['pags']) ? array_slice($s['pags'], -13, null, true) : array();
     update_option('bap_stat', $s, false);
@@ -2475,7 +2476,7 @@ function bap_stat_conversao($r) {
     if (!bap_stat_chave_ok($r)) {
         $rd = strtolower((string) $r->get_param('rede'));
         $of0 = (string) ($r->get_param('oferta') ?: '');
-        if (!in_array($rd, array('webvork', 'adcombo', 'drcash', 'nutriprofits', 'digistore24', 'clickbank', 'buygoods', 'maxweb'), true) || !preg_match('/^[A-Za-z0-9_\-]{1,30}$/', $of0)) return new WP_Error('nao', 'recusado', array('status' => 403));
+        if (!in_array($rd, array('webvork', 'adcombo', 'drcash', 'nutriprofits', 'digistore24', 'clickbank', 'buygoods', 'maxweb', 'awin'), true) || !preg_match('/^[A-Za-z0-9_\-]{1,30}$/', $of0)) return new WP_Error('nao', 'recusado', array('status' => 403));
         $n = (int) get_transient('bap_cv_rl'); if ($n >= 60) return new WP_Error('nao', 'muitas chamadas', array('status' => 429));
         set_transient('bap_cv_rl', $n + 1, 60);
     }
@@ -2499,8 +2500,16 @@ function bap_stat_conversao($r) {
     if ($tipo === 'confirmed') $c['receita'] = round((float) $c['receita'] + $pay, 2);
     $s['conv'][$m][$of] = $c;
     $s['conv'] = array_slice($s['conv'], -13, null, true);
+    // detalhe por clique: o postback devolve o codigo do clique (cid) e aqui voltam pais, pagina e link do clique que gerou a venda
+    $cidv = substr(preg_replace('/[^A-Za-z0-9]/', '', (string) $r->get_param('cid')), 0, 16);
+    $det = array('t' => gmdate('Y-m-d H:i'), 'oferta' => $of, 'status' => $tipo, 'payout' => $pay, 'i' => $cidv, 'c' => '', 'p' => '', 'k' => '');
+    if ($cidv !== '' && !empty($s['log']) && is_array($s['log'])) {
+        foreach (array_reverse($s['log']) as $lx) { if (isset($lx['i']) && $lx['i'] === $cidv) { $det['c'] = $lx['c']; $det['p'] = $lx['p']; $det['k'] = $lx['k']; break; } }
+    }
+    $cd = isset($s['convlog']) && is_array($s['convlog']) ? $s['convlog'] : array();
+    $cd[] = $det; $s['convlog'] = array_slice($cd, -1500);
     $ev = isset($s['eventos']) && is_array($s['eventos']) ? $s['eventos'] : array();
-    array_unshift($ev, array('t' => gmdate('Y-m-d H:i'), 'oferta' => $of, 'status' => $tipo, 'payout' => $pay));
+    array_unshift($ev, array('t' => gmdate('Y-m-d H:i'), 'oferta' => $of, 'status' => $tipo, 'payout' => $pay, 'c' => $det['c'], 'p' => $det['p']));
     $s['eventos'] = array_slice($ev, 0, 100);
     update_option('bap_stat', $s, false);
     return array('ok' => true);
@@ -2529,6 +2538,12 @@ function bap_stat_ipn_digistore($r) {
     $res = bap_stat_conversao($q2);
     return is_wp_error($res) ? $res : 'OK';
 }
+function bap_cid_params() {
+    // plataformas em que o codigo do clique volta no postback/relatorio: host (parte) => nome do parametro do link
+    $d = array('nplink.net' => 'param', 'nutriprofits' => 'param', 'awin1.com' => 'clickref');
+    $o = get_option('bap_cid_params', array());
+    return is_array($o) && $o ? array_merge($d, $o) : $d;
+}
 function bap_stat_dados() {
     $s = get_option('bap_stat', array());
     return is_array($s) ? $s : array();
@@ -2546,7 +2561,8 @@ add_action('wp_footer', function () {
     echo '<script id="bap-clique">(function(){try{var u=' . wp_json_encode(esc_url_raw(rest_url('autopilot/v1/clique'))) . ',h=location.hostname;'
        . 'document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a)return;var x;try{x=new URL(a.href,location.href)}catch(_){return}'
        . 'if(!/^https?:$/.test(x.protocol)||x.hostname===h||x.hostname.slice(-h.length)===h)return;'
-       . 'var d=JSON.stringify({u:x.href,p:location.pathname});if(!(navigator.sendBeacon&&navigator.sendBeacon(u,new Blob([d],{type:"application/json"}))))fetch(u,{method:"POST",headers:{"Content-Type":"application/json"},body:d,keepalive:true})},true)}catch(_){}})();</script>';
+       . 'var i=Math.random().toString(36).slice(2,8)+Date.now().toString(36).slice(-4),ps=' . wp_json_encode(bap_cid_params()) . ',pn="";for(var q in ps){if(x.hostname.indexOf(q)>-1){pn=ps[q];break}}'
+       . 'var d=JSON.stringify({u:x.href,p:location.pathname,i:i});if(pn){try{x.searchParams.set(pn,i);a.href=x.href}catch(_){}}if(!(navigator.sendBeacon&&navigator.sendBeacon(u,new Blob([d],{type:"application/json"}))))fetch(u,{method:"POST",headers:{"Content-Type":"application/json"},body:d,keepalive:true})},true)}catch(_){}})();</script>';
 }, 41);
 add_action('template_redirect', function () {
     $p = trim((string) parse_url(isset($_SERVER['REQUEST_URI']) ? $_SERVER['REQUEST_URI'] : '', PHP_URL_PATH), '/');

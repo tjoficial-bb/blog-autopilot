@@ -721,6 +721,12 @@ def main() -> None:
     if args.acao == "seo-saude" and (args.kw or "") == "medicao":
         from autopilot import medicao
         print("MEDICAO:", *medicao.sync(blogs), sep="\n  ", flush=True)
+        try:
+            from autopilot import awin as _aw
+            print("AWIN VENDAS:", *_aw.vendas(blogs), sep="\n  ", flush=True)
+            print("MEDICAO (apos Awin):", *medicao.sync(blogs), sep="\n  ", flush=True)
+        except Exception as _e:  # noqa: BLE001
+            print("AWIN VENDAS falhou:", str(_e)[:120])
         return
     if args.acao == "seo-saude" and (args.kw or "") == "adcombo":
         from autopilot import adcombo
