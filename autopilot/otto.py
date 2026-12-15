@@ -16,6 +16,15 @@ from . import amazon, llm
 from .config import DATA_DIR, Blog
 from .storage import read_json
 
+ADV_LOJA = {14336: "OTTO", 33889: "Petcube"}
+ADV_RUIDO = re.compile(r"filter|refill|replacement|mount|bracket|cable|charger|adapter|ersatz|zubehör", re.I)
+LANGS = {
+    "de": dict(nome="ALEMAO", preco="Preis laut {loja}-Feed", crit="Qualität, Bedienung, Funktionen, Preis-Leistung", dica="'test', 'kaufen', 'worauf achten', 'für Senioren'"),
+    "en": dict(nome="INGLES (US)", preco="Price per {loja} feed", crit="Quality, Ease of use, Features, Value for money", dica="'review', 'best', 'is it worth it', 'for large dogs'"),
+}
+AVISO_EN = ("Note: These are affiliate links (Awin). If you buy through them, we may earn a commission at no extra cost to you. "
+            "Prices and availability can change; the price shown on the store's site at the time of purchase applies.")
+
 AVISO = {
     "de": "Hinweis: Das sind Affiliate-Links (Awin). Kaufst du darüber bei OTTO, erhalten wir eine Provision; für dich ändert sich der Preis nicht. "
           "Preise und Verfügbarkeit können sich ändern; maßgeblich ist die Angabe bei OTTO zum Zeitpunkt des Kaufs.",
@@ -27,18 +36,40 @@ _it["properties"]["idx"] = {"type": "integer"}
 _it["required"] = list(_it["required"]) + ["idx"]
 
 
+def adv_de(produto_id: str) -> tuple[int, str]:
+    """'awin33889-cameras' -> (33889, 'cameras'); ids 'otto-*' -> (14336, '')."""
+    m = re.match(r"awin(\d+)-(.+)$", produto_id or "")
+    return (int(m.group(1)), m.group(2)) if m else (14336, "")
+
+
+def loja_de(produto_id: str) -> str:
+    return ADV_LOJA.get(adv_de(produto_id)[0], "the store")
+
+
 def candidatos(produto_id: str, adv: int = 14336) -> list[dict]:
+    adv, slug = adv_de(produto_id)
     d = read_json(DATA_DIR / "ofertas" / f"awin_feed_{adv}.json", {})
+    if slug:  # outro anunciante: itens do feed filtrados pela categoria
+        out = []
+        for it in d.get("itens") or []:
+            nome = str(it.get("product_name") or "")
+            cat = str(it.get("merchant_category") or it.get("category_name") or "")
+            if slug.lower() in (cat + " " + nome).lower() and not ADV_RUIDO.search(nome) and (it.get("aw_image_url") or it.get("merchant_image_url")):
+                out.append(it)
+        return out
     return (d.get("por_termo") or {}).get(produto_id) or []
 
 
-def _preco(it: dict, data: str) -> str:
+def _preco(it: dict, data: str, lang: str = "de") -> str:
     try:
         v = float(it.get("search_price") or 0)
     except ValueError:
         v = 0
     if not v:
         return ""
+    if lang != "de":
+        sim = {"USD": "$", "GBP": "£", "EUR": "€"}.get(str(it.get("currency") or "USD").upper(), "$")
+        return f"{sim}{v:,.2f} (as of {data})"
     return f"{v:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".") + f" € (Stand {data})"
 
 
@@ -48,7 +79,10 @@ def escolher_produtos(blog: Blog, keyword: str, produto_id: str, n: int = 5, foc
     if len(cands) < 2:
         print(f"  (OTTO: feed sem produtos para {produto_id}; rode a acao 'awin')", flush=True)
         return {"produtos": []}
-    data = datetime.now().strftime("%d.%m.%Y")
+    lang = str(blog.language_code)[:2]
+    L = LANGS.get(lang, LANGS["en"])
+    loja = loja_de(produto_id)
+    data = datetime.now().strftime("%d.%m.%Y" if lang == "de" else "%m/%d/%Y")
     lista = "\n".join(f"[{i}] {c['product_name']} | marca: {c.get('brand_name') or '-'} | categoria: {c.get('merchant_category') or c.get('category_name') or '-'} | "
                       f"preco: {c.get('search_price')} {c.get('currency') or ''} | descricao: {(c.get('description') or '')[:450]}"
                       for i, c in enumerate(cands))
@@ -56,17 +90,17 @@ def escolher_produtos(blog: Blog, keyword: str, produto_id: str, n: int = 5, foc
     if foco:
         extra = (f"\nATENCAO: a busca e por UM produto especifico ('{keyword}'). O PRIMEIRO item deve ser exatamente esse produto da lista (selo 'melhor'); "
                  "os demais sao 2 a 3 alternativas proximas.\n")
-    prompt = (extra + f"Voce e especialista em SEO e redator de guias de compra em ALEMAO (blog {blog.url}). A pessoa pesquisa no Google: '{keyword}'.\n"
-              f"Escolha {n} produtos da lista abaixo (feed oficial do OTTO) que melhor respondem a essa busca: variados em faixa e tipo, sem acessorios, "
+    prompt = (extra + f"Voce e especialista em SEO e redator de guias de compra em {L['nome']} (blog {blog.url}). A pessoa pesquisa no Google: '{keyword}'.\n"
+              f"Escolha {n} produtos da lista abaixo (feed oficial de {loja}) que melhor respondem a essa busca: variados em faixa e tipo, sem acessorios, "
               "sem refis/filtros de reposicao, sem duplicatas da mesma linha. 'idx' = numero entre colchetes.\n"
-              "Para cada um (tudo em alemao, so com base na descricao do feed; nada inventado, nada de promessa de cura ou de resultado medico):\n"
+              f"Para cada um (tudo em {L['nome']}, so com base na descricao do feed; nada inventado, nada de promessa de cura ou de resultado medico):\n"
               "- nome: o nome curto e limpo (marca + modelo), sem textos de marketing do titulo; marca; busca = nome; asin = ''.\n"
               "- selo: exatamente um 'melhor', um 'custo' e um 'premium'; os demais 'nenhum'.\n"
               "- nota: nota da redacao de 1.0 a 5.0 (criterio proprio; nao existe nota do OTTO).\n"
               "- ideal_para, resumo (2 frases), veredito (1 frase), pros (3), contras (2, honestos), dados (3 a 5 especificacoes do feed; mesmas chaves em todos), "
-              "criterios (4 notas 0-10 com os mesmos nomes: Qualität, Bedienung, Funktionen, Preis-Leistung).\n"
+              "criterios (4 notas 0-10 com os mesmos nomes: " + L['crit'] + ").\n"
               "- como_escolhemos: 2 frases explicando os criterios.\n"
-              "Termos de busca reais ajudam: use na redacao as palavras que as pessoas digitam (ex. 'test', 'kaufen', 'worauf achten', 'für Senioren').\n\n"
+              "Termos de busca reais ajudam: use na redacao as palavras que as pessoas digitam (ex. " + L['dica'] + ").\n\n"
               "PRODUTOS DO FEED:\n" + lista)
     dados = llm.structured(prompt, ESQ, model=blog.model, max_tokens=8000, tag="otto-produtos")
     out = []
@@ -78,9 +112,9 @@ def escolher_produtos(blog: Blog, keyword: str, produto_id: str, n: int = 5, foc
         p["link"] = c.get("aw_deep_link") or ""
         p["imagem"] = c.get("aw_image_url") or c.get("merchant_image_url") or ""
         p["quadrada"] = True
-        pr = _preco(c, data)
+        pr = _preco(c, data, lang)
         if pr:
-            p["dados"] = list(p.get("dados") or []) + [{"k": "Preis laut OTTO-Feed", "v": pr}]
+            p["dados"] = list(p.get("dados") or []) + [{"k": L["preco"].format(loja=loja), "v": pr}]
         if p["link"] and p["imagem"]:
             out.append(p)
     dados["produtos"] = out
@@ -91,14 +125,15 @@ def escolher_produtos(blog: Blog, keyword: str, produto_id: str, n: int = 5, foc
     return dados
 
 
-def trocar_textos(partes: dict[str, str], lang: str = "de") -> dict[str, str]:
-    """Troca os textos da Amazon por OTTO nos blocos ja montados."""
-    aviso = AVISO.get(lang, AVISO["de"])
+def trocar_textos(partes: dict[str, str], lang: str = "de", loja: str = "OTTO") -> dict[str, str]:
+    """Troca os textos da Amazon pela loja do feed nos blocos ja montados."""
+    aviso = AVISO.get(lang) or (AVISO_EN if lang == "en" else AVISO["de"])
     out = {}
     for k, v in partes.items():
         v = re.sub(r'(<p class="bap-lx-disc">)[^<]*Amazon[^<]*(</p>)', lambda m: m.group(1) + aviso + m.group(2), v)
-        v = v.replace("Preis auf Amazon prüfen", "Bei OTTO ansehen").replace("Aktuellen Preis auf Amazon ansehen", "Aktuellen Preis bei OTTO ansehen")
-        out[k] = v.replace("Amazon", "OTTO")
+        v = (v.replace("Preis auf Amazon prüfen", f"Bei {loja} ansehen").replace("Aktuellen Preis auf Amazon ansehen", f"Aktuellen Preis bei {loja} ansehen")
+              .replace("Check price on Amazon", f"View at {loja}").replace("See today's price on Amazon", f"See today's price at {loja}"))
+        out[k] = v.replace("Amazon", loja)
     return out
 
 

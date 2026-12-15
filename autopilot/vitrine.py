@@ -202,7 +202,7 @@ def aplicar(blog: Blog, item: dict, product: Any, final_html: str) -> tuple[str,
         partes = layouts.render(modelo, blog.language_code, dados, link)
         if awin_:
             from . import otto
-            partes = otto.trocar_textos(partes, str(blog.language_code)[:2])
+            partes = otto.trocar_textos(partes, str(blog.language_code)[:2], otto.loja_de(str(_attr(product, "id") or "")))
         log(blog.data_dir, f"Layout '{modelo}' ({fam}) aplicado no artigo")
         novo = layouts.inserir(final_html, partes)
         if fam == "fisico":  # guia de compra: sem fotos de banco de imagens no corpo (nao mostram o produto); so as imagens dos produtos
