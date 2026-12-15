@@ -288,3 +288,25 @@ def corrigir_botao(blog: Blog, limite: int = 25) -> list[str]:
     write_json(blog.data_dir / "reparos_auto.json", feitos)
     out.insert(0, f"botoes ligados: {ok}; sem produto que combine: {sem_prod}; erros: {erro}; faltam {max(0, len(fila) - limite)}")
     return out
+
+
+def desfazer_botao(blog: Blog, urls: list[str]) -> list[str]:
+    """Tira os blocos de CTA (bap-cta) inseridos pelo reparo automatico em artigos onde o produto nao combinou."""
+    wp = WordPress(blog)
+    out = []
+    for u in urls:
+        p = _post(wp, blog, u)
+        if not p:
+            out.append(f"post nao encontrado: {u}")
+            continue
+        raw = p["content"]["raw"]
+        novo, n = re.subn(r"<!-- wp:html -->\s*(?:(?!<!-- /wp:html -->).)*?bap-cta(?:(?!<!-- /wp:html -->).)*?<!-- /wp:html -->\n?", "", raw, flags=re.S)
+        if n and novo != raw:
+            wp.update_post(p["id"], {"content": novo})
+            hist = read_json(blog.data_dir / "history.json", [])
+            for h in hist:
+                if str(h.get("wp_id")) == str(p["id"]):
+                    h.pop("product", None)
+            write_json(blog.data_dir / "history.json", hist)
+        out.append(f"{u}: {n} blocos removidos")
+    return out
