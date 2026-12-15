@@ -1,16 +1,16 @@
 {
-  "atualizado": "2026-12-14T23:57:38-03:00",
+  "atualizado": "2026-12-15T00:04:31-03:00",
   "claude": {
-    "mes": 34.8189,
-    "hoje": 0.1137,
-    "chamadas_mes": 4932,
-    "buscas_web_mes": 1668,
+    "mes": 34.7803,
+    "hoje": 0.0751,
+    "chamadas_mes": 4926,
+    "buscas_web_mes": 1666,
     "por_tarefa": {
-      "pesquisa": 7.9683,
-      "briefing": 4.7274,
-      "escrita": 4.5399,
+      "pesquisa": 7.9549,
+      "briefing": 4.7141,
+      "escrita": 4.5329,
       "amazon-pesquisa": 3.1175,
-      "revisao": 2.1814,
+      "revisao": 2.1788,
       "escrita-retry-premium": 1.9109,
       "backlinks-busca": 1.8181,
       "links-fonte": 1.5987
@@ -27,9 +27,9 @@
       "2026-12-12": 1.9832,
       "2026-12-13": 1.0902,
       "2026-12-14": 6.8803,
-      "2026-12-15": 0.1137
+      "2026-12-15": 0.0751
     },
-    "total_registrado": 34.8189,
+    "total_registrado": 34.7803,
     "limites": {
       "diario": 15,
       "mensal": 70,
@@ -44,8 +44,8 @@
       "base": 11.9998,
       "data": "2026-12-06T00:06:08.200Z"
     },
-    "gasto_desde_recarga": 22.8191,
-    "saldo_estimado": -16.86
+    "gasto_desde_recarga": 22.7805,
+    "saldo_estimado": -16.82
   },
   "dataforseo": {
     "conectado": true,
@@ -59,7 +59,7 @@
         "pesquisa": 3.0
       },
       "hoje": {
-        "dia": "2026-12-14",
+        "dia": "2026-12-15",
         "total": 0.0,
         "pesquisa": 0.0,
         "chamadas": 0,
@@ -110,23 +110,6 @@
             "keywords_data/google_ads/keywords_for_keywords": 0.63,
             "dataforseo_labs/google/bulk_keyword_difficulty": 0.336,
             "dataforseo_labs/bing/ranked_keywords": 0.012
-          }
-        },
-        "2026-12-08": {
-          "total": 2.1476,
-          "chamadas": 71,
-          "por_origem": {
-            "aluguel-ranking": 0.1058,
-            "diario": 1.118,
-            "seo": 0.9237
-          },
-          "por_endpoint": {
-            "keywords_data/google_ads/search_volume": 0.9,
-            "dataforseo_labs/google/bulk_keyword_difficulty": 0.3518,
-            "keywords_data/google_ads/keywords_for_keywords": 0.63,
-            "serp/google/organic": 0.178,
-            "dataforseo_labs/google/ranked_keywords": 0.0637,
-            "dataforseo_labs/bing/ranked_keywords": 0.024
           }
         }
       }
