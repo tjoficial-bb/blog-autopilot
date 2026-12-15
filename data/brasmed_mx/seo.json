@@ -1,6 +1,6 @@
 {
   "blog": "brasmed_mx",
-  "atualizado": "2026-12-15T19:20:05",
+  "atualizado": "2026-12-15T20:58:19",
   "fonte": "search_console",
   "avisos": [
     "DataForSEO: DataForSEO dataforseo_labs/google/ranked_keywords/live: HTTP 402 {\"version\":\"0.1.20261210\",\"status_code\":20000,\"status_message\":\"Ok.\",\"time\":\"0 sec.\",\"cost\":0,\"tasks_count\":1,\"tasks_error\":1,\"tasks\":["
@@ -131,7 +131,7 @@
       {
         "url": "https://brasmed.com.mx/suplementos-para-bajar-de-peso-que-dice-la-ciencia/",
         "veredito": "NEUTRAL",
-        "estado": "URL is unknown to Google",
+        "estado": "Discovered - currently not indexed",
         "ultimo_rastreio": null
       },
       {
@@ -148,8 +148,8 @@
       },
       {
         "url": "https://brasmed.com.mx/precio-consulta-oftalmologica-mexico/",
-        "veredito": "NEUTRAL",
-        "estado": "Crawled - currently not indexed",
+        "veredito": "PASS",
+        "estado": "Submitted and indexed",
         "ultimo_rastreio": "2026-12-07T12:21:08Z"
       },
       {
@@ -215,7 +215,7 @@
       {
         "url": "https://brasmed.com.mx/dolor-de-cabeza-por-pantallas-causas-sintomas-alivio/",
         "veredito": "NEUTRAL",
-        "estado": "Discovered - currently not indexed",
+        "estado": "URL is unknown to Google",
         "ultimo_rastreio": null
       },
       {
@@ -606,7 +606,7 @@
     {
       "nome": "Blog Autopilot Helper",
       "ativo": true,
-      "versao": "2.5"
+      "versao": "2.6"
     },
     {
       "nome": "Kirki",
