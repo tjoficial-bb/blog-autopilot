@@ -273,3 +273,13 @@ resultados:
   url: https://brasmed.de/magnesium-schwangerschaft-bedarf-dosierung/
   palavras: 1660
   nota: 93.5
+- blog: brasmed
+  keyword: vitamin d3 und k2
+  publicar: sim
+  volume_planner: 4400
+  erro: "ublicar=publicar,\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\
+    \  File \"/home/runner/work/blog-autopilot/blog-autopilot/autopilot/pipeline.py\"\
+    , line 288, in run_one\n    raise RuntimeError(f\"'{item['keyword']}' tem a mesma\
+    \ intencao de busca do post {canibal}: \"\nRuntimeError: 'vitamin d3 und k2' tem\
+    \ a mesma intencao de busca do post https://brasmed.de/vitamin-d3-erfahrungen/:\
+    \ melhore aquele em vez de criar outro (evita canibalizacao no Google)\n"
