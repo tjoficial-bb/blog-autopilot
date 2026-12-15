@@ -29,6 +29,10 @@ SCHEMA2 = {"type": "object", "properties": {"pares": {"type": "array", "items": 
     "required": ["pares"], "additionalProperties": False}
 
 
+def _llm_ok(prompt, schema, mt):
+    return llm.structured(prompt, schema, max_tokens=mt, tag="hreflang")
+
+
 def mapear(blogs) -> list[dict]:
     """Casa os artigos do brasmed.de com os equivalentes dos outros idiomas. Pares ja confirmados ficam TRAVADOS em
     data/hreflang_pares.json (nunca mudam); so artigos novos ainda sem par sao avaliados, em lotes pequenos."""
@@ -53,11 +57,14 @@ def mapear(blogs) -> list[dict]:
         pend = [a for a in fixos if a in ids_lst and a not in ok and fixos[a] in id2i]
         for ini in range(0, len(pend), 20):
             lote = pend[ini:ini + 20]
-            res = llm.structured(
-                "Cada linha e um par de artigos do mesmo site em idiomas diferentes. Liste em 'errados' o numero dos pares que NAO tratam do "
+            try:
+                res = _llm_ok("Cada linha e um par de artigos do mesmo site em idiomas diferentes. Liste em 'errados' o numero dos pares que NAO tratam do "
                 "mesmo assunto especifico (ex.: melatonina x vitamina D3 = errado). Pares corretos NAO entram.\n" +
                 "\n".join(f"{n}. {lst[ids_lst[a]]['t']}  ||  {base[id2i[fixos[a]]]['t']}" for n, a in enumerate(lote)),
-                SCHEMA_AUD, max_tokens=800, tag="hreflang")
+                SCHEMA_AUD, 800)
+            except Exception as e:  # noqa: BLE001
+                print(f"[{k}] hreflang: auditoria pulada ({str(e)[:70]})")
+                break
             erros = {lote[n] for n in res.get("errados", []) if isinstance(n, int) and 0 <= n < len(lote)}
             for a in lote:
                 if a in erros:
@@ -74,12 +81,15 @@ def mapear(blogs) -> list[dict]:
         alvos = [j for j, p in enumerate(lst) if p["id"] not in fixos]
         for ini in range(0, len(alvos), 15):
             lote = alvos[ini:ini + 15]
-            res = llm.structured(
-                f"Artigos em {GRUPO[k]} (ALVOS):\n" + "\n".join(f"{j}. {lst[j]['t']}" for j in lote) +
+            try:
+                res = _llm_ok(f"Artigos em {GRUPO[k]} (ALVOS):\n" + "\n".join(f"{j}. {lst[j]['t']}" for j in lote) +
                 "\n\nArtigos em alemao (BASE):\n" + "\n".join(f"{i}. {base[i]['t']}" for i in livres_base) +
                 "\n\nPara cada ALVO, diga qual BASE trata do MESMO assunto especifico (e o mesmo tema, so em outro idioma). "
                 "Se nao houver equivalente claro, NAO inclua o alvo. Cada BASE so pode ser usado uma vez.",
-                SCHEMA2, max_tokens=3000, tag="hreflang")
+                SCHEMA2, 3000)
+            except Exception as e:  # noqa: BLE001
+                print(f"[{k}] hreflang: pareamento de artigos novos pulado ({str(e)[:70]})")
+                break
             for par in res.get("pares", []):
                 j, i = par["alvo"], par["base"]
                 if j in lote and i in livres_base and i not in usados_base:
