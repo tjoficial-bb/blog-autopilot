@@ -197,8 +197,31 @@ def automatico(blog: Blog, limite: int = 3) -> list[str]:
     return out
 
 
+BOTOES = ("bap-cta", "bap-lx-btn", "bap-amz", "bap-hr-go", "bap-btn", "bap-sticky")
+
+
+def _tem_botao(rend: str) -> bool:
+    return any(m in rend for m in BOTOES)
+
+
 def _tem_cta(rend: str) -> bool:
     return bool(AFF.search(rend) or any(m in rend for m in ("bap-cta", "bap-lx", "bap-amz", "bap-pfoto", "bap-figure", "bap-hm")))
+
+
+def sem_botao(blog: Blog) -> list[str]:
+    """Artigos com link de afiliado mas SEM botao de CTA (so link solto no texto)."""
+    if blog.key == "desentupebh" or not _catalogo(blog):
+        return ["site sem afiliado"]
+    wp = WordPress(blog)
+    tot = 0
+    sem = []
+    for p in wp.all_posts():
+        tot += 1
+        rend = (p.get("content") or {}).get("rendered", "")
+        if not _tem_botao(rend):
+            titulo = _h.unescape(re.sub(r"<[^>]+>", "", p["title"]["rendered"]))
+            sem.append(f"  - {titulo[:60]} | {p['link']} | tags: " + ",".join(sorted(set(re.findall(r'bap-[a-z]+(?:-[a-z]+)?', rend)))[:6]))
+    return [f"{len(sem)} de {tot} artigos sem botao de CTA"] + sem[:60]
 
 
 def sem_cta(blog: Blog, corrigir: bool = False, limite: int = 15) -> list[str]:

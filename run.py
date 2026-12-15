@@ -734,6 +734,12 @@ def main() -> None:
     if args.acao == "seo-saude" and (args.kw or "").startswith("sem-cta"):
         from autopilot import artigo_reparos
         parts = (args.kw or "").split("|")
+        if len(parts) > 1 and parts[1] == "botao":
+            for key, b in blogs.items():
+                if (args.blog and key != args.blog) or not os.getenv(b.get("wp_password_env") or "", ""):
+                    continue
+                print(f"[{key}] SEM BOTAO:", *artigo_reparos.sem_botao(b), sep="\n  ", flush=True)
+            return
         corrigir = len(parts) > 1 and parts[1] == "corrigir"
         lim = int(parts[2]) if len(parts) > 2 and parts[2].isdigit() else 15
         for key, b in blogs.items():
