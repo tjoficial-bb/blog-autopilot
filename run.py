@@ -734,6 +734,16 @@ def main() -> None:
     if args.acao == "seo-saude" and (args.kw or "").startswith("sem-cta"):
         from autopilot import artigo_reparos
         parts = (args.kw or "").split("|")
+        if len(parts) > 1 and parts[1] == "botao-corrigir":
+            lim2 = int(parts[2]) if len(parts) > 2 and parts[2].isdigit() else 25
+            for key, b in blogs.items():
+                if (args.blog and key != args.blog) or not os.getenv(b.get("wp_password_env") or "", ""):
+                    continue
+                try:
+                    print(f"[{key}] CORRIGIR BOTAO:", *artigo_reparos.corrigir_botao(b, lim2), sep="\n  ", flush=True)
+                except Exception:  # noqa: BLE001
+                    print(f"[{key}] ERRO botao: {traceback.format_exc()[-400:]}")
+            return
         if len(parts) > 1 and parts[1] == "botao":
             for key, b in blogs.items():
                 if (args.blog and key != args.blog) or not os.getenv(b.get("wp_password_env") or "", ""):

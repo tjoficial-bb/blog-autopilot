@@ -260,3 +260,31 @@ def sem_cta(blog: Blog, corrigir: bool = False, limite: int = 15) -> list[str]:
         out += [f"  sem produto: {s}" for s in sem_produto[:30]]
         out.append(f"faltam {max(0, len(sem) - feitos)} para as proximas rodadas")
     return out
+
+
+def corrigir_botao(blog: Blog, limite: int = 25) -> list[str]:
+    """Liga produto + botoes de CTA nos artigos que so tem link solto (ou nada). Tenta uma vez por artigo."""
+    if blog.key == "desentupebh" or not _catalogo(blog):
+        return ["site sem afiliado"]
+    wp = WordPress(blog)
+    feitos = read_json(blog.data_dir / "reparos_auto.json", {"cta": {}, "meta": {}})
+    tent = feitos.setdefault("botao", {})
+    ok = sem_prod = erro = 0
+    out: list[str] = []
+    fila = [p for p in wp.all_posts() if not _tem_botao((p.get("content") or {}).get("rendered", "")) and str(p["id"]) not in tent]
+    for p in fila[:limite]:
+        tent[str(p["id"])] = datetime.now().isoformat(timespec="seconds")
+        try:
+            r = ligar(blog, p["link"], "auto")
+        except Exception as e:  # noqa: BLE001
+            erro += 1
+            out.append(f"  erro {p['link']}: {str(e)[:80]}")
+            continue
+        if any("nenhum produto" in x for x in r):
+            sem_prod += 1
+        elif any("CTAs inseridos" in x for x in r):
+            ok += 1
+            out += r
+    write_json(blog.data_dir / "reparos_auto.json", feitos)
+    out.insert(0, f"botoes ligados: {ok}; sem produto que combine: {sem_prod}; erros: {erro}; faltam {max(0, len(fila) - limite)}")
+    return out
