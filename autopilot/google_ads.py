@@ -27,8 +27,8 @@ CACHE = DATA_DIR / "google_ads_cache.json"
 SCOPE = "https://www.googleapis.com/auth/adwords"
 
 # Codigos do Google (os mesmos "location_code" do DataForSEO) e idiomas do Google Ads
-LOCATIONS = {"DE": 2276, "FR": 2250, "MX": 2484, "US": 2840, "BR": 2076, "ES": 2724, "GB": 2826}
-IDIOMAS = {"en": 1000, "de": 1001, "fr": 1002, "es": 1003, "pt": 1014}
+LOCATIONS = {"DE": 2276, "FR": 2250, "MX": 2484, "US": 2840, "BR": 2076, "ES": 2724, "GB": 2826, "IT": 2380, "PL": 2616, "NL": 2528, "PT": 2620, "RO": 2642, "HU": 2348, "GR": 2300, "CO": 2170, "PE": 2604, "AT": 2040, "CH": 2756, "CA": 2124, "AU": 2036}
+IDIOMAS = {"en": 1000, "de": 1001, "fr": 1002, "es": 1003, "pt": 1014, "it": 1004, "pl": 1030, "nl": 1010, "ro": 1032, "hu": 1024, "el": 1022}
 
 
 class GoogleAdsIndisponivel(RuntimeError):

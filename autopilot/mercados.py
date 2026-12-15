@@ -11,8 +11,8 @@ from .adulto import _grande
 from .config import DATA_DIR
 from .storage import read_json, write_json
 
-dataforseo.LOCATIONS.update({"CA": 2124, "AU": 2036, "IT": 2380, "PL": 2616, "NL": 2528, "PT": 2620})
-PAISES = {"GB": "en", "CA": "en", "AU": "en", "BR": "pt", "PT": "pt", "ES": "es", "FR": "fr", "IT": "it", "PL": "pl", "NL": "nl"}
+dataforseo.LOCATIONS.update({"CA": 2124, "AU": 2036, "IT": 2380, "PL": 2616, "NL": 2528, "PT": 2620, "RO": 2642, "HU": 2348, "GR": 2300, "CO": 2170, "PE": 2604})
+PAISES = {"GB": "en", "CA": "en", "AU": "en", "BR": "pt", "PT": "pt", "ES": "es", "FR": "fr", "IT": "it", "PL": "pl", "NL": "nl", "RO": "ro", "HU": "hu", "GR": "el", "CO": "es", "PE": "es"}
 
 # tema -> 3 sementes em ingles (traduzidas uma vez por idioma e guardadas)
 TEMAS = {
@@ -65,12 +65,21 @@ def _sementes(lang: str) -> dict:
 
 
 def _tema(pais: str, lang: str, tid: str, sem: list[str]) -> dict:
-    ideias = dataforseo.keyword_ideas(sem, pais, lang, limit=40)
+    from . import google_ads  # Planejador de Palavras-chave (gratis) primeiro; DataForSEO so se o planner nao responder
+    via_planner = False
+    try:
+        if not google_ads.enabled():
+            raise google_ads.GoogleAdsIndisponivel("desligado")
+        ideias = google_ads.keyword_ideas(sem, pais, lang, limit=40)
+        via_planner = True
+    except Exception as e:  # noqa: BLE001
+        print(f"[{pais}] planner indisponivel ({str(e)[:90]}); usando DataForSEO")
+        ideias = dataforseo.keyword_ideas(sem, pais, lang, limit=40)
     top = [i for i in ideias if i["volume"] >= 50][:15]
     vol = sum(i["volume"] for i in top)
     cpcs = [i["cpc"] for i in top if i.get("cpc")]
     grandes, lidas = 0, 0
-    for it in top[:2]:  # topo do Google das 2 maiores buscas do tema
+    for it in ([] if via_planner else top[:2]):  # topo do Google das 2 maiores buscas do tema
         try:
             rows = dataforseo._post("serp/google/organic/live/regular", [{
                 "keyword": it["keyword"], "location_code": dataforseo.LOCATIONS[pais], "language_code": lang, "depth": 10}])
