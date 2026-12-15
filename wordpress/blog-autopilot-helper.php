@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Blog Autopilot Helper
  * Description: Blog Autopilot: campos SEO (Rank Math/Yoast/All in One SEO) pela API, barra de CTA no celular, robots.txt liberado para IAs, /llms.txt e aviso IndexNow (Bing/ChatGPT) ao publicar.
- * Version: 2.6
+ * Version: 2.7
  *
  * Instalacao: envie este arquivo para wp-content/mu-plugins/ (crie a pasta se nao existir).
  * Ou compacte em .zip e instale em Plugins > Adicionar novo > Enviar plugin.
@@ -19,7 +19,7 @@ if (defined('BAP_CARREGADO') || function_exists('bap_indexnow_key')) {
     return;
 }
 define('BAP_CARREGADO', __FILE__);
-defined('BAP_VERSION') || define('BAP_VERSION', '2.6');
+defined('BAP_VERSION') || define('BAP_VERSION', '2.7');
 // Seguranca: se este arquivo causar um erro fatal, volta sozinho para a copia anterior (.bak) no proximo acesso
 register_shutdown_function(function () {
     $e = error_get_last();
@@ -2412,6 +2412,22 @@ add_action('rest_api_init', function () {
             return array('posts' => count($map));
         }));
 });
+
+// 18b. Link contextual para a mesma materia em outro idioma (so quando existe equivalente; discreto, sem ancora de palavra-chave)
+add_filter('the_content', function ($c) {
+    if (!is_singular('post') || !in_the_loop() || !is_main_query()) return $c;
+    $m = get_option('bap_hreflang', array());
+    $id = get_queried_object_id();
+    if (empty($m[$id]) || !is_array($m[$id])) return $c;
+    $nomes = array('de' => 'Deutsch', 'fr' => 'Fran&ccedil;ais', 'es-MX' => 'Espa&ntilde;ol (M&eacute;xico)', 'es-ES' => 'Espa&ntilde;ol (Espa&ntilde;a)', 'es' => 'Espa&ntilde;ol', 'it' => 'Italiano', 'pt-PT' => 'Portugu&ecirc;s', 'pl' => 'Polski', 'nl' => 'Nederlands', 'en' => 'English');
+    $mine = (string) get_option('bap_hreflang_self', '');
+    $rot = array('de' => 'Dieser Artikel in anderen Sprachen', 'fr' => 'Cet article dans d&rsquo;autres langues', 'es' => 'Este art&iacute;culo en otros idiomas', 'it' => 'Questo articolo in altre lingue');
+    $r = $rot[substr($mine, 0, 2)] ?? 'This article in other languages';
+    $li = '';
+    foreach ($m[$id] as $lang => $url) $li .= '<a href="' . esc_url($url) . '" hreflang="' . esc_attr($lang) . '" lang="' . esc_attr($lang) . '">' . ($nomes[$lang] ?? esc_html($lang)) . '</a> &middot; ';
+    if (!$li) return $c;
+    return $c . '<p class="bap-idiomas" style="font-size:.9em;opacity:.8;margin-top:2em">' . $r . ': ' . rtrim($li, ' &middot;') . '</p>';
+}, 20);
 
 // 8) Medicao de afiliados: cliques por link/artigo, conversoes por postback e pagina /stat (so para o dono)
 //    - cliques: script no rodape (sem cookie, sem dado pessoal) conta clicks em links externos de afiliado

@@ -7,7 +7,7 @@ from . import llm
 from .storage import read_json, write_json
 from .wordpress import WordPress
 
-GRUPO = {"brasmed": "de", "brasmed_fr": "fr", "brasmed_mx": "es-MX"}
+GRUPO = {"brasmed": "de", "brasmed_fr": "fr", "brasmed_mx": "es-MX", "brasmed_es": "es-ES", "brasmed_it": "it"}  # sites ainda nao criados sao ignorados (k not in blogs)
 SCHEMA = {"type": "object", "properties": {"pares": {"type": "array", "items": {"type": "object", "properties": {
     "base": {"type": "integer"}, "outro": {"type": "integer"}}, "required": ["base", "outro"], "additionalProperties": False}}},
     "required": ["pares"], "additionalProperties": False}
