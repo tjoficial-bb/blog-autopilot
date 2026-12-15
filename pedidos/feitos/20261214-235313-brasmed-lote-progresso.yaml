@@ -126,3 +126,13 @@ resultados:
   url: https://brasmed.de/geschwollene-lymphknoten-achsel/
   palavras: 1568
   nota: 90.8
+- blog: brasmed
+  keyword: achsel lymphknoten geschwollen
+  publicar: sim
+  volume_planner: 8100
+  erro: "      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\
+    \  File \"/home/runner/work/blog-autopilot/blog-autopilot/autopilot/pipeline.py\"\
+    , line 288, in run_one\n    raise RuntimeError(f\"'{item['keyword']}' tem a mesma\
+    \ intencao de busca do post {canibal}: \"\nRuntimeError: 'achsel lymphknoten geschwollen'\
+    \ tem a mesma intencao de busca do post https://brasmed.de/geschwollene-lymphknoten-achsel/:\
+    \ melhore aquele em vez de criar outro (evita canibalizacao no Google)\n"
