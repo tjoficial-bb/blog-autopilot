@@ -211,3 +211,13 @@ resultados:
   url: https://brasmed.de/pilz-im-mund-symptome-ursachen-behandlung/
   palavras: 1647
   nota: 90.7
+- blog: brasmed
+  keyword: pilz mund
+  publicar: sim
+  volume_planner: 6600
+  erro: "licar,\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\
+    \  File \"/home/runner/work/blog-autopilot/blog-autopilot/autopilot/pipeline.py\"\
+    , line 288, in run_one\n    raise RuntimeError(f\"'{item['keyword']}' tem a mesma\
+    \ intencao de busca do post {canibal}: \"\nRuntimeError: 'pilz mund' tem a mesma\
+    \ intencao de busca do post https://brasmed.de/pilz-im-mund-symptome-ursachen-behandlung/:\
+    \ melhore aquele em vez de criar outro (evita canibalizacao no Google)\n"
