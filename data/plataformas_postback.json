@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-14",
+ "atualizado": "2026-12-15",
  "plataformas": {
   "webvork": {
    "ligado": true,
@@ -50,6 +50,11 @@
    "ligado": false,
    "destino": "",
    "obs": "não avisa venda por URL; só cliques"
+  },
+  "smartadv": {
+   "ligado": true,
+   "destino": "brasmed.de, brasmed.com.mx e mywebsiteofficial.com",
+   "obs": "um postback por oferta (10), com o código do clique em sub2; os 2 globais do filtrify.io ficaram como estavam"
   }
  }
 }
