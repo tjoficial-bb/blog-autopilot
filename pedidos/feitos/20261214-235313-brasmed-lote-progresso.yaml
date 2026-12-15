@@ -297,3 +297,13 @@ resultados:
   url: https://brasmed.de/vitamin-d3-und-k2-wirkung-dosierung-kombination/
   palavras: 2590
   nota: 82.7
+- blog: brasmed
+  keyword: liposomale vitamin c
+  publicar: sim
+  volume_planner: 4400
+  erro: "        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\
+    \  File \"/home/runner/work/blog-autopilot/blog-autopilot/autopilot/pipeline.py\"\
+    , line 288, in run_one\n    raise RuntimeError(f\"'{item['keyword']}' tem a mesma\
+    \ intencao de busca do post {canibal}: \"\nRuntimeError: 'liposomale vitamin c'\
+    \ tem a mesma intencao de busca do post https://brasmed.de/liposomales-vitamin-c-wirkung-dosierung/:\
+    \ melhore aquele em vez de criar outro (evita canibalizacao no Google)\n"
