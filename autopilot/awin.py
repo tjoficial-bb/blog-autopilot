@@ -100,7 +100,7 @@ def feed(adv_id: int, locale: str = "de_DE", maximo: int = 300, termos: dict = N
 def _termos_otto() -> dict:
     import json
     d = json.load(open(DATA_DIR / "brasmed" / "produtos.json", encoding="utf-8"))
-    return {p["id"]: [p["id"][5:].replace("ae", "ä").replace("ue", "ü").replace("oe", "ö"), p["id"][5:]] for p in d if str(p.get("id", "")).startswith("otto-")}
+    return {p["id"]: (p.get("feed_termos") or [p["id"][5:].replace("ae", "ä").replace("ue", "ü").replace("oe", "ö"), p["id"][5:]]) for p in d if str(p.get("id", "")).startswith("otto-")}
 
 
 def avisar(novos: list, blogs) -> str:
