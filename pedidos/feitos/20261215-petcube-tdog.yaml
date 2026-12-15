@@ -1,0 +1,50 @@
+artigos:
+- blog: thedogbehaviorexpert
+  keyword: best pet camera for dogs
+  produto: awin33889-cameras
+  layout: ranking
+  publicar: nao
+  volume_planner: 210
+- blog: thedogbehaviorexpert
+  keyword: petcube cam 360 review
+  produto: awin33889-cameras
+  layout: produto
+  publicar: nao
+  volume_planner: 10
+- blog: thedogbehaviorexpert
+  keyword: best gps tracker for dogs
+  produto: awin33889-gps
+  layout: ranking
+  publicar: nao
+  volume_planner: 2900
+resultados:
+- blog: thedogbehaviorexpert
+  keyword: best pet camera for dogs
+  produto: awin33889-cameras
+  layout: ranking
+  publicar: nao
+  volume_planner: 210
+  url: https://thedogbehaviorexpert.com/?p=842
+  palavras: 2102
+  nota: 89.7
+- blog: thedogbehaviorexpert
+  keyword: petcube cam 360 review
+  produto: awin33889-cameras
+  layout: produto
+  publicar: nao
+  volume_planner: 10
+  erro: "licar=publicar,\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\
+    \  File \"/home/runner/work/blog-autopilot/blog-autopilot/autopilot/pipeline.py\"\
+    , line 288, in run_one\n    raise RuntimeError(f\"'{item['keyword']}' tem a mesma\
+    \ intencao de busca do post {canibal}: \"\nRuntimeError: 'petcube cam 360 review'\
+    \ tem a mesma intencao de busca do post https://thedogbehaviorexpert.com/?p=842:\
+    \ melhore aquele em vez de criar outro (evita canibalizacao no Google)\n"
+- blog: thedogbehaviorexpert
+  keyword: best gps tracker for dogs
+  produto: awin33889-gps
+  layout: ranking
+  publicar: nao
+  volume_planner: 2900
+  url: https://thedogbehaviorexpert.com/?p=848
+  palavras: 2786
+  nota: 93.0
