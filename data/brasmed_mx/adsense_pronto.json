@@ -1,55 +1,63 @@
 {
-  "atualizado": "2026-12-16T06:06:23",
-  "publicados": 40,
+  "atualizado": "2026-12-16T18:32:58",
+  "publicados": 44,
   "meta": 30,
-  "pct": 95,
+  "pct": 52,
   "pronto": false,
   "itens": [
     {
       "id": "artigos",
       "rotulo": "30 artigos publicados",
       "ok": true,
-      "detalhe": "40 no ar",
+      "detalhe": "44 no ar",
       "peso": 3
     },
     {
       "id": "tamanho",
       "rotulo": "Artigos com conteúdo de verdade (mais de 800 palavras)",
       "ok": true,
-      "detalhe": "mediana de 2782 palavras; 0 artigo(s) com menos de 600",
+      "detalhe": "mediana de 2763 palavras; 0 artigo(s) com menos de 600",
       "peso": 1
     },
     {
       "id": "pg_sobre",
       "rotulo": "Página: Quiénes somos",
-      "ok": true,
-      "detalhe": "https://brasmed.com.mx/quienes-somos/",
+      "ok": false,
+      "detalhe": "falta",
       "peso": 2,
-      "criavel": false
+      "criavel": true
     },
     {
       "id": "pg_contato",
       "rotulo": "Página: Contacto",
-      "ok": true,
-      "detalhe": "https://brasmed.com.mx/contacto/",
+      "ok": false,
+      "detalhe": "falta",
       "peso": 2,
-      "criavel": false
+      "criavel": true
     },
     {
       "id": "pg_privacidade",
       "rotulo": "Página: Política de Privacidad",
-      "ok": true,
-      "detalhe": "https://brasmed.com.mx/politica-de-privacidad/",
+      "ok": false,
+      "detalhe": "falta",
       "peso": 2,
-      "criavel": false
+      "criavel": true
     },
     {
       "id": "pg_termos",
       "rotulo": "Página: Términos de Uso y Aviso Legal",
-      "ok": true,
-      "detalhe": "https://brasmed.com.mx/terminos-de-uso-y-aviso-legal/",
+      "ok": false,
+      "detalhe": "falta",
       "peso": 2,
-      "criavel": false
+      "criavel": true
+    },
+    {
+      "id": "pg_afiliados",
+      "rotulo": "Página: Divulgación de Afiliados",
+      "ok": false,
+      "detalhe": "falta",
+      "peso": 2,
+      "criavel": true
     },
     {
       "id": "https",
@@ -69,7 +77,7 @@
       "id": "menu",
       "rotulo": "Páginas obrigatórias ligadas no menu ou no rodapé",
       "ok": false,
-      "detalhe": "1 de 4 aparecem na página inicial; coloque no menu ou rodapé (Aparência > Menus)",
+      "detalhe": "0 de 0 aparecem na página inicial; coloque no menu ou rodapé (Aparência > Menus)",
       "peso": 1
     },
     {
