@@ -90,4 +90,10 @@ def rodape(blog: Blog) -> list[str]:
     for pg in s.get(f"{base}/pages", params={"per_page": 100, "status": "publish", "_fields": "id,slug,content"}, timeout=60).json():
         if "tinnitus sound relief" in str((pg.get("content") or {}).get("rendered")).lower():
             out.append(f"pagina com 'Tinnitus Sound Relief': /{pg['slug']}/")
-    return out or ["nenhum link da ferramenta nos menus"]
+    try:  # links fixos do plugin: fica so privacidade e termos (a pagina da ferramenta continua publicada, sem link no rodape)
+        from .legal import rodape_google
+        u = blog.url.rstrip("/")
+        out.append(rodape_google(blog, [("Privacy Policy", u + "/privacy-policy/"), ("Terms of Service", u + "/terms-of-service/")]))
+    except Exception as e:  # noqa: BLE001
+        out.append(f"rodape do plugin: {str(e)[:100]}")
+    return out
