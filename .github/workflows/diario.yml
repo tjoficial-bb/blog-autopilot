@@ -46,6 +46,7 @@ jobs:
       WP_PASS_FR: ${{ secrets.WP_PASS_FR || secrets.BRASMED_FR }}
       WP_PASS_EN: ${{ secrets.WP_PASS_EN || secrets.MYWEBSITEOFFICIAL_US }}
       WP_PASS_MX: ${{ secrets.WP_PASS_MX || secrets.BRASMED_MX }}
+      WP_PASS_ES: ${{ secrets.WP_PASS_ES }}
       DIGISTORE24_API_KEY: ${{ secrets.DIGISTORE24_API_KEY }}
       AWIN_API_TOKEN: ${{ secrets.AWIN_API_TOKEN }}
       SMARTADV_API_KEY: ${{ secrets.SMARTADV_API_KEY }}

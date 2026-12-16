@@ -86,6 +86,34 @@ blogs:
       complément alimentaire, surtout en cas de grossesse, d'allaitement ou de traitement.
     products: []
 
+  brasmed_es:
+    url: https://brasmed.es
+    language_code: es
+    country: ES
+    neuron_language: Spanish
+    neuron_engine: google.es
+    neuron_project: ""
+    use_neuronwriter: false         # ligar quando o projeto NeuronWriter da Espanha existir
+    weekdays: [0, 2, 4]             # novos: seg, qua, sex
+    refresh_weekdays: [6]           # atualiza post antigo: dom
+    gsc_property: sc-domain:brasmed.es
+    wp_user: jaderalmeidabh@gmail.com
+    wp_password_env: WP_PASS_ES
+    wp_category: null
+    author_name: Redacción Brasmed
+    author_persona: >
+      La redacción de Brasmed: un equipo pequeño que explica temas de salud de forma clara,
+      revisa estudios y fuentes oficiales y dice con honestidad cuando la evidencia es limitada.
+    tone: "tú, cercano, español de España, claro y honesto"
+    affiliate_disclosure: >
+      Aviso: este artículo contiene enlaces de afiliado. Si compras a través de ellos,
+      recibimos una pequeña comisión sin coste extra para ti.
+    medical_disclaimer: >
+      La información de este artículo es solo de carácter general y no sustituye la consulta
+      con un médico o farmacéutico. Consulta a un profesional antes de tomar suplementos, sobre
+      todo si estás embarazada, en lactancia o tomas medicamentos.
+    products: []
+
   mywebsite_en:
     url: https://mywebsiteofficial.com
     language_code: en
