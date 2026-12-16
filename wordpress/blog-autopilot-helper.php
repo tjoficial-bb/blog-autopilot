@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Blog Autopilot Helper
  * Description: Blog Autopilot: campos SEO (Rank Math/Yoast/All in One SEO) pela API, barra de CTA no celular, robots.txt liberado para IAs, /llms.txt e aviso IndexNow (Bing/ChatGPT) ao publicar.
- * Version: 2.8
+ * Version: 2.9
  *
  * Instalacao: envie este arquivo para wp-content/mu-plugins/ (crie a pasta se nao existir).
  * Ou compacte em .zip e instale em Plugins > Adicionar novo > Enviar plugin.
@@ -19,7 +19,7 @@ if (defined('BAP_CARREGADO') || function_exists('bap_indexnow_key')) {
     return;
 }
 define('BAP_CARREGADO', __FILE__);
-defined('BAP_VERSION') || define('BAP_VERSION', '2.8');
+defined('BAP_VERSION') || define('BAP_VERSION', '2.9');
 // Seguranca: se este arquivo causar um erro fatal, volta sozinho para a copia anterior (.bak) no proximo acesso
 register_shutdown_function(function () {
     $e = error_get_last();
@@ -1580,6 +1580,15 @@ add_action('rest_api_init', function () {
 add_action('bap_lead_recebido', function ($d) { bap_crm_novo(array('nome' => $d['nome'] ?? '', 'telefone' => $d['telefone'] ?? '', 'canal' => 'formulario', 'etapa' => 'novo',
     'pagina' => $d['pagina'] ?? '', 'origem' => $d['origem'] ?? array(), 'notas' => $d['mensagem'] ?? '', 'cid' => $d['cid'] ?? '')); });
 add_filter('query_vars', function ($v) { $v[] = 'bap_crm'; return $v; });
+// /stats, /crm e /crm/admin funcionam mesmo com links simples (sem regra de reescrita) ou regra apagada por outro plugin
+add_filter('request', function ($qv) {
+    $path = trim((string) parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH), '/');
+    $base = trim((string) parse_url(home_url('/'), PHP_URL_PATH), '/');
+    if ($base !== '' && strpos($path, $base) === 0) $path = trim(substr($path, strlen($base)), '/');
+    $mapa = array('stats' => 'stats', 'crm' => '1', 'crm/admin' => 'admin');
+    if (isset($mapa[$path])) return array('bap_crm' => $mapa[$path]);
+    return $qv;
+});
 function bap_crm_auth() { $a = get_option('bap_crm_auth'); return is_array($a) && !empty($a['u']) && !empty($a['h']) ? $a : null; }
 function bap_crm_contas() {
     $o = array(); $ad = get_option('bap_crm_admin');
