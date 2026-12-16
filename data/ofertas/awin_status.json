@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-16T07:27:32",
+  "atualizado": "2026-12-16T20:02:25",
   "joined": [
     {
       "id": 14336,
@@ -18,6 +18,18 @@
       "nome": "HOMO NATURALS",
       "regiao": "ES",
       "url": "https://www.homonaturals.com"
+    },
+    {
+      "id": 87999,
+      "nome": "RadioFence.com",
+      "regiao": "US",
+      "url": "https://www.radiofence.com"
+    },
+    {
+      "id": 126731,
+      "nome": "Farmaciamarket ES",
+      "regiao": "ES",
+      "url": "https://www.farmaciamarket.es/"
     },
     {
       "id": 131403,
@@ -70,12 +82,6 @@
       "url": "https://www.versandapo.de/"
     },
     {
-      "id": 27491,
-      "nome": "Farmaciasdirect ES",
-      "regiao": "ES",
-      "url": "https://www.farmaciasdirect.es/"
-    },
-    {
       "id": 28603,
       "nome": "apotheke.de",
       "regiao": "DE",
@@ -86,12 +92,6 @@
       "nome": "Cheerble (US)",
       "regiao": "US",
       "url": "https://www.cheerble.com/"
-    },
-    {
-      "id": 30527,
-      "nome": "Naturitas ES",
-      "regiao": "ES",
-      "url": "https://www.naturitas.es/"
     },
     {
       "id": 37084,
@@ -116,12 +116,6 @@
       "nome": "Cleverpup",
       "regiao": "US",
       "url": "https://www.cleverpup.com"
-    },
-    {
-      "id": 87999,
-      "nome": "RadioFence.com",
-      "regiao": "US",
-      "url": "https://www.radiofence.com"
     },
     {
       "id": 88459,
@@ -188,14 +182,21 @@
       "nome": "fi - US+CAN",
       "regiao": "US",
       "url": "https://shop.fitracking.com"
-    },
-    {
-      "id": 126731,
-      "nome": "Farmaciamarket ES",
-      "regiao": "ES",
-      "url": "https://www.farmaciamarket.es/"
     }
   ],
-  "rejected": [],
+  "rejected": [
+    {
+      "id": 27491,
+      "nome": "Farmaciasdirect ES",
+      "regiao": "ES",
+      "url": "https://www.farmaciasdirect.es/"
+    },
+    {
+      "id": 30527,
+      "nome": "Naturitas ES",
+      "regiao": "ES",
+      "url": "https://www.naturitas.es/"
+    }
+  ],
   "suspended": []
 }

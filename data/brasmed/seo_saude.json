@@ -3,9 +3,12 @@
   "problemas": [
     "enderecos com muitos erros 404: /blutzucker-senken-natuerlich-was-wirklich-hilft/, /kniearthrose-symptome-ursachen-was-wirklich-hilft/, /panikattacke-symptome-ursachen-was-im-akutfall-hilft/"
   ],
-  "corrigidos": [],
-  "versao": "2.7",
-  "paginas": 202,
+  "corrigidos": [
+    3401,
+    3400
+  ],
+  "versao": "3.0",
+  "paginas": 204,
   "sem_descricao": [],
   "titulos_duplicados": [],
   "noindex": [],
@@ -28,8 +31,16 @@
       "ultimo": "2026-12-14"
     },
     "/sitemap.rss": {
+      "n": 4,
+      "ultimo": "2026-12-16"
+    },
+    "/stats": {
       "n": 3,
-      "ultimo": "2026-12-14"
+      "ultimo": "2026-12-16"
+    },
+    "/stats/": {
+      "n": 3,
+      "ultimo": "2026-12-16"
     },
     "/.well-known/ard.json": {
       "n": 2,
@@ -38,10 +49,6 @@
     "/.well-known/ai-catalog.json": {
       "n": 2,
       "ultimo": "2026-12-14"
-    },
-    "/stats": {
-      "n": 2,
-      "ultimo": "2026-12-16"
     },
     "/stat": {
       "n": 2,
@@ -64,10 +71,6 @@
       "ultimo": "2026-12-14"
     },
     "/sitemap_index.xml.gz": {
-      "n": 1,
-      "ultimo": "2026-12-14"
-    },
-    "/sitemap": {
       "n": 1,
       "ultimo": "2026-12-14"
     }

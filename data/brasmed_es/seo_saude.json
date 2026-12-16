@@ -1,11 +1,17 @@
 {
   "data": "2026-12-16",
   "problemas": [
-    "enderecos com muitos erros 404: /, /hello-world/"
+    "enderecos com muitos erros 404: /, /hello-world/, /contacto"
   ],
-  "corrigidos": [],
-  "versao": "2.7",
-  "paginas": 19,
+  "corrigidos": [
+    354,
+    353,
+    352,
+    351,
+    350
+  ],
+  "versao": "3.0",
+  "paginas": 45,
   "sem_descricao": [],
   "titulos_duplicados": [],
   "noindex": [],
@@ -17,6 +23,46 @@
     },
     "/hello-world/": {
       "n": 3,
+      "ultimo": "2026-12-16"
+    },
+    "/contacto": {
+      "n": 2,
+      "ultimo": "2026-12-16"
+    },
+    "/aviso-legal": {
+      "n": 2,
+      "ultimo": "2026-12-16"
+    },
+    "/contacte": {
+      "n": 1,
+      "ultimo": "2026-12-16"
+    },
+    "/contact": {
+      "n": 1,
+      "ultimo": "2026-12-16"
+    },
+    "/avis-legal": {
+      "n": 1,
+      "ultimo": "2026-12-16"
+    },
+    "/legal": {
+      "n": 1,
+      "ultimo": "2026-12-16"
+    },
+    "/privacitat": {
+      "n": 1,
+      "ultimo": "2026-12-16"
+    },
+    "/privacidad": {
+      "n": 1,
+      "ultimo": "2026-12-16"
+    },
+    "/auth": {
+      "n": 1,
+      "ultimo": "2026-12-16"
+    },
+    "/*": {
+      "n": 1,
       "ultimo": "2026-12-16"
     }
   },
