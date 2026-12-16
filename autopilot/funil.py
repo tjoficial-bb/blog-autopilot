@@ -95,9 +95,6 @@ def planejar(blog: Blog, por_nicho: bool = True, max_nichos: int = 15) -> list[s
     novas: list[dict] = []
     feitos = read_json(blog.data_dir / "funil.json", {})
     for nicho, prods in list(nichos(blog).items())[:max_nichos]:
-        if SENSIVEL.search(nicho) or SENSIVEL.search(" ".join(prods[0].topics[:2])):
-            log.append(f"{nicho}: sensivel, fora da fila automatica")
-            continue
         try:
             if datetime.now() - datetime.fromisoformat(feitos.get(nicho, "2000-01-01")) < timedelta(days=30):
                 log.append(f"{nicho}: ja planejado nos ultimos 30 dias")

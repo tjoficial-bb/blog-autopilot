@@ -12,7 +12,7 @@
 ## Regra de produtos (dono): VOLUME acima de preco
 - Nao restringir produto por valor de comissao. Em cada pais ligar TODAS as ofertas de saude/bem-estar nao sensiveis disponiveis (qualquer rede, qualquer payout),
   porque mais produtos = mais artigos com solucao encaixada = mais cliques e conversoes. O payout so serve de informacao/desempate, nunca de filtro.
-- Fora apenas: temas sensiveis (diabetes, pressao, emagrecimento, colesterol, cannabis, potencia/saude do homem, prostata), farmacos com receita e produtos nao relacionados a saude (acessorios, gadgets).
+- Temas sensiveis (diabetes, pressao, emagrecimento, colesterol, prostata, saude do homem) ENTRAM na fila de funil (decisao do dono em 16/12); o texto segue a regra de bem-estar, sem promessa de cura. Fora apenas: farmacos com receita, cannabis/CBD e produtos nao relacionados a saude (acessorios, gadgets).
 - Para cada produto novo preencher `nicho` e `topics` no idioma do site em `data/<blog>/produtos.json`; a inteligencia de funil agrupa por `nicho`.
 
 ## Padrao de destaque no Google (vale para todo artigo, atual e futuro)
