@@ -24,7 +24,7 @@ PAIS = {"USA": "US", "UK": "GB"}
 
 
 def _tema(*textos: str) -> str | None:
-    t = " ".join(x for x in textos if x).lower()
+    t = " ".join(str(x) for x in textos if x).lower()
     for rx, tema in REGRAS:
         if re.search(rx, t):
             return tema
