@@ -1169,7 +1169,7 @@ def main() -> None:
         from autopilot import smartadv
         print("SMARTADV:", *smartadv.testar(), sep="\n  ")
         try:
-            print(*smartadv.ofertas(), *smartadv.relatorio(), sep="\n  ")
+            print(*smartadv.ofertas(), *smartadv.relatorio(), *smartadv.todas(), sep="\n  ")
         except Exception as e:  # noqa: BLE001
             print("  erro:", str(e)[:150])
         return

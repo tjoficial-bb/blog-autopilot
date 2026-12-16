@@ -74,3 +74,38 @@ def relatorio(dias: int = 30) -> list[str]:
     write_json(DATA_DIR / "smartadv_relatorio.json", {"atualizado": now(), "dias": dias, "linhas": linhas})
     tot = sum((l["receita"] or 0) for l in linhas)
     return [f"relatorio {dias}d: {len(linhas)} linhas; cliques {sum((l['cliques'] or 0) for l in linhas)}; vendas {sum((l['vendas'] or 0) for l in linhas)}; receita {tot}"]
+
+
+def todas() -> list[str]:
+    """Catalogo completo de ofertas visiveis (inclui as ainda nao aprovadas), paginado; guarda nome, status, categoria e paises quando vierem."""
+    itens, pag, out = [], 1, []
+    while pag < 40:
+        r = _req("GET", "/offers", params={"page": pag, "page_size": 100})
+        if r.status_code != 200:
+            out.append(f"/offers pagina {pag}: HTTP {r.status_code} {r.text[:120]}")
+            break
+        j = r.json()
+        lote = j.get("offers") or []
+        if pag == 1:
+            out.append(f"/offers: chaves {list(j.keys())}; paging {j.get('paging')}; 1a oferta chaves {list((lote[0] if lote else {}).keys())[:25]}")
+        for o in lote:
+            rel = o.get("relationship") or {}
+            itens.append({"id": o.get("network_offer_id"), "nome": o.get("name"), "status": rel.get("offer_affiliate_status"),
+                          "categoria": o.get("category") or rel.get("category"), "visibilidade": o.get("visibility"),
+                          "paises": o.get("countries") or o.get("country_targeting") or None})
+        if len(lote) < 100:
+            break
+        pag += 1
+    if itens:
+        write_json(DATA_DIR / "ofertas" / "smartadv_catalogo.json", {"atualizado": now(), "total": len(itens), "ofertas": itens})
+        cont: dict[str, int] = {}
+        for i in itens:
+            cont[str(i["status"])] = cont.get(str(i["status"]), 0) + 1
+        out.append(f"catalogo: {len(itens)} ofertas; por status: {cont}")
+    for cam in ("/postbacks", "/offers/18072"):
+        try:
+            r = _req("GET", cam)
+            out.append(f"GET {cam}: HTTP {r.status_code} " + (str(list(r.json().keys())[:12]) if r.status_code == 200 and isinstance(r.json(), dict) else r.text[:100]))
+        except Exception as e:  # noqa: BLE001
+            out.append(f"GET {cam}: {str(e)[:80]}")
+    return out
