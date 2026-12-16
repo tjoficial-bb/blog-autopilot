@@ -1137,5 +1137,17 @@
     "detalhes": [
       "Home nova com 13 artigos e 7 temas"
     ]
+  },
+  {
+    "quando": "2026-12-16T13:46:35",
+    "tipo": "indexacao pedida",
+    "titulo": "30 posts avisados ao Google e ao Bing",
+    "url": "https://brasmed.es",
+    "detalhes": [
+      "Sitemap https://brasmed.es/wp-sitemap.xml: <HttpError 403 when requesting https://searchconsole.googleapis.com/webmasters/v3/sites/sc-domain%3Abrasmed.es/sitemaps/https%3A%2F%2Fbrasmed.es%2Fwp-",
+      "Sitemap https://brasmed.es/sitemap.xml: <HttpError 403 when requesting https://searchconsole.googleapis.com/webmasters/v3/sites/sc-domain%3Abrasmed.es/sitemaps/https%3A%2F%2Fbrasmed.es%2Fsit",
+      "Bing: brasmed.es nao esta no Bing Webmaster desta chave (importe do Search Console)",
+      "IndexNow (Bing, ChatGPT Search, Copilot, Yandex): 30 enderecos enviados"
+    ]
   }
 ]
