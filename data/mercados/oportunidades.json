@@ -1,15 +1,15 @@
 {
-  "atualizado": "2026-12-16T01:29:45",
+  "atualizado": "2026-12-16T01:31:02",
   "por_pais": {
     "US": {
       "buscas_temas_com_oferta": 13295500,
-      "ofertas": 157,
-      "nota": 5496763
+      "ofertas": 133,
+      "nota": 5275088
     },
     "DE": {
       "buscas_temas_com_oferta": 1053030,
-      "ofertas": 207,
-      "nota": 714021
+      "ofertas": 204,
+      "nota": 702100
     },
     "FR": {
       "buscas_temas_com_oferta": 1032860,
@@ -69,7 +69,7 @@
     "CO": {
       "buscas_temas_com_oferta": 167580,
       "ofertas": 22,
-      "nota": 18788
+      "nota": 18342
     },
     "CH": {
       "buscas_temas_com_oferta": 73570,
@@ -105,15 +105,16 @@
   "melhores": [
     {
       "pais": "US",
-      "tema": "zumbido-audicao",
-      "buscas": 1129500,
-      "cpc": 6.76,
-      "ofertas": 48,
+      "tema": "cistite-bexiga",
+      "buscas": 2385300,
+      "cpc": 15.75,
+      "ofertas": 3,
       "redes": {
-        "buygoods": 3,
-        "smartadv": 45
+        "adcombo": 1,
+        "drcash": 1,
+        "smartadv": 1
       },
-      "nota": 1129500,
+      "nota": 894488,
       "sensivel": false
     },
     {
@@ -136,25 +137,25 @@
       "tema": "emagrecer",
       "buscas": 601400,
       "cpc": 37.63,
-      "ofertas": 10,
+      "ofertas": 14,
       "redes": {
         "adcombo": 3,
-        "drcash": 7
+        "drcash": 7,
+        "smartadv": 4
       },
       "nota": 601400,
       "sensivel": true
     },
     {
       "pais": "US",
-      "tema": "cistite-bexiga",
-      "buscas": 2385300,
-      "cpc": 15.75,
-      "ofertas": 2,
+      "tema": "zumbido-audicao",
+      "buscas": 1129500,
+      "cpc": 6.76,
+      "ofertas": 3,
       "redes": {
-        "adcombo": 1,
-        "drcash": 1
+        "buygoods": 3
       },
-      "nota": 596325,
+      "nota": 423562,
       "sensivel": false
     },
     {
@@ -224,6 +225,21 @@
     },
     {
       "pais": "US",
+      "tema": "sono",
+      "buscas": 365000,
+      "cpc": 5.88,
+      "ofertas": 5,
+      "redes": {
+        "adcombo": 1,
+        "drcash": 1,
+        "buygoods": 1,
+        "smartadv": 2
+      },
+      "nota": 228125,
+      "sensivel": false
+    },
+    {
+      "pais": "US",
       "tema": "visao",
       "buscas": 292100,
       "cpc": 15.11,
@@ -267,9 +283,9 @@
       "tema": "hipertensao",
       "buscas": 177100,
       "cpc": 1.78,
-      "ofertas": 11,
+      "ofertas": 13,
       "redes": {
-        "drcash": 9,
+        "drcash": 11,
         "webvork": 2
       },
       "nota": 177100,
@@ -315,20 +331,6 @@
       "sensivel": false
     },
     {
-      "pais": "US",
-      "tema": "sono",
-      "buscas": 365000,
-      "cpc": 5.88,
-      "ofertas": 3,
-      "redes": {
-        "adcombo": 1,
-        "drcash": 1,
-        "buygoods": 1
-      },
-      "nota": 136875,
-      "sensivel": false
-    },
-    {
       "pais": "GB",
       "tema": "emagrecer",
       "buscas": 200200,
@@ -359,10 +361,11 @@
       "tema": "memoria",
       "buscas": 92600,
       "cpc": 29.96,
-      "ofertas": 9,
+      "ofertas": 18,
       "redes": {
         "drcash": 7,
-        "buygoods": 2
+        "buygoods": 2,
+        "smartadv": 9
       },
       "nota": 92600,
       "sensivel": false
@@ -420,6 +423,19 @@
       "sensivel": false
     },
     {
+      "pais": "US",
+      "tema": "pele-antiidade",
+      "buscas": 87200,
+      "cpc": 16.55,
+      "ofertas": 6,
+      "redes": {
+        "adcombo": 4,
+        "smartadv": 2
+      },
+      "nota": 65400,
+      "sensivel": false
+    },
+    {
       "pais": "GB",
       "tema": "zumbido-audicao",
       "buscas": 174200,
@@ -442,6 +458,19 @@
       },
       "nota": 56925,
       "sensivel": false
+    },
+    {
+      "pais": "US",
+      "tema": "saude-homem",
+      "buscas": 140800,
+      "cpc": 24.8,
+      "ofertas": 3,
+      "redes": {
+        "adcombo": 1,
+        "smartadv": 2
+      },
+      "nota": 52800,
+      "sensivel": true
     },
     {
       "pais": "US",
@@ -508,18 +537,6 @@
       "sensivel": true
     },
     {
-      "pais": "US",
-      "tema": "pele-antiidade",
-      "buscas": 87200,
-      "cpc": 16.55,
-      "ofertas": 4,
-      "redes": {
-        "adcombo": 4
-      },
-      "nota": 43600,
-      "sensivel": false
-    },
-    {
       "pais": "CA",
       "tema": "zumbido-audicao",
       "buscas": 114960,
@@ -569,6 +586,18 @@
       },
       "nota": 38300,
       "sensivel": true
+    },
+    {
+      "pais": "US",
+      "tema": "figado-rins",
+      "buscas": 302800,
+      "cpc": 16.49,
+      "ofertas": 1,
+      "redes": {
+        "smartadv": 1
+      },
+      "nota": 37850,
+      "sensivel": false
     },
     {
       "pais": "MX",
@@ -760,18 +789,6 @@
       "sensivel": false
     },
     {
-      "pais": "DE",
-      "tema": "saude-homem",
-      "buscas": 31790,
-      "cpc": 6.01,
-      "ofertas": 5,
-      "redes": {
-        "drcash": 5
-      },
-      "nota": 19869,
-      "sensivel": true
-    },
-    {
       "pais": "FR",
       "tema": "circulacao-varizes",
       "buscas": 31020,
@@ -806,18 +823,6 @@
         "drcash": 4
       },
       "nota": 19130,
-      "sensivel": true
-    },
-    {
-      "pais": "US",
-      "tema": "saude-homem",
-      "buscas": 140800,
-      "cpc": 24.8,
-      "ofertas": 1,
-      "redes": {
-        "adcombo": 1
-      },
-      "nota": 17600,
       "sensivel": true
     },
     {
