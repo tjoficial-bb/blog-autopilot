@@ -594,12 +594,12 @@ def home(modelo: str, lang: str, d: dict) -> str:
             + f'<p class="bap-hm-aviso">{_e(th["aviso"])}</p></div>')
 
 
-HOME_CSS = """.bap-hm{font-family:inherit}.bap-hm h2{font-size:clamp(22px,3vw,30px)!important;font-weight:800!important;margin:0 0 16px!important}
-.bap-hm-hero{border-radius:18px;padding:clamp(24px,5vw,56px);margin:0 0 10px}.bap-hm-kicker{display:inline-block;border-radius:99px;padding:4px 12px;font-weight:700;font-size:.85em;margin:0 0 8px!important}
-.bap-hm h1{font-size:clamp(28px,4.6vw,46px)!important;line-height:1.1!important;font-weight:800!important;margin:.1em 0 .3em!important}.bap-hm-sub{font-size:1.12em;max-width:760px}
+HOME_CSS = """.bap-hm{font-family:inherit}.bap-hm h2{font-size:clamp(18px,2.2vw,22px)!important;font-weight:800!important;margin:0 0 12px!important}
+.bap-hm-hero{border-radius:14px;padding:clamp(18px,3vw,30px) clamp(18px,3.4vw,34px);margin:0 0 6px}.bap-hm-kicker{display:inline-block;border-radius:99px;padding:4px 12px;font-weight:700;font-size:.85em;margin:0 0 8px!important}
+.bap-hm h1{font-size:clamp(23px,3vw,32px)!important;line-height:1.18!important;font-weight:800!important;margin:.1em 0 .25em!important}.bap-hm-sub{font-size:1em;max-width:720px;margin:0!important}
 .bap-hm-selos{list-style:none;padding:0!important;margin:14px 0 0!important;display:flex;flex-wrap:wrap;gap:8px 18px}.bap-hm-selos li::before{content:"✓ ";font-weight:900}
-.bap-hm-sec{padding:clamp(22px,4vw,40px) 0}.bap-hm-alt{background:#f6f7f9;border-radius:18px;padding:clamp(20px,4vw,36px)}
-.bap-hm-grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.bap-hm-sec{padding:clamp(14px,2.4vw,24px) 0}.bap-hm-alt{background:#f6f7f9;border-radius:18px;padding:clamp(20px,4vw,36px)}
+.bap-hm-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
 .bap-hm-card{display:flex;flex-direction:column;background:#fff;border:1px solid #e5e7eb;border-radius:14px;overflow:hidden;text-decoration:none!important;color:inherit!important;transition:transform .15s,box-shadow .15s}
 .bap-hm-card:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(0,0,0,.1)}.bap-hm-img{position:relative;aspect-ratio:16/9;background:#eef2f7;overflow:hidden}
 .bap-hm-img img{width:100%;height:100%;object-fit:cover;display:block}.bap-hm-noimg{width:100%;height:100%}
@@ -607,7 +607,7 @@ HOME_CSS = """.bap-hm{font-family:inherit}.bap-hm h2{font-size:clamp(22px,3vw,30
 .bap-hm-ct{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}.bap-hm-ct h3{font-size:1.08em!important;line-height:1.3!important;margin:0!important;font-weight:800!important}
 .bap-hm-ct p{margin:0!important;color:#4b5563;font-size:.93em;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.bap-hm-go{margin-top:auto;font-weight:800;font-size:.92em}
 .bap-hm-dest{display:grid;gap:18px;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}.bap-hm-big h3{font-size:1.45em!important}.bap-hm-lado{display:grid;gap:18px}
-.bap-hm-big .bap-hm-img{flex:1 1 auto;aspect-ratio:auto;min-height:240px}.bap-hm-big .bap-hm-img img{position:absolute;inset:0}.bap-hm-mini .bap-hm-img{aspect-ratio:21/9}.bap-hm-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.bap-hm-chips a{border-radius:99px;padding:7px 14px;font-weight:700;font-size:.9em;text-decoration:none!important}
+.bap-hm-big .bap-hm-img{flex:1 1 auto;aspect-ratio:auto;min-height:190px}.bap-hm-big .bap-hm-img img{position:absolute;inset:0}.bap-hm-mini .bap-hm-img{aspect-ratio:21/9}.bap-hm-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.bap-hm-chips a{border-radius:99px;padding:7px 14px;font-weight:700;font-size:.9em;text-decoration:none!important}
 .bap-hm-passos{list-style:none;padding:0!important;margin:0!important;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
 .bap-hm-passos li{display:flex;gap:12px;align-items:flex-start;background:#fff;border-radius:14px;padding:16px;border:1px solid #e5e7eb}.bap-hm-passos span{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:900}
 .bap-hm-passos p{margin:4px 0 0!important}.bap-hm-aviso{font-size:.82em;color:#6b7280;text-align:center;margin:10px 0 30px!important}
@@ -772,4 +772,10 @@ CSS += """
 .bap-lx-caixa{border:1px solid #d1d5db;border-radius:14px;padding:16px;margin:18px 0;background:#fff}.bap-lx-caixa-h{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:8px}.bap-lx-nota{font-weight:800;color:#b45309}
 .bap-lx-faixa{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:12px;padding:12px 16px;margin:16px 0}
 .bap-lx-faixa2{background:#f8fafc;border-left:5px solid #16a34a;border-radius:10px;padding:14px 18px;margin:22px 0}
+"""
+CSS += """
+.page .inside-article:has(.bap-hm){padding:14px!important}.page .inside-article:has(.bap-hm) .entry-header{display:none}
+.bap-hm-selos{margin:8px 0 0!important;font-size:.9em}.bap-hm-kicker{font-size:.78em!important;padding:3px 10px!important}
+.bap-hm-classico .bap-hm-linha{grid-template-columns:150px 1fr;gap:14px;padding-bottom:12px}.bap-hm-lct h3{font-size:1.05em!important}.bap-hm-lct p{font-size:.9em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.bap-hm-ct h3{font-size:1em!important}.bap-hm-big h3{font-size:1.25em!important}
 """

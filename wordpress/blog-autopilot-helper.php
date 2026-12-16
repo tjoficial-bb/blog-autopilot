@@ -800,10 +800,10 @@ add_action('wp_footer', function () {
         set_transient('bap_cookie_url', $url, DAY_IN_SECONDS);
     }
     $mais = $url ? ' <a href="' . esc_url($url) . '" style="color:#fff;text-decoration:underline">' . esc_html($t[3]) . '</a>' : '';
-    echo '<div id="bap-ck" role="dialog" aria-label="Cookies" style="display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:99999;max-width:720px;margin:0 auto;background:#111827;color:#fff;border-radius:14px;padding:16px 18px;box-shadow:0 10px 40px rgba(0,0,0,.35);font:15px/1.5 system-ui,sans-serif">'
+    echo '<div id="bap-ck" role="dialog" aria-label="Cookies" style="display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:99999;max-width:560px;margin:0 auto;background:#111827;color:#fff;border-radius:12px;padding:12px 14px;box-shadow:0 10px 40px rgba(0,0,0,.35);font:14px/1.45 system-ui,sans-serif">'
        . '<div style="margin-bottom:12px">' . esc_html($t[0]) . $mais . '</div><div style="display:flex;gap:10px;flex-wrap:wrap">'
-       . '<button type="button" data-c="1" style="flex:1;min-width:120px;padding:11px 16px;border-radius:10px;border:0;background:#fff;color:#111827;font-weight:700;cursor:pointer">' . esc_html($t[1]) . '</button>'
-       . '<button type="button" data-c="0" style="flex:1;min-width:120px;padding:11px 16px;border-radius:10px;border:0;background:#fff;color:#111827;font-weight:700;cursor:pointer">' . esc_html($t[2]) . '</button></div></div>'
+       . '<button type="button" data-c="1" style="flex:1;min-width:120px;padding:9px 14px;border-radius:8px;border:0;background:#fff;color:#111827;font-weight:700;cursor:pointer">' . esc_html($t[1]) . '</button>'
+       . '<button type="button" data-c="0" style="flex:1;min-width:120px;padding:9px 14px;border-radius:8px;border:0;background:#fff;color:#111827;font-weight:700;cursor:pointer">' . esc_html($t[2]) . '</button></div></div>'
        . '<script>(function(){var b=document.getElementById("bap-ck");if(!b)return;var v=null;try{v=localStorage.getItem("bap_consent")}catch(e){}if(v===null)b.style.display="block";'
        . 'b.addEventListener("click",function(e){var c=e.target.getAttribute&&e.target.getAttribute("data-c");if(c===null||c===undefined)return;try{localStorage.setItem("bap_consent",c)}catch(x){}'
        . 'var g=c==="1"?"granted":"denied";if(window.gtag)gtag("consent","update",{ad_storage:g,ad_user_data:g,ad_personalization:g,analytics_storage:g});b.style.display="none"});'
