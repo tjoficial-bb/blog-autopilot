@@ -90,6 +90,8 @@ def rodape(blog: Blog) -> list[str]:
     for pg in s.get(f"{base}/pages", params={"per_page": 100, "status": "publish", "_fields": "id,slug,content"}, timeout=60).json():
         if "tinnitus sound relief" in str((pg.get("content") or {}).get("rendered")).lower():
             out.append(f"pagina com 'Tinnitus Sound Relief': /{pg['slug']}/")
+    if not ids:
+        return out or ["sem pagina da ferramenta: rodape intocado"]
     try:  # links fixos do plugin: fica so privacidade e termos (a pagina da ferramenta continua publicada, sem link no rodape)
         from .legal import rodape_google
         u = blog.url.rstrip("/")
@@ -97,3 +99,9 @@ def rodape(blog: Blog) -> list[str]:
     except Exception as e:  # noqa: BLE001
         out.append(f"rodape do plugin: {str(e)[:100]}")
     return out
+
+
+def renomear(blog: Blog, nome: str) -> str:
+    wp = WordPress(blog)
+    r = wp.session.post(f"{wp.base}/settings", json={"title": nome}, timeout=60)
+    return f"titulo do site -> {nome}: HTTP {r.status_code}"

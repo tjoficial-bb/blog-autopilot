@@ -1289,14 +1289,20 @@ def main() -> None:
         return
 
     if args.acao == "corrigir-site":
-        # --blog <site>: categorias certas, fora-do-nicho e artigos finos em rascunho, rodape sem link da ferramenta
+        # --blog <site>|todos [--kw sem-finos|renomear:Nome]: categorias certas, fora-do-nicho/finos em rascunho, rodape sem link da ferramenta
         from autopilot import corrigir_site as _cs
+        NICHO = {"thedogbehaviorexpert": "comportamento e adestramento de caes (guias e reviews de produtos para pets)"}
         for key, b in blogs.items():
-            if key != args.blog:
+            if args.blog not in (None, "", "todos") and key != args.blog:
+                continue
+            kw = args.kw or ""
+            if kw.startswith("renomear:"):
+                print(f"[{key}]", _cs.renomear(b, kw.split(":", 1)[1]))
                 continue
             print(f"[{key}] rodape:", *_cs.rodape(b), sep="\n  ")
-            print(f"[{key}] categorias:", *_cs.categorias_e_nicho(b, "saude e bem-estar para adultos 40+: suplementos, aparelhos e condicoes de saude (reviews e guias)"), sep="\n  ")
-            print(f"[{key}] artigos finos:", *_cs.finos(b), sep="\n  ")
+            print(f"[{key}] categorias:", *_cs.categorias_e_nicho(b, NICHO.get(key, "saude e bem-estar para adultos 40+: suplementos, aparelhos e condicoes de saude (reviews e guias)")), sep="\n  ")
+            if kw != "sem-finos":
+                print(f"[{key}] artigos finos:", *_cs.finos(b), sep="\n  ")
         return
 
     if args.acao == "mercados":  # compara paises para novos sites de afiliado
