@@ -279,7 +279,7 @@ def read_json_safe(p):
 
 def main() -> None:
     ap = argparse.ArgumentParser(description="Blog Autopilot")
-    ap.add_argument("acao", choices=["pins","amazon-titulos","titulos-cliques","videos","impacto","links-afiliado","pilares","resumo-semanal","youtube","amazon-links","publicar-post","apagar-post","despublicar","amazon-pautas","check", "analisar", "pautas", "escrever", "diario", "pedidos", "atualizar", "nicho", "ofertas", "catalogo", "produto-pautas", "arrumar-wp", "rascunhos", "aprovar", "seo", "indexar", "capas", "config-site", "bing", "duplicados", "confianca", "links-internos", "minutos-registrar", "minutos-ok", "idioma", "concorrencia", "links", "trocar-link", "volumes", "expandir", "backlinks", "consumo", "lead-config", "aluguel-ranking", "aluguel-estrategia", "aluguel-conectar", "aluguel-relatorio", "dominio", "aluguel-landing", "corrigir-textos", "refazer-layout", "remover-trechos", "ga4", "plugin", "home", "indexar-auto", "acoes-auto", "conteudo-auto", "gsc-diario", "plataformas", "awin", "seo-proprio", "ajustes-wp", "seo-saude", "hreflang", "logo", "configuracoes", "velocidade", "ofertas-drcash", "temas", "temas-decidir", "velocidade-auto", "adsense-nichos", "dominios-expirados", "aluguel-palavras", "aluguel-cobertura", "adsense-pronto", "concorrentes-aluguel", "adulto-estrutura", "adulto-pesquisa", "adulto-serp", "mercados", "posicoes", "ativo-lote", "wp-teste", "tema", "marca", "serp", "fotos", "stats", "crm-acesso", "tendencias", "backlinks-enviar", "smartadv", "italia", "neuron-projetos"])
+    ap.add_argument("acao", choices=["pins","amazon-titulos","titulos-cliques","videos","impacto","links-afiliado","pilares","resumo-semanal","youtube","amazon-links","publicar-post","apagar-post","despublicar","amazon-pautas","check", "analisar", "pautas", "escrever", "diario", "pedidos", "atualizar", "nicho", "ofertas", "catalogo", "produto-pautas", "arrumar-wp", "rascunhos", "aprovar", "seo", "indexar", "capas", "config-site", "bing", "duplicados", "confianca", "links-internos", "minutos-registrar", "minutos-ok", "idioma", "concorrencia", "links", "trocar-link", "volumes", "expandir", "backlinks", "consumo", "lead-config", "aluguel-ranking", "aluguel-estrategia", "aluguel-conectar", "aluguel-relatorio", "dominio", "aluguel-landing", "corrigir-textos", "refazer-layout", "remover-trechos", "ga4", "plugin", "home", "indexar-auto", "acoes-auto", "conteudo-auto", "gsc-diario", "plataformas", "awin", "seo-proprio", "ajustes-wp", "seo-saude", "hreflang", "logo", "configuracoes", "velocidade", "ofertas-drcash", "temas", "temas-decidir", "velocidade-auto", "adsense-nichos", "dominios-expirados", "aluguel-palavras", "aluguel-cobertura", "adsense-pronto", "concorrentes-aluguel", "adulto-estrutura", "adulto-pesquisa", "adulto-serp", "mercados", "posicoes", "ativo-lote", "wp-teste", "tema", "marca", "serp", "fotos", "stats", "crm-acesso", "tendencias", "backlinks-enviar", "smartadv", "italia", "neuron-projetos", "https-teste"])
     ap.add_argument("blog", nargs="?")
     ap.add_argument("--kw", help="palavra-chave especifica (pula a fila)")
     ap.add_argument("--n", type=int, default=30, help="quantas pautas gerar")
@@ -1163,6 +1163,30 @@ def main() -> None:
                 print(f"[{key}]", *posicoes.rodar(b, max_por_dia=int(args.n) if args.n != 30 else 60))
             except Exception:  # noqa: BLE001
                 print(f"[{key}] ERRO posicoes: {traceback.format_exc()[-300:]}")
+        return
+
+    if args.acao == "https-teste":
+        import re as _re
+        import requests as _rq
+        from urllib.parse import urlparse as _up
+        vistos = set()
+        for key, b in blogs.items():
+            for pr in b.products:
+                if pr.network != "adcombo" and "http://" not in (pr.hoplink or ""):
+                    continue
+                u = pr.hoplink
+                if not u.startswith("http://"):
+                    continue
+                for alvo in (u.replace("http://", "https://", 1),):
+                    h = _up(alvo).netloc
+                    if h in vistos:
+                        continue
+                    vistos.add(h)
+                    try:
+                        r_ = _rq.get(alvo, timeout=20, allow_redirects=True)
+                        print(f"HTTPS {h}: {r_.status_code} -> {r_.url[:90]}", flush=True)
+                    except Exception as e_:  # noqa: BLE001
+                        print(f"HTTPS {h}: FALHOU {type(e_).__name__} {str(e_)[:80]}", flush=True)
         return
 
     if args.acao == "neuron-projetos":
