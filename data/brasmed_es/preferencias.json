@@ -1,17 +1,21 @@
 {
-  "publicar_novos_direto": false,
+  "publicar_novos_direto": true,
   "aplicar_melhorias_direto": false,
   "weekdays": [
     0,
+    1,
     2,
-    4
+    3,
+    4,
+    5,
+    6
   ],
   "refresh_weekdays": [
     6
   ],
-  "posts_por_dia": 3,
+  "posts_por_dia": 5,
   "cta_estilo": "ambos",
-  "aprovar_auto": false,
+  "aprovar_auto": true,
   "trava_qualidade": true,
   "nota_minima": 70,
   "palavras_minimas": 1500,
