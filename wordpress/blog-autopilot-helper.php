@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Blog Autopilot Helper
  * Description: Blog Autopilot: campos SEO (Rank Math/Yoast/All in One SEO) pela API, barra de CTA no celular, robots.txt liberado para IAs, /llms.txt e aviso IndexNow (Bing/ChatGPT) ao publicar.
- * Version: 2.9
+ * Version: 3.0
  *
  * Instalacao: envie este arquivo para wp-content/mu-plugins/ (crie a pasta se nao existir).
  * Ou compacte em .zip e instale em Plugins > Adicionar novo > Enviar plugin.
@@ -19,7 +19,7 @@ if (defined('BAP_CARREGADO') || function_exists('bap_indexnow_key')) {
     return;
 }
 define('BAP_CARREGADO', __FILE__);
-defined('BAP_VERSION') || define('BAP_VERSION', '2.9');
+defined('BAP_VERSION') || define('BAP_VERSION', '3.0');
 // Seguranca: se este arquivo causar um erro fatal, volta sozinho para a copia anterior (.bak) no proximo acesso
 register_shutdown_function(function () {
     $e = error_get_last();
@@ -761,6 +761,54 @@ add_action('template_redirect', function () {
 // toda alteracao de post/pagina feita pelo sistema limpa o cache do site e do CDN
 add_action('rest_after_insert_post', function () { if (function_exists('bap_limpar_cache')) bap_limpar_cache(); }, 99);
 add_action('rest_after_insert_page', function () { if (function_exists('bap_limpar_cache')) bap_limpar_cache(); }, 99);
+
+
+// 9b) Aviso de cookies com consentimento (UE/UK/CH): analitica so depois de aceitar; aceitar e recusar com o mesmo destaque.
+function bap_cookie_ativo() {
+    $o = get_option('bap_cookie_banner', 'auto');
+    if ($o === '0' || $o === 0 || $o === 'off') return false;
+    if ($o === '1' || $o === 'on') return true;
+    $l = strtolower(substr((string) get_locale(), 0, 5));
+    return in_array($l, array('de_de','de_at','de_ch','fr_fr','fr_be','fr_ch','es_es','pl_pl','it_it','nl_nl','nl_be','pt_pt','en_gb','en_ie','sv_se','da_dk','fi','cs_cz','sk_sk','bg_bg','hr','ro_ro','hu_hu','nb_no'), true) || in_array(substr($l, 0, 2), array('fi','hr'), true);
+}
+function bap_cookie_textos() {
+    $t = array(
+        'de' => array('Wir nutzen Cookies für Statistiken und Werbung. Sie entscheiden, was erlaubt ist.', 'Akzeptieren', 'Ablehnen', 'Mehr erfahren'),
+        'fr' => array('Nous utilisons des cookies pour les statistiques et la publicité. Vous choisissez ce qui est autorisé.', 'Accepter', 'Refuser', 'En savoir plus'),
+        'es' => array('Usamos cookies para estadísticas y publicidad. Tú decides qué se permite.', 'Aceptar', 'Rechazar', 'Más información'),
+        'pl' => array('Używamy plików cookies do statystyk i reklam. Ty decydujesz, na co się zgadzasz.', 'Akceptuję', 'Odrzucam', 'Dowiedz się więcej'),
+        'it' => array('Usiamo i cookie per statistiche e pubblicità. Sei tu a decidere cosa consentire.', 'Accetta', 'Rifiuta', 'Scopri di più'),
+        'pt' => array('Usamos cookies para estatísticas e publicidade. Você decide o que permitir.', 'Aceitar', 'Recusar', 'Saiba mais'),
+        'en' => array('We use cookies for statistics and advertising. You decide what is allowed.', 'Accept', 'Reject', 'Learn more'),
+    );
+    $k = substr((string) get_locale(), 0, 2);
+    return isset($t[$k]) ? $t[$k] : $t['en'];
+}
+add_action('wp_head', function () {
+    if (is_admin() || !bap_cookie_ativo()) return;
+    echo '<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}'
+       . 'var bapC=null;try{bapC=localStorage.getItem("bap_consent")}catch(e){}'
+       . 'gtag("consent","default",{ad_storage:bapC==="1"?"granted":"denied",ad_user_data:bapC==="1"?"granted":"denied",ad_personalization:bapC==="1"?"granted":"denied",analytics_storage:bapC==="1"?"granted":"denied",wait_for_update:500});</script>';
+}, 0);
+add_action('wp_footer', function () {
+    if (is_admin() || is_user_logged_in() || !bap_cookie_ativo()) return;
+    $t = bap_cookie_textos();
+    $url = get_transient('bap_cookie_url');
+    if ($url === false) {
+        $q = new WP_Query(array('post_type' => 'page', 'post_status' => 'publish', 's' => 'cookie', 'posts_per_page' => 1, 'no_found_rows' => true));
+        $url = $q->have_posts() ? get_permalink($q->posts[0]->ID) : '';
+        set_transient('bap_cookie_url', $url, DAY_IN_SECONDS);
+    }
+    $mais = $url ? ' <a href="' . esc_url($url) . '" style="color:#fff;text-decoration:underline">' . esc_html($t[3]) . '</a>' : '';
+    echo '<div id="bap-ck" role="dialog" aria-label="Cookies" style="display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:99999;max-width:720px;margin:0 auto;background:#111827;color:#fff;border-radius:14px;padding:16px 18px;box-shadow:0 10px 40px rgba(0,0,0,.35);font:15px/1.5 system-ui,sans-serif">'
+       . '<div style="margin-bottom:12px">' . esc_html($t[0]) . $mais . '</div><div style="display:flex;gap:10px;flex-wrap:wrap">'
+       . '<button type="button" data-c="1" style="flex:1;min-width:120px;padding:11px 16px;border-radius:10px;border:0;background:#fff;color:#111827;font-weight:700;cursor:pointer">' . esc_html($t[1]) . '</button>'
+       . '<button type="button" data-c="0" style="flex:1;min-width:120px;padding:11px 16px;border-radius:10px;border:0;background:#fff;color:#111827;font-weight:700;cursor:pointer">' . esc_html($t[2]) . '</button></div></div>'
+       . '<script>(function(){var b=document.getElementById("bap-ck");if(!b)return;var v=null;try{v=localStorage.getItem("bap_consent")}catch(e){}if(v===null)b.style.display="block";'
+       . 'b.addEventListener("click",function(e){var c=e.target.getAttribute&&e.target.getAttribute("data-c");if(c===null||c===undefined)return;try{localStorage.setItem("bap_consent",c)}catch(x){}'
+       . 'var g=c==="1"?"granted":"denied";if(window.gtag)gtag("consent","update",{ad_storage:g,ad_user_data:g,ad_personalization:g,analytics_storage:g});b.style.display="none"});'
+       . 'window.bapCookies=function(){try{localStorage.removeItem("bap_consent")}catch(e){}b.style.display="block"}})();</script>';
+}, 99);
 
 // 9c) Google Analytics 4: o sistema grava o ID (G-...) e os cliques em WhatsApp, telefone e formulario viram eventos
 add_action('wp_head', function () {

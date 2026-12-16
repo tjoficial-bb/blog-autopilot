@@ -483,6 +483,14 @@ def main() -> None:
                     print(f"[{args.blog}] marca automatica:", *_mk.aplicar(b), sep="\n  - ")
                 except Exception as _e:  # noqa: BLE001
                     print(f"[{args.blog}] marca automatica falhou: {str(_e)[:120]}")
+            if not (b.data_dir / "legal_ok.json").exists():   # paginas legais do pais (privacidade, termos, cookies, afiliados): uma vez por site novo
+                try:
+                    from autopilot import adsense_pronto as _ap2
+                    from autopilot.storage import write_json as _wj2
+                    print(f"[{args.blog}] paginas legais:", *_ap2.criar_paginas(b), sep="\n  - ")
+                    _wj2(b.data_dir / "legal_ok.json", {"ok": True})
+                except Exception as _e:  # noqa: BLE001
+                    print(f"[{args.blog}] paginas legais falhou: {str(_e)[:120]}")
             if len(_rj(b.data_dir / "queue.json", [])) < min(n, 5):   # fila acabou: planeja por DOR/NICHO e etapa do funil (autopilot/funil.py)
                 try:
                     from autopilot import funil as _fn
@@ -1325,7 +1333,7 @@ def main() -> None:
     if args.acao == "adsense-pronto":  # confere os requisitos do AdSense; com "criar" cria as paginas obrigatorias que faltam
         from autopilot import adsense_pronto
         for key, b in blogs.items():
-            if (args.blog and key != args.blog) or (not args.blog and key == "brasmed_fr"):
+            if args.blog and key != args.blog:
                 continue
             try:
                 r = adsense_pronto.check(b)

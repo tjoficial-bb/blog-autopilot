@@ -25,19 +25,54 @@ UA = {"User-Agent": "Mozilla/5.0 (compatible; blog-autopilot/1.0)"}
 
 PAGINAS = {
     "sobre": {"rx": r"about|sobre|ueber-uns|uber-uns|quienes-somos|nosotros|a-propos|qui-sommes|equipe|equipo|team",
-              "nome": {"pt": "Sobre nós", "en": "About Us", "de": "Über uns", "es": "Quiénes somos", "fr": "À propos"}},
+              "nome": {"pt": "Sobre nós", "en": "About Us", "de": "Über uns", "es": "Quiénes somos", "fr": "À propos", "pl": "O nas", "it": "Chi siamo"}},
     "contato": {"rx": r"contact|contato|kontakt|contacto",
-                "nome": {"pt": "Contato", "en": "Contact", "de": "Kontakt", "es": "Contacto", "fr": "Contact"}},
+                "nome": {"pt": "Contato", "en": "Contact", "de": "Kontakt", "es": "Contacto", "fr": "Contact", "pl": "Kontakt", "it": "Contatti"}},
     "privacidade": {"rx": r"privacy|privacidade|datenschutz|privacidad|confidentialite|politica-de-priv",
                     "nome": {"pt": "Política de Privacidade", "en": "Privacy Policy", "de": "Datenschutzerklärung",
-                             "es": "Política de Privacidad", "fr": "Politique de confidentialité"}},
+                             "es": "Política de Privacidad", "fr": "Politique de confidentialité", "pl": "Polityka prywatności", "it": "Informativa sulla privacy"}},
     "termos": {"rx": r"terms|termos|disclaimer|aviso-legal|haftungsausschluss|nutzungsbedingungen|terminos|condiciones|mentions|aviso",
                "nome": {"pt": "Termos de Uso e Aviso Legal", "en": "Terms of Use and Disclaimer", "de": "Nutzungsbedingungen und Haftungsausschluss",
-                        "es": "Términos de Uso y Aviso Legal", "fr": "Conditions d'utilisation et avertissement"}},
+                        "es": "Términos de Uso y Aviso Legal", "fr": "Conditions d'utilisation et avertissement", "pl": "Regulamin i zastrzeżenia prawne", "it": "Termini di utilizzo e avvertenze legali"}},
 }
+PAGINAS["afiliados"] = {"rx": r"affiliate|afiliad|divulga|ujawnienie|trasparenza|werbehinweis|partnerlinks|transparence",
+                        "nome": {"pt": "Divulgação de Afiliados", "en": "Affiliate Disclosure", "de": "Affiliate-Hinweis", "es": "Divulgación de Afiliados",
+                                 "fr": "Transparence et liens d'affiliation", "pl": "Ujawnienie linków afiliacyjnych", "it": "Trasparenza e link di affiliazione"}}
+PAGINAS["cookies"] = {"rx": r"cookie",
+                      "nome": {"pt": "Política de Cookies", "en": "Cookie Policy", "de": "Cookie-Richtlinie", "es": "Política de Cookies",
+                               "fr": "Politique de cookies", "pl": "Polityka cookies", "it": "Cookie Policy"}}
 IMPRESSUM = {"rx": r"impressum", "nome": {"de": "Impressum"}}
-LANG_NOME = {"pt": "portugues do Brasil", "en": "English", "de": "Deutsch", "es": "espanol", "fr": "francais"}
+MENTIONS = {"rx": r"mentions-l", "nome": {"fr": "Mentions légales"}}
+UE = {"DE", "AT", "FR", "ES", "PL", "IT", "NL", "PT", "BE", "IE", "SE", "DK", "FI", "CZ", "SK", "BG", "HR", "RO", "HU", "GB", "CH", "NO"}
+LEI = {  # obrigacoes por pais que entram no texto das paginas
+    "DE": "Alemanha: DSGVO/GDPR, TDDDG (consentimento de cookies antes de analytics e anuncios), Impressum separado; autoridade: Datenschutzbehörde do estado.",
+    "AT": "Austria: DSGVO/GDPR, TKG 2021 (cookies com consentimento); autoridade: Datenschutzbehörde (DSB).",
+    "CH": "Suica: nDSG/FADP (lei de protecao de dados de 2023) e, para visitantes da UE, GDPR; autoridade: EDOB/PFPDT.",
+    "FR": "Franca: RGPD e Loi Informatique et Libertes, diretrizes de cookies da CNIL (aceitar e recusar com o mesmo destaque); autoridade: CNIL; direito de definir diretivas post-mortem; mentions legales (LCEN) em pagina propria.",
+    "ES": "Espanha: RGPD e LOPDGDD, LSSI-CE (aviso legal e cookies, guia da AEPD); autoridade: AEPD; direito de reclamacao.",
+    "PL": "Polonia: RODO (GDPR) e a lei de telecomunicacoes (consentimento para cookies); autoridade: UODO (Urzad Ochrony Danych Osobowych).",
+    "IT": "Italia: GDPR e Codice Privacy; linhas-guia de cookies do Garante; autoridade: Garante per la protezione dei dati personali.",
+    "MX": "Mexico: LFPDPPP (Ley Federal de Proteccion de Datos Personales en Posesion de los Particulares); documento chamado Aviso de Privacidad, com finalidades, direitos ARCO (acesso, retificacao, cancelamento, oposicao) e como exerce-los; autoridade: Secretaria Anticorrupcion y Buen Gobierno.",
+    "US": "Estados Unidos: CCPA/CPRA para residentes da California (direito de saber, apagar e de nao vender/compartilhar dados), CalOPPA, COPPA (site nao e para menores de 13) e FTC (divulgacao clara de links de afiliado).",
+    "BR": "Brasil: LGPD, bases legais, direitos do titular e encarregado; autoridade: ANPD.",
+    "GB": "Reino Unido: UK GDPR e PECR (consentimento de cookies); autoridade: ICO.",
+}
+LANG_NOME = {"pt": "portugues do Brasil", "en": "English", "de": "Deutsch", "es": "espanol", "fr": "francais", "pl": "polski", "it": "italiano"}
 SCHEMA = {"type": "object", "properties": {"titulo": {"type": "string"}, "html": {"type": "string"}}, "required": ["titulo", "html"]}
+
+
+def exigidas_do_blog(blog) -> dict:
+    """Paginas obrigatorias deste site: as de sempre + afiliados + cookies (UE/UK/CH) + Impressum (DE/AT/CH) + mentions legales (FR)."""
+    pais = (blog.country or "").upper()
+    ex = {k: v for k, v in PAGINAS.items() if k not in ("afiliados", "cookies")}
+    ex["afiliados"] = PAGINAS["afiliados"]
+    if pais in UE:
+        ex["cookies"] = PAGINAS["cookies"]
+    if blog.language_code == "de" or pais in ("DE", "AT", "CH"):
+        ex["impressum"] = IMPRESSUM
+    if pais == "FR":
+        ex["mentions"] = MENTIONS
+    return ex
 
 
 def meta(blog, prefs: dict | None = None) -> int:
@@ -114,13 +149,11 @@ def check(blog) -> dict:
         itens.append({"id": "tamanho", "rotulo": "Artigos com conteúdo de verdade (mais de 800 palavras)", "ok": med >= 800 and curtos == 0,
                       "detalhe": f"mediana de {med} palavras; {curtos} artigo(s) com menos de 600", "peso": 1})
     paginas = _paginas_wp(blog)
-    exigidas = dict(PAGINAS)
-    if lang == "de":
-        exigidas["impressum"] = IMPRESSUM
+    exigidas = exigidas_do_blog(blog)
     for k, cfg in exigidas.items():
         p = _acha(paginas, cfg["rx"])
         nome = cfg["nome"].get(lang) or cfg["nome"].get("en")
-        auto = k not in ("impressum",) and not (k == "contato" and not prefs.get("email_contato"))
+        auto = k not in ("impressum", "mentions") and not (k == "contato" and not prefs.get("email_contato"))
         itens.append({"id": "pg_" + k, "rotulo": f"Página: {nome}", "ok": bool(p),
                       "detalhe": (p or {}).get("link") or ("falta" + ("" if auto else (" (informe o e-mail de contato)" if k == "contato" else " (precisa do seu nome e endereço reais: crie à mão)"))),
                       "peso": 2, "criavel": auto and not p})
@@ -172,7 +205,16 @@ def _texto_pagina(blog, chave: str, lang: str, nome: str) -> dict:
                   + ("divulgacao de afiliados: o site pode receber comissao por links sem custo extra ao leitor; " if afiliado else "") + "publicidade (Google AdSense).",
         "contato": f"Pagina de contato curta e amigavel: convite para escrever, e-mail {email}, prazo de resposta de alguns dias uteis, o que o site nao faz "
                    "(nao da diagnostico nem aconselhamento individual).",
+        "afiliados": "Divulgacao de afiliados e transparencia: o site participa de programas de afiliados e pode receber comissao quando o leitor compra "
+                     "pelos links, sem custo extra; isso nao altera a opiniao editorial nem o preco; como os produtos sao escolhidos; links marcados "
+                     "(rel sponsored/nofollow); produtos de saude sao suplementos/bem-estar, sem promessa de cura; contato para duvidas. Cite a regra local de divulgacao de publicidade.",
+        "cookies": "Politica de cookies: o que sao, categorias (necessarios, estatisticas/Google Analytics, publicidade/Google AdSense, afiliados), duracao tipica, "
+                   "como aceitar, recusar ou mudar o consentimento a qualquer momento (banner do site e configuracoes do navegador), cookies de terceiros, "
+                   "link https://adssettings.google.com e https://policies.google.com/technologies/partner-sites, e contato.",
     }[chave]
+    lei = LEI.get((blog.country or "").upper(), "")
+    if lei and chave in ("privacidade", "cookies", "termos", "afiliados"):
+        guia += "\nObrigacoes locais que a pagina deve respeitar e citar corretamente (sem inventar artigos de lei): " + lei
     r = llm.structured(
         f"Escreva a pagina '{nome}' do site {blog.url} (tema: {blog.get('niche') or 'conteudo informativo'}) em {LANG_NOME.get(lang, lang)}, "
         f"pais {blog.country}. Tom: {blog.get('tone') or 'claro e confiavel'}.\n{guia}\n"
@@ -225,9 +267,7 @@ def criar_paginas(blog) -> list[str]:
 def ligar_rodape(blog) -> str:
     """Poe as paginas obrigatorias (sobre, contato, privacidade, termos...) em um rodape legal, via plugin."""
     from .wordpress import WordPress
-    exigidas = dict(PAGINAS)
-    if blog.language_code == "de":
-        exigidas["impressum"] = IMPRESSUM
+    exigidas = exigidas_do_blog(blog)
     paginas = _paginas_wp(blog)
     links = []
     for k, cfg in exigidas.items():
