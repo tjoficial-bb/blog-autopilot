@@ -12,7 +12,7 @@ from .config import DATA_DIR
 from .storage import read_json, write_json
 
 dataforseo.LOCATIONS.update({"CA": 2124, "AU": 2036, "IT": 2380, "PL": 2616, "NL": 2528, "PT": 2620, "RO": 2642, "HU": 2348, "GR": 2300, "CO": 2170, "PE": 2604})
-PAISES = {"GB": "en", "CA": "en", "AU": "en", "BR": "pt", "PT": "pt", "ES": "es", "FR": "fr", "IT": "it", "PL": "pl", "NL": "nl", "RO": "ro", "HU": "hu", "GR": "el", "CO": "es", "PE": "es"}
+PAISES = {"DE": "de", "AT": "de", "CH": "de", "MX": "es", "US": "en", "GB": "en", "CA": "en", "AU": "en", "BR": "pt", "PT": "pt", "ES": "es", "FR": "fr", "IT": "it", "PL": "pl", "NL": "nl", "RO": "ro", "HU": "hu", "GR": "el", "CO": "es", "PE": "es"}
 
 # tema -> 3 sementes em ingles (traduzidas uma vez por idioma e guardadas)
 TEMAS = {
@@ -42,26 +42,44 @@ TEMAS = {
     "idosos": ["senior care at home", "balance exercises for seniors", "mobility aids for elderly"],
     "pragas-casa": ["get rid of ants", "bed bugs treatment", "mice in house"],
     "energia-casa": ["save electricity at home", "solar panels for home", "reduce energy bill"],
+    # categorias do WebVork e das outras redes (saude/beleza). "sensivel": so medimos a demanda; o texto segue a regra de bem-estar, sem promessa de cura
+    "hipertensao": ["how to lower blood pressure naturally", "high blood pressure symptoms", "blood pressure supplement"],
+    "psoriase": ["psoriasis treatment", "psoriasis natural remedies", "scalp psoriasis"],
+    "saude-mulher": ["menopause symptoms relief", "hot flashes remedies", "womens health supplement"],
+    "saude-homem": ["low energy in men", "mens health supplement", "testosterone support naturally"],
+    "parasitas": ["parasite cleanse", "intestinal parasites symptoms", "worms in humans"],
+    "cistite-bexiga": ["bladder infection remedies", "cystitis symptoms", "overactive bladder"],
+    "hemorroidas": ["hemorrhoids treatment", "hemorrhoid cream", "how to relieve hemorrhoids"],
+    "fungo-unhas": ["toenail fungus treatment", "nail fungus remedies", "athletes foot treatment"],
+    "imunidade": ["boost immune system naturally", "immune support supplement", "vitamins for immunity"],
+    "colesterol": ["lower cholesterol naturally", "cholesterol supplement", "high cholesterol diet"],
+    "acne": ["acne treatment", "how to get rid of acne", "acne scars removal"],
+    "figado-rins": ["liver detox supplement", "fatty liver diet", "kidney health supplement"],
 }
+SENSIVEIS = {"hipertensao", "glicemia", "emagrecer", "colesterol", "saude-homem"}
 
 
 def _sementes(lang: str) -> dict:
     arq = DATA_DIR / "mercados" / f"sementes-{lang}.json"
     ja = read_json(arq, {})
-    if ja:
-        return ja
     if lang == "en":
-        out = TEMAS
-    else:
-        schema = {"type": "object", "properties": {"temas": {"type": "array", "items": {"type": "object", "properties": {
-            "id": {"type": "string"}, "sementes": {"type": "array", "items": {"type": "string"}}},
-            "required": ["id", "sementes"], "additionalProperties": False}}}, "required": ["temas"], "additionalProperties": False}
+        return TEMAS
+    falta = {k: v for k, v in TEMAS.items() if k not in ja}
+    if not falta:
+        return ja
+    schema = {"type": "object", "properties": {"temas": {"type": "array", "items": {"type": "object", "properties": {
+        "id": {"type": "string"}, "sementes": {"type": "array", "items": {"type": "string"}}},
+        "required": ["id", "sementes"], "additionalProperties": False}}}, "required": ["temas"], "additionalProperties": False}
+    for ini in range(0, len(falta), 12):
+        lote = dict(list(falta.items())[ini:ini + 12])
         r = llm.structured("Traduza as buscas abaixo para o idioma '" + lang + "' como um nativo digitaria no Google (nao literal; "
                            "use o termo mais buscado). Mantenha o id e 3 buscas por tema.\n" +
-                           "\n".join(f"{k}: {'; '.join(v)}" for k, v in TEMAS.items()), schema, max_tokens=6000, tag="mercados")
-        out = {t["id"]: t["sementes"][:3] for t in r["temas"] if t["id"] in TEMAS}
-    write_json(arq, out)
-    return out
+                           "\n".join(f"{k}: {'; '.join(v)}" for k, v in lote.items()), schema, max_tokens=6000, tag="mercados")
+        for t in r["temas"]:
+            if t["id"] in TEMAS:
+                ja[t["id"]] = t["sementes"][:3]
+        write_json(arq, ja)
+    return ja
 
 
 def _tema(pais: str, lang: str, tid: str, sem: list[str]) -> dict:

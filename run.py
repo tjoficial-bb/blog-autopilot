@@ -1185,6 +1185,10 @@ def main() -> None:
             except Exception:  # noqa: BLE001
                 print(f"[{pais}] ERRO: {traceback.format_exc()[-300:]}")
         mercados.resumo()
+        from autopilot import oportunidades
+        o = oportunidades.cruzar()
+        print("OPORTUNIDADES (pais: nota | ofertas):", *[f"{k}: {v['nota']} | {v['ofertas']}" for k, v in o["por_pais"].items()], sep="\n  ")
+        print("TOP combinacoes pais x tema:", *[f"{x['pais']} {x['tema']}{'*' if x['sensivel'] else ''}: {x['buscas']} buscas, cpc {x['cpc']}, {x['ofertas']} ofertas {x['redes']}" for x in o["melhores"][:25]], sep="\n  ")
         return
 
     if args.acao == "adulto-serp":  # le o topo do Google para os temas mais buscados (dificuldade de verdade)
