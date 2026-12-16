@@ -14,8 +14,10 @@ def photo_queries(titles: list[str], tema: str = "saude") -> list[str]:
     """Uma busca de foto em ingles por titulo (Haiku, custo quase zero)."""
     res = llm.structured(
         f"Para cada titulo de artigo (tema do site: {tema}) abaixo, escreva UMA busca curta em ingles (2 a 4 palavras) para achar "
-        "uma foto de banco de imagens bonita e que mostre exatamente o assunto do titulo: pessoas trabalhando, objetos concretos, o lugar certo da casa. "
-        "Nunca animais. Nada de texto, diagramas ou remedios de farmacia. Mesma ordem dos titulos.\n\n"
+        "uma foto de banco de imagens que REMETA ao assunto e ao benefício do artigo com uma cena concreta: a situacao de vida que o tema resolve "
+        "(dor nas articulacoes -> senior couple walking park; sono -> woman sleeping peacefully bed; hemorroidas -> man relaxing sofa comfortable), "
+        "o ingrediente/alimento ou o objeto do guia. Nao precisa mostrar a doenca. Nunca paisagem aleatoria ou pasto vazio, partes do corpo clinicas, texto, "
+        "diagramas ou remedios de farmacia; animais so em sites de pets (e o animal certo na atividade do tema). Mesma ordem dos titulos.\n\n"
         + "\n".join(f"{i+1}. {t}" for i, t in enumerate(titles)),
         QUERY_SCHEMA, max_tokens=1000, tag="capas")
     q = res.get("queries") or []

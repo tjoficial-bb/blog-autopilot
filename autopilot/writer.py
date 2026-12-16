@@ -30,7 +30,7 @@ ARTICLE_SCHEMA = {
             "description": "Exatamente 3 imagens, na ordem dos marcadores <!--IMG:1-->, <!--IMG:2-->, <!--IMG:3-->",
             "items": {"type": "object", "properties": {
                 "photo_query_en": {"type": "string",
-                                   "description": "busca curta EM INGLES para banco de fotos (ex.: 'moringa leaves powder')"},
+                                   "description": "busca EM INGLES (3 a 5 palavras) que remete ao tema/produto/benefício do artigo com cena concreta (ex.: 'senior couple walking park', 'turmeric root powder bowl'); nunca paisagem aleatoria"},
                 "alt": {"type": "string", "description": "alt text descritivo no idioma do blog, com a keyword quando natural"},
                 "caption": {"type": "string", "description": "legenda curta no idioma do blog"},
                 "tip": {"type": "string", "description": "frase-chave de ate 15 palavras (usada se nao houver foto)"},
@@ -229,6 +229,11 @@ OTIMIZAÇÃO PARA IAs (ChatGPT, Gemini, Google AI Overviews, Perplexity, Copilot
 IMAGENS
 - Coloque no html, sozinhos numa linha, os marcadores <!--IMG:1-->, <!--IMG:2--> e <!--IMG:3-->,
   bem distribuídos (o 1º depois do primeiro H2, o 3º perto do fim). Descreva cada um em images.
+- FOTOS (photo_query_en e cover_query_en): a busca deve remeter ao tema do artigo e ao PRODUTO/benefício, de forma concreta e visual, em 3 a 5 palavras
+  em inglês: a situação de vida que o produto resolve (ex.: dor nas articulações -> "senior couple walking park"; sono ruim -> "woman sleeping peacefully bed";
+  hemorroidas -> "man relaxing sofa comfortable"), o ingrediente/alimento/ambiente (ex.: "turmeric root powder bowl", "green tea cup morning") ou o objeto
+  do guia (ex.: "blood pressure monitor arm"). Nunca paisagem aleatória, pasto, campo vazio, pessoa genérica sem relação, partes do corpo clínicas ou
+  imagens médicas desagradáveis. Em sites de pets, o animal certo fazendo a atividade do tema. Cada uma das 3 fotos mostra uma cena diferente.
 - Se houver produto: uma seção honesta sobre ele (o que é, para quem faz sentido, para quem NÃO
   faz, prós e contras, como comprar com segurança no site oficial).
 - Tabela comparativa ou checklist quando ajudar.

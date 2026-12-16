@@ -17,6 +17,8 @@ BASE = [
     "Título SEO de 50-60 caracteres com a palavra-chave no começo (pode ter o ano). Meta descrição de 130-155 caracteres com benefício claro.",
     "Mostre 'Atualizado em' com a data e o autor/redação; use schema MedicalWebPage (about: condição) + FAQPage em temas de saúde.",
     "Tamanho não é o objetivo: o principal nas primeiras 300 palavras; nada de repetição para encher.",
+    "Fotos do artigo e da capa devem REMETER ao tema e ao produto/benefício com uma cena concreta (situação de vida que o produto resolve, ingrediente, objeto do guia), nunca paisagem ou pessoa aleatória; nao precisa mostrar a doenca. Cada foto uma cena diferente.",
+    "Todo artigo que tenha produto de afiliado compatível mostra o produto no corpo (seção honesta + CTA proporcional); vídeo embutido leva um CTA compacto logo abaixo, apontando para o mesmo produto.",
 ]
 
 SCHEMA = {"type": "object", "properties": {"regras": {"type": "array", "items": {"type": "string"}}},
