@@ -1,79 +1,46 @@
 {
-  "atualizado": "2026-12-15T08:53:31",
+  "atualizado": "2026-12-16T06:17:52",
   "paginas": [
     {
       "url": "https://desentupebh.com.br/",
-      "nota": 86,
-      "lcp": "3.5 s",
-      "cls": "0.021",
-      "tbt": "30 ms",
-      "fcp": "2.8 s",
+      "nota": 100,
+      "lcp": "1.4 s",
+      "cls": "0",
+      "tbt": "0 ms",
+      "fcp": "1.0 s",
       "dicas": [],
       "auditorias": {
-        "unused-javascript": {
-          "titulo": "Reduce unused JavaScript",
-          "valor": "Est savings of 76 KiB",
+        "font-display-insight": {
+          "titulo": "Font display",
+          "valor": "Est savings of 280 ms",
           "nota": 0,
           "itens": [
-            "https://www.googletagmanager.com/gtag/js?id=G-F4XR8YYHSF"
+            "https://desentupebh.com.br/wp-content/themes/twentytwentyfive/assets/fonts/manrope/Manrope-VariableFont_wght.woff2"
           ]
         },
-        "largest-contentful-paint": {
-          "titulo": "Largest Contentful Paint",
-          "valor": "3.5 s",
-          "nota": 0.63,
-          "itens": []
-        },
-        "forced-reflow-insight": {
-          "titulo": "Forced reflow",
+        "network-dependency-tree-insight": {
+          "titulo": "Network dependency tree",
           "valor": null,
           "nota": 0,
           "itens": [
             "",
+            "",
             ""
           ]
-        },
-        "image-delivery-insight": {
-          "titulo": "Improve image delivery",
-          "valor": "Est savings of 18 KiB",
-          "nota": 0.5,
-          "itens": [
-            "https://desentupebh.com.br/wp-content/uploads/2026/12/desentupebh-logo_site.png"
-          ]
-        },
-        "first-contentful-paint": {
-          "titulo": "First Contentful Paint",
-          "valor": "2.8 s",
-          "nota": 0.56,
-          "itens": []
         }
       }
     },
     {
       "url": "https://desentupebh.com.br/como-desentupir-pia-da-cozinha-rapido/",
-      "nota": 98,
-      "lcp": "1.2 s",
+      "nota": 100,
+      "lcp": "1.1 s",
       "cls": "0",
-      "tbt": "140 ms",
-      "fcp": "1.2 s",
+      "tbt": "70 ms",
+      "fcp": "1.1 s",
       "dicas": [
         "Reduce unused JavaScript"
       ],
       "auditorias": {
-        "max-potential-fid": {
-          "titulo": "Max Potential First Input Delay",
-          "valor": "180 ms",
-          "nota": 0.72,
-          "itens": []
-        },
-        "unused-javascript": {
-          "titulo": "Reduce unused JavaScript",
-          "valor": "Est savings of 76 KiB",
-          "nota": 0.5,
-          "itens": [
-            "https://www.googletagmanager.com/gtag/js?id=G-F4XR8YYHSF"
-          ]
-        },
         "image-delivery-insight": {
           "titulo": "Improve image delivery",
           "valor": "Est savings of 23 KiB",
@@ -82,28 +49,36 @@
             "https://desentupebh.com.br/wp-content/uploads/2026/12/desentupebh-logo_site.png",
             "https://desentupebh.com.br/wp-content/uploads/2026/12/como-desentupir-pia-da-cozinha-rapido-1.jpg"
           ]
+        },
+        "unused-javascript": {
+          "titulo": "Reduce unused JavaScript",
+          "valor": "Est savings of 76 KiB",
+          "nota": 0.5,
+          "itens": [
+            "https://www.googletagmanager.com/gtag/js?id=G-F4XR8YYHSF"
+          ]
         }
       }
     },
     {
       "url": "https://desentupebh.com.br/desentupimento-manutencao-fossas/",
-      "nota": 85,
-      "lcp": "3.7 s",
+      "nota": 92,
+      "lcp": "2.7 s",
       "cls": "0",
-      "tbt": "40 ms",
-      "fcp": "2.8 s",
+      "tbt": "10 ms",
+      "fcp": "2.7 s",
       "dicas": [],
       "auditorias": {
         "largest-contentful-paint": {
           "titulo": "Largest Contentful Paint",
-          "valor": "3.7 s",
-          "nota": 0.58,
+          "valor": "2.7 s",
+          "nota": 0.84,
           "itens": []
         },
         "first-contentful-paint": {
           "titulo": "First Contentful Paint",
-          "valor": "2.8 s",
-          "nota": 0.58,
+          "valor": "2.7 s",
+          "nota": 0.59,
           "itens": []
         },
         "image-delivery-insight": {
@@ -131,12 +106,12 @@
       "nota": 86
     },
     {
-      "url": "https://desentupebh.com.br/desentupimento-manutencao-fossas/",
-      "nota": 100
+      "url": "https://desentupebh.com.br/como-desentupir-pia-da-cozinha-rapido/",
+      "nota": 98
     },
     {
-      "url": "https://desentupebh.com.br/como-limpar-quintal-area-de-servico-com-lavadora/",
-      "nota": 87
+      "url": "https://desentupebh.com.br/desentupimento-manutencao-fossas/",
+      "nota": 85
     }
   ],
   "correcoes": {
