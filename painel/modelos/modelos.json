@@ -31,6 +31,14 @@
   "area": "marketplace",
   "tipo": "artigo"
  },
+ "produto": {
+  "familia": "fisico",
+  "nome": "Produto unico (review)",
+  "inspiracao": "paginas de review de um produto, busca 'Marca Modelo Erfahrungen'",
+  "descricao": "Um produto em destaque: veredito, nota por criterio, para quem e, pros/contras, dados tecnicos e botao forte; alternativas no fim.",
+  "area": "",
+  "tipo": "artigo"
+ },
  "review": {
   "familia": "digital",
   "nome": "Review de infoproduto",
@@ -78,6 +86,54 @@
   "descricao": "Home de site de marketplace: categorias em destaque, guias 'os melhores' em cartões de loja, comparativos e como escolhemos os produtos.",
   "area": "marketplace",
   "tipo": "home"
+ },
+ "jornal": {
+  "familia": "pagina",
+  "nome": "Jornal (manchete + lista)",
+  "inspiracao": "primeira página de portal de notícias de saúde",
+  "descricao": "Home em estilo jornal: manchete grande à esquerda, lista de últimas matérias à direita, depois faixas por tema.",
+  "area": "info",
+  "tipo": "home"
+ },
+ "mosaico": {
+  "familia": "pagina",
+  "nome": "Mosaico de temas",
+  "inspiracao": "hubs de temas de revistas de bem-estar",
+  "descricao": "Home com blocos grandes de temas (um por categoria) e grade de artigos; ótima para navegar por dor ou assunto.",
+  "area": "info",
+  "tipo": "home"
+ },
+ "classico": {
+  "familia": "pagina",
+  "nome": "Blog clássico (lista)",
+  "inspiracao": "blogs editoriais limpos",
+  "descricao": "Home limpa de blog: cabeçalho curto e lista de artigos em linhas com imagem ao lado; leitura rápida e foco em conteúdo.",
+  "area": "info",
+  "tipo": "home"
+ },
+ "destaque": {
+  "familia": "digital",
+  "nome": "Destaque do produto",
+  "inspiracao": "cartão de produto em guias de saúde",
+  "descricao": "Cartão de destaque com nome, 3 benefícios e botão logo depois da introdução; fecha com faixa de veredito curta.",
+  "area": "info",
+  "tipo": "artigo"
+ },
+ "caixa": {
+  "familia": "digital",
+  "nome": "Caixa de avaliação",
+  "inspiracao": "boxes de avaliação editorial",
+  "descricao": "Caixa compacta com nota, prós e contras e botão no meio do texto; sem blocos longos.",
+  "area": "info",
+  "tipo": "artigo"
+ },
+ "faixa": {
+  "familia": "digital",
+  "nome": "Faixa de confiança",
+  "inspiracao": "artigos de conteúdo com faixa de garantia",
+  "descricao": "Faixa fina de CTA com garantia no topo e um bloco de pergunta-resposta curto no fim; mantém o texto como protagonista.",
+  "area": "info",
+  "tipo": "artigo"
  },
  "orcamento": {
   "familia": "local",

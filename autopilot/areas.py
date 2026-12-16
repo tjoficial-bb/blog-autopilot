@@ -15,7 +15,7 @@ AREAS: dict[str, dict[str, Any]] = {
         "nome": "Infoprodutos", "plataformas": "ClickBank, Digistore24, MaxWeb, Hotmart",
         "familia": "digital",           # familia dos modelos de artigo em layouts.MODELOS
         "pref_artigo": "layout_digital",
-        "modelos": {"home": ["portal"], "artigo": ["review", "bridge"], "pagina": ["bridge"]},
+        "modelos": {"home": ["portal", "jornal", "mosaico", "classico", "vitrine"], "artigo": ["review", "bridge", "destaque", "caixa", "faixa"], "pagina": ["bridge"]},
         "estilo": (
             "AREA: AFILIADO DE INFOPRODUTOS (ClickBank, Digistore24, MaxWeb, Hotmart).\n"
             "- Artigo que educa e cria confianca: dor real do leitor -> o que a ciencia diz -> caminhos possiveis -> "
@@ -26,7 +26,7 @@ AREAS: dict[str, dict[str, Any]] = {
         "nome": "Marketplaces", "plataformas": "Amazon, Shein, Mercado Livre",
         "familia": "fisico",
         "pref_artigo": "layout_fisico",
-        "modelos": {"home": ["vitrine"], "artigo": ["loja", "revista", "ranking", "comparador", "produto"], "pagina": []},
+        "modelos": {"home": ["vitrine", "jornal", "mosaico", "classico", "portal"], "artigo": ["loja", "revista", "ranking", "comparador", "produto"], "pagina": []},
         "estilo": (
             "AREA: AFILIADO DE PRODUTOS FISICOS EM MARKETPLACES (Amazon, Shein, Mercado Livre).\n"
             "Escreva como os maiores sites de guia de compra (Wirecutter, RTINGS, Tom's Guide, Stiftung Warentest):\n"
@@ -41,7 +41,7 @@ AREAS: dict[str, dict[str, Any]] = {
         "nome": "Blogs AdSense e venda", "plataformas": "Google AdSense + ClickBank; venda em Flippa, Motion Invest, Empire Flippers",
         "familia": "digital",
         "pref_artigo": "layout_digital",
-        "modelos": {"home": ["portal"], "artigo": ["bridge"], "pagina": []},
+        "modelos": {"home": ["portal", "jornal", "mosaico", "classico"], "artigo": ["bridge", "destaque", "caixa", "faixa"], "pagina": []},
         "estilo": (
             "AREA: BLOG DE CONTEUDO MONETIZADO COM ADSENSE (ativo para vender depois).\n"
             "- Responda a busca logo no primeiro paragrafo e depois aprofunde: passo a passo, exemplos, tabela, erros comuns, FAQ.\n"

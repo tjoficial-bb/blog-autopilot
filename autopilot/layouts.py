@@ -91,16 +91,28 @@ MODELOS: dict[str, dict[str, Any]] = {
                "descricao": "Home de site de infoprodutos: chamada de autoridade, artigo em destaque, guias recentes, temas e como trabalhamos. Passa confiança antes do clique no produto."},
     "vitrine": {"familia": "pagina", "nome": "Vitrine de guias de compra (home)", "inspiracao": "Wirecutter, Tom's Guide e comparadores",
                 "descricao": "Home de site de marketplace: categorias em destaque, guias 'os melhores' em cartões de loja, comparativos e como escolhemos os produtos."},
+    "jornal": {"familia": "pagina", "nome": "Jornal (manchete + lista)", "inspiracao": "primeira página de portal de notícias de saúde",
+               "descricao": "Home em estilo jornal: manchete grande à esquerda, lista de últimas matérias à direita, depois faixas por tema."},
+    "mosaico": {"familia": "pagina", "nome": "Mosaico de temas", "inspiracao": "hubs de temas de revistas de bem-estar",
+                "descricao": "Home com blocos grandes de temas (um por categoria) e grade de artigos; ótima para navegar por dor ou assunto."},
+    "classico": {"familia": "pagina", "nome": "Blog clássico (lista)", "inspiracao": "blogs editoriais limpos",
+                 "descricao": "Home limpa de blog: cabeçalho curto e lista de artigos em linhas com imagem ao lado; leitura rápida e foco em conteúdo."},
+    "destaque": {"familia": "digital", "nome": "Destaque do produto", "inspiracao": "cartão de produto em guias de saúde",
+                 "descricao": "Cartão de destaque com nome, 3 benefícios e botão logo depois da introdução; fecha com faixa de veredito curta."},
+    "caixa": {"familia": "digital", "nome": "Caixa de avaliação", "inspiracao": "boxes de avaliação editorial",
+              "descricao": "Caixa compacta com nota, prós e contras e botão no meio do texto; sem blocos longos."},
+    "faixa": {"familia": "digital", "nome": "Faixa de confiança", "inspiracao": "artigos de conteúdo com faixa de garantia",
+              "descricao": "Faixa fina de CTA com garantia no topo e um bloco de pergunta-resposta curto no fim; mantém o texto como protagonista."},
     "orcamento": {"familia": "local", "nome": "Orçamento rápido", "inspiracao": "landing pages de geração de contatos",
                   "descricao": "Formulário de orçamento em destaque logo no começo, 3 passos e botão de WhatsApp fixo. Para pegar o máximo de contatos."},
 }
 
 
 AREA_DO_MODELO = {"loja": "marketplace", "revista": "marketplace", "ranking": "marketplace", "comparador": "marketplace", "vitrine": "marketplace",
-                  "review": "info", "bridge": "info", "portal": "info", "servico": "aluguel", "orcamento": "aluguel", "landing": "aluguel"}
+                  "review": "info", "bridge": "info", "portal": "info", "jornal": "info", "mosaico": "info", "classico": "info", "destaque": "info", "caixa": "info", "faixa": "info", "servico": "aluguel", "orcamento": "aluguel", "landing": "aluguel"}
 for _k, _m in MODELOS.items():
     _m["area"] = AREA_DO_MODELO.get(_k, "")
-    _m["tipo"] = "home" if _k in ("portal", "vitrine", "landing") else "artigo"
+    _m["tipo"] = "home" if _k in ("portal", "vitrine", "landing", "jornal", "mosaico", "classico") else "artigo"
 
 
 def _e(s: Any) -> str:
@@ -325,6 +337,41 @@ def _bridge(lang, d, link):
     return {"topo": topo, "corpo": corpo}
 
 
+def _destaque(lang, d, link):
+    t = _t(lang)
+    p = d.get("produto") or {}
+    href = link(p)
+    foto = (f'<a href="{_e(href)}" {REL}><img src="{_e(d.get("imagem"))}" alt="{_e(p.get("nome"))}" loading="lazy" width="160" style="max-width:160px;height:auto;border-radius:12px"></a>' if d.get("imagem") else "")
+    itens = "".join(f"<li>{_e(x)}</li>" for x in (p.get("beneficios") or p.get("oque_recebe") or [])[:3])
+    topo = (f'<div class="bap-lx bap-lx-dest"><div class="bap-lx-dest-img">{foto}</div><div><p class="bap-lx-kicker">{_e(t["resumo"])}</p>'
+            f'<h3 class="bap-lx-title">{_e(p.get("nome"))}</h3><p>{_e(p.get("oque_e"))}</p><ul class="bap-lx-checks">{itens}</ul>'
+            f'{_btn(href, t["botao_dig"], "bap-lx-big bap-lx-green")}{_aviso(t["aviso_dig"])}</div></div>')
+    corpo = (f'<div class="bap-lx bap-lx-faixa2"><p class="bap-lx-kicker">{_e(t["veredito"])}</p><p>{_e(p.get("veredito"))}</p>'
+             f'{_btn(href, t["botao_dig"], "bap-lx-green")}</div>')
+    return {"topo": topo, "corpo": corpo}
+
+
+def _caixa(lang, d, link):
+    t = _t(lang)
+    p = d.get("produto") or {}
+    href = link(p)
+    topo = (f'<div class="bap-lx bap-lx-caixa"><div class="bap-lx-caixa-h"><b>{_e(p.get("nome"))}</b>'
+            f'<span class="bap-lx-nota">{float(p.get("nota") or 0):.1f}/10 {_estrelas(p.get("nota"))}</span></div>'
+            f'{_pc(p, t)}{_btn(href, t["botao_dig"], "bap-lx-green")}{_aviso(t["aviso_dig"])}</div>')
+    return {"topo": topo, "corpo": ""}
+
+
+def _faixa(lang, d, link):
+    t = _t(lang)
+    p = d.get("produto") or {}
+    href = link(p)
+    g = f' · 🛡 {_e(p.get("garantia"))}' if p.get("garantia") else ""
+    topo = (f'<div class="bap-lx bap-lx-faixa"><span><b>{_e(p.get("nome"))}</b>{g}</span>{_btn(href, t["botao_dig"], "bap-lx-green")}</div>')
+    corpo = (f'<div class="bap-lx bap-lx-faixa2"><p class="bap-lx-kicker">{_e(t["veredito"])}</p><p>{_e(p.get("veredito"))}</p>'
+             f'{_btn(href, t["botao_dig"], "bap-lx-green")}{_aviso(t["aviso_dig"])}</div>')
+    return {"topo": topo, "corpo": corpo}
+
+
 # ---------------- locais (aluguel de sites) ----------------
 def _wa(txt: str, extra: str = "") -> str:  # o plugin troca #bap-wa pelo WhatsApp atual do inquilino
     return f'<a class="bap-lx-btn bap-lx-wa {extra}" href="#bap-wa" data-bap-lead="whatsapp">{_e(txt)}</a>'
@@ -415,7 +462,7 @@ def ctas_meio(html_body: str, lang: str, tema: str, max_ctas: int = 3) -> str:
 
 
 RENDER: dict[str, Callable] = {"produto": _produto, "loja": _loja, "revista": _revista, "ranking": _ranking, "comparador": _comparador,
-                               "review": _review, "bridge": _bridge, "servico": _servico, "orcamento": _orcamento}
+                               "review": _review, "bridge": _bridge, "destaque": _destaque, "caixa": _caixa, "faixa": _faixa, "servico": _servico, "orcamento": _orcamento}
 
 
 def escolher(familia: str, keyword: str, preferido: str | None = None) -> str:
@@ -432,6 +479,8 @@ def escolher(familia: str, keyword: str, preferido: str | None = None) -> str:
             return "revista"
         return "loja"
     if familia == "digital":
+        if not any(x in k for x in ("review", "erfahrung", "test", "opinion", "opiniones", "funciona", "seriös", "legit", "scam", "avis")):
+            return ("bridge", "destaque", "caixa", "faixa")[sum(map(ord, k)) % 4]
         return "review" if any(x in k for x in ("review", "erfahrung", "test", "opinion", "opiniones", "funciona", "seriös", "legit", "scam")) else "bridge"
     return "servico"
 
@@ -476,6 +525,41 @@ def _card(p: dict, cls: str, botao: str) -> str:
             f'<h3>{_e(p.get("titulo"))}</h3><p>{_e(p.get("resumo"))}</p><span class="bap-hm-go">{_e(botao)} →</span></div></a>')
 
 
+def _linha(p: dict, botao: str) -> str:
+    img = f'<img src="{_e(p.get("img"))}" alt="{_e(p.get("titulo"))}" loading="lazy">' if p.get("img") else ""
+    tag = f'<span class="bap-hm-tag2">{_e(p.get("categoria"))}</span>' if p.get("categoria") else ""
+    return (f'<a class="bap-hm-linha" href="{_e(p.get("link"))}"><div class="bap-hm-limg">{img}</div><div class="bap-hm-lct">{tag}'
+            f'<h3>{_e(p.get("titulo"))}</h3><p>{_e(p.get("resumo"))}</p><span class="bap-hm-go">{_e(botao)} →</span></div></a>')
+
+
+def _home_var(modelo: str, th: dict, d: dict, posts: list, temas: str, selos: str, sec_passos: str) -> str:
+    cab = (f'<p class="bap-hm-kicker">{_e(d.get("kicker"))}</p><h1>{_e(d.get("titulo"))}</h1><p class="bap-hm-sub">{_e(d.get("subtitulo"))}</p>')
+    aviso = f'<p class="bap-hm-aviso">{_e(th["aviso"])}</p>'
+    selos_h = f"<ul class=bap-hm-selos>{selos}</ul>" if selos else ""
+    if modelo == "jornal":
+        lead = posts[0] if posts else None
+        lista = "".join(f'<li><a href="{_e(p.get("link"))}">{_e(p.get("titulo"))}</a></li>' for p in posts[1:9])
+        resto = "".join(_card(p, "bap-hm-card", th["ler"]) for p in posts[9:15])
+        return (f'<div class="bap-lx bap-landing bap-hm bap-hm-jornal"><section class="bap-hm-hero">{cab}{selos_h}</section>'
+                + (f'<section class="bap-hm-sec"><div class="bap-hm-jn"><div>{_card(lead, "bap-hm-card bap-hm-big", th["ler"])}</div>'
+                   f'<aside><h2>{_e(th["recentes"])}</h2><ol class="bap-hm-ult">{lista}</ol></aside></div></section>' if lead else "")
+                + (f'<section class="bap-hm-sec"><div class="bap-hm-grid">{resto}</div></section>' if resto else "")
+                + (f'<section class="bap-hm-sec"><h2>{_e(th["temas"])}</h2><div class="bap-hm-chips bap-hm-chips2">{temas}</div></section>' if temas else "")
+                + aviso + "</div>")
+    if modelo == "mosaico":
+        tl = [x for x in re.findall(r'<a href="([^"]*)">([^<]*)</a>', temas)][:6]
+        blocos = "".join(f'<a class="bap-hm-bloco bap-hm-b{i % 4}" href="{u}"><span>{n}</span></a>' for i, (u, n) in enumerate(tl))
+        cards = "".join(_card(p, "bap-hm-card", th["ler"]) for p in posts[:12])
+        return (f'<div class="bap-lx bap-landing bap-hm bap-hm-mosaico"><section class="bap-hm-hero">{cab}{selos_h}</section>'
+                + (f'<section class="bap-hm-sec"><h2>{_e(th["temas"])}</h2><div class="bap-hm-blocos">{blocos}</div></section>' if blocos else "")
+                + f'<section class="bap-hm-sec"><h2>{_e(th["recentes"])}</h2><div class="bap-hm-grid">{cards}</div></section>' + sec_passos + aviso + "</div>")
+    linhas = "".join(_linha(p, th["ler"]) for p in posts[:12])
+    return (f'<div class="bap-lx bap-landing bap-hm bap-hm-classico"><section class="bap-hm-hero">{cab}</section>'
+            f'<section class="bap-hm-sec"><h2>{_e(th["recentes"])}</h2><div class="bap-hm-linhas">{linhas}</div></section>'
+            + (f'<section class="bap-hm-sec"><h2>{_e(th["temas"])}</h2><div class="bap-hm-chips bap-hm-chips2">{temas}</div></section>' if temas else "")
+            + aviso + "</div>")
+
+
 def home(modelo: str, lang: str, d: dict) -> str:
     """Home de infoproduto ('portal') ou de marketplace ('vitrine').
     d: kicker, titulo, subtitulo, selos[], posts[{titulo,resumo,link,img,categoria}], temas[{nome,link}], passos[]"""
@@ -485,6 +569,8 @@ def home(modelo: str, lang: str, d: dict) -> str:
     selos = "".join(f"<li>{_e(x)}</li>" for x in (d.get("selos") or [])[:4])
     passos = "".join(f"<li><span>{i}</span><p>{_e(x)}</p></li>" for i, x in enumerate((d.get("passos") or [])[:3], 1))
     sec_passos = (f'<section class="bap-hm-sec"><h2>{_e(th["escolher"])}</h2><ol class="bap-hm-passos">{passos}</ol></section>' if passos else "")
+    if modelo in ("jornal", "mosaico", "classico"):
+        return _home_var(modelo, th, d, posts, temas, selos, sec_passos)
     if modelo == "vitrine":
         cards = "".join(_card(p, "bap-hm-card bap-hm-shop", th["ver"]) for p in posts[:12])
         return (f'<div class="bap-lx bap-landing bap-hm bap-hm-vitrine">'
@@ -669,3 +755,21 @@ CSS += """
 """
 CSS += HOME_CSS
 
+CSS += """
+.bap-hm-jornal .bap-hm-hero{background:#fff;border:0;border-bottom:4px solid #111;border-radius:0;padding:24px 0}.bap-hm-jornal .bap-hm-kicker{background:#b91c1c;color:#fff}.bap-hm-jornal h1{font-family:Georgia,serif!important}
+.bap-hm-jn{display:grid;gap:26px;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}.bap-hm-ult{margin:0!important;padding:0 0 0 22px!important}.bap-hm-ult li{padding:10px 0;border-bottom:1px solid #e5e7eb;font-weight:700}.bap-hm-ult a{text-decoration:none!important}
+.bap-hm-jornal .bap-hm-go{color:#b91c1c}.bap-hm-jornal .bap-hm-chips2 a{background:#f3f4f6;color:#111!important}
+.bap-hm-mosaico .bap-hm-hero{background:linear-gradient(135deg,#312e81,#6d28d9);color:#fff}.bap-hm-mosaico .bap-hm-kicker{background:rgba(255,255,255,.18)}.bap-hm-mosaico .bap-hm-sub{color:#ede9fe}.bap-hm-mosaico .bap-hm-selos li::before{color:#c4b5fd}
+.bap-hm-blocos{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}.bap-hm-bloco{display:flex;align-items:flex-end;min-height:130px;border-radius:16px;padding:16px;color:#fff!important;text-decoration:none!important;font-weight:800;font-size:1.15em}
+.bap-hm-b0{background:linear-gradient(135deg,#0ea5e9,#2563eb)}.bap-hm-b1{background:linear-gradient(135deg,#f97316,#ea580c)}.bap-hm-b2{background:linear-gradient(135deg,#10b981,#047857)}.bap-hm-b3{background:linear-gradient(135deg,#ec4899,#be185d)}
+.bap-hm-mosaico .bap-hm-go{color:#6d28d9}
+.bap-hm-classico .bap-hm-hero{background:#fafaf9;border:1px solid #e7e5e4;color:#1c1917}.bap-hm-classico .bap-hm-kicker{background:#e7e5e4}.bap-hm-classico .bap-hm-go{color:#0f766e}
+.bap-hm-linhas{display:grid;gap:16px}.bap-hm-linha{display:grid;grid-template-columns:200px 1fr;gap:16px;text-decoration:none!important;color:inherit!important;border-bottom:1px solid #e7e5e4;padding-bottom:16px}
+.bap-hm-limg{aspect-ratio:4/3;background:#eef2f7;border-radius:12px;overflow:hidden}.bap-hm-limg img{width:100%;height:100%;object-fit:cover}.bap-hm-lct h3{margin:4px 0!important;font-size:1.15em!important;font-weight:800!important}.bap-hm-lct p{margin:0 0 6px!important;color:#57534e}
+.bap-hm-tag2{font-size:.72em;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:#0f766e}
+@media(max-width:700px){.bap-hm-jn{grid-template-columns:1fr}.bap-hm-linha{grid-template-columns:110px 1fr}}
+.bap-lx-dest{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start;border:2px solid #16a34a;border-radius:16px;padding:18px;margin:18px 0;background:#f0fdf4}@media(max-width:600px){.bap-lx-dest{grid-template-columns:1fr}}
+.bap-lx-caixa{border:1px solid #d1d5db;border-radius:14px;padding:16px;margin:18px 0;background:#fff}.bap-lx-caixa-h{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:8px}.bap-lx-nota{font-weight:800;color:#b45309}
+.bap-lx-faixa{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:12px;padding:12px 16px;margin:16px 0}
+.bap-lx-faixa2{background:#f8fafc;border-left:5px solid #16a34a;border-radius:10px;padding:14px 18px;margin:22px 0}
+"""

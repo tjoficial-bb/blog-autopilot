@@ -89,13 +89,14 @@ BARRA = """<div class="bap-barra" style="display:flex"><a class="bap-b-wa" href=
 .note{{font:14px/1.5 system-ui,sans-serif;background:#1f2937;color:#fff;padding:10px 16px}}{L.CSS}@media(min-width:821px){{.bap-barra{{display:none!important}}}}</style></head><body>
 <div class="note"><b>Página principal (landing)</b> · {L.MODELOS['landing']['descricao']} No celular aparece a barra fixa de contato embaixo. Textos de exemplo.</div>
 <main>{L.landing('pt', LAND)}</main>{BARRA}{JS}</body></html>""", encoding="utf-8")
-POSTS = {"portal": [("Tinnitus: Ursachen und was wirklich hilft", "Gesundheit"), ("Schlafstörungen: 9 Tipps aus der Forschung", "Schlaf"),
+POSTS = {"jornal": None, "mosaico": None, "classico": None, "portal": [("Tinnitus: Ursachen und was wirklich hilft", "Gesundheit"), ("Schlafstörungen: 9 Tipps aus der Forschung", "Schlaf"),
                     ("Blutzucker natürlich senken: was belegt ist", "Ernährung"), ("Gelenkschmerzen am Morgen: Ursachen", "Gelenke"),
                     ("Abnehmen ab 50: realistischer Plan", "Ernährung"), ("Hörverlust früh erkennen", "Gesundheit"), ("Stress und Blutdruck", "Herz")],
          "vitrine": [("Die 5 besten Blutdruckmessgeräte im Test", "Gesundheit"), ("Beste Massagepistole: 4 Modelle verglichen", "Fitness"),
                      ("Luftreiniger für Allergiker: Testsieger", "Haushalt"), ("Beste Fitnessuhr unter 100 €", "Fitness"),
                      ("Elektrische Zahnbürste: Oral-B vs Philips", "Pflege"), ("Bestes Kopfkissen bei Nackenschmerzen", "Schlaf"), ("Waage mit Körperfett", "Gesundheit")]}
-for hid in ("portal", "vitrine"):
+POSTS.update({k: POSTS["portal"] for k in ("jornal", "mosaico", "classico")})
+for hid in ("portal", "vitrine", "jornal", "mosaico", "classico"):
     hd = {"kicker": "Unabhängig & geprüft" if hid == "portal" else "Kaufberatung", "titulo": "Gesundheit verständlich erklärt" if hid == "portal" else "Die besten Produkte – getestet und verglichen",
           "subtitulo": "Ratgeber und ehrliche Bewertungen, mit Quellen belegt." if hid == "portal" else "Wir vergleichen Daten, Nutzung und Garantie, damit Sie schneller das Richtige finden.",
           "selos": ["Unabhängig", "Quellen zitiert", "Regelmäßig aktualisiert"],
