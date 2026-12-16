@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-16T04:58:13",
+  "atualizado": "2026-12-16T18:32:47",
   "publicados": 195,
   "meta": 30,
   "pct": 100,
@@ -52,6 +52,22 @@
       "criavel": false
     },
     {
+      "id": "pg_afiliados",
+      "rotulo": "Página: Affiliate-Hinweis",
+      "ok": true,
+      "detalhe": "https://brasmed.de/affiliate-hinweis/",
+      "peso": 2,
+      "criavel": false
+    },
+    {
+      "id": "pg_cookies",
+      "rotulo": "Página: Cookie-Richtlinie",
+      "ok": true,
+      "detalhe": "https://brasmed.de/cookie-richtlinie/",
+      "peso": 2,
+      "criavel": false
+    },
+    {
       "id": "pg_impressum",
       "rotulo": "Página: Impressum",
       "ok": true,
@@ -77,7 +93,7 @@
       "id": "menu",
       "rotulo": "Páginas obrigatórias ligadas no menu ou no rodapé",
       "ok": true,
-      "detalhe": "5 de 5 aparecem na página inicial; coloque no menu ou rodapé (Aparência > Menus)",
+      "detalhe": "7 de 7 aparecem na página inicial; coloque no menu ou rodapé (Aparência > Menus)",
       "peso": 1
     },
     {
