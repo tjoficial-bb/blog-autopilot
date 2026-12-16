@@ -64,7 +64,8 @@ a:hover{{color:var(--bap-a)}}
 .main-title{{font-size:clamp(1.15rem,2.4vw,1.55rem);font-weight:800;margin:0}}
 .main-title a,.main-title a:visited{{color:{cab_tx}}}
 .site-description{{color:{'#cbd5e1' if escuro else 'var(--bap-m)'};font-size:.8rem;margin:0}}
-.main-navigation,.main-navigation ul ul{{background:transparent}}
+.main-navigation,.main-navigation ul ul{{background:{cab_bg if escuro else 'transparent'}}}
+.main-navigation .inside-navigation{{max-width:var(--bap-w);margin:0 auto}}
 .main-navigation .main-nav ul li a,.main-navigation .menu-toggle{{color:{cab_tx};font-weight:600;font-size:.95rem;line-height:44px;padding:0 14px;border-radius:8px}}
 .main-navigation .main-nav ul li:hover>a,.main-navigation .main-nav ul li.current-menu-item>a{{color:{'#fff' if escuro else 'var(--bap-p)'};background:{'rgba(255,255,255,.12)' if escuro else 'color-mix(in srgb,var(--bap-p) 9%,transparent)'}}}
 .main-navigation .menu-toggle{{min-height:44px}}
