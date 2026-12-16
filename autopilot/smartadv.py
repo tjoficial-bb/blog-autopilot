@@ -109,3 +109,22 @@ def todas() -> list[str]:
         except Exception as e:  # noqa: BLE001
             out.append(f"GET {cam}: {str(e)[:80]}")
     return out
+
+
+def geos() -> dict:
+    """Paises liberados de cada oferta aprovada (le /offers/{id}: ruleset.countries). Salva data/ofertas/smartadv_geos.json."""
+    from .storage import read_json
+    res: dict[str, list[str]] = {}
+    for o in read_json(DATA_DIR / "ofertas" / "smartadv.json", {}).get("ofertas", []):
+        try:
+            r = _req("GET", f"/offers/{o['id']}", params={"relationship": "ruleset"})
+            if r.status_code != 200:
+                continue
+            j = r.json()
+            rs = j.get("ruleset") or (j.get("relationship") or {}).get("ruleset") or {}
+            cs = [c.get("country_code") or c.get("code") for c in (rs.get("countries") or [])]
+            res[str(o["id"])] = [c for c in cs if c]
+        except Exception:  # noqa: BLE001
+            continue
+    write_json(DATA_DIR / "ofertas" / "smartadv_geos.json", {"atualizado": now(), "geos": res})
+    return res
