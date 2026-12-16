@@ -1,0 +1,48 @@
+{
+  "blog": "brasmed_es",
+  "quando": "2026-12-16T03:52:46",
+  "feito": [
+    "Comentarios e pings desligados por padrao (alterado)",
+    "Comentarios/pings fechados em 2 posts e paginas",
+    "6 categorias criadas/atualizadas; 1 posts organizados",
+    "Categoria padrao: Prevención y chequeos"
+  ],
+  "manual": [
+    "Apagar o post de exemplo 'Hello World' (id 1)",
+    "Configuracoes > Leitura: DESMARCAR 'Evitar que mecanismos de busca indexem este site'",
+    "Configuracoes > Links permanentes: usar 'Nome do post' (/%postname%/)",
+    "Configuracoes > Discussao: desmarcar 'Tentar notificar blogs vinculados' (pings de saida)"
+  ],
+  "categorias": [
+    {
+      "name": "Nutrición y alimentación",
+      "slug": "nutricion-y-alimentacion",
+      "description": "Consejos sobre alimentación saludable, dietas equilibradas y hábitos nutricionales para toda la familia."
+    },
+    {
+      "name": "Actividad física y bienestar",
+      "slug": "actividad-fisica-y-bienestar",
+      "description": "Ejercicio, movilidad y estrategias para mantenerse activo y mejorar la calidad de vida."
+    },
+    {
+      "name": "Salud mental",
+      "slug": "salud-mental",
+      "description": "Información sobre estrés, ansiedad, sueño y el cuidado emocional en el día a día."
+    },
+    {
+      "name": "Prevención y chequeos",
+      "slug": "prevencion-y-chequeos",
+      "description": "Revisiones médicas, vacunación y medidas preventivas para detectar problemas a tiempo."
+    },
+    {
+      "name": "Enfermedades y síntomas",
+      "slug": "enfermedades-y-sintomas",
+      "description": "Explicaciones claras sobre patologías comunes, sus síntomas y cuándo acudir al médico."
+    },
+    {
+      "name": "Salud infantil y familiar",
+      "slug": "salud-infantil-y-familiar",
+      "description": "Cuidados de la salud en niños, adolescentes y adultos mayores en el entorno familiar."
+    }
+  ]
+}
