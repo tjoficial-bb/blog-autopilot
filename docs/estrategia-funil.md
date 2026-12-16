@@ -14,3 +14,12 @@
   porque mais produtos = mais artigos com solucao encaixada = mais cliques e conversoes. O payout so serve de informacao/desempate, nunca de filtro.
 - Fora apenas: temas sensiveis (diabetes, pressao, emagrecimento, colesterol, cannabis, potencia/saude do homem, prostata), farmacos com receita e produtos nao relacionados a saude (acessorios, gadgets).
 - Para cada produto novo preencher `nicho` e `topics` no idioma do site em `data/<blog>/produtos.json`; a inteligencia de funil agrupa por `nicho`.
+
+## Padrao de destaque no Google (vale para todo artigo, atual e futuro)
+Ao bater o olho em 10 resultados o nosso precisa se destacar:
+- Titulo (<= 60 caracteres, palavra principal no inicio, gatilho honesto: numero, ano, pergunta, beneficio) e meta descricao (120-155 caracteres) — writer.py ja exige.
+- Icone do site (favicon multiplo de 48px) e logo: `marca` (automatica quando o site nao tem marca: ativo-lote chama `marca.aplicar`).
+- Imagem de destaque propria e miniatura de compartilhamento: `capas` e `serp`.
+- Video: video proprio por artigo (`videos`, schema VideoObject) + video do YouTube relevante embutido (`video-yt`, automatico ate 10/dia por site; schema VideoObject).
+- Dados estruturados (FAQ, Article, Review/Product quando couber) e auditoria `serp ver`.
+- Layouts: 5 modelos visuais de site em config/temas (natureza, editorial, conversao, clinico, revista) e 5 estruturas de artigo de marketplace (loja, revista, ranking, comparador, produto) em layouts.py.

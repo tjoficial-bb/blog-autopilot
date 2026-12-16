@@ -279,7 +279,7 @@ def read_json_safe(p):
 
 def main() -> None:
     ap = argparse.ArgumentParser(description="Blog Autopilot")
-    ap.add_argument("acao", choices=["pins","amazon-titulos","titulos-cliques","videos","impacto","links-afiliado","pilares","resumo-semanal","youtube","amazon-links","publicar-post","apagar-post","despublicar","amazon-pautas","check", "analisar", "pautas", "escrever", "diario", "pedidos", "atualizar", "nicho", "ofertas", "catalogo", "produto-pautas", "arrumar-wp", "rascunhos", "aprovar", "seo", "indexar", "capas", "config-site", "bing", "duplicados", "confianca", "links-internos", "minutos-registrar", "minutos-ok", "idioma", "concorrencia", "links", "trocar-link", "volumes", "expandir", "backlinks", "consumo", "lead-config", "aluguel-ranking", "aluguel-estrategia", "aluguel-conectar", "aluguel-relatorio", "dominio", "aluguel-landing", "corrigir-textos", "refazer-layout", "remover-trechos", "ga4", "plugin", "home", "indexar-auto", "acoes-auto", "conteudo-auto", "gsc-diario", "plataformas", "awin", "seo-proprio", "ajustes-wp", "seo-saude", "hreflang", "logo", "configuracoes", "velocidade", "ofertas-drcash", "temas", "temas-decidir", "velocidade-auto", "adsense-nichos", "dominios-expirados", "aluguel-palavras", "aluguel-cobertura", "adsense-pronto", "concorrentes-aluguel", "adulto-estrutura", "adulto-pesquisa", "adulto-serp", "mercados", "posicoes", "ativo-lote", "wp-teste", "tema", "marca", "serp", "fotos", "stats", "crm-acesso", "tendencias", "backlinks-enviar", "smartadv", "italia", "neuron-projetos", "https-teste", "funil", "mercado-funil", "catalogo-total"])
+    ap.add_argument("acao", choices=["pins","amazon-titulos","titulos-cliques","videos","impacto","links-afiliado","pilares","resumo-semanal","youtube","amazon-links","publicar-post","apagar-post","despublicar","amazon-pautas","check", "analisar", "pautas", "escrever", "diario", "pedidos", "atualizar", "nicho", "ofertas", "catalogo", "produto-pautas", "arrumar-wp", "rascunhos", "aprovar", "seo", "indexar", "capas", "config-site", "bing", "duplicados", "confianca", "links-internos", "minutos-registrar", "minutos-ok", "idioma", "concorrencia", "links", "trocar-link", "volumes", "expandir", "backlinks", "consumo", "lead-config", "aluguel-ranking", "aluguel-estrategia", "aluguel-conectar", "aluguel-relatorio", "dominio", "aluguel-landing", "corrigir-textos", "refazer-layout", "remover-trechos", "ga4", "plugin", "home", "indexar-auto", "acoes-auto", "conteudo-auto", "gsc-diario", "plataformas", "awin", "seo-proprio", "ajustes-wp", "seo-saude", "hreflang", "logo", "configuracoes", "velocidade", "ofertas-drcash", "temas", "temas-decidir", "velocidade-auto", "adsense-nichos", "dominios-expirados", "aluguel-palavras", "aluguel-cobertura", "adsense-pronto", "concorrentes-aluguel", "adulto-estrutura", "adulto-pesquisa", "adulto-serp", "mercados", "posicoes", "ativo-lote", "wp-teste", "tema", "marca", "serp", "fotos", "stats", "crm-acesso", "tendencias", "backlinks-enviar", "smartadv", "italia", "neuron-projetos", "https-teste", "funil", "mercado-funil", "catalogo-total", "video-yt"])
     ap.add_argument("blog", nargs="?")
     ap.add_argument("--kw", help="palavra-chave especifica (pula a fila)")
     ap.add_argument("--n", type=int, default=30, help="quantas pautas gerar")
@@ -389,7 +389,7 @@ def main() -> None:
         for key, b in blogs.items():
             if args.blog not in (None, "", "todos") and key != args.blog:
                 continue
-            if key in _marca.PULAR or key == "brasmed_fr" and args.blog in (None, "", "todos") or "TODO" in str(b.get("wp_user")) or not os.getenv(b.get("wp_password_env") or "", ""):
+            if key in _marca.PULAR or "TODO" in str(b.get("wp_user")) or not os.getenv(b.get("wp_password_env") or "", ""):
                 continue
             if args.kw == "diag":
                 from autopilot.wordpress import WordPress as _WP
@@ -477,6 +477,12 @@ def main() -> None:
         n = int(args.kw) if (args.kw or "").isdigit() else (100000 if (args.kw or "") in ("fila", "tudo") else 30)
         if _area(b) == "ativo":
             print(f"[{args.blog}] afiliado:", ativo.ligar(b))
+            if not (b.data_dir / "marca.json").exists():   # logo e favicon automaticos: todo site afiliado sem marca recebe uma
+                try:
+                    from autopilot import marca as _mk
+                    print(f"[{args.blog}] marca automatica:", *_mk.aplicar(b), sep="\n  - ")
+                except Exception as _e:  # noqa: BLE001
+                    print(f"[{args.blog}] marca automatica falhou: {str(_e)[:120]}")
             if len(_rj(b.data_dir / "queue.json", [])) < min(n, 5):   # fila acabou: planeja por DOR/NICHO e etapa do funil (autopilot/funil.py)
                 try:
                     from autopilot import funil as _fn
@@ -1169,6 +1175,18 @@ def main() -> None:
                 print(f"[{key}]", *posicoes.rodar(b, max_por_dia=int(args.n) if args.n != 30 else 60))
             except Exception:  # noqa: BLE001
                 print(f"[{key}] ERRO posicoes: {traceback.format_exc()[-300:]}")
+        return
+
+    if args.acao == "video-yt":
+        from autopilot import video_youtube as _vy
+        for key, b in blogs.items():
+            if (args.blog and key != args.blog) or not os.getenv(b.get("wp_password_env") or "", ""):
+                continue
+            try:
+                print(f"[{key}] VIDEO-YT:", *_vy.rodar(b, int(args.kw) if (args.kw or "").isdigit() else 30), sep="\n  ", flush=True)
+            except Exception as e:  # noqa: BLE001
+                print(f"[{key}] video-yt: {type(e).__name__}: {str(e)[:200]}", flush=True)
+        subprocess.run(["bash", "tools/sync_git.sh"], check=False)
         return
 
     if args.acao == "catalogo-total":
@@ -2053,6 +2071,15 @@ def main() -> None:
                             print(f"[{key}] VIDEOS AUTO:", *_vr, sep="\n  ")
                 except Exception as e:  # noqa: BLE001
                     print(f"[{key}] videos auto: {str(e)[:200]}")
+                try:  # video do YouTube em cada artigo (padrao de destaque no Google): ate 10 por dia por site
+                    from autopilot.pipeline import preferencias as _pfy
+                    if _pfy(blog).get("video_yt_auto") is not False and os.getenv(blog.get("wp_password_env") or "", ""):
+                        from autopilot import video_youtube as _vy2
+                        _yr = _vy2.rodar(blog, 10)
+                        if _yr:
+                            print(f"[{key}] VIDEO-YT AUTO:", *_yr, sep="\n  ")
+                except Exception as e:  # noqa: BLE001
+                    print(f"[{key}] video-yt auto: {str(e)[:200]}")
                 try:  # envio automatico de backlinks (desligado por padrao; limite diario baixo, caixa exclusiva do site)
                     from autopilot.pipeline import preferencias as _pf2
                     _px = _pf2(blog)
