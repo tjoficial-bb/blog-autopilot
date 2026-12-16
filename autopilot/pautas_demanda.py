@@ -15,7 +15,7 @@ from .mercados import PAISES, _sementes
 from .planner import COMPRA, PROIBIDOS, _tokens
 from .storage import read_json, write_json
 
-BLOG_DO_PAIS = {"US": "mywebsite_en", "DE": "brasmed", "AT": "brasmed", "CH": "brasmed", "MX": "brasmed_mx", "FR": "brasmed_fr", "ES": "brasmed_es"}
+BLOG_DO_PAIS = {"US": "mywebsite_en", "DE": "brasmed", "AT": "brasmed", "CH": "brasmed", "MX": "brasmed_mx", "FR": "brasmed_fr", "ES": "brasmed_es", "PL": "brasmed_pl"}
 PAISES_ALVO = ["US", "DE", "MX", "FR", "ES", "GB", "IT", "PL"]
 
 

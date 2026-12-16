@@ -114,6 +114,34 @@ blogs:
       todo si estás embarazada, en lactancia o tomas medicamentos.
     products: []
 
+  brasmed_pl:
+    url: https://brasmed.pl
+    language_code: pl
+    country: PL
+    neuron_language: Polish
+    neuron_engine: google.pl
+    neuron_project: ""
+    use_neuronwriter: false         # ligar quando o projeto NeuronWriter existir
+    weekdays: [0, 2, 4]
+    refresh_weekdays: [6]
+    gsc_property: sc-domain:brasmed.pl
+    wp_user: jaderalmeidabh@gmail.com
+    wp_password_env: WP_PASS_PL
+    wp_category: null
+    author_name: Redakcja Brasmed
+    author_persona: >
+      Redakcja Brasmed: niewielki zespół, który wyjaśnia tematy zdrowotne prostym językiem,
+      sprawdza badania i oficjalne źródła oraz uczciwie mówi, kiedy dowodów jest mało.
+    tone: "na ty, życzliwy, prosty polski, rzeczowy i uczciwy"
+    affiliate_disclosure: >
+      Uwaga: ten artykuł zawiera linki afiliacyjne. Jeśli kupisz przez nie produkt,
+      otrzymamy niewielką prowizję bez dodatkowych kosztów dla Ciebie.
+    medical_disclaimer: >
+      Informacje w tym artykule mają charakter ogólny i nie zastępują konsultacji z lekarzem
+      lub farmaceutą. Przed zastosowaniem suplementów skonsultuj się ze specjalistą, zwłaszcza
+      w ciąży, w okresie karmienia piersią lub przyjmując leki.
+    products: []
+
   mywebsite_en:
     url: https://mywebsiteofficial.com
     language_code: en

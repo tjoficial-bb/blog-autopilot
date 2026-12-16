@@ -651,7 +651,7 @@ nav .grp{letter-spacing:.08em}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/js-yaml/4.1.0/js-yaml.min.js"></script>
 <script>
 {
-const TODOS={brasmed:{nome:"brasmed.de",pais:"Alemanha"},brasmed_fr:{nome:"brasmed.fr",pais:"França"},brasmed_mx:{nome:"brasmed.com.mx",pais:"México"},brasmed_es:{nome:"brasmed.es",pais:"Espanha"},mywebsite_en:{nome:"mywebsiteofficial.com",pais:"EUA"}};
+const TODOS={brasmed:{nome:"brasmed.de",pais:"Alemanha"},brasmed_fr:{nome:"brasmed.fr",pais:"França"},brasmed_mx:{nome:"brasmed.com.mx",pais:"México"},brasmed_es:{nome:"brasmed.es",pais:"Espanha"},brasmed_pl:{nome:"brasmed.pl",pais:"Polônia"},mywebsite_en:{nome:"mywebsiteofficial.com",pais:"EUA"}};
 let BLOGS={...TODOS};
 const LOTE={};
 const AREAS={info:{nome:"Infoprodutos",art:["review","bridge"],pag:["bridge"],home:["portal"],pref:"layout_digital"},marketplace:{nome:"Marketplaces",art:["loja","revista","ranking","comparador"],pag:[],home:["vitrine"],pref:"layout_fisico"},ativo:{nome:"Blogs AdSense e venda",art:["bridge"],pag:[],home:["portal"],pref:"layout_digital"},aluguel:{nome:"Aluguel de sites",art:["servico","orcamento"],pag:["servico","orcamento"],home:["landing"],pref:"layout_local"}};
@@ -1969,7 +1969,7 @@ const h=location.hash.slice(1);show(TABS.some(t=>t[0]===h)?h:"inicio");
 loadAll();setInterval(()=>{if(tok()&&!document.hidden)loadRuns()},60000);
 
 /* ---------- Simulador de ganhos AdSense ---------- */
-const SIM_PAIS={brasmed:["DE",9],brasmed_mx:["MX",2.5],mywebsite_en:["US",12],thedogbehaviorexpert:["US",12],brasmed_fr:["FR",6],brasmed_es:["ES",3.5]};
+const SIM_PAIS={brasmed:["DE",9],brasmed_mx:["MX",2.5],mywebsite_en:["US",12],thedogbehaviorexpert:["US",12],brasmed_fr:["FR",6],brasmed_es:["ES",3.5],brasmed_pl:["PL",2]};
 const SIM_CTR=[[1,.28],[2,.15],[3,.11],[4,.08],[5,.065],[6,.05],[7,.04],[8,.033],[9,.028],[10,.025],[15,.012],[20,.007],[30,.003],[50,.001],[100,.0003]];
 function simCtr(p){if(p<=1)return SIM_CTR[0][1];for(let i=1;i<SIM_CTR.length;i++){if(p<=SIM_CTR[i][0]){const[a,b]=SIM_CTR[i-1],[c,d]=SIM_CTR[i];return b+(d-b)*(p-a)/(c-a)}}return .0002}
 let SIM_ST={};try{SIM_ST=JSON.parse(localStorage.getItem("bap_sim")||"{}")}catch(e){}
