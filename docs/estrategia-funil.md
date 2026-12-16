@@ -8,3 +8,9 @@
   Planejador do Google (volume real) -> LLM classifica etapa/assunto -> mix 7 topo / 4 meio / 2 fundo por nicho -> pautas `origem: funil`
   na frente da fila. `writer.py` recebe o bloco de estrategia da etapa. Cada produto novo deve ter o campo `nicho` em `produtos.json`.
 - Texto sempre em linguagem de bem-estar, sem promessa de cura; temas sensiveis continuam fora da fila automatica.
+
+## Regra de produtos (dono): VOLUME acima de preco
+- Nao restringir produto por valor de comissao. Em cada pais ligar TODAS as ofertas de saude/bem-estar nao sensiveis disponiveis (qualquer rede, qualquer payout),
+  porque mais produtos = mais artigos com solucao encaixada = mais cliques e conversoes. O payout so serve de informacao/desempate, nunca de filtro.
+- Fora apenas: temas sensiveis (diabetes, pressao, emagrecimento, colesterol, cannabis, potencia/saude do homem, prostata), farmacos com receita e produtos nao relacionados a saude (acessorios, gadgets).
+- Para cada produto novo preencher `nicho` e `topics` no idioma do site em `data/<blog>/produtos.json`; a inteligencia de funil agrupa por `nicho`.
