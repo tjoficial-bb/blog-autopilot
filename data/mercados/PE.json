@@ -1,7 +1,7 @@
 {
   "pais": "PE",
   "idioma": "es",
-  "data": "2026-12-15",
+  "data": "2026-12-16",
   "temas": [
     {
       "tema": "prostata",
@@ -547,11 +547,258 @@
           "volume": 260
         }
       ]
+    },
+    {
+      "tema": "hipertensao",
+      "volume": 18150,
+      "cpc": 1.2,
+      "grandes_pct": null,
+      "melhores": [
+        {
+          "keyword": "sintomas de presion alta",
+          "volume": 5400
+        },
+        {
+          "keyword": "presion alta sintomas",
+          "volume": 3600
+        },
+        {
+          "keyword": "sintomas tension alta",
+          "volume": 3600
+        },
+        {
+          "keyword": "síntomas de presión alta en mujeres",
+          "volume": 1300
+        }
+      ]
+    },
+    {
+      "tema": "psoriase",
+      "volume": 4670,
+      "cpc": 0.8,
+      "grandes_pct": null,
+      "melhores": [
+        {
+          "keyword": "psoriasis tratamiento",
+          "volume": 1300
+        },
+        {
+          "keyword": "psoriasis en el cuero cabelludo",
+          "volume": 590
+        },
+        {
+          "keyword": "psoriasis en la cabeza",
+          "volume": 390
+        },
+        {
+          "keyword": "psoriasis cabeza",
+          "volume": 390
+        }
+      ]
+    },
+    {
+      "tema": "saude-mulher",
+      "volume": 50,
+      "cpc": null,
+      "grandes_pct": null,
+      "melhores": [
+        {
+          "keyword": "remedios caseros para los bochornos nocturnos",
+          "volume": 50
+        }
+      ]
+    },
+    {
+      "tema": "saude-homem",
+      "volume": 70,
+      "cpc": null,
+      "grandes_pct": null,
+      "melhores": [
+        {
+          "keyword": "aumentador de testosterona",
+          "volume": 70
+        }
+      ]
+    },
+    {
+      "tema": "parasitas",
+      "volume": 1970,
+      "cpc": null,
+      "grandes_pct": null,
+      "melhores": [
+        {
+          "keyword": "oxiuros tratamiento",
+          "volume": 1300
+        },
+        {
+          "keyword": "síntomas de parásitos intestinales",
+          "volume": 210
+        },
+        {
+          "keyword": "gusanos en las heces en adultos",
+          "volume": 140
+        },
+        {
+          "keyword": "amebas tratamiento",
+          "volume": 110
+        }
+      ]
+    },
+    {
+      "tema": "cistite-bexiga",
+      "volume": 4310,
+      "cpc": 1.77,
+      "grandes_pct": null,
+      "melhores": [
+        {
+          "keyword": "vejiga hiperactiva",
+          "volume": 1900
+        },
+        {
+          "keyword": "cistitis sintomas",
+          "volume": 720
+        },
+        {
+          "keyword": "síntomas de cistitis",
+          "volume": 590
+        },
+        {
+          "keyword": "vejiga hiperactiva tratamiento",
+          "volume": 480
+        }
+      ]
+    },
+    {
+      "tema": "hemorroidas",
+      "volume": 16800,
+      "cpc": 1.88,
+      "grandes_pct": null,
+      "melhores": [
+        {
+          "keyword": "crema para hemorroides",
+          "volume": 5400
+        },
+        {
+          "keyword": "hemorroides tratamiento",
+          "volume": 1600
+        },
+        {
+          "keyword": "que es bueno para las hemorroides",
+          "volume": 1600
+        },
+        {
+          "keyword": "crema hemorroides",
+          "volume": 1300
+        }
+      ]
+    },
+    {
+      "tema": "fungo-unhas",
+      "volume": 35870,
+      "cpc": 1.9,
+      "grandes_pct": null,
+      "melhores": [
+        {
+          "keyword": "crema para hongos",
+          "volume": 12100
+        },
+        {
+          "keyword": "hongo en los pies",
+          "volume": 6600
+        },
+        {
+          "keyword": "crema para hongos en los pies",
+          "volume": 4400
+        },
+        {
+          "keyword": "hongos en las uñas",
+          "volume": 2400
+        }
+      ]
+    },
+    {
+      "tema": "imunidade",
+      "volume": 710,
+      "cpc": 1.01,
+      "grandes_pct": null,
+      "melhores": [
+        {
+          "keyword": "vitaminas para el sistema inmunologico",
+          "volume": 210
+        },
+        {
+          "keyword": "vitaminas para fortalecer el sistema inmunológico",
+          "volume": 140
+        },
+        {
+          "keyword": "vitaminas para las defensas bajas",
+          "volume": 90
+        },
+        {
+          "keyword": "vitaminas para subir las defensas",
+          "volume": 70
+        }
+      ]
+    },
+    {
+      "tema": "colesterol",
+      "volume": 3280,
+      "cpc": null,
+      "grandes_pct": null,
+      "melhores": [
+        {
+          "keyword": "colesterol bueno",
+          "volume": 880
+        },
+        {
+          "keyword": "pastillas colesterol",
+          "volume": 390
+        },
+        {
+          "keyword": "alimentos para bajar el colesterol",
+          "volume": 320
+        },
+        {
+          "keyword": "dieta para bajar el colesterol",
+          "volume": 260
+        }
+      ]
+    },
+    {
+      "tema": "acne",
+      "volume": 0,
+      "cpc": null,
+      "grandes_pct": null,
+      "melhores": []
+    },
+    {
+      "tema": "figado-rins",
+      "volume": 4560,
+      "cpc": 2.33,
+      "grandes_pct": null,
+      "melhores": [
+        {
+          "keyword": "dieta para el hígado graso",
+          "volume": 1300
+        },
+        {
+          "keyword": "frutas malas para el hígado graso",
+          "volume": 880
+        },
+        {
+          "keyword": "alimentos para higado graso",
+          "volume": 480
+        },
+        {
+          "keyword": "30 dias menus dieta para higado graso pdf",
+          "volume": 320
+        }
+      ]
     }
   ],
-  "buscas_mes": 81610,
-  "temas_feitos": 26,
-  "temas_total": 26,
+  "buscas_mes": 172050,
+  "temas_feitos": 38,
+  "temas_total": 38,
   "completo": true,
   "grandes_pct_medio": null
 }
