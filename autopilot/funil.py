@@ -26,7 +26,9 @@ MIX = {"topo": 7, "meio": 4, "fundo": 2}
 VOLUME_MIN = 50
 # nichos sensiveis: so medimos demanda, nunca entram na fila automatica (regra do dono)
 SENSIVEL = re.compile(r"pr[oó]stat|diabet|glic|glyc|hiper|hypert|presi[oó]n|pressure|blutdruck|colester|cholest|adelgaz|peso|weight|slim|diet|"
-                      r"abnehm|cannabis|cbd|potenc|erec|testost|impot|masculin|libido|hombre|\bmen\b|insulin|sobrepeso", re.I)
+                      r"abnehm|cannabis|cbd|potenc|erec|[ée]rection|testost|impot|masculin|libido|hombre|\bmen\b|insulin|sobrepeso|"
+                      r"minceur|maigr|amincis|poids|diab[eè]te|glyc[eé]mie|tension art|cholest[eé]rol|odchud|cukrzyc|ci[śs]nieni|nadci[śs]n|"
+                      r"schlank|blutzucker|bluthochdruck|[üu]bergewicht|obesidad|tensi[óo]n alta", re.I)
 
 SCHEMA_SEMENTES = {"type": "object", "properties": {"sementes": {"type": "array", "items": {"type": "string"}}}, "required": ["sementes"]}
 SCHEMA_CLASSE = {"type": "object", "properties": {"itens": {"type": "array", "items": {"type": "object", "properties": {
