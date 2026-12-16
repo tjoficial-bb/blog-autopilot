@@ -279,7 +279,7 @@ def read_json_safe(p):
 
 def main() -> None:
     ap = argparse.ArgumentParser(description="Blog Autopilot")
-    ap.add_argument("acao", choices=["pins","amazon-titulos","titulos-cliques","videos","impacto","links-afiliado","pilares","resumo-semanal","youtube","amazon-links","publicar-post","apagar-post","despublicar","amazon-pautas","check", "analisar", "pautas", "escrever", "diario", "pedidos", "atualizar", "nicho", "ofertas", "catalogo", "produto-pautas", "arrumar-wp", "rascunhos", "aprovar", "seo", "indexar", "capas", "config-site", "bing", "duplicados", "confianca", "links-internos", "minutos-registrar", "minutos-ok", "idioma", "concorrencia", "links", "trocar-link", "volumes", "expandir", "backlinks", "consumo", "lead-config", "aluguel-ranking", "aluguel-estrategia", "aluguel-conectar", "aluguel-relatorio", "dominio", "aluguel-landing", "corrigir-textos", "refazer-layout", "remover-trechos", "ga4", "plugin", "home", "indexar-auto", "acoes-auto", "conteudo-auto", "gsc-diario", "plataformas", "awin", "seo-proprio", "ajustes-wp", "seo-saude", "hreflang", "logo", "configuracoes", "velocidade", "ofertas-drcash", "temas", "temas-decidir", "velocidade-auto", "adsense-nichos", "dominios-expirados", "aluguel-palavras", "aluguel-cobertura", "adsense-pronto", "concorrentes-aluguel", "adulto-estrutura", "adulto-pesquisa", "adulto-serp", "mercados", "posicoes", "ativo-lote", "wp-teste", "tema", "marca", "serp", "fotos", "stats", "crm-acesso", "tendencias", "backlinks-enviar", "smartadv", "italia", "neuron-projetos", "https-teste"])
+    ap.add_argument("acao", choices=["pins","amazon-titulos","titulos-cliques","videos","impacto","links-afiliado","pilares","resumo-semanal","youtube","amazon-links","publicar-post","apagar-post","despublicar","amazon-pautas","check", "analisar", "pautas", "escrever", "diario", "pedidos", "atualizar", "nicho", "ofertas", "catalogo", "produto-pautas", "arrumar-wp", "rascunhos", "aprovar", "seo", "indexar", "capas", "config-site", "bing", "duplicados", "confianca", "links-internos", "minutos-registrar", "minutos-ok", "idioma", "concorrencia", "links", "trocar-link", "volumes", "expandir", "backlinks", "consumo", "lead-config", "aluguel-ranking", "aluguel-estrategia", "aluguel-conectar", "aluguel-relatorio", "dominio", "aluguel-landing", "corrigir-textos", "refazer-layout", "remover-trechos", "ga4", "plugin", "home", "indexar-auto", "acoes-auto", "conteudo-auto", "gsc-diario", "plataformas", "awin", "seo-proprio", "ajustes-wp", "seo-saude", "hreflang", "logo", "configuracoes", "velocidade", "ofertas-drcash", "temas", "temas-decidir", "velocidade-auto", "adsense-nichos", "dominios-expirados", "aluguel-palavras", "aluguel-cobertura", "adsense-pronto", "concorrentes-aluguel", "adulto-estrutura", "adulto-pesquisa", "adulto-serp", "mercados", "posicoes", "ativo-lote", "wp-teste", "tema", "marca", "serp", "fotos", "stats", "crm-acesso", "tendencias", "backlinks-enviar", "smartadv", "italia", "neuron-projetos", "https-teste", "funil"])
     ap.add_argument("blog", nargs="?")
     ap.add_argument("--kw", help="palavra-chave especifica (pula a fila)")
     ap.add_argument("--n", type=int, default=30, help="quantas pautas gerar")
@@ -477,6 +477,12 @@ def main() -> None:
         n = int(args.kw) if (args.kw or "").isdigit() else (100000 if (args.kw or "") in ("fila", "tudo") else 30)
         if _area(b) == "ativo":
             print(f"[{args.blog}] afiliado:", ativo.ligar(b))
+            if len(_rj(b.data_dir / "queue.json", [])) < min(n, 5):   # fila acabou: planeja por DOR/NICHO e etapa do funil (autopilot/funil.py)
+                try:
+                    from autopilot import funil as _fn
+                    print(f"[{args.blog}] funil:", *_fn.planejar(b), sep="\n  ")
+                except Exception as _e:  # noqa: BLE001
+                    print(f"[{args.blog}] funil falhou: {str(_e)[:120]}")
             if len(_rj(b.data_dir / "queue.json", [])) < min(n, 5):   # so planeja pautas novas se a fila acabou
                 print(f"[{args.blog}] fila com", ativo.planejar(b, min(n, 30)), "pautas")
         from autopilot import progresso as _pg
@@ -1163,6 +1169,14 @@ def main() -> None:
                 print(f"[{key}]", *posicoes.rodar(b, max_por_dia=int(args.n) if args.n != 30 else 60))
             except Exception:  # noqa: BLE001
                 print(f"[{key}] ERRO posicoes: {traceback.format_exc()[-300:]}")
+        return
+
+    if args.acao == "funil":
+        from autopilot import funil as _funil
+        from autopilot.areas import area as _ar
+        alvo = [blogs[args.blog]] if args.blog else [b for b in blogs.values() if _ar(b) == "ativo"]
+        for b in alvo:
+            print(f"[{b.key}]", *_funil.planejar(b), sep="\n  ", flush=True)
         return
 
     if args.acao == "https-teste":

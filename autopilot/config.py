@@ -29,6 +29,7 @@ class Product:
     network: str = ""
     sales_page: str = ""
     image_url: str = ""
+    nicho: str = ""   # dor/nicho que o produto resolve (alimenta a inteligencia de funil)
 
     def __post_init__(self):
         # o rastreador da AdCombo abre tambem em HTTPS; o navegador alerta quando o link e http://

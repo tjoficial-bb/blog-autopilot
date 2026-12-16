@@ -4,7 +4,7 @@ from __future__ import annotations
 import re
 from typing import Any
 
-from . import llm
+from . import funil, llm
 from .config import Blog, Product
 from .cta import CTA_COPY_SCHEMA
 from .design import COMPONENT_GUIDE
@@ -194,7 +194,7 @@ FOCO LOCAL: o artigo e para quem mora ou precisa do servico em {pal['cidade']}{'
 PALAVRA-CHAVE PRINCIPAL: {item['keyword']}
 Secundárias: {item.get('secondary')}
 Intenção de busca: {item.get('intent')} | Tipo: {item.get('article_type')}
-Ângulo único: {item.get('angle')}
+Ângulo único: {item.get('angle')}{funil.bloco_prompt(item)}
 Tamanho: NO MÍNIMO {wc} palavras de texto corrido no html (sem contar FAQ e CTAs).
 Conteúdo denso e útil — profundidade, exemplos, tabelas e passo a passo; nada de enchimento.
 
