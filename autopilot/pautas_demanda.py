@@ -32,8 +32,8 @@ GUIA = re.compile(r"\b(best|top|review|reviews|vs|versus|compare|comparison|supp
                   r"\b(najlepsze|opinie|suplement|suplementy|jak)\b", re.I)
 
 
-def _escolher(pais: str, op: dict, por_tema: int = 3, temas: int = 7) -> list[dict]:
-    """Buscas de cauda longa (100 a 6000/mes), de guia/compra, sem termos de tratamento e sem quase-repetidas, por tema com demanda e oferta."""
+def _escolher(pais: str, op: dict, por_tema: int = 4, temas: int = 7) -> list[dict]:
+    """Por tema com demanda e oferta: 2 buscas de cauda curta (>6000/mes) + 4 de cauda longa (guia/compra primeiro), sem quase-repetidas."""
     lang = PAISES.get(pais, "en")
     sem = _sementes(lang)
     combos = [x for x in op.get("melhores_todos", []) if x["pais"] == pais and not x["sensivel"] and x["ofertas"] >= 2][:temas]
@@ -47,19 +47,25 @@ def _escolher(pais: str, op: dict, por_tema: int = 3, temas: int = 7) -> list[di
         cand = []
         for i in ideias:
             k, v = i["keyword"], i["volume"]
-            if not (100 <= v <= 6000) or TRATAMENTO.search(k) or PROIBIDOS.search(k) or len(k.split()) < 3:
+            if v < 100 or PROIBIDOS.search(k):  # tratamento, cura, remedio, comprimido, homeopatia: ENTRAM (so droga/receita/CBD ficam de fora)
                 continue
             guia = bool(GUIA.search(k)) or bool(COMPRA.search(k))
-            cand.append((math.log10(v + 10) * (2 if COMPRA.search(k) else 1.4 if guia else 0.6), i, guia))
-        cand.sort(key=lambda t: -t[0])
+            cand.append((math.log10(v + 10) * (2 if COMPRA.search(k) else 1.4 if guia else 1.0), i, guia))
         esc: list[dict] = []
-        for _, i, guia in cand:
-            tk = _tokens(i["keyword"])
-            if any(len(tk & _tokens(y["keyword"])) / max(1, len(tk | _tokens(y["keyword"]))) >= 0.5 for y in out + esc):
-                continue
-            esc.append({"keyword": i["keyword"], "volume": i["volume"], "tema": c["tema"], "ofertas": c["ofertas"], "cpc": i.get("cpc"), "guia": guia})
-            if len(esc) >= por_tema:
-                break
+
+        def _pegar(lista, n):
+            for _, i, guia in lista:
+                if n <= 0:
+                    break
+                tk = _tokens(i["keyword"])
+                if any(len(tk & _tokens(y["keyword"])) / max(1, len(tk | _tokens(y["keyword"]))) >= 0.5 for y in out + esc):
+                    continue
+                esc.append({"keyword": i["keyword"], "volume": i["volume"], "tema": c["tema"], "ofertas": c["ofertas"], "cpc": i.get("cpc"),
+                            "guia": guia, "cauda": "curta" if i["volume"] > 6000 else "longa"})
+                n -= 1
+
+        _pegar(sorted([t for t in cand if t[1]["volume"] > 6000], key=lambda t: -t[1]["volume"]), 2)   # cauda curta: os maiores volumes
+        _pegar(sorted([t for t in cand if t[1]["volume"] <= 6000], key=lambda t: -t[0]), por_tema)      # cauda longa: guia/compra primeiro
         out += esc
     return out
 
