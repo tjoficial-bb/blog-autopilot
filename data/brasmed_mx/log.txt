@@ -1233,3 +1233,15 @@ requests.exceptions.HTTPError: 500 Server Error: Internal Server Error for url: 
     raise HTTPError(http_error_msg, response=self)
 requests.exceptions.HTTPError: 500 Server Error: Internal Server Error for url: https://brasmed.com.mx/wp-json/wp/v2/categories?search=Circulaci%C3%B3n%2C+Articulaciones+y+Dolor&per_page=100
 
+[2026-12-16T21:25:49] == Artigo: 'artritis'
+[2026-12-16T21:25:49] Produto: Artex
+[2026-12-16T21:25:52] NeuronWriter indisponivel (429 Client Error: Too Many Requests for url: https://app.neuronwriter.com/neuron-api/0.5/writer/new-query); usando briefing proprio
+[2026-12-16T21:25:52] Briefing proprio pronto: 47 termos, meta ~2750 palavras
+[2026-12-16T21:26:26] Rascunho escrito: 1788 palavras
+[2026-12-16T21:26:26] Rodada 0: nota=77.6 | palavras=1788 | promessas proibidas=0
+[2026-12-16T21:26:26] Termos do NeuronWriter faltando: 17 -> inflamación articular, lupus, calor en la articulación, terapia física, dieta antiinflamatoria, lesiones articulares, prótesis articular, compresas calientes o frías, automanejo, crisis de dolor, remisión, Lupus eritematoso sistémico, Reumatología, Universidad de Navarra, Instituto Nacional de Salud de Estados Unidos (NIH)
+[2026-12-16T21:26:38] Revisado: Se añadieron secciones nuevas sobre diferencia de dolor articular, crisis de dolor, remisión, terapia física, compresas calientes o frías, prótesis articular, dieta antiinflamatoria, lesiones articula
+[2026-12-16T21:26:38] Rodada 1: nota=96.1 | palavras=2584 | promessas proibidas=0
+[2026-12-16T21:26:45] Imagens: capa + 3 imagens no corpo
+[2026-12-16T21:26:45] Publicacao direta BLOQUEADA pela trava de qualidade (frases de promessa proibidas): fica como rascunho
+[2026-12-16T21:26:47] WordPress: post 935 salvo como 'draft'
