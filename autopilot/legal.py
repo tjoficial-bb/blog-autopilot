@@ -246,3 +246,45 @@ def rodape_google(blog: Blog, links: list[tuple[str, str]]) -> str:
                         json={"rodape_legal": [{"t": t, "u": u} for t, u in links]}, timeout=60)
     r.raise_for_status()
     return f"Rodape legal gravado: {r.json().get('rodape_legal')}"
+
+
+MENTIONS = {
+    "fr": """<h2>Éditeur du site</h2>
+<p>{empresa}<br>{endereco}<br>{cep_cidade}<br>{pais}</p>
+<p>E-mail : <a href="mailto:{email}">{email}</a><br>Directeur de la publication : {empresa}</p>
+<h2>Hébergement</h2>
+<p>Le site est hébergé par un prestataire d'hébergement WordPress ; ses coordonnées sont disponibles sur demande à l'adresse e-mail ci-dessus.</p>
+<h2>Liens d'affiliation</h2>
+<p>Ce site contient des liens d'affiliation. Lorsque vous achetez via l'un de ces liens, nous pouvons percevoir une commission, sans frais supplémentaires pour vous.</p>
+<h2>Avertissement santé</h2>
+<p>Les contenus sont fournis à titre informatif et ne remplacent pas l'avis d'un professionnel de santé. En cas de doute, consultez un médecin ou un pharmacien.</p>
+<h2>Propriété intellectuelle</h2>
+<p>Les textes et images de ce site sont protégés. Toute reproduction sans autorisation écrite est interdite.</p>
+<h2>Données personnelles</h2>
+<p>Voir notre politique de confidentialité et notre politique de cookies. Vous pouvez exercer vos droits RGPD en écrivant à l'adresse e-mail ci-dessus ; vous pouvez aussi saisir la CNIL.</p>""",
+}
+
+
+def empresa() -> dict[str, Any]:
+    import json
+    from pathlib import Path
+    f = Path(__file__).resolve().parents[1] / "config" / "empresa.json"
+    return json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+
+
+def mentions(blog: Blog) -> list[str]:
+    """Mentions legales (Franca) com os dados de config/empresa.json: cria ou atualiza a pagina e poe no rodape."""
+    import html as _h
+    import re
+    d = empresa()
+    for k in ("empresa", "endereco", "cep_cidade", "email"):
+        if not d.get(k):
+            raise ValueError(f"config/empresa.json sem '{k}'")
+    wp = WordPress(blog)
+    txt = MENTIONS["fr"].format(**{k: _h.escape(str(v)) for k, v in d.items()})
+    data = {"title": "Mentions légales", "slug": "mentions-legales", "content": txt, "status": "publish", "comment_status": "closed", "ping_status": "closed"}
+    atual = _page(wp, "mentions-legales")
+    r = wp.session.post(f"{wp.base}/pages/{atual['id']}" if atual else f"{wp.base}/pages", json=data, timeout=60)
+    r.raise_for_status()
+    page = r.json()
+    return [f"Mentions légales {'atualizada' if atual else 'criada'}: {page.get('link')}"]

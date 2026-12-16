@@ -256,6 +256,16 @@ def criar_paginas(blog) -> list[str]:
             msgs.append(f"página criada: {d['titulo']} ({r.json().get('link')})")
         except Exception as e:  # noqa: BLE001
             msgs.append(f"{nome}: não consegui criar ({str(e)[:120]})")
+    try:  # Impressum (DE/AT/CH) e Mentions legales (FR): so com os dados reais de config/empresa.json
+        from . import legal
+        emp = legal.empresa()
+        if emp:
+            if "impressum" in exigidas_do_blog(blog):
+                msgs += legal.impressum(blog, {**emp, "email": emp.get("email")}, publicar=True)
+            if "mentions" in exigidas_do_blog(blog):
+                msgs += legal.mentions(blog)
+    except Exception as e:  # noqa: BLE001
+        msgs.append(f"página da empresa: erro ({str(e)[:120]})")
     try:
         msgs.append(ligar_rodape(blog))
     except Exception as e:  # noqa: BLE001
