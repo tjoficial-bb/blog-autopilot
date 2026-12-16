@@ -1,0 +1,57 @@
+{
+  "blog": "brasmed_fr",
+  "quando": "2026-12-16T22:11:05",
+  "feito": [
+    "Comentarios e pings desligados por padrao (alterado)",
+    "Comentarios/pings fechados em 0 posts e paginas",
+    "8 categorias criadas/atualizadas; 35 posts organizados",
+    "Categoria padrao: Digestion et intestin"
+  ],
+  "manual": [
+    "Configuracoes > Leitura: DESMARCAR 'Evitar que mecanismos de busca indexem este site'",
+    "Configuracoes > Links permanentes: usar 'Nome do post' (/%postname%/)",
+    "Configuracoes > Discussao: desmarcar 'Tentar notificar blogs vinculados' (pings de saida)"
+  ],
+  "categorias": [
+    {
+      "name": "Digestion et intestin",
+      "slug": "digestion-intestin",
+      "description": "Conseils et explications sur la santé digestive, l'intestin irritable, les ballonnements et la flore intestinale."
+    },
+    {
+      "name": "Stress et sommeil",
+      "slug": "stress-sommeil",
+      "description": "Comprendre le stress, l'anxiété et les moyens naturels de retrouver calme et qualité de sommeil."
+    },
+    {
+      "name": "Articulations et douleurs",
+      "slug": "articulations-douleurs",
+      "description": "Causes, symptômes et solutions pour soulager les douleurs articulaires, l'arthrose et les genoux douloureux."
+    },
+    {
+      "name": "Santé urinaire et intime",
+      "slug": "sante-urinaire-intime",
+      "description": "Informations claires sur la cystite, les infections urinaires et les problèmes de santé intime."
+    },
+    {
+      "name": "Hémorroïdes et santé anale",
+      "slug": "hemorroides-sante-anale",
+      "description": "Symptômes, causes et traitements des hémorroïdes pour mieux comprendre et soulager les crises."
+    },
+    {
+      "name": "Ménopause et hormones",
+      "slug": "menopause-hormones",
+      "description": "Bouffées de chaleur, douleurs et conseils pour traverser la ménopause sereinement."
+    },
+    {
+      "name": "Peau et immunité",
+      "slug": "peau-immunite",
+      "description": "Psoriasis, renforcement du système immunitaire et habitudes pour rester en bonne santé."
+    },
+    {
+      "name": "Poids et métabolisme",
+      "slug": "poids-metabolisme",
+      "description": "Glycémie, perte de poids et équilibre métabolique expliqués simplement."
+    }
+  ]
+}
