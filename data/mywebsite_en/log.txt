@@ -1743,3 +1743,26 @@ requests.exceptions.ConnectionError: HTTPSConnectionPool(host='mywebsiteofficial
     raise ConnectionError(e, request=request)
 requests.exceptions.ConnectionError: HTTPSConnectionPool(host='mywebsiteofficial.com', port=443): Max retries exceeded with url: /wp-json/wp/v2/categories?search=Prostate+%26+Urinary+Health&per_page=100 (Caused by NewConnectionError("HTTPSConnection(host='mywebsiteofficial.com', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable"))
 
+[2026-12-16T22:26:33] == Artigo: 'Nature Made Vitamin review'
+[2026-12-16T22:26:33] Produto: ProvaDent
+[2026-12-16T22:28:36] NeuronWriter indisponivel (429 Client Error: Too Many Requests for url: https://app.neuronwriter.com/neuron-api/0.5/writer/new-query); usando briefing proprio
+[2026-12-16T22:28:36] Briefing proprio pronto: 49 termos, meta ~2750 palavras
+[2026-12-16T22:29:01] Rascunho escrito: 1558 palavras
+[2026-12-16T22:29:01] Rodada 0: nota=60.0 | palavras=1558 | promessas proibidas=0
+[2026-12-16T22:29:01] Termos do NeuronWriter faltando: 30 -> USP verified, dietary supplement, FDA regulation, vitamin D3, cholecalciferol, fish oil omega-3, gummy vitamins, NSF Certified, allergen-free, recommended daily value, upper intake level, iron-related stomach upset, drug interactions, consult your doctor, pregnancy
+[2026-12-16T22:29:19] Revisado: Adicionadas novas seções H2 em formato pergunta-resposta cobrindo: quem deve/não deve usar, USP vs FDA, vitamina D3 (cholecalciferol), omega-3 de peixe, valor diário recomendado e nível máximo de inge
+[2026-12-16T22:29:19] Rodada 1: nota=88.8 | palavras=2852 | promessas proibidas=0
+[2026-12-16T22:35:20] Imagens falharam (artigo segue sem): HTTPSConnectionPool(host='mywebsiteofficial.com', port=443): Max retries exceeded with url: /wp-json/wp/v2/media (Caused by NewConnectionError("HTTPSConnection(host='mywebsiteofficial.com', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable"))
+[2026-12-16T22:39:20] Capa de reserva falhou: HTTPSConnectionPool(host='mywebsiteofficial.com', port=443): Max retries exceeded with url: /wp-json/wp/v2/media (Caused by NewConnectionError("HTTPSConnection(host='mywebsiteofficial.com', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable"))
+[2026-12-16T22:43:39] Layout 'produto' (fisico) aplicado no artigo
+[2026-12-16T22:44:39] ERRO no lote (Nature Made Vitamin review): ConnectionError: HTTPSConnectionPool(host='mywebsiteofficial.com', port=443): Max retries exceeded with url: /wp-json/wp/v2/categories?search=Prostate+%26+Urinary+Health&per_page=100 (Caused by NewConnectionError("HTTPSConnection(host='mywebsiteofficial.com', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable"))
+[2026-12-16T22:44:39] n/3.12.16/x64/lib/python3.12/site-packages/requests/sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/requests/sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/requests/adapters.py", line 729, in send
+    raise ConnectionError(e, request=request)
+requests.exceptions.ConnectionError: HTTPSConnectionPool(host='mywebsiteofficial.com', port=443): Max retries exceeded with url: /wp-json/wp/v2/categories?search=Prostate+%26+Urinary+Health&per_page=100 (Caused by NewConnectionError("HTTPSConnection(host='mywebsiteofficial.com', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable"))
+
