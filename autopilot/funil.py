@@ -12,8 +12,8 @@ Para cada nicho: sementes da dor -> Planejador de Palavras do Google (volume rea
 Roda sozinho quando a fila de um blog de afiliado acaba (run.py diario) e pelo painel/Actions: `funil <blog>`."""
 from __future__ import annotations
 
-import math
-from datetime import datetime
+import re
+from datetime import datetime, timedelta
 
 from . import google_ads, keywords, llm
 from .config import Blog
@@ -24,6 +24,9 @@ from .storage import read_json, write_json
 # quantas pautas por etapa e por nicho (rodada); o mix privilegia topo e meio, onde esta a maior parte das buscas
 MIX = {"topo": 7, "meio": 4, "fundo": 2}
 VOLUME_MIN = 50
+# nichos sensiveis: so medimos demanda, nunca entram na fila automatica (regra do dono)
+SENSIVEL = re.compile(r"pr[oó]stat|diabet|glic|glyc|hiper|hypert|presi[oó]n|pressure|blutdruck|colester|cholest|adelgaz|peso|weight|slim|diet|"
+                      r"abnehm|cannabis|cbd|potenc|erec|testost|impot|masculin|libido|hombre|\bmen\b|insulin|sobrepeso", re.I)
 
 SCHEMA_SEMENTES = {"type": "object", "properties": {"sementes": {"type": "array", "items": {"type": "string"}}}, "required": ["sementes"]}
 SCHEMA_CLASSE = {"type": "object", "properties": {"itens": {"type": "array", "items": {"type": "object", "properties": {
@@ -78,7 +81,7 @@ def _angulo(etapa: str, nicho: str, prod_nome: str, kw: str) -> str:
     return base + " Linguagem de bem-estar, sem promessa de cura."
 
 
-def planejar(blog: Blog, por_nicho: bool = True, max_nichos: int = 6) -> list[str]:
+def planejar(blog: Blog, por_nicho: bool = True, max_nichos: int = 15) -> list[str]:
     """Gera pautas de funil para cada nicho do blog e poe na FRENTE da fila. Devolve o log."""
     log: list[str] = []
     lang = PAISES.get(blog.country, blog.language_code)
@@ -88,7 +91,17 @@ def planejar(blog: Blog, por_nicho: bool = True, max_nichos: int = 6) -> list[st
     toks_ja = [_tokens(q.get("keyword", "")) for q in fila + hist if isinstance(q, dict)]
     agora = datetime.now().isoformat(timespec="seconds")
     novas: list[dict] = []
+    feitos = read_json(blog.data_dir / "funil.json", {})
     for nicho, prods in list(nichos(blog).items())[:max_nichos]:
+        if SENSIVEL.search(nicho) or SENSIVEL.search(" ".join(prods[0].topics[:2])):
+            log.append(f"{nicho}: sensivel, fora da fila automatica")
+            continue
+        try:
+            if datetime.now() - datetime.fromisoformat(feitos.get(nicho, "2000-01-01")) < timedelta(days=30):
+                log.append(f"{nicho}: ja planejado nos ultimos 30 dias")
+                continue
+        except ValueError:
+            pass
         try:
             sem = _sementes(blog, nicho, prods)
             ideias = google_ads.keyword_ideas(sem, blog.country, lang, limit=300)
@@ -122,6 +135,7 @@ def planejar(blog: Blog, por_nicho: bool = True, max_nichos: int = 6) -> list[st
                           "priority": {"topo": 90, "meio": 91, "fundo": 92}[e], "product_id": prod.id, "category": "",
                           "volume": c["volume"], "difficulty": None, "cpc": c.get("cpc"), "funil": e, "assunto": c["assunto"],
                           "origem": "funil", "added_at": agora})
+        feitos[nicho] = agora
         log.append(f"{nicho}: {cont['topo']} topo, {cont['meio']} meio, {cont['fundo']} fundo (de {len(cand)} buscas com demanda)")
     if novas:
         # intercala as etapas para o blog nao publicar so topo ou so fundo em sequencia
@@ -130,6 +144,7 @@ def planejar(blog: Blog, por_nicho: bool = True, max_nichos: int = 6) -> list[st
         mix = [x for trio in zip(*[[q for q in novas if q["funil"] == e] for e in ("topo", "meio", "fundo")]) for x in trio]
         mix += [q for q in novas if q not in mix]
         write_json(blog.data_dir / "queue.json", mix + [q for q in fila if q.get("origem") != "funil" or q["keyword"] not in {n["keyword"] for n in mix}])
+    write_json(blog.data_dir / "funil.json", feitos)
     log.append(f"[{blog.key}] {len(novas)} pautas de funil na frente da fila")
     return log
 
