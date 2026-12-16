@@ -1207,3 +1207,29 @@ RuntimeError: 'lutemax 2020 para qué sirve' tem a mesma intencao de busca do po
     raise HTTPError(http_error_msg, response=self)
 requests.exceptions.HTTPError: 500 Server Error: Internal Server Error for url: https://brasmed.com.mx/wp-json/wp/v2/tags?search=artritis&per_page=100
 
+[2026-12-16T21:24:47] == Artigo: 'artritis'
+[2026-12-16T21:24:47] Produto: Artex
+[2026-12-16T21:24:50] NeuronWriter indisponivel (429 Client Error: Too Many Requests for url: https://app.neuronwriter.com/neuron-api/0.5/writer/new-query); usando briefing proprio
+[2026-12-16T21:24:50] Briefing proprio pronto: 47 termos, meta ~2750 palavras
+[2026-12-16T21:25:22] Rascunho escrito: 1646 palavras
+[2026-12-16T21:25:22] Rodada 0: nota=77.6 | palavras=1646 | promessas proibidas=0
+[2026-12-16T21:25:22] Termos do NeuronWriter faltando: 17 -> lupus, limitación de movimiento, fatiga, ortopedista, terapia física, dieta antiinflamatoria, envejecimiento, prótesis articular, automanejo, calidad de vida, remisión, Lupus eritematoso sistémico, Velocidad de sedimentación globular, Universidad de Navarra, Instituto Nacional de Salud de Estados Unidos (NIH)
+[2026-12-16T21:25:35] Revisado: Se añadieron seis bloques nuevos con ejemplos prácticos, errores comunes, para quién es y no es la guía, y respuestas sobre especialistas y datos oficiales. Se incorporaron de forma natural los términ
+[2026-12-16T21:25:35] Rodada 1: nota=98.7 | palavras=2415 | promessas proibidas=0
+[2026-12-16T21:25:41] Imagens falharam (artigo segue sem): 500 Server Error: Internal Server Error for url: https://brasmed.com.mx/wp-json/wp/v2/media
+[2026-12-16T21:25:41] Capa de reserva falhou: 500 Server Error: Internal Server Error for url: https://brasmed.com.mx/wp-json/wp/v2/media
+[2026-12-16T21:25:41] Publicacao direta BLOQUEADA pela trava de qualidade (frases de promessa proibidas): fica como rascunho
+[2026-12-16T21:25:41] ERRO no lote (almorranas): HTTPError: 500 Server Error: Internal Server Error for url: https://brasmed.com.mx/wp-json/wp/v2/categories?search=Circulaci%C3%B3n%2C+Articulaciones+y+Dolor&per_page=100
+[2026-12-16T21:25:41] ^^
+  File "/home/runner/work/blog-autopilot/blog-autopilot/autopilot/pipeline.py", line 500, in run_one
+    post = wp.create_post(
+           ^^^^^^^^^^^^^^^
+  File "/home/runner/work/blog-autopilot/blog-autopilot/autopilot/wordpress.py", line 133, in create_post
+    data["categories"] = [self.ensure_term("categories", category)]
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/blog-autopilot/blog-autopilot/autopilot/wordpress.py", line 79, in ensure_term
+    r.raise_for_status()
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 500 Server Error: Internal Server Error for url: https://brasmed.com.mx/wp-json/wp/v2/categories?search=Circulaci%C3%B3n%2C+Articulaciones+y+Dolor&per_page=100
+
