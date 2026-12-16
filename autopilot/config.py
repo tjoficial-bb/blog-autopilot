@@ -30,6 +30,11 @@ class Product:
     sales_page: str = ""
     image_url: str = ""
 
+    def __post_init__(self):
+        # o rastreador da AdCombo abre tambem em HTTPS; o navegador alerta quando o link e http://
+        if self.hoplink.startswith("http://erhhewrh.cc"):
+            self.hoplink = "https://" + self.hoplink[len("http://"):]
+
     def link(self, tracking_id: str) -> str:
         """Link de afiliado com ID de rastreio por artigo (para saber qual artigo vendeu)."""
         if self.network == "digistore24" or "checkout-ds24.com/redir/" in self.hoplink:
