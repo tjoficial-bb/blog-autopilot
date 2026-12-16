@@ -1,0 +1,127 @@
+{
+  "atualizado": "2026-12-16T18:32:59",
+  "publicados": 30,
+  "meta": 30,
+  "pct": 74,
+  "pronto": false,
+  "itens": [
+    {
+      "id": "artigos",
+      "rotulo": "30 artigos publicados",
+      "ok": true,
+      "detalhe": "30 no ar",
+      "peso": 3
+    },
+    {
+      "id": "tamanho",
+      "rotulo": "Artigos com conteúdo de verdade (mais de 800 palavras)",
+      "ok": true,
+      "detalhe": "mediana de 2340 palavras; 0 artigo(s) com menos de 600",
+      "peso": 1
+    },
+    {
+      "id": "pg_sobre",
+      "rotulo": "Página: À propos",
+      "ok": true,
+      "detalhe": "https://brasmed.fr/a-propos/",
+      "peso": 2,
+      "criavel": false
+    },
+    {
+      "id": "pg_contato",
+      "rotulo": "Página: Contact",
+      "ok": false,
+      "detalhe": "falta (informe o e-mail de contato)",
+      "peso": 2,
+      "criavel": false
+    },
+    {
+      "id": "pg_privacidade",
+      "rotulo": "Página: Politique de confidentialité",
+      "ok": true,
+      "detalhe": "https://brasmed.fr/politique-de-confidentialite-extension-imc/",
+      "peso": 2,
+      "criavel": false
+    },
+    {
+      "id": "pg_termos",
+      "rotulo": "Página: Conditions d'utilisation et avertissement",
+      "ok": false,
+      "detalhe": "falta",
+      "peso": 2,
+      "criavel": true
+    },
+    {
+      "id": "pg_afiliados",
+      "rotulo": "Página: Transparence et liens d'affiliation",
+      "ok": true,
+      "detalhe": "https://brasmed.fr/transparence-et-liens-d-affiliation/",
+      "peso": 2,
+      "criavel": false
+    },
+    {
+      "id": "pg_cookies",
+      "rotulo": "Página: Politique de cookies",
+      "ok": true,
+      "detalhe": "https://brasmed.fr/politique-de-cookies/",
+      "peso": 2,
+      "criavel": false
+    },
+    {
+      "id": "pg_mentions",
+      "rotulo": "Página: Mentions légales",
+      "ok": false,
+      "detalhe": "falta (precisa do seu nome e endereço reais: crie à mão)",
+      "peso": 2,
+      "criavel": false
+    },
+    {
+      "id": "https",
+      "rotulo": "Site em HTTPS",
+      "ok": true,
+      "detalhe": "https://brasmed.fr",
+      "peso": 1
+    },
+    {
+      "id": "noindex",
+      "rotulo": "Site aberto para o Google (sem noindex)",
+      "ok": true,
+      "detalhe": "ok",
+      "peso": 3
+    },
+    {
+      "id": "menu",
+      "rotulo": "Páginas obrigatórias ligadas no menu ou no rodapé",
+      "ok": false,
+      "detalhe": "1 de 4 aparecem na página inicial; coloque no menu ou rodapé (Aparência > Menus)",
+      "peso": 1
+    },
+    {
+      "id": "robots",
+      "rotulo": "robots.txt não bloqueia o site",
+      "ok": true,
+      "detalhe": "ok",
+      "peso": 2
+    },
+    {
+      "id": "sitemap",
+      "rotulo": "Mapa do site (sitemap) disponível",
+      "ok": true,
+      "detalhe": "https://brasmed.fr/wp-sitemap.xml",
+      "peso": 1
+    },
+    {
+      "id": "autor",
+      "rotulo": "Autor e equipe definidos",
+      "ok": true,
+      "detalhe": "Rédaction Brasmed",
+      "peso": 1
+    }
+  ],
+  "lembretes": [
+    "Domínio com alguns meses de vida e tráfego já ajudam na aprovação.",
+    "Depois de aprovado: coloque o arquivo ads.txt na raiz do site (o AdSense mostra a linha).",
+    "Sites que falam de saúde precisam de aviso legal claro e conteúdo sem promessa de cura.",
+    "Para visitantes da Europa e do Reino Unido, use um aviso de cookies com consentimento antes de ligar os anúncios."
+  ]
+}
