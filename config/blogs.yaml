@@ -92,8 +92,8 @@ blogs:
     country: ES
     neuron_language: Spanish
     neuron_engine: google.es
-    neuron_project: ""
-    use_neuronwriter: false         # ligar quando o projeto NeuronWriter da Espanha existir
+    neuron_project: e0f8abe6b0f3f4d8
+    use_neuronwriter: true
     weekdays: [0, 2, 4]             # novos: seg, qua, sex
     refresh_weekdays: [6]           # atualiza post antigo: dom
     gsc_property: sc-domain:brasmed.es
