@@ -11,14 +11,14 @@ from .storage import now, read_json, write_json
 
 # categoria/nicho (texto livre das redes) -> tema do mercados.py
 REGRAS = [
-    (r"prostat", "prostata"), (r"joint|gelenk|articul|arthr|arthro|knee", "articulacoes"), (r"hearing|tinnitus|audi|gehör|ear", "zumbido-audicao"),
-    (r"eyesight|vision|augen|vista|visao", "visao"), (r"varic|venen|circula|leg", "circulacao-varizes"), (r"weight|diet|abnehm|slim", "emagrecer"),
+    (r"prostat", "prostata"), (r"joint|gelenk|articul|arthr|arthro|knee", "articulacoes"), (r"hearing|tinnitus|audi|gehör|\bears?\b", "zumbido-audicao"),
+    (r"eyesight|vision|augen|vista|visao", "visao"), (r"varic|venen|circula|\blegs?\b", "circulacao-varizes"), (r"weight|diet|abnehm|slim", "emagrecer"),
     (r"diabet|blutzucker|glucose|sugar|glic", "glicemia"), (r"hypertens|bluthochdruck|blood pressure|cardio", "hipertensao"),
     (r"psoria", "psoriase"), (r"parasit", "parasitas"), (r"cystit|blase|bladder|kidney", "cistite-bexiga"), (r"hemorrh|hemorr", "hemorroidas"),
     (r"fungus|fungo|nail", "fungo-unhas"), (r"hair|haar|cabelo", "queda-cabelo"), (r"women|menopaus|mulher", "saude-mulher"),
     (r"immun", "imunidade"), (r"cholesterol|colest", "colesterol"), (r"acne", "acne"), (r"liver|leber|figado", "figado-rins"),
-    (r"sleep|schlaf|sono|insomn", "sono"), (r"memory|brain|neuro|memoria|cogni", "memoria"), (r"stomach|gut|digest|probio|magen", "digestao"),
-    (r"anti-?age|skin|beauty|wrinkle|pele", "pele-antiidade"), (r"potency|enlarg|libido|male|men's", "saude-homem"),
+    (r"sleep|schlaf|\bsono\b|insomn", "sono"), (r"memory|brain|neuro|memoria|cogni", "memoria"), (r"stomach|gut|digest|probio|magen", "digestao"),
+    (r"anti-?age|skin|beauty|wrinkle|pele", "pele-antiidade"), (r"potency|enlarg|libido|\bmale\b|men's", "saude-homem"),
 ]
 PAIS = {"USA": "US", "UK": "GB"}
 
