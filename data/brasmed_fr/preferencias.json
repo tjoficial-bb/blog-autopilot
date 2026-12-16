@@ -1,5 +1,33 @@
 {
   "tema_modelo": "revista",
   "home_page_id": 3010,
-  "layout_home": "portal"
+  "layout_home": "mosaico",
+  "publicar_novos_direto": false,
+  "aplicar_melhorias_direto": false,
+  "weekdays": [
+    1,
+    3,
+    5
+  ],
+  "refresh_weekdays": [
+    6
+  ],
+  "posts_por_dia": 1,
+  "cta_estilo": "ambos",
+  "aprovar_auto": false,
+  "trava_qualidade": true,
+  "nota_minima": 70,
+  "palavras_minimas": 1500,
+  "semanal_links": true,
+  "consertar_links": true,
+  "semanal_concorrencia": true,
+  "semanal_backlinks": true,
+  "backlinks_auto": false,
+  "backlinks_auto_limite": 5,
+  "amazon_tag": "",
+  "amazon_boxes": true,
+  "tipo_site": "info",
+  "areas_extra": [],
+  "layout_digital": "review",
+  "layout_pagina": "bridge"
 }
