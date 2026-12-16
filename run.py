@@ -279,7 +279,7 @@ def read_json_safe(p):
 
 def main() -> None:
     ap = argparse.ArgumentParser(description="Blog Autopilot")
-    ap.add_argument("acao", choices=["pins","amazon-titulos","titulos-cliques","videos","impacto","links-afiliado","pilares","resumo-semanal","youtube","amazon-links","publicar-post","apagar-post","despublicar","amazon-pautas","check", "analisar", "pautas", "escrever", "diario", "pedidos", "atualizar", "nicho", "ofertas", "catalogo", "produto-pautas", "arrumar-wp", "rascunhos", "aprovar", "seo", "indexar", "capas", "config-site", "bing", "duplicados", "confianca", "links-internos", "minutos-registrar", "minutos-ok", "idioma", "concorrencia", "links", "trocar-link", "volumes", "expandir", "backlinks", "consumo", "lead-config", "aluguel-ranking", "aluguel-estrategia", "aluguel-conectar", "aluguel-relatorio", "dominio", "aluguel-landing", "corrigir-textos", "refazer-layout", "remover-trechos", "ga4", "plugin", "home", "indexar-auto", "acoes-auto", "conteudo-auto", "gsc-diario", "plataformas", "awin", "seo-proprio", "ajustes-wp", "seo-saude", "hreflang", "logo", "configuracoes", "velocidade", "ofertas-drcash", "temas", "temas-decidir", "velocidade-auto", "adsense-nichos", "dominios-expirados", "aluguel-palavras", "aluguel-cobertura", "adsense-pronto", "concorrentes-aluguel", "adulto-estrutura", "adulto-pesquisa", "adulto-serp", "mercados", "posicoes", "ativo-lote", "wp-teste", "tema", "marca", "serp", "fotos", "stats", "crm-acesso", "tendencias", "backlinks-enviar", "smartadv", "italia", "neuron-projetos", "https-teste", "funil", "mercado-funil", "catalogo-total", "video-yt"])
+    ap.add_argument("acao", choices=["pins","amazon-titulos","titulos-cliques","videos","impacto","links-afiliado","pilares","resumo-semanal","youtube","amazon-links","publicar-post","apagar-post","despublicar","amazon-pautas","check", "analisar", "pautas", "escrever", "diario", "pedidos", "atualizar", "nicho", "ofertas", "catalogo", "produto-pautas", "arrumar-wp", "rascunhos", "aprovar", "seo", "indexar", "capas", "config-site", "bing", "duplicados", "confianca", "links-internos", "minutos-registrar", "minutos-ok", "idioma", "concorrencia", "links", "trocar-link", "volumes", "expandir", "backlinks", "consumo", "lead-config", "aluguel-ranking", "aluguel-estrategia", "aluguel-conectar", "aluguel-relatorio", "dominio", "aluguel-landing", "corrigir-textos", "refazer-layout", "remover-trechos", "ga4", "plugin", "home", "indexar-auto", "acoes-auto", "conteudo-auto", "gsc-diario", "plataformas", "awin", "seo-proprio", "ajustes-wp", "seo-saude", "hreflang", "logo", "configuracoes", "velocidade", "ofertas-drcash", "temas", "temas-decidir", "velocidade-auto", "adsense-nichos", "dominios-expirados", "aluguel-palavras", "aluguel-cobertura", "adsense-pronto", "concorrentes-aluguel", "adulto-estrutura", "adulto-pesquisa", "adulto-serp", "mercados", "posicoes", "ativo-lote", "wp-teste", "tema", "marca", "serp", "fotos", "stats", "crm-acesso", "tendencias", "backlinks-enviar", "smartadv", "italia", "neuron-projetos", "https-teste", "funil", "mercado-funil", "catalogo-total", "video-yt", "apagar-antigos"])
     ap.add_argument("blog", nargs="?")
     ap.add_argument("--kw", help="palavra-chave especifica (pula a fila)")
     ap.add_argument("--n", type=int, default=30, help="quantas pautas gerar")
@@ -987,6 +987,31 @@ def main() -> None:
         b = blogs[args.blog]; wp = _w.WordPress(b)
         u = wp.session.post(f"{b.url}/wp-json/wp/v2/posts/{int((args.kw or '0').strip())}", json={"status": "publish"}, timeout=60)
         print(f"[{args.blog}] PUBLICAR: post {args.kw} -> HTTP {u.status_code} {u.json().get('link', '')}")
+        return
+
+    if args.acao == "apagar-antigos":
+        # --kw AAAA-MM-DD: manda para a lixeira (recuperavel 30 dias) os posts publicados ANTES da data e poe os assuntos deles no inicio da fila
+        from autopilot import wordpress as _w
+        from autopilot.storage import read_json as _rj, write_json as _wj
+        import html as _h
+        b = blogs[args.blog]; wp = _w.WordPress(b); corte = (args.kw or "").strip()
+        ids, pg = [], 1
+        while True:
+            r = wp.session.get(f"{b.url}/wp-json/wp/v2/posts", params={"per_page": 50, "page": pg, "status": "publish", "before": corte + "T00:00:00", "_fields": "id,title,slug"}, timeout=60)
+            if not r.ok or not r.json():
+                break
+            ids += r.json(); pg += 1
+        fila_p = Path("data") / args.blog / "reescrever.json"
+        fila = _rj(fila_p, [])
+        novos = []
+        for x in ids:
+            t = _h.unescape(x["title"]["rendered"])
+            u = wp.session.delete(f"{b.url}/wp-json/wp/v2/posts/{x['id']}", timeout=60)
+            print(f"[{args.blog}] ANTIGO -> lixeira: {x['id']} {x['slug']} HTTP {u.status_code} | {t}")
+            if u.ok:
+                novos.append({"keyword": t, "secondary": [], "intent": "informational", "article_type": "guia", "origem": "reescrita"})
+        _wj(fila_p, novos + fila)
+        print(f"[{args.blog}] {len(novos)} posts antigos na lixeira; {len(novos)} assuntos guardados em reescrever.json (entram na fila quando o lote termina)")
         return
 
     if args.acao == "apagar-post":
