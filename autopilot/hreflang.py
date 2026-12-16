@@ -22,6 +22,7 @@ def _posts(blog):
 
 
 ARQ_PARES = "hreflang_pares.json"
+PAREAR_NOVOS = False
 SCHEMA_AUD = {"type": "object", "properties": {"errados": {"type": "array", "items": {"type": "integer"}}},
               "required": ["errados"], "additionalProperties": False}
 SCHEMA2 = {"type": "object", "properties": {"pares": {"type": "array", "items": {"type": "object", "properties": {
@@ -78,7 +79,7 @@ def mapear(blogs) -> list[dict]:
             if a in ids_lst and b in id2i:
                 grupos[id2i[b]][k] = (lst[ids_lst[a]]["id"], lst[ids_lst[a]]["url"])
         livres_base = [i for i, p in enumerate(base) if p["id"] not in usados_base]
-        alvos = [j for j, p in enumerate(lst) if p["id"] not in fixos]
+        alvos = [] if not PAREAR_NOVOS else [j for j, p in enumerate(lst) if p["id"] not in fixos]  # pareamento automatico desligado: errou ~80% dos pares
         for ini in range(0, len(alvos), 15):
             lote = alvos[ini:ini + 15]
             try:
