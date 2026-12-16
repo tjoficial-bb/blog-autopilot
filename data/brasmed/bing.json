@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-16T04:53:13",
+  "atualizado": "2026-12-16T16:52:18",
   "site": "https://brasmed.de/",
   "serie": [
     {
@@ -261,6 +261,11 @@
       "data": "2026-12-13",
       "cliques": 0,
       "impressoes": 0
+    },
+    {
+      "data": "2026-12-14",
+      "cliques": 0,
+      "impressoes": 0
     }
   ],
   "totais": {
@@ -362,7 +367,7 @@
   },
   "cota_envio": {
     "__type": "UrlSubmissionQuota:#Microsoft.Bing.Webmaster.Api",
-    "DailyQuota": 100,
-    "MonthlyQuota": 1600
+    "DailyQuota": 0,
+    "MonthlyQuota": 1500
   }
 }
