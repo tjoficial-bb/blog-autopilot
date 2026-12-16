@@ -4,10 +4,80 @@
       "B": {
         "views": 1,
         "clicks": 0
+      },
+      "A": {
+        "views": 3,
+        "clicks": 1
       }
     }
   },
+  "dias": {
+    "2026-12-15": 1,
+    "2026-12-16": 1
+  },
+  "links": {
+    "2026-12": {
+      "pharmacisttested.com/magnesium-glycinate-vs-citrate/": 1,
+      "mourabh.yusleep.hop.clickbank.net/": 1
+    }
+  },
+  "pags": {
+    "2026-12": {
+      "/magnesium-glycinate-vs-citrate/": {
+        "pharmacisttested.com/magnesium-glycinate-vs-citrate/": 1,
+        "mourabh.yusleep.hop.clickbank.net/": 1
+      }
+    }
+  },
+  "log": [
+    {
+      "t": "2026-12-15 17:43",
+      "c": "~US",
+      "p": "/magnesium-glycinate-vs-citrate/",
+      "k": "pharmacisttested.com/magnesium-glycinate-vs-citrate/",
+      "i": "6c68t7pnb1"
+    },
+    {
+      "t": "2026-12-16 02:08",
+      "c": "~VN",
+      "p": "/magnesium-glycinate-vs-citrate/",
+      "k": "mourabh.yusleep.hop.clickbank.net/",
+      "i": "b5kpssrnsq"
+    }
+  ],
+  "conv": {
+    "2026-12": {
+      "smartadv|teste": {
+        "lead": 1,
+        "confirmed": 0,
+        "rejected": 0,
+        "receita": 0
+      }
+    }
+  },
+  "convlog": [
+    {
+      "t": "2026-12-15 20:01",
+      "oferta": "smartadv|teste",
+      "status": "lead",
+      "payout": 0,
+      "i": "testesa01",
+      "c": "",
+      "p": "",
+      "k": ""
+    }
+  ],
+  "eventos": [
+    {
+      "t": "2026-12-15 20:01",
+      "oferta": "smartadv|teste",
+      "status": "lead",
+      "payout": 0,
+      "c": "",
+      "p": ""
+    }
+  ],
   "chave": "qZ9CrUuaQVKVImUHAGlfaTlv",
   "postback": "https://mywebsiteofficial.com/wp-json/autopilot/v1/conversao?rede=adcombo&oferta={offer_id}&status=confirmed&payout={revenue}",
-  "atualizado": "2026-12-15T12:14:02"
+  "atualizado": "2026-12-16T05:30:14"
 }

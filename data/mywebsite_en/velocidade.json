@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-15T08:34:33",
+  "atualizado": "2026-12-16T05:28:01",
   "paginas": [
     {
       "url": "https://mywebsiteofficial.com/",
@@ -10,14 +10,15 @@
       "fcp": "1.1 s",
       "dicas": [],
       "auditorias": {
-        "network-dependency-tree-insight": {
-          "titulo": "Network dependency tree",
-          "valor": null,
+        "render-blocking-insight": {
+          "titulo": "Render-blocking requests",
+          "valor": "Est savings of 130 ms",
           "nota": 0,
           "itens": [
-            "",
-            "",
-            ""
+            "https://mywebsiteofficial.com/wp-content/themes/generatepress/assets/css/style.min.css?ver=3.6.1",
+            "https://mywebsiteofficial.com/wp-content/cache/min/1/wp-content/themes/generatepress/assets/css/components/font-icons.min.css?ver=1797372934",
+            "https://mywebsiteofficial.com/wp-content/themes/generatepress/assets/css/unsemantic-grid.min.css?ver=3.6.1",
+            "https://mywebsiteofficial.com/wp-content/themes/generatepress/assets/css/mobile.min.css?ver=3.6.1"
           ]
         },
         "lcp-discovery-insight": {
@@ -29,23 +30,63 @@
             ""
           ]
         },
-        "render-blocking-insight": {
-          "titulo": "Render-blocking requests",
-          "valor": "Est savings of 110 ms",
-          "nota": 0,
-          "itens": [
-            "https://mywebsiteofficial.com/wp-content/themes/generatepress/assets/css/mobile.min.css?ver=3.6.1",
-            "https://mywebsiteofficial.com/wp-content/themes/generatepress/assets/css/style.min.css?ver=3.6.1",
-            "https://mywebsiteofficial.com/wp-content/themes/generatepress/assets/css/unsemantic-grid.min.css?ver=3.6.1",
-            "https://mywebsiteofficial.com/wp-content/cache/min/1/wp-content/themes/generatepress/assets/css/components/font-icons.min.css?ver=1797310547"
-          ]
-        },
         "image-delivery-insight": {
           "titulo": "Improve image delivery",
           "valor": "Est savings of 7 KiB",
           "nota": 0.5,
           "itens": [
             "https://mywebsiteofficial.com/wp-content/uploads/2026/12/mywebsite-en-logo_marca-3.png"
+          ]
+        },
+        "network-dependency-tree-insight": {
+          "titulo": "Network dependency tree",
+          "valor": null,
+          "nota": 0,
+          "itens": [
+            "",
+            "",
+            ""
+          ]
+        }
+      }
+    },
+    {
+      "url": "https://mywebsiteofficial.com/best-air-purifier-buying-guide-2026/",
+      "nota": 100,
+      "lcp": "1.4 s",
+      "cls": "0.031",
+      "tbt": "0 ms",
+      "fcp": "1.2 s",
+      "dicas": [],
+      "auditorias": {
+        "render-blocking-insight": {
+          "titulo": "Render-blocking requests",
+          "valor": "Est savings of 70 ms",
+          "nota": 0,
+          "itens": [
+            "https://mywebsiteofficial.com/wp-content/themes/generatepress/assets/css/unsemantic-grid.min.css?ver=3.6.1",
+            "https://mywebsiteofficial.com/wp-content/cache/min/1/wp-content/themes/generatepress/assets/css/components/font-icons.min.css?ver=1797372934",
+            "https://mywebsiteofficial.com/wp-content/themes/generatepress/assets/css/mobile.min.css?ver=3.6.1",
+            "https://mywebsiteofficial.com/wp-content/themes/generatepress/assets/css/style.min.css?ver=3.6.1"
+          ]
+        },
+        "image-delivery-insight": {
+          "titulo": "Improve image delivery",
+          "valor": "Est savings of 13 KiB",
+          "nota": 0.5,
+          "itens": [
+            "https://mywebsiteofficial.com/wp-content/uploads/2026/12/mywebsite-en-logo_marca-3.png",
+            "https://mywebsiteofficial.com/wp-content/uploads/2026/12/best-air-purifier-top.jpg"
+          ]
+        },
+        "network-dependency-tree-insight": {
+          "titulo": "Network dependency tree",
+          "valor": null,
+          "nota": 0,
+          "itens": [
+            "",
+            "",
+            ""
           ]
         }
       }
@@ -59,75 +100,33 @@
       "fcp": "1.2 s",
       "dicas": [],
       "auditorias": {
-        "network-dependency-tree-insight": {
-          "titulo": "Network dependency tree",
-          "valor": null,
-          "nota": 0,
-          "itens": [
-            "",
-            "",
-            ""
-          ]
-        },
-        "image-delivery-insight": {
-          "titulo": "Improve image delivery",
-          "valor": "Est savings of 31 KiB",
-          "nota": 0,
-          "itens": [
-            "https://mywebsiteofficial.com/wp-content/uploads/2026/12/5x55-manifestation-method-guide-cover.jpg",
-            "https://mywebsiteofficial.com/wp-content/uploads/2026/12/mywebsite-en-logo_marca-3.png"
-          ]
-        },
         "render-blocking-insight": {
           "titulo": "Render-blocking requests",
-          "valor": "Est savings of 70 ms",
+          "valor": "Est savings of 100 ms",
           "nota": 0,
           "itens": [
             "https://mywebsiteofficial.com/wp-content/themes/generatepress/assets/css/style.min.css?ver=3.6.1",
+            "https://mywebsiteofficial.com/wp-content/cache/min/1/wp-content/themes/generatepress/assets/css/components/font-icons.min.css?ver=1797372934",
             "https://mywebsiteofficial.com/wp-content/themes/generatepress/assets/css/mobile.min.css?ver=3.6.1",
-            "https://mywebsiteofficial.com/wp-content/cache/min/1/wp-content/themes/generatepress/assets/css/components/font-icons.min.css?ver=1797310547",
             "https://mywebsiteofficial.com/wp-content/themes/generatepress/assets/css/unsemantic-grid.min.css?ver=3.6.1"
-          ]
-        }
-      }
-    },
-    {
-      "url": "https://mywebsiteofficial.com/hair-loss-treatment/",
-      "nota": 100,
-      "lcp": "1.1 s",
-      "cls": "0.031",
-      "tbt": "0 ms",
-      "fcp": "1.1 s",
-      "dicas": [],
-      "auditorias": {
-        "network-dependency-tree-insight": {
-          "titulo": "Network dependency tree",
-          "valor": null,
-          "nota": 0,
-          "itens": [
-            "",
-            "",
-            ""
           ]
         },
         "image-delivery-insight": {
           "titulo": "Improve image delivery",
-          "valor": "Est savings of 29 KiB",
+          "valor": "Est savings of 7 KiB",
           "nota": 0.5,
           "itens": [
-            "https://mywebsiteofficial.com/wp-content/uploads/2026/12/hair-loss-treatment-capa-768x432.jpg",
             "https://mywebsiteofficial.com/wp-content/uploads/2026/12/mywebsite-en-logo_marca-3.png"
           ]
         },
-        "render-blocking-insight": {
-          "titulo": "Render-blocking requests",
-          "valor": "Est savings of 130 ms",
+        "network-dependency-tree-insight": {
+          "titulo": "Network dependency tree",
+          "valor": null,
           "nota": 0,
           "itens": [
-            "https://mywebsiteofficial.com/wp-content/themes/generatepress/assets/css/style.min.css?ver=3.6.1",
-            "https://mywebsiteofficial.com/wp-content/cache/min/1/wp-content/themes/generatepress/assets/css/components/font-icons.min.css?ver=1797310547",
-            "https://mywebsiteofficial.com/wp-content/themes/generatepress/assets/css/mobile.min.css?ver=3.6.1",
-            "https://mywebsiteofficial.com/wp-content/themes/generatepress/assets/css/unsemantic-grid.min.css?ver=3.6.1"
+            "",
+            "",
+            ""
           ]
         }
       }
@@ -139,11 +138,11 @@
       "nota": 100
     },
     {
-      "url": "https://mywebsiteofficial.com/best-omega-3-supplement-2026-buyers-guide/",
+      "url": "https://mywebsiteofficial.com/5x55-manifestation-method-guide/",
       "nota": 100
     },
     {
-      "url": "https://mywebsiteofficial.com/best-blood-pressure-monitors-home-use/",
+      "url": "https://mywebsiteofficial.com/hair-loss-treatment/",
       "nota": 100
     }
   ],

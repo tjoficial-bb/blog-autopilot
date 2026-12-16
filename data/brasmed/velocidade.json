@@ -1,34 +1,24 @@
 {
-  "atualizado": "2026-12-15T08:05:46",
+  "atualizado": "2026-12-16T04:58:12",
   "paginas": [
     {
       "url": "https://brasmed.de/",
       "nota": 100,
-      "lcp": "1.2 s",
-      "cls": "0",
+      "lcp": "1.6 s",
+      "cls": "0.031",
       "tbt": "0 ms",
       "fcp": "1.1 s",
       "dicas": [],
       "auditorias": {
         "render-blocking-insight": {
           "titulo": "Render-blocking requests",
-          "valor": "Est savings of 120 ms",
+          "valor": "Est savings of 130 ms",
           "nota": 0,
           "itens": [
-            "https://brasmed.de/wp-content/cache/min/1/wp-content/themes/generatepress/assets/css/components/font-icons.min.css?ver=1797321794",
-            "https://brasmed.de/wp-content/themes/generatepress/assets/css/mobile.min.css?ver=3.6.1",
             "https://brasmed.de/wp-content/themes/generatepress/assets/css/unsemantic-grid.min.css?ver=3.6.1",
-            "https://brasmed.de/wp-content/themes/generatepress/assets/css/style.min.css?ver=3.6.1"
-          ]
-        },
-        "network-dependency-tree-insight": {
-          "titulo": "Network dependency tree",
-          "valor": null,
-          "nota": 0,
-          "itens": [
-            "",
-            "",
-            ""
+            "https://brasmed.de/wp-content/themes/generatepress/assets/css/style.min.css?ver=3.6.1",
+            "https://brasmed.de/wp-content/cache/min/1/wp-content/themes/generatepress/assets/css/components/font-icons.min.css?ver=1797395904",
+            "https://brasmed.de/wp-content/themes/generatepress/assets/css/mobile.min.css?ver=3.6.1"
           ]
         },
         "unsized-images": {
@@ -46,37 +36,6 @@
           "itens": [
             "https://brasmed.de/wp-content/uploads/2026/12/brasmed-logo_marca-3.png"
           ]
-        }
-      }
-    },
-    {
-      "url": "https://brasmed.de/baker-zyste-symptome-ursachen-behandlung/",
-      "nota": 100,
-      "lcp": "1.2 s",
-      "cls": "0",
-      "tbt": "0 ms",
-      "fcp": "1.1 s",
-      "dicas": [],
-      "auditorias": {
-        "render-blocking-insight": {
-          "titulo": "Render-blocking requests",
-          "valor": "Est savings of 110 ms",
-          "nota": 0,
-          "itens": [
-            "https://brasmed.de/wp-content/cache/min/1/wp-content/themes/generatepress/assets/css/components/font-icons.min.css?ver=1797321794",
-            "https://brasmed.de/wp-content/themes/generatepress/assets/css/mobile.min.css?ver=3.6.1",
-            "https://brasmed.de/wp-content/themes/generatepress/assets/css/style.min.css?ver=3.6.1",
-            "https://brasmed.de/wp-content/themes/generatepress/assets/css/unsemantic-grid.min.css?ver=3.6.1"
-          ]
-        },
-        "image-delivery-insight": {
-          "titulo": "Improve image delivery",
-          "valor": "Est savings of 22 KiB",
-          "nota": 0.5,
-          "itens": [
-            "https://brasmed.de/wp-content/uploads/2026/12/brasmed-logo_marca-3.png",
-            "https://brasmed.de/wp-content/uploads/2026/12/baker-zyste-symptome-ursachen-behandlung-1.jpg"
-          ]
         },
         "network-dependency-tree-insight": {
           "titulo": "Network dependency tree",
@@ -87,6 +46,38 @@
             "",
             ""
           ]
+        }
+      }
+    },
+    {
+      "url": "https://brasmed.de/baker-zyste-symptome-ursachen-behandlung/",
+      "nota": 100,
+      "lcp": "1.2 s",
+      "cls": "0.031",
+      "tbt": "0 ms",
+      "fcp": "1.1 s",
+      "dicas": [],
+      "auditorias": {
+        "network-dependency-tree-insight": {
+          "titulo": "Network dependency tree",
+          "valor": null,
+          "nota": 0,
+          "itens": [
+            "",
+            "",
+            ""
+          ]
+        },
+        "render-blocking-insight": {
+          "titulo": "Render-blocking requests",
+          "valor": "Est savings of 130 ms",
+          "nota": 0,
+          "itens": [
+            "https://brasmed.de/wp-content/themes/generatepress/assets/css/mobile.min.css?ver=3.6.1",
+            "https://brasmed.de/wp-content/themes/generatepress/assets/css/style.min.css?ver=3.6.1",
+            "https://brasmed.de/wp-content/themes/generatepress/assets/css/unsemantic-grid.min.css?ver=3.6.1",
+            "https://brasmed.de/wp-content/cache/min/1/wp-content/themes/generatepress/assets/css/components/font-icons.min.css?ver=1797395904"
+          ]
         },
         "unsized-images": {
           "titulo": "Image elements do not have explicit `width` and `height`",
@@ -95,14 +86,23 @@
           "itens": [
             "https://brasmed.de/wp-content/uploads/2026/12/brasmed-logo_marca-3.png"
           ]
+        },
+        "image-delivery-insight": {
+          "titulo": "Improve image delivery",
+          "valor": "Est savings of 22 KiB",
+          "nota": 0.5,
+          "itens": [
+            "https://brasmed.de/wp-content/uploads/2026/12/brasmed-logo_marca-3.png",
+            "https://brasmed.de/wp-content/uploads/2026/12/baker-zyste-symptome-ursachen-behandlung-1.jpg"
+          ]
         }
       }
     },
     {
       "url": "https://brasmed.de/zink-gegen-erkaeltung-wirkung-dosierung/",
       "nota": 100,
-      "lcp": "1.1 s",
-      "cls": "0.031",
+      "lcp": "1.2 s",
+      "cls": "0",
       "tbt": "0 ms",
       "fcp": "1.1 s",
       "dicas": [],
@@ -118,13 +118,21 @@
         },
         "render-blocking-insight": {
           "titulo": "Render-blocking requests",
-          "valor": "Est savings of 130 ms",
+          "valor": "Est savings of 100 ms",
           "nota": 0,
           "itens": [
-            "https://brasmed.de/wp-content/themes/generatepress/assets/css/style.min.css?ver=3.6.1",
             "https://brasmed.de/wp-content/themes/generatepress/assets/css/mobile.min.css?ver=3.6.1",
-            "https://brasmed.de/wp-content/cache/min/1/wp-content/themes/generatepress/assets/css/components/font-icons.min.css?ver=1797321794",
+            "https://brasmed.de/wp-content/themes/generatepress/assets/css/style.min.css?ver=3.6.1",
+            "https://brasmed.de/wp-content/cache/min/1/wp-content/themes/generatepress/assets/css/components/font-icons.min.css?ver=1797395904",
             "https://brasmed.de/wp-content/themes/generatepress/assets/css/unsemantic-grid.min.css?ver=3.6.1"
+          ]
+        },
+        "unsized-images": {
+          "titulo": "Image elements do not have explicit `width` and `height`",
+          "valor": null,
+          "nota": 0.5,
+          "itens": [
+            "https://brasmed.de/wp-content/uploads/2026/12/brasmed-logo_marca-3.png"
           ]
         },
         "network-dependency-tree-insight": {
@@ -136,14 +144,6 @@
             "",
             ""
           ]
-        },
-        "unsized-images": {
-          "titulo": "Image elements do not have explicit `width` and `height`",
-          "valor": null,
-          "nota": 0.5,
-          "itens": [
-            "https://brasmed.de/wp-content/uploads/2026/12/brasmed-logo_marca-3.png"
-          ]
         }
       }
     }
@@ -154,11 +154,11 @@
       "nota": 100
     },
     {
-      "url": "https://brasmed.de/blutzuckermessgeraet-test-kaufberatung/",
+      "url": "https://brasmed.de/baker-zyste-symptome-ursachen-behandlung/",
       "nota": 100
     },
     {
-      "url": "https://brasmed.de/kreatin-test-2026-welches-kreatin-ist-das-beste/",
+      "url": "https://brasmed.de/zink-gegen-erkaeltung-wirkung-dosierung/",
       "nota": 100
     }
   ],

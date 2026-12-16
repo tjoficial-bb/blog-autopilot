@@ -1,0 +1,103 @@
+{
+  "atualizado": "2026-12-16T05:08:51",
+  "publicados": 16,
+  "meta": 30,
+  "pct": 43,
+  "pronto": false,
+  "itens": [
+    {
+      "id": "artigos",
+      "rotulo": "30 artigos publicados",
+      "ok": false,
+      "detalhe": "16 no ar; faltam 14 (o sistema escreve até 4 por dia até chegar lá)",
+      "peso": 3
+    },
+    {
+      "id": "tamanho",
+      "rotulo": "Artigos com conteúdo de verdade (mais de 800 palavras)",
+      "ok": true,
+      "detalhe": "mediana de 2259 palavras; 0 artigo(s) com menos de 600",
+      "peso": 1
+    },
+    {
+      "id": "pg_sobre",
+      "rotulo": "Página: Quiénes somos",
+      "ok": false,
+      "detalhe": "falta",
+      "peso": 2,
+      "criavel": true
+    },
+    {
+      "id": "pg_contato",
+      "rotulo": "Página: Contacto",
+      "ok": false,
+      "detalhe": "falta",
+      "peso": 2,
+      "criavel": true
+    },
+    {
+      "id": "pg_privacidade",
+      "rotulo": "Página: Política de Privacidad",
+      "ok": false,
+      "detalhe": "falta",
+      "peso": 2,
+      "criavel": true
+    },
+    {
+      "id": "pg_termos",
+      "rotulo": "Página: Términos de Uso y Aviso Legal",
+      "ok": false,
+      "detalhe": "falta",
+      "peso": 2,
+      "criavel": true
+    },
+    {
+      "id": "https",
+      "rotulo": "Site em HTTPS",
+      "ok": true,
+      "detalhe": "https://brasmed.es",
+      "peso": 1
+    },
+    {
+      "id": "noindex",
+      "rotulo": "Site aberto para o Google (sem noindex)",
+      "ok": true,
+      "detalhe": "ok",
+      "peso": 3
+    },
+    {
+      "id": "menu",
+      "rotulo": "Páginas obrigatórias ligadas no menu ou no rodapé",
+      "ok": false,
+      "detalhe": "0 de 0 aparecem na página inicial; coloque no menu ou rodapé (Aparência > Menus)",
+      "peso": 1
+    },
+    {
+      "id": "robots",
+      "rotulo": "robots.txt não bloqueia o site",
+      "ok": true,
+      "detalhe": "ok",
+      "peso": 2
+    },
+    {
+      "id": "sitemap",
+      "rotulo": "Mapa do site (sitemap) disponível",
+      "ok": true,
+      "detalhe": "https://brasmed.es/wp-sitemap.xml",
+      "peso": 1
+    },
+    {
+      "id": "autor",
+      "rotulo": "Autor e equipe definidos",
+      "ok": true,
+      "detalhe": "Redacción Brasmed",
+      "peso": 1
+    }
+  ],
+  "lembretes": [
+    "Domínio com alguns meses de vida e tráfego já ajudam na aprovação.",
+    "Depois de aprovado: coloque o arquivo ads.txt na raiz do site (o AdSense mostra a linha).",
+    "Sites que falam de saúde precisam de aviso legal claro e conteúdo sem promessa de cura.",
+    "Para visitantes da Europa e do Reino Unido, use um aviso de cookies com consentimento antes de ligar os anúncios."
+  ]
+}

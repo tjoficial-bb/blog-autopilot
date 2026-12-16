@@ -1,5 +1,20 @@
 [
   {
+    "keyword": "Gelenkschmerzen was hilft",
+    "product_id": "ds-tinnitus-coach",
+    "volume": null,
+    "difficulty": null,
+    "intent": "informational",
+    "article_type": "guia",
+    "angle": "Gelenkschmerzen",
+    "category": "Gesundheit",
+    "why": "Busca nao relacionada ao produto; sem ligacao natural com Tinnitus Coach",
+    "secondary": [],
+    "priority": 1,
+    "added_at": "2026-12-16T04:54:15",
+    "origem": "buscas_por_produto"
+  },
+  {
     "keyword": "blasenentzündung",
     "secondary": [],
     "intent": "informational",
@@ -15,6 +30,64 @@
     "cpc": 3.53,
     "origem": "demanda",
     "added_at": "2026-12-16T01:52:14"
+  },
+  {
+    "keyword": "tonsillensteine ursache",
+    "secondary": [
+      "Tonsillensteine entfernen",
+      "Mundgeruch durch Tonsillensteine"
+    ],
+    "intent": "informational",
+    "article_type": "Guia completo (was ist / ursachen)",
+    "angle": "Explicar de forma clara o que são tonsilólitos, por que se formam e quando procurar um dentista ou médico; sem prometer cura caseira.",
+    "why": "Dificuldade 30, volume 390, CPC US$0,93; baixa concorrência e tema de saúde tratado com honestidade informativa.",
+    "priority": 1,
+    "category": "Zahngesundheit & Mundpflege",
+    "product_id": null,
+    "volume": 390,
+    "difficulty": 30,
+    "cpc": 0.93,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-16T04:57:46"
+  },
+  {
+    "keyword": "ursachen von schnarchen",
+    "secondary": [
+      "schnarchen ursachen",
+      "warum schnarcht man",
+      "schnarchen was steckt dahinter"
+    ],
+    "intent": "informational",
+    "article_type": "guia completo",
+    "angle": "Guia completo explicando as principais causas do ronco (anatomia das vias aéreas, álcool, peso, posição de dormir, nariz obstruído) e quando procurar um médico.",
+    "why": "Volume de 590/mês com dificuldade 50; é o pilar informativo da categoria e cobre o tema central do blog.",
+    "priority": 1,
+    "category": "Schnarchen & Atmung",
+    "product_id": null,
+    "volume": 590,
+    "difficulty": 50,
+    "cpc": 1.11,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-16T04:57:33"
+  },
+  {
+    "keyword": "eiter im zahnfleisch hausmittel",
+    "secondary": [
+      "Eiterbildung am Zahnfleisch Ursachen",
+      "Zahnfleischabszess was tun"
+    ],
+    "intent": "informational",
+    "article_type": "Tipps (sinais de alarme e primeiros passos)",
+    "angle": "Diferenciar o que pode ser feito em casa e quais sinais exigem consulta odontológica urgente, reforçando que hausmittel não substituem tratamento.",
+    "why": "Dificuldade 30, volume 320, CPC US$3,55 (alto, bom potencial de AdSense); baixa concorrência.",
+    "priority": 2,
+    "category": "Zahngesundheit & Mundpflege",
+    "product_id": null,
+    "volume": 320,
+    "difficulty": 30,
+    "cpc": 3.55,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-16T04:57:46"
   },
   {
     "keyword": "symptome bei blasenentzündung",
@@ -34,6 +107,64 @@
     "added_at": "2026-12-16T01:52:14"
   },
   {
+    "keyword": "fauliger mundgeruch ursachen",
+    "secondary": [
+      "Mundgeruch Ursachen Liste",
+      "Mundgeruch trotz Zähneputzen"
+    ],
+    "intent": "informational",
+    "article_type": "Lista de causas",
+    "angle": "Listar as principais causas do mau hálito (higiene, língua, mucosas, estômago) em formato escaneável, com quando procurar um profissional.",
+    "why": "Dificuldade 30, volume 320, CPC US$1,51; baixa concorrência e formato de lista que favorece leitura rápida.",
+    "priority": 3,
+    "category": "Zahngesundheit & Mundpflege",
+    "product_id": null,
+    "volume": 320,
+    "difficulty": 30,
+    "cpc": 1.51,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-16T04:57:46"
+  },
+  {
+    "keyword": "schlafapnoe symptome",
+    "secondary": [
+      "symptome schlafapnoe",
+      "symptome bei schlafapnoe",
+      "anzeichen schlafapnoe"
+    ],
+    "intent": "informational",
+    "article_type": "guia completo",
+    "angle": "Lista e explicação dos sinais de apneia do sono (pausas respiratórias, cansaço diurno, despertar com falta de ar), com orientação honesta para procurar diagnóstico.",
+    "why": "Maior volume de baixa dificuldade (6.600/mês, dificuldade 30) com CPC de US$ 2,23, bom para monetização.",
+    "priority": 2,
+    "category": "Schnarchen & Atmung",
+    "product_id": null,
+    "volume": 6600,
+    "difficulty": 30,
+    "cpc": 2.23,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-16T04:57:33"
+  },
+  {
+    "keyword": "elektrische zahnbürste test",
+    "secondary": [
+      "Schallzahnbürste im Test",
+      "Stiftung Warentest Zahnbürste Vergleich"
+    ],
+    "intent": "comparison",
+    "article_type": "Comparativo / review com tabela",
+    "angle": "Comparar modelos elektrischer Zahnbürsten por Reinigungsleistung, Preis-Leistungs-Verhältnis e Zubehör, explicando critérios de escolha sem ranking arbitrário.",
+    "why": "Volume 27.100 e CPC US$5,09 (um dos maiores da lista); dificuldade 70, mas o volume justifica um conteúdo de fôlego como pilar.",
+    "priority": 4,
+    "category": "Zahngesundheit & Mundpflege",
+    "product_id": null,
+    "volume": 27100,
+    "difficulty": 70,
+    "cpc": 5.09,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-16T04:57:46"
+  },
+  {
     "keyword": "anzeichen für blasenentzündung",
     "secondary": [],
     "intent": "commercial",
@@ -49,6 +180,64 @@
     "cpc": 0.73,
     "origem": "demanda",
     "added_at": "2026-12-16T01:52:14"
+  },
+  {
+    "keyword": "hausmittel gegen zahnfleischentzündung",
+    "secondary": [
+      "Zahnfleischentzündung was hilft",
+      "Zahnfleisch entzündet was tun"
+    ],
+    "intent": "informational",
+    "article_type": "Guia completo (ursachen, hilfsmittel, wann zum Arzt)",
+    "angle": "Apresentar opções de cuidado complementar (enxágue, higiene interdental) e deixar claro quando a inflamação exige tratamento profissional, evitando promessas de cura.",
+    "why": "Volume 5.400 com CPC US$2,67 e dificuldade 70; tema central da categoria e boa oportunidade de linkagem interna com os artigos de baixa dificuldade.",
+    "priority": 5,
+    "category": "Zahngesundheit & Mundpflege",
+    "product_id": null,
+    "volume": 720,
+    "difficulty": 50,
+    "cpc": 2.59,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-16T04:57:46"
+  },
+  {
+    "keyword": "schlafapnoe symptome frauen",
+    "secondary": [
+      "schlafapnoe frauen symptome",
+      "symptome schlafapnoe frauen",
+      "schlafapnoe symptome frau"
+    ],
+    "intent": "informational",
+    "article_type": "artigo de nicho",
+    "angle": "Como a apneia do sono se apresenta de forma diferente em mulheres (fadiga, insônia, dor de cabeça matinal) e por que costuma ser diagnosticada tarde.",
+    "why": "2.400/mês com dificuldade 30 e CPC de US$ 2,34; ângulo de gênero que se diferencia do guia geral de sintomas.",
+    "priority": 3,
+    "category": "Schnarchen & Atmung",
+    "product_id": null,
+    "volume": 2400,
+    "difficulty": 30,
+    "cpc": 2.34,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-16T04:57:33"
+  },
+  {
+    "keyword": "zahnfleischbluten hausmittel",
+    "secondary": [
+      "Zahnfleischbluten Ursachen",
+      "Zahnseide bei Zahnfleischbluten"
+    ],
+    "intent": "informational",
+    "article_type": "Tipps práticos",
+    "angle": "Explicar por que o sangramento acontece ao escovar e como a técnica e a higiene interdental ajudam, com orientação para consultar dentista se persistir.",
+    "why": "Dificuldade 30, volume 70, CPC US$2,75; nicho de baixa concorrência, bom para atrair leitores de dúvidas pontuais.",
+    "priority": 6,
+    "category": "Zahngesundheit & Mundpflege",
+    "product_id": null,
+    "volume": 70,
+    "difficulty": 30,
+    "cpc": 2.75,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-16T04:57:46"
   },
   {
     "keyword": "blasenentzündung blut im urin",
@@ -68,6 +257,64 @@
     "added_at": "2026-12-16T01:52:14"
   },
   {
+    "keyword": "schallzahnbürste oder elektrische zahnbürste",
+    "secondary": [
+      "Unterschied Schallzahnbürste Ultraschall",
+      "Zahnbürste Kaufberatung"
+    ],
+    "intent": "commercial",
+    "article_type": "Comparativo de tipos (lista de prós e contras)",
+    "angle": "Explicar as diferenças técnicas entre tecnologias de escova elétrica para ajudar o leitor a decidir pelo perfil de uso, sem recomendar marcas específicas.",
+    "why": "Dificuldade 70 com volume 1.300 e CPC US$4,51; complementa o pilar de escovas elétricas e captura intenção de compra com CPC alto.",
+    "priority": 7,
+    "category": "Zahngesundheit & Mundpflege",
+    "product_id": null,
+    "volume": 1300,
+    "difficulty": 70,
+    "cpc": 4.51,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-16T04:57:46"
+  },
+  {
+    "keyword": "schnarchen arzt",
+    "secondary": [
+      "arzt für schnarchen",
+      "welcher arzt bei schnarchen",
+      "schnarchen facharzt"
+    ],
+    "intent": "commercial",
+    "article_type": "guia de consulta",
+    "angle": "Qual especialista procurar por ronco (HNO, Schlafmediziner, Hausarzt), o que esperar na primeira consulta e quais exames costumam ser pedidos.",
+    "why": "390/mês com dificuldade 30 e CPC de US$ 5,62, um dos mais altos da lista; forte intenção de busca por atendimento.",
+    "priority": 4,
+    "category": "Schnarchen & Atmung",
+    "product_id": null,
+    "volume": 390,
+    "difficulty": 30,
+    "cpc": 5.62,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-16T04:57:33"
+  },
+  {
+    "keyword": "gründe für mundgeruch",
+    "secondary": [
+      "Mundgeruch vom Magen",
+      "Schlechter Atem Ursachen"
+    ],
+    "intent": "informational",
+    "article_type": "Lista de causas e quando consultar",
+    "angle": "Abordar causas digestivas, orais e de hábitos de vida, com orientação para procurar médico em caso de mau hálito persistente.",
+    "why": "Dificuldade 50, volume 260, CPC US$1,03; tema ligado ao mau hálito com boa ponte para leitores que já pesquisam causas.",
+    "priority": 8,
+    "category": "Zahngesundheit & Mundpflege",
+    "product_id": null,
+    "volume": 260,
+    "difficulty": 50,
+    "cpc": 1.03,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-16T04:57:46"
+  },
+  {
     "keyword": "harnwegsinfektion mann",
     "secondary": [],
     "intent": "informational",
@@ -83,6 +330,26 @@
     "cpc": 1.12,
     "origem": "demanda",
     "added_at": "2026-12-16T01:52:14"
+  },
+  {
+    "keyword": "schlafapnoe testgerät für zuhause",
+    "secondary": [
+      "schlafapnoe testgerät",
+      "schlafapnoe testgerät test",
+      "heimtest schlafapnoe"
+    ],
+    "intent": "comparison",
+    "article_type": "comparativo",
+    "angle": "Como funcionam os aparelhos de teste de apneia para uso domiciliar, o que medem, limitações e quando o exame de laboratório do sono é necessário.",
+    "why": "Combina 390 + 90 buscas/mês com CPC alto (US$ 3,95 e 2,94) e dificuldade 30; tema de compra com potencial de afiliação.",
+    "priority": 5,
+    "category": "Schnarchen & Atmung",
+    "product_id": null,
+    "volume": 90,
+    "difficulty": 30,
+    "cpc": 2.94,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-16T04:57:33"
   },
   {
     "keyword": "hausmittel erkältung",
@@ -102,6 +369,26 @@
     "added_at": "2026-12-16T01:52:14"
   },
   {
+    "keyword": "atemaussetzer beim schnarchen",
+    "secondary": [
+      "schnarchen atemaussetzer",
+      "atemaussetzer schnarchen",
+      "schnarchen mit atemaussetzer"
+    ],
+    "intent": "informational",
+    "article_type": "artigo explicativo",
+    "angle": "O que significa ter pausas respiratórias durante o ronco, como diferenciar um ronco comum de um problema respiratório e quais sinais de alerta observar.",
+    "why": "Cerca de 340 buscas somadas com dificuldade 30 e intenção clara de entender um sintoma específico.",
+    "priority": 6,
+    "category": "Schnarchen & Atmung",
+    "product_id": null,
+    "volume": 170,
+    "difficulty": 30,
+    "cpc": 2.71,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-16T04:57:33"
+  },
+  {
     "keyword": "madenwürmer",
     "secondary": [],
     "intent": "informational",
@@ -119,6 +406,26 @@
     "added_at": "2026-12-16T01:52:14"
   },
   {
+    "keyword": "tipps für besser atmen im schlaf",
+    "secondary": [
+      "besser atmen im schlaf",
+      "nasenatmung im schlaf verbessern",
+      "ruhiger schlafen tipps"
+    ],
+    "intent": "informational",
+    "article_type": "lista de dicas",
+    "angle": "Medidas práticas para respirar melhor à noite: posição de dormir, umidade do quarto, higiene nasal, evitar álcool antes de deitar, com ressalva de que dicas não substituem avaliação médica.",
+    "why": "Atende diretamente o eixo 'besser atmen im schlaf' do blog, com temática de conteúdo útil e ângulo de lista prática.",
+    "priority": 7,
+    "category": "Schnarchen & Atmung",
+    "product_id": null,
+    "volume": null,
+    "difficulty": null,
+    "cpc": null,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-16T04:57:33"
+  },
+  {
     "keyword": "wurmbefall mensch test",
     "secondary": [],
     "intent": "commercial",
@@ -134,6 +441,26 @@
     "cpc": 2.88,
     "origem": "demanda",
     "added_at": "2026-12-16T01:52:14"
+  },
+  {
+    "keyword": "schlafapnoe behandlung",
+    "secondary": [
+      "behandlung schlafapnoe",
+      "cpap therapie ablauf",
+      "schlafapnoe therapie möglichkeiten"
+    ],
+    "intent": "informational",
+    "article_type": "guia completo",
+    "angle": "Visão geral das opções de tratamento da apneia do sono (CPAP, aparelho de avanço mandibular, cirurgia, mudança de estilo de vida), com benefícios e limitações de cada uma e a importância do acompanhamento médico.",
+    "why": "Tema de alto valor com 4.400/mês e CPC de US$ 6,36; dificuldade 50 é aceitável para um guia aprofundado que sustenta a categoria.",
+    "priority": 8,
+    "category": "Schnarchen & Atmung",
+    "product_id": null,
+    "volume": 4400,
+    "difficulty": 50,
+    "cpc": 6.36,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-16T04:57:33"
   },
   {
     "keyword": "entwurmung für menschen",
@@ -7545,5 +7872,86 @@
     "angle": "Ehrlicher Einzeltest von natural elements Creatin Monohydrat: für wen geeignet, wichtigste Daten, Vor- und Nachteile, worauf man vor dem Kauf achten sollte. Verlinke unsere Kaufberatung 'Kreatin Test 2026: Welches Kreatin ist das beste? Vergleich, Creapure & Preis-Leistung' für Alternativen. Nur redaktionelle Meinung: kein Preis, keine Amazon-Sterne, keine Heilversprechen.",
     "why": "Review de produto do guia https://brasmed.de/kreatin-test-2026-welches-kreatin-ist-das-beste/",
     "volume": 880
+  },
+  {
+    "keyword": "vitamin d wann einnehmen",
+    "secondary": [],
+    "intent": "informational",
+    "article_type": "guia",
+    "angle": "cobrir a busca melhor que os concorrentes",
+    "priority": 2,
+    "added_at": "2026-12-16T04:54:15",
+    "origem": "palavra sem artigo (concorrentes)"
+  },
+  {
+    "keyword": "bauchfett loswerden",
+    "secondary": [],
+    "intent": "informational",
+    "article_type": "guia",
+    "angle": "cobrir a busca melhor que os concorrentes",
+    "priority": 2,
+    "added_at": "2026-12-16T04:54:15",
+    "origem": "palavra sem artigo (concorrentes)"
+  },
+  {
+    "keyword": "stoffwechsel diät",
+    "secondary": [],
+    "intent": "informational",
+    "article_type": "guia",
+    "angle": "cobrir a busca melhor que os concorrentes",
+    "priority": 2,
+    "added_at": "2026-12-16T04:54:15",
+    "origem": "palavra sem artigo (concorrentes)",
+    "product_id": "ds-metabosana"
+  },
+  {
+    "keyword": "kalorien berechnen",
+    "secondary": [],
+    "intent": "informational",
+    "article_type": "guia",
+    "angle": "cobrir a busca melhor que os concorrentes",
+    "priority": 2,
+    "added_at": "2026-12-16T04:54:15",
+    "origem": "palavra sem artigo (concorrentes)"
+  },
+  {
+    "keyword": "vitamin d und k2",
+    "secondary": [],
+    "intent": "informational",
+    "article_type": "guia",
+    "angle": "cobrir a busca melhor que os concorrentes",
+    "priority": 2,
+    "added_at": "2026-12-16T04:54:15",
+    "origem": "palavra sem artigo (concorrentes)"
+  },
+  {
+    "keyword": "vitamin d3 und k2",
+    "secondary": [],
+    "intent": "informational",
+    "article_type": "guia",
+    "angle": "cobrir a busca melhor que os concorrentes",
+    "priority": 2,
+    "added_at": "2026-12-16T04:54:15",
+    "origem": "palavra sem artigo (concorrentes)"
+  },
+  {
+    "keyword": "liposomale vitamin c",
+    "secondary": [],
+    "intent": "informational",
+    "article_type": "guia",
+    "angle": "cobrir a busca melhor que os concorrentes",
+    "priority": 2,
+    "added_at": "2026-12-16T04:54:15",
+    "origem": "palavra sem artigo (concorrentes)"
+  },
+  {
+    "keyword": "vitamine d3 und k2",
+    "secondary": [],
+    "intent": "informational",
+    "article_type": "guia",
+    "angle": "cobrir a busca melhor que os concorrentes",
+    "priority": 2,
+    "added_at": "2026-12-16T04:54:15",
+    "origem": "palavra sem artigo (concorrentes)"
   }
 ]
