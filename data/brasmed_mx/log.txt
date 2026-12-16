@@ -1181,3 +1181,29 @@ RuntimeError: 'lutemax 2020 para qué sirve' tem a mesma intencao de busca do po
 [2026-12-16T21:22:36] Rodada 1: nota=100.0 | palavras=2806 | promessas proibidas=0
 [2026-12-16T21:22:44] Imagens: capa + 3 imagens no corpo
 [2026-12-16T21:22:46] WordPress: post 923 salvo como 'publish'
+[2026-12-16T21:22:57] == Artigo: 'artritis'
+[2026-12-16T21:22:57] Produto: Artex
+[2026-12-16T21:23:00] NeuronWriter indisponivel (429 Client Error: Too Many Requests for url: https://app.neuronwriter.com/neuron-api/0.5/writer/new-query); usando briefing proprio
+[2026-12-16T21:23:25] Briefing proprio pronto: 47 termos, meta ~2750 palavras
+[2026-12-16T21:24:12] Rascunho escrito: 1510 palavras
+[2026-12-16T21:24:12] Rodada 0: nota=76.3 | palavras=1510 | promessas proibidas=0
+[2026-12-16T21:24:12] Termos do NeuronWriter faltando: 18 -> lupus, calor en la articulación, limitación de movimiento, terapia física, dieta antiinflamatoria, lesiones articulares, prótesis articular, cirugía, automanejo, calidad de vida, crisis de dolor, remisión, Lupus eritematoso sistémico, Velocidad de sedimentación globular, Universidad de Navarra
+[2026-12-16T21:24:27] Revisado: Se añadieron nueve secciones nuevas (impacto diario, crisis de dolor, lupus, VSG, prótesis, terapia física y cirugía, dieta antiinflamatoria y automanejo, ejercicio seguro y errores comunes, para quié
+[2026-12-16T21:24:27] Rodada 1: nota=96.1 | palavras=2421 | promessas proibidas=0
+[2026-12-16T21:24:33] Imagens: capa + 3 imagens no corpo
+[2026-12-16T21:24:33] ERRO no lote (artritis): HTTPError: 500 Server Error: Internal Server Error for url: https://brasmed.com.mx/wp-json/wp/v2/tags?search=artritis&per_page=100
+[2026-12-16T21:24:33] t/run.py", line 512, in main
+    rep = _ro(b)
+          ^^^^^^
+  File "/home/runner/work/blog-autopilot/blog-autopilot/autopilot/pipeline.py", line 500, in run_one
+    post = wp.create_post(
+           ^^^^^^^^^^^^^^^
+  File "/home/runner/work/blog-autopilot/blog-autopilot/autopilot/wordpress.py", line 135, in create_post
+    data["tags"] = [self.ensure_term("tags", t) for t in tags[:8]]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/blog-autopilot/blog-autopilot/autopilot/wordpress.py", line 79, in ensure_term
+    r.raise_for_status()
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 500 Server Error: Internal Server Error for url: https://brasmed.com.mx/wp-json/wp/v2/tags?search=artritis&per_page=100
+
