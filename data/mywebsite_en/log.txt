@@ -1648,3 +1648,26 @@ RuntimeError: 'brain fog causes in adults over 50' tem a mesma intencao de busca
 [2026-12-16T21:14:19] Produto: 14 Day Rapid
 [2026-12-16T21:14:21] Pulado: 'Magnesium Glycinate review' tem a mesma intencao de busca de https://mywebsiteofficial.com/magnesium-glycinate-vs-citrate/
 [2026-12-16T21:14:21] pauta descartada (ja existe post com a mesma intencao): Magnesium Glycinate review
+[2026-12-16T21:14:23] == Artigo: 'Nature Made Vitamin review'
+[2026-12-16T21:14:23] Produto: ProvaDent
+[2026-12-16T21:14:27] NeuronWriter indisponivel (429 Client Error: Too Many Requests for url: https://app.neuronwriter.com/neuron-api/0.5/writer/new-query); usando briefing proprio
+[2026-12-16T21:14:52] Briefing proprio pronto: 49 termos, meta ~2750 palavras
+[2026-12-16T21:15:33] Rascunho escrito: 1573 palavras
+[2026-12-16T21:15:33] Rodada 0: nota=52.5 | palavras=1573 | promessas proibidas=0
+[2026-12-16T21:15:33] Termos do NeuronWriter faltando: 35 -> FDA regulation, fish oil omega-3, gummy vitamins, softgels, tablets, Costco, Centrum, Garden of Life, NSF Certified, allergen-free, gluten-free, non-GMO, recommended daily value, %DV, upper intake level
+[2026-12-16T21:15:47] Revisado: Adicionadas seções novas (H3 em formato pergunta-resposta) cobrindo: comparação com Centrum, Garden of Life e Costco; NSF Certified e NSF International; diferença entre FDA regulation e USP; certifica
+[2026-12-16T21:15:47] Rodada 1: nota=86.2 | palavras=2510 | promessas proibidas=0
+[2026-12-16T21:21:48] Imagens falharam (artigo segue sem): HTTPSConnectionPool(host='mywebsiteofficial.com', port=443): Max retries exceeded with url: /wp-json/wp/v2/media (Caused by NewConnectionError("HTTPSConnection(host='mywebsiteofficial.com', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable"))
+[2026-12-16T21:25:49] Capa de reserva falhou: HTTPSConnectionPool(host='mywebsiteofficial.com', port=443): Max retries exceeded with url: /wp-json/wp/v2/media (Caused by NewConnectionError("HTTPSConnection(host='mywebsiteofficial.com', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable"))
+[2026-12-16T21:30:09] Layout 'produto' (fisico) aplicado no artigo
+[2026-12-16T21:31:09] ERRO no lote (Nature Made Vitamin review): ConnectionError: HTTPSConnectionPool(host='mywebsiteofficial.com', port=443): Max retries exceeded with url: /wp-json/wp/v2/categories?search=Bone+Health+%26+Osteoporosis&per_page=100 (Caused by NewConnectionError("HTTPSConnection(host='mywebsiteofficial.com', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable"))
+[2026-12-16T21:31:09] /3.12.16/x64/lib/python3.12/site-packages/requests/sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/requests/sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/requests/adapters.py", line 729, in send
+    raise ConnectionError(e, request=request)
+requests.exceptions.ConnectionError: HTTPSConnectionPool(host='mywebsiteofficial.com', port=443): Max retries exceeded with url: /wp-json/wp/v2/categories?search=Bone+Health+%26+Osteoporosis&per_page=100 (Caused by NewConnectionError("HTTPSConnection(host='mywebsiteofficial.com', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable"))
+
