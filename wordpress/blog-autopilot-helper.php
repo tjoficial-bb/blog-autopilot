@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Blog Autopilot Helper
  * Description: Blog Autopilot: campos SEO (Rank Math/Yoast/All in One SEO) pela API, barra de CTA no celular, robots.txt liberado para IAs, /llms.txt e aviso IndexNow (Bing/ChatGPT) ao publicar.
- * Version: 3.2
+ * Version: 3.3
  *
  * Instalacao: envie este arquivo para wp-content/mu-plugins/ (crie a pasta se nao existir).
  * Ou compacte em .zip e instale em Plugins > Adicionar novo > Enviar plugin.
@@ -19,7 +19,7 @@ if (defined('BAP_CARREGADO') || function_exists('bap_indexnow_key')) {
     return;
 }
 define('BAP_CARREGADO', __FILE__);
-defined('BAP_VERSION') || define('BAP_VERSION', '3.2');
+defined('BAP_VERSION') || define('BAP_VERSION', '3.3');
 // Seguranca: se este arquivo causar um erro fatal, volta sozinho para a copia anterior (.bak) no proximo acesso
 register_shutdown_function(function () {
     $e = error_get_last();
@@ -2725,6 +2725,7 @@ add_filter('the_content', function ($c) {
         'pl' => array('Spis treści', 'Źródła i dalsza lektura', 'Badania naukowe na ten temat (PubMed)', 'Informacje zdrowotne (MedlinePlus, po angielsku)'),
         'en' => array('Contents', 'Sources and further reading', 'Scientific studies on this topic (PubMed)', 'Health information (MedlinePlus)'),
     );
+    if ($loc === 'pt') return $c;   // site de aluguel (desentupimento): sem bases de saude
     $x = isset($tx[$loc]) ? $tx[$loc] : $tx['en'];
     if (preg_match_all('#<h2\b[^>]*>.*?</h2>#is', $c, $hs) && count($hs[0]) >= 4) {
         $li = ''; $n = 0;
