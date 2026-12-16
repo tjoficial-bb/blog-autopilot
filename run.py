@@ -867,6 +867,10 @@ def main() -> None:
 
     if args.acao == "awin":
         from autopilot import awin
+        if args.kw and ":" in args.kw:   # ex.: FR:sante,bien-etre -> programas ainda nao ingressados dessa regiao com essas palavras
+            reg, pal = args.kw.split(":", 1)
+            print("[awin]", *awin.procurar(regioes=tuple(x.strip().upper() for x in reg.split(",")), palavras=tuple(x.strip().lower() for x in pal.split(",") if x.strip())), sep="\n  ")
+            return
         print("[awin]", awin.run(blogs))
         return
 
