@@ -88,6 +88,6 @@ def cruzar() -> dict:
             tot_n += n
         resumo[pais] = {"buscas_temas_com_oferta": tot_v, "ofertas": tot_n, "nota": sum(l["nota"] for l in linhas if l["pais"] == pais)}
     linhas.sort(key=lambda x: -x["nota"])
-    out = {"atualizado": now(), "por_pais": dict(sorted(resumo.items(), key=lambda kv: -kv[1]["nota"])), "melhores": linhas[:60]}
+    out = {"atualizado": now(), "por_pais": dict(sorted(resumo.items(), key=lambda kv: -kv[1]["nota"])), "melhores": linhas[:60], "melhores_todos": linhas[:400]}
     write_json(DATA_DIR / "mercados" / "oportunidades.json", out)
     return out

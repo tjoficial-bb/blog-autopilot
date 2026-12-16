@@ -1188,6 +1188,8 @@ def main() -> None:
         from autopilot import oportunidades
         o = oportunidades.cruzar()
         print("OPORTUNIDADES (pais: nota | ofertas):", *[f"{k}: {v['nota']} | {v['ofertas']}" for k, v in o["por_pais"].items()], sep="\n  ")
+        from autopilot import pautas_demanda
+        print("PAUTAS:", *pautas_demanda.gerar(blogs), sep="\n  ")
         print("TOP combinacoes pais x tema:", *[f"{x['pais']} {x['tema']}{'*' if x['sensivel'] else ''}: {x['buscas']} buscas, cpc {x['cpc']}, {x['ofertas']} ofertas {x['redes']}" for x in o["melhores"][:25]], sep="\n  ")
         return
 
