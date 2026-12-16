@@ -120,8 +120,8 @@ blogs:
     country: PL
     neuron_language: Polish
     neuron_engine: google.pl
-    neuron_project: ""
-    use_neuronwriter: false         # ligar quando o projeto NeuronWriter existir
+    neuron_project: 8050904000ddbf1a
+    use_neuronwriter: true
     weekdays: [0, 2, 4]
     refresh_weekdays: [6]
     gsc_property: sc-domain:brasmed.pl
