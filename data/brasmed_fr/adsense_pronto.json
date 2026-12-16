@@ -1,8 +1,8 @@
 {
-  "atualizado": "2026-12-16T18:32:59",
+  "atualizado": "2026-12-16T19:40:20",
   "publicados": 30,
   "meta": 30,
-  "pct": 74,
+  "pct": 93,
   "pronto": false,
   "itens": [
     {
@@ -46,10 +46,10 @@
     {
       "id": "pg_termos",
       "rotulo": "Página: Conditions d'utilisation et avertissement",
-      "ok": false,
-      "detalhe": "falta",
+      "ok": true,
+      "detalhe": "https://brasmed.fr/mentions-legales/",
       "peso": 2,
-      "criavel": true
+      "criavel": false
     },
     {
       "id": "pg_afiliados",
@@ -70,8 +70,8 @@
     {
       "id": "pg_mentions",
       "rotulo": "Página: Mentions légales",
-      "ok": false,
-      "detalhe": "falta (precisa do seu nome e endereço reais: crie à mão)",
+      "ok": true,
+      "detalhe": "https://brasmed.fr/mentions-legales/",
       "peso": 2,
       "criavel": false
     },
@@ -92,8 +92,8 @@
     {
       "id": "menu",
       "rotulo": "Páginas obrigatórias ligadas no menu ou no rodapé",
-      "ok": false,
-      "detalhe": "1 de 4 aparecem na página inicial; coloque no menu ou rodapé (Aparência > Menus)",
+      "ok": true,
+      "detalhe": "5 de 5 aparecem na página inicial; coloque no menu ou rodapé (Aparência > Menus)",
       "peso": 1
     },
     {
