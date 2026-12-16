@@ -1,0 +1,53 @@
+{
+  "blog": "brasmed_pl",
+  "quando": "2026-12-16T22:12:34",
+  "feito": [
+    "Comentarios e pings desligados por padrao (alterado)",
+    "Comentarios/pings fechados em 0 posts e paginas",
+    "7 categorias criadas/atualizadas; 16 posts organizados",
+    "Categoria padrao: Stawy"
+  ],
+  "manual": [
+    "Criar/linkar a pagina de Politica de Privacidade (Datenschutz/Privacy)",
+    "Configuracoes > Leitura: DESMARCAR 'Evitar que mecanismos de busca indexem este site'",
+    "Configuracoes > Links permanentes: usar 'Nome do post' (/%postname%/)",
+    "Configuracoes > Discussao: desmarcar 'Tentar notificar blogs vinculados' (pings de saida)"
+  ],
+  "categorias": [
+    {
+      "name": "Grzybica",
+      "slug": "grzybica",
+      "description": "Artykuły o grzybicy stóp, paznokci i skóry – objawy, przyczyny i sposoby leczenia."
+    },
+    {
+      "name": "Stawy",
+      "slug": "stawy",
+      "description": "Poradniki o bólu stawów, kolan i biodra oraz preparatach wspierających ruchomość stawów."
+    },
+    {
+      "name": "Hemoroidy",
+      "slug": "hemoroidy",
+      "description": "Objawy, przyczyny i sposoby łagodzenia hemoroidów oraz przegląd preparatów na ich dolegliwości."
+    },
+    {
+      "name": "Słuch i wzrok",
+      "slug": "sluch-i-wzrok",
+      "description": "Informacje o szumach usznych, niedosłuchu i zmęczeniu oczu oraz wspierających je suplementach."
+    },
+    {
+      "name": "Włosy i skóra",
+      "slug": "wlosy-i-skora",
+      "description": "Poradniki o wypadaniu włosów, kolagenie i kondycji skóry."
+    },
+    {
+      "name": "Układ żylny i trawienny",
+      "slug": "zyly-i-trawienie",
+      "description": "Żylaki, ciężkie nogi, pasożyty jelitowe i oczyszczanie organizmu – wiedza dla zdrowia krążenia i jelit."
+    },
+    {
+      "name": "Układ moczowy",
+      "slug": "uklad-moczowy",
+      "description": "Zapalenie pęcherza i zdrowie układu moczowego – objawy, profilaktyka i wsparcie."
+    }
+  ]
+}
