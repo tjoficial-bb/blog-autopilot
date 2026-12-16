@@ -105,3 +105,24 @@ def renomear(blog: Blog, nome: str) -> str:
     wp = WordPress(blog)
     r = wp.session.post(f"{wp.base}/settings", json={"title": nome}, timeout=60)
     return f"titulo do site -> {nome}: HTTP {r.status_code}"
+
+
+BIO = {
+    "de": "{nome} ist das Redaktionsteam hinter {site}. Wir recherchieren Gesundheitsthemen und Produkte anhand veröffentlichter Studien und Herstellerangaben, kennzeichnen Affiliate-Links offen und aktualisieren unsere Artikel regelmäßig. Die Inhalte dienen der Information und ersetzen keine ärztliche Beratung. Kontakt: {email}",
+    "fr": "{nome} est l'équipe éditoriale de {site}. Nous étudions les sujets de santé et les produits à partir d'études publiées et des informations des fabricants, nous signalons clairement les liens d'affiliation et nous mettons nos articles à jour régulièrement. Les contenus sont informatifs et ne remplacent pas l'avis d'un professionnel de santé. Contact : {email}",
+    "es": "{nome} es el equipo editorial de {site}. Investigamos temas de salud y productos a partir de estudios publicados e información de los fabricantes, indicamos con claridad los enlaces de afiliado y actualizamos los artículos con regularidad. El contenido es informativo y no sustituye el consejo médico. Contacto: {email}",
+    "pl": "{nome} to zespół redakcyjny serwisu {site}. Opracowujemy tematy zdrowotne i produkty na podstawie opublikowanych badań oraz informacji producentów, wyraźnie oznaczamy linki afiliacyjne i regularnie aktualizujemy artykuły. Treści mają charakter informacyjny i nie zastępują porady lekarza. Kontakt: {email}",
+    "en": "{nome} is the editorial team behind {site}. We research health topics and products using published studies and manufacturer information, disclose affiliate links openly and update our articles regularly. Content is informational and does not replace medical advice. Contact: {email}",
+}
+BIO_PET = "{nome} is the editorial team behind {site}. We research dog behavior and pet products using published veterinary and behavior sources and manufacturer information, disclose affiliate links openly and update our articles regularly. Content is informational and does not replace advice from a veterinarian or certified trainer. Contact: {email}"
+
+
+def autor(blog: Blog) -> str:
+    """Perfil do autor (bio honesta da redacao) que o tema/schema mostram; sem inventar credenciais de especialistas."""
+    from .legal import empresa
+    wp = WordPress(blog)
+    nome = blog.get("author_name") or "Editorial Team"
+    modelo = BIO_PET if "dog" in blog.key else BIO.get(blog.language_code, BIO["en"])
+    bio = modelo.format(nome=nome, site=blog.url.split("//")[-1].strip("/"), email=empresa().get("email", ""))
+    r = wp.session.post(f"{wp.base}/users/me", json={"description": bio, "name": nome, "nickname": nome}, timeout=60)
+    return f"autor '{nome}': HTTP {r.status_code}"

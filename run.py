@@ -1296,6 +1296,9 @@ def main() -> None:
             if args.blog not in (None, "", "todos") and key != args.blog:
                 continue
             kw = args.kw or ""
+            if kw == "autor":
+                print(f"[{key}]", _cs.autor(b))
+                continue
             if kw.startswith("renomear:"):
                 print(f"[{key}]", _cs.renomear(b, kw.split(":", 1)[1]))
                 continue

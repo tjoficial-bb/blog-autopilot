@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Blog Autopilot Helper
  * Description: Blog Autopilot: campos SEO (Rank Math/Yoast/All in One SEO) pela API, barra de CTA no celular, robots.txt liberado para IAs, /llms.txt e aviso IndexNow (Bing/ChatGPT) ao publicar.
- * Version: 3.1
+ * Version: 3.2
  *
  * Instalacao: envie este arquivo para wp-content/mu-plugins/ (crie a pasta se nao existir).
  * Ou compacte em .zip e instale em Plugins > Adicionar novo > Enviar plugin.
@@ -2236,7 +2236,7 @@ add_action('wp_head', function () {
             $a = array('@type' => 'Article', '@id' => $url . '#article', 'headline' => mb_substr(wp_strip_all_tags($t), 0, 110),
                 'description' => trim(preg_replace('/\s+/', ' ', (string) $desc)), 'mainEntityOfPage' => $url, 'inLanguage' => get_bloginfo('language'),
                 'datePublished' => get_the_date('c', $p), 'dateModified' => get_the_modified_date('c', $p),
-                'author' => array('@type' => 'Person', 'name' => get_the_author_meta('display_name', $p->post_author)),
+                'author' => array('@type' => 'Person', 'name' => get_the_author_meta('display_name', $p->post_author), 'url' => get_author_posts_url($p->post_author), 'description' => wp_strip_all_tags((string) get_the_author_meta('description', $p->post_author))),
                 'publisher' => array('@id' => $home . '#org'));
             if (has_post_thumbnail($p)) {
                 $aid = get_post_thumbnail_id($p); $imgs = array(wp_get_attachment_image_url($aid, 'full'));
@@ -2712,3 +2712,39 @@ add_action('wp_footer', function () {
        . 'function s(e){var d=JSON.stringify({v:v,e:e});if(!(navigator.sendBeacon&&navigator.sendBeacon(u,new Blob([d],{type:"application/json"}))))fetch(u,{method:"POST",headers:{"Content-Type":"application/json"},body:d,keepalive:true})}'
        . 's("view");document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest(".bap-cta .bap-btn,.bap-sticky a");if(a)s("click")})}catch(_){}})();</script>' . "\n";
 }, 43);
+
+// 12) v3.2 SEO: sumario clicavel (4+ H2) e "Fontes e leitura" com busca nas bases cientificas (PubMed e MedlinePlus)
+add_filter('the_content', function ($c) {
+    if (!is_singular('post') || !in_the_loop() || !is_main_query()) return $c;
+    if (strpos($c, 'bap-toc') !== false || strpos($c, 'bap-fontes') !== false) return $c;
+    $loc = strtolower(substr(get_locale(), 0, 2));
+    $tx = array(
+        'de' => array('Inhalt', 'Quellen und weiterführende Literatur', 'Wissenschaftliche Studien zum Thema (PubMed)', 'Gesundheitsinformationen (MedlinePlus, englisch)'),
+        'fr' => array('Sommaire', 'Sources et pour aller plus loin', 'Études scientifiques sur le sujet (PubMed)', 'Informations de santé (MedlinePlus, en anglais)'),
+        'es' => array('Contenido', 'Fuentes y lecturas recomendadas', 'Estudios científicos sobre el tema (PubMed)', 'Información de salud (MedlinePlus)'),
+        'pl' => array('Spis treści', 'Źródła i dalsza lektura', 'Badania naukowe na ten temat (PubMed)', 'Informacje zdrowotne (MedlinePlus, po angielsku)'),
+        'en' => array('Contents', 'Sources and further reading', 'Scientific studies on this topic (PubMed)', 'Health information (MedlinePlus)'),
+    );
+    $x = isset($tx[$loc]) ? $tx[$loc] : $tx['en'];
+    if (preg_match_all('#<h2\b[^>]*>.*?</h2>#is', $c, $hs) && count($hs[0]) >= 4) {
+        $li = ''; $n = 0;
+        $c = preg_replace_callback('#<h2\b([^>]*)>(.*?)</h2>#is', function ($m) use (&$li, &$n) {
+            $n++; $attrs = $m[1];
+            if (preg_match('/\sid=["\']([^"\']+)["\']/', $attrs, $im)) { $id = $im[1]; } else { $id = 'bap-s' . $n; $attrs .= ' id="' . $id . '"'; }
+            $li .= '<li><a href="#' . esc_attr($id) . '">' . esc_html(trim(wp_strip_all_tags($m[2]))) . '</a></li>';
+            return '<h2' . $attrs . '>' . $m[2] . '</h2>';
+        }, $c);
+        $toc = '<nav class="bap-toc" aria-label="' . esc_attr($x[0]) . '" style="background:#f6f8fa;border:1px solid #e3e8ee;border-radius:10px;padding:14px 18px;margin:18px 0;font-size:.95em"><strong>' . esc_html($x[0]) . '</strong><ol style="margin:8px 0 0 18px;padding:0">' . $li . '</ol></nav>';
+        $c = preg_replace('#<h2\b#i', $toc . '<h2', $c, 1);
+    }
+    $t = wp_strip_all_tags(get_the_title());
+    $t = trim(preg_split('/[:|–—-]\s/u', $t)[0]);
+    $t = trim(preg_replace('/\b(19|20)\d\d\b/', '', $t));
+    $q = rawurlencode(implode(' ', array_slice(preg_split('/\s+/u', $t), 0, 6)));
+    if ($q) {
+        $c .= '<aside class="bap-fontes" style="margin:26px 0;padding:14px 18px;border-left:4px solid #0e7490;background:#f6f8fa"><strong>' . esc_html($x[1]) . '</strong><ul style="margin:8px 0 0 18px">'
+            . '<li><a href="https://pubmed.ncbi.nlm.nih.gov/?term=' . $q . '" target="_blank" rel="noopener">' . esc_html($x[2]) . '</a></li>'
+            . '<li><a href="https://vsearch.nlm.nih.gov/vivisimo/cgi-bin/query-meta?v%3Aproject=medlineplus&query=' . $q . '" target="_blank" rel="noopener">' . esc_html($x[3]) . '</a></li></ul></aside>';
+    }
+    return $c;
+}, 20);
