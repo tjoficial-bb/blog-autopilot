@@ -1001,7 +1001,7 @@ def main() -> None:
             if not r.ok or not r.json():
                 break
             ids += r.json(); pg += 1
-        fila_p = Path("data") / args.blog / "reescrever.json"
+        from pathlib import Path as _P; fila_p = _P("data") / args.blog / "reescrever.json"
         fila = _rj(fila_p, [])
         novos = []
         for x in ids:
