@@ -22,6 +22,7 @@ PAISES_ALVO = ["US", "DE", "MX", "FR", "ES", "GB", "IT", "PL"]
 # termos de tratamento/cura (varios idiomas): ficam fora; o foco e guia, comparativo e "melhor X para Y"
 TRATAMENTO = re.compile(r"treatment|cure|heal|medicat|medicine|antibiotic|prescription|behandl|heilen|heilung|medikament|antibiotik|rezept|tratamiento|curar|"
                         r"medicamento|receta|antibi[oó]tico|traitement|gu[ée]rir|m[ée]dicament|ordonnance|trattamento|curare|farmaco|leczenie|lek\b|"
+                        r"remed|rem[eè]de|rimedi|soigner|soigne|homeop|pill|pastilla|pilule|tablet|antihongo|vernis|baking soda|"
                         r"pomada|crema para|cr[eè]me|salbe|cream|ointment|ozempic|symptom|sintoma|sympt[oô]me|sintomi|objaw", re.I)
 GUIA = re.compile(r"\b(best|top|review|reviews|vs|versus|compare|comparison|supplements?|vitamins?|how to|guide|which|for)\b|"
                   r"\b(beste|test|vergleich|erfahrungen|nahrungsergänzung|kapseln|tipps|ratgeber|welche|für)\b|"
