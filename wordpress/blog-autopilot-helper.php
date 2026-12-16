@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Blog Autopilot Helper
  * Description: Blog Autopilot: campos SEO (Rank Math/Yoast/All in One SEO) pela API, barra de CTA no celular, robots.txt liberado para IAs, /llms.txt e aviso IndexNow (Bing/ChatGPT) ao publicar.
- * Version: 2.7
+ * Version: 2.8
  *
  * Instalacao: envie este arquivo para wp-content/mu-plugins/ (crie a pasta se nao existir).
  * Ou compacte em .zip e instale em Plugins > Adicionar novo > Enviar plugin.
@@ -19,7 +19,7 @@ if (defined('BAP_CARREGADO') || function_exists('bap_indexnow_key')) {
     return;
 }
 define('BAP_CARREGADO', __FILE__);
-defined('BAP_VERSION') || define('BAP_VERSION', '2.7');
+defined('BAP_VERSION') || define('BAP_VERSION', '2.8');
 // Seguranca: se este arquivo causar um erro fatal, volta sozinho para a copia anterior (.bak) no proximo acesso
 register_shutdown_function(function () {
     $e = error_get_last();
@@ -1434,7 +1434,9 @@ add_action('init', function () {
     add_rewrite_rule('^crm/?$', 'index.php?bap_crm=1', 'top');
     add_rewrite_rule('^stats/?$', 'index.php?bap_crm=stats', 'top');
     add_rewrite_rule('^crm/admin/?$', 'index.php?bap_crm=admin', 'top');
-    if (get_option('bap_crm_rw') !== '3') { flush_rewrite_rules(false); update_option('bap_crm_rw', '3', false); }
+    // garante /stats e /crm: refaz as regras sempre que alguma sumir (outro plugin ou o tema podem sobrescrever)
+    $bap_rr = get_option('rewrite_rules');
+    if (get_option('bap_crm_rw') !== '4' || (is_array($bap_rr) && !isset($bap_rr['^stats/?$']))) { flush_rewrite_rules(false); update_option('bap_crm_rw', '4', false); }
 });
 function bap_ga4_venda($row) {
     $mid = (string) get_option('bap_ga4', ''); $sec = (string) get_option('bap_ga4_secret', '');
