@@ -1,7 +1,7 @@
 {
   "data": "2026-12-17",
   "problemas": [
-    "enderecos com muitos erros 404: /, /hello-world/, /contacto"
+    "enderecos com muitos erros 404: /hello-world/, /, /contacto"
   ],
   "corrigidos": [],
   "versao": "3.4",
@@ -11,13 +11,13 @@
   "noindex": [],
   "sem_imagem": [],
   "top_404": {
+    "/hello-world/": {
+      "n": 6,
+      "ultimo": "2026-12-17"
+    },
     "/": {
       "n": 6,
       "ultimo": "2026-12-16"
-    },
-    "/hello-world/": {
-      "n": 5,
-      "ultimo": "2026-12-17"
     },
     "/contacto": {
       "n": 2,
