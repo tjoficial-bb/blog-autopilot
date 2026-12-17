@@ -24,10 +24,10 @@ W, H = 1280, 720
 FONT_B = str(ROOT / "assets/fonts/DejaVuSans-Bold.ttf")
 FONT_R = str(ROOT / "assets/fonts/DejaVuSans.ttf")
 VOZ = {"de": "de-DE-KatjaNeural", "fr": "fr-FR-DeniseNeural", "en": "en-US-JennyNeural", "es": "es-MX-DaliaNeural", "pt": "pt-BR-FranciscaNeural"}
-LANG = {"de": "alemão", "fr": "francês", "en": "inglês", "es": "espanhol (México)", "pt": "português (Brasil)"}
+LANG = {"de": "alemão", "fr": "francês", "en": "inglês", "es": "espanhol (México)", "pt": "português (Brasil)", "pl": "polonês"}
 AVISO = {"de": "Allgemeine Information, ersetzt keine ärztliche Beratung.", "fr": "Information générale, ne remplace pas un avis médical.",
          "en": "General information, not a substitute for medical advice.", "es": "Información general, no sustituye la consulta médica.",
-         "pt": "Informação geral, não substitui consulta médica."}
+         "pt": "Informação geral, não substitui consulta médica.", "pl": "Informacja ogólna, nie zastępuje porady lekarskiej."}
 LER = {"de": "Den ganzen Artikel lesen", "fr": "Lisez l'article complet", "en": "Read the full article", "es": "Lee el artículo completo", "pt": "Leia o artigo completo"}
 
 SCHEMA = {"type": "object", "properties": {
