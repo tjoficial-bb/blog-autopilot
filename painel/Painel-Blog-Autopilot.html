@@ -805,24 +805,25 @@ const FUNDIDAS={atividade:["feito","Execuções na nuvem"],agenda:["fila","Progr
 
 
 const ACAO_N={"ano-novo":"Pilar/ano novo","aprovar":"Aprovar rascunhos","links":"Consertar links","seo-saude":"Saúde do SEO","duplicados":"Juntar duplicados","corrigir-site":"Corrigir artigos curtos","vincular-produtos":"Vincular produtos","atualizar":"Atualizar artigos","produto-pautas":"Pautas de produtos","pautas":"Gerar pautas","adsense-pronto":"Páginas do AdSense","arrumar-wp":"Arrumar WordPress","seo":"Checagem de SEO","indexar":"Indexação","diario":"Artigos do dia"};
-function filaItemTxt(i){const s=TODOS[i.blog]?.nome||i.blog||"";const a=ACAO_N[i.acao]||i.acao||(i.atualizar?"Melhorar artigo":i.keyword?"Escrever: "+String(i.keyword).slice(0,40):"Tarefa");return (s?s+" · ":"")+a}
-function filaParse(txt){const its=[];let cur=null;for(const ln of String(txt).split("\n")){if(/^\s*-\s/.test(ln)){cur={};its.push(cur)}const m=ln.match(/^\s*(?:-\s+)?(\w+):\s*(.*)$/);if(m&&cur&&m[1]!=="artigos"){cur[m[1]]=m[2].replace(/^["']|["']$/g,"")}}return its}
+function filaItemTxt(i){if(!i||!Object.keys(i).length)return "tarefa concluída";const s=TODOS[i.blog]?.nome||i.blog||"";const a=ACAO_N[i.acao]||i.acao||(i.atualizar?"Melhorar artigo":i.keyword?"Escrever: "+String(i.keyword).slice(0,40):"Tarefa");return (s?s+" · ":"")+a}
+function filaParse(txt){const its=[];let cur=null;for(const ln of String(txt).split("\n")){if(/^- /.test(ln)){cur={};its.push(cur)}const m=ln.match(/^\s*(?:-\s+)?(\w+):\s*(.*)$/);if(m&&cur&&m[1]!=="artigos"){cur[m[1]]=m[2].replace(/^["']|["']$/g,"")}}return its}
 let FILA={pend:{},lotes:{},t:0};
 async function filaLer(){let l=null;try{l=await gh("/contents/pedidos?ref=main",{soft:true})}catch(e){return FILA}
-  l=(Array.isArray(l)?l:[]).filter(f=>/\.yaml$/.test(f.name));const pend={},sha={};l.forEach(f=>sha[f.name]=f.sha);
-  await Promise.all(l.map(async f=>{try{const t=await gh(`/contents/pedidos/${f.name}?ref=main&t=${Date.now()}`,{raw:true});pend[f.name]=filaParse(t)}catch(e){}}));
+  l=(Array.isArray(l)?l:[]).filter(f=>/\.yaml$/.test(f.name));const pend={},sha={},feitoN={};l.forEach(f=>sha[f.name]=f.sha);
+  await Promise.all(l.map(async f=>{try{const t=await gh(`/contents/pedidos/${f.name}?ref=main&t=${Date.now()}`,{raw:true});pend[f.name]=filaParse(t);const tm=t.match(/^total:\s*(\d+)/m);if(tm)feitoN[f.name]=null
+    const pr=await gh(`/contents/pedidos/feitos/${f.name.replace(/\.yaml$/,"")}-progresso.yaml?ref=main&t=${Date.now()}`,{raw:true,soft:true});if(pr)feitoN[f.name]=(String(pr).match(/^- /gm)||[]).length}catch(e){}}));
   let lotes={};try{lotes=JSON.parse(store.get("bap_lotes")||"{}")}catch(e){}
-  FILA={pend,lotes,sha,t:Date.now()};return FILA}
+  FILA={pend,lotes,sha,feitoN,t:Date.now()};return FILA}
 function filaNaFila(blog,acao,kw){const key=(i)=>i.blog===blog&&i.acao===acao&&String(i.keyword||"")===String(kw||"");
   for(const it of Object.values(FILA.pend))if(it.some(key))return true;
   for(const [f,L] of Object.entries(FILA.lotes))if(Date.now()-L.t<150e3&&!FILA.pend[f]&&(L.itens||[]).some(key))return true;return false}
 function filaHTML(){const arqs=Object.keys(FILA.pend).sort();const rec=Object.entries(FILA.lotes).filter(([f,L])=>!FILA.pend[f]&&Date.now()-L.t<6*3600e3).sort((a,b)=>b[1].t-a[1].t).slice(0,3);
   if(!arqs.length&&!rec.length)return '<p class="mut">Nada na fila agora.</p>';
   let tot=0,rest=0;const bloco=(f,itens,total,feito)=>{const n=total||itens.length,r=feito?0:itens.length,d=n-r,pc=n?Math.round(d/n*100):100;
-    const nome=f.replace(/^\d{8}-\d{6}-/,"").replace(/\.yaml$/,"");const rodando=(D.runs||[]).some(x=>x.status==="in_progress");const primeiro=Object.keys(FILA.pend).sort()[0]===f;const naoComecou=!feito&&r===n&&!(rodando&&primeiro);const L=FILA.lotes[f];const lista=(L?.itens&&L.itens.length===n?L.itens:itens);
+    const nome=f.replace(/^\d{8}-\d{6}-/,"").replace(/\.yaml$/,"");const rodando=(D.runs||[]).some(x=>x.status==="in_progress");const primeiro=Object.keys(FILA.pend).sort()[0]===f;const naoComecou=!feito&&r===n&&!(rodando&&primeiro);const L=FILA.lotes[f];const lista=(L?.itens&&L.itens.length===n?L.itens:[...Array(Math.max(0,n-itens.length)).fill({}),...itens]);
     const linhas=lista.slice(0,14).map((i,ix)=>{const st=ix<d?"ok":ix===d&&!feito?"warn":"";const tx=ix<d?"✓ feito":ix===d&&!feito?"▶ em andamento":"na fila";return `<div class="row" style="gap:8px;padding:2px 0;font-size:13px"><span class="tag ${st}">${tx}</span><span>${esc(filaItemTxt(i))}</span></div>`}).join("")+(lista.length>14?`<div class="mut" style="font-size:12px">… e mais ${lista.length-14}</div>`:"");
     return `<div class="card" style="margin-bottom:10px;padding:10px 14px"><div class="row" style="justify-content:space-between"><b>${esc(nome)}</b><span class="mut">${d} de ${n} · ${pc}%${feito?" · concluído":""}</span>${naoComecou?`<button class="b g s" data-filacancel="${esc(f)}">Cancelar este pedido</button>`:(!feito&&rodando&&primeiro?'<span class="mut" style="font-size:12px">rodando agora: não dá para cancelar</span>':"")}</div><div style="height:10px;background:#e5e7eb;border-radius:6px;overflow:hidden;margin:6px 0"><div style="height:100%;width:${pc}%;background:${feito?"#16a34a":"#e8590c"};transition:width .6s"></div></div>${linhas}</div>`};
-  let out="";for(const f of arqs){const it=FILA.pend[f];const L=FILA.lotes[f];const n=L?.total||it.length;tot+=n;rest+=it.length;out+=bloco(f,it,n,false)}
+  let out="";for(const f of arqs){const it=FILA.pend[f];const L=FILA.lotes[f];const n=Math.max(L?.total||0,it.length+(FILA.feitoN?.[f]||0));tot+=n;rest+=it.length;out+=bloco(f,it,n,false)}
   for(const [f,L] of rec)out+=bloco(f,L.itens||[],L.total,true);
   const head=arqs.length?`<div class="row" style="justify-content:space-between"><b>Fila agora: ${rest} tarefa(s) faltando</b><span class="mut">${tot-rest} de ${tot} feitas · ${tot?Math.round((tot-rest)/tot*100):100}%</span></div><div style="height:14px;background:#e5e7eb;border-radius:8px;overflow:hidden;margin:6px 0 12px"><div style="height:100%;width:${tot?Math.round((tot-rest)/tot*100):100}%;background:#e8590c;transition:width .6s"></div></div>`:'<div class="row"><b>Fila vazia. Últimos lotes:</b></div>';
   return head+out+`<p class="mut" style="font-size:12px">Atualizado às ${hhmm(FILA.t)} · atualiza sozinho.</p>`}
