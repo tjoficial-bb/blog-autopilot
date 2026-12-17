@@ -1,17 +1,94 @@
 {
   "fonte": "dataforseo",
-  "criado": "2026-12-16T04:54:15",
+  "criado": "2026-12-17T16:11:47",
   "pautas": [
     {
-      "keyword": "Gelenkschmerzen was hilft",
-      "product_id": "ds-tinnitus-coach",
+      "keyword": "Pilates",
+      "product_id": "ds-yoga-praevention",
+      "volume": 135000,
+      "difficulty": 30,
+      "intent": "informational",
+      "article_type": "guia",
+      "angle": "Pilates para Anfänger: Übungen und Einstieg zu Hause, mit Empfehlung des Online-Präventionskurses für gezieltes Training",
+      "category": "Fitness & Bewegung",
+      "why": "Leser, der nach Pilates sucht, will einen strukturierten Einstieg, den ein Online-Kurs bietet"
+    },
+    {
+      "keyword": "yoga",
+      "product_id": "ds-yoga-praevention",
+      "volume": 74000,
+      "difficulty": 30,
+      "intent": "commercial",
+      "article_type": "review",
+      "angle": "Yoga-Präventionskurs online im Test: Für wen lohnt sich ein strukturierter Online-Kurs gegenüber freien Videos",
+      "category": "Fitness & Bewegung",
+      "why": "Suche nach Yoga zeigt Interesse an Einstieg und Kursen, die direkt zum Produkt führen"
+    },
+    {
+      "keyword": "yoga für anfänger",
+      "product_id": "ds-yoga-praevention",
+      "volume": 6600,
+      "difficulty": 30,
+      "intent": "transactional",
+      "article_type": "guia",
+      "angle": "Yoga für Anfänger: die ersten 4 Wochen Schritt für Schritt und wie ein Präventionskurs den Start erleichtert",
+      "category": "Fitness & Bewegung",
+      "why": "Anfänger suchen Anleitung und einen begleiteten Kurs als Lösung"
+    },
+    {
+      "keyword": "rückenschmerzen übungen",
+      "product_id": "ds-yoga-praevention",
+      "volume": 2400,
+      "difficulty": 50,
+      "intent": "informational",
+      "article_type": "guia",
+      "angle": "Rückenschmerzen-Übungen für zu Hause: sanfte Bewegungsabfolgen und wie ein Online-Präventionskurs regelmäßiges Training sichert",
+      "category": "Gesundheit & Rücken",
+      "why": "Betroffene suchen konkrete Übungen, Kurs bietet systematische Umsetzung"
+    },
+    {
+      "keyword": "Stress abbauen schnell Tipps",
+      "product_id": "np-nuvialab-relax",
       "volume": null,
       "difficulty": null,
       "intent": "informational",
       "article_type": "guia",
-      "angle": "Gelenkschmerzen",
-      "category": "Gesundheit",
-      "why": "Busca nao relacionada ao produto; sem ligacao natural com Tinnitus Coach"
+      "angle": "Stress abbauen: Tipps für den Alltag und Entspannungsroutinen, mit Hinweis auf NuviaLab Relax als unterstützende Nahrungsergänzung",
+      "category": "Stress & Entspannung",
+      "why": "Stressgeplagte suchen schnelle Hilfe, die Ergänzung ist eine naheliegende Option"
+    },
+    {
+      "keyword": "innere unruhe",
+      "product_id": "np-nuvialab-relax",
+      "volume": 12100,
+      "difficulty": 50,
+      "intent": "informational",
+      "article_type": "guia",
+      "angle": "Innere Unruhe: Ursachen erkennen und was helfen kann, inklusive NuviaLab Relax als Option",
+      "category": "Stress & Entspannung",
+      "why": "Wer innere Unruhe spürt, sucht Ursachen und Linderung, das Produkt adressiert Nervosität"
+    },
+    {
+      "keyword": "nervosität",
+      "product_id": "np-nuvialab-relax",
+      "volume": 3600,
+      "difficulty": 30,
+      "intent": "informational",
+      "article_type": "guia",
+      "angle": "Nervosität im Alltag: Wann sie normal ist und welche Entspannungsmethoden und Nahrungsergänzungen unterstützen können",
+      "category": "Stress & Entspannung",
+      "why": "Nervosität ist direkt das Problem, das Relax verspricht zu lindern"
+    },
+    {
+      "keyword": "entspannungstechniken bei stress",
+      "product_id": "np-nuvialab-relax",
+      "volume": 320,
+      "difficulty": 50,
+      "intent": "informational",
+      "article_type": "guia",
+      "angle": "Entspannungstechniken bei Stress im Überblick und Ergänzung durch NuviaLab Relax für Abende mit Anspannung",
+      "category": "Stress & Entspannung",
+      "why": "Leser sucht Techniken, Produkt ergänzt als unterstützende Maßnahme"
     }
   ]
 }
