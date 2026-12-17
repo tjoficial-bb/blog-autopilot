@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-14T06:24:35",
+  "atualizado": "2026-12-17T03:41:14",
   "monitor": {
     "total": 0,
     "paginas": [],
@@ -21,38 +21,64 @@
       "data": "2026-12-14",
       "links": 0,
       "dominios": 0
+    },
+    {
+      "data": "2026-12-17",
+      "links": 0,
+      "dominios": 0
     }
   ],
   "diagnostico": {
     "buscas": 15,
-    "resultados": 137,
-    "candidatos": 48,
-    "abriram": 43,
+    "resultados": 100,
+    "candidatos": 33,
+    "abriram": 29,
     "ja_linkam": 0,
-    "sem_email_descartados": 38,
+    "sem_email_descartados": 24,
     "com_email": 5,
-    "aprovados_ia": 5
+    "aprovados_ia": 2
   },
   "oportunidades": [
     {
-      "url": "https://www.plasmozytom-myelom-selbsthilfegruppe-hamburg.de/system/files/Ketogene_Ernaehrung_bei_Krebs.pdf",
-      "titulo": "Informationen für Patienten Die Ketogene Ernährung bei Krebserkrankungen",
+      "url": "https://keto-bei-krebs.de/links/",
+      "titulo": "Links",
       "trecho": "",
-      "dominio": "plasmozytom-myelom-selbsthilfegruppe-hamburg.de",
-      "tipo": "autoajuda",
+      "dominio": "keto-bei-krebs.de",
+      "tipo": "recursos",
       "tema": "ketogene ernährung",
       "ja_linka": false,
-      "links_externos": 0,
-      "email": "kB@-q8D.XX",
-      "contato": null,
+      "links_externos": 15,
+      "email": "gk@keto-bei-krebs.de",
+      "contato": "https://keto-bei-krebs.de/impressum/",
       "serve": true,
-      "artigo": "https://brasmed.de/ketogene-ernaehrung/",
-      "artigo_titulo": "Ketogene Ernährung: Wirkung, Erlaubtes und Risiken nach aktuellem Studienstand",
-      "assunto": "Ergänzende Informationen zur ketogenen Ernährung",
-      "corpo": "Guten Tag,\n\nIhre Patienteninformation zur Ketogenen Ernährung bei Krebserkrankungen ist sehr übersichtlich. Auf brasmed.de haben wir einen allgemeinen Artikel zur ketogenen Ernährung, der Wirkung, Erlaubtes und Risiken nach aktuellem Studienstand erläutert. Er könnte als allgemeine Hintergrundinformation für Ihre Betroffenen dienen, ersetzt aber selbstverständlich keine ärztliche Beratung.\n\nViele Grüße\nRedaktion brasmed.de\n\nhttps://brasmed.de/ketogene-ernaehrung/",
-      "motivo": "A página é uma informação de selbsthilfe sobre dieta cetogênica em câncer, e o artigo geral sobre keto com riscos pode servir como contexto complementar.",
-      "id": "53541cc10d",
-      "achado_em": "2026-12-12",
+      "artigo": "https://brasmed.de/zink-gegen-erkaeltung-wirkung-dosierung/",
+      "artigo_titulo": "Zink gegen Erkältung: Wirkung, Dosierung und was die Studien sagen",
+      "assunto": "Ein Artikel für Ihre Linkliste: Zink gegen Erkältung",
+      "corpo": "Sehr geehrtes Team von keto-bei-krebs.de,\n\nwir sind die Redaktion von brasmed.de, einem Gesundheitsblog mit Ratgebern zu Ernährung, Vitaminen und Alltagsgesundheit. Auf Ihrer Linkseite haben wir gesehen, dass Sie hilfreiche Informationsquellen für Ihre Leser sammeln.\n\nUnser Artikel \"Zink gegen Erkältung: Wirkung, Dosierung und was die Studien sagen\" fasst den aktuellen Forschungsstand verständlich zusammen und könnte Ihren Lesern eine gut verständliche Orientierung bieten.\n\nWenn Sie möchten, freuen wir uns über eine Aufnahme in Ihre Linkliste. Vielen Dank für Ihre Zeit.\n\nMit freundlichen Grüßen\nRedaktion brasmed.de\n\nhttps://brasmed.de/zink-gegen-erkaeltung-wirkung-dosierung/",
+      "motivo": "Página de links úteis de um site de saúde/cetogênica; o artigo sobre zinco e resfriado é informativo e relevante para esse público.",
+      "id": "6702c3cd49",
+      "achado_em": "2026-12-17",
+      "status": "novo"
+    },
+    {
+      "url": "https://www.aok.de/pk/magazin/ernaehrung/gesunde-ernaehrung/cholesterin-senken-mit-der-richtigen-ernaehrung/",
+      "titulo": "Cholesterin senken mit der richtigen Ernährung",
+      "trecho": "",
+      "dominio": "aok.de",
+      "tipo": "recursos",
+      "tema": "cholesterin senken",
+      "ja_linka": false,
+      "links_externos": 8,
+      "email": "aok@rh.aok.de",
+      "contato": "https://www.aok.de/pk/magazin/impressum/",
+      "serve": true,
+      "artigo": "https://brasmed.de/vitamin-c-lebensmittel-tabelle/",
+      "artigo_titulo": "Vitamin C Lebensmittel: Tabelle mit Gehalt pro 100 g",
+      "assunto": "Ergänzender Ratgeber zu Cholesterin und Ernährung",
+      "corpo": "Sehr geehrtes Redaktionsteam der AOK,\n\nwir sind die Redaktion von brasmed.de, einem Gesundheitsblog mit verständlichen Ratgebern zu Ernährung und Vitalstoffen. Ihr Artikel zur Cholesterinsenkung durch richtige Ernährung ist sehr informativ.\n\nIn diesem Zusammenhang könnte unser Ratgeber zu Lebensmitteln mit hohem Nährstoffgehalt Ihren Lesern als ergänzende Übersicht dienen. Wir würden uns freuen, wenn Sie ihn bei Gelegenheit als weiterführende Lektüre berücksichtigen.\n\nVielen Dank für Ihre Arbeit und herzliche Grüße\nRedaktion brasmed.de\n\nhttps://brasmed.de/vitamin-c-lebensmittel-tabelle/",
+      "motivo": "A AOK é grande e provavelmente não responde, mas o tema de alimentação e colesterol é próximo; porém o artigo mais próximo seria de nutrientes, por isso serve=false seria mais adequado.",
+      "id": "9e8b007f97",
+      "achado_em": "2026-12-17",
       "status": "novo"
     },
     {
@@ -74,7 +100,7 @@
       "motivo": "Conteúdo sobre tratamentos para dor no joelho na parte interna; o artigo 2 cobre causas e terapias gerais do joelho.",
       "id": "c7f3fe122c",
       "achado_em": "2026-12-14",
-      "status": "novo"
+      "status": "enviado"
     },
     {
       "url": "https://www.muskel-und-gelenkschmerzen.de/schmerzen/knieschmerzen/",
@@ -95,7 +121,7 @@
       "motivo": "Übersicht zu Knieschmerzen mit Selbstbehandlung; o artigo 90 detalha sintomas, causas e o que realmente ajuda.",
       "id": "78c9f306be",
       "achado_em": "2026-12-14",
-      "status": "novo"
+      "status": "enviado"
     },
     {
       "url": "https://www.lokalplus.nrw/attendorn/gegenseitige-unterstuetzung-im-vordergrund-2264",
@@ -116,7 +142,7 @@
       "motivo": "A página local de autoajuda trata de apoio mútuo, e o artigo sobre tratamento do zumbido pode interessar quem participa de grupos.",
       "id": "a882e455b4",
       "achado_em": "2026-12-14",
-      "status": "novo"
+      "status": "enviado"
     },
     {
       "url": "https://volkerhorbach.de/erfahrung-mit-der-selbsttherapie-gastbeitrag/",
@@ -137,7 +163,7 @@
       "motivo": "O site aceita relatos de autoajuda e um artigo de convidado sobre relaxamento muscular combinaria com esse público.",
       "id": "af553272ee",
       "achado_em": "2026-12-14",
-      "status": "novo"
+      "status": "enviado"
     },
     {
       "url": "https://vereinfachedeintraining.com/wie-du-die-beste-kniebeuge-variante-fur-dich-findest/",
@@ -158,7 +184,7 @@
       "motivo": "O guia de treino com agachamentos interessa a leitores que sentem dor no joelho, tema do artigo 2.",
       "id": "9b1545ceb3",
       "achado_em": "2026-12-14",
-      "status": "novo"
+      "status": "enviado"
     },
     {
       "url": "https://www.hoga-pr.de/presseinfos/quaelen-euch-auch-rueckenschmerzen-haltung-bewahren-12779.html/",
@@ -179,7 +205,7 @@
       "motivo": "A nota sobre dores nas costas combina com o artigo de exercícios para dor lombar, embora o número usado seja de um tema próximo.",
       "id": "e861e0a42b",
       "achado_em": "2026-12-14",
-      "status": "novo"
+      "status": "enviado"
     },
     {
       "url": "https://www.gesundheits-woche.de/die-grosse-arthrose-luge-native",
@@ -200,7 +226,7 @@
       "motivo": "O texto sobre artrose é diretamente relacionado ao artigo sobre artrose no joelho, e o site parece aceitar contribuições.",
       "id": "c6f8f7f4bd",
       "achado_em": "2026-12-14",
-      "status": "novo"
+      "status": "enviado"
     },
     {
       "url": "https://hannover.diabetiker-nds.de/news/meldung/news/ist-diabetes-typ-2-eine-kohlenhydratvergiftung",
@@ -221,7 +247,7 @@
       "motivo": "Seu artigo sobre diabetes tipo 2 e carboidratos combina com o guia de glicemia pós-refeição do blog.",
       "id": "22fbaba11d",
       "achado_em": "2026-12-14",
-      "status": "novo"
+      "status": "enviado"
     },
     {
       "url": "https://www.expert-fachmedien.de/gesundheit-und-ernaehrung/unsere-buchtipps/266/ganz-einfach-keto",
@@ -242,7 +268,7 @@
       "motivo": "Seu tema de dieta cetogênica se relaciona diretamente com o artigo de visão geral e riscos sobre keto do blog.",
       "id": "05a2b037bb",
       "achado_em": "2026-12-14",
-      "status": "novo"
+      "status": "enviado"
     },
     {
       "url": "https://www.eat-vegan.de/blog/vegan-keto-unmoeglich-so-rockst-du-die-ketogene-vegane-ernaehrung-ohne-verzicht",
@@ -263,7 +289,7 @@
       "motivo": "Seu guia de keto vegano tem afinidade com o artigo do blog sobre ceto, benefícios, limites e estudos.",
       "id": "0404a042fc",
       "achado_em": "2026-12-14",
-      "status": "novo"
+      "status": "enviado"
     },
     {
       "url": "https://kinderklinik.tirol-kliniken.at/page.cfm?vpath=patientinnenbetreuung%2Fpaediatrie-i%2Fketogene-ernaehrungstherapien",
@@ -284,7 +310,7 @@
       "motivo": "Seu conteúdo sobre terapia cetogênica clínica pode ser complementado pelo artigo geral sobre dieta cetogênica do blog.",
       "id": "1e79690f64",
       "achado_em": "2026-12-14",
-      "status": "novo"
+      "status": "enviado"
     },
     {
       "url": "https://mendedheartseurope.org/media/uploads/2026/10/14733-Living-with-High-Cholesterol-GoToGuide-DE_ART.pdf",
@@ -305,7 +331,7 @@
       "motivo": "O guia de colesterol alto tem relação direta com o artigo do blog sobre como reduzir colesterol e quando usar remédios.",
       "id": "18a49150c7",
       "achado_em": "2026-12-14",
-      "status": "novo"
+      "status": "enviado"
     },
     {
       "url": "https://tharun-touren.de/blog/2014/01/03/die-3-besten-linktipps-fuer-wanderer-mit-knieproblemen/",
@@ -1461,6 +1487,27 @@
       "id": "897d467052",
       "achado_em": "2026-12-12",
       "status": "enviado"
+    },
+    {
+      "url": "https://www.plasmozytom-myelom-selbsthilfegruppe-hamburg.de/system/files/Ketogene_Ernaehrung_bei_Krebs.pdf",
+      "titulo": "Informationen für Patienten Die Ketogene Ernährung bei Krebserkrankungen",
+      "trecho": "",
+      "dominio": "plasmozytom-myelom-selbsthilfegruppe-hamburg.de",
+      "tipo": "autoajuda",
+      "tema": "ketogene ernährung",
+      "ja_linka": false,
+      "links_externos": 0,
+      "email": "kB@-q8D.XX",
+      "contato": null,
+      "serve": true,
+      "artigo": "https://brasmed.de/ketogene-ernaehrung/",
+      "artigo_titulo": "Ketogene Ernährung: Wirkung, Erlaubtes und Risiken nach aktuellem Studienstand",
+      "assunto": "Ergänzende Informationen zur ketogenen Ernährung",
+      "corpo": "Guten Tag,\n\nIhre Patienteninformation zur Ketogenen Ernährung bei Krebserkrankungen ist sehr übersichtlich. Auf brasmed.de haben wir einen allgemeinen Artikel zur ketogenen Ernährung, der Wirkung, Erlaubtes und Risiken nach aktuellem Studienstand erläutert. Er könnte als allgemeine Hintergrundinformation für Ihre Betroffenen dienen, ersetzt aber selbstverständlich keine ärztliche Beratung.\n\nViele Grüße\nRedaktion brasmed.de\n\nhttps://brasmed.de/ketogene-ernaehrung/",
+      "motivo": "A página é uma informação de selbsthilfe sobre dieta cetogênica em câncer, e o artigo geral sobre keto com riscos pode servir como contexto complementar.",
+      "id": "53541cc10d",
+      "achado_em": "2026-12-12",
+      "status": "descartado"
     }
   ]
 }
