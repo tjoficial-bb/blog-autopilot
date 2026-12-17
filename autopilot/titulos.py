@@ -7,6 +7,8 @@ Guarda o antes/depois em data/<blog>/titulos_cliques.json (da para desfazer). Ro
 """
 from __future__ import annotations
 
+from .ano import ANO
+
 import html as _h
 import re
 from datetime import datetime
@@ -40,7 +42,7 @@ def _plano(blog: Blog, lote: list[dict], kws: dict[str, str]) -> list[dict]:
     d = llm.structured(
         f"Reescreva o TITULO SEO (title tag) e a META DESCRICAO destes posts em {lang}, para aumentar a taxa de clique no Google.\n"
         "Regras do titulo: MAXIMO 60 caracteres contando espacos; a palavra principal logo no inicio; um gatilho de clique HONESTO "
-        "(numero, o ano 2026, beneficio concreto, 'Schritt fuer Schritt'/passo a passo, pergunta, o que evitar); natural, sem MAIUSCULAS, "
+        "(numero, o ano " + ANO + ", beneficio concreto, 'Schritt fuer Schritt'/passo a passo, pergunta, o que evitar); natural, sem MAIUSCULAS, "
         "sem emojis, sem repetir a mesma formula em todos. Titulos diferentes entre si.\n"
         "Regras da meta: 120 a 155 caracteres, beneficio claro e uma chamada para clicar (ex.: descubra, veja, aprenda).\n"
         "Proibido: prometer cura ou resultado garantido, 'Testsieger', 'getestet', 'Test:' (a redacao nao testa produtos em laboratorio), "

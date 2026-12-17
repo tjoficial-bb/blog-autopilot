@@ -1,6 +1,8 @@
 """Pesquisa + redacao do artigo com o Claude."""
 from __future__ import annotations
 
+from .ano import ANO
+
 import re
 from typing import Any
 
@@ -16,7 +18,7 @@ ARTICLE_SCHEMA = {
     "type": "object",
     "properties": {
         "h1": {"type": "string", "description": "Titulo do artigo (H1)"},
-        "seo_title": {"type": "string", "description": "Title tag, MAXIMO 60 caracteres, keyword no inicio, com um gatilho de clique honesto (numero, ano 2026, beneficio, passo a passo, pergunta)"},
+        "seo_title": {"type": "string", "description": "Title tag, MAXIMO 60 caracteres, keyword no inicio, com um gatilho de clique honesto (numero, ano " + ANO + ", beneficio, passo a passo, pergunta)"},
         "slug": {"type": "string", "description": "slug curto, sem acentos, com a keyword"},
         "meta_description": {"type": "string", "description": "120-155 caracteres, com beneficio concreto e uma chamada para clicar"},
         "excerpt": {"type": "string"},
@@ -181,10 +183,10 @@ FOCO LOCAL: o artigo e para quem mora ou precisa do servico em {pal['cidade']}{'
     elif item.get("layout") in ("loja", "revista", "ranking", "comparador"):
         area_block += ("\nREGRAS DE TITULO DO GUIA DE COMPRA (obrigatorias): NAO afirme que a redacao testou os produtos. Nao use 'Test', "
                        "'Testsieger' nem 'getestet' no h1/seo_title (a redacao analisa testes e dados de fabricantes, nao testa em laboratorio). "
-                       "Varie o formato: 'X kaufen: N Modelle im Vergleich', 'Welche X ist die richtige? Ratgeber 2026', 'X Empfehlungen: so waehlst du richtig', "
+                       "Varie o formato: 'X kaufen: N Modelle im Vergleich', 'Welche X ist die richtige? Ratgeber " + ANO + "', 'X Empfehlungen: so waehlst du richtig', "
                        "'Die besten X im Ueberblick'. No texto, diga com honestidade: 'Wir haben Testberichte, Herstellerangaben und Nutzerfeedback ausgewertet'.\n")
     area_block += ("\nTITULO E DESCRICAO PARA CLIQUE (obrigatorio): o seo_title tem NO MAXIMO 60 caracteres (o Google corta acima disso), a palavra principal "
-                   "no inicio e um gatilho honesto (numero, o ano 2026, beneficio concreto, passo a passo, pergunta ou o que evitar). A meta_description tem 120 a 155 "
+                   "no inicio e um gatilho honesto (numero, o ano " + ANO + ", beneficio concreto, passo a passo, pergunta ou o que evitar). A meta_description tem 120 a 155 "
                    "caracteres, com beneficio e chamada para clicar. Sem clickbait enganoso e sem prometer cura.\n")
     prompt = f"""Escreva o artigo completo.
 {refresh_block}
