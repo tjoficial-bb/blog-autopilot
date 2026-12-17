@@ -706,7 +706,13 @@ async function putFile(path,text,message){
     try{return await gh("/contents/"+path,{method:"PUT",body:JSON.stringify({message,content:b64(text),branch:"main",...(cur&&cur.sha?{sha:cur.sha}:{})})})}
     catch(e){if(!/sha|409|422/.test(e.message)||i===2)throw e;await new Promise(r=>setTimeout(r,1500))}}}
 const stamp=()=>{const d=new Date(),p=n=>String(n).padStart(2,"0");return `${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}`};
+const _idItem=i=>JSON.stringify(["blog","acao","keyword","atualizar","analisar","nicho","produto"].map(k=>String(i[k]??"").toLowerCase().trim()));
 async function pedido(nome,itens,msg){
+  // trava: nao deixa mandar de novo o que ja esta na fila (nem repetido dentro do proprio pedido)
+  try{await filaLer();const na=new Set();Object.values(FILA.pend).forEach(L=>L.forEach(i=>na.add(_idItem(i))));const vistos=new Set();
+    const novos=itens.filter(i=>{if(i.forcar||/^(proximo|auto)$/i.test(String(i.atualizar||"")))return true;const id=_idItem(i);if(na.has(id)||vistos.has(id))return false;vistos.add(id);return true});
+    if(!novos.length){toast("Já está na fila. Não precisa mandar de novo: acompanhe a barra de progresso.",6000);filaRender();return false}
+    if(novos.length<itens.length)toast((itens.length-novos.length)+" item(ns) repetido(s) ficaram de fora: já estavam na fila.",6000);itens=novos}catch(e){}
   const y="artigos:\n"+itens.map(it=>Object.entries(it).map(([k,v],i)=>(i?"  ":"- ")+k+": "+JSON.stringify(String(v))).join("\n")).join("\n")+"\n";
   const arq=`${stamp()}-${nome}.yaml`;
   await gh(`/contents/pedidos/${arq}`,{method:"PUT",body:JSON.stringify({message:"Pedido pelo painel: "+nome,content:b64(y),branch:"main"})});
@@ -797,25 +803,32 @@ function filaItemTxt(i){const s=TODOS[i.blog]?.nome||i.blog||"";const a=ACAO_N[i
 function filaParse(txt){const its=[];let cur=null;for(const ln of String(txt).split("\n")){if(/^\s*-\s/.test(ln)){cur={};its.push(cur)}const m=ln.match(/^\s*(?:-\s+)?(\w+):\s*(.*)$/);if(m&&cur&&m[1]!=="artigos"){cur[m[1]]=m[2].replace(/^["']|["']$/g,"")}}return its}
 let FILA={pend:{},lotes:{},t:0};
 async function filaLer(){let l=null;try{l=await gh("/contents/pedidos?ref=main",{soft:true})}catch(e){return FILA}
-  l=(Array.isArray(l)?l:[]).filter(f=>/\.yaml$/.test(f.name));const pend={};
+  l=(Array.isArray(l)?l:[]).filter(f=>/\.yaml$/.test(f.name));const pend={},sha={};l.forEach(f=>sha[f.name]=f.sha);
   await Promise.all(l.map(async f=>{try{const t=await gh(`/contents/pedidos/${f.name}?ref=main&t=${Date.now()}`,{raw:true});pend[f.name]=filaParse(t)}catch(e){}}));
   let lotes={};try{lotes=JSON.parse(store.get("bap_lotes")||"{}")}catch(e){}
-  FILA={pend,lotes,t:Date.now()};return FILA}
+  FILA={pend,lotes,sha,t:Date.now()};return FILA}
 function filaNaFila(blog,acao,kw){const key=(i)=>i.blog===blog&&i.acao===acao&&String(i.keyword||"")===String(kw||"");
   for(const it of Object.values(FILA.pend))if(it.some(key))return true;
   for(const [f,L] of Object.entries(FILA.lotes))if(Date.now()-L.t<150e3&&!FILA.pend[f]&&(L.itens||[]).some(key))return true;return false}
 function filaHTML(){const arqs=Object.keys(FILA.pend).sort();const rec=Object.entries(FILA.lotes).filter(([f,L])=>!FILA.pend[f]&&Date.now()-L.t<6*3600e3).sort((a,b)=>b[1].t-a[1].t).slice(0,3);
   if(!arqs.length&&!rec.length)return '<p class="mut">Nada na fila agora.</p>';
   let tot=0,rest=0;const bloco=(f,itens,total,feito)=>{const n=total||itens.length,r=feito?0:itens.length,d=n-r,pc=n?Math.round(d/n*100):100;
-    const nome=f.replace(/^\d{8}-\d{6}-/,"").replace(/\.yaml$/,"");const L=FILA.lotes[f];const lista=(L?.itens&&L.itens.length===n?L.itens:itens);
+    const nome=f.replace(/^\d{8}-\d{6}-/,"").replace(/\.yaml$/,"");const rodando=(D.runs||[]).some(x=>x.status==="in_progress");const primeiro=Object.keys(FILA.pend).sort()[0]===f;const naoComecou=!feito&&r===n&&!(rodando&&primeiro);const L=FILA.lotes[f];const lista=(L?.itens&&L.itens.length===n?L.itens:itens);
     const linhas=lista.slice(0,14).map((i,ix)=>{const st=ix<d?"ok":ix===d&&!feito?"warn":"";const tx=ix<d?"✓ feito":ix===d&&!feito?"▶ em andamento":"na fila";return `<div class="row" style="gap:8px;padding:2px 0;font-size:13px"><span class="tag ${st}">${tx}</span><span>${esc(filaItemTxt(i))}</span></div>`}).join("")+(lista.length>14?`<div class="mut" style="font-size:12px">… e mais ${lista.length-14}</div>`:"");
-    return `<div class="card" style="margin-bottom:10px;padding:10px 14px"><div class="row" style="justify-content:space-between"><b>${esc(nome)}</b><span class="mut">${d} de ${n} · ${pc}%${feito?" · concluído":""}</span></div><div style="height:10px;background:#e5e7eb;border-radius:6px;overflow:hidden;margin:6px 0"><div style="height:100%;width:${pc}%;background:${feito?"#16a34a":"#e8590c"};transition:width .6s"></div></div>${linhas}</div>`};
+    return `<div class="card" style="margin-bottom:10px;padding:10px 14px"><div class="row" style="justify-content:space-between"><b>${esc(nome)}</b><span class="mut">${d} de ${n} · ${pc}%${feito?" · concluído":""}</span>${naoComecou?`<button class="b g s" data-filacancel="${esc(f)}">Cancelar este pedido</button>`:(!feito&&rodando&&primeiro?'<span class="mut" style="font-size:12px">rodando agora: não dá para cancelar</span>':"")}</div><div style="height:10px;background:#e5e7eb;border-radius:6px;overflow:hidden;margin:6px 0"><div style="height:100%;width:${pc}%;background:${feito?"#16a34a":"#e8590c"};transition:width .6s"></div></div>${linhas}</div>`};
   let out="";for(const f of arqs){const it=FILA.pend[f];const L=FILA.lotes[f];const n=L?.total||it.length;tot+=n;rest+=it.length;out+=bloco(f,it,n,false)}
   for(const [f,L] of rec)out+=bloco(f,L.itens||[],L.total,true);
   const head=arqs.length?`<div class="row" style="justify-content:space-between"><b>Fila agora: ${rest} tarefa(s) faltando</b><span class="mut">${tot-rest} de ${tot} feitas · ${tot?Math.round((tot-rest)/tot*100):100}%</span></div><div style="height:14px;background:#e5e7eb;border-radius:8px;overflow:hidden;margin:6px 0 12px"><div style="height:100%;width:${tot?Math.round((tot-rest)/tot*100):100}%;background:#e8590c;transition:width .6s"></div></div>`:'<div class="row"><b>Fila vazia. Últimos lotes:</b></div>';
   return head+out+`<p class="mut" style="font-size:12px">Atualizado às ${hhmm(FILA.t)} · atualiza sozinho.</p>`}
 async function filaRender(){await filaLer();document.querySelectorAll(".filaBox").forEach(el=>{const h=filaHTML();if(el.innerHTML!==h)el.innerHTML=h});if(typeof pdMarcar==="function")pdMarcar();return Object.keys(FILA.pend).length}
 function pdMarcar(){document.querySelectorAll(".pdck").forEach(c=>{let f;try{f=JSON.parse(c.dataset.fix)}catch(e){return}const q=filaNaFila(c.dataset.site,f.acao,f.keyword);c.disabled=q;if(q)c.checked=false;const row=c.closest(".row");const bt=row&&row.querySelector(".pdst");if(bt)bt.style.display=q?"":"none"})}
+document.addEventListener("click",async e=>{const b=e.target.closest("[data-filacancel]");if(!b)return;const f=b.dataset.filacancel;await filaLer();
+  if(!FILA.pend[f]){toast("Esse pedido já saiu da fila.");filaRender();return}
+  const rodando=(D.runs||[]).some(x=>x.status==="in_progress"),primeiro=Object.keys(FILA.pend).sort()[0]===f;if(rodando&&primeiro){toast("Esse pedido já está sendo executado. Não dá para cancelar.");return}
+  if(!confirm("Cancelar este pedido ("+FILA.pend[f].length+" tarefa(s))? Nada dele será executado."))return;
+  b.disabled=true;b.textContent="Cancelando…";
+  try{await gh(`/contents/pedidos/${f}`,{method:"DELETE",body:JSON.stringify({message:"Pedido cancelado pelo painel: "+f,sha:FILA.sha[f],branch:"main"})});try{const L=JSON.parse(store.get("bap_lotes")||"{}");delete L[f];store.set("bap_lotes",JSON.stringify(L))}catch(x){}toast("Pedido cancelado.")}catch(err){toast("Não consegui cancelar: "+err.message+" (talvez já começou)",7000)}
+  filaRender();try{renderPendencias()}catch(x){}});
 let _filaT;function filaLoop(){clearTimeout(_filaT);const vis=["inicio","pendencias","fila"].some(i=>document.getElementById("s-"+i)?.classList.contains("on"));
   const run=async()=>{let n=0;if(!document.hidden&&vis&&tok()){try{n=await filaRender()}catch(e){}}_filaT=setTimeout(filaLoop,n?15000:60000)};run()}
 setTimeout(filaLoop,3000);
@@ -842,7 +855,7 @@ document.addEventListener("click",async e=>{const sb=e.target.closest("[data-pds
   if(e.target.id==="pdAll"){const cks=[...document.querySelectorAll(".pdck:not(:disabled)")],on=cks.some(c=>!c.checked);cks.forEach(c=>c.checked=on);e.target.textContent=on?"Limpar seleção":"Selecionar tudo"}
   if(e.target.id==="pdFix"){await filaLer();const its=[...document.querySelectorAll(".pdck:checked:not(:disabled)")].filter(c=>{const f=JSON.parse(c.dataset.fix);return !filaNaFila(c.dataset.site,f.acao,f.keyword)}).map(c=>({blog:c.dataset.site,...JSON.parse(c.dataset.fix)}));if(!its.length){toast("Nada novo marcado (o que já está na fila não entra de novo).");return}
     if(!confirm("Corrigir "+its.length+" pendência(s) agora? Elas rodam uma por vez, na fila do sistema."))return;
-    if(!tok()){show("config");toast("Primeiro cole a chave do GitHub.");return}pedido("pendencias-"+its.length,its,"Correção em massa na fila: "+its.length+" tarefa(s). Acompanhe em Início → Seus pedidos.").then(()=>{document.querySelectorAll(".pdck").forEach(c=>c.checked=false);const bt=$("pdFix");bt.disabled=true;bt.textContent="⏳ Enviado: corrigindo…";setTimeout(()=>{bt.disabled=false;bt.textContent="Corrigir selecionadas"},20000);filaRender()}).catch(x=>toast("Erro: "+(x.message||x)))}
+    if(!tok()){show("config");toast("Primeiro cole a chave do GitHub.");return}pedido("pendencias-"+its.length,its,"Correção em massa na fila: "+its.length+" tarefa(s). Acompanhe em Início → Seus pedidos.").then(r=>{if(r===false)return;document.querySelectorAll(".pdck").forEach(c=>c.checked=false);const bt=$("pdFix");bt.disabled=true;bt.textContent="⏳ Enviado: corrigindo…";setTimeout(()=>{bt.disabled=false;bt.textContent="Corrigir selecionadas"},20000);filaRender()}).catch(x=>toast("Erro: "+(x.message||x)))}
   const b=e.target.closest("[data-pdgo]");if(b){try{if(b.dataset.pdsite&&$("gSel"))$("gSel").value=b.dataset.pdsite;$("gSel")?.dispatchEvent(new Event("change"))}catch(x){}show(b.dataset.pdgo)}if(e.target.id==="pdUpd"){for(const k of Object.keys(TODOS))if(D.blogs[k])D.blogs[k].__ok=0;renderPendencias()}});
 document.addEventListener("change",e=>{if(e.target.id==="pdBlog"||e.target.id==="pdTipo")renderPendencias()});
 function show(id){const fu=FUNDIDAS[id];if(fu){try{store.set("aba_"+fu[0],fu[1])}catch(e){}if(id==="velocidade")setTimeout(velCalc,0);const s=document.getElementById("s-"+fu[0]);show(fu[0]);try{abas(s)}catch(e){}return}if(id==="saude")setTimeout(()=>{try{velCalc()}catch(e){}},0);document.body.classList.remove("menu-open");try{const n=TABS.find(x=>x[0]===id);const mb=document.getElementById("menuBtn");if(mb&&n)mb.querySelector("span").textContent=n[1]}catch(e){}if(id==="simulador")setTimeout(simCalc,0);if(id==="vendas")setTimeout(vdCalc,0);if(id==="velocidade")setTimeout(velCalc,0);if(id==="pendencias")setTimeout(()=>renderPendencias().catch(()=>{}),0);if(id==="relatorio")carregaTodas().then(()=>renderRelatorio()).catch(()=>{});if(id==="inicio")carregaTodas().then(()=>renderBlogs()).catch(()=>{});if(id==="mercados")setTimeout(()=>renderMercados().catch(()=>{}),0);if(id==="adulto")setTimeout(()=>renderAdulto().catch(()=>{}),0);for(const[k]of TABS){$("s-"+k).classList.toggle("on",k===id);document.querySelector(`nav [data-t=${k}]`).classList.toggle("on",k===id)}location.hash=id;}
