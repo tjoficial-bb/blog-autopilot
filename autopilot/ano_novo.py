@@ -9,6 +9,7 @@ from . import llm
 from .ano import ANO, ANO_ANTERIOR
 from .config import Blog
 from .storage import read_json, registrar, write_json
+from .videos import LANG
 from .wordpress import WordPress
 
 SCHEMA = {"type": "object", "properties": {"pautas": {"type": "array", "items": {"type": "string"}}},
@@ -94,10 +95,25 @@ def pilar_ano(blog: Blog) -> list[str]:
     idx = [i for i in d["indices"] if 0 <= i < len(posts)]
     if len(idx) < 4:
         return ["menos de 4 guias de compra"]
-    tema = f"os melhores guias de compra de saude e bem-estar {ANO} (no idioma do blog)"
+    lang = LANG.get(blog.language_code, "ingles")
+    tema = f"os melhores guias de compra de {'o nicho exato deste site (veja os titulos)'} em {ANO}. TITULO, TEXTO E SLUG TEM DE ESTAR EM {lang.upper()} e falar so do nicho dos artigos listados"
     pil = pilares._criar(blog, wp, {"tema": tema, "keyword": f"{ANO}", "indices": idx}, posts)
     if not pil:
         return ["falhou"]
     reg[chave] = pil
     write_json(blog.data_dir / "pilares.json", reg)
     return [f"pilar {ANO} criado ({pil.get('status')}): {pil.get('titulo')}"]
+
+
+def remover_pilar(blog: Blog) -> list[str]:
+    wp = WordPress(blog)
+    reg = read_json(blog.data_dir / "pilares.json", {})
+    v = reg.pop(f"melhores-{ANO}", None)
+    if not v:
+        return ["nada a remover"]
+    try:
+        wp.session.delete(f"{wp.base}/posts/{v['id']}", params={"force": "true"}, timeout=60)
+    except Exception as e:  # noqa: BLE001
+        return [f"erro {str(e)[:80]}"]
+    write_json(blog.data_dir / "pilares.json", reg)
+    return [f"pilar {ANO} removido ({v.get('titulo')})"]
