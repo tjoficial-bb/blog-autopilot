@@ -1,9 +1,9 @@
 {
-  "atualizado": "2026-12-16T21:24:04-03:00",
+  "atualizado": "2026-12-17T00:26:20-03:00",
   "claude": {
-    "mes": 45.1038,
-    "hoje": 0.0183,
-    "chamadas_mes": 7856,
+    "mes": 45.1047,
+    "hoje": 0.0192,
+    "chamadas_mes": 7857,
     "buscas_web_mes": 2238,
     "por_tarefa": {
       "pesquisa": 10.6283,
@@ -29,9 +29,9 @@
       "2026-12-14": 6.8803,
       "2026-12-15": 2.4203,
       "2026-12-16": 7.96,
-      "2026-12-17": 0.0183
+      "2026-12-17": 0.0192
     },
-    "total_registrado": 45.1038,
+    "total_registrado": 45.1047,
     "limites": {
       "diario": 15,
       "mensal": 70,
@@ -47,7 +47,7 @@
       "base": 11.9998,
       "data": "2026-12-06T00:06:08.200Z"
     },
-    "gasto_desde_recarga": 33.104,
+    "gasto_desde_recarga": 33.1049,
     "saldo_estimado": -27.14
   },
   "dataforseo": {
@@ -62,7 +62,7 @@
         "pesquisa": 3.0
       },
       "hoje": {
-        "dia": "2026-12-16",
+        "dia": "2026-12-17",
         "total": 0.0,
         "pesquisa": 0.0,
         "chamadas": 0,
@@ -79,24 +79,6 @@
           "por_endpoint": {
             "dataforseo_labs/google/bulk_keyword_difficulty": 0.048
           }
-        },
-        "2026-12-10": {
-          "total": 3.0287,
-          "chamadas": 115,
-          "por_origem": {
-            "seo": 1.4786,
-            "stats": 0.18,
-            "diario": 1.082,
-            "produto-pautas": 0.288
-          },
-          "por_endpoint": {
-            "dataforseo_labs/google/ranked_keywords": 0.1666,
-            "keywords_data/google_ads/search_volume": 1.35,
-            "serp/google/organic": 0.198,
-            "dataforseo_labs/bing/ranked_keywords": 0.06,
-            "keywords_data/google_ads/keywords_for_keywords": 0.63,
-            "dataforseo_labs/google/bulk_keyword_difficulty": 0.624
-          }
         }
       }
     }
@@ -106,11 +88,11 @@
     "limite": 75
   },
   "github": {
-    "usados": 8567,
+    "usados": 8569,
     "limite_sistema": 16000,
     "incluidos": 3000,
-    "excedente_min": 5567,
-    "excedente_usd": 33.4,
+    "excedente_min": 5569,
+    "excedente_usd": 33.41,
     "por_acao": {
       "antes do controle": 2750,
       "status": 25,
@@ -204,7 +186,7 @@
       "video-yt": 8,
       "apagar-antigos": 4,
       "corrigir-site": 94,
-      "vincular-produtos": 38
+      "vincular-produtos": 40
     }
   },
   "gratis": [
