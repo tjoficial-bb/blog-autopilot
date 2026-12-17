@@ -1323,7 +1323,8 @@ def main() -> None:
         for key, b in blogs.items():
             if args.blog not in (None, "", "todos") and key != args.blog:
                 continue
-            print(f"[{key}] ano novo:", *_an.rodar(b), sep="\n  ")
+            if args.keyword != "pilar":
+                print(f"[{key}] ano novo:", *_an.rodar(b), sep="\n  ")
             print(f"[{key}] pilar:", *_an.pilar_ano(b), sep="\n  ")
         return
 
