@@ -1,8 +1,8 @@
 {
-  "atualizado": "2026-12-17T17:36:56",
+  "atualizado": "2026-12-17T18:51:21",
   "publicados": 17,
   "meta": 30,
-  "pct": 16,
+  "pct": 36,
   "pronto": false,
   "itens": [
     {
@@ -75,10 +75,31 @@
       "peso": 1
     },
     {
+      "id": "noindex",
+      "rotulo": "Site aberto para o Google (sem noindex)",
+      "ok": true,
+      "detalhe": "ok",
+      "peso": 3
+    },
+    {
+      "id": "menu",
+      "rotulo": "Páginas obrigatórias ligadas no menu ou no rodapé",
+      "ok": false,
+      "detalhe": "0 de 0 aparecem na página inicial; coloque no menu ou rodapé (Aparência > Menus)",
+      "peso": 1
+    },
+    {
+      "id": "robots",
+      "rotulo": "robots.txt não bloqueia o site",
+      "ok": true,
+      "detalhe": "ok",
+      "peso": 2
+    },
+    {
       "id": "sitemap",
       "rotulo": "Mapa do site (sitemap) disponível",
-      "ok": false,
-      "detalhe": "não encontrei",
+      "ok": true,
+      "detalhe": "https://brasmed.pl/wp-sitemap.xml",
       "peso": 1
     },
     {
