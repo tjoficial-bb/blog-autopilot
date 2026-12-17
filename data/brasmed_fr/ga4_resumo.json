@@ -1,9 +1,9 @@
 {
-  "atualizado": "2026-12-16T21:21",
+  "atualizado": "2026-12-17T20:04",
   "d7": {
-    "usuarios": 0,
-    "sessoes": 0,
-    "paginas_vistas": 0,
+    "usuarios": 4,
+    "sessoes": 4,
+    "paginas_vistas": 20,
     "cliques_whatsapp": 0,
     "cliques_telefone": 0,
     "formularios": 0,
@@ -17,9 +17,9 @@
     }
   },
   "d28": {
-    "usuarios": 0,
-    "sessoes": 0,
-    "paginas_vistas": 0,
+    "usuarios": 4,
+    "sessoes": 4,
+    "paginas_vistas": 20,
     "cliques_whatsapp": 0,
     "cliques_telefone": 0,
     "formularios": 0,
@@ -32,15 +32,18 @@
       "cta_video": 0
     }
   },
-  "canais": {},
-  "paginas": {},
+  "canais": {
+    "Direct": 4
+  },
+  "paginas": {
+    "/": 10,
+    "/moringa-oleifera-bienfaits-utilisation-et-poudre-tropicale/": 5,
+    "/acouphene-et-tinnitus-bourdonnement-doreille-causes-et-solutions/": 3,
+    "/crm/": 1,
+    "/la-pathologie-de-la-prostate-chez-lhomme/": 1
+  },
   "tempo_real": {
-    "agora": 1,
-    "paginas": [
-      {
-        "pagina": "CRM",
-        "usuarios": 1
-      }
-    ]
+    "agora": 0,
+    "paginas": []
   }
 }

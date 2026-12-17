@@ -15,6 +15,21 @@
     "origem": "buscas_por_produto"
   },
   {
+    "keyword": "artrosis",
+    "product_id": "dc-30215",
+    "volume": 27100,
+    "difficulty": 30,
+    "intent": "informational",
+    "article_type": "guia",
+    "angle": "Artrosis: síntomas, cartílago y opciones de apoyo articular como Artronol",
+    "category": "Articulaciones",
+    "why": "La artrosis desgasta el cartílago y el lector que se informa puede valorar un suplemento de apoyo.",
+    "secondary": [],
+    "priority": 1,
+    "added_at": "2026-12-17T17:23:47",
+    "origem": "buscas_por_produto"
+  },
+  {
     "keyword": "dolor en la rodilla",
     "product_id": "dc-30744",
     "volume": 5400,
@@ -30,15 +45,15 @@
     "origem": "buscas_por_produto"
   },
   {
-    "keyword": "artrosis",
-    "product_id": "dc-30215",
-    "volume": 27100,
+    "keyword": "gonartrosis",
+    "product_id": "wv-artroflex-es",
+    "volume": 5400,
     "difficulty": 30,
     "intent": "informational",
     "article_type": "guia",
-    "angle": "Artrosis: síntomas, cartílago y opciones de apoyo articular como Artronol",
+    "angle": "Gonartrosis: artrosis de rodilla, síntomas y cómo aliviarla día a día",
     "category": "Articulaciones",
-    "why": "La artrosis desgasta el cartílago y el lector que se informa puede valorar un suplemento de apoyo.",
+    "why": "La gonartrosis es artrosis de rodilla, un caso donde Artroflex Active tiene relevancia directa.",
     "secondary": [],
     "priority": 1,
     "added_at": "2026-12-17T17:23:47",
@@ -103,77 +118,6 @@
     "priority": 1,
     "added_at": "2026-12-17T17:23:47",
     "origem": "buscas_por_produto"
-  },
-  {
-    "keyword": "gonartrosis",
-    "product_id": "wv-artroflex-es",
-    "volume": 5400,
-    "difficulty": 30,
-    "intent": "informational",
-    "article_type": "guia",
-    "angle": "Gonartrosis: artrosis de rodilla, síntomas y cómo aliviarla día a día",
-    "category": "Articulaciones",
-    "why": "La gonartrosis es artrosis de rodilla, un caso donde Artroflex Active tiene relevancia directa.",
-    "secondary": [],
-    "priority": 1,
-    "added_at": "2026-12-17T17:23:47",
-    "origem": "buscas_por_produto"
-  },
-  {
-    "keyword": "mejores suplementos de magnesio 2027",
-    "intent": "commercial",
-    "priority": 90,
-    "origem": "ano-novo-2027",
-    "category": ""
-  },
-  {
-    "keyword": "como escoger un masajeador para cuello 2027",
-    "intent": "commercial",
-    "priority": 90,
-    "origem": "ano-novo-2027",
-    "category": ""
-  },
-  {
-    "keyword": "mejor medidor de presion arterial 2027",
-    "intent": "commercial",
-    "priority": 90,
-    "origem": "ano-novo-2027",
-    "category": ""
-  },
-  {
-    "keyword": "como elegir unas zapatillas para correr 2027",
-    "intent": "commercial",
-    "priority": 90,
-    "origem": "ano-novo-2027",
-    "category": ""
-  },
-  {
-    "keyword": "mejores almohadas para el cuello 2027",
-    "intent": "commercial",
-    "priority": 90,
-    "origem": "ano-novo-2027",
-    "category": ""
-  },
-  {
-    "keyword": "como escoger un protector solar 2027",
-    "intent": "commercial",
-    "priority": 90,
-    "origem": "ano-novo-2027",
-    "category": ""
-  },
-  {
-    "keyword": "mejor colchón para dolor de espalda 2027",
-    "intent": "commercial",
-    "priority": 90,
-    "origem": "ano-novo-2027",
-    "category": ""
-  },
-  {
-    "keyword": "mejores cremas para la piel seca 2027",
-    "intent": "commercial",
-    "priority": 90,
-    "origem": "ano-novo-2027",
-    "category": ""
   },
   {
     "keyword": "bótox frente",
@@ -1581,5 +1525,61 @@
     "priority": 30,
     "why": "Insuficiencia venosa tiene 3.600 búsquedas con dificultad 30; conecta el cluster de piernas cansadas con los productos venosos",
     "added_at": "2026-12-16T11:02:33"
+  },
+  {
+    "keyword": "mejores suplementos de magnesio 2027",
+    "intent": "commercial",
+    "priority": 90,
+    "origem": "ano-novo-2027",
+    "category": ""
+  },
+  {
+    "keyword": "como escoger un masajeador para cuello 2027",
+    "intent": "commercial",
+    "priority": 90,
+    "origem": "ano-novo-2027",
+    "category": ""
+  },
+  {
+    "keyword": "mejor medidor de presion arterial 2027",
+    "intent": "commercial",
+    "priority": 90,
+    "origem": "ano-novo-2027",
+    "category": ""
+  },
+  {
+    "keyword": "como elegir unas zapatillas para correr 2027",
+    "intent": "commercial",
+    "priority": 90,
+    "origem": "ano-novo-2027",
+    "category": ""
+  },
+  {
+    "keyword": "mejores almohadas para el cuello 2027",
+    "intent": "commercial",
+    "priority": 90,
+    "origem": "ano-novo-2027",
+    "category": ""
+  },
+  {
+    "keyword": "como escoger un protector solar 2027",
+    "intent": "commercial",
+    "priority": 90,
+    "origem": "ano-novo-2027",
+    "category": ""
+  },
+  {
+    "keyword": "mejor colchón para dolor de espalda 2027",
+    "intent": "commercial",
+    "priority": 90,
+    "origem": "ano-novo-2027",
+    "category": ""
+  },
+  {
+    "keyword": "mejores cremas para la piel seca 2027",
+    "intent": "commercial",
+    "priority": 90,
+    "origem": "ano-novo-2027",
+    "category": ""
   }
 ]

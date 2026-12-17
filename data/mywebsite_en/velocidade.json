@@ -1,24 +1,33 @@
 {
-  "atualizado": "2026-12-16T05:28:01",
+  "atualizado": "2026-12-17T20:09:24",
   "paginas": [
     {
       "url": "https://mywebsiteofficial.com/",
       "nota": 100,
-      "lcp": "1.4 s",
+      "lcp": "1.3 s",
       "cls": "0.031",
       "tbt": "0 ms",
       "fcp": "1.1 s",
       "dicas": [],
       "auditorias": {
-        "render-blocking-insight": {
-          "titulo": "Render-blocking requests",
-          "valor": "Est savings of 130 ms",
+        "image-delivery-insight": {
+          "titulo": "Improve image delivery",
+          "valor": "Est savings of 44 KiB",
+          "nota": 0.5,
+          "itens": [
+            "https://mywebsiteofficial.com/wp-content/uploads/2026/12/mywebsite-en-logo_marca-4.png",
+            "https://mywebsiteofficial.com/wp-content/uploads/2026/12/5x55-manifestation-method-guide-cover-768x432.jpg",
+            "https://mywebsiteofficial.com/wp-content/uploads/2026/12/best-air-purifier-buying-guide-2026-cover-768x432.jpg"
+          ]
+        },
+        "network-dependency-tree-insight": {
+          "titulo": "Network dependency tree",
+          "valor": null,
           "nota": 0,
           "itens": [
-            "https://mywebsiteofficial.com/wp-content/themes/generatepress/assets/css/style.min.css?ver=3.6.1",
-            "https://mywebsiteofficial.com/wp-content/cache/min/1/wp-content/themes/generatepress/assets/css/components/font-icons.min.css?ver=1797372934",
-            "https://mywebsiteofficial.com/wp-content/themes/generatepress/assets/css/unsemantic-grid.min.css?ver=3.6.1",
-            "https://mywebsiteofficial.com/wp-content/themes/generatepress/assets/css/mobile.min.css?ver=3.6.1"
+            "",
+            "",
+            ""
           ]
         },
         "lcp-discovery-insight": {
@@ -30,55 +39,28 @@
             ""
           ]
         },
-        "image-delivery-insight": {
-          "titulo": "Improve image delivery",
-          "valor": "Est savings of 7 KiB",
-          "nota": 0.5,
-          "itens": [
-            "https://mywebsiteofficial.com/wp-content/uploads/2026/12/mywebsite-en-logo_marca-3.png"
-          ]
-        },
-        "network-dependency-tree-insight": {
-          "titulo": "Network dependency tree",
-          "valor": null,
-          "nota": 0,
-          "itens": [
-            "",
-            "",
-            ""
-          ]
-        }
-      }
-    },
-    {
-      "url": "https://mywebsiteofficial.com/best-air-purifier-buying-guide-2026/",
-      "nota": 100,
-      "lcp": "1.4 s",
-      "cls": "0.031",
-      "tbt": "0 ms",
-      "fcp": "1.2 s",
-      "dicas": [],
-      "auditorias": {
         "render-blocking-insight": {
           "titulo": "Render-blocking requests",
-          "valor": "Est savings of 70 ms",
+          "valor": "Est savings of 120 ms",
           "nota": 0,
           "itens": [
             "https://mywebsiteofficial.com/wp-content/themes/generatepress/assets/css/unsemantic-grid.min.css?ver=3.6.1",
-            "https://mywebsiteofficial.com/wp-content/cache/min/1/wp-content/themes/generatepress/assets/css/components/font-icons.min.css?ver=1797372934",
-            "https://mywebsiteofficial.com/wp-content/themes/generatepress/assets/css/mobile.min.css?ver=3.6.1",
-            "https://mywebsiteofficial.com/wp-content/themes/generatepress/assets/css/style.min.css?ver=3.6.1"
+            "https://mywebsiteofficial.com/wp-content/cache/min/1/wp-content/themes/generatepress/assets/css/components/font-icons.min.css?ver=1797533577",
+            "https://mywebsiteofficial.com/wp-content/themes/generatepress/assets/css/style.min.css?ver=3.6.1",
+            "https://mywebsiteofficial.com/wp-content/themes/generatepress/assets/css/mobile.min.css?ver=3.6.1"
           ]
-        },
-        "image-delivery-insight": {
-          "titulo": "Improve image delivery",
-          "valor": "Est savings of 13 KiB",
-          "nota": 0.5,
-          "itens": [
-            "https://mywebsiteofficial.com/wp-content/uploads/2026/12/mywebsite-en-logo_marca-3.png",
-            "https://mywebsiteofficial.com/wp-content/uploads/2026/12/best-air-purifier-top.jpg"
-          ]
-        },
+        }
+      }
+    },
+    {
+      "url": "https://mywebsiteofficial.com/best-health-wellness-buying-guides-2027/",
+      "nota": 100,
+      "lcp": "1.1 s",
+      "cls": "0.031",
+      "tbt": "0 ms",
+      "fcp": "1.1 s",
+      "dicas": [],
+      "auditorias": {
         "network-dependency-tree-insight": {
           "titulo": "Network dependency tree",
           "valor": null,
@@ -88,45 +70,65 @@
             "",
             ""
           ]
+        },
+        "render-blocking-insight": {
+          "titulo": "Render-blocking requests",
+          "valor": "Est savings of 110 ms",
+          "nota": 0,
+          "itens": [
+            "https://mywebsiteofficial.com/wp-content/themes/generatepress/assets/css/style.min.css?ver=3.6.1",
+            "https://mywebsiteofficial.com/wp-content/themes/generatepress/assets/css/unsemantic-grid.min.css?ver=3.6.1",
+            "https://mywebsiteofficial.com/wp-content/themes/generatepress/assets/css/mobile.min.css?ver=3.6.1",
+            "https://mywebsiteofficial.com/wp-content/cache/min/1/wp-content/themes/generatepress/assets/css/components/font-icons.min.css?ver=1797533577"
+          ]
+        },
+        "image-delivery-insight": {
+          "titulo": "Improve image delivery",
+          "valor": "Est savings of 11 KiB",
+          "nota": 0.5,
+          "itens": [
+            "https://mywebsiteofficial.com/wp-content/uploads/2026/12/mywebsite-en-logo_marca-4.png"
+          ]
         }
       }
     },
     {
-      "url": "https://mywebsiteofficial.com/5x55-manifestation-method-guide/",
+      "url": "https://mywebsiteofficial.com/knee-brace-for-pain-types-benefits-how-to-choose/",
       "nota": 100,
-      "lcp": "1.4 s",
+      "lcp": "1.5 s",
       "cls": "0.031",
       "tbt": "0 ms",
       "fcp": "1.2 s",
       "dicas": [],
       "auditorias": {
-        "render-blocking-insight": {
-          "titulo": "Render-blocking requests",
-          "valor": "Est savings of 100 ms",
+        "network-dependency-tree-insight": {
+          "titulo": "Network dependency tree",
+          "valor": null,
           "nota": 0,
           "itens": [
-            "https://mywebsiteofficial.com/wp-content/themes/generatepress/assets/css/style.min.css?ver=3.6.1",
-            "https://mywebsiteofficial.com/wp-content/cache/min/1/wp-content/themes/generatepress/assets/css/components/font-icons.min.css?ver=1797372934",
+            "",
+            "",
+            ""
+          ]
+        },
+        "render-blocking-insight": {
+          "titulo": "Render-blocking requests",
+          "valor": "Est savings of 10 ms",
+          "nota": 0.5,
+          "itens": [
+            "https://mywebsiteofficial.com/wp-content/cache/min/1/wp-content/themes/generatepress/assets/css/components/font-icons.min.css?ver=1797533577",
             "https://mywebsiteofficial.com/wp-content/themes/generatepress/assets/css/mobile.min.css?ver=3.6.1",
+            "https://mywebsiteofficial.com/wp-content/themes/generatepress/assets/css/style.min.css?ver=3.6.1",
             "https://mywebsiteofficial.com/wp-content/themes/generatepress/assets/css/unsemantic-grid.min.css?ver=3.6.1"
           ]
         },
         "image-delivery-insight": {
           "titulo": "Improve image delivery",
-          "valor": "Est savings of 7 KiB",
+          "valor": "Est savings of 19 KiB",
           "nota": 0.5,
           "itens": [
-            "https://mywebsiteofficial.com/wp-content/uploads/2026/12/mywebsite-en-logo_marca-3.png"
-          ]
-        },
-        "network-dependency-tree-insight": {
-          "titulo": "Network dependency tree",
-          "valor": null,
-          "nota": 0,
-          "itens": [
-            "",
-            "",
-            ""
+            "https://mywebsiteofficial.com/wp-content/uploads/2026/12/mywebsite-en-logo_marca-4.png",
+            "https://mywebsiteofficial.com/wp-content/uploads/2026/12/knee-brace-for-pain-top.jpg"
           ]
         }
       }
@@ -138,11 +140,11 @@
       "nota": 100
     },
     {
-      "url": "https://mywebsiteofficial.com/5x55-manifestation-method-guide/",
+      "url": "https://mywebsiteofficial.com/best-air-purifier-buying-guide-2026/",
       "nota": 100
     },
     {
-      "url": "https://mywebsiteofficial.com/hair-loss-treatment/",
+      "url": "https://mywebsiteofficial.com/5x55-manifestation-method-guide/",
       "nota": 100
     }
   ],

@@ -1,15 +1,15 @@
 {
-  "atualizado": "2026-12-16T13:58",
+  "atualizado": "2026-12-17T20:05",
   "d7": {
-    "usuarios": 0,
-    "sessoes": 0,
-    "paginas_vistas": 0,
+    "usuarios": 3,
+    "sessoes": 3,
+    "paginas_vistas": 6,
     "cliques_whatsapp": 0,
     "cliques_telefone": 0,
     "formularios": 0,
     "vendas": 0,
     "cta": {
-      "cta_topo": 0,
+      "cta_topo": 1,
       "cta_meio": 0,
       "cta_final": 0,
       "cta_sticky": 0,
@@ -17,23 +17,30 @@
     }
   },
   "d28": {
-    "usuarios": 0,
-    "sessoes": 0,
-    "paginas_vistas": 0,
+    "usuarios": 3,
+    "sessoes": 3,
+    "paginas_vistas": 6,
     "cliques_whatsapp": 0,
     "cliques_telefone": 0,
     "formularios": 0,
     "vendas": 0,
     "cta": {
-      "cta_topo": 0,
+      "cta_topo": 1,
       "cta_meio": 0,
       "cta_final": 0,
       "cta_sticky": 0,
       "cta_video": 0
     }
   },
-  "canais": {},
-  "paginas": {},
+  "canais": {
+    "Direct": 3
+  },
+  "paginas": {
+    "/": 3,
+    "/anisakis-sintomas/": 1,
+    "/estres-sintomas-causas-como-reducirlo/": 1,
+    "/pie-de-atleta-sintomas-causas-tratamiento/": 1
+  },
   "tempo_real": {
     "agora": 0,
     "paginas": []
