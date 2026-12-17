@@ -1,72 +1,39 @@
 {
   "fonte": "dataforseo",
-  "criado": "2026-12-17T22:05:34",
+  "criado": "2026-12-17T22:58:44",
   "pautas": [
+    {
+      "keyword": "tinnitus",
+      "product_id": "ds-zeneara",
+      "volume": 368000,
+      "difficulty": 30,
+      "intent": "informational",
+      "article_type": "guia de solucao",
+      "angle": "Entenda o zumbido no ouvido e como suplementos de suporte auditivo como a Zeneara podem ajudar a aliviar os sintomas",
+      "category": "Hearing Health",
+      "why": "Quem busca tinnitus tem o problema central que a Zeneara atende (zumbido e suporte auditivo)"
+    },
     {
       "keyword": "enlarged prostate",
       "product_id": "ds-prostadine",
       "volume": 49500,
       "difficulty": 30,
       "intent": "informational",
-      "article_type": "guia",
-      "angle": "Guia sobre causas e sintomas da prostata aumentada e como suplementos naturais como o Prostadine podem ajudar a aliviar a frequencia urinaria",
+      "article_type": "guia de solucao",
+      "angle": "Sintomas de prostata aumentada e opcoes naturais de suporte, incluindo a Prostadine",
       "category": "Prostate Health",
-      "why": "Quem pesquisa prostata aumentada tem exatamente o problema que o Prostadine declara atender (BPH e urinacao frequente)."
+      "why": "Homens com prostata aumentada buscam alivio de urinacao frequente, exatamente o foco da Prostadine"
     },
     {
-      "keyword": "frequent urination men",
+      "keyword": "frequent urination at night",
       "product_id": "ds-prostadine",
-      "volume": 8100,
+      "volume": 12100,
       "difficulty": 30,
       "intent": "commercial",
-      "article_type": "review",
-      "angle": "Review honesta do Prostadine para homens que urinam com frequencia, com ingredientes e expectativas realistas",
+      "article_type": "comparacao de suplementos",
+      "angle": "Melhores suplementos para urinar muito a noite e como a Prostadine se compara",
       "category": "Prostate Health",
-      "why": "A busca descreve o sintoma principal que o produto promete aliviar, leitor pronto para avaliar uma solucao."
-    },
-    {
-      "keyword": "signs of enlarged prostate",
-      "product_id": "ds-advanced-prostate-formula",
-      "volume": 5400,
-      "difficulty": 30,
-      "intent": "informational",
-      "article_type": "guia",
-      "angle": "Sinais de prostata aumentada e quando a suplementacao com saw palmetto faz sentido como apoio",
-      "category": "Prostate Health",
-      "why": "Leitor com sinais de prostata aumentada e um caminho natural para o Advanced Prostate Formula com saw palmetto."
-    },
-    {
-      "keyword": "prostate health supplements",
-      "product_id": "ds-advanced-prostate-formula",
-      "volume": 12100,
-      "difficulty": 70,
-      "intent": "comparison",
-      "article_type": "comparativo",
-      "angle": "Comparativo de suplementos para saude da prostata, destacando a formula com saw palmetto",
-      "category": "Prostate Health",
-      "why": "Quem compara suplementos de prostata esta em fase de decisao e pode escolher o Advanced Prostate Formula."
-    },
-    {
-      "keyword": "tinnitus relief",
-      "product_id": "ds-zeneara",
-      "volume": 14800,
-      "difficulty": 70,
-      "intent": "informational",
-      "article_type": "guia",
-      "angle": "Opcoes para aliviar o zumbido nos ouvidos, incluindo suplementos de apoio auditivo como o Zeneara",
-      "category": "Hearing Health",
-      "why": "Quem busca alivio de zumbido tem o problema que o Zeneara atende (ringing in ears)."
-    },
-    {
-      "keyword": "ringing in ears",
-      "product_id": "ds-zeneara",
-      "volume": 368000,
-      "difficulty": 30,
-      "intent": "informational",
-      "article_type": "guia",
-      "angle": "Por que os ouvidos zumbem e o que o Zeneara promete como suporte natural para tinnitus",
-      "category": "Hearing Health",
-      "why": "Busca de alto volume e baixa dificuldade diretamente ligada ao publico do Zeneara."
+      "why": "A busca de urinacao noturna leva a suplementos de suporte prostatico como a Prostadine"
     },
     {
       "keyword": "toenail fungus treatment",
@@ -74,21 +41,21 @@
       "volume": 60500,
       "difficulty": 70,
       "intent": "commercial",
-      "article_type": "review",
-      "angle": "Review do Kerassentials como opcao de tratamento para fungo nas unhas dos pes, com comparacao de metodos",
+      "article_type": "review de produto",
+      "angle": "Review honesto da Kerassentials como opcao para fungo nas unhas dos pes",
       "category": "Nail Health",
-      "why": "Leitor com fungo nas unhas busca tratamento; o Kerassentials e o produto direto para essa dor."
+      "why": "Quem busca tratamento para fungo de unha procura exatamente a solucao oferecida pela Kerassentials"
     },
     {
-      "keyword": "nail fungus treatment",
+      "keyword": "toe nail fungus",
       "product_id": "ds-kerassentials",
-      "volume": 60500,
+      "volume": 49500,
       "difficulty": 70,
-      "intent": "review",
-      "article_type": "review",
-      "angle": "Kerassentials reviews: o que dizem os usuarios sobre o oleo para fungo nas unhas",
+      "intent": "informational",
+      "article_type": "guia de solucao",
+      "angle": "Causas do fungo na unha do pe e remedios naturais, com a Kerassentials como opcao",
       "category": "Nail Health",
-      "why": "Busca de quem quer avaliar uma solucao antes de comprar, e o Kerassentials e o alvo natural."
+      "why": "Leitor com fungo na unha do pe tem a dor que a Kerassentials trata"
     },
     {
       "keyword": "tingling feet",
@@ -96,21 +63,10 @@
       "volume": 27100,
       "difficulty": 30,
       "intent": "informational",
-      "article_type": "guia",
-      "angle": "Causas do formigamento nos pes e como suplementos de saude dos nervos como o Nerve Fresh podem ajudar",
+      "article_type": "guia de solucao",
+      "angle": "Por que os pes formigam e como suplementos de saude nervosa como a Nerve Fresh podem ajudar",
       "category": "Nerve Health",
-      "why": "Formigamento nos pes e um sintoma tipico de neuropatia, exatamente o foco do Nerve Fresh."
-    },
-    {
-      "keyword": "neuropathy supplement",
-      "product_id": "ds-nerve-fresh",
-      "volume": 3600,
-      "difficulty": 70,
-      "intent": "commercial",
-      "article_type": "review",
-      "angle": "Review do Nerve Fresh como suplemento para neuropatia, com ingredientes e expectativas",
-      "category": "Nerve Health",
-      "why": "Busca direta por suplemento para neuropatia, o que o Nerve Fresh oferece."
+      "why": "Formigamento nos pes e sintoma de neuropatia, que a Nerve Fresh atende"
     },
     {
       "keyword": "diabetic neuropathy",
@@ -118,10 +74,10 @@
       "volume": 74000,
       "difficulty": 30,
       "intent": "informational",
-      "article_type": "guia",
-      "angle": "Neuropatia diabetica: sintomas, causas e opcoes de suporte nutricional para a saude dos nervos",
+      "article_type": "guia de solucao",
+      "angle": "Neuropatia diabetica: sintomas, opcoes de suporte e o papel da Nerve Fresh",
       "category": "Nerve Health",
-      "why": "Alto volume de leitores com neuropatia que podem avaliar suplementos de suporte nervoso como o Nerve Fresh."
+      "why": "Pessoas com neuropatia diabetica buscam alivio para dormencia e formigamento, foco da Nerve Fresh"
     },
     {
       "keyword": "eye health supplement",
@@ -129,32 +85,21 @@
       "volume": 18100,
       "difficulty": 70,
       "intent": "commercial",
-      "article_type": "comparativo",
-      "angle": "Melhores suplementos para saude dos olhos e por que o iGenics se destaca",
+      "article_type": "comparacao de suplementos",
+      "angle": "Melhores suplementos para saude ocular e como o iGenics se compara",
       "category": "Eye Health",
-      "why": "Leitor que busca suplemento para olhos esta pronto para avaliar o iGenics."
+      "why": "Quem busca suplemento para saude dos olhos procura exatamente o iGenics"
     },
     {
-      "keyword": "vitamins for eyesight",
-      "product_id": "ds-igenics",
-      "volume": 1900,
-      "difficulty": 70,
-      "intent": "informational",
-      "article_type": "guia",
-      "angle": "Vitaminas e nutrientes que apoiam a visao com idade, e o papel do iGenics",
-      "category": "Eye Health",
-      "why": "Quem busca vitaminas para a visao tem a necessidade que o iGenics atende."
-    },
-    {
-      "keyword": "balance problems",
+      "keyword": "vertigo supplement",
       "product_id": "ds-vertigenics",
-      "volume": 5400,
-      "difficulty": 30,
-      "intent": "informational",
-      "article_type": "guia",
-      "angle": "Causas de problemas de equilibrio e opcoes de apoio, incluindo o Vertigenics",
-      "category": "Balance & Dizziness",
-      "why": "Leitor com problemas de equilibrio pode buscar o suplemento Vertigenics como apoio."
+      "volume": null,
+      "difficulty": null,
+      "intent": "commercial",
+      "article_type": "review de produto",
+      "angle": "Review do Vertigenics para quem sofre de tontura e problemas de equilibrio",
+      "category": "Balance Health",
+      "why": "Quem busca alivio de tontura e equilibrio tem o problema que o Vertigenics atende"
     },
     {
       "keyword": "dizziness remedies",
@@ -162,43 +107,175 @@
       "volume": 1900,
       "difficulty": 50,
       "intent": "informational",
-      "article_type": "guia",
-      "angle": "Remedios para tontura e como o Vertigenics pode complementar o cuidado do equilibrio",
-      "category": "Balance & Dizziness",
-      "why": "Busca de remedios para tontura, alinhada ao proposito do Vertigenics."
+      "article_type": "guia de solucao",
+      "angle": "Remedios para tontura e desequilibrio: o que funciona e o papel de suplementos como o Vertigenics",
+      "category": "Balance Health",
+      "why": "Busca por remedios para tontura leva diretamente ao Vertigenics"
     },
     {
       "keyword": "cholesterol supplement",
       "product_id": "np-lipid-control-us",
-      "volume": 9900,
-      "difficulty": 70,
+      "volume": null,
+      "difficulty": null,
       "intent": "commercial",
-      "article_type": "review",
-      "angle": "Lipid Control Plus: suplemento para ajudar a reduzir o colesterol naturalmente",
+      "article_type": "comparacao de suplementos",
+      "angle": "Suplementos para colesterol versus estatinas e onde entra o Lipid Control Plus",
       "category": "Heart Health",
-      "why": "Leitor buscando suplemento para colesterol esta no momento de avaliar o Lipid Control Plus."
+      "why": "Quem busca suplemento para colesterol procura exatamente o Lipid Control Plus"
     },
     {
-      "keyword": "supplements to lower cholesterol",
-      "product_id": "np-lipid-control-us",
-      "volume": 9900,
-      "difficulty": 70,
-      "intent": "comparison",
-      "article_type": "comparativo",
-      "angle": "Suplementos que ajudam a baixar o colesterol comparados, com destaque para o Lipid Control Plus",
-      "category": "Heart Health",
-      "why": "Busca comparativa de suplementos para colesterol, onde o Lipid Control Plus entra como opcao."
-    },
-    {
-      "keyword": "how to lower a1c naturally",
+      "keyword": "blood sugar support",
       "product_id": "np-sugar-control-us",
+      "volume": 2900,
+      "difficulty": 50,
+      "intent": "commercial",
+      "article_type": "review de produto",
+      "angle": "Review do NuviaLab Sugar Control como suporte para o acucar no sangue",
+      "category": "Blood Sugar",
+      "why": "Quem busca suporte para acucar no sangue procura o NuviaLab Sugar Control"
+    },
+    {
+      "keyword": "sleep apnea treatment",
+      "product_id": "cb-vinur",
       "volume": null,
       "difficulty": null,
       "intent": "informational",
-      "article_type": "guia",
-      "angle": "Formas naturais de baixar a A1C e o papel de um suporte de acucar no sangue como o NuviaLab Sugar Control",
-      "category": "Blood Sugar",
-      "why": "Quem quer baixar a A1C naturalmente pode considerar o NuviaLab Sugar Control como apoio."
+      "article_type": "guia de solucao",
+      "angle": "Exercicios e opcoes naturais para apneia do sono e ronco, com o programa Stop Snoring",
+      "category": "Sleep Health",
+      "why": "Quem sofre de apneia ou ronco busca exatamente o programa de exercicios para parar de roncar"
+    },
+    {
+      "keyword": "insomnia sleep disorder",
+      "product_id": "cb-4insomnia",
+      "volume": null,
+      "difficulty": null,
+      "intent": "informational",
+      "article_type": "guia de solucao",
+      "angle": "Insonia: causas e caminhos naturais, com o Natural Insomnia Program como opcao",
+      "category": "Sleep Health",
+      "why": "Quem sofre de insonia tem o problema que o Natural Insomnia Program atende"
+    },
+    {
+      "keyword": "memory loss vs normal aging",
+      "product_id": "np-brain-actives-us",
+      "volume": null,
+      "difficulty": null,
+      "intent": "informational",
+      "article_type": "guia de solucao",
+      "angle": "Perda de memoria normal da idade versus sinais de alerta, e suplementos de foco como o Brain Actives",
+      "category": "Brain Health",
+      "why": "Leitor preocupado com memoria busca suporte cognitivo, foco do Brain Actives"
+    },
+    {
+      "keyword": "healthy aging",
+      "product_id": "np-endunad-us",
+      "volume": 2400,
+      "difficulty": 30,
+      "intent": "commercial",
+      "article_type": "review de produto",
+      "angle": "Review do EnduNAD como suplemento de NAD+ para envelhecimento saudavel",
+      "category": "Healthy Aging",
+      "why": "Quem busca envelhecimento saudavel procura suplementos de NAD+ como o EnduNAD"
+    },
+    {
+      "keyword": "urinary tract infection supplement",
+      "product_id": "np-uticarin-us",
+      "volume": null,
+      "difficulty": null,
+      "intent": "commercial",
+      "article_type": "review de produto",
+      "angle": "Review do Uticarin como suplemento de saude urinaria e prevencao de infeccoes",
+      "category": "Urinary Health",
+      "why": "Quem busca suplemento para infeccao urinaria procura exatamente o Uticarin"
+    },
+    {
+      "keyword": "neuropathy supplement",
+      "product_id": "cb-bloodpress",
+      "volume": 3600,
+      "difficulty": 70,
+      "intent": "commercial",
+      "article_type": "comparacao de suplementos",
+      "angle": "Suplementos para neuropatia: o que considerar antes de comprar",
+      "category": "Nerve Health",
+      "why": "Busca por suplementos de neuropatia leva a opcoes de saude nervosa do catalogo"
+    },
+    {
+      "keyword": "tinnitus treatment",
+      "product_id": "sa-neurovera",
+      "volume": 49500,
+      "difficulty": 50,
+      "intent": "informational",
+      "article_type": "guia de solucao",
+      "angle": "Opcoes de tratamento para tinnitus e o papel de suporte cerebral e auditivo",
+      "category": "Hearing Health",
+      "why": "Quem busca tratamento para tinnitus pode se interessar por suporte de clareza mental e auditivo"
+    },
+    {
+      "keyword": "joint pain relief natural",
+      "product_id": "np-flexomore-us",
+      "volume": null,
+      "difficulty": null,
+      "intent": "commercial",
+      "article_type": "review de produto",
+      "angle": "Review do Flexomore para alivio natural de dor nas articulacoes",
+      "category": "Joint Health",
+      "why": "Quem busca alivio natural de dor articular procura exatamente o Flexomore"
+    },
+    {
+      "keyword": "thyroid health",
+      "product_id": "np-thyrolin-us",
+      "volume": null,
+      "difficulty": null,
+      "intent": "commercial",
+      "article_type": "review de produto",
+      "angle": "Review do Thyrolin como suporte para saude da tireoide e energia baixa",
+      "category": "Thyroid Health",
+      "why": "Quem busca saude da tireoide ou energia baixa procura o Thyrolin"
+    },
+    {
+      "keyword": "hair loss supplement",
+      "product_id": "np-folicerin-us",
+      "volume": null,
+      "difficulty": null,
+      "intent": "commercial",
+      "article_type": "review de produto",
+      "angle": "Review do Folicerin como suplemento para queda e afinamento de cabelo",
+      "category": "Hair Health",
+      "why": "Quem busca suplemento para queda de cabelo procura exatamente o Folicerin"
+    },
+    {
+      "keyword": "stress relief supplement",
+      "product_id": "np-nuvialab-relax-us",
+      "volume": null,
+      "difficulty": null,
+      "intent": "commercial",
+      "article_type": "review de produto",
+      "angle": "Review do NuviaLab Relax como suplemento natural para estresse",
+      "category": "Stress Relief",
+      "why": "Quem busca suporte natural para estresse procura o NuviaLab Relax"
+    },
+    {
+      "keyword": "menopause symptoms relief",
+      "product_id": "np-nuvialab-meno-us",
+      "volume": null,
+      "difficulty": null,
+      "intent": "informational",
+      "article_type": "guia de solucao",
+      "angle": "Sintomas da menopausa e alivio natural, com o NuviaLab Meno como opcao",
+      "category": "Women's Health",
+      "why": "Mulheres com sintomas de menopausa buscam alivio como o que o NuviaLab Meno oferece"
+    },
+    {
+      "keyword": "acne natural",
+      "product_id": "np-zinamax-us",
+      "volume": null,
+      "difficulty": null,
+      "intent": "commercial",
+      "article_type": "review de produto",
+      "angle": "Review do Zinamax como suplemento natural para acne e pele limpa",
+      "category": "Skin Health",
+      "why": "Quem busca tratamento natural para acne procura o Zinamax"
     }
   ]
 }

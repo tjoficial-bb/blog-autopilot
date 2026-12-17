@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-17T20:21:17",
+  "atualizado": "2026-12-17T23:24:03",
   "paginas": [
     {
       "url": "https://thedogbehaviorexpert.com/",
@@ -10,15 +10,31 @@
       "fcp": "1.1 s",
       "dicas": [],
       "auditorias": {
+        "image-delivery-insight": {
+          "titulo": "Improve image delivery",
+          "valor": "Est savings of 6 KiB",
+          "nota": 0.5,
+          "itens": [
+            "https://thedogbehaviorexpert.com/wp-content/uploads/2026/12/thedogbehaviorexpert-logo_marca-3.png"
+          ]
+        },
+        "font-display-insight": {
+          "titulo": "Font display",
+          "valor": "Est savings of 70 ms",
+          "nota": 0,
+          "itens": [
+            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/fonts/generatepress.woff2"
+          ]
+        },
         "render-blocking-insight": {
           "titulo": "Render-blocking requests",
           "valor": "Est savings of 130 ms",
           "nota": 0,
           "itens": [
-            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/css/components/font-icons.min.css?ver=3.6.1",
-            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/css/mobile.min.css?ver=3.6.1",
             "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/css/unsemantic-grid.min.css?ver=3.6.1",
-            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/css/style.min.css?ver=3.6.1"
+            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/css/components/font-icons.min.css?ver=3.6.1",
+            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/css/style.min.css?ver=3.6.1",
+            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/css/mobile.min.css?ver=3.6.1"
           ]
         },
         "unsized-images": {
@@ -37,22 +53,6 @@
             "",
             "",
             ""
-          ]
-        },
-        "image-delivery-insight": {
-          "titulo": "Improve image delivery",
-          "valor": "Est savings of 6 KiB",
-          "nota": 0.5,
-          "itens": [
-            "https://thedogbehaviorexpert.com/wp-content/uploads/2026/12/thedogbehaviorexpert-logo_marca-3.png"
-          ]
-        },
-        "font-display-insight": {
-          "titulo": "Font display",
-          "valor": "Est savings of 60 ms",
-          "nota": 0,
-          "itens": [
-            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/fonts/generatepress.woff2"
           ]
         }
       }
@@ -66,6 +66,14 @@
       "fcp": "1.1 s",
       "dicas": [],
       "auditorias": {
+        "font-display-insight": {
+          "titulo": "Font display",
+          "valor": "Est savings of 70 ms",
+          "nota": 0,
+          "itens": [
+            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/fonts/generatepress.woff2"
+          ]
+        },
         "image-delivery-insight": {
           "titulo": "Improve image delivery",
           "valor": "Est savings of 6 KiB",
@@ -74,22 +82,6 @@
             "https://thedogbehaviorexpert.com/wp-content/uploads/2026/12/thedogbehaviorexpert-logo_marca-3.png"
           ]
         },
-        "font-display-insight": {
-          "titulo": "Font display",
-          "valor": "Est savings of 30 ms",
-          "nota": 0,
-          "itens": [
-            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/fonts/generatepress.woff2"
-          ]
-        },
-        "cache-insight": {
-          "titulo": "Use efficient cache lifetimes",
-          "valor": "Est savings of 0 KiB",
-          "nota": 0.5,
-          "itens": [
-            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/css/unsemantic-grid.min.css?ver=3.6.1"
-          ]
-        },
         "network-dependency-tree-insight": {
           "titulo": "Network dependency tree",
           "valor": null,
@@ -100,23 +92,23 @@
             ""
           ]
         },
-        "render-blocking-insight": {
-          "titulo": "Render-blocking requests",
-          "valor": "Est savings of 130 ms",
-          "nota": 0,
-          "itens": [
-            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/css/mobile.min.css?ver=3.6.1",
-            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/css/style.min.css?ver=3.6.1",
-            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/css/components/font-icons.min.css?ver=3.6.1",
-            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/css/unsemantic-grid.min.css?ver=3.6.1"
-          ]
-        },
         "unsized-images": {
           "titulo": "Image elements do not have explicit `width` and `height`",
           "valor": null,
           "nota": 0.5,
           "itens": [
             "https://thedogbehaviorexpert.com/wp-content/uploads/2026/12/thedogbehaviorexpert-logo_marca-3.png"
+          ]
+        },
+        "render-blocking-insight": {
+          "titulo": "Render-blocking requests",
+          "valor": "Est savings of 110 ms",
+          "nota": 0,
+          "itens": [
+            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/css/components/font-icons.min.css?ver=3.6.1",
+            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/css/style.min.css?ver=3.6.1",
+            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/css/unsemantic-grid.min.css?ver=3.6.1",
+            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/css/mobile.min.css?ver=3.6.1"
           ]
         }
       }
@@ -125,14 +117,35 @@
       "url": "https://thedogbehaviorexpert.com/bark-collar-for-small-dogs/",
       "nota": 100,
       "lcp": "1.5 s",
-      "cls": "0",
+      "cls": "0.03",
       "tbt": "0 ms",
       "fcp": "1.2 s",
       "dicas": [],
       "auditorias": {
+        "render-blocking-insight": {
+          "titulo": "Render-blocking requests",
+          "valor": "Est savings of 90 ms",
+          "nota": 0,
+          "itens": [
+            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/css/style.min.css?ver=3.6.1",
+            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/css/mobile.min.css?ver=3.6.1",
+            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/css/components/font-icons.min.css?ver=3.6.1",
+            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/css/unsemantic-grid.min.css?ver=3.6.1"
+          ]
+        },
+        "network-dependency-tree-insight": {
+          "titulo": "Network dependency tree",
+          "valor": null,
+          "nota": 0,
+          "itens": [
+            "",
+            "",
+            ""
+          ]
+        },
         "font-display-insight": {
           "titulo": "Font display",
-          "valor": "Est savings of 60 ms",
+          "valor": "Est savings of 310 ms",
           "nota": 0,
           "itens": [
             "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/fonts/generatepress.woff2"
@@ -146,14 +159,12 @@
             "https://thedogbehaviorexpert.com/wp-content/uploads/2026/12/thedogbehaviorexpert-logo_marca-3.png"
           ]
         },
-        "network-dependency-tree-insight": {
-          "titulo": "Network dependency tree",
-          "valor": null,
-          "nota": 0,
+        "cache-insight": {
+          "titulo": "Use efficient cache lifetimes",
+          "valor": "Est savings of 16 KiB",
+          "nota": 0.5,
           "itens": [
-            "",
-            "",
-            ""
+            "https://i.ytimg.com/vi/ax_01SV7ymg/hqdefault.jpg"
           ]
         },
         "image-delivery-insight": {
@@ -163,27 +174,6 @@
           "itens": [
             "https://thedogbehaviorexpert.com/wp-content/uploads/2026/12/bark-collar-for-small-dogs-top.jpg",
             "https://thedogbehaviorexpert.com/wp-content/uploads/2026/12/thedogbehaviorexpert-logo_marca-3.png"
-          ]
-        },
-        "render-blocking-insight": {
-          "titulo": "Render-blocking requests",
-          "valor": "Est savings of 120 ms",
-          "nota": 0,
-          "itens": [
-            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/css/mobile.min.css?ver=3.6.1",
-            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/css/components/font-icons.min.css?ver=3.6.1",
-            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/css/style.min.css?ver=3.6.1",
-            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/css/unsemantic-grid.min.css?ver=3.6.1"
-          ]
-        },
-        "cache-insight": {
-          "titulo": "Use efficient cache lifetimes",
-          "valor": "Est savings of 17 KiB",
-          "nota": 0.5,
-          "itens": [
-            "https://i.ytimg.com/vi/ax_01SV7ymg/hqdefault.jpg",
-            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/js/menu.min.js?ver=3.6.1",
-            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/css/unsemantic-grid.min.css?ver=3.6.1"
           ]
         }
       }
@@ -195,11 +185,11 @@
       "nota": 100
     },
     {
-      "url": "https://thedogbehaviorexpert.com/best-pet-camera-for-dogs/",
+      "url": "https://thedogbehaviorexpert.com/best-dog-buying-guides-2027/",
       "nota": 100
     },
     {
-      "url": "https://thedogbehaviorexpert.com/best-gps-tracker-for-dogs/",
+      "url": "https://thedogbehaviorexpert.com/bark-collar-for-small-dogs/",
       "nota": 100
     }
   ],

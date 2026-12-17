@@ -1,17 +1,29 @@
 {
-  "atualizado": "2026-12-17T20:16:28",
+  "atualizado": "2026-12-17T23:16:05",
   "paginas": [
     {
       "url": "https://desentupebh.com.br/",
-      "nota": 100,
-      "lcp": "1.0 s",
-      "cls": "0.021",
+      "nota": 87,
+      "lcp": "3.5 s",
+      "cls": "0.001",
       "tbt": "10 ms",
-      "fcp": "1.0 s",
-      "dicas": [
-        "Reduce unused JavaScript"
-      ],
+      "fcp": "2.7 s",
+      "dicas": [],
       "auditorias": {
+        "unused-javascript": {
+          "titulo": "Reduce unused JavaScript",
+          "valor": "Est savings of 76 KiB",
+          "nota": 0,
+          "itens": [
+            "https://www.googletagmanager.com/gtag/js?id=G-F4XR8YYHSF"
+          ]
+        },
+        "first-contentful-paint": {
+          "titulo": "First Contentful Paint",
+          "valor": "2.7 s",
+          "nota": 0.59,
+          "itens": []
+        },
         "image-delivery-insight": {
           "titulo": "Improve image delivery",
           "valor": "Est savings of 18 KiB",
@@ -20,62 +32,30 @@
             "https://desentupebh.com.br/wp-content/uploads/2026/12/desentupebh-logo_site.png"
           ]
         },
-        "unused-javascript": {
-          "titulo": "Reduce unused JavaScript",
-          "valor": "Est savings of 76 KiB",
-          "nota": 0.5,
+        "largest-contentful-paint": {
+          "titulo": "Largest Contentful Paint",
+          "valor": "3.5 s",
+          "nota": 0.65,
+          "itens": []
+        },
+        "forced-reflow-insight": {
+          "titulo": "Forced reflow",
+          "valor": null,
+          "nota": 0,
           "itens": [
-            "https://www.googletagmanager.com/gtag/js?id=G-F4XR8YYHSF"
+            "",
+            ""
           ]
         }
       }
     },
     {
       "url": "https://desentupebh.com.br/removedor-de-sujeira-pesada-magico/",
-      "nota": 86,
-      "lcp": "4.1 s",
-      "cls": "0.021",
-      "tbt": "10 ms",
-      "fcp": "1.1 s",
-      "dicas": [],
-      "auditorias": {
-        "interactive": {
-          "titulo": "Time to Interactive",
-          "valor": "4.1 s",
-          "nota": 0.86,
-          "itens": []
-        },
-        "largest-contentful-paint": {
-          "titulo": "Largest Contentful Paint",
-          "valor": "4.1 s",
-          "nota": 0.46,
-          "itens": []
-        },
-        "unused-javascript": {
-          "titulo": "Reduce unused JavaScript",
-          "valor": "Est savings of 75 KiB",
-          "nota": 0,
-          "itens": [
-            "https://www.googletagmanager.com/gtag/js?id=G-F4XR8YYHSF"
-          ]
-        },
-        "image-delivery-insight": {
-          "titulo": "Improve image delivery",
-          "valor": "Est savings of 18 KiB",
-          "nota": 0.5,
-          "itens": [
-            "https://desentupebh.com.br/wp-content/uploads/2026/12/desentupebh-logo_site.png"
-          ]
-        }
-      }
-    },
-    {
-      "url": "https://desentupebh.com.br/como-desentupir-ralo-do-chuveiro/",
-      "nota": 86,
-      "lcp": "4.2 s",
+      "nota": 90,
+      "lcp": "2.9 s",
       "cls": "0",
-      "tbt": "70 ms",
-      "fcp": "1.2 s",
+      "tbt": "10 ms",
+      "fcp": "2.9 s",
       "dicas": [],
       "auditorias": {
         "unused-javascript": {
@@ -86,16 +66,67 @@
             "https://www.googletagmanager.com/gtag/js?id=G-F4XR8YYHSF"
           ]
         },
-        "largest-contentful-paint": {
-          "titulo": "Largest Contentful Paint",
-          "valor": "4.2 s",
-          "nota": 0.45,
+        "first-contentful-paint": {
+          "titulo": "First Contentful Paint",
+          "valor": "2.9 s",
+          "nota": 0.54,
           "itens": []
         },
-        "interactive": {
-          "titulo": "Time to Interactive",
-          "valor": "4.2 s",
-          "nota": 0.86,
+        "image-delivery-insight": {
+          "titulo": "Improve image delivery",
+          "valor": "Est savings of 18 KiB",
+          "nota": 0.5,
+          "itens": [
+            "https://desentupebh.com.br/wp-content/uploads/2026/12/desentupebh-logo_site.png"
+          ]
+        },
+        "forced-reflow-insight": {
+          "titulo": "Forced reflow",
+          "valor": null,
+          "nota": 0,
+          "itens": [
+            "",
+            ""
+          ]
+        },
+        "largest-contentful-paint": {
+          "titulo": "Largest Contentful Paint",
+          "valor": "2.9 s",
+          "nota": 0.81,
+          "itens": []
+        }
+      }
+    },
+    {
+      "url": "https://desentupebh.com.br/como-desentupir-ralo-do-chuveiro/",
+      "nota": 90,
+      "lcp": "2.9 s",
+      "cls": "0",
+      "tbt": "10 ms",
+      "fcp": "2.9 s",
+      "dicas": [],
+      "auditorias": {
+        "image-delivery-insight": {
+          "titulo": "Improve image delivery",
+          "valor": "Est savings of 23 KiB",
+          "nota": 0.5,
+          "itens": [
+            "https://desentupebh.com.br/wp-content/uploads/2026/12/desentupebh-logo_site.png",
+            "https://desentupebh.com.br/wp-content/uploads/2026/12/como-desentupir-ralo-do-chuveiro-1.jpg"
+          ]
+        },
+        "unused-javascript": {
+          "titulo": "Reduce unused JavaScript",
+          "valor": "Est savings of 76 KiB",
+          "nota": 0,
+          "itens": [
+            "https://www.googletagmanager.com/gtag/js?id=G-F4XR8YYHSF"
+          ]
+        },
+        "first-contentful-paint": {
+          "titulo": "First Contentful Paint",
+          "valor": "2.9 s",
+          "nota": 0.53,
           "itens": []
         },
         "cache-insight": {
@@ -106,14 +137,20 @@
             "https://i.ytimg.com/vi/JoK3On7tMW8/hqdefault.jpg"
           ]
         },
-        "image-delivery-insight": {
-          "titulo": "Improve image delivery",
-          "valor": "Est savings of 23 KiB",
+        "forced-reflow-insight": {
+          "titulo": "Forced reflow",
+          "valor": null,
           "nota": 0,
           "itens": [
-            "https://desentupebh.com.br/wp-content/uploads/2026/12/desentupebh-logo_site.png",
-            "https://desentupebh.com.br/wp-content/uploads/2026/12/como-desentupir-ralo-do-chuveiro-1.jpg"
+            "",
+            ""
           ]
+        },
+        "largest-contentful-paint": {
+          "titulo": "Largest Contentful Paint",
+          "valor": "2.9 s",
+          "nota": 0.81,
+          "itens": []
         }
       }
     }
@@ -124,12 +161,12 @@
       "nota": 100
     },
     {
-      "url": "https://desentupebh.com.br/como-desentupir-pia-da-cozinha-rapido/",
-      "nota": 100
+      "url": "https://desentupebh.com.br/removedor-de-sujeira-pesada-magico/",
+      "nota": 86
     },
     {
-      "url": "https://desentupebh.com.br/desentupimento-manutencao-fossas/",
-      "nota": 92
+      "url": "https://desentupebh.com.br/como-desentupir-ralo-do-chuveiro/",
+      "nota": 86
     }
   ],
   "correcoes": {
