@@ -1,50 +1,72 @@
 {
   "fonte": "dataforseo",
-  "criado": "2026-12-15T08:33:32",
+  "criado": "2026-12-17T18:09:38",
   "pautas": [
     {
-      "keyword": "prostadine reviews",
+      "keyword": "prostate supplement",
       "product_id": "ds-prostadine",
-      "volume": 880,
+      "volume": null,
+      "difficulty": null,
+      "intent": "commercial",
+      "article_type": "review",
+      "angle": "Revisao honesta de suplementos para prostata e se realmente ajudam com urinacao frequente",
+      "category": "Prostate Health",
+      "why": "Leitor que busca suplemento para prostata tem o problema que a Prostadine atende"
+    },
+    {
+      "keyword": "enlarged prostate",
+      "product_id": "ds-viriflow",
+      "volume": 49500,
+      "difficulty": 30,
+      "intent": "informational",
+      "article_type": "guide",
+      "angle": "Guia sobre prostata aumentada e opcoes naturais de suporte urinario",
+      "category": "Prostate Health",
+      "why": "Quem tem prostata aumentada procura suporte urinario, ponto de contato com a ViriFlow"
+    },
+    {
+      "keyword": "enlarged prostate symptoms",
+      "product_id": "ds-advanced-prostate-formula",
+      "volume": 27100,
+      "difficulty": 30,
+      "intent": "informational",
+      "article_type": "guide",
+      "angle": "Sintomas de prostata aumentada e como saw palmetto pode entrar na rotina",
+      "category": "Prostate Health",
+      "why": "Sintomas levam o leitor a buscar formulas com saw palmetto"
+    },
+    {
+      "keyword": "frequent urination men",
+      "product_id": "ds-prostadine",
+      "volume": 8100,
+      "difficulty": 30,
+      "intent": "commercial",
+      "article_type": "listicle",
+      "angle": "Melhores opcoes para urinacao frequente em homens, incluindo suplementos",
+      "category": "Prostate Health",
+      "why": "Urinacao frequente em homens e o problema central da Prostadine"
+    },
+    {
+      "keyword": "weight loss over 40",
+      "product_id": "ds-keyslim",
+      "volume": null,
+      "difficulty": null,
+      "intent": "commercial",
+      "article_type": "review",
+      "angle": "Por que o metabolismo muda aos 40 e o que testar, com foco em gotas de emagrecimento",
+      "category": "Weight Loss",
+      "why": "Publico acima de 40 buscando emagrecimento e o alvo da Keyslim"
+    },
+    {
+      "keyword": "keyslim drops review",
+      "product_id": "ds-keyslim",
+      "volume": 90,
       "difficulty": 30,
       "intent": "review",
       "article_type": "review",
-      "angle": "Review honesto do Prostadine: o que ele promete para quem acorda à noite para urinar, ingredientes, prós e contras e para quem faz sentido",
-      "category": "Prostate Health",
-      "why": "Quem busca reviews já está comparando opções e precisa de uma análise que leve à avaliação do produto"
-    },
-    {
-      "keyword": "urinary health",
-      "product_id": "ds-viriflow",
-      "volume": 1000,
-      "difficulty": 50,
-      "intent": "informational",
-      "article_type": "guia",
-      "angle": "Guia sobre saúde urinária masculina: sinais de alerta, hábitos diários e quando suplementos como o ViriFlow podem ser considerados como apoio",
-      "category": "Urinary Health",
-      "why": "Leitores que buscam saúde urinária têm o problema que o ViriFlow atende e estão abertos a uma recomendação de suporte"
-    },
-    {
-      "keyword": "saw palmetto",
-      "product_id": "ds-advanced-prostate-formula",
-      "volume": 90500,
-      "difficulty": 70,
-      "intent": "informational",
-      "article_type": "guia",
-      "angle": "O que é saw palmetto, como ele é usado para a próstata e como escolher uma fórmula com esse ingrediente, apresentando a Advanced Prostate Formula",
-      "category": "Prostate Health",
-      "why": "Quem pesquisa saw palmetto procura um suplemento com esse ingrediente, e a Advanced Prostate Formula é exatamente isso"
-    },
-    {
-      "keyword": "keyslim",
-      "product_id": "ds-keyslim",
-      "volume": 30,
-      "difficulty": 30,
-      "intent": "commercial",
-      "article_type": "review",
-      "angle": "Análise do Keyslim Drops: como funciona, o que esperar e como ele se compara a outras opções para perda de peso após os 40",
+      "angle": "Review completo da Keyslim Drops: ingredientes, uso e expectativas realistas",
       "category": "Weight Loss",
-      "why": "Quem busca o nome da marca está em fase de avaliação e precisa de informações para decidir a compra"
+      "why": "Busca direta por review do produto"
     },
     {
       "keyword": "tingling feet",
@@ -52,54 +74,32 @@
       "volume": 27100,
       "difficulty": 30,
       "intent": "informational",
-      "article_type": "guia",
-      "angle": "Por que os pés formigam, sinais que merecem atenção médica e como suplementos para nervos como o Nerve Fresh podem ajudar no dia a dia",
+      "article_type": "guide",
+      "angle": "Formigamento nos pes: causas comuns e quando suplementos de nervo podem ajudar",
       "category": "Nerve Health",
-      "why": "Quem sente formigamento nos pés tem exatamente o problema que o Nerve Fresh busca atender"
+      "why": "Formigamento nos pes leva ao suplemento de saude nervosa"
     },
     {
-      "keyword": "igenics",
-      "product_id": "ds-igenics",
-      "volume": 8100,
-      "difficulty": 50,
-      "intent": "commercial",
-      "article_type": "review",
-      "angle": "Análise completa do iGenics: ingredientes para saúde ocular, para quem é indicado e o que considerar antes de comprar",
-      "category": "Eye Health",
-      "why": "Quem pesquisa a marca já conhece o produto e está próximo da decisão de compra"
-    },
-    {
-      "keyword": "balance problems",
-      "product_id": "ds-vertigenics",
-      "volume": 5400,
+      "keyword": "diabetic neuropathy",
+      "product_id": "ds-nerve-fresh",
+      "volume": 74000,
       "difficulty": 30,
       "intent": "informational",
-      "article_type": "guia",
-      "angle": "Causas comuns de problemas de equilíbrio, quando procurar um médico e como suplementos como o Vertigenics podem apoiar a rotina",
-      "category": "Balance and Dizziness",
-      "why": "Quem tem problemas de equilíbrio busca soluções naturais de apoio, e o Vertigenics atende a esse problema"
+      "article_type": "guide",
+      "angle": "Neuropatia diabetica: sintomas, cuidados e suporte natural",
+      "category": "Nerve Health",
+      "why": "Neuropatia leva o leitor a buscar suporte nervoso como Nerve Fresh"
     },
     {
-      "keyword": "kerassentials reviews",
-      "product_id": "ds-kerassentials",
-      "volume": 880,
-      "difficulty": 50,
-      "intent": "review",
-      "article_type": "review",
-      "angle": "Review do Kerassentials: como o óleo age contra fungo nas unhas, ingredientes, expectativas realistas e para quem é indicado",
-      "category": "Nail Health",
-      "why": "Quem busca reviews de Kerassentials está avaliando o produto e precisa de uma análise que leve à decisão"
-    },
-    {
-      "keyword": "appetite control",
-      "product_id": "ds-glp1-plus",
-      "volume": 1900,
-      "difficulty": 50,
+      "keyword": "numbness in hands and feet",
+      "product_id": "ds-nerve-fresh",
+      "volume": 3600,
+      "difficulty": 30,
       "intent": "informational",
-      "article_type": "guia",
-      "angle": "Como controlar o apetite no dia a dia, hábitos que ajudam e como suplementos naturais como o GLP-1 Plus podem complementar esse esforço",
-      "category": "Weight Loss",
-      "why": "Quem busca controle de apetite tem o problema que o GLP-1 Plus se propõe a apoiar"
+      "article_type": "guide",
+      "angle": "Dormencia em maos e pes: causas e opcoes de suporte nervoso",
+      "category": "Nerve Health",
+      "why": "Sintoma que leva a buscar suplemento para nervos"
     },
     {
       "keyword": "ringing in ears",
@@ -107,109 +107,21 @@
       "volume": 368000,
       "difficulty": 30,
       "intent": "informational",
-      "article_type": "guia",
-      "angle": "Por que os ouvidos zumbem, o que pode ajudar no alívio e como o suplemento Zeneara se encaixa nessa rotina",
-      "category": "Tinnitus",
-      "why": "Quem tem zumbido no ouvido busca alívio e pode se interessar por um suplemento de apoio auditivo como o Zeneara"
+      "article_type": "guide",
+      "angle": "Zumbido no ouvido: causas, alivio e suplementos de suporte auditivo",
+      "category": "Hearing Health",
+      "why": "Zumbido e o problema central da Zeneara"
     },
     {
-      "keyword": "frequent urination at night",
-      "product_id": "ds-nuprostate-us",
-      "volume": 12100,
-      "difficulty": 30,
-      "intent": "informational",
-      "article_type": "guia",
-      "angle": "Causas da urinação noturna frequente em homens, quando buscar avaliação médica e como o NuProstate pode ser considerado como suporte",
-      "category": "Prostate Health",
-      "why": "Quem acorda várias vezes à noite para urinar tem o problema que o NuProstate atende"
-    },
-    {
-      "keyword": "blood sugar formula",
-      "product_id": "np-sugar-control-us",
-      "volume": 320,
-      "difficulty": 50,
-      "intent": "commercial",
-      "article_type": "comparativo",
-      "angle": "Comparativo de fórmulas para açúcar no sangue e como o NuviaLab Sugar Control se posiciona entre elas",
-      "category": "Blood Sugar",
-      "why": "Quem procura uma fórmula para açúcar no sangue está pronto para comparar e pode escolher o NuviaLab Sugar Control"
-    },
-    {
-      "keyword": "healthy aging",
-      "product_id": "np-endunad-us",
-      "volume": 2400,
-      "difficulty": 30,
-      "intent": "informational",
-      "article_type": "guia",
-      "angle": "Hábitos e suplementos para envelhecer com saúde, incluindo o papel do NAD+ e como o EnduNAD entra nessa estratégia",
-      "category": "Longevity",
-      "why": "Quem busca envelhecimento saudável tem interesse em suplementos de longevidade como o EnduNAD"
-    },
-    {
-      "keyword": "fish oil for cholesterol",
-      "product_id": "np-lipid-control-us",
-      "volume": 2900,
-      "difficulty": 50,
-      "intent": "informational",
-      "article_type": "guia",
-      "angle": "Como o óleo de peixe age sobre o colesterol, opções de suplementos e como o Lipid Control Plus pode complementar a rotina",
-      "category": "Cholesterol",
-      "why": "Quem busca formas de reduzir colesterol com suplementos está no público que o Lipid Control Plus atende"
-    },
-    {
-      "keyword": "uti prevention supplements",
-      "product_id": "np-uticarin-us",
-      "volume": 480,
-      "difficulty": 50,
-      "intent": "commercial",
-      "article_type": "comparativo",
-      "angle": "Suplementos para prevenir infecções urinárias recorrentes e como o Uticarin se encaixa nesse cenário",
-      "category": "Urinary Health",
-      "why": "Quem busca prevenir UTI com suplementos está pronto para considerar uma recomendação como o Uticarin"
-    },
-    {
-      "keyword": "enlarged prostate",
-      "product_id": "dc-34469",
-      "volume": 49500,
-      "difficulty": 30,
-      "intent": "informational",
-      "article_type": "guia",
-      "angle": "O que é a próstata aumentada, sintomas comuns e opções de suporte natural, apresentando o ProstateMax como uma alternativa",
-      "category": "Prostate Health",
-      "why": "Quem pesquisa próstata aumentada tem o problema que o ProstateMax busca atender"
-    },
-    {
-      "keyword": "prostate health",
-      "product_id": "cb-provive",
-      "volume": 9900,
-      "difficulty": 70,
-      "intent": "informational",
-      "article_type": "guia",
-      "angle": "Guia de saúde da próstata: hábitos, sinais de alerta e como o ProstaVive pode ser avaliado como suplemento de apoio",
-      "category": "Prostate Health",
-      "why": "Quem busca saúde da próstata está no público que o ProstaVive atende"
-    },
-    {
-      "keyword": "cholesterol reducing supplements",
-      "product_id": "cb-cholibrium",
-      "volume": 9900,
+      "keyword": "tinnitus relief",
+      "product_id": "ds-zeneara",
+      "volume": 14800,
       "difficulty": 70,
       "intent": "commercial",
-      "article_type": "comparativo",
-      "angle": "Comparativo de suplementos para reduzir colesterol e como o Cholibrium se posiciona entre as opções",
-      "category": "Heart Health",
-      "why": "Quem busca suplementos para reduzir colesterol está pronto para avaliar uma opção como o Cholibrium"
-    },
-    {
-      "keyword": "blood pressure support",
-      "product_id": "cb-bloodpress",
-      "volume": 1900,
-      "difficulty": 50,
-      "intent": "commercial",
-      "article_type": "guia",
-      "angle": "Formas naturais de apoiar a pressão arterial saudável e quando um suplemento como o High Blood Pressure pode fazer sentido",
-      "category": "Blood Pressure",
-      "why": "Quem busca apoio para a pressão arterial tem o problema que o produto se propõe a tratar"
+      "article_type": "review",
+      "angle": "Alivio para zumbido: o que funciona e se a Zeneara vale a pena",
+      "category": "Hearing Health",
+      "why": "Quem busca alivio de zumbido procura suplemento auditivo"
     }
   ]
 }

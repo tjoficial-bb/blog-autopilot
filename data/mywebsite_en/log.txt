@@ -1766,3 +1766,4 @@ requests.exceptions.ConnectionError: HTTPSConnectionPool(host='mywebsiteofficial
     raise ConnectionError(e, request=request)
 requests.exceptions.ConnectionError: HTTPSConnectionPool(host='mywebsiteofficial.com', port=443): Max retries exceeded with url: /wp-json/wp/v2/categories?search=Prostate+%26+Urinary+Health&per_page=100 (Caused by NewConnectionError("HTTPSConnection(host='mywebsiteofficial.com', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable"))
 
+[2026-12-17T18:09:38] Buscas por produto: 11 pautas (dataforseo)
