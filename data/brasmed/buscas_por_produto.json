@@ -1,28 +1,83 @@
 {
   "fonte": "dataforseo",
-  "criado": "2026-12-17T16:11:47",
+  "criado": "2026-12-17T21:52:39",
   "pautas": [
     {
-      "keyword": "Pilates",
-      "product_id": "ds-yoga-praevention",
-      "volume": 135000,
+      "keyword": "tinnitus",
+      "product_id": "ds-tinnitus-coach",
+      "volume": 40500,
+      "difficulty": 50,
+      "intent": "informational",
+      "article_type": "guia",
+      "angle": "Tinnitus: o que ajuda de verdade e como o Tinnitus Coach pode apoiar no dia a dia",
+      "category": "Ohr & Gehör",
+      "why": "Leitor com ohrgeräusche busca solucao e autoajuda, que o programa atende"
+    },
+    {
+      "keyword": "tinnitus stress",
+      "product_id": "ds-tinnitus-coach",
+      "volume": 880,
+      "difficulty": 30,
+      "intent": "informational",
+      "article_type": "artigo",
+      "angle": "Como o estresse agrava o tinnitus e quais exercicios de autoajuda ajudam a lidar com isso",
+      "category": "Ohr & Gehör",
+      "why": "Ligacao direta entre estresse e tinnitus, tema central do Tinnitus Coach"
+    },
+    {
+      "keyword": "ohrensausen",
+      "product_id": "ds-tinnitus-coach",
+      "volume": 5400,
       "difficulty": 30,
       "intent": "informational",
       "article_type": "guia",
-      "angle": "Pilates para Anfänger: Übungen und Einstieg zu Hause, mit Empfehlung des Online-Präventionskurses für gezieltes Training",
-      "category": "Fitness & Bewegung",
-      "why": "Leser, der nach Pilates sucht, will einen strukturierten Einstieg, den ein Online-Kurs bietet"
+      "angle": "Ohrensausen: causas, quando ir ao medico e opcoes de autoajuda",
+      "category": "Ohr & Gehör",
+      "why": "Termo coloquial com volume bom e dificuldade baixa, leva ao programa de autoajuda"
     },
     {
-      "keyword": "yoga",
+      "keyword": "panikattacken",
+      "product_id": "ds-mission-angstfrei",
+      "volume": 33100,
+      "difficulty": 30,
+      "intent": "informational",
+      "article_type": "guia",
+      "angle": "Panikattacken verstehen, sintomas e como sair do ciclo de medo com um programa estruturado",
+      "category": "Angst & Psyche",
+      "why": "Quem sofre de panikattacken procura formas de superar o problema, o que o Mission Angstfrei atende"
+    },
+    {
+      "keyword": "angststörung",
+      "product_id": "ds-mission-angstfrei",
+      "volume": 22200,
+      "difficulty": 30,
+      "intent": "informational",
+      "article_type": "guia",
+      "angle": "Angststörung: sintomas, causas e caminhos de tratamento incluindo apoio online",
+      "category": "Angst & Psyche",
+      "why": "Leitor com angststörung busca solucao concreta, alinhado ao programa"
+    },
+    {
+      "keyword": "angst überwinden",
+      "product_id": "ds-mission-angstfrei",
+      "volume": null,
+      "difficulty": 50,
+      "intent": "transactional",
+      "article_type": "artigo",
+      "angle": "Angst ueberwinden em 5 passos praticos e como o Mission Angstfrei 2.0 estrutura esse processo",
+      "category": "Angst & Psyche",
+      "why": "Intencao de solucao direta, o produto promete exatamente isso"
+    },
+    {
+      "keyword": "pilates",
       "product_id": "ds-yoga-praevention",
-      "volume": 74000,
+      "volume": 135000,
       "difficulty": 30,
       "intent": "commercial",
-      "article_type": "review",
-      "angle": "Yoga-Präventionskurs online im Test: Für wen lohnt sich ein strukturierter Online-Kurs gegenüber freien Videos",
-      "category": "Fitness & Bewegung",
-      "why": "Suche nach Yoga zeigt Interesse an Einstieg und Kursen, die direkt zum Produkt führen"
+      "article_type": "comparativo",
+      "angle": "Pilates ou Yoga: qual combina com seu objetivo e como o curso online de Praevention funciona",
+      "category": "Fitness & Beweglichkeit",
+      "why": "Volume muito alto e leitor interessado em treino de mobilidade pode optar pelo curso online"
     },
     {
       "keyword": "yoga für anfänger",
@@ -31,9 +86,9 @@
       "difficulty": 30,
       "intent": "transactional",
       "article_type": "guia",
-      "angle": "Yoga für Anfänger: die ersten 4 Wochen Schritt für Schritt und wie ein Präventionskurs den Start erleichtert",
-      "category": "Fitness & Bewegung",
-      "why": "Anfänger suchen Anleitung und einen begleiteten Kurs als Lösung"
+      "angle": "Yoga für Anfänger: die ersten Schritte zu Hause und welcher Online-Kurs sich eignet",
+      "category": "Fitness & Beweglichkeit",
+      "why": "Buscador iniciante quer por onde comecar, o curso online responde a isso"
     },
     {
       "keyword": "rückenschmerzen übungen",
@@ -42,53 +97,42 @@
       "difficulty": 50,
       "intent": "informational",
       "article_type": "guia",
-      "angle": "Rückenschmerzen-Übungen für zu Hause: sanfte Bewegungsabfolgen und wie ein Online-Präventionskurs regelmäßiges Training sichert",
-      "category": "Gesundheit & Rücken",
-      "why": "Betroffene suchen konkrete Übungen, Kurs bietet systematische Umsetzung"
+      "angle": "Rückenschmerzen lindern mit einfachen Übungen und einem strukturierten Präventionskurs",
+      "category": "Fitness & Beweglichkeit",
+      "why": "Quem busca exercicios para dor nas costas pode querer um curso guiado"
     },
     {
-      "keyword": "Stress abbauen schnell Tipps",
-      "product_id": "np-nuvialab-relax",
+      "keyword": "prostata natürlich",
+      "product_id": "ds-vigorsana",
+      "volume": null,
+      "difficulty": null,
+      "intent": "commercial",
+      "article_type": "comparativo",
+      "angle": "Prostata natürlich unterstützen: Lebensstil, Ernährung und Nahrungsergänzung im Vergleich",
+      "category": "Männergesundheit",
+      "why": "Homem que busca formas naturais de cuidar da prostata pode considerar o produto"
+    },
+    {
+      "keyword": "männer ab 50",
+      "product_id": "ds-vigorsana",
       "volume": null,
       "difficulty": null,
       "intent": "informational",
       "article_type": "guia",
-      "angle": "Stress abbauen: Tipps für den Alltag und Entspannungsroutinen, mit Hinweis auf NuviaLab Relax als unterstützende Nahrungsergänzung",
-      "category": "Stress & Entspannung",
-      "why": "Stressgeplagte suchen schnelle Hilfe, die Ergänzung ist eine naheliegende Option"
+      "angle": "Männergesundheit ab 50: Vorsorge, Vitalität und was Männer selbst tun können",
+      "category": "Männergesundheit",
+      "why": "Publico 50+ tem interesse em vitalidade e prostata, alinhado ao produto"
     },
     {
-      "keyword": "innere unruhe",
-      "product_id": "np-nuvialab-relax",
-      "volume": 12100,
-      "difficulty": 50,
-      "intent": "informational",
+      "keyword": "abnehmen ohne diät",
+      "product_id": "ds-schlank-ohne-diaet",
+      "volume": null,
+      "difficulty": null,
+      "intent": "transactional",
       "article_type": "guia",
-      "angle": "Innere Unruhe: Ursachen erkennen und was helfen kann, inklusive NuviaLab Relax als Option",
-      "category": "Stress & Entspannung",
-      "why": "Wer innere Unruhe spürt, sucht Ursachen und Linderung, das Produkt adressiert Nervosität"
-    },
-    {
-      "keyword": "nervosität",
-      "product_id": "np-nuvialab-relax",
-      "volume": 3600,
-      "difficulty": 30,
-      "intent": "informational",
-      "article_type": "guia",
-      "angle": "Nervosität im Alltag: Wann sie normal ist und welche Entspannungsmethoden und Nahrungsergänzungen unterstützen können",
-      "category": "Stress & Entspannung",
-      "why": "Nervosität ist direkt das Problem, das Relax verspricht zu lindern"
-    },
-    {
-      "keyword": "entspannungstechniken bei stress",
-      "product_id": "np-nuvialab-relax",
-      "volume": 320,
-      "difficulty": 50,
-      "intent": "informational",
-      "article_type": "guia",
-      "angle": "Entspannungstechniken bei Stress im Überblick und Ergänzung durch NuviaLab Relax für Abende mit Anspannung",
-      "category": "Stress & Entspannung",
-      "why": "Leser sucht Techniken, Produkt ergänzt als unterstützende Maßnahme"
+      "angle": "Abnehmen ohne Diät: realistische Wege und wie ein Abnehmkurs dabei helfen kann",
+      "category": "Gewicht & Stoffwechsel",
+      "why": "Buscador quer abnehmen sem dieta restritiva, o curso se posiciona exatamente nisso"
     }
   ]
 }
