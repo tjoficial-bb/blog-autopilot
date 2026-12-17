@@ -1,17 +1,17 @@
 {
   "fonte": "dataforseo",
-  "criado": "2026-12-17T17:37:19",
+  "criado": "2026-12-17T22:02:18",
   "pautas": [
     {
       "keyword": "grzybica skóry",
       "product_id": "ac-38813",
       "volume": 18100,
       "difficulty": 30,
-      "intent": "commercial",
-      "article_type": "porównanie produktów i poradnik zakupowy",
-      "angle": "Jak skutecznie leczyć grzybicę skóry i które preparaty przeciwgrzybicze wybrać, z uwzględnieniem Fungokillera",
-      "category": "Grzybica",
-      "why": "Osoba szukająca leczenia grzybicy skóry ma dokładnie problem, który Fungokiller atende, i jest blisko decyzji zakupowej"
+      "intent": "transactional",
+      "article_type": "poradnik zakupowy",
+      "angle": "Jak skutecznie leczyć grzybicę skóry i czy Fungokiller jest dobrym wyborem",
+      "category": "Zdrowie",
+      "why": "Osoba szukająca leczenia grzybicy skóry ma dokładnie problem, który Fungokiller atende, więc artykuł prowadzi do rozwiązania."
     },
     {
       "keyword": "grzybica",
@@ -19,10 +19,21 @@
       "volume": 5400,
       "difficulty": 30,
       "intent": "informational",
-      "article_type": "poradnik przeglądowy",
-      "angle": "Grzybica: objawy, przyczyny i sposoby leczenia, z przedstawieniem Fungokillera jako jednej z opcji",
-      "category": "Grzybica",
-      "why": "Ogólna fraza o grzybicy prowadzi do czytelnika z problemem, którego Fungokiller dotyczy"
+      "article_type": "poradnik",
+      "angle": "Grzybica: objawy, przyczyny i metody leczenia z naciskiem na preparaty przeciwgrzybicze",
+      "category": "Zdrowie",
+      "why": "Ogólne zapytanie o grzybicę prowadzi czytelnika do szukania skutecznego preparatu, co naturalnie łączy się z Fungokillerem."
+    },
+    {
+      "keyword": "grzybica odbytu",
+      "product_id": "ac-38813",
+      "volume": 2400,
+      "difficulty": 30,
+      "intent": "informational",
+      "article_type": "poradnik",
+      "angle": "Grzybica odbytu: rozpoznanie i skuteczne sposoby leczenia",
+      "category": "Zdrowie",
+      "why": "Osoba z grzybicą odbytu potrzebuje preparatu przeciwgrzybiczego, a Fungokiller jest jego rozwiązaniem."
     },
     {
       "keyword": "grzyb",
@@ -30,120 +41,65 @@
       "volume": 74000,
       "difficulty": 30,
       "intent": "informational",
-      "article_type": "poradnik przeglądowy",
-      "angle": "Grzyb na skórze i paznokciach: rozpoznanie i leczenie, z omówieniem preparatu Dr. Merritz Multi",
-      "category": "Grzybica",
-      "why": "Szeroka fraza o grzybie przyciąga osoby z grzybicą, dla których Dr. Merritz Multi jest odpowiedzią"
+      "article_type": "poradnik",
+      "angle": "Grzyb na skórze i paznokciach: jak rozpoznać zakażenie i je zwalczyć",
+      "category": "Zdrowie",
+      "why": "Szeroka fraza o grzybie przyciąga osoby z grzybicą, które mogą wybrać preparat Dr. Merritz Multi."
     },
     {
       "keyword": "grzybica paznokci",
       "product_id": "dc-30809",
       "volume": 27100,
       "difficulty": 70,
-      "intent": "commercial",
-      "article_type": "porównanie produktów",
-      "angle": "Grzybica paznokci: jak ją leczyć i czy preparat Dr. Merritz Multi jest skuteczny",
-      "category": "Grzybica",
-      "why": "Czytelnik szukający leczenia grzybicy paznokci szuka produktu, który Dr. Merritz Multi bezpośrednio obsługuje"
+      "intent": "transactional",
+      "article_type": "poradnik zakupowy",
+      "angle": "Grzybica paznokci: jak leczyć i które preparaty wybrać, w tym Dr. Merritz Multi",
+      "category": "Zdrowie",
+      "why": "Osoby z grzybicą paznokci szukają skutecznego preparatu, co prowadzi bezpośrednio do Dr. Merritz Multi."
     },
     {
-      "keyword": "grzybica odbytu",
+      "keyword": "grzybica stop",
       "product_id": "dc-30809",
-      "volume": 2400,
-      "difficulty": 30,
-      "intent": "informational",
-      "article_type": "poradnik medyczny",
-      "angle": "Grzybica odbytu: objawy, przyczyny i sposoby leczenia",
-      "category": "Grzybica",
-      "why": "Osoba z grzybicą w tej okolicy szuka rozwiązania, a Dr. Merritz Multi jest preparatem przeciwgrzybicznym"
-    },
-    {
-      "keyword": "hemoroidy odbytu",
-      "product_id": "dc-26365",
-      "volume": 9900,
+      "volume": 4400,
       "difficulty": 50,
-      "intent": "commercial",
-      "article_type": "poradnik i recenzja",
-      "angle": "Hemoroidy odbytu: leczenie zachowawcze i rola preparatu Proctowell",
-      "category": "Hemoroidy",
-      "why": "Osoba szukająca informacji o hemoroidach odbytu jest w grupie docelowej Proctowell"
-    },
-    {
-      "keyword": "hemoroidy wewnętrzne",
-      "product_id": "dc-26365",
-      "volume": 1900,
-      "difficulty": 30,
-      "intent": "informational",
-      "article_type": "poradnik medyczny",
-      "angle": "Hemoroidy wewnętrzne: objawy, leczenie i wsparcie preparatem Proctowell",
-      "category": "Hemoroidy",
-      "why": "Czytelnik z hemoroidami wewnętrznymi szuka sposobu leczenia, który Proctowell oferuje"
-    },
-    {
-      "keyword": "krwawiące hemoroidy",
-      "product_id": "dc-26365",
-      "volume": 1000,
-      "difficulty": 50,
-      "intent": "commercial",
-      "article_type": "poradnik praktyczny",
-      "angle": "Krwawiące hemoroidy: co robić i jak złagodzić objawy, z opisem Proctowella",
-      "category": "Hemoroidy",
-      "why": "Krwawienie to objaw, który Proctowell adresuje, a osoba go szukająca jest blisko zakupu"
-    },
-    {
-      "keyword": "Proctowell a maści na hemoroidy",
-      "product_id": "ac-38732",
-      "volume": null,
-      "difficulty": null,
-      "intent": "comparison",
-      "article_type": "porównanie produktów",
-      "angle": "Proctowell a maści na hemoroidy: porównanie składu, działania i wygody stosowania",
-      "category": "Hemoroidy",
-      "why": "Porównanie wprost prowadzi czytelnika do wyboru Proctowella jako alternatywy dla maści"
-    },
-    {
-      "keyword": "ból stawów",
-      "product_id": "ac-38025",
-      "volume": 3600,
-      "difficulty": 50,
-      "intent": "commercial",
-      "article_type": "poradnik i porównanie",
-      "angle": "Ból stawów: przyczyny, sposoby łagodzenia i wsparcie suplementem Hondro Sol",
-      "category": "Stawy",
-      "why": "Osoba z bólem stawów szuka rozwiązania, a Hondro Sol jest preparatem na stawy"
+      "intent": "transactional",
+      "article_type": "poradnik",
+      "angle": "Grzybica stóp: leczenie domowe i kiedy sięgnąć po preparat wieloskładnikowy",
+      "category": "Zdrowie",
+      "why": "Czytelnik z grzybicą stóp szuka rozwiązania, a Dr. Merritz Multi obejmuje ten problem."
     },
     {
       "keyword": "ból kolana",
-      "product_id": "ac-38025",
+      "product_id": "dc-30930",
       "volume": 9900,
       "difficulty": 50,
       "intent": "informational",
-      "article_type": "poradnik przeglądowy",
-      "angle": "Ból kolana: przyczyny i sposoby leczenia, w tym wsparcie suplementacją Hondro Sol",
-      "category": "Stawy",
-      "why": "Czytelnik z bólem kolana trafia do Hondro Sol jako produktu wspierającego chrząstkę"
+      "article_type": "poradnik",
+      "angle": "Ból kolana: przyczyny i sposoby łagodzenia, w tym suplementy na ruchomość",
+      "category": "Zdrowie",
+      "why": "Osoba z bólem kolana szuka ulgi, co naturalnie prowadzi do preparatów na stawy jak Flex Sana."
     },
     {
       "keyword": "ból w kolanie",
-      "product_id": "dc-34045",
+      "product_id": "dc-30930",
       "volume": 1900,
       "difficulty": 30,
-      "intent": "informational",
-      "article_type": "poradnik medyczny",
-      "angle": "Ból w kolanie: przyczyny, objawy i wsparcie stawów preparatem Hondrovix",
-      "category": "Stawy",
-      "why": "Osoba z bólem w kolanie szuka wsparcia, które oferuje Hondrovix"
+      "intent": "commercial",
+      "article_type": "poradnik zakupowy",
+      "angle": "Ból w kolanie: jak go łagodzić i jaki suplement wybrać",
+      "category": "Zdrowie",
+      "why": "Czytelnik z bólem w kolanie chce rozwiązania, które Flex Sana oferuje."
     },
     {
-      "keyword": "chrząstka stawowa",
-      "product_id": "dc-34045",
-      "volume": 480,
-      "difficulty": 30,
-      "intent": "informational",
-      "article_type": "poradnik wyjaśniający",
-      "angle": "Chrząstka stawowa: jak działa, co ją niszczy i jak wspierać ją suplementacją Hondrovix",
-      "category": "Stawy",
-      "why": "Czytelnik zainteresowany chrząstką jest w grupie odbiorców Hondrovix"
+      "keyword": "ból stawów",
+      "product_id": "wv-artroflex-pl",
+      "volume": 3600,
+      "difficulty": 50,
+      "intent": "commercial",
+      "article_type": "poradnik zakupowy",
+      "angle": "Ból stawów: jak go łagodzić i czy Artroflex Active pomaga",
+      "category": "Zdrowie",
+      "why": "Osoby z bólem stawów szukają preparatu wspierającego stawy, a Artroflex Active jest odpowiedzią na ten problem."
     }
   ]
 }
