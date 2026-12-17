@@ -1,6 +1,6 @@
 {
   "fonte": "dataforseo",
-  "criado": "2026-12-17T17:04:53",
+  "criado": "2026-12-17T21:59:58",
   "pautas": [
     {
       "keyword": "diabetes tipo 2",
@@ -9,64 +9,20 @@
       "difficulty": 30,
       "intent": "informational",
       "article_type": "guía",
-      "angle": "Qué es la diabetes tipo 2, síntomas y cómo apoyar el control de azúcar con hábitos y suplementos",
+      "angle": "Qué es la diabetes tipo 2, síntomas y cómo un suplemento de apoyo puede complementar el control de azúcar",
       "category": "Diabetes",
-      "why": "Lector con diabetes tipo 2 busca información y soluciones de control de azúcar, puente natural hacia Clave Diabetes"
-    },
-    {
-      "keyword": "síntomas de diabetes tipo 2",
-      "product_id": "ds-clave-diabetes",
-      "volume": 4400,
-      "difficulty": 30,
-      "intent": "informational",
-      "article_type": "artículo",
-      "angle": "Señales tempranas de diabetes tipo 2 y qué hacer al detectarlas",
-      "category": "Diabetes",
-      "why": "Búsqueda de síntomas indica preocupación y deseo de control, lleva a recomendar Clave Diabetes"
-    },
-    {
-      "keyword": "tratamiento para diabetes",
-      "product_id": "ds-clave-diabetes",
-      "volume": 1000,
-      "difficulty": 30,
-      "intent": "commercial",
-      "article_type": "comparativa",
-      "angle": "Opciones de apoyo para controlar la diabetes y cuándo complementar con suplementos como Clave Diabetes",
-      "category": "Diabetes",
-      "why": "Usuario que busca tratamiento está en fase de decisión de solución"
-    },
-    {
-      "keyword": "comidas para diabeticos tipo 2",
-      "product_id": "ds-recetas-sin-azucar",
-      "volume": 880,
-      "difficulty": null,
-      "intent": "informational",
-      "article_type": "listado de recetas",
-      "angle": "Menú semanal para diabéticos tipo 2 con recetas sin azúcar y sin gluten",
-      "category": "Recetas",
-      "why": "Quien busca comidas para diabéticos necesita recetas prácticas, ideal para 380 Recetas Saludables"
+      "why": "Quien busca diabetes tipo 2 tiene el problema que Clave Diabetes busca atender y puede considerar una solución de apoyo"
     },
     {
       "keyword": "dieta para diabéticos",
       "product_id": "ds-recetas-sin-azucar",
       "volume": 8100,
       "difficulty": 30,
-      "intent": "informational",
-      "article_type": "guía",
-      "angle": "Principios de la dieta para diabéticos y ejemplos de platillos bajos en azúcar",
-      "category": "Recetas",
-      "why": "Búsqueda de dieta lleva a un recetario práctico que resuelve el día a día"
-    },
-    {
-      "keyword": "postres saludables",
-      "product_id": "ds-recetas-sin-azucar",
-      "volume": 3600,
-      "difficulty": 30,
-      "intent": "transactional",
+      "intent": "commercial",
       "article_type": "listado de recetas",
-      "angle": "Postres sin azúcar ni gluten fáciles de preparar en casa",
+      "angle": "Menú semanal sin azúcar para diabéticos con recetas prácticas del libro de 380 recetas",
       "category": "Recetas",
-      "why": "Quien busca postres saludables quiere recetas concretas, encaja con el recetario sin azúcar"
+      "why": "El lector busca alimentación para diabéticos y encuentra una solución concreta de recetas sin azúcar"
     },
     {
       "keyword": "recetas para diabéticos fáciles",
@@ -74,32 +30,76 @@
       "volume": 720,
       "difficulty": 30,
       "intent": "transactional",
-      "article_type": "listado de recetas",
-      "angle": "Recetas fáciles y rápidas para personas con diabetes",
+      "article_type": "reseña de producto",
+      "angle": "Cómo cocinar recetas fáciles sin azúcar y sin gluten, y qué incluye el recetario de 380 recetas",
       "category": "Recetas",
-      "why": "Búsqueda de recetas fáciles pide exactamente un recetario, lleva al producto"
+      "why": "Búsqueda de recetas para diabéticos que se resuelve directamente con el recetario"
     },
     {
       "keyword": "glucosa alta",
       "product_id": "np-sugar-control-mx",
       "volume": 5400,
       "difficulty": 30,
-      "intent": "informational",
-      "article_type": "guía",
-      "angle": "Causas y síntomas de la glucosa alta y cómo apoyar su control",
-      "category": "Azúcar",
-      "why": "Quien tiene glucosa alta busca cómo bajarla, puente hacia NuviaLab Sugar Control"
+      "intent": "commercial",
+      "article_type": "guía de compra",
+      "angle": "Qué hacer cuando la glucosa está alta y cómo NuviaLab Sugar Control puede ayudar a controlar la glucosa",
+      "category": "Diabetes",
+      "why": "Quien tiene glucosa alta busca soluciones para controlarla y el producto está pensado para ese problema"
     },
     {
-      "keyword": "alimentos para bajar la glucosa",
+      "keyword": "niveles de glucosa",
       "product_id": "np-sugar-control-mx",
-      "volume": 880,
+      "volume": 8100,
       "difficulty": 30,
       "intent": "informational",
-      "article_type": "listado",
-      "angle": "Alimentos que ayudan a bajar la glucosa y complementos de apoyo",
-      "category": "Azúcar",
-      "why": "Búsqueda de alimentos para bajar glucosa busca solución práctica, encaja con control de glucosa"
+      "article_type": "guía",
+      "angle": "Rangos normales de glucosa, cómo interpretarlos y hábitos para mantenerlos estables",
+      "category": "Diabetes",
+      "why": "Búsqueda de niveles de glucosa conecta con el interés de controlar el azúcar en sangre"
+    },
+    {
+      "keyword": "ansiedad",
+      "product_id": "np-restilen-mx",
+      "volume": 74000,
+      "difficulty": 30,
+      "intent": "informational",
+      "article_type": "guía",
+      "angle": "Síntomas de la ansiedad, causas comunes y estrategias de manejo diario, incluyendo opciones de apoyo natural",
+      "category": "Salud mental",
+      "why": "Quien busca información sobre ansiedad tiene el problema que Restilen apoya a aliviar"
+    },
+    {
+      "keyword": "estrés",
+      "product_id": "np-restilen-mx",
+      "volume": 33100,
+      "difficulty": 30,
+      "intent": "informational",
+      "article_type": "guía",
+      "angle": "Cómo reconocer el estrés crónico y qué hábitos y suplementos de apoyo pueden ayudar",
+      "category": "Salud mental",
+      "why": "El estrés es el problema central que Restilen busca atender"
+    },
+    {
+      "keyword": "dormir mejor",
+      "product_id": "np-restilen-mx",
+      "volume": 210,
+      "difficulty": 30,
+      "intent": "commercial",
+      "article_type": "guía de solución",
+      "angle": "Rutina nocturna y hábitos para dormir mejor, con Restilen como apoyo para relajación",
+      "category": "Sueño",
+      "why": "Quien busca dormir mejor suele tener estrés o nervios que Restilen aborda"
+    },
+    {
+      "keyword": "Diabetes tipo 2 y visión: qué revisar cada año",
+      "product_id": "ac-41021",
+      "volume": null,
+      "difficulty": null,
+      "intent": "informational",
+      "article_type": "guía",
+      "angle": "Revisiones oftalmológicas y cuidado visual para personas con diabetes",
+      "category": "Salud visual",
+      "why": "Conecta la diabetes con la salud ocular y el producto de salud visual"
     }
   ]
 }
