@@ -1,39 +1,17 @@
 {
   "fonte": "dataforseo",
-  "criado": "2026-12-17T18:09:38",
+  "criado": "2026-12-17T22:05:34",
   "pautas": [
     {
-      "keyword": "prostate supplement",
-      "product_id": "ds-prostadine",
-      "volume": null,
-      "difficulty": null,
-      "intent": "commercial",
-      "article_type": "review",
-      "angle": "Revisao honesta de suplementos para prostata e se realmente ajudam com urinacao frequente",
-      "category": "Prostate Health",
-      "why": "Leitor que busca suplemento para prostata tem o problema que a Prostadine atende"
-    },
-    {
       "keyword": "enlarged prostate",
-      "product_id": "ds-viriflow",
+      "product_id": "ds-prostadine",
       "volume": 49500,
       "difficulty": 30,
       "intent": "informational",
-      "article_type": "guide",
-      "angle": "Guia sobre prostata aumentada e opcoes naturais de suporte urinario",
+      "article_type": "guia",
+      "angle": "Guia sobre causas e sintomas da prostata aumentada e como suplementos naturais como o Prostadine podem ajudar a aliviar a frequencia urinaria",
       "category": "Prostate Health",
-      "why": "Quem tem prostata aumentada procura suporte urinario, ponto de contato com a ViriFlow"
-    },
-    {
-      "keyword": "enlarged prostate symptoms",
-      "product_id": "ds-advanced-prostate-formula",
-      "volume": 27100,
-      "difficulty": 30,
-      "intent": "informational",
-      "article_type": "guide",
-      "angle": "Sintomas de prostata aumentada e como saw palmetto pode entrar na rotina",
-      "category": "Prostate Health",
-      "why": "Sintomas levam o leitor a buscar formulas com saw palmetto"
+      "why": "Quem pesquisa prostata aumentada tem exatamente o problema que o Prostadine declara atender (BPH e urinacao frequente)."
     },
     {
       "keyword": "frequent urination men",
@@ -41,65 +19,43 @@
       "volume": 8100,
       "difficulty": 30,
       "intent": "commercial",
-      "article_type": "listicle",
-      "angle": "Melhores opcoes para urinacao frequente em homens, incluindo suplementos",
+      "article_type": "review",
+      "angle": "Review honesta do Prostadine para homens que urinam com frequencia, com ingredientes e expectativas realistas",
       "category": "Prostate Health",
-      "why": "Urinacao frequente em homens e o problema central da Prostadine"
+      "why": "A busca descreve o sintoma principal que o produto promete aliviar, leitor pronto para avaliar uma solucao."
     },
     {
-      "keyword": "weight loss over 40",
-      "product_id": "ds-keyslim",
-      "volume": null,
-      "difficulty": null,
-      "intent": "commercial",
-      "article_type": "review",
-      "angle": "Por que o metabolismo muda aos 40 e o que testar, com foco em gotas de emagrecimento",
-      "category": "Weight Loss",
-      "why": "Publico acima de 40 buscando emagrecimento e o alvo da Keyslim"
-    },
-    {
-      "keyword": "keyslim drops review",
-      "product_id": "ds-keyslim",
-      "volume": 90,
-      "difficulty": 30,
-      "intent": "review",
-      "article_type": "review",
-      "angle": "Review completo da Keyslim Drops: ingredientes, uso e expectativas realistas",
-      "category": "Weight Loss",
-      "why": "Busca direta por review do produto"
-    },
-    {
-      "keyword": "tingling feet",
-      "product_id": "ds-nerve-fresh",
-      "volume": 27100,
+      "keyword": "signs of enlarged prostate",
+      "product_id": "ds-advanced-prostate-formula",
+      "volume": 5400,
       "difficulty": 30,
       "intent": "informational",
-      "article_type": "guide",
-      "angle": "Formigamento nos pes: causas comuns e quando suplementos de nervo podem ajudar",
-      "category": "Nerve Health",
-      "why": "Formigamento nos pes leva ao suplemento de saude nervosa"
+      "article_type": "guia",
+      "angle": "Sinais de prostata aumentada e quando a suplementacao com saw palmetto faz sentido como apoio",
+      "category": "Prostate Health",
+      "why": "Leitor com sinais de prostata aumentada e um caminho natural para o Advanced Prostate Formula com saw palmetto."
     },
     {
-      "keyword": "diabetic neuropathy",
-      "product_id": "ds-nerve-fresh",
-      "volume": 74000,
-      "difficulty": 30,
-      "intent": "informational",
-      "article_type": "guide",
-      "angle": "Neuropatia diabetica: sintomas, cuidados e suporte natural",
-      "category": "Nerve Health",
-      "why": "Neuropatia leva o leitor a buscar suporte nervoso como Nerve Fresh"
+      "keyword": "prostate health supplements",
+      "product_id": "ds-advanced-prostate-formula",
+      "volume": 12100,
+      "difficulty": 70,
+      "intent": "comparison",
+      "article_type": "comparativo",
+      "angle": "Comparativo de suplementos para saude da prostata, destacando a formula com saw palmetto",
+      "category": "Prostate Health",
+      "why": "Quem compara suplementos de prostata esta em fase de decisao e pode escolher o Advanced Prostate Formula."
     },
     {
-      "keyword": "numbness in hands and feet",
-      "product_id": "ds-nerve-fresh",
-      "volume": 3600,
-      "difficulty": 30,
+      "keyword": "tinnitus relief",
+      "product_id": "ds-zeneara",
+      "volume": 14800,
+      "difficulty": 70,
       "intent": "informational",
-      "article_type": "guide",
-      "angle": "Dormencia em maos e pes: causas e opcoes de suporte nervoso",
-      "category": "Nerve Health",
-      "why": "Sintoma que leva a buscar suplemento para nervos"
+      "article_type": "guia",
+      "angle": "Opcoes para aliviar o zumbido nos ouvidos, incluindo suplementos de apoio auditivo como o Zeneara",
+      "category": "Hearing Health",
+      "why": "Quem busca alivio de zumbido tem o problema que o Zeneara atende (ringing in ears)."
     },
     {
       "keyword": "ringing in ears",
@@ -107,21 +63,142 @@
       "volume": 368000,
       "difficulty": 30,
       "intent": "informational",
-      "article_type": "guide",
-      "angle": "Zumbido no ouvido: causas, alivio e suplementos de suporte auditivo",
+      "article_type": "guia",
+      "angle": "Por que os ouvidos zumbem e o que o Zeneara promete como suporte natural para tinnitus",
       "category": "Hearing Health",
-      "why": "Zumbido e o problema central da Zeneara"
+      "why": "Busca de alto volume e baixa dificuldade diretamente ligada ao publico do Zeneara."
     },
     {
-      "keyword": "tinnitus relief",
-      "product_id": "ds-zeneara",
-      "volume": 14800,
+      "keyword": "toenail fungus treatment",
+      "product_id": "ds-kerassentials",
+      "volume": 60500,
       "difficulty": 70,
       "intent": "commercial",
       "article_type": "review",
-      "angle": "Alivio para zumbido: o que funciona e se a Zeneara vale a pena",
-      "category": "Hearing Health",
-      "why": "Quem busca alivio de zumbido procura suplemento auditivo"
+      "angle": "Review do Kerassentials como opcao de tratamento para fungo nas unhas dos pes, com comparacao de metodos",
+      "category": "Nail Health",
+      "why": "Leitor com fungo nas unhas busca tratamento; o Kerassentials e o produto direto para essa dor."
+    },
+    {
+      "keyword": "nail fungus treatment",
+      "product_id": "ds-kerassentials",
+      "volume": 60500,
+      "difficulty": 70,
+      "intent": "review",
+      "article_type": "review",
+      "angle": "Kerassentials reviews: o que dizem os usuarios sobre o oleo para fungo nas unhas",
+      "category": "Nail Health",
+      "why": "Busca de quem quer avaliar uma solucao antes de comprar, e o Kerassentials e o alvo natural."
+    },
+    {
+      "keyword": "tingling feet",
+      "product_id": "ds-nerve-fresh",
+      "volume": 27100,
+      "difficulty": 30,
+      "intent": "informational",
+      "article_type": "guia",
+      "angle": "Causas do formigamento nos pes e como suplementos de saude dos nervos como o Nerve Fresh podem ajudar",
+      "category": "Nerve Health",
+      "why": "Formigamento nos pes e um sintoma tipico de neuropatia, exatamente o foco do Nerve Fresh."
+    },
+    {
+      "keyword": "neuropathy supplement",
+      "product_id": "ds-nerve-fresh",
+      "volume": 3600,
+      "difficulty": 70,
+      "intent": "commercial",
+      "article_type": "review",
+      "angle": "Review do Nerve Fresh como suplemento para neuropatia, com ingredientes e expectativas",
+      "category": "Nerve Health",
+      "why": "Busca direta por suplemento para neuropatia, o que o Nerve Fresh oferece."
+    },
+    {
+      "keyword": "diabetic neuropathy",
+      "product_id": "ds-nerve-fresh",
+      "volume": 74000,
+      "difficulty": 30,
+      "intent": "informational",
+      "article_type": "guia",
+      "angle": "Neuropatia diabetica: sintomas, causas e opcoes de suporte nutricional para a saude dos nervos",
+      "category": "Nerve Health",
+      "why": "Alto volume de leitores com neuropatia que podem avaliar suplementos de suporte nervoso como o Nerve Fresh."
+    },
+    {
+      "keyword": "eye health supplement",
+      "product_id": "ds-igenics",
+      "volume": 18100,
+      "difficulty": 70,
+      "intent": "commercial",
+      "article_type": "comparativo",
+      "angle": "Melhores suplementos para saude dos olhos e por que o iGenics se destaca",
+      "category": "Eye Health",
+      "why": "Leitor que busca suplemento para olhos esta pronto para avaliar o iGenics."
+    },
+    {
+      "keyword": "vitamins for eyesight",
+      "product_id": "ds-igenics",
+      "volume": 1900,
+      "difficulty": 70,
+      "intent": "informational",
+      "article_type": "guia",
+      "angle": "Vitaminas e nutrientes que apoiam a visao com idade, e o papel do iGenics",
+      "category": "Eye Health",
+      "why": "Quem busca vitaminas para a visao tem a necessidade que o iGenics atende."
+    },
+    {
+      "keyword": "balance problems",
+      "product_id": "ds-vertigenics",
+      "volume": 5400,
+      "difficulty": 30,
+      "intent": "informational",
+      "article_type": "guia",
+      "angle": "Causas de problemas de equilibrio e opcoes de apoio, incluindo o Vertigenics",
+      "category": "Balance & Dizziness",
+      "why": "Leitor com problemas de equilibrio pode buscar o suplemento Vertigenics como apoio."
+    },
+    {
+      "keyword": "dizziness remedies",
+      "product_id": "ds-vertigenics",
+      "volume": 1900,
+      "difficulty": 50,
+      "intent": "informational",
+      "article_type": "guia",
+      "angle": "Remedios para tontura e como o Vertigenics pode complementar o cuidado do equilibrio",
+      "category": "Balance & Dizziness",
+      "why": "Busca de remedios para tontura, alinhada ao proposito do Vertigenics."
+    },
+    {
+      "keyword": "cholesterol supplement",
+      "product_id": "np-lipid-control-us",
+      "volume": 9900,
+      "difficulty": 70,
+      "intent": "commercial",
+      "article_type": "review",
+      "angle": "Lipid Control Plus: suplemento para ajudar a reduzir o colesterol naturalmente",
+      "category": "Heart Health",
+      "why": "Leitor buscando suplemento para colesterol esta no momento de avaliar o Lipid Control Plus."
+    },
+    {
+      "keyword": "supplements to lower cholesterol",
+      "product_id": "np-lipid-control-us",
+      "volume": 9900,
+      "difficulty": 70,
+      "intent": "comparison",
+      "article_type": "comparativo",
+      "angle": "Suplementos que ajudam a baixar o colesterol comparados, com destaque para o Lipid Control Plus",
+      "category": "Heart Health",
+      "why": "Busca comparativa de suplementos para colesterol, onde o Lipid Control Plus entra como opcao."
+    },
+    {
+      "keyword": "how to lower a1c naturally",
+      "product_id": "np-sugar-control-us",
+      "volume": null,
+      "difficulty": null,
+      "intent": "informational",
+      "article_type": "guia",
+      "angle": "Formas naturais de baixar a A1C e o papel de um suporte de acucar no sangue como o NuviaLab Sugar Control",
+      "category": "Blood Sugar",
+      "why": "Quem quer baixar a A1C naturalmente pode considerar o NuviaLab Sugar Control como apoio."
     }
   ]
 }
