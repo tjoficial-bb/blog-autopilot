@@ -1,23 +1,26 @@
 {
-  "data": "2026-12-16",
+  "data": "2026-12-17",
   "problemas": [
+    "1 artigo(s) sem imagem de destaque",
     "enderecos com muitos erros 404: /, /hello-world/, /contacto"
   ],
   "corrigidos": [],
-  "versao": "3.1",
-  "paginas": 65,
+  "versao": "3.4",
+  "paginas": 66,
   "sem_descricao": [],
   "titulos_duplicados": [],
   "noindex": [],
-  "sem_imagem": [],
+  "sem_imagem": [
+    588
+  ],
   "top_404": {
     "/": {
       "n": 6,
       "ultimo": "2026-12-16"
     },
     "/hello-world/": {
-      "n": 3,
-      "ultimo": "2026-12-16"
+      "n": 5,
+      "ultimo": "2026-12-17"
     },
     "/contacto": {
       "n": 2,
@@ -58,6 +61,18 @@
     "/*": {
       "n": 1,
       "ultimo": "2026-12-16"
+    },
+    "/wordpress/": {
+      "n": 1,
+      "ultimo": "2026-12-17"
+    },
+    "/.well-known/traffic-advice": {
+      "n": 1,
+      "ultimo": "2026-12-17"
+    },
+    "/.well-known/ucp": {
+      "n": 1,
+      "ultimo": "2026-12-17"
     }
   },
   "redirects": 0,
