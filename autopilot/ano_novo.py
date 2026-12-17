@@ -69,3 +69,35 @@ def rodar(blog: Blog, novas: int = 8) -> list[str]:
             out.append(f"pautas: {str(e)[:100]}")
     registrar(blog.data_dir, f"virada para {ANO}", f"{n} titulos com o ano atualizado e pautas {ANO} na fila", blog.url, out[:20])
     return out or ["nada a atualizar"]
+
+
+def pilar_ano(blog: Blog) -> list[str]:
+    """Pagina 'os melhores ... <ano novo>' que junta os guias de compra do site (um por site) e recebe link de volta dos guias."""
+    from . import pilares
+    if blog.get("tipo") == "local":
+        return ["site local: sem pilar do ano"]
+    wp = WordPress(blog)
+    reg = read_json(blog.data_dir / "pilares.json", {})
+    chave = f"melhores-{ANO}"
+    if chave in reg:
+        return [f"pilar {ANO} ja existe"]
+    seo = read_json(blog.data_dir / "seo.json", {})
+    por_url = {p["link"]: p["id"] for p in wp.all_posts()}
+    posts = [{"url": p["url"], "titulo": _h.unescape(p.get("titulo") or ""), "id": por_url.get(p["url"])} for p in seo.get("posts") or [] if por_url.get(p["url"])]
+    if len(posts) < 4:
+        return ["poucos artigos"]
+    d = llm.structured(
+        "Dos artigos abaixo escolha de 6 a 12 que sao GUIAS DE COMPRA, comparativos ou 'os melhores' (produtos/solucoes que o leitor pode escolher). "
+        "Devolva so os indices.\n\n" + "\n".join(f"{i}: {p['titulo']}" for i, p in enumerate(posts)),
+        {"type": "object", "properties": {"indices": {"type": "array", "items": {"type": "integer"}}}, "required": ["indices"], "additionalProperties": False},
+        max_tokens=600, tag="pilar-ano")
+    idx = [i for i in d["indices"] if 0 <= i < len(posts)]
+    if len(idx) < 4:
+        return ["menos de 4 guias de compra"]
+    tema = f"os melhores guias de compra de saude e bem-estar {ANO} (no idioma do blog)"
+    pil = pilares._criar(blog, wp, {"tema": tema, "keyword": f"{ANO}", "indices": idx}, posts)
+    if not pil:
+        return ["falhou"]
+    reg[chave] = pil
+    write_json(blog.data_dir / "pilares.json", reg)
+    return [f"pilar {ANO} criado ({pil.get('status')}): {pil.get('titulo')}"]

@@ -1324,6 +1324,7 @@ def main() -> None:
             if args.blog not in (None, "", "todos") and key != args.blog:
                 continue
             print(f"[{key}] ano novo:", *_an.rodar(b), sep="\n  ")
+            print(f"[{key}] pilar:", *_an.pilar_ano(b), sep="\n  ")
         return
 
     if args.acao == "mercados":  # compara paises para novos sites de afiliado
@@ -2040,6 +2041,17 @@ def main() -> None:
                 continue
             from autopilot.pipeline import preferencias
             prefs = preferencias(blog)
+            # virada de ano: a partir de novembro, uma vez por ano e por site, troca o ano nos titulos e poe pautas do ano novo na fila
+            try:
+                from autopilot import ano as _ano
+                _m = datetime.now(timezone(timedelta(hours=-3))).month
+                _arq = blog.data_dir / "ano_novo.json"
+                if _m >= 11 and (read_json_safe(_arq) or {}).get("ano") != _ano.ANO:
+                    from autopilot import ano_novo as _an2
+                    print(f"[{key}] virada {_ano.ANO}:", *_an2.rodar(blog), *_an2.pilar_ano(blog), sep="\n  ")
+                    __import__("autopilot.storage", fromlist=["write_json"]).write_json(_arq, {"ano": _ano.ANO})
+            except Exception as _e:  # noqa: BLE001
+                print(f"[{key}] virada de ano falhou: {str(_e)[:120]}")
             # os horarios de reserva (12:40 e 15:40 UTC) so rodam o que o das 10:40 nao conseguiu rodar hoje
             _marca_arq = ROOT / "data" / "diario_marca.json"
             _marca = read_json_safe(_marca_arq) or {}
