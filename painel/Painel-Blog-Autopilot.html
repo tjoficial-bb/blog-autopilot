@@ -256,7 +256,7 @@ nav .grp{letter-spacing:.08em}
     </div>
     <div class="ini-side">
       <details class="sec" open><summary><h3>Desempenho no Google e no Bing</h3></summary><div class="body" id="novidades"></div></details>
-      <details class="sec" open><summary><h3>Pedidos recentes</h3><span class="cnt" id="cntPed"></span></summary><div class="body" id="pedidos"></div></details>
+      <details class="sec" open><summary><h3>Pedidos recentes</h3><span class="cnt" id="cntPed"></span></summary><div class="body"><div class="filaBox"></div></div><div class="body" id="pedidos"></div></details>
       <details class="sec"><summary><h3>Créditos e custos do mês</h3></summary><div class="body"><div class="grid" id="custos"></div><p style="margin:10px 0 0"><a href="#" data-go="consumo">Ver o consumo completo →</a></p></div></details>
     </div>
   </div>
@@ -264,7 +264,7 @@ nav .grp{letter-spacing:.08em}
 <section id="s-pendencias">
   <h2>Pendências</h2><p class="lead">Tudo o que precisa de atenção nos blogs, numa tela só: o que arrumar, o que está esperando você e o que dá para melhorar. Clique em "Abrir" para ir direto na tela certa.</p>
   <div class="row"><select id="pdBlog" style="max-width:280px"></select><select id="pdTipo" style="max-width:220px"><option value="">Todos os tipos</option><option value="voce">Só o que depende de mim</option><option value="arrumar">Arrumar</option><option value="melhorar">Melhorar</option></select><button class="b" id="pdUpd">Atualizar</button><button class="b g" id="pdAll">Selecionar tudo</button><button class="b" id="pdFix" style="background:#e8590c">Corrigir selecionadas</button><span class="mut" id="pdInfo"></span></div>
-  <div id="pdBody" style="margin-top:14px"></div>
+  <div class="filaBox" id="pdFila" style="margin-top:12px"></div><div id="pdBody" style="margin-top:14px"></div>
 </section>
 <section id="s-relatorio">
   <h2 id="rTitulo">Relatório</h2><p class="lead" id="rLead">Tudo dos blogs num lugar: posts, Google, Bing, tráfego, oportunidades, produtos e gastos.</p>
@@ -400,6 +400,7 @@ nav .grp{letter-spacing:.08em}
    <div data-aba="Fora do Google"><h3>Fora do Google</h3><p class="mut">Posts que o Google ainda não indexou. Nos dias escolhidos o sistema reenvia o sitemap, avisa o Bing e o IndexNow e, uma vez por semana, coloca links para eles nos posts que já estão no Google.</p><div id="auIdx"></div></div>
 </section>
 <section id="s-fila">
+  <div class="card filaBox" style="margin-bottom:12px"></div>
   <h2>Fila de pautas</h2><p class="lead">Ordem em que os artigos serão escritos (1 por dia). Suba, desça ou remova e clique em Salvar fila.</p>
   <div class="row"><select id="qBlog" style="max-width:260px"></select><button class="b" id="qSave">Salvar fila</button><button class="b g" id="qGen">Gerar pautas a partir dos produtos</button></div>
   <div id="qLote"></div><div class="scroll" style="margin-top:6px"><table class="stack"><thead><tr><th></th><th>#</th><th>Palavra-chave</th><th class="n">Buscas/mês</th><th class="n">Dificuldade</th><th>Produto</th><th>Ações</th></tr></thead><tbody id="qBody"></tbody></table></div>
@@ -707,8 +708,10 @@ async function putFile(path,text,message){
 const stamp=()=>{const d=new Date(),p=n=>String(n).padStart(2,"0");return `${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}`};
 async function pedido(nome,itens,msg){
   const y="artigos:\n"+itens.map(it=>Object.entries(it).map(([k,v],i)=>(i?"  ":"- ")+k+": "+JSON.stringify(String(v))).join("\n")).join("\n")+"\n";
-  await gh(`/contents/pedidos/${stamp()}-${nome}.yaml`,{method:"PUT",body:JSON.stringify({message:"Pedido pelo painel: "+nome,content:b64(y),branch:"main"})});
-  toast(msg||"Pedido enviado. O sistema começa em 1 a 2 minutos; acompanhe em Atividade.");setTimeout(loadRuns,8000);
+  const arq=`${stamp()}-${nome}.yaml`;
+  await gh(`/contents/pedidos/${arq}`,{method:"PUT",body:JSON.stringify({message:"Pedido pelo painel: "+nome,content:b64(y),branch:"main"})});
+  try{const L=JSON.parse(store.get("bap_lotes")||"{}");L[arq]={t:Date.now(),nome,total:itens.length,itens:itens.map(i=>({blog:i.blog,acao:i.acao,keyword:i.keyword}))};for(const k in L)if(Date.now()-L[k].t>864e5)delete L[k];store.set("bap_lotes",JSON.stringify(L))}catch(e){}
+  toast(msg||"Pedido enviado. O sistema começa em 1 a 2 minutos; acompanhe em Atividade.");setTimeout(loadRuns,8000);setTimeout(()=>{try{filaRender()}catch(e){}},1500);return arq;
 }
 const RAPIDAS=["velocidade","velocidade-auto","seo-saude","ajustes-wp","adsense-pronto","tema","marca","plugin","status","bing","config-site","pedido-rapido","seo","links","concorrencia","trocar-link","backlinks","backlinks-enviar"];
 async function acao(acao,blog="",keyword="",msg){
@@ -788,6 +791,34 @@ const run=(fn,info)=>async e=>{const b=e.currentTarget;if(!tok()){show("config")
   else{b.textContent=orig;b.disabled=false}};
 const FUNDIDAS={atividade:["feito","Execuções na nuvem"],agenda:["fila","Programação dos 30 dias"],bing:["google","Bing"],velocidade:["saude","Velocidade do site"]};
 
+
+const ACAO_N={"ano-novo":"Pilar/ano novo","aprovar":"Aprovar rascunhos","links":"Consertar links","seo-saude":"Saúde do SEO","duplicados":"Juntar duplicados","corrigir-site":"Corrigir artigos curtos","vincular-produtos":"Vincular produtos","atualizar":"Atualizar artigos","produto-pautas":"Pautas de produtos","pautas":"Gerar pautas","adsense-pronto":"Páginas do AdSense","arrumar-wp":"Arrumar WordPress","seo":"Checagem de SEO","indexar":"Indexação","diario":"Artigos do dia"};
+function filaItemTxt(i){const s=TODOS[i.blog]?.nome||i.blog||"";const a=ACAO_N[i.acao]||i.acao||(i.atualizar?"Melhorar artigo":i.keyword?"Escrever: "+String(i.keyword).slice(0,40):"Tarefa");return (s?s+" · ":"")+a}
+function filaParse(txt){const its=[];let cur=null;for(const ln of String(txt).split("\n")){if(/^\s*-\s/.test(ln)){cur={};its.push(cur)}const m=ln.match(/^\s*(?:-\s+)?(\w+):\s*(.*)$/);if(m&&cur&&m[1]!=="artigos"){cur[m[1]]=m[2].replace(/^["']|["']$/g,"")}}return its}
+let FILA={pend:{},lotes:{},t:0};
+async function filaLer(){let l=null;try{l=await gh("/contents/pedidos?ref=main",{soft:true})}catch(e){return FILA}
+  l=(Array.isArray(l)?l:[]).filter(f=>/\.yaml$/.test(f.name));const pend={};
+  await Promise.all(l.map(async f=>{try{const t=await gh(`/contents/pedidos/${f.name}?ref=main&t=${Date.now()}`,{raw:true});pend[f.name]=filaParse(t)}catch(e){}}));
+  let lotes={};try{lotes=JSON.parse(store.get("bap_lotes")||"{}")}catch(e){}
+  FILA={pend,lotes,t:Date.now()};return FILA}
+function filaNaFila(blog,acao,kw){const key=(i)=>i.blog===blog&&i.acao===acao&&String(i.keyword||"")===String(kw||"");
+  for(const it of Object.values(FILA.pend))if(it.some(key))return true;
+  for(const [f,L] of Object.entries(FILA.lotes))if(Date.now()-L.t<150e3&&!FILA.pend[f]&&(L.itens||[]).some(key))return true;return false}
+function filaHTML(){const arqs=Object.keys(FILA.pend).sort();const rec=Object.entries(FILA.lotes).filter(([f,L])=>!FILA.pend[f]&&Date.now()-L.t<6*3600e3).sort((a,b)=>b[1].t-a[1].t).slice(0,3);
+  if(!arqs.length&&!rec.length)return '<p class="mut">Nada na fila agora.</p>';
+  let tot=0,rest=0;const bloco=(f,itens,total,feito)=>{const n=total||itens.length,r=feito?0:itens.length,d=n-r,pc=n?Math.round(d/n*100):100;
+    const nome=f.replace(/^\d{8}-\d{6}-/,"").replace(/\.yaml$/,"");const L=FILA.lotes[f];const lista=(L?.itens&&L.itens.length===n?L.itens:itens);
+    const linhas=lista.slice(0,14).map((i,ix)=>{const st=ix<d?"ok":ix===d&&!feito?"warn":"";const tx=ix<d?"✓ feito":ix===d&&!feito?"▶ em andamento":"na fila";return `<div class="row" style="gap:8px;padding:2px 0;font-size:13px"><span class="tag ${st}">${tx}</span><span>${esc(filaItemTxt(i))}</span></div>`}).join("")+(lista.length>14?`<div class="mut" style="font-size:12px">… e mais ${lista.length-14}</div>`:"");
+    return `<div class="card" style="margin-bottom:10px;padding:10px 14px"><div class="row" style="justify-content:space-between"><b>${esc(nome)}</b><span class="mut">${d} de ${n} · ${pc}%${feito?" · concluído":""}</span></div><div style="height:10px;background:#e5e7eb;border-radius:6px;overflow:hidden;margin:6px 0"><div style="height:100%;width:${pc}%;background:${feito?"#16a34a":"#e8590c"};transition:width .6s"></div></div>${linhas}</div>`};
+  let out="";for(const f of arqs){const it=FILA.pend[f];const L=FILA.lotes[f];const n=L?.total||it.length;tot+=n;rest+=it.length;out+=bloco(f,it,n,false)}
+  for(const [f,L] of rec)out+=bloco(f,L.itens||[],L.total,true);
+  const head=arqs.length?`<div class="row" style="justify-content:space-between"><b>Fila agora: ${rest} tarefa(s) faltando</b><span class="mut">${tot-rest} de ${tot} feitas · ${tot?Math.round((tot-rest)/tot*100):100}%</span></div><div style="height:14px;background:#e5e7eb;border-radius:8px;overflow:hidden;margin:6px 0 12px"><div style="height:100%;width:${tot?Math.round((tot-rest)/tot*100):100}%;background:#e8590c;transition:width .6s"></div></div>`:'<div class="row"><b>Fila vazia. Últimos lotes:</b></div>';
+  return head+out+`<p class="mut" style="font-size:12px">Atualizado às ${hhmm(FILA.t)} · atualiza sozinho.</p>`}
+async function filaRender(){await filaLer();document.querySelectorAll(".filaBox").forEach(el=>{const h=filaHTML();if(el.innerHTML!==h)el.innerHTML=h});if(typeof pdMarcar==="function")pdMarcar();return Object.keys(FILA.pend).length}
+function pdMarcar(){document.querySelectorAll(".pdck").forEach(c=>{let f;try{f=JSON.parse(c.dataset.fix)}catch(e){return}const q=filaNaFila(c.dataset.site,f.acao,f.keyword);c.disabled=q;if(q)c.checked=false;const row=c.closest(".row");const bt=row&&row.querySelector(".pdst");if(bt)bt.style.display=q?"":"none"})}
+let _filaT;function filaLoop(){clearTimeout(_filaT);const vis=["inicio","pendencias","fila"].some(i=>document.getElementById("s-"+i)?.classList.contains("on"));
+  const run=async()=>{let n=0;if(!document.hidden&&vis&&tok()){try{n=await filaRender()}catch(e){}}_filaT=setTimeout(filaLoop,n?15000:60000)};run()}
+setTimeout(filaLoop,3000);
 function pendDe(k){const B=D.blogs[k]||{},L=[];const add=(t,n,txt,aba,tipo,sev,fix)=>{if(n>0||n===true)L.push({t,n:n===true?1:n,txt,aba,tipo,sev,fix})};
   try{const pil=B.pilares||{};const rasc=Object.values(pil).filter(v=>v&&v.id&&!v.ligado);add("Páginas-pilar esperando publicação",rasc.length,"Páginas-pilar criadas como rascunho ("+rasc.map(v=>(v.titulo||"").slice(0,50)).join("; ")+"). Só depois de publicadas os artigos ganham o link para elas.","artigos","voce",1,{acao:"ano-novo",keyword:"publicar-pilar"})}catch(e){}
   try{add("Rascunhos esperando aprovação",(B.rascunhos?.itens||[]).length,"Artigos prontos que aguardam você aprovar.","artigos","voce",1,{acao:"aprovar",keyword:"todos"})}catch(e){}
@@ -805,13 +836,13 @@ async function renderPendencias(){const sel=$("pdBlog");if(!sel.options.length){
   $("pdBody").innerHTML='<p class="mut">Carregando…</p>';try{await Promise.all(Object.keys(TODOS).map(carregaSite))}catch(e){}
   const ks=sel.value?[sel.value]:Object.keys(TODOS),ft=$("pdTipo").value;let tot=0,h="";const SEV={1:"err",2:"warn",3:""};
   for(const k of ks){let L=pendDe(k).filter(x=>!ft||x.tipo===ft).sort((a,b)=>a.sev-b.sev);if(!L.length)continue;tot+=L.length;
-    h+=`<div class="card" style="margin-bottom:12px"><h3 style="margin:0 0 8px">${esc(TODOS[k].nome||k)} <span class="chip">${L.length}</span> <button class="b g s" data-pdsel="${k}">Selecionar deste site</button></h3>`+L.map(x=>`<div class="row" style="justify-content:space-between;align-items:flex-start;padding:8px 0;border-top:1px solid #eee">${x.fix?`<input type="checkbox" class="pdck" data-site="${k}" data-fix='${esc(JSON.stringify(x.fix))}' style="margin-top:6px;width:20px;height:20px">`:`<span style="width:20px"></span>`}<div style="flex:1;min-width:0"><b>${esc(x.t)}</b> <span class="chip ${SEV[x.sev]||""}">${x.n>1||x.n===1&&x.t.indexOf("Fila")<0?num(x.n):"!"}</span> <span class="chip">${x.tipo==="voce"?"depende de você":x.tipo==="arrumar"?"arrumar":"melhorar"}</span><div class="mut" style="font-size:13px;margin-top:3px">${esc(x.txt)}</div></div><button class="b s" data-pdgo="${x.aba}" data-pdsite="${k}">Abrir</button></div>`).join("")+`</div>`}
-  $("pdBody").innerHTML=h||'<div class="card"><b>Nada pendente por aqui.</b></div>';$("pdInfo").textContent=tot+" pendência(s)"}
-document.addEventListener("click",e=>{const sb=e.target.closest("[data-pdsel]");if(sb)document.querySelectorAll(`.pdck[data-site="${sb.dataset.pdsel}"]`).forEach(c=>c.checked=true);
-  if(e.target.id==="pdAll"){const cks=[...document.querySelectorAll(".pdck")],on=cks.some(c=>!c.checked);cks.forEach(c=>c.checked=on);e.target.textContent=on?"Limpar seleção":"Selecionar tudo"}
-  if(e.target.id==="pdFix"){const its=[...document.querySelectorAll(".pdck:checked")].map(c=>({blog:c.dataset.site,...JSON.parse(c.dataset.fix)}));if(!its.length){toast("Marque o que quer corrigir.");return}
+    h+=`<div class="card" style="margin-bottom:12px"><h3 style="margin:0 0 8px">${esc(TODOS[k].nome||k)} <span class="chip">${L.length}</span> <button class="b g s" data-pdsel="${k}">Selecionar deste site</button></h3>`+L.map(x=>`<div class="row" style="justify-content:space-between;align-items:flex-start;padding:8px 0;border-top:1px solid #eee">${x.fix?`<input type="checkbox" class="pdck" data-site="${k}" data-fix='${esc(JSON.stringify(x.fix))}' style="margin-top:6px;width:20px;height:20px">`:`<span style="width:20px"></span>`}<div style="flex:1;min-width:0"><b>${esc(x.t)}</b> <span class="chip ${SEV[x.sev]||""}">${x.n>1||x.n===1&&x.t.indexOf("Fila")<0?num(x.n):"!"}</span> <span class="chip">${x.tipo==="voce"?"depende de você":x.tipo==="arrumar"?"arrumar":"melhorar"}</span><span class="chip warn pdst" style="display:none">⏳ sendo corrigido agora: não clique de novo</span><div class="mut" style="font-size:13px;margin-top:3px">${esc(x.txt)}</div></div><button class="b s" data-pdgo="${x.aba}" data-pdsite="${k}">Abrir</button></div>`).join("")+`</div>`}
+  $("pdBody").innerHTML=h||'<div class="card"><b>Nada pendente por aqui.</b></div>';$("pdInfo").textContent=tot+" pendência(s)";filaRender()}
+document.addEventListener("click",async e=>{const sb=e.target.closest("[data-pdsel]");if(sb)document.querySelectorAll(`.pdck:not(:disabled)[data-site="${sb.dataset.pdsel}"]`).forEach(c=>c.checked=true);
+  if(e.target.id==="pdAll"){const cks=[...document.querySelectorAll(".pdck:not(:disabled)")],on=cks.some(c=>!c.checked);cks.forEach(c=>c.checked=on);e.target.textContent=on?"Limpar seleção":"Selecionar tudo"}
+  if(e.target.id==="pdFix"){await filaLer();const its=[...document.querySelectorAll(".pdck:checked:not(:disabled)")].filter(c=>{const f=JSON.parse(c.dataset.fix);return !filaNaFila(c.dataset.site,f.acao,f.keyword)}).map(c=>({blog:c.dataset.site,...JSON.parse(c.dataset.fix)}));if(!its.length){toast("Nada novo marcado (o que já está na fila não entra de novo).");return}
     if(!confirm("Corrigir "+its.length+" pendência(s) agora? Elas rodam uma por vez, na fila do sistema."))return;
-    if(!tok()){show("config");toast("Primeiro cole a chave do GitHub.");return}pedido("pendencias-"+its.length,its,"Correção em massa na fila: "+its.length+" tarefa(s). Acompanhe em Início → Seus pedidos.").catch(x=>toast("Erro: "+(x.message||x)))}
+    if(!tok()){show("config");toast("Primeiro cole a chave do GitHub.");return}pedido("pendencias-"+its.length,its,"Correção em massa na fila: "+its.length+" tarefa(s). Acompanhe em Início → Seus pedidos.").then(()=>{document.querySelectorAll(".pdck").forEach(c=>c.checked=false);const bt=$("pdFix");bt.disabled=true;bt.textContent="⏳ Enviado: corrigindo…";setTimeout(()=>{bt.disabled=false;bt.textContent="Corrigir selecionadas"},20000);filaRender()}).catch(x=>toast("Erro: "+(x.message||x)))}
   const b=e.target.closest("[data-pdgo]");if(b){try{if(b.dataset.pdsite&&$("gSel"))$("gSel").value=b.dataset.pdsite;$("gSel")?.dispatchEvent(new Event("change"))}catch(x){}show(b.dataset.pdgo)}if(e.target.id==="pdUpd"){for(const k of Object.keys(TODOS))if(D.blogs[k])D.blogs[k].__ok=0;renderPendencias()}});
 document.addEventListener("change",e=>{if(e.target.id==="pdBlog"||e.target.id==="pdTipo")renderPendencias()});
 function show(id){const fu=FUNDIDAS[id];if(fu){try{store.set("aba_"+fu[0],fu[1])}catch(e){}if(id==="velocidade")setTimeout(velCalc,0);const s=document.getElementById("s-"+fu[0]);show(fu[0]);try{abas(s)}catch(e){}return}if(id==="saude")setTimeout(()=>{try{velCalc()}catch(e){}},0);document.body.classList.remove("menu-open");try{const n=TABS.find(x=>x[0]===id);const mb=document.getElementById("menuBtn");if(mb&&n)mb.querySelector("span").textContent=n[1]}catch(e){}if(id==="simulador")setTimeout(simCalc,0);if(id==="vendas")setTimeout(vdCalc,0);if(id==="velocidade")setTimeout(velCalc,0);if(id==="pendencias")setTimeout(()=>renderPendencias().catch(()=>{}),0);if(id==="relatorio")carregaTodas().then(()=>renderRelatorio()).catch(()=>{});if(id==="inicio")carregaTodas().then(()=>renderBlogs()).catch(()=>{});if(id==="mercados")setTimeout(()=>renderMercados().catch(()=>{}),0);if(id==="adulto")setTimeout(()=>renderAdulto().catch(()=>{}),0);for(const[k]of TABS){$("s-"+k).classList.toggle("on",k===id);document.querySelector(`nav [data-t=${k}]`).classList.toggle("on",k===id)}location.hash=id;}
