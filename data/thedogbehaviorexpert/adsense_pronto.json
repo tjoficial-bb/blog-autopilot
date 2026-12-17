@@ -1,15 +1,15 @@
 {
-  "atualizado": "2026-12-16T18:33:00",
-  "publicados": 59,
+  "atualizado": "2026-12-17T18:40:35",
+  "publicados": 60,
   "meta": 30,
-  "pct": 47,
-  "pronto": false,
+  "pct": 100,
+  "pronto": true,
   "itens": [
     {
       "id": "artigos",
       "rotulo": "30 artigos publicados",
       "ok": true,
-      "detalhe": "59 no ar",
+      "detalhe": "60 no ar",
       "peso": 3
     },
     {
@@ -22,48 +22,62 @@
     {
       "id": "pg_sobre",
       "rotulo": "Página: About Us",
-      "ok": false,
-      "detalhe": "falta",
+      "ok": true,
+      "detalhe": "https://thedogbehaviorexpert.com/about-us/",
       "peso": 2,
-      "criavel": true
+      "criavel": false
     },
     {
       "id": "pg_contato",
       "rotulo": "Página: Contact",
-      "ok": false,
-      "detalhe": "falta",
+      "ok": true,
+      "detalhe": "https://thedogbehaviorexpert.com/contact/",
       "peso": 2,
-      "criavel": true
+      "criavel": false
     },
     {
       "id": "pg_privacidade",
       "rotulo": "Página: Privacy Policy",
-      "ok": false,
-      "detalhe": "falta",
+      "ok": true,
+      "detalhe": "https://thedogbehaviorexpert.com/privacy-policy/",
       "peso": 2,
-      "criavel": true
+      "criavel": false
     },
     {
       "id": "pg_termos",
       "rotulo": "Página: Terms of Use and Disclaimer",
-      "ok": false,
-      "detalhe": "falta",
+      "ok": true,
+      "detalhe": "https://thedogbehaviorexpert.com/terms-of-use-and-disclaimer/",
       "peso": 2,
-      "criavel": true
+      "criavel": false
     },
     {
       "id": "pg_afiliados",
       "rotulo": "Página: Affiliate Disclosure",
-      "ok": false,
-      "detalhe": "falta",
+      "ok": true,
+      "detalhe": "https://thedogbehaviorexpert.com/affiliate-disclosure/",
       "peso": 2,
-      "criavel": true
+      "criavel": false
     },
     {
       "id": "https",
       "rotulo": "Site em HTTPS",
       "ok": true,
       "detalhe": "https://thedogbehaviorexpert.com",
+      "peso": 1
+    },
+    {
+      "id": "noindex",
+      "rotulo": "Site aberto para o Google (sem noindex)",
+      "ok": true,
+      "detalhe": "ok",
+      "peso": 3
+    },
+    {
+      "id": "menu",
+      "rotulo": "Páginas obrigatórias ligadas no menu ou no rodapé",
+      "ok": true,
+      "detalhe": "5 de 5 aparecem na página inicial; coloque no menu ou rodapé (Aparência > Menus)",
       "peso": 1
     },
     {
