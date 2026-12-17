@@ -50,7 +50,7 @@ def rodar(blog: Blog, limite: int = 40) -> list[str]:
         try:
             r = llm.structured(
                 f"Artigo ({blog.language_code}): '{titulo}'\nInicio: {texto[:600]}\n\nProdutos do catalogo:\n{lista}\n\n"
-                "Escolha o produto que RESOLVE a mesma necessidade/problema de quem le este artigo (relacao clara). Se nenhum combina, produto vazio. "
+                "Escolha o produto que RESOLVE a mesma necessidade/problema de quem le este artigo (relacao DIRETA: quem busca este assunto tem o MESMO problema/objetivo que o produto resolve; suplemento de outra funcao nao combina, ex.: creatina x queimador de gordura, ou guia de tela x vitamina). Na duvida, produto vazio. "
                 "Nunca remedio de prescricao. Escreva os textos dos CTAs no idioma do artigo, em linguagem de bem-estar, sem prometer cura, sem exagero: "
                 "mid = 1 frase convidando a conhecer o produto; final = chamada de fechamento (urgency = 1 frase honesta, sem falsa escassez).",
                 SCHEMA, max_tokens=900, tag="vincular-produtos")
