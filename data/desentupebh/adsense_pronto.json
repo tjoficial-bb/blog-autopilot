@@ -1,39 +1,39 @@
 {
-  "atualizado": "2026-12-16T06:19:00",
-  "publicados": 28,
+  "atualizado": "2026-12-17T18:22:01",
+  "publicados": 30,
   "meta": 30,
-  "pct": 71,
+  "pct": 35,
   "pronto": false,
   "itens": [
     {
       "id": "artigos",
       "rotulo": "30 artigos publicados",
-      "ok": false,
-      "detalhe": "28 no ar; faltam 2 (o sistema escreve até 4 por dia até chegar lá)",
+      "ok": true,
+      "detalhe": "30 no ar",
       "peso": 3
     },
     {
       "id": "tamanho",
       "rotulo": "Artigos com conteúdo de verdade (mais de 800 palavras)",
       "ok": true,
-      "detalhe": "mediana de 2994 palavras; 0 artigo(s) com menos de 600",
+      "detalhe": "mediana de 2974 palavras; 0 artigo(s) com menos de 600",
       "peso": 1
     },
     {
       "id": "pg_sobre",
       "rotulo": "Página: Sobre nós",
-      "ok": true,
-      "detalhe": "https://desentupebh.com.br/sobre-nos/",
+      "ok": false,
+      "detalhe": "falta",
       "peso": 2,
-      "criavel": false
+      "criavel": true
     },
     {
       "id": "pg_contato",
       "rotulo": "Página: Contato",
-      "ok": true,
-      "detalhe": "https://desentupebh.com.br/contato/",
+      "ok": false,
+      "detalhe": "falta",
       "peso": 2,
-      "criavel": false
+      "criavel": true
     },
     {
       "id": "pg_privacidade",
@@ -46,10 +46,18 @@
     {
       "id": "pg_termos",
       "rotulo": "Página: Termos de Uso e Aviso Legal",
-      "ok": true,
-      "detalhe": "https://desentupebh.com.br/termos-de-uso-e-aviso-legal/",
+      "ok": false,
+      "detalhe": "falta",
       "peso": 2,
-      "criavel": false
+      "criavel": true
+    },
+    {
+      "id": "pg_afiliados",
+      "rotulo": "Página: Divulgação de Afiliados",
+      "ok": false,
+      "detalhe": "falta",
+      "peso": 2,
+      "criavel": true
     },
     {
       "id": "https",
@@ -59,31 +67,10 @@
       "peso": 1
     },
     {
-      "id": "noindex",
-      "rotulo": "Site aberto para o Google (sem noindex)",
-      "ok": true,
-      "detalhe": "ok",
-      "peso": 3
-    },
-    {
-      "id": "menu",
-      "rotulo": "Páginas obrigatórias ligadas no menu ou no rodapé",
-      "ok": false,
-      "detalhe": "0 de 3 aparecem na página inicial; coloque no menu ou rodapé (Aparência > Menus)",
-      "peso": 1
-    },
-    {
-      "id": "robots",
-      "rotulo": "robots.txt não bloqueia o site",
-      "ok": true,
-      "detalhe": "ok",
-      "peso": 2
-    },
-    {
       "id": "sitemap",
       "rotulo": "Mapa do site (sitemap) disponível",
-      "ok": true,
-      "detalhe": "https://desentupebh.com.br/sitemap_index.xml",
+      "ok": false,
+      "detalhe": "não encontrei",
       "peso": 1
     },
     {
