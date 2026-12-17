@@ -172,7 +172,7 @@ def cmd_pedidos(blogs, arquivo: str | None = None) -> None:
                         cmd += ["--ids", str(item.get("keyword") or "")]
                     elif item["acao"] == "nicho":
                         cmd += ["--tema", str(item.get("keyword") or "")]
-                    elif item["acao"] in ("trocar-link", "links", "concorrencia", "temas-decidir", "adsense-nichos", "dominios-expirados", "concorrentes-aluguel", "aluguel-cobertura", "adsense-pronto", "ativo-lote", "duplicados") and item.get("keyword"):
+                    elif item["acao"] in ("trocar-link", "links", "concorrencia", "temas-decidir", "adsense-nichos", "dominios-expirados", "concorrentes-aluguel", "aluguel-cobertura", "adsense-pronto", "ativo-lote", "duplicados", "corrigir-site", "ano-novo", "seo-saude") and item.get("keyword"):
                         cmd += ["--kw", str(item["keyword"])]
                     rc = _sp.run(cmd).returncode
                     resultados.append({**item, "ok": rc == 0})
@@ -1322,6 +1322,9 @@ def main() -> None:
         from autopilot import ano_novo as _an
         for key, b in blogs.items():
             if args.blog not in (None, "", "todos") and key != args.blog:
+                continue
+            if args.kw == "publicar-pilar":
+                print(f"[{key}]", *_an.publicar_pilar(b), sep="\n  ")
                 continue
             if args.kw == "remover-pilar":
                 print(f"[{key}]", *_an.remover_pilar(b))

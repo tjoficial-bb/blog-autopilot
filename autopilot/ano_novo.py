@@ -117,3 +117,22 @@ def remover_pilar(blog: Blog) -> list[str]:
         return [f"erro {str(e)[:80]}"]
     write_json(blog.data_dir / "pilares.json", reg)
     return [f"pilar {ANO} removido ({v.get('titulo')})"]
+
+
+def publicar_pilar(blog: Blog) -> list[str]:
+    """Publica as paginas-pilar que estao em rascunho e liga os artigos de volta a elas."""
+    from . import pilares
+    wp = WordPress(blog)
+    reg = read_json(blog.data_dir / "pilares.json", {})
+    out = []
+    for tema, v in reg.items():
+        if v.get("id") and not v.get("ligado"):
+            try:
+                wp.update_post(v["id"], {"status": "publish"})
+                out.append(f"publicado: {v.get('titulo')}")
+            except Exception as e:  # noqa: BLE001
+                out.append(f"erro {tema}: {str(e)[:80]}")
+    write_json(blog.data_dir / "pilares.json", reg)
+    out += pilares._ligar(blog, wp, reg)
+    write_json(blog.data_dir / "pilares.json", reg)
+    return out or ["nenhum pilar em rascunho"]
