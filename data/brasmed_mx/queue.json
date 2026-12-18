@@ -6099,5 +6099,469 @@
     "priority": 4,
     "why": "Termino transaccional para el producto ocular principal",
     "added_at": "2026-12-18T00:36:27"
+  },
+  {
+    "keyword": "ojos cansados por pantallas",
+    "secondary": [
+      "fatiga ocular digital",
+      "regla 20-20-20",
+      "síndrome visual informático"
+    ],
+    "intent": "informational",
+    "article_type": "guia",
+    "angle": "Guía práctica para aliviar la fatiga ocular causada por el uso prolongado de pantallas, con hábitos concretos antes de cualquier producto",
+    "product_id": null,
+    "category": "Salud ocular",
+    "priority": 1,
+    "why": "Tema central del blog con alta relevancia para adultos con uso prolongado de pantallas; pieza pilar del clúster de fatiga visual",
+    "added_at": "2026-12-18T01:30:17"
+  },
+  {
+    "keyword": "ejercicios para los ojos cansados",
+    "secondary": [
+      "regla 20-20-20 ejercicios",
+      "ejercicios para la vista cansada",
+      "ejercicios para descansar los ojos"
+    ],
+    "intent": "informational",
+    "article_type": "how-to",
+    "angle": "Rutina de ejercicios oculares guiada paso a paso, con la regla 20-20-20 como base y advertencias de cuándo consultar",
+    "product_id": null,
+    "category": "Salud ocular",
+    "priority": 2,
+    "why": "Gap identificado en el clúster de fatiga visual; contenido de solución sin conflicto con artículos existentes",
+    "added_at": "2026-12-18T01:30:17"
+  },
+  {
+    "keyword": "vista cansada a los 40 años",
+    "secondary": [
+      "presbicia síntomas",
+      "retrasar la presbicia",
+      "cuándo usar lentes para leer"
+    ],
+    "intent": "informational",
+    "article_type": "guia",
+    "angle": "Cómo reconocer los primeros signos de vista cansada a partir de los 40 y qué hábitos ayudan a sobrellevarla, diferenciándolo de la presbicia ya establecida",
+    "product_id": null,
+    "category": "Salud ocular",
+    "priority": 3,
+    "why": "Gap de presbicia en el clúster; público objetivo adulto preocupado por la vista",
+    "added_at": "2026-12-18T01:30:17"
+  },
+  {
+    "keyword": "gotas para ojo seco en México",
+    "secondary": [
+      "lágrimas artificiales gotas",
+      "gotas para ojos secos cuáles funcionan",
+      "gotas para ojo seco sin receta"
+    ],
+    "intent": "comparison",
+    "article_type": "comparativo",
+    "angle": "Comparativa de tipos de gotas lubricantes disponibles en México (sin conservantes, geles, lágrimas artificiales) y cuáles conviene evitar",
+    "product_id": null,
+    "category": "Salud ocular",
+    "priority": 4,
+    "why": "Alta intención comercial y de solución; gap explícito de ojo seco con potencial de conversión",
+    "added_at": "2026-12-18T01:30:17"
+  },
+  {
+    "keyword": "omega 3 para ojo seco",
+    "secondary": [
+      "ojo seco y omega 3 sequedad ocular",
+      "omega 3 salud ocular evidencia"
+    ],
+    "intent": "informational",
+    "article_type": "guia",
+    "angle": "Qué dice la evidencia sobre el omega 3 y la sequedad ocular, con dosis orientativas y limitaciones de los estudios",
+    "product_id": null,
+    "category": "Vitaminas y nutrición ocular",
+    "priority": 5,
+    "why": "Gap de nutrición ocular; término con demanda y sin contenido existente",
+    "added_at": "2026-12-18T01:30:17"
+  },
+  {
+    "keyword": "luteína y zeaxantina alimentos ricos",
+    "secondary": [
+      "luteína alimentos",
+      "dosis diaria de luteína",
+      "zeaxantina para qué sirve"
+    ],
+    "intent": "informational",
+    "article_type": "lista",
+    "angle": "Lista de alimentos mexicanos ricos en luteína y zeaxantina con cantidades aproximadas y cuándo considerar un suplemento",
+    "product_id": null,
+    "category": "Vitaminas y nutrición ocular",
+    "priority": 6,
+    "why": "Gap de luteína con intención informacional clara y puente natural hacia suplementos",
+    "added_at": "2026-12-18T01:30:17"
+  },
+  {
+    "keyword": "Supranax vista opiniones",
+    "secondary": [
+      "Supranax vista precio",
+      "Supranax vista ingredientes",
+      "Supranax vista funciona"
+    ],
+    "intent": "review",
+    "article_type": "review",
+    "angle": "Análisis de ingredientes, precio en México y experiencias reportadas de Supranax vista, con criterios para decidir si encaja con el perfil del lector",
+    "product_id": "ac-41021",
+    "category": "Reseñas de suplementos oculares",
+    "priority": 7,
+    "why": "Producto de afiliado del nicho ocular y término de fondo de funil con intención de review",
+    "added_at": "2026-12-18T01:30:17"
+  },
+  {
+    "keyword": "UpVision opiniones",
+    "secondary": [
+      "UpVision precio México",
+      "UpVision ingredientes",
+      "UpVision vale la pena"
+    ],
+    "intent": "review",
+    "article_type": "review",
+    "angle": "Revisión honesta de UpVision enfocada en qué ingredientes tiene, para quién es adecuado y qué esperar realmente",
+    "product_id": "ac-36956",
+    "category": "Reseñas de suplementos oculares",
+    "priority": 8,
+    "why": "Producto ocular de afiliado con demanda de búsqueda de reseñas; intención transaccional",
+    "added_at": "2026-12-18T01:30:17"
+  },
+  {
+    "keyword": "OCULAX opiniones",
+    "secondary": [
+      "OCULAX precio en México",
+      "OCULAX ingredientes",
+      "OCULAX dónde comprar"
+    ],
+    "intent": "review",
+    "article_type": "review",
+    "angle": "Reseña de OCULAX con análisis de ingredientes frente a la evidencia disponible sobre salud visual",
+    "product_id": "dc-oculax",
+    "category": "Reseñas de suplementos oculares",
+    "priority": 9,
+    "why": "Producto ocular de afiliado, término de compra y review con buena alineación temática",
+    "added_at": "2026-12-18T01:30:17"
+  },
+  {
+    "keyword": "mejor suplemento para la vista en México",
+    "secondary": [
+      "qué revisar en la etiqueta de un suplemento para ojos",
+      "suplemento vista comparativa"
+    ],
+    "intent": "comparison",
+    "article_type": "comparativo",
+    "angle": "Cómo evaluar un suplemento ocular leyendo la etiqueta (dosis, forma, certificaciones) y cómo se comparan las opciones disponibles en México",
+    "product_id": null,
+    "category": "Vitaminas y nutrición ocular",
+    "priority": 10,
+    "why": "Gap de comparativa de suplementos; combina intención comercial con criterio educativo",
+    "added_at": "2026-12-18T01:30:17"
+  },
+  {
+    "keyword": "suplementos para la vista cansada funcionan",
+    "secondary": [
+      "suplementos vista cansada evidencia",
+      "vitaminas para la vista cansada hombres"
+    ],
+    "intent": "informational",
+    "article_type": "guia",
+    "angle": "Revisión de la evidencia científica sobre suplementos para la vista cansada, separando lo que tiene respaldo de lo que es marketing",
+    "product_id": null,
+    "category": "Vitaminas y nutrición ocular",
+    "priority": 11,
+    "why": "Gap explícito en el clúster de fatiga visual; contenido de confianza que prepara la venta de suplementos oculares",
+    "added_at": "2026-12-18T01:30:17"
+  },
+  {
+    "keyword": "visión borrosa repentina en un ojo",
+    "secondary": [
+      "cuándo acudir al oftalmólogo",
+      "visión borrosa de un ojo urgencia"
+    ],
+    "intent": "informational",
+    "article_type": "guia",
+    "angle": "Señales de alarma de la visión borrosa en un solo ojo y cuándo es una urgencia que requiere atención inmediata",
+    "product_id": null,
+    "category": "Visión borrosa y síntomas de alerta",
+    "priority": 12,
+    "why": "Gap de síntomas de alerta con alta relevancia de seguridad; complementa el artículo existente sin canibalizarlo",
+    "added_at": "2026-12-18T01:30:17"
+  },
+  {
+    "keyword": "visión borrosa y diabetes glucosa alta",
+    "secondary": [
+      "retinopatía diabética síntomas",
+      "glucosa alta y la vista",
+      "visión borrosa diabetes"
+    ],
+    "intent": "informational",
+    "article_type": "guia",
+    "angle": "Cómo la glucosa alta afecta temporalmente la visión y cuándo la borrosidad indica daño en la retina",
+    "product_id": null,
+    "category": "Visión borrosa y síntomas de alerta",
+    "priority": 13,
+    "why": "Cruza el clúster de visión borrosa con el de diabetes, creando puente hacia productos de control de azúcar",
+    "added_at": "2026-12-18T01:30:17"
+  },
+  {
+    "keyword": "retinopatía diabética síntomas y prevención",
+    "secondary": [
+      "cómo prevenir daño en la retina por diabetes",
+      "revisión de fondo de ojo diabetes"
+    ],
+    "intent": "informational",
+    "article_type": "guia",
+    "angle": "Síntomas, etapas y prevención de la retinopatía diabética, con énfasis en la revisión anual de fondo de ojo",
+    "product_id": null,
+    "category": "Diabetes y salud ocular",
+    "priority": 14,
+    "why": "Gap de diabetes con contenido de salud crítico; cluster de afinidad sin contenido",
+    "added_at": "2026-12-18T01:30:17"
+  },
+  {
+    "keyword": "clave diabetes opiniones",
+    "secondary": [
+      "clave diabetes ingredientes",
+      "clave diabetes dónde comprar en México",
+      "clave diabetes efectos secundarios"
+    ],
+    "intent": "review",
+    "article_type": "review",
+    "angle": "Reseña de Clave Diabetes con análisis de ingredientes, precio y advertencias sobre el uso frente a tratamiento médico",
+    "product_id": "ds-clave-diabetes",
+    "category": "Reseñas de control de azúcar",
+    "priority": 15,
+    "why": "Producto de afiliado con alta demanda de reseñas; gap de cluster diabetes sin contenido",
+    "added_at": "2026-12-18T01:30:17"
+  },
+  {
+    "keyword": "NuviaLab Sugar Control opiniones",
+    "secondary": [
+      "NuviaLab Sugar Control precio",
+      "NuviaLab Sugar Control ingredientes"
+    ],
+    "intent": "review",
+    "article_type": "review",
+    "angle": "Revisión de NuviaLab Sugar Control con criterios de evaluación y comparación con otras opciones de control de glucosa",
+    "product_id": "np-sugar-control-mx",
+    "category": "Reseñas de control de azúcar",
+    "priority": 16,
+    "why": "Producto de afiliado de diabetes con intención de review; cubre el cluster de afinidad sin contenido",
+    "added_at": "2026-12-18T01:30:17"
+  },
+  {
+    "keyword": "Clave Diabetes vs NuviaLab Sugar Control",
+    "secondary": [
+      "mejor suplemento para controlar el azúcar",
+      "comparativa suplementos diabetes México"
+    ],
+    "intent": "comparison",
+    "article_type": "comparativo",
+    "angle": "Comparativa directa de dos suplementos para control de azúcar, con tabla de ingredientes, precio y perfil de usuario",
+    "product_id": "ds-clave-diabetes",
+    "category": "Reseñas de control de azúcar",
+    "priority": 17,
+    "why": "Término comparativo de fondo de funil entre dos productos de afiliado del mismo nicho",
+    "added_at": "2026-12-18T01:30:17"
+  },
+  {
+    "keyword": "Mejores suplementos para controlar el azúcar en México",
+    "secondary": [
+      "suplementos para la glucosa alta",
+      "control de azúcar natural México"
+    ],
+    "intent": "comparison",
+    "article_type": "lista",
+    "angle": "Ranking de suplementos para control de azúcar disponibles en México con criterios de selección y advertencias",
+    "product_id": null,
+    "category": "Reseñas de control de azúcar",
+    "priority": 18,
+    "why": "Lista de comparación de alto volumen en el nicho diabetes; encaja con varios productos del catálogo",
+    "added_at": "2026-12-18T01:30:17"
+  },
+  {
+    "keyword": "Diobene opiniones",
+    "secondary": [
+      "Diobene precio México",
+      "Diobene ingredientes",
+      "Diobene funciona"
+    ],
+    "intent": "review",
+    "article_type": "review",
+    "angle": "Análisis de Diobene con ingredientes, expectativas realistas y advertencias para personas con diabetes",
+    "product_id": "ac-39043",
+    "category": "Reseñas de control de azúcar",
+    "priority": 19,
+    "why": "Producto de diabetes de afiliado con demanda de reseñas y sin contenido existente",
+    "added_at": "2026-12-18T01:30:17"
+  },
+  {
+    "keyword": "Dieta para diabéticos que cuida la vista",
+    "secondary": [
+      "alimentos para diabéticos y ojos",
+      "dieta diabetes salud visual"
+    ],
+    "intent": "informational",
+    "article_type": "guia",
+    "angle": "Plan de alimentación para personas con diabetes enfocado en proteger la visión, con alimentos ricos en luteína y control glucémico",
+    "product_id": null,
+    "category": "Diabetes y salud ocular",
+    "priority": 20,
+    "why": "Cruza diabetes y salud ocular, puente entre clusters y oportunidad de enlazar a productos de azúcar",
+    "added_at": "2026-12-18T01:30:17"
+  },
+  {
+    "keyword": "Control de azúcar y salud de los ojos",
+    "secondary": [
+      "glucosa y visión",
+      "diabetes y ojos cómo cuidarlos"
+    ],
+    "intent": "informational",
+    "article_type": "guia",
+    "angle": "Cómo el control de la glucosa influye en la salud de los ojos a largo plazo y qué revisiones periódicas se recomiendan",
+    "product_id": null,
+    "category": "Diabetes y salud ocular",
+    "priority": 21,
+    "why": "Gap de cluster de afinidad diabetes con enfoque en salud ocular, alineado con la temática del blog",
+    "added_at": "2026-12-18T01:30:17"
+  },
+  {
+    "keyword": "Restilen opiniones",
+    "secondary": [
+      "Restilen precio México",
+      "Restilen ingredientes",
+      "Restilen para dormir mejor"
+    ],
+    "intent": "review",
+    "article_type": "review",
+    "angle": "Reseña de Restilen enfocada en su uso para estrés y sueño, con relación a la fatiga ocular y el descanso visual",
+    "product_id": "np-restilen-mx",
+    "category": "Estrés, sueño y fatiga",
+    "priority": 22,
+    "why": "Producto de afiliado de estrés y sueño con puente temático hacia la fatiga ocular",
+    "added_at": "2026-12-18T01:30:17"
+  },
+  {
+    "keyword": "ojo seco por estrés y sueño",
+    "secondary": [
+      "ojo seco ansiedad",
+      "cómo el sueño afecta el ojo seco"
+    ],
+    "intent": "informational",
+    "article_type": "guia",
+    "angle": "Cómo el estrés crónico y la falta de sueño empeoran el ojo seco y qué hábitos ayudan a romper el ciclo",
+    "product_id": null,
+    "category": "Estrés, sueño y fatiga",
+    "priority": 23,
+    "why": "Gap de cluster estrés-sueño con relación directa a la salud ocular",
+    "added_at": "2026-12-18T01:30:17"
+  },
+  {
+    "keyword": "dormir mejor para descansar la vista",
+    "secondary": [
+      "sueño y fatiga ocular",
+      "descanso visual nocturno"
+    ],
+    "intent": "informational",
+    "article_type": "how-to",
+    "angle": "Rutina nocturna para descansar la vista: higiene de sueño, pantallas antes de dormir y recuperación ocular",
+    "product_id": null,
+    "category": "Estrés, sueño y fatiga",
+    "priority": 24,
+    "why": "Gap de sueño ligado a fatiga visual; contenido práctico con buena intención informacional",
+    "added_at": "2026-12-18T01:30:17"
+  },
+  {
+    "keyword": "ansiedad y molestias visuales",
+    "secondary": [
+      "zumbido de oído por estrés y ansiedad",
+      "síntomas visuales de ansiedad"
+    ],
+    "intent": "informational",
+    "article_type": "guia",
+    "angle": "Molestias visuales asociadas a la ansiedad (visión borrosa, fotofobia, sensación de ojos cansados) y cómo distinguirlas de problemas oculares",
+    "product_id": null,
+    "category": "Estrés, sueño y fatiga",
+    "priority": 25,
+    "why": "Gap de cluster estrés-ansiedad con enfoque en síntomas visuales, alto volumen de ansiedad",
+    "added_at": "2026-12-18T01:30:17"
+  },
+  {
+    "keyword": "presbicia síntomas y tratamiento",
+    "secondary": [
+      "lentes para presbicia",
+      "cuándo operar la presbicia",
+      "presbicia tratamiento sin cirugía"
+    ],
+    "intent": "informational",
+    "article_type": "guia",
+    "angle": "Opciones de tratamiento para la presbicia (lentes, gotas, cirugía) con criterios para elegir y cuándo consultar al oftalmólogo",
+    "product_id": null,
+    "category": "Salud ocular",
+    "priority": 26,
+    "why": "Complementa los artículos de presbicia existentes con enfoque en tratamiento, sin canibalizar",
+    "added_at": "2026-12-18T01:30:17"
+  },
+  {
+    "keyword": "lentes con filtro de luz azul sirven",
+    "secondary": [
+      "filtro luz azul fatiga digital",
+      "lentes anti luz azul México"
+    ],
+    "intent": "comparison",
+    "article_type": "guia",
+    "angle": "Qué dice la evidencia sobre los lentes con filtro de luz azul y cuándo tienen sentido frente a otras medidas",
+    "product_id": null,
+    "category": "Salud ocular",
+    "priority": 27,
+    "why": "Gap de fatiga digital con alta búsqueda y dudas del público sobre utilidad real",
+    "added_at": "2026-12-18T01:30:17"
+  },
+  {
+    "keyword": "cómo acomodar la pantalla de la computadora para la vista",
+    "secondary": [
+      "ergonomía visual computadora",
+      "altura de pantalla para la vista"
+    ],
+    "intent": "informational",
+    "article_type": "how-to",
+    "angle": "Guía de ergonomía visual para el escritorio: distancia, altura, brillo e iluminación para reducir la fatiga",
+    "product_id": null,
+    "category": "Salud ocular",
+    "priority": 28,
+    "why": "Contenido de solución práctica para usuarios de pantallas; gap de fatiga digital sin conflicto",
+    "added_at": "2026-12-18T01:30:17"
+  },
+  {
+    "keyword": "Vitamina A y vista beneficios riesgos dosis",
+    "secondary": [
+      "vitamina A dosis diaria",
+      "exceso de vitamina A",
+      "vitamina A para ojos México"
+    ],
+    "intent": "informational",
+    "article_type": "guia",
+    "angle": "Beneficios de la vitamina A para la vista, riesgos del exceso y dosis orientativas, advirtiendo sobre la automedicación",
+    "product_id": null,
+    "category": "Vitaminas y nutrición ocular",
+    "priority": 29,
+    "why": "Gap de vitaminas con contenido de seguridad; complementa el artículo de vitaminas existente",
+    "added_at": "2026-12-18T01:30:17"
+  },
+  {
+    "keyword": "Luteína y zeaxantina para qué sirve",
+    "secondary": [
+      "astaxantina ojos",
+      "luteína dosis"
+    ],
+    "intent": "informational",
+    "article_type": "guia",
+    "angle": "Comparación de luteína, zeaxantina y astaxantina: función, fuentes naturales y por qué aparecen juntas en suplementos",
+    "product_id": null,
+    "category": "Vitaminas y nutrición ocular",
+    "priority": 30,
+    "why": "Complementa el artículo de luteína existente con un ángulo de comparación de carotenoides oculares",
+    "added_at": "2026-12-18T01:30:17"
   }
 ]
