@@ -4,8 +4,8 @@
     "enderecos com muitos erros 404: /hello-world/, /, /auth"
   ],
   "corrigidos": [],
-  "versao": "3.7",
-  "paginas": 71,
+  "versao": "3.10",
+  "paginas": 72,
   "sem_descricao": [],
   "titulos_duplicados": [],
   "noindex": [],
@@ -23,6 +23,10 @@
       "n": 3,
       "ultimo": "2026-12-17"
     },
+    "/.well-known/apple-app-site-association": {
+      "n": 3,
+      "ultimo": "2026-12-18"
+    },
     "/contacto": {
       "n": 2,
       "ultimo": "2026-12-16"
@@ -35,7 +39,7 @@
       "n": 2,
       "ultimo": "2026-12-16"
     },
-    "/.well-known/apple-app-site-association": {
+    "/.well-known/traffic-advice": {
       "n": 2,
       "ultimo": "2026-12-18"
     },
@@ -66,10 +70,6 @@
     "/*": {
       "n": 1,
       "ultimo": "2026-12-16"
-    },
-    "/wordpress/": {
-      "n": 1,
-      "ultimo": "2026-12-17"
     }
   },
   "redirects": 1,
