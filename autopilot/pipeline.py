@@ -155,7 +155,8 @@ def add_images(blog: Blog, article: dict[str, Any], art_dir: Path, wp: WordPress
     is_review = product is not None and product.name.lower() in article["h1"].lower()
     cover_bytes = images.make_cover(article["h1"], blog.url,
                                     cover_data if cover_photo else None,
-                                    packshot=packshot, label=tr("review" if is_review else "label", lang))
+                                    packshot=packshot if is_review else None,  # caixa so na capa de resenha
+                                    label=tr("review" if is_review else "label", lang))
     cover_url, cover_id = save(cover_bytes, f"{slug}-cover.jpg", article["h1"], "")
 
     # corpo

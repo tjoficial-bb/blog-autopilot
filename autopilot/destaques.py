@@ -73,7 +73,14 @@ def _um(url: str) -> dict:
     meta = lambda rx: (re.search(rx, html, re.I | re.S) or [None, ""])[1]
     titulo = meta(r"<title[^>]*>(.*?)</title>").strip()
     desc = meta(r'<meta[^>]+name=["\']description["\'][^>]+content=["\'](.*?)["\']')
+    imgs = set()
+    for m in re.finditer(r'(?:src|data-src|srcset)=["\']([^"\']*wp-content/uploads/[^"\']+)', html):
+        for u in m.group(1).split(","):
+            u = u.strip().split(" ")[0]
+            if re.search(r"\.(jpe?g|png|webp)$", u, re.I) and not re.search(r"logo|icon|favicon|avatar", u, re.I):
+                imgs.add(re.sub(r"-\d+x\d+(?=\.)", "", u).split("?")[0])
     r.update({
+        "imgs": sorted(imgs),
         **ex,
         "img": meta(r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\'](.*?)["\']'),
         "ico": meta(r'<link[^>]+rel=["\'](?:shortcut )?icon["\'][^>]+href=["\'](.*?)["\']'),
@@ -119,5 +126,12 @@ def rodar(blog: Blog, limite: int = 120) -> str:
         "titulo_ok": cont(lambda x: 30 <= x["titulo"] <= 60),
         "descricao_ok": cont(lambda x: 70 <= x["descricao"] <= 160),
     }
-    write_json(blog.data_dir / "destaques.json", {"atualizado": datetime.now().isoformat(timespec="seconds"), "resumo": resumo, "paginas": res})
+    uso: dict = {}
+    for x in ok:
+        for u in x.get("imgs", []):
+            uso.setdefault(u, []).append(x["url"])
+    rep = {u: v for u, v in uso.items() if len(v) > 1}
+    resumo["imagens_repetidas"] = len(rep)
+    resumo["artigos_com_imagem_repetida"] = len({p for v in rep.values() for p in v})
+    write_json(blog.data_dir / "destaques.json", {"repetidas": [{"img": u, "n": len(v), "em": v[:6]} for u, v in sorted(rep.items(), key=lambda kv: -len(kv[1]))[:40]],"atualizado": datetime.now().isoformat(timespec="seconds"), "resumo": resumo, "paginas": res})
     return json.dumps(resumo)
