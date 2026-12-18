@@ -459,3 +459,59 @@ requests.exceptions.HTTPError: 500 Server Error: Internal Server Error for url: 
 [2026-12-18T00:37:41] Buscas por produto: 39 pautas (dataforseo)
 [2026-12-18T01:31:29] Buscas por produto: 21 pautas (dataforseo)
 [2026-12-18T04:21:24] Buscas por produto: 8 pautas (dataforseo)
+[2026-12-18T15:31:29] == Artigo: 'grzyb'
+[2026-12-18T15:31:29] Produto: Dr. Merritz Multi
+[2026-12-18T15:31:32] NeuronWriter indisponivel (429 Client Error: Too Many Requests for url: https://app.neuronwriter.com/neuron-api/0.5/writer/new-query); usando briefing proprio
+[2026-12-18T15:32:11] Briefing proprio pronto: 45 termos, meta ~2500 palavras
+[2026-12-18T15:34:44] Rascunho escrito: 1603 palavras
+[2026-12-18T15:34:44] Rodada 0: nota=26.6 | palavras=1603 | promessas proibidas=0
+[2026-12-18T15:34:44] Termos do NeuronWriter faltando: 45 -> grzyb jadalny, grzyb trujący, nóżka, blaszki, organizm plechowy, cudzożywny, grzybiarz, sezon grzybowy, prawdziwek, kurka, borowik, muchomor sromotnikowy, rozpoznawanie grzybów, zatrucie grzybami, odmiana
+[2026-12-18T15:35:22] Revisado: Dodano 9 nowych fragmentów pod istniejącymi H2: odmiana i przykłady użycia słowa grzyb, słowniki (PWN, WSJP, NKJP, Wiktionary) bez przytaczania niezweryfikowanych definicji, budowa grzybów jadalnych i
+[2026-12-18T15:35:22] Rodada 1: nota=54.7 | palavras=1987 | promessas proibidas=0
+[2026-12-18T15:35:22] Termos do NeuronWriter faltando: 27 -> nóżka, organizm plechowy, grzybiarz, sezon grzybowy, prawdziwek, kurka, rozpoznawanie grzybów, odmiana, rzeczownik rodzaju męskiego, pochodzenie, etymologia, przykłady użycia, grzyby hodowlane, suszenie grzybów, grzyby jadalne
+[2026-12-18T15:35:45] Revisado: Dodano trzy nowe fragmenty: o nóżce, grzybiarzu, sezonie grzybowym, prawdziwku, kurce, grzybach hodowlanych i rozpoznawaniu grzybów; o słownikach (Saloni, Cambridge, IJP PAN); o suszeniu grzybów. Zmie
+[2026-12-18T15:35:45] Rodada 2: nota=73.4 | palavras=2175 | promessas proibidas=0
+[2026-12-18T15:35:50] Imagens: capa + 3 imagens no corpo
+[2026-12-18T15:35:53] WordPress: post 207 salvo como 'publish'
+[2026-12-18T15:35:53] == Artigo: 'hemoroidy'
+[2026-12-18T15:35:53] Produto: Proctowell
+[2026-12-18T15:35:57] NeuronWriter indisponivel (429 Client Error: Too Many Requests for url: https://app.neuronwriter.com/neuron-api/0.5/writer/new-query); usando briefing proprio
+[2026-12-18T15:36:34] Briefing proprio pronto: 49 termos, meta ~2800 palavras
+[2026-12-18T15:39:56] == Artigo: 'hemoroidy'
+[2026-12-18T15:39:56] Produto: Proctowell
+[2026-12-18T15:40:00] NeuronWriter indisponivel (429 Client Error: Too Many Requests for url: https://app.neuronwriter.com/neuron-api/0.5/writer/new-query); usando briefing proprio
+[2026-12-18T15:40:00] Briefing proprio pronto: 49 termos, meta ~2800 palavras
+[2026-12-18T15:43:07] Rascunho escrito: 1292 palavras
+[2026-12-18T15:43:07] Rodada 0: nota=45.2 | palavras=1292 | promessas proibidas=0
+[2026-12-18T15:43:07] Termos do NeuronWriter faltando: 37 -> hemoroidy zewnętrzne, żylaki odbytu, swędzenie odbytu, obrzęk odbytu, wypadanie hemoroidów, parcie na stolec, nawodnienie organizmu, wysiłek przy wypróżnianiu, chusteczki nawilżane, higiena odbytu, maść z hydrokortyzonem, leki przeciwzapalne, znieczulenie miejscowe, diosmina, flebotonik
+[2026-12-18T15:43:57] Revisao cortada (max_tokens) na rodada 0; seguindo com o texto atual
+[2026-12-18T15:44:03] Imagens: capa + 3 imagens no corpo
+[2026-12-18T15:44:03] Publicacao direta BLOQUEADA pela trava de qualidade (texto curto, nota 45 baixa): fica como rascunho
+[2026-12-18T15:44:03] WordPress: post 212 salvo como 'draft'
+[2026-12-18T15:44:03] == Artigo: 'grzybica paznokci'
+[2026-12-18T15:44:03] Produto: Fungokiller
+[2026-12-18T15:44:06] NeuronWriter indisponivel (429 Client Error: Too Many Requests for url: https://app.neuronwriter.com/neuron-api/0.5/writer/new-query); usando briefing proprio
+[2026-12-18T15:44:40] Briefing proprio pronto: 52 termos, meta ~2500 palavras
+[2026-12-18T15:48:11] == Artigo: 'kolagen na stawy'
+[2026-12-18T15:48:11] Produto: Collagen Complex
+[2026-12-18T15:48:14] NeuronWriter indisponivel (429 Client Error: Too Many Requests for url: https://app.neuronwriter.com/neuron-api/0.5/writer/new-query); usando briefing proprio
+[2026-12-18T15:48:47] Briefing proprio pronto: 50 termos, meta ~2800 palavras
+[2026-12-18T15:51:18] Rascunho escrito: 1824 palavras
+[2026-12-18T15:51:18] Rodada 0: nota=53.8 | palavras=1824 | promessas proibidas=0
+[2026-12-18T15:51:18] Termos do NeuronWriter faltando: 37 -> peptydy kolagenowe, regeneracja chrząstki, stan zapalny, zesztywnienie poranne, obrzęk kolana, MSM, biodostępność, dawkowanie kolagenu, gramów dziennie, skład produktu, kolagen rybi, kolagen drobiowy, alergia na ryby, badania kliniczne, efekty suplementacji
+[2026-12-18T15:51:55] Revisado: Dodano nowe akapity z terminami: peptydy kolagenowe, chrząstka hialinowa, maziówka, regeneracja chrząstki, odbudowa tkanek, elastyczność skóry, stan zapalny, obrzęk kolana, zesztywnienie poranne, MSM,
+[2026-12-18T15:51:55] Rodada 1: nota=93.6 | palavras=2524 | promessas proibidas=0
+[2026-12-18T15:52:01] Imagens: capa + 3 imagens no corpo
+[2026-12-18T15:52:03] WordPress: post 217 salvo como 'publish'
+[2026-12-18T15:52:03] == Artigo: 'grzybica paznokci'
+[2026-12-18T15:52:03] Produto: Fungokiller
+[2026-12-18T15:52:07] NeuronWriter indisponivel (429 Client Error: Too Many Requests for url: https://app.neuronwriter.com/neuron-api/0.5/writer/new-query); usando briefing proprio
+[2026-12-18T15:52:07] Briefing proprio pronto: 52 termos, meta ~2500 palavras
+[2026-12-18T15:55:21] == Artigo: 'grzybica paznokci'
+[2026-12-18T15:55:21] Produto: Fungokiller
+[2026-12-18T15:55:24] NeuronWriter indisponivel (429 Client Error: Too Many Requests for url: https://app.neuronwriter.com/neuron-api/0.5/writer/new-query); usando briefing proprio
+[2026-12-18T15:55:24] Briefing proprio pronto: 52 termos, meta ~2500 palavras
+[2026-12-18T15:58:39] == Artigo: 'grzybica paznokci'
+[2026-12-18T15:58:39] Produto: Fungokiller
+[2026-12-18T15:58:42] NeuronWriter indisponivel (429 Client Error: Too Many Requests for url: https://app.neuronwriter.com/neuron-api/0.5/writer/new-query); usando briefing proprio
+[2026-12-18T15:58:42] Briefing proprio pronto: 52 termos, meta ~2500 palavras

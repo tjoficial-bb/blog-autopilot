@@ -1,63 +1,27 @@
 {
-  "atualizado": "2026-12-17T23:16:05",
+  "atualizado": "2026-12-18T16:54:13",
   "paginas": [
     {
       "url": "https://desentupebh.com.br/",
-      "nota": 87,
-      "lcp": "3.5 s",
-      "cls": "0.001",
-      "tbt": "10 ms",
-      "fcp": "2.7 s",
+      "nota": 86,
+      "lcp": "3.6 s",
+      "cls": "0.023",
+      "tbt": "40 ms",
+      "fcp": "2.8 s",
       "dicas": [],
       "auditorias": {
-        "unused-javascript": {
-          "titulo": "Reduce unused JavaScript",
-          "valor": "Est savings of 76 KiB",
-          "nota": 0,
-          "itens": [
-            "https://www.googletagmanager.com/gtag/js?id=G-F4XR8YYHSF"
-          ]
-        },
-        "first-contentful-paint": {
-          "titulo": "First Contentful Paint",
-          "valor": "2.7 s",
-          "nota": 0.59,
-          "itens": []
-        },
-        "image-delivery-insight": {
-          "titulo": "Improve image delivery",
-          "valor": "Est savings of 18 KiB",
-          "nota": 0.5,
-          "itens": [
-            "https://desentupebh.com.br/wp-content/uploads/2026/12/desentupebh-logo_site.png"
-          ]
-        },
         "largest-contentful-paint": {
           "titulo": "Largest Contentful Paint",
-          "valor": "3.5 s",
-          "nota": 0.65,
+          "valor": "3.6 s",
+          "nota": 0.62,
           "itens": []
         },
-        "forced-reflow-insight": {
-          "titulo": "Forced reflow",
-          "valor": null,
-          "nota": 0,
-          "itens": [
-            "",
-            ""
-          ]
-        }
-      }
-    },
-    {
-      "url": "https://desentupebh.com.br/removedor-de-sujeira-pesada-magico/",
-      "nota": 90,
-      "lcp": "2.9 s",
-      "cls": "0",
-      "tbt": "10 ms",
-      "fcp": "2.9 s",
-      "dicas": [],
-      "auditorias": {
+        "first-contentful-paint": {
+          "titulo": "First Contentful Paint",
+          "valor": "2.8 s",
+          "nota": 0.56,
+          "itens": []
+        },
         "unused-javascript": {
           "titulo": "Reduce unused JavaScript",
           "valor": "Est savings of 76 KiB",
@@ -65,12 +29,6 @@
           "itens": [
             "https://www.googletagmanager.com/gtag/js?id=G-F4XR8YYHSF"
           ]
-        },
-        "first-contentful-paint": {
-          "titulo": "First Contentful Paint",
-          "valor": "2.9 s",
-          "nota": 0.54,
-          "itens": []
         },
         "image-delivery-insight": {
           "titulo": "Improve image delivery",
@@ -88,31 +46,86 @@
             "",
             ""
           ]
-        },
-        "largest-contentful-paint": {
-          "titulo": "Largest Contentful Paint",
-          "valor": "2.9 s",
-          "nota": 0.81,
-          "itens": []
         }
       }
     },
     {
-      "url": "https://desentupebh.com.br/como-desentupir-ralo-do-chuveiro/",
-      "nota": 90,
-      "lcp": "2.9 s",
+      "url": "https://desentupebh.com.br/como-usar-veda-rosca/",
+      "nota": 82,
+      "lcp": "4.4 s",
       "cls": "0",
-      "tbt": "10 ms",
-      "fcp": "2.9 s",
+      "tbt": "190 ms",
+      "fcp": "1.2 s",
       "dicas": [],
       "auditorias": {
+        "forced-reflow-insight": {
+          "titulo": "Forced reflow",
+          "valor": null,
+          "nota": 0,
+          "itens": [
+            "",
+            ""
+          ]
+        },
+        "unused-javascript": {
+          "titulo": "Reduce unused JavaScript",
+          "valor": "Est savings of 76 KiB",
+          "nota": 0,
+          "itens": [
+            "https://www.googletagmanager.com/gtag/js?id=G-F4XR8YYHSF"
+          ]
+        },
+        "largest-contentful-paint": {
+          "titulo": "Largest Contentful Paint",
+          "valor": "4.4 s",
+          "nota": 0.39,
+          "itens": []
+        },
         "image-delivery-insight": {
           "titulo": "Improve image delivery",
-          "valor": "Est savings of 23 KiB",
-          "nota": 0.5,
+          "valor": "Est savings of 36 KiB",
+          "nota": 0,
           "itens": [
             "https://desentupebh.com.br/wp-content/uploads/2026/12/desentupebh-logo_site.png",
-            "https://desentupebh.com.br/wp-content/uploads/2026/12/como-desentupir-ralo-do-chuveiro-1.jpg"
+            "https://desentupebh.com.br/wp-content/uploads/2026/12/como-usar-veda-rosca-1.jpg"
+          ]
+        },
+        "interactive": {
+          "titulo": "Time to Interactive",
+          "valor": "4.4 s",
+          "nota": 0.83,
+          "itens": []
+        },
+        "max-potential-fid": {
+          "titulo": "Max Potential First Input Delay",
+          "valor": "160 ms",
+          "nota": 0.8,
+          "itens": []
+        }
+      }
+    },
+    {
+      "url": "https://desentupebh.com.br/como-instalar-torneira-gourmet-de-parede/",
+      "nota": 83,
+      "lcp": "3.9 s",
+      "cls": "0",
+      "tbt": "30 ms",
+      "fcp": "2.9 s",
+      "dicas": [],
+      "auditorias": {
+        "largest-contentful-paint": {
+          "titulo": "Largest Contentful Paint",
+          "valor": "3.9 s",
+          "nota": 0.52,
+          "itens": []
+        },
+        "image-delivery-insight": {
+          "titulo": "Improve image delivery",
+          "valor": "Est savings of 24 KiB",
+          "nota": 0,
+          "itens": [
+            "https://desentupebh.com.br/wp-content/uploads/2026/12/desentupebh-logo_site.png",
+            "https://desentupebh.com.br/wp-content/uploads/2026/12/como-instalar-torneira-gourmet-de-parede-3.jpg"
           ]
         },
         "unused-javascript": {
@@ -122,34 +135,26 @@
           "itens": [
             "https://www.googletagmanager.com/gtag/js?id=G-F4XR8YYHSF"
           ]
+        },
+        "forced-reflow-insight": {
+          "titulo": "Forced reflow",
+          "valor": null,
+          "nota": 0,
+          "itens": [
+            "",
+            ""
+          ]
+        },
+        "interactive": {
+          "titulo": "Time to Interactive",
+          "valor": "3.9 s",
+          "nota": 0.88,
+          "itens": []
         },
         "first-contentful-paint": {
           "titulo": "First Contentful Paint",
           "valor": "2.9 s",
           "nota": 0.53,
-          "itens": []
-        },
-        "cache-insight": {
-          "titulo": "Use efficient cache lifetimes",
-          "valor": "Est savings of 7 KiB",
-          "nota": 0.5,
-          "itens": [
-            "https://i.ytimg.com/vi/JoK3On7tMW8/hqdefault.jpg"
-          ]
-        },
-        "forced-reflow-insight": {
-          "titulo": "Forced reflow",
-          "valor": null,
-          "nota": 0,
-          "itens": [
-            "",
-            ""
-          ]
-        },
-        "largest-contentful-paint": {
-          "titulo": "Largest Contentful Paint",
-          "valor": "2.9 s",
-          "nota": 0.81,
           "itens": []
         }
       }
@@ -158,15 +163,15 @@
   "antes": [
     {
       "url": "https://desentupebh.com.br/",
-      "nota": 100
+      "nota": 87
     },
     {
       "url": "https://desentupebh.com.br/removedor-de-sujeira-pesada-magico/",
-      "nota": 86
+      "nota": 90
     },
     {
       "url": "https://desentupebh.com.br/como-desentupir-ralo-do-chuveiro/",
-      "nota": 86
+      "nota": 90
     }
   ],
   "correcoes": {

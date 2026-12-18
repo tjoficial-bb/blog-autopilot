@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-17T22:34:21",
+  "atualizado": "2026-12-18T14:49:34",
   "site": "https://brasmed.fr/",
   "serie": [
     {
@@ -346,6 +346,11 @@
       "data": "2026-12-15",
       "cliques": 0,
       "impressoes": 1
+    },
+    {
+      "data": "2026-12-16",
+      "cliques": 0,
+      "impressoes": 0
     }
   ],
   "totais": {
@@ -358,16 +363,16 @@
   "paginas_dia": [],
   "paginas": [],
   "rastreamento": {
-    "data": "2026-12-16",
+    "data": "2026-12-17",
     "paginas_no_indice": 15,
     "rastreadas": 0,
-    "erros": 0,
+    "erros": 2,
     "bloqueadas_robots": 0,
     "links_recebidos": 14
   },
   "cota_envio": {
     "__type": "UrlSubmissionQuota:#Microsoft.Bing.Webmaster.Api",
-    "DailyQuota": 65,
-    "MonthlyQuota": 1465
+    "DailyQuota": 59,
+    "MonthlyQuota": 1359
   }
 }

@@ -1,44 +1,15 @@
 {
-  "atualizado": "2026-12-17T22:16:28",
+  "atualizado": "2026-12-18T14:18:30",
   "paginas": [
     {
       "url": "https://brasmed.de/",
       "nota": 100,
       "lcp": "1.2 s",
-      "cls": "0.031",
+      "cls": "0",
       "tbt": "0 ms",
       "fcp": "1.1 s",
       "dicas": [],
       "auditorias": {
-        "network-dependency-tree-insight": {
-          "titulo": "Network dependency tree",
-          "valor": null,
-          "nota": 0,
-          "itens": [
-            "",
-            "",
-            ""
-          ]
-        },
-        "unsized-images": {
-          "titulo": "Image elements do not have explicit `width` and `height`",
-          "valor": null,
-          "nota": 0.5,
-          "itens": [
-            "https://brasmed.de/wp-content/uploads/2026/12/brasmed-logo_marca-3.png"
-          ]
-        },
-        "render-blocking-insight": {
-          "titulo": "Render-blocking requests",
-          "valor": "Est savings of 110 ms",
-          "nota": 0,
-          "itens": [
-            "https://brasmed.de/wp-content/cache/min/1/wp-content/themes/generatepress/assets/css/components/font-icons.min.css?ver=1797545703",
-            "https://brasmed.de/wp-content/themes/generatepress/assets/css/mobile.min.css?ver=3.6.1",
-            "https://brasmed.de/wp-content/themes/generatepress/assets/css/unsemantic-grid.min.css?ver=3.6.1",
-            "https://brasmed.de/wp-content/themes/generatepress/assets/css/style.min.css?ver=3.6.1"
-          ]
-        },
         "image-delivery-insight": {
           "titulo": "Improve image delivery",
           "valor": "Est savings of 25 KiB",
@@ -48,44 +19,6 @@
             "https://brasmed.de/wp-content/uploads/2026/12/lebensmittel-mit-vitamin-c-cover-768x432.jpg",
             "https://brasmed.de/wp-content/uploads/2026/12/baker-zyste-symptome-ursachen-behandlung-cover-768x432.jpg"
           ]
-        }
-      }
-    },
-    {
-      "url": "https://brasmed.de/gesundheit-wellness-kaufratgeber-2027/",
-      "nota": 100,
-      "lcp": "1.1 s",
-      "cls": "0",
-      "tbt": "0 ms",
-      "fcp": "1.1 s",
-      "dicas": [],
-      "auditorias": {
-        "unsized-images": {
-          "titulo": "Image elements do not have explicit `width` and `height`",
-          "valor": null,
-          "nota": 0.5,
-          "itens": [
-            "https://brasmed.de/wp-content/uploads/2026/12/brasmed-logo_marca-3.png"
-          ]
-        },
-        "render-blocking-insight": {
-          "titulo": "Render-blocking requests",
-          "valor": "Est savings of 90 ms",
-          "nota": 0,
-          "itens": [
-            "https://brasmed.de/wp-content/themes/generatepress/assets/css/mobile.min.css?ver=3.6.1",
-            "https://brasmed.de/wp-content/themes/generatepress/assets/css/style.min.css?ver=3.6.1",
-            "https://brasmed.de/wp-content/themes/generatepress/assets/css/unsemantic-grid.min.css?ver=3.6.1",
-            "https://brasmed.de/wp-content/cache/min/1/wp-content/themes/generatepress/assets/css/components/font-icons.min.css?ver=1797545703"
-          ]
-        },
-        "image-delivery-insight": {
-          "titulo": "Improve image delivery",
-          "valor": "Est savings of 14 KiB",
-          "nota": 0.5,
-          "itens": [
-            "https://brasmed.de/wp-content/uploads/2026/12/brasmed-logo_marca-3.png"
-          ]
         },
         "network-dependency-tree-insight": {
           "titulo": "Network dependency tree",
@@ -96,18 +29,18 @@
             "",
             ""
           ]
-        }
-      }
-    },
-    {
-      "url": "https://brasmed.de/luftreiniger-allergie-test/",
-      "nota": 100,
-      "lcp": "1.2 s",
-      "cls": "0.031",
-      "tbt": "0 ms",
-      "fcp": "1.2 s",
-      "dicas": [],
-      "auditorias": {
+        },
+        "render-blocking-insight": {
+          "titulo": "Render-blocking requests",
+          "valor": "Est savings of 110 ms",
+          "nota": 0,
+          "itens": [
+            "https://brasmed.de/wp-content/themes/generatepress/assets/css/style.min.css?ver=3.6.1",
+            "https://brasmed.de/wp-content/cache/min/1/wp-content/themes/generatepress/assets/css/components/font-icons.min.css?ver=1797603324",
+            "https://brasmed.de/wp-content/themes/generatepress/assets/css/mobile.min.css?ver=3.6.1",
+            "https://brasmed.de/wp-content/themes/generatepress/assets/css/unsemantic-grid.min.css?ver=3.6.1"
+          ]
+        },
         "unsized-images": {
           "titulo": "Image elements do not have explicit `width` and `height`",
           "valor": null,
@@ -115,23 +48,83 @@
           "itens": [
             "https://brasmed.de/wp-content/uploads/2026/12/brasmed-logo_marca-3.png"
           ]
+        }
+      }
+    },
+    {
+      "url": "https://brasmed.de/rueckenschmerzen-unten-ursachen-behandlung/",
+      "nota": 100,
+      "lcp": "1.4 s",
+      "cls": "0.031",
+      "tbt": "0 ms",
+      "fcp": "1.2 s",
+      "dicas": [],
+      "auditorias": {
+        "network-dependency-tree-insight": {
+          "titulo": "Network dependency tree",
+          "valor": null,
+          "nota": 0,
+          "itens": [
+            "",
+            "",
+            ""
+          ]
         },
         "image-delivery-insight": {
           "titulo": "Improve image delivery",
-          "valor": "Est savings of 21 KiB",
+          "valor": "Est savings of 23 KiB",
           "nota": 0.5,
           "itens": [
             "https://brasmed.de/wp-content/uploads/2026/12/brasmed-logo_marca-3.png",
-            "https://brasmed.de/wp-content/uploads/2026/12/luftreiniger-allergie-test-top.jpg"
+            "https://brasmed.de/wp-content/uploads/2026/12/rueckenschmerzen-unten-ursachen-behandlung-3.jpg"
           ]
         },
         "render-blocking-insight": {
           "titulo": "Render-blocking requests",
-          "valor": "Est savings of 120 ms",
+          "valor": "Est savings of 90 ms",
           "nota": 0,
           "itens": [
             "https://brasmed.de/wp-content/themes/generatepress/assets/css/style.min.css?ver=3.6.1",
-            "https://brasmed.de/wp-content/cache/min/1/wp-content/themes/generatepress/assets/css/components/font-icons.min.css?ver=1797545703",
+            "https://brasmed.de/wp-content/themes/generatepress/assets/css/unsemantic-grid.min.css?ver=3.6.1",
+            "https://brasmed.de/wp-content/cache/min/1/wp-content/themes/generatepress/assets/css/components/font-icons.min.css?ver=1797603324",
+            "https://brasmed.de/wp-content/themes/generatepress/assets/css/mobile.min.css?ver=3.6.1"
+          ]
+        },
+        "unsized-images": {
+          "titulo": "Image elements do not have explicit `width` and `height`",
+          "valor": null,
+          "nota": 0.5,
+          "itens": [
+            "https://brasmed.de/wp-content/uploads/2026/12/brasmed-logo_marca-3.png"
+          ]
+        }
+      }
+    },
+    {
+      "url": "https://brasmed.de/yoga-fur-einsteiger-welcher-kurs-passt/",
+      "nota": 100,
+      "lcp": "1.4 s",
+      "cls": "0.031",
+      "tbt": "0 ms",
+      "fcp": "1.2 s",
+      "dicas": [],
+      "auditorias": {
+        "image-delivery-insight": {
+          "titulo": "Improve image delivery",
+          "valor": "Est savings of 31 KiB",
+          "nota": 0.5,
+          "itens": [
+            "https://brasmed.de/wp-content/uploads/2026/12/ds-yoga-praevention.png",
+            "https://brasmed.de/wp-content/uploads/2026/12/brasmed-logo_marca-3.png"
+          ]
+        },
+        "render-blocking-insight": {
+          "titulo": "Render-blocking requests",
+          "valor": "Est savings of 80 ms",
+          "nota": 0,
+          "itens": [
+            "https://brasmed.de/wp-content/cache/min/1/wp-content/themes/generatepress/assets/css/components/font-icons.min.css?ver=1797603324",
+            "https://brasmed.de/wp-content/themes/generatepress/assets/css/style.min.css?ver=3.6.1",
             "https://brasmed.de/wp-content/themes/generatepress/assets/css/mobile.min.css?ver=3.6.1",
             "https://brasmed.de/wp-content/themes/generatepress/assets/css/unsemantic-grid.min.css?ver=3.6.1"
           ]
@@ -144,6 +137,14 @@
             "",
             "",
             ""
+          ]
+        },
+        "unsized-images": {
+          "titulo": "Image elements do not have explicit `width` and `height`",
+          "valor": null,
+          "nota": 0.5,
+          "itens": [
+            "https://brasmed.de/wp-content/uploads/2026/12/brasmed-logo_marca-3.png"
           ]
         }
       }

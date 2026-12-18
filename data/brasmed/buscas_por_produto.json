@@ -1,28 +1,61 @@
 {
   "fonte": "dataforseo",
-  "criado": "2026-12-18T04:16:23",
+  "criado": "2026-12-18T14:12:37",
   "pautas": [
     {
-      "keyword": "prostata",
-      "product_id": "ds-vigorsana",
-      "volume": 74000,
-      "difficulty": 30,
+      "keyword": "tinnitus was hilft",
+      "product_id": "ds-tinnitus-coach",
+      "volume": null,
+      "difficulty": null,
       "intent": "informational",
-      "article_type": "guia",
-      "angle": "Männer ab 50: was Prostata-Beschwerden bedeuten und wie Männergesundheit im Alltag unterstützt werden kann",
-      "category": "Männergesundheit",
-      "why": "Leser mit Prostatabeschwerden suchen nach Ursachen und natürlichen Unterstützungsmöglichkeiten, die direkt zu einem Männergesundheits-Produkt führen."
+      "article_type": "guia de selbsthilfe",
+      "angle": "Was bei Tinnitus wirklich hilft: Selbsthilfe, Entspannung und strukturierte Programme im Überblick",
+      "category": "Tinnitus",
+      "why": "Leser mit Ohrgeräuschen suchen aktiv nach Hilfe; ein strukturiertes Selbsthilfeprogramm wie der Tinnitus Coach ist die naheliegende Lösung."
     },
     {
-      "keyword": "prostatavergrößerung",
-      "product_id": "ds-vigorsana",
-      "volume": 22200,
+      "keyword": "Mission Angstfrei Erfahrungen",
+      "product_id": "ds-mission-angstfrei",
+      "volume": null,
+      "difficulty": null,
+      "intent": "review",
+      "article_type": "review de produto",
+      "angle": "Mission Angstfrei 2.0 im Test: Was der Kurs bei Panikattacken und Angst leistet",
+      "category": "Angst & Panik",
+      "why": "Quem já pesquisa experiências com o programa está próximo da decisão de compra."
+    },
+    {
+      "keyword": "panikattacke was tun",
+      "product_id": "ds-mission-angstfrei",
+      "volume": 9900,
       "difficulty": 50,
+      "intent": "informational",
+      "article_type": "guia prático",
+      "angle": "Was tun bei einer Panikattacke: Sofortmaßnahmen und langfristige Strategien gegen Angst",
+      "category": "Angst & Panik",
+      "why": "Betroffene suchen Soforthilfe; ein angstlösendes Programm wie Mission Angstfrei bietet den nächsten Schritt."
+    },
+    {
+      "keyword": "yoga für anfänger",
+      "product_id": "ds-yoga-praevention",
+      "volume": 6600,
+      "difficulty": 30,
       "intent": "commercial",
-      "article_type": "ratgeber",
-      "angle": "Vergrößerte Prostata: Symptome, Ursachen und ergänzende Maßnahmen zur Vitalität des Mannes",
-      "category": "Männergesundheit",
-      "why": "Wer nach Prostatavergrößerung sucht, sucht oft nach ergänzenden Präparaten zur Männergesundheit."
+      "article_type": "guia para iniciantes",
+      "angle": "Yoga für Anfänger: Die ersten Schritte und warum ein Online-Präventionskurs den Einstieg erleichtert",
+      "category": "Yoga & Pilates",
+      "why": "Anfänger suchen Orientierung und strukturierten Einstieg, den ein Online-Präventionskurs liefert."
+    },
+    {
+      "keyword": "rückenschmerzen übungen",
+      "product_id": "ds-yoga-praevention",
+      "volume": 2400,
+      "difficulty": 50,
+      "intent": "transactional",
+      "article_type": "guia de exercícios",
+      "angle": "Übungen gegen Rückenschmerzen zum Mitmachen: Welche Bewegungen wirklich helfen",
+      "category": "Rücken & Gelenke",
+      "why": "Wer Rückenübungen sucht, braucht eine geführte Routine – der Yoga-Präventionskurs passt direkt."
     },
     {
       "keyword": "vergrößerte prostata",
@@ -30,65 +63,109 @@
       "volume": 12100,
       "difficulty": 50,
       "intent": "commercial",
-      "article_type": "produkttest",
-      "angle": "NuProstate im Check: Zusammensetzung, Anwendung und was bei vergrößerter Prostata realistisch ist",
-      "category": "Prostata",
-      "why": "Direkte Problemsuche nach vergrößerter Prostata, Leser prüfen natürliche Kapseln als Option."
+      "article_type": "guia de prostata",
+      "angle": "Vergrößerte Prostata: Symptome, Ursachen und natürliche Unterstützung mit Nahrungsergänzung",
+      "category": "Männergesundheit",
+      "why": "Betroffene mit Harndrang suchen natürliche Optionen; NuProstate adressiert genau diese Beschwerden."
     },
     {
       "keyword": "prostata natürlich",
       "product_id": "wv-prostaktiv",
       "volume": null,
       "difficulty": null,
-      "intent": "transactional",
-      "article_type": "produkttest",
-      "angle": "ProstAktiv und Co.: Welche natürlichen Prostata-Kapseln halten, was sie enthalten und für wen sie passen",
-      "category": "Prostata",
-      "why": "Die Suche nach natürlicher Prostata-Unterstützung zielt direkt auf Kapsel-Präparate wie ProstAktiv."
+      "intent": "commercial",
+      "article_type": "guia de prostata",
+      "angle": "Prostata natürlich unterstützen: Was Kapseln leisten können und worauf man achten sollte",
+      "category": "Männergesundheit",
+      "why": "Die Suche nach natürlicher Prostatapflege führt direkt zu Prostata-Kapseln wie ProstAktiv."
     },
     {
-      "keyword": "Blutzucker senken natürlich",
+      "keyword": "moringa abnehmen",
+      "product_id": "np-moringa-actives",
+      "volume": null,
+      "difficulty": null,
+      "intent": "commercial",
+      "article_type": "review de produto",
+      "angle": "Moringa zum Abnehmen: Was die Studienlage sagt und welche Präparate sich lohnen",
+      "category": "Abnehmen",
+      "why": "Leser, die Moringa zum Abnehmen suchen, sind kaufbereit; Moringa Actives ist das passende Produkt."
+    },
+    {
+      "keyword": "blutzucker senken natürlich",
       "product_id": "np-sugar-control",
       "volume": null,
       "difficulty": null,
       "intent": "commercial",
-      "article_type": "produkttest",
-      "angle": "Blutzucker natürlich senken: Was die Ernährung leistet und welche Nahrungsergänzung unterstützen kann",
-      "category": "Blutzucker",
-      "why": "Leser mit erhöhten Blutzuckerwerten suchen aktiv nach natürlichen Unterstützungen, die zum Präparat führen."
+      "article_type": "guia de blutzucker",
+      "angle": "Blutzucker natürlich senken: Ernährung, Bewegung und unterstützende Nahrungsergänzung",
+      "category": "Stoffwechsel",
+      "why": "Wer natürliche Blutzuckersenkung sucht, ist offen für ein unterstützendes Präparat wie Sugar Control."
     },
     {
-      "keyword": "blutzuckerwerte",
-      "product_id": "np-sugar-control",
-      "volume": 49500,
-      "difficulty": 30,
-      "intent": "informational",
-      "article_type": "guia",
-      "angle": "Blutzuckerwerte richtig einordnen und wann Ergänzungen wie Sugar Control sinnvoll sein können",
-      "category": "Blutzucker",
-      "why": "Hohe Suchlast mit niedriger Schwierigkeit; Leser auf der Suche nach Werten landen beim Thema Blutzuckerkontrolle."
-    },
-    {
-      "keyword": "cholesterin senken hausmittel",
+      "keyword": "cholesterin senken natürlich",
       "product_id": "np-lipid-control",
-      "volume": 6600,
+      "volume": 5400,
+      "difficulty": 70,
+      "intent": "commercial",
+      "article_type": "guia de cholesterin",
+      "angle": "Cholesterin natürlich senken: Lebensmittel, Lebensstil und Lipid Control im Check",
+      "category": "Herz & Gefäße",
+      "why": "Die Suche nach natürlicher Cholesterinsenkung führt direkt zu Lipid Control Plus."
+    },
+    {
+      "keyword": "innere unruhe",
+      "product_id": "np-nuvialab-relax",
+      "volume": 12100,
       "difficulty": 50,
       "intent": "commercial",
-      "article_type": "ratgeber",
-      "angle": "Cholesterin senken: Hausmittel, Ernährung und unterstützende Präparate im Überblick",
-      "category": "Herz und Gefäße",
-      "why": "Hausmittel-Suchende sind offen für ergänzende Präparate wie Lipid Control Plus."
+      "article_type": "guia de entspannung",
+      "angle": "Innere Unruhe verstehen und lindern: Ursachen, Sofortmaßnahmen und unterstützende Mittel",
+      "category": "Stress & Entspannung",
+      "why": "Wer innere Unruhe spürt, sucht Linderung; NuviaLab Relax zielt auf genau dieses Problem."
     },
     {
-      "keyword": "ldl cholesterin",
-      "product_id": "np-lipid-control",
-      "volume": 22200,
-      "difficulty": 30,
+      "keyword": "stoffwechsel anregen",
+      "product_id": "wv-curcuma-complex",
+      "volume": 27100,
+      "difficulty": 70,
+      "intent": "commercial",
+      "article_type": "guia de stoffwechsel",
+      "angle": "Stoffwechsel anregen: Alltagstipps und warum Kurkuma-Präparate unterstützen können",
+      "category": "Abnehmen",
+      "why": "Leser mit Stoffwechselfrage sind offen für Unterstützung; Curcuma Complex passt zum Thema."
+    },
+    {
+      "keyword": "blasenentzündung vorbeugen",
+      "product_id": "wv-cystobact",
+      "volume": null,
+      "difficulty": null,
+      "intent": "commercial",
+      "article_type": "guia de blase",
+      "angle": "Blasenentzündung vorbeugen: Verhaltenstipps und unterstützende Präparate im Vergleich",
+      "category": "Harnwege",
+      "why": "Wer Vorbeugung sucht, ist empfänglich für ein Präparat wie Cystobact oder Uticarin."
+    },
+    {
+      "keyword": "gelenkschmerzen was hilft",
+      "product_id": "wv-artroflex-active",
+      "volume": null,
+      "difficulty": null,
       "intent": "informational",
-      "article_type": "guia",
-      "angle": "LDL-Cholesterin verstehen und welche Lebensstil- und Nahrungsergänzungs-Ansätze unterstützen können",
-      "category": "Herz und Gefäße",
-      "why": "Hohe Suchlast und geringe Schwierigkeit; Leser suchen Erklärung und Unterstützung zur Blutfett-Regulation."
+      "article_type": "guia de gelenke",
+      "angle": "Gelenkschmerzen: Was wirklich hilft – von Bewegung bis zur Ernährung und Nahrungsergänzung",
+      "category": "Rücken & Gelenke",
+      "why": "Betroffene suchen Lösungen; Artroflex Active ist eine naheliegende unterstützende Option."
+    },
+    {
+      "keyword": "Darmflora aufbauen",
+      "product_id": "ds-magen-darm-edition",
+      "volume": null,
+      "difficulty": null,
+      "intent": "commercial",
+      "article_type": "guia de darmgesundheit",
+      "angle": "Darmflora aufbauen: Ernährung, Probiotika und das Magen-Darm-Programm im Überblick",
+      "category": "Darmgesundheit",
+      "why": "Leser, die ihre Darmflora aufbauen wollen, sind bereit für ein gezieltes Programm wie die Magen Darm Edition."
     }
   ]
 }

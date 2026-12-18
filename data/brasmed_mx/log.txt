@@ -1535,3 +1535,57 @@ requests.exceptions.HTTPError: 500 Server Error: Internal Server Error for url: 
 [2026-12-18T04:19:16] Buscas por produto: 8 pautas (dataforseo)
 [2026-12-18T04:20:07] DataForSEO: 80 palavras com volume e dificuldade
 [2026-12-18T04:20:29] 30 pautas novas adicionadas em queue.json
+[2026-12-18T16:27:37] Atualizando https://brasmed.com.mx/caida-cabello-mujer-causas-sintomas-tratamientos/ (keyword: caída de cabello en mujeres, 3060 palavras hoje)
+[2026-12-18T16:27:37] == Artigo: 'caída de cabello en mujeres'
+[2026-12-18T16:27:37] Produto: Locerin
+[2026-12-18T16:27:38] NeuronWriter indisponivel (429 Client Error: Too Many Requests for url: https://app.neuronwriter.com/neuron-api/0.5/writer/new-query); usando briefing proprio
+[2026-12-18T16:27:38] Briefing proprio pronto: 51 termos, meta ~2800 palavras
+[2026-12-18T16:30:36] acoes auto https://brasmed.com.mx/caida-cabello-mujer-causas-sintomas-tratamientos/: Resposta cortada (max_tokens); aumente max_tokens | saida=12000 blocos=['thinking'] chars=0 fim=''
+[2026-12-18T16:31:55] == Artigo: 'diabetes tipo 2'
+[2026-12-18T16:31:55] Produto: Clave Diabetes
+[2026-12-18T16:31:58] Pulado: 'diabetes tipo 2' tem a mesma intencao de busca de https://brasmed.com.mx/diabetes-tipo-2-sintomas-causas-control/
+[2026-12-18T16:31:58] == Artigo: 'estrés'
+[2026-12-18T16:31:58] Produto: Restilen
+[2026-12-18T16:32:01] Pulado: 'estrés' tem a mesma intencao de busca de https://brasmed.com.mx/estres-sintomas-causas-como-controlarlo/
+[2026-12-18T16:32:01] == Artigo: 'síntomas de ansiedad'
+[2026-12-18T16:32:01] Produto: Restilen
+[2026-12-18T16:32:05] NeuronWriter indisponivel (429 Client Error: Too Many Requests for url: https://app.neuronwriter.com/neuron-api/0.5/writer/new-query); usando briefing proprio
+[2026-12-18T16:32:39] Briefing proprio pronto: 53 termos, meta ~2800 palavras
+[2026-12-18T16:35:58] Rascunho escrito: 1758 palavras
+[2026-12-18T16:35:58] Rodada 0: nota=82.4 | palavras=1758 | promessas proibidas=0
+[2026-12-18T16:35:58] Termos do NeuronWriter faltando: 12 -> temblores, trastorno de ansiedad por separación, consumo de alcohol, dolor de cabeza, factores de riesgo, dificultad para concentrarse, Tratamiento y qué hacer, Preguntas frecuentes, Organización Mundial de la Salud, Mayo Clinic, National Institute of Mental Health, Benzodiacepinas
+[2026-12-18T16:36:38] Revisado: Se añadieron secciones nuevas sobre temblores, dolor de cabeza, dificultad para concentrarse, factores de riesgo (incluido consumo de alcohol), trastorno de ansiedad por separación, benzodiacepinas, t
+[2026-12-18T16:36:38] Rodada 1: nota=100.0 | palavras=2728 | promessas proibidas=0
+[2026-12-18T16:36:49] Imagens: capa + 3 imagens no corpo
+[2026-12-18T16:36:49] Publicacao direta BLOQUEADA pela trava de qualidade (frases de promessa proibidas): fica como rascunho
+[2026-12-18T16:36:53] WordPress: post 1251 salvo como 'draft'
+[2026-12-18T16:36:53] == Artigo: 'dieta para diabéticos'
+[2026-12-18T16:36:53] Produto: 380 Recetas Saludables Sin Azúcar y Sin Gluten
+[2026-12-18T16:36:58] NeuronWriter indisponivel (429 Client Error: Too Many Requests for url: https://app.neuronwriter.com/neuron-api/0.5/writer/new-query); usando briefing proprio
+[2026-12-18T16:37:36] Briefing proprio pronto: 55 termos, meta ~2800 palavras
+[2026-12-18T16:41:01] == Artigo: 'niveles de glucosa'
+[2026-12-18T16:41:01] Produto: NuviaLab Sugar Control
+[2026-12-18T16:41:05] NeuronWriter indisponivel (429 Client Error: Too Many Requests for url: https://app.neuronwriter.com/neuron-api/0.5/writer/new-query); usando briefing proprio
+[2026-12-18T16:41:37] Briefing proprio pronto: 52 termos, meta ~2800 palavras
+[2026-12-18T16:44:52] Rascunho escrito: 1531 palavras
+[2026-12-18T16:44:52] Rodada 0: nota=64.6 | palavras=1531 | promessas proibidas=0
+[2026-12-18T16:44:52] Termos do NeuronWriter faltando: 28 -> conversión de mg/dL a mmol/L, rango normal, valores normales, nivel adecuado, tabla de glucosa, prueba de glucosa en ayunas, curva de tolerancia a la glucosa, glucosa 2 horas después de comer, glucosa posprandial, monitoreo continuo de glucosa, sensor de glucosa, metas de control glucémico, control de la diabetes, alimentación saludable, ayuno de 8 horas
+[2026-12-18T16:45:41] Revisao cortada (max_tokens) na rodada 0; seguindo com o texto atual
+[2026-12-18T16:45:50] Imagens: capa + 3 imagens no corpo
+[2026-12-18T16:45:50] Publicacao direta BLOQUEADA pela trava de qualidade (texto curto): fica como rascunho
+[2026-12-18T16:45:52] WordPress: post 1257 salvo como 'draft'
+[2026-12-18T16:45:52] == Artigo: 'cansancio'
+[2026-12-18T16:45:52] Produto: Restilen
+[2026-12-18T16:45:56] NeuronWriter indisponivel (429 Client Error: Too Many Requests for url: https://app.neuronwriter.com/neuron-api/0.5/writer/new-query); usando briefing proprio
+[2026-12-18T16:46:28] Briefing proprio pronto: 54 termos, meta ~2600 palavras
+[2026-12-18T16:49:39] == Artigo: 'comidas para diabeticos'
+[2026-12-18T16:49:39] Produto: 380 Recetas Saludables Sin Azúcar y Sin Gluten
+[2026-12-18T16:49:44] NeuronWriter indisponivel (429 Client Error: Too Many Requests for url: https://app.neuronwriter.com/neuron-api/0.5/writer/new-query); usando briefing proprio
+[2026-12-18T16:50:14] Briefing proprio pronto: 53 termos, meta ~2800 palavras
+[2026-12-18T16:52:41] Rascunho escrito: 1004 palavras
+[2026-12-18T16:52:41] Rodada 0: nota=45.1 | palavras=1004 | promessas proibidas=0
+[2026-12-18T16:52:41] Termos do NeuronWriter faltando: 46 -> control de la glucosa, azúcar en la sangre, índice glucémico, carga glucémica, hidratos de carbono, fibra dietética, fibra soluble, grasas saturadas, ácidos grasos omega 3, frijoles, tortilla de harina integral, agua natural, porción, plato del bien comer, sustituto de azúcar
+[2026-12-18T16:53:19] Revisado: Se agregaron 8 secciones nuevas con H2 y H3 después de los encabezados existentes: control de la glucosa, hemoglobina glucosilada, hipoglucemia e hiperglucemia, guías oficiales (NOM-015-SSA2, Federaci
+[2026-12-18T16:53:19] Rodada 1: nota=85.7 | palavras=2132 | promessas proibidas=0
+[2026-12-18T16:53:23] Imagens: capa + 3 imagens no corpo
+[2026-12-18T16:53:24] WordPress: post 1259 salvo como 'publish'
