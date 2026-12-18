@@ -1598,3 +1598,18 @@ requests.exceptions.HTTPError: 500 Server Error: Internal Server Error for url: 
 [2026-12-18T21:12:05] capa 1185: 500 Server Error: Internal Server Error for url: https://brasmed.com.mx/wp-json/wp/v2/posts/1185
 [2026-12-18T21:12:11] capa 1209: 500 Server Error: Internal Server Error for url: https://brasmed.com.mx/wp-json/wp/v2/posts/1209
 [2026-12-18T21:12:23] capa 1231: 500 Server Error: Internal Server Error for url: https://brasmed.com.mx/wp-json/wp/v2/posts/1231
+[2026-12-18T22:47:58] == Artigo: 'dieta para diabéticos'
+[2026-12-18T22:47:58] Produto: 380 Recetas Saludables Sin Azúcar y Sin Gluten
+[2026-12-18T22:48:02] NeuronWriter indisponivel (429 Client Error: Too Many Requests for url: https://app.neuronwriter.com/neuron-api/0.5/writer/new-query); usando briefing proprio
+[2026-12-18T22:48:02] Briefing proprio pronto: 55 termos, meta ~2800 palavras
+[2026-12-18T22:51:10] == Artigo: 'cansancio'
+[2026-12-18T22:51:10] Produto: Restilen
+[2026-12-18T22:51:14] NeuronWriter indisponivel (429 Client Error: Too Many Requests for url: https://app.neuronwriter.com/neuron-api/0.5/writer/new-query); usando briefing proprio
+[2026-12-18T22:51:14] Briefing proprio pronto: 54 termos, meta ~2600 palavras
+[2026-12-18T22:54:12] Rascunho escrito: 1928 palavras
+[2026-12-18T22:54:12] Rodada 0: nota=78.9 | palavras=1928 | promessas proibidas=0
+[2026-12-18T22:54:12] Termos do NeuronWriter faltando: 16 -> fatiga física, fatiga mental, fatiga emocional, somnolencia, insomnio, embarazo, menopausia, efectos secundarios, dolor de cabeza, sistema inmunitario, hábitos de vida, Análisis de sangre y estudios para encontrar la causa, Cuándo acudir al médico, Diabetes mellitus, Escala de Intensidad del Cansancio
+[2026-12-18T22:54:46] Revisado: Se añadieron 9 secciones nuevas (fatiga física, mental y emocional; insomnio y somnolencia; embarazo y menopausia; diabetes mellitus; análisis de sangre y estudios; hábitos de vida y sistema inmunitar
+[2026-12-18T22:54:46] Rodada 1: nota=98.7 | palavras=2914 | promessas proibidas=0
+[2026-12-18T22:54:53] Imagens: capa + 3 imagens no corpo
+[2026-12-18T22:54:57] WordPress: post 1518 salvo como 'publish'

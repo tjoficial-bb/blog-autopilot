@@ -1,6 +1,6 @@
 {
   "fonte": "dataforseo",
-  "criado": "2026-12-18T14:12:37",
+  "criado": "2026-12-18T22:06:06",
   "pautas": [
     {
       "keyword": "tinnitus was hilft",
@@ -8,32 +8,21 @@
       "volume": null,
       "difficulty": null,
       "intent": "informational",
-      "article_type": "guia de selbsthilfe",
-      "angle": "Was bei Tinnitus wirklich hilft: Selbsthilfe, Entspannung und strukturierte Programme im Überblick",
+      "article_type": "guia de solucao",
+      "angle": "O que realmente ajuda gegen Tinnitus: Selbsthilfe, Stressabbau und ein strukturierter Online-Kurs als Option",
       "category": "Tinnitus",
-      "why": "Leser mit Ohrgeräuschen suchen aktiv nach Hilfe; ein strukturiertes Selbsthilfeprogramm wie der Tinnitus Coach ist die naheliegende Lösung."
+      "why": "Quem pesquisa 'tinnitus was hilft' busca alivio concreto e pode ser levado ao Tinnitus Coach como metodo de autoajuda."
     },
     {
-      "keyword": "Mission Angstfrei Erfahrungen",
+      "keyword": "angst überwinden",
       "product_id": "ds-mission-angstfrei",
       "volume": null,
       "difficulty": null,
-      "intent": "review",
-      "article_type": "review de produto",
-      "angle": "Mission Angstfrei 2.0 im Test: Was der Kurs bei Panikattacken und Angst leistet",
-      "category": "Angst & Panik",
-      "why": "Quem já pesquisa experiências com o programa está próximo da decisão de compra."
-    },
-    {
-      "keyword": "panikattacke was tun",
-      "product_id": "ds-mission-angstfrei",
-      "volume": 9900,
-      "difficulty": 50,
       "intent": "informational",
-      "article_type": "guia prático",
-      "angle": "Was tun bei einer Panikattacke: Sofortmaßnahmen und langfristige Strategien gegen Angst",
-      "category": "Angst & Panik",
-      "why": "Betroffene suchen Soforthilfe; ein angstlösendes Programm wie Mission Angstfrei bietet den nächsten Schritt."
+      "article_type": "guia de solucao",
+      "angle": "Angst überwinden Schritt für Schritt: Ursachen verstehen, Übungen anwenden und das Programm Mission Angstfrei 2.0 als strukturierte Hilfe vorstellen",
+      "category": "Angst",
+      "why": "Leitor que quer superar angst tem exatamente o problema que o Mission Angstfrei 2.0 atende."
     },
     {
       "keyword": "yoga für anfänger",
@@ -42,64 +31,86 @@
       "difficulty": 30,
       "intent": "commercial",
       "article_type": "guia para iniciantes",
-      "angle": "Yoga für Anfänger: Die ersten Schritte und warum ein Online-Präventionskurs den Einstieg erleichtert",
-      "category": "Yoga & Pilates",
-      "why": "Anfänger suchen Orientierung und strukturierten Einstieg, den ein Online-Präventionskurs liefert."
+      "angle": "Yoga für Anfänger: die wichtigsten Grundübungen und warum ein Online-Präventionskurs den Einstieg erleichtert",
+      "category": "Yoga",
+      "why": "Iniciantes em yoga buscam um caminho guiado, que o curso online oferece."
     },
     {
-      "keyword": "rückenschmerzen übungen",
+      "keyword": "übungen für den unteren rücken",
       "product_id": "ds-yoga-praevention",
-      "volume": 2400,
+      "volume": 27100,
       "difficulty": 50,
-      "intent": "transactional",
-      "article_type": "guia de exercícios",
-      "angle": "Übungen gegen Rückenschmerzen zum Mitmachen: Welche Bewegungen wirklich helfen",
-      "category": "Rücken & Gelenke",
-      "why": "Wer Rückenübungen sucht, braucht eine geführte Routine – der Yoga-Präventionskurs passt direkt."
+      "intent": "informational",
+      "article_type": "guia de exercicios",
+      "angle": "Übungen für den unteren Rücken zu Hause, mit Hinweis auf den Yoga-Präventionskurs für regelmäßiges Training",
+      "category": "Rückenschmerzen",
+      "why": "Quem sofre com dor lombar procura exercicios regulares, que o curso de prevencao cobre."
     },
     {
-      "keyword": "vergrößerte prostata",
+      "keyword": "prostatavergrößerung",
       "product_id": "np-nuprostate",
-      "volume": 12100,
+      "volume": 22200,
+      "difficulty": 50,
+      "intent": "informational",
+      "article_type": "guia de saude masculina",
+      "angle": "Prostatavergrößerung verstehen: Symptome, Ursachen und natürliche Unterstützung wie NuProstate im Überblick",
+      "category": "Prostata",
+      "why": "Homens com prostata aumentada buscam apoio natural para harndrang e sintomas, perfil do NuProstate."
+    },
+    {
+      "keyword": "vergrößerte prostata symptome",
+      "product_id": "wv-prostaktiv",
+      "volume": 1900,
+      "difficulty": 50,
+      "intent": "informational",
+      "article_type": "guia de sintomas",
+      "angle": "Vergrößerte Prostata: typische Symptome erkennen und was man ergänzend tun kann, inklusive ProstAktiv",
+      "category": "Prostata",
+      "why": "Leitor que reconhece sintomas quer saber o que pode ajudar, o que leva ao ProstAktiv."
+    },
+    {
+      "keyword": "übungen gegen innere unruhe",
+      "product_id": "np-nuvialab-relax",
+      "volume": 30,
+      "difficulty": 50,
+      "intent": "informational",
+      "article_type": "guia pratico",
+      "angle": "Übungen gegen innere Unruhe: Atem- und Entspannungstechniken, und Nahrungsergänzung NuviaLab Relax als Unterstützung",
+      "category": "Stress & Entspannung",
+      "why": "Quem sente innere Unruhe busca alivio imediato e pode considerar o NuviaLab Relax."
+    },
+    {
+      "keyword": "abnehmen ohne diät",
+      "product_id": "ds-schlank-ohne-diaet",
+      "volume": null,
+      "difficulty": null,
+      "intent": "commercial",
+      "article_type": "guia de abordagem",
+      "angle": "Abnehmen ohne Diät: Ernährungsumstellung statt Verzicht, und wie ein strukturierter Abnehmkurs dabei hilft",
+      "category": "Abnehmen",
+      "why": "Quem quer emagrecer sem dieta procura metodo pratico, perfil do Abnehmkurs Schlank ohne Diät."
+    },
+    {
+      "keyword": "ketogene diät",
+      "product_id": "ds-ketosana",
+      "volume": 90500,
       "difficulty": 50,
       "intent": "commercial",
-      "article_type": "guia de prostata",
-      "angle": "Vergrößerte Prostata: Symptome, Ursachen und natürliche Unterstützung mit Nahrungsergänzung",
-      "category": "Männergesundheit",
-      "why": "Betroffene mit Harndrang suchen natürliche Optionen; NuProstate adressiert genau diese Beschwerden."
-    },
-    {
-      "keyword": "prostata natürlich",
-      "product_id": "wv-prostaktiv",
-      "volume": null,
-      "difficulty": null,
-      "intent": "commercial",
-      "article_type": "guia de prostata",
-      "angle": "Prostata natürlich unterstützen: Was Kapseln leisten können und worauf man achten sollte",
-      "category": "Männergesundheit",
-      "why": "Die Suche nach natürlicher Prostatapflege führt direkt zu Prostata-Kapseln wie ProstAktiv."
-    },
-    {
-      "keyword": "moringa abnehmen",
-      "product_id": "np-moringa-actives",
-      "volume": null,
-      "difficulty": null,
-      "intent": "commercial",
-      "article_type": "review de produto",
-      "angle": "Moringa zum Abnehmen: Was die Studienlage sagt und welche Präparate sich lohnen",
+      "article_type": "guia de dieta",
+      "angle": "Ketogene Diät: Grundlagen, Ablauf und Erfahrungen, mit Vorstellung von KetoSana als Begleitprodukt",
       "category": "Abnehmen",
-      "why": "Leser, die Moringa zum Abnehmen suchen, sind kaufbereit; Moringa Actives ist das passende Produkt."
+      "why": "Leitor interessado em keto busca apoio para iniciar a dieta, o que leva ao KetoSana."
     },
     {
-      "keyword": "blutzucker senken natürlich",
-      "product_id": "np-sugar-control",
-      "volume": null,
-      "difficulty": null,
+      "keyword": "stoffwechsel anregen",
+      "product_id": "ds-metabosana",
+      "volume": 27100,
+      "difficulty": 70,
       "intent": "commercial",
-      "article_type": "guia de blutzucker",
-      "angle": "Blutzucker natürlich senken: Ernährung, Bewegung und unterstützende Nahrungsergänzung",
+      "article_type": "guia de solucao",
+      "angle": "Stoffwechsel anregen: Alltagstipps, Bewegung und Ernährung, plus Einordnung von MetaboSana",
       "category": "Stoffwechsel",
-      "why": "Wer natürliche Blutzuckersenkung sucht, ist offen für ein unterstützendes Präparat wie Sugar Control."
+      "why": "Quem busca anregen do Stoffwechsel procura solucao direta, perfil do MetaboSana."
     },
     {
       "keyword": "cholesterin senken natürlich",
@@ -107,65 +118,175 @@
       "volume": 5400,
       "difficulty": 70,
       "intent": "commercial",
-      "article_type": "guia de cholesterin",
-      "angle": "Cholesterin natürlich senken: Lebensmittel, Lebensstil und Lipid Control im Check",
-      "category": "Herz & Gefäße",
-      "why": "Die Suche nach natürlicher Cholesterinsenkung führt direkt zu Lipid Control Plus."
+      "article_type": "guia natural",
+      "angle": "Cholesterin senken natürlich: Ernährung, Bewegung und Nahrungsergänzung Lipid Control Plus im Vergleich",
+      "category": "Cholesterin",
+      "why": "Leitor que quer baixar colesterol naturalmente busca suporte, perfil do Lipid Control Plus."
     },
     {
-      "keyword": "innere unruhe",
-      "product_id": "np-nuvialab-relax",
-      "volume": 12100,
-      "difficulty": 50,
-      "intent": "commercial",
-      "article_type": "guia de entspannung",
-      "angle": "Innere Unruhe verstehen und lindern: Ursachen, Sofortmaßnahmen und unterstützende Mittel",
-      "category": "Stress & Entspannung",
-      "why": "Wer innere Unruhe spürt, sucht Linderung; NuviaLab Relax zielt auf genau dieses Problem."
-    },
-    {
-      "keyword": "stoffwechsel anregen",
-      "product_id": "wv-curcuma-complex",
-      "volume": 27100,
+      "keyword": "blutzucker senken natürlich",
+      "product_id": "dc-gluconol",
+      "volume": 5400,
       "difficulty": 70,
       "intent": "commercial",
-      "article_type": "guia de stoffwechsel",
-      "angle": "Stoffwechsel anregen: Alltagstipps und warum Kurkuma-Präparate unterstützen können",
-      "category": "Abnehmen",
-      "why": "Leser mit Stoffwechselfrage sind offen für Unterstützung; Curcuma Complex passt zum Thema."
+      "article_type": "guia natural",
+      "angle": "Blutzucker natürlich senken: Lebensmittel, Bewegung und Ergänzungen wie Gluconol im Überblick",
+      "category": "Blutzucker",
+      "why": "Quem quer reduzir glicemia naturalmente procura apoio, perfil do Gluconol."
     },
     {
-      "keyword": "blasenentzündung vorbeugen",
-      "product_id": "wv-cystobact",
-      "volume": null,
-      "difficulty": null,
-      "intent": "commercial",
-      "article_type": "guia de blase",
-      "angle": "Blasenentzündung vorbeugen: Verhaltenstipps und unterstützende Präparate im Vergleich",
-      "category": "Harnwege",
-      "why": "Wer Vorbeugung sucht, ist empfänglich für ein Präparat wie Cystobact oder Uticarin."
+      "keyword": "gelenkschmerzen",
+      "product_id": "dc-32035",
+      "volume": 74000,
+      "difficulty": 50,
+      "intent": "informational",
+      "article_type": "guia de sintomas",
+      "angle": "Gelenkschmerzen: Ursachen, Hausmittel und unterstützende Präparate wie Osteomed",
+      "category": "Gelenke",
+      "why": "Leitor com dor articular busca alivio e pode considerar o Osteomed."
     },
     {
-      "keyword": "gelenkschmerzen was hilft",
-      "product_id": "wv-artroflex-active",
+      "keyword": "knie schmerzen",
+      "product_id": "np-nuvialab-flex",
       "volume": null,
       "difficulty": null,
       "intent": "informational",
-      "article_type": "guia de gelenke",
-      "angle": "Gelenkschmerzen: Was wirklich hilft – von Bewegung bis zur Ernährung und Nahrungsergänzung",
-      "category": "Rücken & Gelenke",
-      "why": "Betroffene suchen Lösungen; Artroflex Active ist eine naheliegende unterstützende Option."
+      "article_type": "guia de solucao",
+      "angle": "Knie schmerzen lindern: Übungen, Alltagstipps und die Ergänzung NuviaLab Flex",
+      "category": "Gelenke",
+      "why": "Quem sofre com dor no joelho busca alívio, perfil do NuviaLab Flex."
+    },
+    {
+      "keyword": "Immunsystem stärken",
+      "product_id": "np-nuvialab-immune",
+      "volume": 27100,
+      "difficulty": 70,
+      "intent": "commercial",
+      "article_type": "guia pratico",
+      "angle": "Immunsystem stärken im Alltag: Schlaf, Ernährung, Bewegung und NuviaLab Immune als Unterstützung",
+      "category": "Immunsystem",
+      "why": "Leitor que quer reforçar a imunidade busca solução prática, perfil do NuviaLab Immune."
+    },
+    {
+      "keyword": "Blasenentzündung Hausmittel",
+      "product_id": "ac-40584",
+      "volume": null,
+      "difficulty": null,
+      "intent": "informational",
+      "article_type": "guia de sintomas",
+      "angle": "Blasenentzündung Hausmittel und Symptome: was man selbst tun kann und wann zum Arzt gehen",
+      "category": "Blase",
+      "why": "Quem busca hausmittel gegen Blasenentzündung é o público do Cortitron."
+    },
+    {
+      "keyword": "Gelenkschmerzen Tabletten",
+      "product_id": "ac-39760",
+      "volume": null,
+      "difficulty": null,
+      "intent": "commercial",
+      "article_type": "guia comparativo",
+      "angle": "Gelenkschmerzen Tabletten im Vergleich: Wirkstoffe, Grenzen und Präparat Congelum als Option",
+      "category": "Gelenke",
+      "why": "Leitor que busca tabletten contra dor articular pode ser levado ao Congelum."
+    },
+    {
+      "keyword": "Sehkraft verbessern",
+      "product_id": "ac-38931",
+      "volume": null,
+      "difficulty": null,
+      "intent": "informational",
+      "article_type": "guia de solucao",
+      "angle": "Sehkraft verbessern: Augenübungen, Ernährung und Nahrungsergänzung Upvision im Überblick",
+      "category": "Augen",
+      "why": "Quem quer melhorar a visão procura suplemento, perfil do Upvision."
+    },
+    {
+      "keyword": "Krampfadern Hausmittel",
+      "product_id": "ac-35969",
+      "volume": null,
+      "difficulty": null,
+      "intent": "informational",
+      "article_type": "guia de hausmittel",
+      "angle": "Krampfadern Hausmittel: Bewegung, Hochlagern und Creme Veniselle als Ergänzung",
+      "category": "Venen",
+      "why": "Leitor que busca hausmittel para varizes pode ser levado ao Veniselle."
+    },
+    {
+      "keyword": "Fußpilz Hausmittel",
+      "product_id": "ac-35968",
+      "volume": null,
+      "difficulty": null,
+      "intent": "informational",
+      "article_type": "guia de hausmittel",
+      "angle": "Fußpilz Hausmittel und Behandlung: was hilft wirklich und die Creme Foot Trooper als Option",
+      "category": "Hautpilz",
+      "why": "Quem busca hausmittel contra fungos nos pés é o público do Foot Trooper."
+    },
+    {
+      "keyword": "Schuppenflechte natürlich behandeln",
+      "product_id": "ac-38189",
+      "volume": null,
+      "difficulty": null,
+      "intent": "informational",
+      "article_type": "guia de tratamento",
+      "angle": "Schuppenflechte natürlich behandeln: Pflege, Ernährung und die Salbe Yenki Derm im Überblick",
+      "category": "Haut",
+      "why": "Leitor com psoríase busca tratamento natural, perfil do Yenki Derm."
+    },
+    {
+      "keyword": "Anti-Aging Hautpflege",
+      "product_id": "ac-11722",
+      "volume": null,
+      "difficulty": null,
+      "intent": "commercial",
+      "article_type": "guia de cuidado",
+      "angle": "Anti-Aging Hautpflege: Routine, Inhaltsstoffe und Energy Beauty Bar als Ergänzung",
+      "category": "Hautpflege",
+      "why": "Quem busca cuidados anti-aging procura produtos, perfil do Energy Beauty Bar."
+    },
+    {
+      "keyword": "männergesundheit",
+      "product_id": "ds-vigorsana",
+      "volume": null,
+      "difficulty": null,
+      "intent": "informational",
+      "article_type": "guia de saude masculina",
+      "angle": "Männergesundheit ab 50: Vorsorge, Prostata und Vitalität, mit Vorstellung von VigorSana",
+      "category": "Männergesundheit",
+      "why": "Homens nessa faixa etária buscam orientação e suporte, perfil do VigorSana."
+    },
+    {
+      "keyword": "Moringa Wirkung",
+      "product_id": "np-moringa-actives",
+      "volume": 27100,
+      "difficulty": 70,
+      "intent": "review",
+      "article_type": "review de produto",
+      "angle": "Moringa Wirkung: was die Studienlage sagt und Erfahrungen mit Moringa Actives",
+      "category": "Moringa",
+      "why": "Quem pesquisa a wirkung da moringa quer avaliação, o que leva ao Moringa Actives."
     },
     {
       "keyword": "Darmflora aufbauen",
       "product_id": "ds-magen-darm-edition",
       "volume": null,
       "difficulty": null,
-      "intent": "commercial",
-      "article_type": "guia de darmgesundheit",
-      "angle": "Darmflora aufbauen: Ernährung, Probiotika und das Magen-Darm-Programm im Überblick",
-      "category": "Darmgesundheit",
-      "why": "Leser, die ihre Darmflora aufbauen wollen, sind bereit für ein gezieltes Programm wie die Magen Darm Edition."
+      "intent": "informational",
+      "article_type": "guia de solucao",
+      "angle": "Darmflora aufbauen: Ernährung, Probiotika und das Programm Zurück zum Ursprung Magen Darm Edition",
+      "category": "Darm",
+      "why": "Leitor que quer reconstruir a flora intestinal busca um plano, perfil do programa Magen Darm Edition."
+    },
+    {
+      "keyword": "Verstopfung was tun",
+      "product_id": "ds-magen-darm-edition",
+      "volume": null,
+      "difficulty": null,
+      "intent": "informational",
+      "article_type": "guia de solucao",
+      "angle": "Verstopfung was tun: Sofortmaßnahmen, Ernährung und der Ansatz der Magen Darm Edition",
+      "category": "Darm",
+      "why": "Quem sofre com prisão de ventre busca alivio, o que leva ao programa Magen Darm Edition."
     }
   ]
 }

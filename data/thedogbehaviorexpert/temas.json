@@ -1,5 +1,5 @@
 {
-  "nucleo": "Comportamento e treinamento de cães para tutores nos EUA, com foco em resolver problemas do dia a dia, principalmente para donos de primeira viagem e de cães adotados.",
+  "nucleo": "Comportamento e treinamento de cães para tutores nos EUA, com foco em resolver problemas do dia a dia, especialmente para tutores de primeira viagem e donos de cães adotados.",
   "proibidos": [
     "financas, investimentos, previdencia, emprestimos, cartao de credito, ganhar dinheiro",
     "criptomoedas e apostas",
@@ -8,7 +8,7 @@
     "armas, drogas e medicamentos com receita para compra",
     "assuntos sem relacao com o publico do site (carros, tecnologia, games, viagens)"
   ],
-  "atualizado": "2026-12-14T05:41:21",
+  "atualizado": "2026-12-18T23:07:40",
   "propostas": [
     {
       "categoria": "Puppy Training",
@@ -465,6 +465,214 @@
       "sugerido": "2026-12-14T05:41:21",
       "automatico": true,
       "decidido": "2026-12-18T17:11:34"
+    },
+    {
+      "categoria": "New Dog Owner Starter Guide",
+      "descricao": "Essential checklists, supplies and first-week advice for people bringing home a new dog.",
+      "distancia": 1,
+      "por_que": "O público é formado por tutores de primeira viagem e de cães adotados, que precisam de um guia geral antes de chegar aos problemas específicos de comportamento.",
+      "seeds": [
+        "first time dog owner checklist",
+        "what do i need for a new dog",
+        "first week with a new dog",
+        "new dog essentials list",
+        "how to prepare your home for a dog"
+      ],
+      "produtos": "Kits iniciais, comedouros, identificadores e câmeras para monitorar o cão. Petcube na Awin, Brain Training for Dogs e produtos da Amazon Associates.",
+      "buscas": 280,
+      "status": "proposta",
+      "sugerido": "2026-12-18T23:07:40"
+    },
+    {
+      "categoria": "Dog Breeds & Breed Behavior",
+      "descricao": "Breed temperament, energy levels and behavior traits to help owners understand and choose the right dog.",
+      "distancia": 1,
+      "por_que": "Quem busca comportamento também pesquisa por que a raça dele age de certa forma e qual raça combina com seu estilo de vida.",
+      "seeds": [
+        "best dog breeds for first time owners",
+        "why does my border collie nip",
+        "most energetic dog breeds",
+        "calmest dog breeds for apartments",
+        "breed temperament chart"
+      ],
+      "produtos": "Brain Training for Dogs, livros sobre raças, brinquedos de enriquecimento por nível de energia e coleiras. Amazon Associates.",
+      "buscas": 2620,
+      "status": "proposta",
+      "sugerido": "2026-12-18T23:07:40"
+    },
+    {
+      "categoria": "Jumping, Begging & Bad Habits",
+      "descricao": "How to stop common annoying behaviors like jumping on guests, begging at the table and counter surfing.",
+      "distancia": 1,
+      "por_que": "Esses problemas aparecem logo depois de latido e mastigação, e o mesmo tutor busca a solução.",
+      "seeds": [
+        "how to stop dog jumping on people",
+        "stop dog begging at table",
+        "dog counter surfing fix",
+        "dog pulling on couch bad habits",
+        "how to stop dog stealing food"
+      ],
+      "produtos": "Brain Training for Dogs (curso online), tapetes de lamber, comedouros lentos, portões e petiscos de treino. Amazon e o programa do curso.",
+      "buscas": 1950,
+      "status": "proposta",
+      "sugerido": "2026-12-18T23:07:40"
+    },
+    {
+      "categoria": "Recall Training & Off-Leash Control",
+      "descricao": "Teaching a reliable recall, long-line training and safe off-leash habits.",
+      "distancia": 1,
+      "por_que": "Tutores com cães que fogem ou ignoram o chamado precisam de treino e de segurança para não perderem o animal.",
+      "seeds": [
+        "how to teach dog to come when called",
+        "dog recall training",
+        "long line training for dogs",
+        "dog runs away off leash",
+        "best treats for recall training"
+      ],
+      "produtos": "Brain Training for Dogs, guias longas, apitos de treino, petiscos de alto valor e Petcube GPS Tracker (Awin).",
+      "buscas": 3900,
+      "status": "proposta",
+      "sugerido": "2026-12-18T23:07:40"
+    },
+    {
+      "categoria": "Dog Hydration & Water Fountains",
+      "descricao": "How much water dogs need, signs of dehydration and the best ways to encourage drinking.",
+      "distancia": 1,
+      "por_que": "Donos preocupados com saúde e rotina do cão buscam como fazê-lo beber mais água, em casa ou em passeios.",
+      "seeds": [
+        "how much water should a dog drink",
+        "dog not drinking water",
+        "are pet water fountains worth it",
+        "signs of dehydration in dogs",
+        "best water fountain for dogs"
+      ],
+      "produtos": "Petcube Pet Fountain (Awin, Petcube US), bebedouros portáteis e tigelas antiderrapantes.",
+      "buscas": 10320,
+      "status": "ativo",
+      "sugerido": "2026-12-18T23:07:40",
+      "automatico": true,
+      "decidido": "2026-12-18T23:07:40"
+    },
+    {
+      "categoria": "Dog Weight Management",
+      "descricao": "Healthy weight, portion control and safe ways to help overweight dogs slim down.",
+      "distancia": 2,
+      "por_que": "O mesmo tutor que se preocupa com alimentação e exercício também quer saber se o cão está acima do peso.",
+      "seeds": [
+        "how to tell if my dog is overweight",
+        "how much should i feed my dog",
+        "dog weight loss tips",
+        "low calorie dog treats",
+        "slow feeder bowl for dogs"
+      ],
+      "produtos": "Comedouros lentos, petiscos de baixa caloria, balanças para pets e brinquedos de atividade. Amazon Associates; PawBiotix pode ser citado no contexto de bem-estar geral.",
+      "buscas": 41730,
+      "status": "proposta",
+      "sugerido": "2026-12-18T23:07:40"
+    },
+    {
+      "categoria": "Dog Supplements & Vitamins",
+      "descricao": "Guides to over-the-counter supplements such as probiotics, omega-3 and multivitamins for dogs.",
+      "distancia": 1,
+      "por_que": "Tutores interessados em saúde intestinal e calma do cão costumam pesquisar suplementos de venda livre.",
+      "seeds": [
+        "do dogs need vitamins",
+        "best probiotic for dogs",
+        "omega 3 for dogs benefits",
+        "dog multivitamin worth it",
+        "dog supplements for skin and coat"
+      ],
+      "produtos": "PawBiotix (probiótico), UltraK9 Pro e suplementos de venda livre como ômega-3 e multivitaminas na Amazon. Evitar medicamentos com receita.",
+      "buscas": 17190,
+      "status": "ativo",
+      "sugerido": "2026-12-18T23:07:40",
+      "automatico": true,
+      "decidido": "2026-12-18T23:07:40"
+    },
+    {
+      "categoria": "Flea, Tick & Parasite Prevention",
+      "descricao": "Understanding fleas, ticks and worms and how to prevent infestations at home and outdoors.",
+      "distancia": 2,
+      "por_que": "É uma dúvida frequente de quem cuida da higiene e dos passeios do cão, ligada ao conforto e ao comportamento de coceira.",
+      "seeds": [
+        "how to tell if dog has fleas",
+        "tick prevention for dogs",
+        "how to remove a tick from a dog",
+        "flea comb for dogs",
+        "how to get rid of fleas in the house"
+      ],
+      "produtos": "Pentes antipulgas, coleiras e sprays de venda livre, removedores de carrapato e aspiradores na Amazon Associates. Evitar remédios com receita.",
+      "buscas": 71300,
+      "status": "proposta",
+      "sugerido": "2026-12-18T23:07:40"
+    },
+    {
+      "categoria": "Pet Hair & Odor Control",
+      "descricao": "Keeping a home clean with shedding, dog smells and accidents under control.",
+      "distancia": 2,
+      "por_que": "Todo tutor convive com pelos e cheiros, e esse conteúdo atende também quem já lê sobre xixi fora do lugar e higiene.",
+      "seeds": [
+        "how to get rid of dog smell in house",
+        "best vacuum for dog hair",
+        "how to remove pet hair from couch",
+        "enzyme cleaner for dog urine",
+        "how to reduce dog shedding"
+      ],
+      "produtos": "Aspiradores para pelos, limpadores enzimáticos, capas de sofá e escovas. Amazon Associates.",
+      "buscas": 38120,
+      "status": "proposta",
+      "sugerido": "2026-12-18T23:07:40"
+    },
+    {
+      "categoria": "Dog Weather Safety & Seasonal Care",
+      "descricao": "Protecting dogs from heat, cold, rain and seasonal hazards.",
+      "distancia": 2,
+      "por_que": "Passeios e exercícios dependem do clima, e o tutor busca proteger o cão em cada estação.",
+      "seeds": [
+        "how hot is too hot to walk a dog",
+        "dog heatstroke signs",
+        "how cold is too cold for dogs",
+        "do dogs need winter coats",
+        "cooling mat for dogs"
+      ],
+      "produtos": "Tapetes refrescantes, casacos, botinhas, protetores de patas e bebedouros portáteis. Amazon e Petcube Pet Fountain (Awin).",
+      "buscas": 45470,
+      "status": "proposta",
+      "sugerido": "2026-12-18T23:07:40"
+    },
+    {
+      "categoria": "Dog First Aid & Basic Health",
+      "descricao": "Everyday health checks, first aid basics and when to call the vet.",
+      "distancia": 2,
+      "por_que": "Tutores de primeira viagem têm muitas dúvidas sobre sinais de alerta e cuidados básicos de saúde.",
+      "seeds": [
+        "dog first aid kit list",
+        "when to take dog to the vet",
+        "normal dog temperature",
+        "dog limping what to do",
+        "how to check dog vitals at home"
+      ],
+      "produtos": "Kits de primeiros socorros, termômetros para pets, cones de recuperação e câmeras Petcube (Awin) para monitorar o cão. Sem medicamentos com receita.",
+      "buscas": 22570,
+      "status": "proposta",
+      "sugerido": "2026-12-18T23:07:40"
+    },
+    {
+      "categoria": "Dog Boarding, Daycare & Pet Sitters",
+      "descricao": "How to choose daycare, boarding or a sitter and prepare a dog for time away from home.",
+      "distancia": 2,
+      "por_que": "Quem lida com ansiedade de separação e deixa o cão sozinho também precisa de alternativas de cuidado e de monitoramento.",
+      "seeds": [
+        "how to choose a dog daycare",
+        "is dog boarding stressful for dogs",
+        "how to prepare dog for a pet sitter",
+        "questions to ask dog boarding facility",
+        "how to leave dog home alone safely"
+      ],
+      "produtos": "Petcube pet cameras (Awin, Petcube US), identificadores com QR code, petiscos de enriquecimento e bolsas de viagem na Amazon.",
+      "buscas": 10,
+      "status": "proposta",
+      "sugerido": "2026-12-18T23:07:40"
     }
   ]
 }

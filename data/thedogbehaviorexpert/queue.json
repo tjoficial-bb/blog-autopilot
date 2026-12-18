@@ -1,26 +1,5 @@
 [
   {
-    "keyword": "Furbo Dog Camera review",
-    "secondary": [
-      "Furbo camera review for barking",
-      "Furbo vs Petcube review",
-      "Furbo treat tossing review"
-    ],
-    "intent": "commercial",
-    "article_type": "guia de compra",
-    "layout": "produto",
-    "angle": "Review independente do produto: Furbo Dog Camera Pet Camera with Treat Tossing",
-    "why": "Muitas buscas de tutores que deixam caes sozinhos e querem monitorar comportamento, mas com ticket acima da faixa ideal em algumas versoes.",
-    "priority": 100,
-    "product_id": "",
-    "category": "",
-    "volume": 40,
-    "difficulty": "media",
-    "cpc": null,
-    "origem": "amazon-produto",
-    "added_at": "2026-12-14T13:50:07"
-  },
-  {
     "keyword": "Benebone Wishbone review",
     "secondary": [
       "Benebone Wishbone Durable Dog Chew Toy for review"
@@ -237,6 +216,21 @@
     "origem": "buscas_por_produto"
   },
   {
+    "keyword": "arthritis",
+    "product_id": "mw-ultrak9-pro",
+    "volume": 301000,
+    "difficulty": 30,
+    "intent": "informational",
+    "article_type": "guia de saude",
+    "angle": "Artrite em caes: sinais, cuidados com articulacoes e como suplementos de joint e nutricao entram na rotina (foco em caes, nao em humanos)",
+    "category": "Dog Health",
+    "why": "A busca generica por artrite tem grande volume; direcionada a caes com dor articular, leva ao UltraK9 Pro, que cobre suporte articular e nutricional.",
+    "secondary": [],
+    "priority": 1,
+    "added_at": "2026-12-18T23:03:11",
+    "origem": "buscas_por_produto"
+  },
+  {
     "keyword": "brain",
     "product_id": "cb-brain-training-for-dogs",
     "volume": 301000,
@@ -249,6 +243,21 @@
     "secondary": [],
     "priority": 1,
     "added_at": "2026-12-18T04:24:56",
+    "origem": "buscas_por_produto"
+  },
+  {
+    "keyword": "constipation",
+    "product_id": "mw-pawbiotix",
+    "volume": 246000,
+    "difficulty": 30,
+    "intent": "informational",
+    "article_type": "guia de saude",
+    "angle": "Constipacao em caes: causas, sinais de alerta e como probioticos e saude intestinal ajudam a regular o transito (foco em caes)",
+    "category": "Dog Health",
+    "why": "Caes com constipacao ou problemas intestinais buscam solucoes para o trato digestivo, o que leva ao PawBiotix, um probiotico focado em gut health.",
+    "secondary": [],
+    "priority": 1,
+    "added_at": "2026-12-18T23:03:11",
     "origem": "buscas_por_produto"
   },
   {
@@ -461,6 +470,26 @@
     "added_at": "2026-12-18T17:12:26"
   },
   {
+    "keyword": "best probiotic for dogs",
+    "secondary": [
+      "best dog probiotic",
+      "top probiotics for dogs",
+      "probiotic for dogs buying guide"
+    ],
+    "intent": "comparison",
+    "article_type": "lista comparativa com critérios de escolha",
+    "angle": "Comparar tipos de probióticos para cães (cepas, formato em pó, mastigável, cápsula) e definir critérios objetivos como cepas identificadas, garantia de UFC e transparência do fabricante, sem ranking baseado em promessas de saúde.",
+    "why": "É a palavra de maior volume da lista, 14.800 buscas/mês, com CPC de US$ 16,75. Dificuldade 70, mas o volume e o CPC justificam uma peça comparativa bem feita. Cuidado para não repetir as variações da mesma busca em outros artigos.",
+    "priority": 4,
+    "category": "Dog Supplements & Vitamins",
+    "product_id": "cb-brain-training-for-dogs",
+    "volume": 14800,
+    "difficulty": 70,
+    "cpc": 16.75,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-18T23:08:32"
+  },
+  {
     "keyword": "gps tracking device for dogs",
     "secondary": [],
     "intent": "commercial",
@@ -538,6 +567,26 @@
     "cpc": 0.59,
     "origem": "nicho-novo",
     "added_at": "2026-12-14T05:42:06"
+  },
+  {
+    "keyword": "probiotics for diarrhea in dogs",
+    "secondary": [
+      "dog probiotic for loose stool",
+      "when to use probiotics for dogs with diarrhea",
+      "dog diarrhea probiotic vet"
+    ],
+    "intent": "informational",
+    "article_type": "guia com quando procurar veterinário",
+    "angle": "Explicar o que probióticos podem e não podem fazer na diarreia canina, sinais de alerta que exigem consulta imediata e como conversar com o veterinário antes de dar qualquer produto. Sem promessas de cura.",
+    "why": "Volume de 9.900 buscas/mês e CPC de US$ 16,54, um dos maiores da lista. Dificuldade 70, então exige conteúdo muito bem estruturado e fontes confiáveis. Tema de saúde, por isso o tom precisa ser cauteloso.",
+    "priority": 3,
+    "category": "Dog Supplements & Vitamins",
+    "product_id": "cb-brain-training-for-dogs",
+    "volume": 9900,
+    "difficulty": 70,
+    "cpc": 16.54,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-18T23:08:32"
   },
   {
     "keyword": "can dogs get poison ivy",
@@ -833,6 +882,26 @@
     "added_at": "2026-12-14T00:51:21"
   },
   {
+    "keyword": "veterinarian recommended probiotics for dogs",
+    "secondary": [
+      "vet recommended dog probiotics",
+      "what does vet recommended mean on dog supplements",
+      "ask vet about probiotics for dogs"
+    ],
+    "intent": "informational",
+    "article_type": "guia prático sobre como conversar com o veterinário",
+    "angle": "Esclarecer o que 'recomendado por veterinários' costuma significar (e o que não significa), quais perguntas levar à consulta e quando a recomendação de um profissional deve prevalecer sobre a de um rótulo.",
+    "why": "Volume de 3.600 buscas/mês e CPC de US$ 22,00, o mais alto entre as palavras de volume relevante. Dificuldade 70. Ângulo honesto e informativo, adequado a um tema de saúde, e diferente de uma lista de produtos.",
+    "priority": 5,
+    "category": "Dog Supplements & Vitamins",
+    "product_id": "cb-brain-training-for-dogs",
+    "volume": 3600,
+    "difficulty": 70,
+    "cpc": 22.0,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-18T23:08:32"
+  },
+  {
     "keyword": "flowers safe for dogs",
     "secondary": [
       "flowers not toxic to dogs",
@@ -870,6 +939,26 @@
     "assunto": "marca produto",
     "origem": "funil",
     "added_at": "2026-12-16T15:10:08"
+  },
+  {
+    "keyword": "signs of dehydration in dogs",
+    "secondary": [
+      "dehydrated dog signs",
+      "dehydration symptoms in dogs",
+      "canine dehydration symptoms"
+    ],
+    "intent": "informational",
+    "article_type": "Checklist de sinais",
+    "angle": "Lista de sinais de desidratação (gengivas secas, pele que demora a voltar, letargia, olhos fundos) com o que observar em casa e quando procurar emergência veterinária. Tom informativo, sem prometer diagnóstico.",
+    "why": "2.400 buscas/mês e CPC de US$ 5,94. Tema de saúde, então o texto precisa ser honesto e indicar o veterinário em sinais graves.",
+    "priority": 2,
+    "category": "Dog Hydration & Water Fountains",
+    "product_id": "cb-brain-training-for-dogs",
+    "volume": 2400,
+    "difficulty": 30,
+    "cpc": 5.94,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-18T23:08:04"
   },
   {
     "keyword": "anxiety in dogs symptoms",
@@ -1182,6 +1271,26 @@
     "added_at": "2026-12-14T05:42:06"
   },
   {
+    "keyword": "dehydrated gums in dogs",
+    "secondary": [
+      "dog dehydration gums",
+      "dehydration in dogs gums",
+      "dog gums dry"
+    ],
+    "intent": "informational",
+    "article_type": "Tutorial de checagem em casa",
+    "angle": "Passo a passo para checar a umidade e a cor das gengivas e o teste de retorno capilar, com fotos de referência e o que cada resultado pode sugerir. Deixa claro que o teste não substitui exame veterinário.",
+    "why": "880 buscas/mês com CPC de US$ 22,50, o maior valor da lista. Tem intenção clara de checagem prática e boa chance de conteúdo útil e diferenciado.",
+    "priority": 5,
+    "category": "Dog Hydration & Water Fountains",
+    "product_id": "cb-brain-training-for-dogs",
+    "volume": 880,
+    "difficulty": 30,
+    "cpc": 22.5,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-18T23:08:04"
+  },
+  {
     "keyword": "what can cause brain fog",
     "secondary": [],
     "intent": "informational",
@@ -1474,6 +1583,26 @@
     "added_at": "2026-12-14T00:52:26"
   },
   {
+    "keyword": "best gut health supplement for dogs",
+    "secondary": [
+      "digestive supplement for dogs",
+      "prebiotic vs probiotic for dogs",
+      "digestive enzymes for dogs"
+    ],
+    "intent": "comparison",
+    "article_type": "lista comparativa de categorias (probióticos, prebióticos, enzimas, fibras)",
+    "angle": "Diferenciar prebióticos, probióticos, enzimas digestivas e fibras, mostrar em que situações cada categoria é usada e quando a causa do problema digestivo deve ser investigada pelo veterinário antes de qualquer suplemento.",
+    "why": "CPC de US$ 21,89, o mais alto da lista, com 320 buscas/mês. Dificuldade 70. Ângulo diferente das comparações de probióticos, porque cobre a categoria digestiva como um todo, sem repetir a mesma palavra-chave.",
+    "priority": 8,
+    "category": "Dog Supplements & Vitamins",
+    "product_id": "mw-pawbiotix",
+    "volume": 320,
+    "difficulty": 70,
+    "cpc": 21.89,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-18T23:08:32"
+  },
+  {
     "keyword": "why do i have brain fog all the time",
     "secondary": [],
     "intent": "informational",
@@ -1626,6 +1755,26 @@
     "assunto": "causas lupus",
     "origem": "funil",
     "added_at": "2026-12-16T17:13:11"
+  },
+  {
+    "keyword": "what vitamins do dogs need",
+    "secondary": [
+      "essential vitamins for dogs",
+      "vitamin requirements for dogs",
+      "do dogs need a multivitamin"
+    ],
+    "intent": "informational",
+    "article_type": "guia completo com tabela de vitaminas essenciais",
+    "angle": "Mostrar quais vitaminas são essenciais para cães adultos e filhotes, o que uma dieta completa e balanceada já costuma fornecer e por que suplementar sem necessidade pode ser arriscado.",
+    "why": "Dificuldade 50 e 210 buscas/mês, com CPC alto de US$ 11,41. Tema educativo que sustenta a categoria de multivitamínicos e a leitura de rótulos.",
+    "priority": 2,
+    "category": "Dog Supplements & Vitamins",
+    "product_id": "cb-brain-training-for-dogs",
+    "volume": 210,
+    "difficulty": 50,
+    "cpc": 11.41,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-18T23:08:32"
   },
   {
     "keyword": "fresh dog food for sensitive stomach",
@@ -2856,6 +3005,26 @@
     "added_at": "2026-12-14T00:51:21"
   },
   {
+    "keyword": "how much water should a dog drink a day",
+    "secondary": [
+      "how much water should a dog drink",
+      "how much water does a dog need per day",
+      "dog water intake by weight"
+    ],
+    "intent": "informational",
+    "article_type": "Guia completo",
+    "angle": "Quanto de água um cachorro precisa por dia, com uma tabela orientativa por peso e fatores que mudam a necessidade (calor, exercício, comida seca vs. úmida), sempre com a ressalva de consultar o veterinário.",
+    "why": "Maior volume do grupo (2.900/mês) e CPC de US$ 3,67. Dificuldade 30 é a menor da lista, então não há nenhuma palavra abaixo de 25. Serve de pilar da categoria.",
+    "priority": 1,
+    "category": "Dog Hydration & Water Fountains",
+    "product_id": null,
+    "volume": 2900,
+    "difficulty": 30,
+    "cpc": 3.67,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-18T23:08:04"
+  },
+  {
     "keyword": "how to teach a dog to fetch",
     "secondary": [
       "how do you teach a dog to fetch",
@@ -2995,6 +3164,26 @@
     "added_at": "2026-12-13T05:34:39"
   },
   {
+    "keyword": "dog not eating but drinking water",
+    "secondary": [
+      "dog is drinking water but not eating",
+      "dog won t eat but drinks water",
+      "dog drinks water but won t eat"
+    ],
+    "intent": "informational",
+    "article_type": "Guia de causas e quando ir ao veterinário",
+    "angle": "Explica por que um cão bebe água mas não come (dor, náusea, problema dental, estresse, doença de fundo) e separa o que pode esperar algumas horas do que exige consulta urgente. Linguagem cautelosa e sem diagnóstico.",
+    "why": "1.900 buscas/mês e CPC de US$ 11,80, um dos mais altos do grupo. Tema sensível (saúde), então o ângulo precisa ser informativo e indicar o veterinário.",
+    "priority": 4,
+    "category": "Dog Hydration & Water Fountains",
+    "product_id": null,
+    "volume": 1900,
+    "difficulty": 30,
+    "cpc": 11.8,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-18T23:08:04"
+  },
+  {
     "keyword": "how much is a dog dental cleaning",
     "secondary": [
       "how much does teeth cleaning for dogs cost",
@@ -3013,6 +3202,26 @@
     "cpc": 24.42,
     "origem": "nicho-novo",
     "added_at": "2026-12-14T00:52:26"
+  },
+  {
+    "keyword": "dog supplements for skin and coat",
+    "secondary": [
+      "skin and coat supplement for dogs",
+      "dog skin health supplement",
+      "ingredients for dog skin and coat"
+    ],
+    "intent": "informational",
+    "article_type": "guia com lista de ingredientes e o que observar no rótulo",
+    "angle": "Apresentar os ingredientes mais comuns em suplementos para pele e pelagem (ômega-3, biotina, zinco), o que as evidências sustentam e o que não sustentam, e por que coceira persistente exige avaliação veterinária.",
+    "why": "Volume de 1.900 buscas/mês e CPC de US$ 15,30. Dificuldade 70. Tema com boa demanda comercial, mas precisa de tom informativo, já que envolve saúde e promessas exageradas são comuns no nicho.",
+    "priority": 6,
+    "category": "Dog Supplements & Vitamins",
+    "product_id": null,
+    "volume": 1900,
+    "difficulty": 70,
+    "cpc": 15.3,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-18T23:08:32"
   },
   {
     "keyword": "how long can a puppy hold its pee",
@@ -3073,6 +3282,26 @@
     "cpc": 5.86,
     "origem": "nicho-novo",
     "added_at": "2026-12-14T00:52:26"
+  },
+  {
+    "keyword": "dog not drinking water",
+    "secondary": [
+      "dog is not drinking",
+      "dog does not drink water",
+      "dog stop drinking water"
+    ],
+    "intent": "informational",
+    "article_type": "Guia com dicas práticas",
+    "angle": "Possíveis causas de um cão que deixa de beber (calor, mudança de ração, dor bucal, mudança de rotina) e formas práticas de incentivar a ingestão, como tigelas em vários pontos e água em temperatura agradável. Sem promessas de cura.",
+    "why": "1.600 buscas/mês com CPC de US$ 4,29. É o gancho principal da parte de 'encourage drinking' pedida na categoria, e a intenção é de ajuda prática.",
+    "priority": 3,
+    "category": "Dog Hydration & Water Fountains",
+    "product_id": null,
+    "volume": 1600,
+    "difficulty": 30,
+    "cpc": 4.29,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-18T23:08:04"
   },
   {
     "keyword": "how to fix dog separation anxiety",
@@ -3271,6 +3500,26 @@
     "added_at": "2026-12-16T06:32:55"
   },
   {
+    "keyword": "salmon oil benefits",
+    "secondary": [
+      "salmon oil for dogs",
+      "is salmon oil good for dogs",
+      "fish oil benefits for dogs"
+    ],
+    "intent": "informational",
+    "article_type": "guia completo (o que é, benefícios, riscos, como escolher)",
+    "angle": "Explicar o que a pesquisa diz sobre óleo de salmão para cães (pele, pelagem, inflamação), com limites honestos, sinais de excesso de gordura e a orientação de confirmar a dose com o veterinário.",
+    "why": "Dificuldade 50, a menor da lista (nenhuma palavra chega a 25). Volume de 720 buscas/mês e CPC de US$ 1,90, bom para AdSense. Abre a categoria com um tema de baixa concorrência.",
+    "priority": 1,
+    "category": "Dog Supplements & Vitamins",
+    "product_id": null,
+    "volume": 720,
+    "difficulty": 50,
+    "cpc": 1.9,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-18T23:08:32"
+  },
+  {
     "keyword": "how long can you leave a dog alone",
     "secondary": [
       "how long can i leave my dog alone",
@@ -3430,6 +3679,26 @@
     "added_at": "2026-12-14T00:51:21"
   },
   {
+    "keyword": "puppy dehydration",
+    "secondary": [
+      "puppy dehydration symptoms",
+      "dehydrated puppy signs",
+      "puppy not drinking water but eating"
+    ],
+    "intent": "informational",
+    "article_type": "Guia para filhotes",
+    "angle": "Por que filhotes desidratam mais rápido (corpo menor, diarreia, vômito, calor) e o que fazer nas primeiras horas enquanto se liga para o veterinário. Foco em segurança, sem remédios caseiros.",
+    "why": "590 buscas/mês com CPC de US$ 9,75. Público específico de tutores de filhotes, com boa intenção de compra de produtos de hidratação e clínica.",
+    "priority": 6,
+    "category": "Dog Hydration & Water Fountains",
+    "product_id": null,
+    "volume": 590,
+    "difficulty": 30,
+    "cpc": 9.75,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-18T23:08:04"
+  },
+  {
     "keyword": "dog tail position meaning",
     "secondary": [
       "dog tail up meaning",
@@ -3527,6 +3796,26 @@
     "cpc": 2.03,
     "origem": "nicho-novo",
     "added_at": "2026-12-18T17:12:05"
+  },
+  {
+    "keyword": "nutramax welactin omega 3",
+    "secondary": [
+      "welactin omega 3 for dogs review",
+      "nutramax welactin ingredients",
+      "welactin dog supplement review"
+    ],
+    "intent": "review",
+    "article_type": "review de produto com análise de rótulo",
+    "angle": "Analisar a composição do Welactin (EPA, DHA, dose por porção), o que o fabricante declara, o que a evidência sustenta e para quem o produto pode não ser indicado. Opinião honesta, sem prometer resultados.",
+    "why": "Volume de 390 buscas/mês e CPC de US$ 12,16. Dificuldade 70. Review de marca específica atrai leitores prontos para comprar e dá transparência sobre o produto, ponto forte para a autoridade do blog.",
+    "priority": 7,
+    "category": "Dog Supplements & Vitamins",
+    "product_id": null,
+    "volume": 390,
+    "difficulty": 70,
+    "cpc": 12.16,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-18T23:08:32"
   },
   {
     "keyword": "how to get a dog to stop chasing a cat",
@@ -3722,6 +4011,46 @@
     "cpc": 4.3,
     "origem": "nicho-novo",
     "added_at": "2026-12-14T05:41:48"
+  },
+  {
+    "keyword": "dog not drinking water after surgery",
+    "secondary": [
+      "dog not drinking after surgery",
+      "dog drinking less after anesthesia",
+      "post surgery dog hydration"
+    ],
+    "intent": "informational",
+    "article_type": "Guia de recuperação pós-cirurgia",
+    "angle": "Como acompanhar a ingestão de água nos primeiros dias após cirurgia ou anestesia, quais sinais merecem contato imediato com o veterinário e como oferecer água sem forçar. Tom de cuidado e orientação do médico veterinário.",
+    "why": "170 buscas/mês, com dificuldade 30 e sem CPC informado. Nicho pouco explorado e de valor para tutores em momento de atenção, com boa margem para conteúdo original.",
+    "priority": 7,
+    "category": "Dog Hydration & Water Fountains",
+    "product_id": null,
+    "volume": 170,
+    "difficulty": 30,
+    "cpc": null,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-18T23:08:04"
+  },
+  {
+    "keyword": "dog not drinking enough water",
+    "secondary": [
+      "dog does not drink enough water",
+      "dog doesn t drink enough water",
+      "water bowl vs fountain for dogs"
+    ],
+    "intent": "comparison",
+    "article_type": "Comparativo de bebedouros e tigelas",
+    "angle": "Compara tigela simples, bebedouro com filtro e tigelas em várias alturas ou locais, avaliando o que costuma estimular cães que bebem pouco (movimento, som, limpeza, material). Sem prometer resultados e com recomendação de avaliar o consumo com o veterinário.",
+    "why": "170 buscas/mês com CPC de US$ 6,07. Liga a palavra-chave ao nome da categoria (bebedouros) com intenção comparativa, o que ajuda a ranquear produtos e gerar receita de afiliado.",
+    "priority": 8,
+    "category": "Dog Hydration & Water Fountains",
+    "product_id": null,
+    "volume": 170,
+    "difficulty": 30,
+    "cpc": 6.07,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-18T23:08:04"
   },
   {
     "keyword": "how to teach your cat to fetch",

@@ -1,35 +1,5 @@
 [
   {
-    "keyword": "blutzuckerwerte",
-    "product_id": "np-sugar-control",
-    "volume": 49500,
-    "difficulty": 30,
-    "intent": "informational",
-    "article_type": "guia",
-    "angle": "Blutzuckerwerte richtig einordnen und wann Ergänzungen wie Sugar Control sinnvoll sein können",
-    "category": "Blutzucker",
-    "why": "Hohe Suchlast mit niedriger Schwierigkeit; Leser auf der Suche nach Werten landen beim Thema Blutzuckerkontrolle.",
-    "secondary": [],
-    "priority": 1,
-    "added_at": "2026-12-18T04:16:23",
-    "origem": "buscas_por_produto"
-  },
-  {
-    "keyword": "tinnitus",
-    "product_id": "ds-tinnitus-coach",
-    "volume": 40500,
-    "difficulty": 50,
-    "intent": "informational",
-    "article_type": "guia",
-    "angle": "Tinnitus: Ursachen, Selbsthilfe und welcher Ansatz wirklich hilft",
-    "category": "Tinnitus",
-    "why": "Leser mit Tinnitus suchen nach Hilfe und Selbsthilfe; der Tinnitus Coach ist ein Selbsthilfeprogramm für genau dieses Problem.",
-    "secondary": [],
-    "priority": 1,
-    "added_at": "2026-12-18T01:22:18",
-    "origem": "buscas_por_produto"
-  },
-  {
     "keyword": "panikattacken",
     "product_id": "ds-mission-angstfrei",
     "volume": 33100,
@@ -60,18 +30,63 @@
     "origem": "buscas_por_produto"
   },
   {
+    "keyword": "übungen für den unteren rücken",
+    "product_id": "ds-yoga-praevention",
+    "volume": 27100,
+    "difficulty": 50,
+    "intent": "informational",
+    "article_type": "guia de exercicios",
+    "angle": "Übungen für den unteren Rücken zu Hause, mit Hinweis auf den Yoga-Präventionskurs für regelmäßiges Training",
+    "category": "Rückenschmerzen",
+    "why": "Quem sofre com dor lombar procura exercicios regulares, que o curso de prevencao cobre.",
+    "secondary": [],
+    "priority": 1,
+    "added_at": "2026-12-18T22:06:06",
+    "origem": "buscas_por_produto"
+  },
+  {
     "keyword": "stoffwechsel anregen",
-    "product_id": "wv-curcuma-complex",
+    "product_id": "ds-metabosana",
     "volume": 27100,
     "difficulty": 70,
     "intent": "commercial",
-    "article_type": "guia de stoffwechsel",
-    "angle": "Stoffwechsel anregen: Alltagstipps und warum Kurkuma-Präparate unterstützen können",
-    "category": "Abnehmen",
-    "why": "Leser mit Stoffwechselfrage sind offen für Unterstützung; Curcuma Complex passt zum Thema.",
+    "article_type": "guia de solucao",
+    "angle": "Stoffwechsel anregen: Alltagstipps, Bewegung und Ernährung, plus Einordnung von MetaboSana",
+    "category": "Stoffwechsel",
+    "why": "Quem busca anregen do Stoffwechsel procura solucao direta, perfil do MetaboSana.",
     "secondary": [],
     "priority": 1,
-    "added_at": "2026-12-18T14:12:37",
+    "added_at": "2026-12-18T22:06:06",
+    "origem": "buscas_por_produto"
+  },
+  {
+    "keyword": "Immunsystem stärken",
+    "product_id": "np-nuvialab-immune",
+    "volume": 27100,
+    "difficulty": 70,
+    "intent": "commercial",
+    "article_type": "guia pratico",
+    "angle": "Immunsystem stärken im Alltag: Schlaf, Ernährung, Bewegung und NuviaLab Immune als Unterstützung",
+    "category": "Immunsystem",
+    "why": "Leitor que quer reforçar a imunidade busca solução prática, perfil do NuviaLab Immune.",
+    "secondary": [],
+    "priority": 1,
+    "added_at": "2026-12-18T22:06:06",
+    "origem": "buscas_por_produto"
+  },
+  {
+    "keyword": "Moringa Wirkung",
+    "product_id": "np-moringa-actives",
+    "volume": 27100,
+    "difficulty": 70,
+    "intent": "review",
+    "article_type": "review de produto",
+    "angle": "Moringa Wirkung: was die Studienlage sagt und Erfahrungen mit Moringa Actives",
+    "category": "Moringa",
+    "why": "Quem pesquisa a wirkung da moringa quer avaliação, o que leva ao Moringa Actives.",
+    "secondary": [],
+    "priority": 1,
+    "added_at": "2026-12-18T22:06:06",
     "origem": "buscas_por_produto"
   },
   {
@@ -90,33 +105,18 @@
     "origem": "buscas_por_produto"
   },
   {
-    "keyword": "Moringa Wirkung",
-    "product_id": "np-moringa-actives",
-    "volume": 27100,
-    "difficulty": 70,
-    "intent": "review",
-    "article_type": "review de produto",
-    "angle": "Moringa Actives im Test: Was steckt drin, welche Wirkung ist belegt und für wen lohnt sich die Einnahme?",
-    "category": "Nahrungsergänzung",
-    "why": "Leser, die die Wirkung von Moringa prüfen, suchen einen Produkttest; ein ehrlicher Review des Moringa-Präparats beantwortet genau diese Frage.",
-    "secondary": [],
-    "priority": 1,
-    "added_at": "2026-12-17T22:12:34",
-    "origem": "buscas_por_produto"
-  },
-  {
     "keyword": "prostatavergrößerung",
-    "product_id": "ds-vigorsana",
+    "product_id": "np-nuprostate",
     "volume": 22200,
     "difficulty": 50,
-    "intent": "commercial",
-    "article_type": "ratgeber",
-    "angle": "Vergrößerte Prostata: Symptome, Ursachen und ergänzende Maßnahmen zur Vitalität des Mannes",
-    "category": "Männergesundheit",
-    "why": "Wer nach Prostatavergrößerung sucht, sucht oft nach ergänzenden Präparaten zur Männergesundheit.",
+    "intent": "informational",
+    "article_type": "guia de saude masculina",
+    "angle": "Prostatavergrößerung verstehen: Symptome, Ursachen und natürliche Unterstützung wie NuProstate im Überblick",
+    "category": "Prostata",
+    "why": "Homens com prostata aumentada buscam apoio natural para harndrang e sintomas, perfil do NuProstate.",
     "secondary": [],
     "priority": 1,
-    "added_at": "2026-12-18T04:16:23",
+    "added_at": "2026-12-18T22:06:06",
     "origem": "buscas_por_produto"
   },
   {
@@ -192,21 +192,6 @@
     "secondary": [],
     "priority": 1,
     "added_at": "2026-12-17T22:12:34",
-    "origem": "buscas_por_produto"
-  },
-  {
-    "keyword": "gelenkschmerzen",
-    "product_id": "np-nuvialab-flex",
-    "volume": 18100,
-    "difficulty": 50,
-    "intent": "commercial",
-    "article_type": "guia de solucao",
-    "angle": "Gelenkschmerzen was hilft: Bewegung, Alltag und eine gezielte Ergänzung für beweglichere Gelenke",
-    "category": "Gelenke",
-    "why": "Gelenkschmerzen sind ein großes Suchthema; NuviaLab Flex adressiert Gelenkbeschwerden und Beweglichkeit.",
-    "secondary": [],
-    "priority": 1,
-    "added_at": "2026-12-13T04:52:24",
     "origem": "buscas_por_produto"
   },
   {
@@ -381,12 +366,12 @@
     "difficulty": 30,
     "intent": "commercial",
     "article_type": "guia para iniciantes",
-    "angle": "Yoga für Anfänger: Die ersten Schritte und warum ein Online-Präventionskurs den Einstieg erleichtert",
-    "category": "Yoga & Pilates",
-    "why": "Anfänger suchen Orientierung und strukturierten Einstieg, den ein Online-Präventionskurs liefert.",
+    "angle": "Yoga für Anfänger: die wichtigsten Grundübungen und warum ein Online-Präventionskurs den Einstieg erleichtert",
+    "category": "Yoga",
+    "why": "Iniciantes em yoga buscam um caminho guiado, que o curso online oferece.",
     "secondary": [],
     "priority": 1,
-    "added_at": "2026-12-18T14:12:37",
+    "added_at": "2026-12-18T22:06:06",
     "origem": "buscas_por_produto"
   },
   {
@@ -425,13 +410,28 @@
     "volume": 5400,
     "difficulty": 70,
     "intent": "commercial",
-    "article_type": "guia de cholesterin",
-    "angle": "Cholesterin natürlich senken: Lebensmittel, Lebensstil und Lipid Control im Check",
-    "category": "Herz & Gefäße",
-    "why": "Die Suche nach natürlicher Cholesterinsenkung führt direkt zu Lipid Control Plus.",
+    "article_type": "guia natural",
+    "angle": "Cholesterin senken natürlich: Ernährung, Bewegung und Nahrungsergänzung Lipid Control Plus im Vergleich",
+    "category": "Cholesterin",
+    "why": "Leitor que quer baixar colesterol naturalmente busca suporte, perfil do Lipid Control Plus.",
     "secondary": [],
     "priority": 1,
-    "added_at": "2026-12-18T14:12:37",
+    "added_at": "2026-12-18T22:06:06",
+    "origem": "buscas_por_produto"
+  },
+  {
+    "keyword": "blutzucker senken natürlich",
+    "product_id": "dc-gluconol",
+    "volume": 5400,
+    "difficulty": 70,
+    "intent": "commercial",
+    "article_type": "guia natural",
+    "angle": "Blutzucker natürlich senken: Lebensmittel, Bewegung und Ergänzungen wie Gluconol im Überblick",
+    "category": "Blutzucker",
+    "why": "Quem quer reduzir glicemia naturalmente procura apoio, perfil do Gluconol.",
+    "secondary": [],
+    "priority": 1,
+    "added_at": "2026-12-18T22:06:06",
     "origem": "buscas_por_produto"
   },
   {
@@ -727,17 +727,17 @@
   },
   {
     "keyword": "vergrößerte prostata symptome",
-    "product_id": "ds-vigorsana",
+    "product_id": "wv-prostaktiv",
     "volume": 1900,
     "difficulty": 50,
     "intent": "informational",
-    "article_type": "artikel",
-    "angle": "Vergrößerte Prostata: Symptome erkennen und was Männer tun können",
-    "category": "Männergesundheit",
-    "why": "Männer mit Symptomen suchen Unterstützung; VigorSana richtet sich an Männergesundheit ab 50.",
+    "article_type": "guia de sintomas",
+    "angle": "Vergrößerte Prostata: typische Symptome erkennen und was man ergänzend tun kann, inklusive ProstAktiv",
+    "category": "Prostata",
+    "why": "Leitor que reconhece sintomas quer saber o que pode ajudar, o que leva ao ProstAktiv.",
     "secondary": [],
     "priority": 1,
-    "added_at": "2026-12-18T01:22:18",
+    "added_at": "2026-12-18T22:06:06",
     "origem": "buscas_por_produto"
   },
   {
@@ -1105,6 +1105,25 @@
     "origem": "buscas_por_produto"
   },
   {
+    "keyword": "blutzuckermessgerät ohne stechen kaufen",
+    "secondary": [
+      "blutzuckermessgerät ohne stechen preis",
+      "blutzuckermessgerät ohne stechen test"
+    ],
+    "intent": "commercial",
+    "article_type": "lista de compra",
+    "angle": "Panorama dos métodos sem punção disponíveis hoje, com o que já existe no mercado, limitações de precisão e custos.",
+    "why": "Volume alto e CPC elevado (até 5,39 US$) indicam forte valor comercial; tratado com cautela para não prometer o que a tecnologia ainda não entrega.",
+    "priority": 5,
+    "category": "Gesundheitsmessgeräte für zu Hause",
+    "product_id": "wv-betasulin",
+    "volume": 260,
+    "difficulty": 70,
+    "cpc": 5.39,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-18T22:10:06"
+  },
+  {
     "keyword": "progressive muskelentspannung anleitung pdf",
     "secondary": [
       "pmr anleitung pdf",
@@ -1347,6 +1366,21 @@
     "added_at": "2026-12-14T13:45:48"
   },
   {
+    "keyword": "übungen gegen innere unruhe",
+    "product_id": "np-nuvialab-relax",
+    "volume": 30,
+    "difficulty": 50,
+    "intent": "informational",
+    "article_type": "guia pratico",
+    "angle": "Übungen gegen innere Unruhe: Atem- und Entspannungstechniken, und Nahrungsergänzung NuviaLab Relax als Unterstützung",
+    "category": "Stress & Entspannung",
+    "why": "Quem sente innere Unruhe busca alivio imediato e pode considerar o NuviaLab Relax.",
+    "secondary": [],
+    "priority": 1,
+    "added_at": "2026-12-18T22:06:06",
+    "origem": "buscas_por_produto"
+  },
+  {
     "keyword": "blasenschwäche in den wechseljahren",
     "secondary": [
       "inkontinenz frauen ab 40",
@@ -1406,13 +1440,208 @@
     "volume": null,
     "difficulty": null,
     "intent": "informational",
-    "article_type": "guia de selbsthilfe",
-    "angle": "Was bei Tinnitus wirklich hilft: Selbsthilfe, Entspannung und strukturierte Programme im Überblick",
+    "article_type": "guia de solucao",
+    "angle": "O que realmente ajuda gegen Tinnitus: Selbsthilfe, Stressabbau und ein strukturierter Online-Kurs als Option",
     "category": "Tinnitus",
-    "why": "Leser mit Ohrgeräuschen suchen aktiv nach Hilfe; ein strukturiertes Selbsthilfeprogramm wie der Tinnitus Coach ist die naheliegende Lösung.",
+    "why": "Quem pesquisa 'tinnitus was hilft' busca alivio concreto e pode ser levado ao Tinnitus Coach como metodo de autoajuda.",
     "secondary": [],
     "priority": 1,
-    "added_at": "2026-12-18T14:12:37",
+    "added_at": "2026-12-18T22:06:06",
+    "origem": "buscas_por_produto"
+  },
+  {
+    "keyword": "angst überwinden",
+    "product_id": "ds-mission-angstfrei",
+    "volume": null,
+    "difficulty": null,
+    "intent": "informational",
+    "article_type": "guia de solucao",
+    "angle": "Angst überwinden Schritt für Schritt: Ursachen verstehen, Übungen anwenden und das Programm Mission Angstfrei 2.0 als strukturierte Hilfe vorstellen",
+    "category": "Angst",
+    "why": "Leitor que quer superar angst tem exatamente o problema que o Mission Angstfrei 2.0 atende.",
+    "secondary": [],
+    "priority": 1,
+    "added_at": "2026-12-18T22:06:06",
+    "origem": "buscas_por_produto"
+  },
+  {
+    "keyword": "abnehmen ohne diät",
+    "product_id": "ds-schlank-ohne-diaet",
+    "volume": null,
+    "difficulty": null,
+    "intent": "commercial",
+    "article_type": "guia de abordagem",
+    "angle": "Abnehmen ohne Diät: Ernährungsumstellung statt Verzicht, und wie ein strukturierter Abnehmkurs dabei hilft",
+    "category": "Abnehmen",
+    "why": "Quem quer emagrecer sem dieta procura metodo pratico, perfil do Abnehmkurs Schlank ohne Diät.",
+    "secondary": [],
+    "priority": 1,
+    "added_at": "2026-12-18T22:06:06",
+    "origem": "buscas_por_produto"
+  },
+  {
+    "keyword": "knie schmerzen",
+    "product_id": "np-nuvialab-flex",
+    "volume": null,
+    "difficulty": null,
+    "intent": "informational",
+    "article_type": "guia de solucao",
+    "angle": "Knie schmerzen lindern: Übungen, Alltagstipps und die Ergänzung NuviaLab Flex",
+    "category": "Gelenke",
+    "why": "Quem sofre com dor no joelho busca alívio, perfil do NuviaLab Flex.",
+    "secondary": [],
+    "priority": 1,
+    "added_at": "2026-12-18T22:06:06",
+    "origem": "buscas_por_produto"
+  },
+  {
+    "keyword": "Blasenentzündung Hausmittel",
+    "product_id": "ac-40584",
+    "volume": null,
+    "difficulty": null,
+    "intent": "informational",
+    "article_type": "guia de sintomas",
+    "angle": "Blasenentzündung Hausmittel und Symptome: was man selbst tun kann und wann zum Arzt gehen",
+    "category": "Blase",
+    "why": "Quem busca hausmittel gegen Blasenentzündung é o público do Cortitron.",
+    "secondary": [],
+    "priority": 1,
+    "added_at": "2026-12-18T22:06:06",
+    "origem": "buscas_por_produto"
+  },
+  {
+    "keyword": "Gelenkschmerzen Tabletten",
+    "product_id": "ac-39760",
+    "volume": null,
+    "difficulty": null,
+    "intent": "commercial",
+    "article_type": "guia comparativo",
+    "angle": "Gelenkschmerzen Tabletten im Vergleich: Wirkstoffe, Grenzen und Präparat Congelum als Option",
+    "category": "Gelenke",
+    "why": "Leitor que busca tabletten contra dor articular pode ser levado ao Congelum.",
+    "secondary": [],
+    "priority": 1,
+    "added_at": "2026-12-18T22:06:06",
+    "origem": "buscas_por_produto"
+  },
+  {
+    "keyword": "Sehkraft verbessern",
+    "product_id": "ac-38931",
+    "volume": null,
+    "difficulty": null,
+    "intent": "informational",
+    "article_type": "guia de solucao",
+    "angle": "Sehkraft verbessern: Augenübungen, Ernährung und Nahrungsergänzung Upvision im Überblick",
+    "category": "Augen",
+    "why": "Quem quer melhorar a visão procura suplemento, perfil do Upvision.",
+    "secondary": [],
+    "priority": 1,
+    "added_at": "2026-12-18T22:06:06",
+    "origem": "buscas_por_produto"
+  },
+  {
+    "keyword": "Krampfadern Hausmittel",
+    "product_id": "ac-35969",
+    "volume": null,
+    "difficulty": null,
+    "intent": "informational",
+    "article_type": "guia de hausmittel",
+    "angle": "Krampfadern Hausmittel: Bewegung, Hochlagern und Creme Veniselle als Ergänzung",
+    "category": "Venen",
+    "why": "Leitor que busca hausmittel para varizes pode ser levado ao Veniselle.",
+    "secondary": [],
+    "priority": 1,
+    "added_at": "2026-12-18T22:06:06",
+    "origem": "buscas_por_produto"
+  },
+  {
+    "keyword": "Fußpilz Hausmittel",
+    "product_id": "ac-35968",
+    "volume": null,
+    "difficulty": null,
+    "intent": "informational",
+    "article_type": "guia de hausmittel",
+    "angle": "Fußpilz Hausmittel und Behandlung: was hilft wirklich und die Creme Foot Trooper als Option",
+    "category": "Hautpilz",
+    "why": "Quem busca hausmittel contra fungos nos pés é o público do Foot Trooper.",
+    "secondary": [],
+    "priority": 1,
+    "added_at": "2026-12-18T22:06:06",
+    "origem": "buscas_por_produto"
+  },
+  {
+    "keyword": "Schuppenflechte natürlich behandeln",
+    "product_id": "ac-38189",
+    "volume": null,
+    "difficulty": null,
+    "intent": "informational",
+    "article_type": "guia de tratamento",
+    "angle": "Schuppenflechte natürlich behandeln: Pflege, Ernährung und die Salbe Yenki Derm im Überblick",
+    "category": "Haut",
+    "why": "Leitor com psoríase busca tratamento natural, perfil do Yenki Derm.",
+    "secondary": [],
+    "priority": 1,
+    "added_at": "2026-12-18T22:06:06",
+    "origem": "buscas_por_produto"
+  },
+  {
+    "keyword": "Anti-Aging Hautpflege",
+    "product_id": "ac-11722",
+    "volume": null,
+    "difficulty": null,
+    "intent": "commercial",
+    "article_type": "guia de cuidado",
+    "angle": "Anti-Aging Hautpflege: Routine, Inhaltsstoffe und Energy Beauty Bar als Ergänzung",
+    "category": "Hautpflege",
+    "why": "Quem busca cuidados anti-aging procura produtos, perfil do Energy Beauty Bar.",
+    "secondary": [],
+    "priority": 1,
+    "added_at": "2026-12-18T22:06:06",
+    "origem": "buscas_por_produto"
+  },
+  {
+    "keyword": "männergesundheit",
+    "product_id": "ds-vigorsana",
+    "volume": null,
+    "difficulty": null,
+    "intent": "informational",
+    "article_type": "guia de saude masculina",
+    "angle": "Männergesundheit ab 50: Vorsorge, Prostata und Vitalität, mit Vorstellung von VigorSana",
+    "category": "Männergesundheit",
+    "why": "Homens nessa faixa etária buscam orientação e suporte, perfil do VigorSana.",
+    "secondary": [],
+    "priority": 1,
+    "added_at": "2026-12-18T22:06:06",
+    "origem": "buscas_por_produto"
+  },
+  {
+    "keyword": "Darmflora aufbauen",
+    "product_id": "ds-magen-darm-edition",
+    "volume": null,
+    "difficulty": null,
+    "intent": "informational",
+    "article_type": "guia de solucao",
+    "angle": "Darmflora aufbauen: Ernährung, Probiotika und das Programm Zurück zum Ursprung Magen Darm Edition",
+    "category": "Darm",
+    "why": "Leitor que quer reconstruir a flora intestinal busca um plano, perfil do programa Magen Darm Edition.",
+    "secondary": [],
+    "priority": 1,
+    "added_at": "2026-12-18T22:06:06",
+    "origem": "buscas_por_produto"
+  },
+  {
+    "keyword": "Verstopfung was tun",
+    "product_id": "ds-magen-darm-edition",
+    "volume": null,
+    "difficulty": null,
+    "intent": "informational",
+    "article_type": "guia de solucao",
+    "angle": "Verstopfung was tun: Sofortmaßnahmen, Ernährung und der Ansatz der Magen Darm Edition",
+    "category": "Darm",
+    "why": "Quem sofre com prisão de ventre busca alivio, o que leva ao programa Magen Darm Edition.",
+    "secondary": [],
+    "priority": 1,
+    "added_at": "2026-12-18T22:06:06",
     "origem": "buscas_por_produto"
   },
   {
@@ -1461,21 +1690,6 @@
     "origem": "buscas_por_produto"
   },
   {
-    "keyword": "blutzucker senken natürlich",
-    "product_id": "np-sugar-control",
-    "volume": null,
-    "difficulty": null,
-    "intent": "commercial",
-    "article_type": "guia de blutzucker",
-    "angle": "Blutzucker natürlich senken: Ernährung, Bewegung und unterstützende Nahrungsergänzung",
-    "category": "Stoffwechsel",
-    "why": "Wer natürliche Blutzuckersenkung sucht, ist offen für ein unterstützendes Präparat wie Sugar Control.",
-    "secondary": [],
-    "priority": 1,
-    "added_at": "2026-12-18T14:12:37",
-    "origem": "buscas_por_produto"
-  },
-  {
     "keyword": "blasenentzündung vorbeugen",
     "product_id": "wv-cystobact",
     "volume": null,
@@ -1506,21 +1720,6 @@
     "origem": "buscas_por_produto"
   },
   {
-    "keyword": "Darmflora aufbauen",
-    "product_id": "ds-magen-darm-edition",
-    "volume": null,
-    "difficulty": null,
-    "intent": "commercial",
-    "article_type": "guia de darmgesundheit",
-    "angle": "Darmflora aufbauen: Ernährung, Probiotika und das Magen-Darm-Programm im Überblick",
-    "category": "Darmgesundheit",
-    "why": "Leser, die ihre Darmflora aufbauen wollen, sind bereit für ein gezieltes Programm wie die Magen Darm Edition.",
-    "secondary": [],
-    "priority": 1,
-    "added_at": "2026-12-18T14:12:37",
-    "origem": "buscas_por_produto"
-  },
-  {
     "keyword": "Blutzucker senken natürlich",
     "product_id": "np-sugar-control",
     "volume": null,
@@ -1545,36 +1744,6 @@
     "angle": "Tinnitus Coach im Test: Inhalt, Aufbau und Erfahrungen",
     "category": "Tinnitus",
     "why": "Leser, die den Produktnamen kennen, sind kurz vor der Kaufentscheidung.",
-    "secondary": [],
-    "priority": 1,
-    "added_at": "2026-12-18T01:22:18",
-    "origem": "buscas_por_produto"
-  },
-  {
-    "keyword": "angst überwinden",
-    "product_id": "ds-mission-angstfrei",
-    "volume": null,
-    "difficulty": null,
-    "intent": "informational",
-    "article_type": "artikel",
-    "angle": "Angst überwinden: Schritt für Schritt aus der Angstspirale",
-    "category": "Angst",
-    "why": "Lösungsorientierte Suche, die zu einem strukturierten Selbsthilfeprogramm führt.",
-    "secondary": [],
-    "priority": 1,
-    "added_at": "2026-12-18T01:22:18",
-    "origem": "buscas_por_produto"
-  },
-  {
-    "keyword": "abnehmen ohne diät",
-    "product_id": "ds-schlank-ohne-diaet",
-    "volume": null,
-    "difficulty": null,
-    "intent": "commercial",
-    "article_type": "guia",
-    "angle": "Abnehmen ohne Diät: Realistische Wege und ein Kurs als Begleitung",
-    "category": "Abnehmen",
-    "why": "Leser, die ohne Diät abnehmen wollen, sind die Zielgruppe des Abnehmkurses ohne Diät.",
     "secondary": [],
     "priority": 1,
     "added_at": "2026-12-18T01:22:18",
@@ -1620,21 +1789,6 @@
     "angle": "Harnwegsinfekte: Symptome, Ursachen und Vorbeugung",
     "category": "Blase",
     "why": "Betroffene suchen nach Vorbeugung, zu der Uticarin passt.",
-    "secondary": [],
-    "priority": 1,
-    "added_at": "2026-12-18T01:22:18",
-    "origem": "buscas_por_produto"
-  },
-  {
-    "keyword": "knie schmerzen",
-    "product_id": "np-nuvialab-flex",
-    "volume": null,
-    "difficulty": null,
-    "intent": "informational",
-    "article_type": "artikel",
-    "angle": "Knieschmerzen: Ursachen, Übungen und unterstützende Mittel",
-    "category": "Gelenke",
-    "why": "Kniebeschwerden führen zu Gelenkprodukten wie NuviaLab Flex.",
     "secondary": [],
     "priority": 1,
     "added_at": "2026-12-18T01:22:18",
@@ -2181,21 +2335,6 @@
     "origem": "buscas_por_produto"
   },
   {
-    "keyword": "Blasenentzündung Hausmittel",
-    "product_id": "ac-40584",
-    "volume": null,
-    "difficulty": null,
-    "intent": "commercial",
-    "article_type": "guia",
-    "angle": "Blasenentzündung Hausmittel: Was wirklich hilft und wann zum Arzt",
-    "category": "Blase",
-    "why": "Leser mit Blasenentzündung suchen Hausmittel; Cortitron ist eine Option.",
-    "secondary": [],
-    "priority": 1,
-    "added_at": "2026-12-18T01:22:18",
-    "origem": "buscas_por_produto"
-  },
-  {
     "keyword": "Hämorrhoiden Schmerzen lindern",
     "product_id": "ac-40583",
     "volume": null,
@@ -2235,81 +2374,6 @@
     "angle": "Gelenkverschleiß erkennen: Symptome und Behandlungsmöglichkeiten",
     "category": "Gelenke",
     "why": "Gelenkverschleiß-Betroffene suchen Lösungen; Congelum ist eine Option.",
-    "secondary": [],
-    "priority": 1,
-    "added_at": "2026-12-18T01:22:18",
-    "origem": "buscas_por_produto"
-  },
-  {
-    "keyword": "Sehkraft verbessern",
-    "product_id": "ac-38931",
-    "volume": null,
-    "difficulty": null,
-    "intent": "commercial",
-    "article_type": "guia",
-    "angle": "Sehkraft verbessern: Übungen, Ernährung und Nahrungsergänzung",
-    "category": "Augen",
-    "why": "Leser mit Sehschwäche suchen Ergänzungen; Upvision passt.",
-    "secondary": [],
-    "priority": 1,
-    "added_at": "2026-12-18T01:22:18",
-    "origem": "buscas_por_produto"
-  },
-  {
-    "keyword": "Schuppenflechte natürlich behandeln",
-    "product_id": "ac-38189",
-    "volume": null,
-    "difficulty": null,
-    "intent": "commercial",
-    "article_type": "guia",
-    "angle": "Schuppenflechte natürlich behandeln: Creme, Hausmittel und Alltag",
-    "category": "Haut",
-    "why": "Schuppenflechte-Betroffene suchen Cremes; Yenki Derm passt.",
-    "secondary": [],
-    "priority": 1,
-    "added_at": "2026-12-18T01:22:18",
-    "origem": "buscas_por_produto"
-  },
-  {
-    "keyword": "Krampfadern Hausmittel",
-    "product_id": "ac-35969",
-    "volume": null,
-    "difficulty": null,
-    "intent": "commercial",
-    "article_type": "guia",
-    "angle": "Krampfadern Hausmittel: Was wirklich hilft",
-    "category": "Venen",
-    "why": "Krampfader-Betroffene suchen Hausmittel; Veniselle passt.",
-    "secondary": [],
-    "priority": 1,
-    "added_at": "2026-12-18T01:22:18",
-    "origem": "buscas_por_produto"
-  },
-  {
-    "keyword": "Fußpilz Hausmittel",
-    "product_id": "ac-35968",
-    "volume": null,
-    "difficulty": null,
-    "intent": "commercial",
-    "article_type": "guia",
-    "angle": "Fußpilz Hausmittel und Behandlung: Was wirklich wirkt",
-    "category": "Haut",
-    "why": "Fußpilz-Betroffene suchen Mittel; Foot Trooper passt.",
-    "secondary": [],
-    "priority": 1,
-    "added_at": "2026-12-18T01:22:18",
-    "origem": "buscas_por_produto"
-  },
-  {
-    "keyword": "Anti-Aging Hautpflege",
-    "product_id": "ac-11722",
-    "volume": null,
-    "difficulty": null,
-    "intent": "commercial",
-    "article_type": "guia",
-    "angle": "Anti-Aging Hautpflege: Was wirklich funktioniert",
-    "category": "Haut",
-    "why": "Anti-Aging-Suchende sind Zielgruppe für Energy Beauty Bar.",
     "secondary": [],
     "priority": 1,
     "added_at": "2026-12-18T01:22:18",
@@ -3129,6 +3193,39 @@
     "product_id": "ds-ketosana"
   },
   {
+    "keyword": "kalorienbedarf berechnen abnehmen",
+    "secondary": [],
+    "intent": "informational",
+    "article_type": "guia",
+    "angle": "cobrir a busca melhor que os concorrentes",
+    "priority": 2,
+    "added_at": "2026-12-18T22:06:06",
+    "origem": "palavra sem artigo (concorrentes)",
+    "product_id": "ds-ketosana"
+  },
+  {
+    "keyword": "abnehmen lebensmittel",
+    "secondary": [],
+    "intent": "informational",
+    "article_type": "guia",
+    "angle": "cobrir a busca melhor que os concorrentes",
+    "priority": 2,
+    "added_at": "2026-12-18T22:06:06",
+    "origem": "palavra sem artigo (concorrentes)",
+    "product_id": "ds-ketosana"
+  },
+  {
+    "keyword": "abnehmen welche lebensmittel",
+    "secondary": [],
+    "intent": "informational",
+    "article_type": "guia",
+    "angle": "cobrir a busca melhor que os concorrentes",
+    "priority": 2,
+    "added_at": "2026-12-18T22:06:06",
+    "origem": "palavra sem artigo (concorrentes)",
+    "product_id": "ds-ketosana"
+  },
+  {
     "keyword": "Rückenschmerzen Übungen für zu Hause",
     "secondary": [
       "Rückenübungen Anfänger",
@@ -3690,6 +3787,25 @@
     "priority": 5,
     "why": "Já há o post 'Tinnitus stress' na fila; este ângulo aprofunda com técnicas práticas e cruza com o público de yoga/entspannung",
     "added_at": "2026-12-18T04:17:44"
+  },
+  {
+    "keyword": "blutzuckermessgerät test",
+    "secondary": [
+      "blutzuckermessgerät vergleich",
+      "blutzuckermessgerät testsieger ohne stechen"
+    ],
+    "intent": "review",
+    "article_type": "listicle comparativo",
+    "angle": "Lista de modelos de glicosímetro com critérios de precisão, custo de tiras e facilidade de uso, sem ranking definitivo.",
+    "why": "Intenção de avaliação com volume relevante; oferece ângulo prático para leitores que já usam o aparelho no dia a dia.",
+    "priority": 6,
+    "category": "Gesundheitsmessgeräte für zu Hause",
+    "product_id": "wv-betasulin",
+    "volume": null,
+    "difficulty": null,
+    "cpc": null,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-18T22:10:06"
   },
   {
     "keyword": "Entspannungsmethoden Vergleich Atemübung Muskelentspannung Autogenes Training",
@@ -6799,6 +6915,25 @@
     "added_at": "2026-12-04T21:23:17"
   },
   {
+    "keyword": "stiftung warentest blutdruckmessgerät oberarm",
+    "secondary": [
+      "blutdruckmessgerät oberarm testsieger",
+      "blutdruckmessgerät oberarm im test"
+    ],
+    "intent": "review",
+    "article_type": "review de categoria",
+    "angle": "Resumo de como interpretar resultados de testes independentes, citando critérios usados pela Stiftung Warentest sem reproduzir dados proprietários.",
+    "why": "Palavra com forte intenção de confiança; permite explicar a metodologia dos testes, o que gera autoridade para o blog.",
+    "priority": 7,
+    "category": "Gesundheitsmessgeräte für zu Hause",
+    "product_id": null,
+    "volume": 880,
+    "difficulty": 70,
+    "cpc": 2.78,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-18T22:10:06"
+  },
+  {
     "keyword": "liebscher und bracht knie",
     "secondary": [],
     "intent": "informational",
@@ -7525,6 +7660,25 @@
     "added_at": "2026-12-18T14:18:01"
   },
   {
+    "keyword": "beurer bm 27 test",
+    "secondary": [
+      "sanitas sbm 36 stiftung warentest",
+      "medisana a55 test"
+    ],
+    "intent": "review",
+    "article_type": "review de produto",
+    "angle": "Análise de um modelo específico de braço com prós, contras, facilidade de uso e para quem é indicado, deixando claro o que não é possível avaliar sem medir.",
+    "why": "Palavras de marca com dificuldade baixa a moderada e volume consistente; bom equilíbrio entre intenção transacional e informativa.",
+    "priority": 8,
+    "category": "Gesundheitsmessgeräte für zu Hause",
+    "product_id": null,
+    "volume": 260,
+    "difficulty": 70,
+    "cpc": 0.87,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-18T22:10:06"
+  },
+  {
     "keyword": "gründe für mundgeruch",
     "secondary": [
       "Mundgeruch vom Magen",
@@ -8090,6 +8244,26 @@
     "added_at": "2026-12-13T04:56:42"
   },
   {
+    "keyword": "Halsschmerzen was hilft sofort",
+    "secondary": [
+      "Halsschmerzen Hausmittel",
+      "Halsschmerzen Lutschtabletten",
+      "Halsschmerzen Tipps"
+    ],
+    "intent": "informational",
+    "article_type": "lista",
+    "angle": "Lista de medidas para aliviar dor de garganta no momento, com explicação de cada opção e sinais de alerta.",
+    "why": "Dificuldade 50 com volume 110 e CPC de US$ 3,05, o mais alto entre as opções de dificuldade baixa.",
+    "priority": 2,
+    "category": "Erkältung & Atemwege",
+    "product_id": null,
+    "volume": 110,
+    "difficulty": 50,
+    "cpc": 3.05,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-18T22:09:56"
+  },
+  {
     "keyword": "behandlung bei gicht im fuß",
     "secondary": [
       "gicht behandlung fuß",
@@ -8146,6 +8320,26 @@
     "cpc": 6.17,
     "origem": "nicho-novo",
     "added_at": "2026-12-14T00:48:30"
+  },
+  {
+    "keyword": "Bronchitis schnell loswerden",
+    "secondary": [
+      "Bronchitis Symptome",
+      "Bronchitis Behandlung Dauer",
+      "Bronchitis Hausmittel"
+    ],
+    "intent": "informational",
+    "article_type": "guia completo",
+    "angle": "Explicação do que é bronquite, o curso típico da doença e as opções de alívio, deixando claro quando é necessário atendimento médico.",
+    "why": "Dificuldade 50 com volume 90/mês e CPC de US$ 2,95; tema de atendimento médico com intenção clara de busca por solução.",
+    "priority": 3,
+    "category": "Erkältung & Atemwege",
+    "product_id": null,
+    "volume": 90,
+    "difficulty": 50,
+    "cpc": 2.95,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-18T22:09:56"
   },
   {
     "keyword": "apfelessig seborrhoisches ekzem",
@@ -8262,6 +8456,26 @@
     "cpc": 2.58,
     "origem": "nicho-novo",
     "added_at": "2026-12-12T03:48:23"
+  },
+  {
+    "keyword": "Schnupfen und Husten schnell loswerden",
+    "secondary": [
+      "Schnupfen Hausmittel",
+      "Nasenspray Anwendung",
+      "Erkältung Dauer"
+    ],
+    "intent": "informational",
+    "article_type": "lista",
+    "angle": "Lista de cuidados combinados para coriza e tosse ao mesmo tempo, com ênfase em hidratação, descanso e quando consultar um médico.",
+    "why": "Dificuldade 70 mas volume 90 e CPC de US$ 3,13; incluída como pauta de maior dificuldade para completar o conjunto de 8.",
+    "priority": 7,
+    "category": "Erkältung & Atemwege",
+    "product_id": null,
+    "volume": 90,
+    "difficulty": 70,
+    "cpc": 3.13,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-18T22:09:56"
   },
   {
     "keyword": "erkältung stimme weg hausmittel",
@@ -8666,6 +8880,46 @@
     "added_at": "2026-12-17T23:35:17"
   },
   {
+    "keyword": "blutdruck zu hause richtig messen",
+    "secondary": [
+      "blutdruckmessung zu hause anleitung",
+      "blutdruck richtig messen schritt für schritt",
+      "blutdruckwerte zu hause messen"
+    ],
+    "intent": "informational",
+    "article_type": "guia completo",
+    "angle": "Guia passo a passo de como medir a pressão em casa corretamente, incluindo postura, intervalo e registro dos valores.",
+    "why": "Dificuldade 30, volume 40 e CPC 1,73; palavra informativa e de baixa concorrência, boa para atrair tráfego orgânico com potencial de AdSense.",
+    "priority": 1,
+    "category": "Gesundheitsmessgeräte für zu Hause",
+    "product_id": null,
+    "volume": 40,
+    "difficulty": 30,
+    "cpc": 1.73,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-18T22:10:06"
+  },
+  {
+    "keyword": "Reizhusten loswerden schnell",
+    "secondary": [
+      "Reizhusten Ursachen",
+      "Reizhusten Hausmittel",
+      "trockener Reizhusten Tipps"
+    ],
+    "intent": "informational",
+    "article_type": "guia completo",
+    "angle": "Como identificar o reizhusten (tosse seca irritativa), suas causas comuns e medidas para acalmar as vias aéreas.",
+    "why": "Dificuldade 50 com volume 40/mês, tema específico da categoria Atemwege e ângulo distinto do guia geral sobre tosse.",
+    "priority": 4,
+    "category": "Erkältung & Atemwege",
+    "product_id": null,
+    "volume": 40,
+    "difficulty": 50,
+    "cpc": 2.59,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-18T22:09:56"
+  },
+  {
     "keyword": "pmr im sitzen anleitung",
     "secondary": [
       "progressive muskelentspannung anleitung im sitzen",
@@ -8798,6 +9052,26 @@
     "cpc": 2.45,
     "origem": "nicho-novo",
     "added_at": "2026-12-17T23:36:43"
+  },
+  {
+    "keyword": "verschleimte Bronchien lösen",
+    "secondary": [
+      "Schleim lösen Hausmittel",
+      "Schleimlöser Wirkung",
+      "Bronchien reinigen Tipps"
+    ],
+    "intent": "comparison",
+    "article_type": "comparativo",
+    "angle": "Comparação entre medidas para soltar secreção nos brônquios (inalação, hidratação, expectorantes), com prós e contras de cada uma.",
+    "why": "Dificuldade 50 e CPC de US$ 2,26; permite formato comparativo com boa aderência à intenção de compra de produtos.",
+    "priority": 5,
+    "category": "Erkältung & Atemwege",
+    "product_id": null,
+    "volume": 30,
+    "difficulty": 50,
+    "cpc": 2.26,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-18T22:09:56"
   },
   {
     "keyword": "meditation innere ruhe finden",
@@ -9134,6 +9408,26 @@
     "added_at": "2026-12-11T12:42:21"
   },
   {
+    "keyword": "Erkältung Husten was hilft schnell",
+    "secondary": [
+      "Hustensaft Wirkung",
+      "Hausmittel gegen Husten",
+      "Husten Tipps"
+    ],
+    "intent": "informational",
+    "article_type": "guia completo",
+    "angle": "Guia honesto sobre o que realmente ajuda contra tosse de resfriado, com foco em medidas simples e quando procurar médico.",
+    "why": "Dificuldade 50 e volume 880/mês com CPC alto; cobre a palavra de maior volume da lista e permite monetização via AdSense.",
+    "priority": 1,
+    "category": "Erkältung & Atemwege",
+    "product_id": null,
+    "volume": null,
+    "difficulty": null,
+    "cpc": null,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-18T22:09:56"
+  },
+  {
     "keyword": "Konzentrationsschwäche Ursachen",
     "secondary": [
       "Konzentrationsschwäche was hilft",
@@ -9251,6 +9545,25 @@
     "cpc": null,
     "origem": "nicho-novo",
     "added_at": "2026-12-11T03:57:26"
+  },
+  {
+    "keyword": "blutdruckmessgerät oberarm oder handgelenk welches passt",
+    "secondary": [
+      "blutdruckmessgerät handgelenk oder oberarm vergleich",
+      "blutdruckmessgerät handgelenk genau?"
+    ],
+    "intent": "comparison",
+    "article_type": "comparativo",
+    "angle": "Comparação honesta entre aparelhos de braço e de pulso: precisão, uso em casa e para quem cada modelo é mais indicado.",
+    "why": "Tema comparativo que aparece no volume de buscas por handgelenk e oberarm, com intenção de decisão clara e dificuldade moderada.",
+    "priority": 2,
+    "category": "Gesundheitsmessgeräte für zu Hause",
+    "product_id": null,
+    "volume": null,
+    "difficulty": null,
+    "cpc": null,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-18T22:10:06"
   },
   {
     "keyword": "Vergesslichkeit im Alter normal oder Demenz",
@@ -10512,6 +10825,76 @@
     "origem": "palavra sem artigo (concorrentes)"
   },
   {
+    "keyword": "bauchfett verlieren schnell",
+    "secondary": [],
+    "intent": "informational",
+    "article_type": "guia",
+    "angle": "cobrir a busca melhor que os concorrentes",
+    "priority": 2,
+    "added_at": "2026-12-18T22:06:06",
+    "origem": "palavra sem artigo (concorrentes)"
+  },
+  {
+    "keyword": "vitamin d dosierung",
+    "secondary": [],
+    "intent": "informational",
+    "article_type": "guia",
+    "angle": "cobrir a busca melhor que os concorrentes",
+    "priority": 2,
+    "added_at": "2026-12-18T22:06:06",
+    "origem": "palavra sem artigo (concorrentes)"
+  },
+  {
+    "keyword": "wofür ist vitamin d gut",
+    "secondary": [],
+    "intent": "informational",
+    "article_type": "guia",
+    "angle": "cobrir a busca melhor que os concorrentes",
+    "priority": 2,
+    "added_at": "2026-12-18T22:06:06",
+    "origem": "palavra sem artigo (concorrentes)"
+  },
+  {
+    "keyword": "vitamin d wofür",
+    "secondary": [],
+    "intent": "informational",
+    "article_type": "guia",
+    "angle": "cobrir a busca melhor que os concorrentes",
+    "priority": 2,
+    "added_at": "2026-12-18T22:06:06",
+    "origem": "palavra sem artigo (concorrentes)"
+  },
+  {
+    "keyword": "wofür vitamin d",
+    "secondary": [],
+    "intent": "informational",
+    "article_type": "guia",
+    "angle": "cobrir a busca melhor que os concorrentes",
+    "priority": 2,
+    "added_at": "2026-12-18T22:06:06",
+    "origem": "palavra sem artigo (concorrentes)"
+  },
+  {
+    "keyword": "blutdruckmessgerät kaufen worauf achten",
+    "secondary": [
+      "blutdruckmessgerät kaufen tipps",
+      "blutdruckmessgerät auswahl kriterien",
+      "welches blutdruckmessgerät kaufen"
+    ],
+    "intent": "commercial",
+    "article_type": "guia de compra",
+    "angle": "Checklist de critérios para escolher um aparelho: manguito de tamanho certo, validação clínica, memória e pilhas.",
+    "why": "Intenção comercial de pré-compra com mistura de tipos de conteúdo (tipps e kaufberatung), alto potencial de monetização.",
+    "priority": 3,
+    "category": "Gesundheitsmessgeräte für zu Hause",
+    "product_id": null,
+    "volume": null,
+    "difficulty": null,
+    "cpc": null,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-18T22:10:06"
+  },
+  {
     "keyword": "haferkur rezepte",
     "secondary": [
       "moderne haferkur rezepte"
@@ -10743,6 +11126,26 @@
     "priority": 3,
     "why": "Lacuna clara do cluster de tinnitus; 'tinnitus kaufen' e 'tinnitus gerät kaufen' aparecem no autocomplete com forte intenção de compra",
     "added_at": "2026-12-18T04:17:44"
+  },
+  {
+    "keyword": "pulsoximeter was ist normal und wie misst man richtig",
+    "secondary": [
+      "pulsoximeter normalwerte",
+      "sauerstoffsättigung messen zu hause",
+      "pulsoximeter richtig anwenden"
+    ],
+    "intent": "informational",
+    "article_type": "guia completo",
+    "angle": "Explica o que são valores normais de saturação e pulso, como usar o pulsoxímetro corretamente e quando procurar um médico, sem diagnósticos.",
+    "why": "Tema de saúde sensível tratado de forma informativa e honesta; categoria explicitamente solicitada e com boa demanda.",
+    "priority": 4,
+    "category": "Gesundheitsmessgeräte für zu Hause",
+    "product_id": null,
+    "volume": null,
+    "difficulty": null,
+    "cpc": null,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-18T22:10:06"
   },
   {
     "keyword": "luftreiniger für allergiker worauf achten",
@@ -11225,6 +11628,26 @@
     "priority": 5,
     "why": "Intenção comercial forte (termos 'kaufen' e 'Test' aparecem no autocomplete) e lacuna clara no cluster.",
     "added_at": "2026-12-18T00:04:08"
+  },
+  {
+    "keyword": "Erkältung Kosten Behandlung Apotheke",
+    "secondary": [
+      "Erkältungsmittel Preis",
+      "Hustensaft Kosten",
+      "Erkältung Medikamente Vergleich"
+    ],
+    "intent": "commercial",
+    "article_type": "comparativo",
+    "angle": "Comparação de preços e formas de apresentação de medicamentos usuais contra resfriado em farmácias alemãs, sem recomendar marcas.",
+    "why": "Tema de consumo com CPC potencialmente alto e ângulo financeiro informativo, cobrindo a faceta de custos pedida no briefing.",
+    "priority": 6,
+    "category": "Erkältung & Atemwege",
+    "product_id": null,
+    "volume": null,
+    "difficulty": null,
+    "cpc": null,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-18T22:09:56"
   },
   {
     "keyword": "beste Küchenmaschine für gesunde Rezepte",
@@ -11752,6 +12175,26 @@
     "cpc": null,
     "origem": "nicho-novo",
     "added_at": "2026-12-06T01:47:23"
+  },
+  {
+    "keyword": "Erkältung Husten Tipps Ratgeber",
+    "secondary": [
+      "Erkältung Vorbeugung",
+      "Husten Ursachen",
+      "Erkältung wie lange"
+    ],
+    "intent": "informational",
+    "article_type": "guia completo",
+    "angle": "Ratgeber de apoio à categoria, explicando causas, duração e prevenção de resfriado e tosse de forma prática e sem promessas de cura.",
+    "why": "Pauta de guia introdutório que serve de pilar para a nova categoria Erkältung & Atemwege e reforça a rede interna de artigos.",
+    "priority": 8,
+    "category": "Erkältung & Atemwege",
+    "product_id": null,
+    "volume": null,
+    "difficulty": null,
+    "cpc": null,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-18T22:09:56"
   },
   {
     "keyword": "selbstwertgefühl stärken: was hilft wirklich",
@@ -12776,20 +13219,5 @@
     "priority": 90,
     "origem": "ano-novo-2027",
     "category": ""
-  },
-  {
-    "keyword": "prostata",
-    "product_id": "ds-vigorsana",
-    "volume": 74000,
-    "difficulty": 30,
-    "intent": "informational",
-    "article_type": "guia",
-    "angle": "Männer ab 50: was Prostata-Beschwerden bedeuten und wie Männergesundheit im Alltag unterstützt werden kann",
-    "category": "Männergesundheit",
-    "why": "Leser mit Prostatabeschwerden suchen nach Ursachen und natürlichen Unterstützungsmöglichkeiten, die direkt zu einem Männergesundheits-Produkt führen.",
-    "secondary": [],
-    "priority": 1,
-    "added_at": "2026-12-18T04:16:23",
-    "origem": "buscas_por_produto"
   }
 ]

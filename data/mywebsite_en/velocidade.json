@@ -1,30 +1,21 @@
 {
-  "atualizado": "2026-12-18T16:05:08",
+  "atualizado": "2026-12-18T22:39:23",
   "paginas": [
     {
       "url": "https://mywebsiteofficial.com/",
       "nota": 100,
-      "lcp": "1.3 s",
+      "lcp": "1.4 s",
       "cls": "0.031",
       "tbt": "0 ms",
       "fcp": "1.1 s",
       "dicas": [],
       "auditorias": {
-        "lcp-discovery-insight": {
-          "titulo": "LCP request discovery",
-          "valor": null,
-          "nota": 0,
-          "itens": [
-            "",
-            ""
-          ]
-        },
         "image-delivery-insight": {
           "titulo": "Improve image delivery",
-          "valor": "Est savings of 20 KiB",
+          "valor": "Est savings of 19 KiB",
           "nota": 0.5,
           "itens": [
-            "https://mywebsiteofficial.com/wp-content/uploads/2026/12/mywebsite-en-logo_marca-4.png",
+            "https://mywebsiteofficial.com/wp-content/uploads/2026/12/mywebsite-en-logo_marca-6.png",
             "https://mywebsiteofficial.com/wp-content/uploads/2026/12/5x55-manifestation-method-guide-cover-768x432.jpg",
             "https://mywebsiteofficial.com/wp-content/uploads/2026/12/best-air-purifier-buying-guide-2026-cover-768x432.jpg"
           ]
@@ -41,43 +32,49 @@
         },
         "render-blocking-insight": {
           "titulo": "Render-blocking requests",
-          "valor": "Est savings of 60 ms",
+          "valor": "Est savings of 110 ms",
           "nota": 0,
           "itens": [
-            "https://mywebsiteofficial.com/wp-content/cache/min/1/wp-content/themes/generatepress/assets/css/components/font-icons.min.css?ver=1797567929",
-            "https://mywebsiteofficial.com/wp-content/themes/generatepress/assets/css/unsemantic-grid.min.css?ver=3.6.1",
+            "https://mywebsiteofficial.com/wp-content/cache/min/1/wp-content/themes/generatepress/assets/css/components/font-icons.min.css?ver=1797633339",
+            "https://mywebsiteofficial.com/wp-content/themes/generatepress/assets/css/style.min.css?ver=3.6.1",
             "https://mywebsiteofficial.com/wp-content/themes/generatepress/assets/css/mobile.min.css?ver=3.6.1",
-            "https://mywebsiteofficial.com/wp-content/themes/generatepress/assets/css/style.min.css?ver=3.6.1"
+            "https://mywebsiteofficial.com/wp-content/themes/generatepress/assets/css/unsemantic-grid.min.css?ver=3.6.1"
+          ]
+        },
+        "lcp-discovery-insight": {
+          "titulo": "LCP request discovery",
+          "valor": null,
+          "nota": 0,
+          "itens": [
+            "",
+            ""
           ]
         }
       }
     },
     {
       "url": "https://mywebsiteofficial.com/sports-research-vitamin-d3-coconut-oil-review/",
-      "nota": 100,
-      "lcp": "1.5 s",
+      "nota": 99,
+      "lcp": "1.8 s",
       "cls": "0.031",
       "tbt": "0 ms",
       "fcp": "1.2 s",
       "dicas": [],
       "auditorias": {
-        "render-blocking-insight": {
-          "titulo": "Render-blocking requests",
-          "valor": "Est savings of 60 ms",
-          "nota": 0,
+        "cache-insight": {
+          "titulo": "Use efficient cache lifetimes",
+          "valor": "Est savings of 15 KiB",
+          "nota": 0.5,
           "itens": [
-            "https://mywebsiteofficial.com/wp-content/cache/min/1/wp-content/themes/generatepress/assets/css/components/font-icons.min.css?ver=1797567929",
-            "https://mywebsiteofficial.com/wp-content/themes/generatepress/assets/css/style.min.css?ver=3.6.1",
-            "https://mywebsiteofficial.com/wp-content/themes/generatepress/assets/css/mobile.min.css?ver=3.6.1",
-            "https://mywebsiteofficial.com/wp-content/themes/generatepress/assets/css/unsemantic-grid.min.css?ver=3.6.1"
+            "https://i.ytimg.com/vi/eImX3FDnPhU/hqdefault.jpg"
           ]
         },
         "image-delivery-insight": {
           "titulo": "Improve image delivery",
-          "valor": "Est savings of 19 KiB",
+          "valor": "Est savings of 17 KiB",
           "nota": 0.5,
           "itens": [
-            "https://mywebsiteofficial.com/wp-content/uploads/2026/12/mywebsite-en-logo_marca-4.png",
+            "https://mywebsiteofficial.com/wp-content/uploads/2026/12/mywebsite-en-logo_marca-6.png",
             "https://mywebsiteofficial.com/wp-content/uploads/2026/12/sports-research-review-1.jpg"
           ]
         },
@@ -90,18 +87,46 @@
             "",
             ""
           ]
+        },
+        "render-blocking-insight": {
+          "titulo": "Render-blocking requests",
+          "valor": "Est savings of 140 ms",
+          "nota": 0,
+          "itens": [
+            "https://mywebsiteofficial.com/wp-content/cache/min/1/wp-content/themes/generatepress/assets/css/components/font-icons.min.css?ver=1797633339",
+            "https://mywebsiteofficial.com/wp-content/themes/generatepress/assets/css/unsemantic-grid.min.css?ver=3.6.1",
+            "https://mywebsiteofficial.com/wp-content/themes/generatepress/assets/css/style.min.css?ver=3.6.1",
+            "https://mywebsiteofficial.com/wp-content/themes/generatepress/assets/css/mobile.min.css?ver=3.6.1"
+          ]
         }
       }
     },
     {
       "url": "https://mywebsiteofficial.com/prostate-health-supplements-reviews/",
       "nota": 100,
-      "lcp": "1.4 s",
+      "lcp": "1.6 s",
       "cls": "0.031",
       "tbt": "0 ms",
       "fcp": "1.2 s",
       "dicas": [],
       "auditorias": {
+        "image-delivery-insight": {
+          "titulo": "Improve image delivery",
+          "valor": "Est savings of 18 KiB",
+          "nota": 0.5,
+          "itens": [
+            "https://mywebsiteofficial.com/wp-content/uploads/2026/12/mywebsite-en-logo_marca-6.png",
+            "https://mywebsiteofficial.com/wp-content/uploads/2026/12/prostate-health-supplements-reviews-top.jpg"
+          ]
+        },
+        "cache-insight": {
+          "titulo": "Use efficient cache lifetimes",
+          "valor": "Est savings of 20 KiB",
+          "nota": 0.5,
+          "itens": [
+            "https://i.ytimg.com/vi/AAbD35jTJ5s/hqdefault.jpg"
+          ]
+        },
         "network-dependency-tree-insight": {
           "titulo": "Network dependency tree",
           "valor": null,
@@ -114,22 +139,13 @@
         },
         "render-blocking-insight": {
           "titulo": "Render-blocking requests",
-          "valor": "Est savings of 70 ms",
+          "valor": "Est savings of 100 ms",
           "nota": 0,
           "itens": [
+            "https://mywebsiteofficial.com/wp-content/cache/min/1/wp-content/themes/generatepress/assets/css/components/font-icons.min.css?ver=1797633339",
             "https://mywebsiteofficial.com/wp-content/themes/generatepress/assets/css/style.min.css?ver=3.6.1",
             "https://mywebsiteofficial.com/wp-content/themes/generatepress/assets/css/mobile.min.css?ver=3.6.1",
-            "https://mywebsiteofficial.com/wp-content/themes/generatepress/assets/css/unsemantic-grid.min.css?ver=3.6.1",
-            "https://mywebsiteofficial.com/wp-content/cache/min/1/wp-content/themes/generatepress/assets/css/components/font-icons.min.css?ver=1797567929"
-          ]
-        },
-        "image-delivery-insight": {
-          "titulo": "Improve image delivery",
-          "valor": "Est savings of 20 KiB",
-          "nota": 0.5,
-          "itens": [
-            "https://mywebsiteofficial.com/wp-content/uploads/2026/12/mywebsite-en-logo_marca-4.png",
-            "https://mywebsiteofficial.com/wp-content/uploads/2026/12/prostate-health-supplements-reviews-top.jpg"
+            "https://mywebsiteofficial.com/wp-content/themes/generatepress/assets/css/unsemantic-grid.min.css?ver=3.6.1"
           ]
         }
       }
@@ -141,11 +157,11 @@
       "nota": 100
     },
     {
-      "url": "https://mywebsiteofficial.com/best-health-wellness-buying-guides-2027/",
+      "url": "https://mywebsiteofficial.com/sports-research-vitamin-d3-coconut-oil-review/",
       "nota": 100
     },
     {
-      "url": "https://mywebsiteofficial.com/knee-brace-for-pain-types-benefits-how-to-choose/",
+      "url": "https://mywebsiteofficial.com/prostate-health-supplements-reviews/",
       "nota": 100
     }
   ],

@@ -1,27 +1,15 @@
 {
-  "atualizado": "2026-12-18T16:54:13",
+  "atualizado": "2026-12-18T22:55:44",
   "paginas": [
     {
       "url": "https://desentupebh.com.br/",
-      "nota": 86,
-      "lcp": "3.6 s",
-      "cls": "0.023",
-      "tbt": "40 ms",
-      "fcp": "2.8 s",
+      "nota": 90,
+      "lcp": "3.7 s",
+      "cls": "0.021",
+      "tbt": "60 ms",
+      "fcp": "0.9 s",
       "dicas": [],
       "auditorias": {
-        "largest-contentful-paint": {
-          "titulo": "Largest Contentful Paint",
-          "valor": "3.6 s",
-          "nota": 0.62,
-          "itens": []
-        },
-        "first-contentful-paint": {
-          "titulo": "First Contentful Paint",
-          "valor": "2.8 s",
-          "nota": 0.56,
-          "itens": []
-        },
         "unused-javascript": {
           "titulo": "Reduce unused JavaScript",
           "valor": "Est savings of 76 KiB",
@@ -33,129 +21,130 @@
         "image-delivery-insight": {
           "titulo": "Improve image delivery",
           "valor": "Est savings of 18 KiB",
-          "nota": 0.5,
+          "nota": 0,
           "itens": [
             "https://desentupebh.com.br/wp-content/uploads/2026/12/desentupebh-logo_site.png"
           ]
         },
-        "forced-reflow-insight": {
-          "titulo": "Forced reflow",
-          "valor": null,
-          "nota": 0,
-          "itens": [
-            "",
-            ""
-          ]
+        "largest-contentful-paint": {
+          "titulo": "Largest Contentful Paint",
+          "valor": "3.7 s",
+          "nota": 0.58,
+          "itens": []
         }
       }
     },
     {
       "url": "https://desentupebh.com.br/como-usar-veda-rosca/",
-      "nota": 82,
-      "lcp": "4.4 s",
+      "nota": 90,
+      "lcp": "2.9 s",
       "cls": "0",
-      "tbt": "190 ms",
-      "fcp": "1.2 s",
-      "dicas": [],
-      "auditorias": {
-        "forced-reflow-insight": {
-          "titulo": "Forced reflow",
-          "valor": null,
-          "nota": 0,
-          "itens": [
-            "",
-            ""
-          ]
-        },
-        "unused-javascript": {
-          "titulo": "Reduce unused JavaScript",
-          "valor": "Est savings of 76 KiB",
-          "nota": 0,
-          "itens": [
-            "https://www.googletagmanager.com/gtag/js?id=G-F4XR8YYHSF"
-          ]
-        },
-        "largest-contentful-paint": {
-          "titulo": "Largest Contentful Paint",
-          "valor": "4.4 s",
-          "nota": 0.39,
-          "itens": []
-        },
-        "image-delivery-insight": {
-          "titulo": "Improve image delivery",
-          "valor": "Est savings of 36 KiB",
-          "nota": 0,
-          "itens": [
-            "https://desentupebh.com.br/wp-content/uploads/2026/12/desentupebh-logo_site.png",
-            "https://desentupebh.com.br/wp-content/uploads/2026/12/como-usar-veda-rosca-1.jpg"
-          ]
-        },
-        "interactive": {
-          "titulo": "Time to Interactive",
-          "valor": "4.4 s",
-          "nota": 0.83,
-          "itens": []
-        },
-        "max-potential-fid": {
-          "titulo": "Max Potential First Input Delay",
-          "valor": "160 ms",
-          "nota": 0.8,
-          "itens": []
-        }
-      }
-    },
-    {
-      "url": "https://desentupebh.com.br/como-instalar-torneira-gourmet-de-parede/",
-      "nota": 83,
-      "lcp": "3.9 s",
-      "cls": "0",
-      "tbt": "30 ms",
+      "tbt": "10 ms",
       "fcp": "2.9 s",
       "dicas": [],
       "auditorias": {
-        "largest-contentful-paint": {
-          "titulo": "Largest Contentful Paint",
-          "valor": "3.9 s",
-          "nota": 0.52,
-          "itens": []
-        },
-        "image-delivery-insight": {
-          "titulo": "Improve image delivery",
-          "valor": "Est savings of 24 KiB",
-          "nota": 0,
-          "itens": [
-            "https://desentupebh.com.br/wp-content/uploads/2026/12/desentupebh-logo_site.png",
-            "https://desentupebh.com.br/wp-content/uploads/2026/12/como-instalar-torneira-gourmet-de-parede-3.jpg"
-          ]
-        },
-        "unused-javascript": {
-          "titulo": "Reduce unused JavaScript",
-          "valor": "Est savings of 76 KiB",
-          "nota": 0,
-          "itens": [
-            "https://www.googletagmanager.com/gtag/js?id=G-F4XR8YYHSF"
-          ]
-        },
-        "forced-reflow-insight": {
-          "titulo": "Forced reflow",
-          "valor": null,
-          "nota": 0,
-          "itens": [
-            "",
-            ""
-          ]
-        },
-        "interactive": {
-          "titulo": "Time to Interactive",
-          "valor": "3.9 s",
-          "nota": 0.88,
-          "itens": []
-        },
         "first-contentful-paint": {
           "titulo": "First Contentful Paint",
           "valor": "2.9 s",
           "nota": 0.53,
           "itens": []
+        },
+        "image-delivery-insight": {
+          "titulo": "Improve image delivery",
+          "valor": "Est savings of 36 KiB",
+          "nota": 0.5,
+          "itens": [
+            "https://desentupebh.com.br/wp-content/uploads/2026/12/desentupebh-logo_site.png",
+            "https://desentupebh.com.br/wp-content/uploads/2026/12/como-usar-veda-rosca-1.jpg"
+          ]
+        },
+        "unused-javascript": {
+          "titulo": "Reduce unused JavaScript",
+          "valor": "Est savings of 76 KiB",
+          "nota": 0,
+          "itens": [
+            "https://www.googletagmanager.com/gtag/js?id=G-F4XR8YYHSF"
+          ]
+        },
+        "cache-insight": {
+          "titulo": "Use efficient cache lifetimes",
+          "valor": "Est savings of 20 KiB",
+          "nota": 0.5,
+          "itens": [
+            "https://i.ytimg.com/vi/1HEG0gbAQZs/hqdefault.jpg"
+          ]
+        },
+        "largest-contentful-paint": {
+          "titulo": "Largest Contentful Paint",
+          "valor": "2.9 s",
+          "nota": 0.81,
+          "itens": []
+        },
+        "forced-reflow-insight": {
+          "titulo": "Forced reflow",
+          "valor": null,
+          "nota": 0,
+          "itens": [
+            "",
+            ""
+          ]
+        }
+      }
+    },
+    {
+      "url": "https://desentupebh.com.br/como-instalar-torneira-gourmet-de-parede/",
+      "nota": 90,
+      "lcp": "2.9 s",
+      "cls": "0",
+      "tbt": "10 ms",
+      "fcp": "2.9 s",
+      "dicas": [],
+      "auditorias": {
+        "first-contentful-paint": {
+          "titulo": "First Contentful Paint",
+          "valor": "2.9 s",
+          "nota": 0.54,
+          "itens": []
+        },
+        "image-delivery-insight": {
+          "titulo": "Improve image delivery",
+          "valor": "Est savings of 24 KiB",
+          "nota": 0.5,
+          "itens": [
+            "https://desentupebh.com.br/wp-content/uploads/2026/12/desentupebh-logo_site.png",
+            "https://desentupebh.com.br/wp-content/uploads/2026/12/como-instalar-torneira-gourmet-de-parede-3.jpg"
+          ]
+        },
+        "forced-reflow-insight": {
+          "titulo": "Forced reflow",
+          "valor": null,
+          "nota": 0,
+          "itens": [
+            "",
+            ""
+          ]
+        },
+        "largest-contentful-paint": {
+          "titulo": "Largest Contentful Paint",
+          "valor": "2.9 s",
+          "nota": 0.81,
+          "itens": []
+        },
+        "cache-insight": {
+          "titulo": "Use efficient cache lifetimes",
+          "valor": "Est savings of 12 KiB",
+          "nota": 0.5,
+          "itens": [
+            "https://i.ytimg.com/vi/XDosxaXQiBQ/hqdefault.jpg"
+          ]
+        },
+        "unused-javascript": {
+          "titulo": "Reduce unused JavaScript",
+          "valor": "Est savings of 76 KiB",
+          "nota": 0,
+          "itens": [
+            "https://www.googletagmanager.com/gtag/js?id=G-F4XR8YYHSF"
+          ]
         }
       }
     }
@@ -163,15 +152,15 @@
   "antes": [
     {
       "url": "https://desentupebh.com.br/",
-      "nota": 87
+      "nota": 86
     },
     {
-      "url": "https://desentupebh.com.br/removedor-de-sujeira-pesada-magico/",
-      "nota": 90
+      "url": "https://desentupebh.com.br/como-usar-veda-rosca/",
+      "nota": 82
     },
     {
-      "url": "https://desentupebh.com.br/como-desentupir-ralo-do-chuveiro/",
-      "nota": 90
+      "url": "https://desentupebh.com.br/como-instalar-torneira-gourmet-de-parede/",
+      "nota": 83
     }
   ],
   "correcoes": {
