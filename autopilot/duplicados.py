@@ -129,11 +129,13 @@ _STOP2 = {"und", "die", "der", "das", "was", "wie", "im", "in", "ihr", "zum", "z
 
 def _toks(t: str) -> set[str]:
     t = unicodedata.normalize("NFKD", html.unescape(t or "").lower())
-    return {w[:7] for w in re.findall(r"[a-z0-9]+", t) if w not in _STOP2 and len(w) > 2}
+    return {w[:7] for w in re.findall(r"[a-z0-9]+", t) if w not in _STOP2 and (len(w) > 2 or any(c.isdigit() for c in w))}
 
 
 def plano_semantico(blog: Blog, limiar: float = 0.6) -> list[dict[str, Any]]:
     """Grupos de artigos publicados sobre a MESMA busca. Fica o que mais aparece/clica no Google (empate: o mais antigo)."""
+    if blog.get("tipo") == "local":  # site de servico local: "desentupidora" (servico) e "como desentupir" (passo a passo) sao buscas diferentes
+        return []
     wp = WordPress(blog)
     posts = {p["id"]: p for p in wp.all_posts()}
     kw = {h["wp_id"]: h.get("keyword") for h in read_json(blog.data_dir / "history.json", []) if h.get("wp_id")}
