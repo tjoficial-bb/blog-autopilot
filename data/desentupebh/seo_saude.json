@@ -1,7 +1,7 @@
 {
   "data": "2026-12-18",
   "problemas": [
-    "enderecos com muitos erros 404: /desentupidora-de-pia/, /desentupidora-em-belo-horizonte/, /.well-known/ard.json"
+    "enderecos com muitos erros 404: /desentupidora-de-pia/, /desentupidora-de-vaso/, /desentupidora-em-belo-horizonte/"
   ],
   "corrigidos": [],
   "versao": "3.6",
@@ -12,7 +12,11 @@
   "sem_imagem": [],
   "top_404": {
     "/desentupidora-de-pia/": {
-      "n": 13,
+      "n": 16,
+      "ultimo": "2026-12-18"
+    },
+    "/desentupidora-de-vaso/": {
+      "n": 10,
       "ultimo": "2026-12-18"
     },
     "/desentupidora-em-belo-horizonte/": {
@@ -23,6 +27,10 @@
       "n": 8,
       "ultimo": "2026-12-14"
     },
+    "/desentupidora-pampulha-bh/": {
+      "n": 8,
+      "ultimo": "2026-12-18"
+    },
     "/.well-known/ai-catalog.json": {
       "n": 7,
       "ultimo": "2026-12-14"
@@ -31,16 +39,8 @@
       "n": 7,
       "ultimo": "2026-12-17"
     },
-    "/desentupidora-pampulha-bh/": {
-      "n": 7,
-      "ultimo": "2026-12-18"
-    },
-    "/desentupidora-de-vaso/": {
-      "n": 7,
-      "ultimo": "2026-12-18"
-    },
     "/desentupidora-em-venda-nova/": {
-      "n": 6,
+      "n": 7,
       "ultimo": "2026-12-18"
     },
     "/.well-known/traffic-advice": {
@@ -48,7 +48,7 @@
       "ultimo": "2026-12-17"
     },
     "/desentupidora-de-esgoto/": {
-      "n": 4,
+      "n": 5,
       "ultimo": "2026-12-18"
     },
     "/apple-app-site-association": {

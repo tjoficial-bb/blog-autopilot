@@ -1,9 +1,15 @@
 {
   "data": "2026-12-18",
   "problemas": [],
-  "corrigidos": [],
-  "versao": "3.4",
-  "paginas": 20,
+  "corrigidos": [
+    193,
+    192,
+    191,
+    190,
+    189
+  ],
+  "versao": "3.6",
+  "paginas": 28,
   "sem_descricao": [],
   "titulos_duplicados": [],
   "noindex": [],
@@ -16,6 +22,14 @@
     "/kontakt": {
       "n": 2,
       "ultimo": "2026-12-17"
+    },
+    "/.well-known/apple-app-site-association": {
+      "n": 2,
+      "ultimo": "2026-12-18"
+    },
+    "/apple-app-site-association": {
+      "n": 2,
+      "ultimo": "2026-12-18"
     },
     "/*": {
       "n": 1,
@@ -58,14 +72,6 @@
       "ultimo": "2026-12-17"
     },
     "/package.json": {
-      "n": 1,
-      "ultimo": "2026-12-17"
-    },
-    "/uploads/": {
-      "n": 1,
-      "ultimo": "2026-12-17"
-    },
-    "/images/": {
       "n": 1,
       "ultimo": "2026-12-17"
     }
