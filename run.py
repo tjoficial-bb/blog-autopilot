@@ -2123,6 +2123,16 @@ def main() -> None:
                 continue
             from autopilot.pipeline import preferencias
             prefs = preferencias(blog)
+            # toda semana (a partir de segunda), uma vez por site: lacunas do Search Console viram pautas e perguntas longas viram H2 + resposta
+            try:
+                from autopilot import lacunas as _lac
+                _sem = datetime.now(timezone(timedelta(hours=-3))).strftime("%G-W%V")
+                _arq2 = blog.data_dir / "lacunas_semana.json"
+                if (read_json_safe(_arq2) or {}).get("semana") != _sem:
+                    print(f"[{key}] lacunas:", _lac.lacunas(blog), "| perguntas:", _lac.perguntas(blog))
+                    __import__("autopilot.storage", fromlist=["write_json"]).write_json(_arq2, {"semana": _sem})
+            except Exception as _e:  # noqa: BLE001
+                print(f"[{key}] lacunas/perguntas semanal: {str(_e)[:120]}")
             # virada de ano: a partir de novembro, uma vez por ano e por site, troca o ano nos titulos e poe pautas do ano novo na fila
             try:
                 from autopilot import ano as _ano
