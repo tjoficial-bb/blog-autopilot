@@ -1,6 +1,6 @@
 {
   "fonte": "dataforseo",
-  "criado": "2026-12-18T00:35:15",
+  "criado": "2026-12-18T01:29:01",
   "pautas": [
     {
       "keyword": "diabetes tipo 2",
@@ -8,43 +8,32 @@
       "volume": 49500,
       "difficulty": 30,
       "intent": "informational",
-      "article_type": "guía informativa",
-      "angle": "Qué es la diabetes tipo 2 y cómo apoyar el control del azúcar con hábitos y suplementos, incluyendo Clave Diabetes como opción",
+      "article_type": "guia",
+      "angle": "Qué es la diabetes tipo 2, síntomas y cómo apoyar el control de azúcar con Clave Diabetes",
       "category": "Diabetes",
-      "why": "Quien busca información sobre diabetes tipo 2 tiene el problema que Clave Diabetes busca atender"
+      "why": "Quien busca información sobre diabetes tipo 2 tiene el problema que Clave Diabetes atiende y puede considerar una opción de apoyo"
     },
     {
       "keyword": "dieta para diabéticos",
       "product_id": "ds-recetas-sin-azucar",
       "volume": 8100,
       "difficulty": 30,
-      "intent": "commercial",
-      "article_type": "listado de recetas",
-      "angle": "Dieta para diabéticos con recetas prácticas sin azúcar, presentando el recetario 380 Recetas Saludables",
-      "category": "Recetas",
-      "why": "Quien busca una dieta para diabéticos necesita recetas concretas, que el recetario ofrece"
-    },
-    {
-      "keyword": "comidas para diabeticos",
-      "product_id": "ds-recetas-sin-azucar",
-      "volume": 8100,
-      "difficulty": 30,
       "intent": "informational",
-      "article_type": "guía de comidas",
-      "angle": "Ideas de comidas para diabéticos del día a día y cómo llevarlas a la práctica con un recetario",
+      "article_type": "listado de recetas",
+      "angle": "Dieta para diabéticos con ejemplos de menús y recetas sin azúcar listas para cocinar",
       "category": "Recetas",
-      "why": "La búsqueda de comidas para diabéticos conecta directamente con un recetario sin azúcar y sin gluten"
+      "why": "El lector busca comidas para controlar la glucosa y el libro de recetas sin azúcar responde directamente a esa necesidad"
     },
     {
       "keyword": "postres saludables",
       "product_id": "ds-recetas-sin-azucar",
       "volume": 3600,
       "difficulty": 30,
-      "intent": "commercial",
-      "article_type": "listado de postres",
-      "angle": "Postres saludables sin azúcar que se pueden preparar en casa, con referencia al recetario",
+      "intent": "transactional",
+      "article_type": "listado de recetas",
+      "angle": "Postres saludables sin azúcar y sin gluten para disfrutar sin subir la glucosa",
       "category": "Recetas",
-      "why": "Quien busca postres saludables suele querer recetas sin azúcar, que es lo que ofrece el producto"
+      "why": "Quien busca postres sin azúcar suele necesitar un recetario práctico como 380 Recetas Saludables"
     },
     {
       "keyword": "glucosa alta",
@@ -52,21 +41,10 @@
       "volume": 5400,
       "difficulty": 30,
       "intent": "commercial",
-      "article_type": "guía de solución",
-      "angle": "Qué hacer ante glucosa alta y cómo apoyar su control con NuviaLab Sugar Control",
-      "category": "Diabetes",
-      "why": "Quien busca glucosa alta quiere bajarla, y NuviaLab Sugar Control está pensado para controlar la glucosa"
-    },
-    {
-      "keyword": "azúcar en la sangre",
-      "product_id": "np-sugar-control-mx",
-      "volume": 1900,
-      "difficulty": 30,
-      "intent": "informational",
-      "article_type": "guía informativa",
-      "angle": "Cómo mantener el azúcar en la sangre en rango y el papel de un suplemento de apoyo",
-      "category": "Diabetes",
-      "why": "El problema de azúcar en la sangre es exactamente el que NuviaLab Sugar Control atiende"
+      "article_type": "review",
+      "angle": "Glucosa alta: síntomas, causas y qué suplementos ayudan a controlarla, con NuviaLab Sugar Control",
+      "category": "Azúcar en sangre",
+      "why": "Quien busca glucosa alta tiene el problema que NuviaLab Sugar Control busca mejorar"
     },
     {
       "keyword": "antojos de dulce",
@@ -74,10 +52,10 @@
       "volume": null,
       "difficulty": null,
       "intent": "informational",
-      "article_type": "artículo de hábitos",
-      "angle": "Por qué aparecen los antojos de dulce y cómo ayuda a controlarlos un suplemento de control de glucosa",
-      "category": "Diabetes",
-      "why": "Los antojos de dulce están ligados a la glucosa y el producto busca regularla"
+      "article_type": "guia",
+      "angle": "Por qué aparecen los antojos de dulce y cómo controlarlos con hábitos y apoyo nutricional",
+      "category": "Azúcar en sangre",
+      "why": "Los antojos de dulce están ligados a la glucosa y el producto se posiciona para controlarla"
     },
     {
       "keyword": "estrés",
@@ -85,10 +63,21 @@
       "volume": 33100,
       "difficulty": 30,
       "intent": "informational",
-      "article_type": "guía informativa",
-      "angle": "Síntomas del estrés, cómo manejarlo y el papel de Restilen como apoyo natural",
-      "category": "Salud mental",
-      "why": "Quien busca estrés tiene el problema que Restilen busca aliviar"
+      "article_type": "guia",
+      "angle": "Síntomas del estrés, cómo manejarlo y cuándo un suplemento como Restilen puede ayudar",
+      "category": "Bienestar emocional",
+      "why": "El lector con estrés busca alivio y Restilen se orienta a ese problema"
+    },
+    {
+      "keyword": "síntomas de ansiedad",
+      "product_id": "np-restilen-mx",
+      "volume": 22200,
+      "difficulty": 30,
+      "intent": "informational",
+      "article_type": "guia",
+      "angle": "Síntomas de ansiedad más comunes y estrategias para calmarla, incluyendo opciones de apoyo natural",
+      "category": "Bienestar emocional",
+      "why": "Quien identifica síntomas de ansiedad busca soluciones y Restilen aborda ansiedad y nervios"
     },
     {
       "keyword": "dormir mejor",
@@ -96,10 +85,21 @@
       "volume": 210,
       "difficulty": 30,
       "intent": "commercial",
-      "article_type": "guía de solución",
-      "angle": "Consejos para dormir mejor y cómo Restilen puede ayudar a relajarse por la noche",
-      "category": "Salud mental",
-      "why": "Quien quiere dormir mejor suele tener estrés o nervios que Restilen aborda"
+      "article_type": "review",
+      "angle": "Cómo dormir mejor cuando el estrés no deja descansar, y qué opciones naturales existen",
+      "category": "Bienestar emocional",
+      "why": "El problema de dormir mal suele venir del estrés, que es el punto de partida de Restilen"
+    },
+    {
+      "keyword": "tratamiento para varices",
+      "product_id": "ac-33748",
+      "volume": null,
+      "difficulty": null,
+      "intent": "commercial",
+      "article_type": "review",
+      "angle": "Tratamientos para várices: opciones naturales y cuándo consultar, con Veniselle como alternativa",
+      "category": "Circulación",
+      "why": "Quien busca tratamiento para várices necesita exactamente lo que ofrece Veniselle"
     }
   ]
 }
