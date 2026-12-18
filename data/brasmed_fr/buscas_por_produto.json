@@ -1,6 +1,6 @@
 {
   "fonte": "dataforseo",
-  "criado": "2026-12-18T00:04:56",
+  "criado": "2026-12-18T01:24:31",
   "pautas": [
     {
       "keyword": "glycémie",
@@ -9,9 +9,9 @@
       "difficulty": 30,
       "intent": "informational",
       "article_type": "guia",
-      "angle": "Comprendre la glycémie et les moyens naturels de la maintenir stable, avec GlucoTrust comme soutien",
-      "category": "Santé",
-      "why": "Le lecteur qui cherche sur la glycémie a le problème que GlucoTrust cible (taux de sucre dans le sang)."
+      "angle": "Comprendre la glycémie et les moyens naturels de la réguler, avec présentation de GlucoTrust comme complément",
+      "category": "Santé & Glycémie",
+      "why": "Quem pesquisa glycémie tem o problema que o GlucoTrust atende (regulação do açúcar no sangue)"
     },
     {
       "keyword": "sucre dans le sang",
@@ -19,10 +19,32 @@
       "volume": 1300,
       "difficulty": 30,
       "intent": "commercial",
-      "article_type": "avis produit",
-      "angle": "Avis GlucoTrust : composition, usage et limites pour réguler le sucre dans le sang",
-      "category": "Santé",
-      "why": "Recherche de solution directe au taux de sucre élevé, ce qui mène à la recommandation du complément."
+      "article_type": "artigo de solução",
+      "angle": "Comment faire baisser le sucre dans le sang naturellement et quel complément peut aider",
+      "category": "Santé & Glycémie",
+      "why": "Busca de solução para açúcar alto no sangue, público que pode querer um complemento"
+    },
+    {
+      "keyword": "diabète naturel",
+      "product_id": "ds-glucotrust-fr",
+      "volume": null,
+      "difficulty": null,
+      "intent": "comparison",
+      "article_type": "comparativo",
+      "angle": "Solutions naturelles de soutien à la glycémie comparées, avec GlucoTrust",
+      "category": "Santé & Glycémie",
+      "why": "Leitor buscando alternativa natural ao controle de glicemia"
+    },
+    {
+      "keyword": "fringales sucrées",
+      "product_id": "np-sugar-control-fr",
+      "volume": 40,
+      "difficulty": 30,
+      "intent": "commercial",
+      "article_type": "artigo de solução",
+      "angle": "Pourquoi on a des fringales sucrées et comment les calmer, avec NuviaLab Sugar Control",
+      "category": "Santé & Glycémie",
+      "why": "Fringales sucrées ligadas ao controle de açúcar no sangue, que o produto atende"
     },
     {
       "keyword": "cholestérol",
@@ -30,10 +52,10 @@
       "volume": 90500,
       "difficulty": 30,
       "intent": "informational",
-      "article_type": "guide",
-      "angle": "Baisser le cholestérol naturellement : habitudes et compléments, avec Lipid Control Plus",
-      "category": "Santé",
-      "why": "Le volume est très élevé et le lecteur cherche à agir sur son cholestérol, ce que Lipid Control Plus adresse."
+      "article_type": "guia",
+      "angle": "Comprendre le cholestérol et comment le faire baisser naturellement, avec Lipid Control Plus",
+      "category": "Santé cardiovasculaire",
+      "why": "Quem busca colesterol quer reduzi-lo, problema central do Lipid Control Plus"
     },
     {
       "keyword": "cholesterol total",
@@ -41,54 +63,54 @@
       "volume": 33100,
       "difficulty": 30,
       "intent": "informational",
-      "article_type": "guide",
-      "angle": "Comprendre son bilan de cholestérol total et les leviers naturels pour le faire baisser",
-      "category": "Santé",
-      "why": "Le lecteur veut améliorer son cholestérol total, lien naturel avec Lipid Control Plus."
+      "article_type": "artigo explicativo",
+      "angle": "Valeurs du cholestérol total et moyens de le réduire naturellement",
+      "category": "Santé cardiovasculaire",
+      "why": "Busca de quem quer controlar o colesterol total, alvo do produto"
+    },
+    {
+      "keyword": "cholesterol ldl",
+      "product_id": "np-lipid-control-fr",
+      "volume": 12100,
+      "difficulty": 30,
+      "intent": "commercial",
+      "article_type": "artigo de solução",
+      "angle": "Baisser le LDL (mauvais cholestérol) au quotidien et compléments à considérer",
+      "category": "Santé cardiovasculaire",
+      "why": "Leitor que quer baixar o LDL pode se interessar pelo complemento"
     },
     {
       "keyword": "prostate",
-      "product_id": "np-nuprostate-fr",
+      "product_id": "ds-primalflow-fr",
       "volume": 60500,
       "difficulty": 30,
       "intent": "informational",
-      "article_type": "guide",
-      "angle": "Prostate : symptômes, causes et soutien naturel de la santé prostatique avec NuProstate",
+      "article_type": "guia",
+      "angle": "Comprendre la santé de la prostate et les soutiens naturels, avec Primal Flow",
       "category": "Santé masculine",
-      "why": "Recherche générique sur la prostate, problème central que NuProstate cible."
+      "why": "Quem busca prostate tem o problema que o Primal Flow atende"
+    },
+    {
+      "keyword": "envies fréquentes d uriner",
+      "product_id": "np-nuprostate-fr",
+      "volume": 1600,
+      "difficulty": 30,
+      "intent": "commercial",
+      "article_type": "artigo de solução",
+      "angle": "Pourquoi on urine souvent et comment soulager, avec NuProstate",
+      "category": "Santé masculine",
+      "why": "Sintoma que o NuProstate visa tratar, busca de solução direta"
     },
     {
       "keyword": "hypertrophie prostate",
       "product_id": "np-nuprostate-fr",
       "volume": 9900,
       "difficulty": 30,
-      "intent": "commercial",
-      "article_type": "avis produit",
-      "angle": "NuProstate et l'hypertrophie de la prostate : avis, ingrédients et conseils",
+      "intent": "review",
+      "article_type": "review",
+      "angle": "Avis sur NuProstate pour l'hypertrophie de la prostate : ce qu'il faut savoir",
       "category": "Santé masculine",
-      "why": "L'homme qui cherche une hypertrophie prostatique cherche une solution, menant à NuProstate."
-    },
-    {
-      "keyword": "envies fréquentes d uriner",
-      "product_id": "ds-primalflow-fr",
-      "volume": 1600,
-      "difficulty": 30,
-      "intent": "commercial",
-      "article_type": "guide solution",
-      "angle": "Envies fréquentes d'uriner chez l'homme : causes et solution naturelle avec Primal Flow",
-      "category": "Santé masculine",
-      "why": "Le symptôme d'envies fréquentes d'uriner correspond au besoin que Primal Flow traite."
-    },
-    {
-      "keyword": "insomnie",
-      "product_id": "wv-sedamin-fr",
-      "volume": 14800,
-      "difficulty": 30,
-      "intent": "commercial",
-      "article_type": "guide",
-      "angle": "Insomnie : causes, conseils et solution naturelle pour retrouver le sommeil avec Sedamin",
-      "category": "Sommeil",
-      "why": "L'insomnie est le problème principal que Sedamin adresse, recherche à forte intention de solution."
+      "why": "Leitor com hipertrofia prostática avalia suplementos como o NuProstate"
     }
   ]
 }
