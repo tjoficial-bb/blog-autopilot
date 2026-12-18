@@ -1,6 +1,6 @@
 {
   "fonte": "dataforseo",
-  "criado": "2026-12-18T01:37:17",
+  "criado": "2026-12-18T04:24:56",
   "pautas": [
     {
       "keyword": "brain",
@@ -9,9 +9,9 @@
       "difficulty": 30,
       "intent": "informational",
       "article_type": "guia",
-      "angle": "Como a estimulacao mental ajuda o cerebro do cao a ficar afiado, e como um programa de treino cerebral pode ajudar",
-      "category": "Brain Training",
-      "why": "Leitores que buscam 'brain' associados a caes podem estar procurando formas de estimular a mente do cao, problema que o Brain Training for Dogs resolve"
+      "angle": "Como estimular o cerebro do cao com treino e jogos mentais, e como um programa de treino cerebral ajuda",
+      "category": "Treinamento",
+      "why": "Quem busca 'brain' associado a cães quer entender estimulação cerebral; o Brain Training for Dogs é a solução direta para isso."
     },
     {
       "keyword": "training",
@@ -20,31 +20,9 @@
       "difficulty": 30,
       "intent": "commercial",
       "article_type": "review",
-      "angle": "Revisao honesta do Brain Training for Dogs como programa de treino para caes de todas as idades",
-      "category": "Dog Training",
-      "why": "Quem busca 'training' esta em modo de compra de solucao de treino e pode ser levado ao programa"
-    },
-    {
-      "keyword": "dog training",
-      "product_id": "cb-brain-training-for-dogs",
-      "volume": 135000,
-      "difficulty": 50,
-      "intent": "commercial",
-      "article_type": "review",
-      "angle": "Vale a pena um curso de treino online? Brain Training for Dogs versus treino tradicional",
-      "category": "Dog Training",
-      "why": "Busca de treino canino com intencao de compra de solucao, ponte natural para o produto"
-    },
-    {
-      "keyword": "dogs",
-      "product_id": "mw-ultrak9-pro",
-      "volume": 2740000,
-      "difficulty": 30,
-      "intent": "informational",
-      "article_type": "guia",
-      "angle": "Suplementos para a saude geral do cao: o que considerar na dieta diaria",
-      "category": "Dog Health",
-      "why": "Busca ampla de caes que pode levar a leitores interessados em saude e suplementacao como o UltraK9 Pro"
+      "angle": "Revisao do Brain Training for Dogs como opcao de treino para cães que precisam de estímulo mental",
+      "category": "Treinamento",
+      "why": "Busca genérica por treinamento de cães; o produto oferece método de treino cerebral com alto apelo para tutores."
     },
     {
       "keyword": "gut",
@@ -53,20 +31,42 @@
       "difficulty": 30,
       "intent": "informational",
       "article_type": "guia",
-      "angle": "Saude intestinal do cao: sinais de desequilibrio e como probioticos ajudam",
-      "category": "Dog Digestion",
-      "why": "Quem busca 'gut' sobre caes tem o problema de saude intestinal que o PawBiotix atende"
+      "angle": "Saude intestinal do cao: sinais de desequilibrio e como probioticos ajudam a digestao",
+      "category": "Saúde e Nutrição",
+      "why": "Tutores que buscam saúde intestinal do cão encontram no PawBiotix um probiótico direcionado para essa necessidade."
     },
     {
       "keyword": "digestion",
       "product_id": "mw-pawbiotix",
       "volume": 40500,
       "difficulty": 30,
+      "intent": "informational",
+      "article_type": "guia",
+      "angle": "Como melhorar a digestao do cao de forma natural e quando um probiotico faz diferenca",
+      "category": "Saúde e Nutrição",
+      "why": "Quem quer melhorar a digestão do cão pode ser direcionado ao PawBiotix como suporte de probióticos."
+    },
+    {
+      "keyword": "how to improve dog digestion naturally",
+      "product_id": "mw-pawbiotix",
+      "volume": null,
+      "difficulty": null,
+      "intent": "informational",
+      "article_type": "guia",
+      "angle": "Melhorar a digestão do cão naturalmente: alimentação, probióticos e hábitos",
+      "category": "Saúde e Nutrição",
+      "why": "Busca de solução para digestão; o PawBiotix entra como suporte probiótico recomendado."
+    },
+    {
+      "keyword": "best probiotics for dogs with upset stomach",
+      "product_id": "mw-pawbiotix",
+      "volume": null,
+      "difficulty": null,
       "intent": "commercial",
       "article_type": "review",
-      "angle": "PawBiotix para digestao canina: o que esperar e como usar",
-      "category": "Dog Digestion",
-      "why": "Busca de digestao com intencao de solucao leva diretamente a um probiotico digestivo"
+      "angle": "Melhores probióticos para cães com estômago sensível e análise do PawBiotix",
+      "category": "Saúde e Nutrição",
+      "why": "Intenção clara de compra de probiótico; o PawBiotix atende diretamente esse problema."
     },
     {
       "keyword": "health",
@@ -75,20 +75,31 @@
       "difficulty": 30,
       "intent": "informational",
       "article_type": "guia",
-      "angle": "Como montar uma rotina de saude para o cao com suplementos, dieta e vitaminas",
-      "category": "Dog Health",
-      "why": "Busca de saude generica pode direcionar leitores para suplementos de nutricao canina como o UltraK9 Pro"
+      "angle": "Suplementos de saúde para cães: o que considerar para manter o cão saudável e ativo",
+      "category": "Saúde e Nutrição",
+      "why": "Busca ampla por saúde canina; o UltraK9 Pro é suplemento multifuncional para esse objetivo."
     },
     {
-      "keyword": "puppies",
-      "product_id": "awin33889-cameras",
-      "volume": 550000,
-      "difficulty": 30,
-      "intent": "commercial",
+      "keyword": "how to help your dog live longer",
+      "product_id": "mw-ultrak9-pro",
+      "volume": null,
+      "difficulty": null,
+      "intent": "informational",
       "article_type": "guia",
-      "angle": "Como monitorar um filhote quando voce esta fora de casa com uma camera pet",
-      "category": "Pet Tech",
-      "why": "Tutores de filhotes buscam formas de acompanhar o filhote remotamente, problema que a camera Petcube resolve"
+      "angle": "Hábitos, nutrição e suplementos que contribuem para a longevidade do cão",
+      "category": "Saúde e Nutrição",
+      "why": "Tutores que querem longevidade buscam suplementos nutricionais como o UltraK9 Pro."
+    },
+    {
+      "keyword": "dog supplements: what vets say",
+      "product_id": "mw-ultrak9-pro",
+      "volume": null,
+      "difficulty": null,
+      "intent": "review",
+      "article_type": "review",
+      "angle": "O que veterinários dizem sobre suplementos para cães e análise do UltraK9 Pro",
+      "category": "Saúde e Nutrição",
+      "why": "Quem avalia suplementos quer uma recomendação fundamentada; o UltraK9 Pro é o produto desta categoria."
     }
   ]
 }
