@@ -17,8 +17,8 @@ from .videos import LANG
 SCHEMA = {"type": "object", "properties": {"temas": {"type": "array", "items": {"type": "object", "properties": {
     "tema": {"type": "string"}, "tipo": {"type": "string", "enum": ["dor", "prazer"]}}, "required": ["tema", "tipo"]}}},
     "required": ["temas"], "additionalProperties": False}
-POR_RODADA = 4          # temas novos por blog e por rodada
-PAUTAS_TEMA = {"topo": 3, "meio": 2, "fundo": 1}
+POR_RODADA = 6          # temas novos por blog e por rodada
+PAUTAS_TEMA = {"topo": 4, "meio": 3, "fundo": 1}
 
 
 def _produto(blog: Blog, kw: str, rod: int):
