@@ -1,12 +1,12 @@
 {
-  "atualizado": "2026-12-17T21:56:15",
-  "posts": 60,
+  "atualizado": "2026-12-18T00:06:15",
+  "posts": 62,
   "resumo": {
-    "links": 451,
-    "afiliados": 89,
-    "quebrados": 10,
+    "links": 465,
+    "afiliados": 91,
+    "quebrados": 11,
     "afiliados_quebrados": 1,
-    "consertados": 0,
+    "consertados": 1,
     "precisam_de_voce": 10
   },
   "links": [
@@ -22,18 +22,48 @@
       "corrigido": false
     },
     {
+      "url": "https://capilando.com/blog-capilar/cuanta-caida-de-cabello-es-normal/",
+      "tipo": "externo",
+      "texto": "Capilando",
+      "status": 502,
+      "final": "https://capilando.com/blog-capilar/cuanta-caida-de-cabello-es-normal/",
+      "problema": "erro 502",
+      "posts": [
+        {
+          "id": 730,
+          "titulo": "Es normal que se caiga el cabello todos los días: cuánto es normal y cuándo preocuparse",
+          "url": "https://brasmed.com.mx/es-normal-que-se-caiga-el-cabello-todos-los-dias/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
+      "url": "https://www.condusef.gob.mx/?p=contenido&idc=1798&idcat=1",
+      "tipo": "externo",
+      "texto": "Indicadores del mercado de gastos médicos &#8211; CONDUSEF",
+      "status": null,
+      "final": "https://www.condusef.gob.mx/?p=contenido&idc=1798&idcat=1",
+      "problema": "site fora do ar",
+      "posts": [
+        {
+          "id": 272,
+          "titulo": "Seguro de gastos médicos mayores: guía completa 2027, coberturas, costos y cómo elegir",
+          "url": "https://brasmed.com.mx/seguro-de-gastos-medicos-mayores-guia-completa/"
+        }
+      ],
+      "no_catalogo": false,
+      "conserto": "fonte trocada por https://www.condusef.gob.mx/index.php?p=cuentas_claras_reclamaciones",
+      "corrigido": true
+    },
+    {
       "url": "https://erhhewrh.cc/?target=-7EBNQCgQAAAdA1gMDPaAABQEBEREKEQkKEQ1CEQ0SAAF_YWRjb21ibwEx",
       "tipo": "externo",
-      "texto": "Hacer mi pedido &rarr;",
+      "texto": "Conocer Supranax (vista) &rarr;",
       "status": 400,
       "final": "https://erhhewrh.cc/?target=-7EBNQCgQAAAdA1gMDPaAABQEBEREKEQkKEQ1CEQ0SAAF_YWRjb21ibwEx",
       "problema": "erro 400",
       "posts": [
-        {
-          "id": 710,
-          "titulo": "Salud ocular y cuidado de la vista: guía práctica para tus ojos",
-          "url": "https://brasmed.com.mx/cuidado-de-la-vista/"
-        },
         {
           "id": 215,
           "titulo": "Ocuvite para qué sirve: qué es, para quién está indicado y cuándo no lo necesitas",
@@ -71,23 +101,6 @@
         }
       ],
       "no_catalogo": true,
-      "corrigido": false
-    },
-    {
-      "url": "https://capilando.com/blog-capilar/cuanta-caida-de-cabello-es-normal/",
-      "tipo": "externo",
-      "texto": "Capilando",
-      "status": 502,
-      "final": "https://capilando.com/blog-capilar/cuanta-caida-de-cabello-es-normal/",
-      "problema": "erro 502",
-      "posts": [
-        {
-          "id": 730,
-          "titulo": "Es normal que se caiga el cabello todos los días: cuánto es normal y cuándo preocuparse",
-          "url": "https://brasmed.com.mx/es-normal-que-se-caiga-el-cabello-todos-los-dias/"
-        }
-      ],
-      "no_catalogo": false,
       "corrigido": false
     },
     {
@@ -797,6 +810,40 @@
       "corrigido": false
     },
     {
+      "url": "https://www.elasegurador.com.mx/blog/recomienda-secretaria-de-salud-a-hombres-crear-conciencia-sobre-su-salud/",
+      "tipo": "externo",
+      "texto": "Recomienda Secretaría de Salud a hombres crear conciencia sobre su salud",
+      "status": 403,
+      "final": "https://www.elasegurador.com.mx/blog/recomienda-secretaria-de-salud-a-hombres-crear-conciencia-sobre-su-salud/",
+      "problema": "bloqueia robos",
+      "posts": [
+        {
+          "id": 1209,
+          "titulo": "Salud masculina: guía completa de chequeos, hábitos y energía para hombres en México",
+          "url": "https://brasmed.com.mx/salud-masculina-guia-chequeos-habitos-energia/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
+      "url": "https://www.elsiglodetorreon.com.mx/noticia/2026/coahuila-impulsa-campana-de-salud-masculina-estos-son-los-chequeos-segun-la-edad.html",
+      "tipo": "externo",
+      "texto": "Coahuila impulsa campaña de salud masculina: estos son los chequeos según la eda",
+      "status": 403,
+      "final": "https://www.elsiglodetorreon.com.mx/noticia/2026/coahuila-impulsa-campana-de-salud-masculina-estos-son-los-chequeos-segun-la-edad.html",
+      "problema": "bloqueia robos",
+      "posts": [
+        {
+          "id": 1209,
+          "titulo": "Salud masculina: guía completa de chequeos, hábitos y energía para hombres en México",
+          "url": "https://brasmed.com.mx/salud-masculina-guia-chequeos-habitos-energia/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
       "url": "https://www.imss.gob.mx/sites/all/statics/guiasclinicas/195GER.pdf",
       "tipo": "externo",
       "texto": "Fuente: Guía de práctica clínica IMSS",
@@ -915,6 +962,23 @@
           "id": 164,
           "titulo": "Remedios para el dolor de articulaciones: naturales, caseros y medicamentos de venta libre",
           "url": "https://brasmed.com.mx/remedios-para-el-dolor-de-articulaciones/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
+      "url": "https://es.wikipedia.org/wiki/Dolor_de_rodilla",
+      "tipo": "externo",
+      "texto": "Wikipedia: dolor de rodilla",
+      "status": 429,
+      "final": "https://es.wikipedia.org/wiki/Dolor_de_rodilla",
+      "problema": "bloqueia robos",
+      "posts": [
+        {
+          "id": 940,
+          "titulo": "Dolor de rodilla: causas, síntomas y cuándo acudir al médico",
+          "url": "https://brasmed.com.mx/dolor-de-rodilla-causas-y-alivio/"
         }
       ],
       "no_catalogo": false,
@@ -1238,6 +1302,40 @@
           "id": 55,
           "titulo": "Presbicia o vista cansada: qué es, causas y fatiga ocular",
           "url": "https://brasmed.com.mx/presbicia-o-vista-cansada-que-es-causas-y-fatiga-ocular/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
+      "url": "https://www.checkout-ds24.com/redir/600498/mourabh/brassaludmasculinagu",
+      "tipo": "afiliado",
+      "texto": "",
+      "status": 200,
+      "final": "https://primeperformpro.com/principal/?aff=mourabh&cam=brassaludmasculinagu",
+      "problema": null,
+      "posts": [
+        {
+          "id": 1209,
+          "titulo": "Salud masculina: guía completa de chequeos, hábitos y energía para hombres en México",
+          "url": "https://brasmed.com.mx/salud-masculina-guia-chequeos-habitos-energia/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
+      "url": "https://nplink.net/wnfd6bhe?t=brascomobajardepeso",
+      "tipo": "afiliado",
+      "texto": "",
+      "status": 200,
+      "final": "https://mx.fatburnactive.com/?utm_source=na&utm_medium=affiliate&utm_campaign=wnfd6bhe",
+      "problema": null,
+      "posts": [
+        {
+          "id": 1204,
+          "titulo": "Cómo bajar de peso sin hacer ejercicio: hábitos diarios que sí funcionan",
+          "url": "https://brasmed.com.mx/como-bajar-de-peso-sin-hacer-ejercicio/"
         }
       ],
       "no_catalogo": false,
@@ -2596,9 +2694,63 @@
       "corrigido": false
     },
     {
+      "url": "https://brasmed.com.mx/precio-consulta-oftalmologica-mexico/",
+      "tipo": "interno",
+      "texto": "precio de la consulta oftalmológica en México",
+      "status": 200,
+      "final": "https://brasmed.com.mx/precio-consulta-oftalmologica-mexico/",
+      "problema": null,
+      "posts": [
+        {
+          "id": 710,
+          "titulo": "Salud ocular y cuidado de la vista: guía práctica para tus ojos",
+          "url": "https://brasmed.com.mx/cuidado-de-la-vista/"
+        },
+        {
+          "id": 262,
+          "titulo": "Calvicie en hombres: causas, tratamientos y qué funciona en México",
+          "url": "https://brasmed.com.mx/calvicie-en-hombres-causas-y-tratamientos/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
+      "url": "https://brasmed.com.mx/vision-borrosa-con-dolor-de-cabeza-causas-y-urgencias/",
+      "tipo": "interno",
+      "texto": "visión borrosa con dolor de cabeza",
+      "status": 200,
+      "final": "https://brasmed.com.mx/vision-borrosa-con-dolor-de-cabeza-causas-y-urgencias/",
+      "problema": null,
+      "posts": [
+        {
+          "id": 710,
+          "titulo": "Salud ocular y cuidado de la vista: guía práctica para tus ojos",
+          "url": "https://brasmed.com.mx/cuidado-de-la-vista/"
+        },
+        {
+          "id": 195,
+          "titulo": "Dolor de cabeza por pantallas: causas, síntomas y cómo aliviarlo",
+          "url": "https://brasmed.com.mx/dolor-de-cabeza-por-pantallas-causas-sintomas-alivio/"
+        },
+        {
+          "id": 164,
+          "titulo": "Remedios para el dolor de articulaciones: naturales, caseros y medicamentos de venta libre",
+          "url": "https://brasmed.com.mx/remedios-para-el-dolor-de-articulaciones/"
+        },
+        {
+          "id": 46,
+          "titulo": "Visión borrosa repentina: causas y tratamiento",
+          "url": "https://brasmed.com.mx/vision-borrosa-repentina-causas-y-tratamiento/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
       "url": "https://brasmed.com.mx/salud-ocular-cuidado-de-los-ojos/",
       "tipo": "interno",
-      "texto": "Salud ocular y cuidado de los ojos: cómo cuidar la vista en la vida diaria",
+      "texto": "cómo cuidar la vista en la vida diaria",
       "status": 200,
       "final": "https://brasmed.com.mx/salud-ocular-cuidado-de-los-ojos/",
       "problema": null,
@@ -2668,63 +2820,9 @@
       "corrigido": false
     },
     {
-      "url": "https://brasmed.com.mx/precio-consulta-oftalmologica-mexico/",
-      "tipo": "interno",
-      "texto": "Precio consulta oftalmológica México 2026: cuánto cuesta una consulta con oftalm",
-      "status": 200,
-      "final": "https://brasmed.com.mx/precio-consulta-oftalmologica-mexico/",
-      "problema": null,
-      "posts": [
-        {
-          "id": 710,
-          "titulo": "Salud ocular y cuidado de la vista: guía práctica para tus ojos",
-          "url": "https://brasmed.com.mx/cuidado-de-la-vista/"
-        },
-        {
-          "id": 262,
-          "titulo": "Calvicie en hombres: causas, tratamientos y qué funciona en México",
-          "url": "https://brasmed.com.mx/calvicie-en-hombres-causas-y-tratamientos/"
-        }
-      ],
-      "no_catalogo": false,
-      "corrigido": false
-    },
-    {
-      "url": "https://brasmed.com.mx/vision-borrosa-con-dolor-de-cabeza-causas-y-urgencias/",
-      "tipo": "interno",
-      "texto": "Visión borrosa con dolor de cabeza: causas y urgencias",
-      "status": 200,
-      "final": "https://brasmed.com.mx/vision-borrosa-con-dolor-de-cabeza-causas-y-urgencias/",
-      "problema": null,
-      "posts": [
-        {
-          "id": 710,
-          "titulo": "Salud ocular y cuidado de la vista: guía práctica para tus ojos",
-          "url": "https://brasmed.com.mx/cuidado-de-la-vista/"
-        },
-        {
-          "id": 195,
-          "titulo": "Dolor de cabeza por pantallas: causas, síntomas y cómo aliviarlo",
-          "url": "https://brasmed.com.mx/dolor-de-cabeza-por-pantallas-causas-sintomas-alivio/"
-        },
-        {
-          "id": 164,
-          "titulo": "Remedios para el dolor de articulaciones: naturales, caseros y medicamentos de venta libre",
-          "url": "https://brasmed.com.mx/remedios-para-el-dolor-de-articulaciones/"
-        },
-        {
-          "id": 46,
-          "titulo": "Visión borrosa repentina: causas y tratamiento",
-          "url": "https://brasmed.com.mx/vision-borrosa-repentina-causas-y-tratamiento/"
-        }
-      ],
-      "no_catalogo": false,
-      "corrigido": false
-    },
-    {
       "url": "https://brasmed.com.mx/presbicia-o-vista-cansada-que-es-causas-y-fatiga-ocular/",
       "tipo": "interno",
-      "texto": "Presbicia o vista cansada: qué es, causas y fatiga ocular",
+      "texto": "la presbicia o vista cansada",
       "status": 200,
       "final": "https://brasmed.com.mx/presbicia-o-vista-cansada-que-es-causas-y-fatiga-ocular/",
       "problema": null,
@@ -2753,38 +2851,6 @@
           "id": 46,
           "titulo": "Visión borrosa repentina: causas y tratamiento",
           "url": "https://brasmed.com.mx/vision-borrosa-repentina-causas-y-tratamiento/"
-        }
-      ],
-      "no_catalogo": false,
-      "corrigido": false
-    },
-    {
-      "url": "https://brasmed.com.mx/vision-borrosa-repentina-causas-y-tratamiento/",
-      "tipo": "interno",
-      "texto": "Visión borrosa repentina: causas y tratamiento",
-      "status": 200,
-      "final": "https://brasmed.com.mx/vision-borrosa-repentina-causas-y-tratamiento/",
-      "problema": null,
-      "posts": [
-        {
-          "id": 710,
-          "titulo": "Salud ocular y cuidado de la vista: guía práctica para tus ojos",
-          "url": "https://brasmed.com.mx/cuidado-de-la-vista/"
-        },
-        {
-          "id": 147,
-          "titulo": "Visión borrosa con dolor de cabeza: causas y urgencias",
-          "url": "https://brasmed.com.mx/vision-borrosa-con-dolor-de-cabeza-causas-y-urgencias/"
-        },
-        {
-          "id": 51,
-          "titulo": "Ojo seco: síntomas y tratamiento, ojos secos al despertar",
-          "url": "https://brasmed.com.mx/ojo-seco-sintomas-y-tratamiento-ojos-secos-al-despertar/"
-        },
-        {
-          "id": 18,
-          "titulo": "Vitaminas para los ojos: ¿suplemento para mejorar la vista?",
-          "url": "https://brasmed.com.mx/vitaminas-para-los-ojos-suplemento-para-mejorar-la-vista/"
         }
       ],
       "no_catalogo": false,
@@ -3985,6 +4051,152 @@
       "corrigido": false
     },
     {
+      "url": "https://brasmed.com.mx/vision-borrosa-repentina-causas-y-tratamiento/",
+      "tipo": "interno",
+      "texto": "visión borrosa repentina, causas y tratamiento",
+      "status": 200,
+      "final": "https://brasmed.com.mx/vision-borrosa-repentina-causas-y-tratamiento/",
+      "problema": null,
+      "posts": [
+        {
+          "id": 147,
+          "titulo": "Visión borrosa con dolor de cabeza: causas y urgencias",
+          "url": "https://brasmed.com.mx/vision-borrosa-con-dolor-de-cabeza-causas-y-urgencias/"
+        },
+        {
+          "id": 51,
+          "titulo": "Ojo seco: síntomas y tratamiento, ojos secos al despertar",
+          "url": "https://brasmed.com.mx/ojo-seco-sintomas-y-tratamiento-ojos-secos-al-despertar/"
+        },
+        {
+          "id": 18,
+          "titulo": "Vitaminas para los ojos: ¿suplemento para mejorar la vista?",
+          "url": "https://brasmed.com.mx/vitaminas-para-los-ojos-suplemento-para-mejorar-la-vista/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
+      "url": "https://www.gob.mx/salud/articulos/salud-del-hombre-requiere-mas-atencion-individual",
+      "tipo": "externo",
+      "texto": "Salud del hombre requiere más atención individual &#8211; Secretaría de Salud",
+      "status": 200,
+      "final": "https://www.gob.mx/salud/articulos/salud-del-hombre-requiere-mas-atencion-individual",
+      "problema": null,
+      "posts": [
+        {
+          "id": 1209,
+          "titulo": "Salud masculina: guía completa de chequeos, hábitos y energía para hombres en México",
+          "url": "https://brasmed.com.mx/salud-masculina-guia-chequeos-habitos-energia/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
+      "url": "https://www.gob.mx/salud/prensa/445-nuevas-masculinidades-promueven-la-construccion-de-una-sociedad-justa-e-igualitaria?idiom=es-MX",
+      "tipo": "externo",
+      "texto": "Nuevas masculinidades promueven la construcción de una sociedad justa e igualita",
+      "status": 200,
+      "final": "https://www.gob.mx/salud/prensa/445-nuevas-masculinidades-promueven-la-construccion-de-una-sociedad-justa-e-igualitaria?idiom=es-MX",
+      "problema": null,
+      "posts": [
+        {
+          "id": 1209,
+          "titulo": "Salud masculina: guía completa de chequeos, hábitos y energía para hombres en México",
+          "url": "https://brasmed.com.mx/salud-masculina-guia-chequeos-habitos-energia/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
+      "url": "https://www.gob.mx/cultura/documentos/salud-del-hombre",
+      "tipo": "externo",
+      "texto": "Salud del hombre &#8211; Gobierno de México",
+      "status": 200,
+      "final": "https://www.gob.mx/cultura/documentos/salud-del-hombre",
+      "problema": null,
+      "posts": [
+        {
+          "id": 1209,
+          "titulo": "Salud masculina: guía completa de chequeos, hábitos y energía para hombres en México",
+          "url": "https://brasmed.com.mx/salud-masculina-guia-chequeos-habitos-energia/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
+      "url": "https://pregonerobaja.com.mx/2026/11/19/ofrecen-servicios-gratuitos-para-prevencion-y-cuidado-de-la-salud-masculina/",
+      "tipo": "externo",
+      "texto": "Ofrecen servicios gratuitos para prevención y cuidado de la salud masculina",
+      "status": 200,
+      "final": "https://pregonerobaja.com.mx/2026/11/19/ofrecen-servicios-gratuitos-para-prevencion-y-cuidado-de-la-salud-masculina/",
+      "problema": null,
+      "posts": [
+        {
+          "id": 1209,
+          "titulo": "Salud masculina: guía completa de chequeos, hábitos y energía para hombres en México",
+          "url": "https://brasmed.com.mx/salud-masculina-guia-chequeos-habitos-energia/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
+      "url": "https://ensanut.insp.mx/encuestas/ensanutcontinua2022/doctos/analiticos/31-Obesidad.y.riesgo-ENSANUT2022-14809-72498-2-10-20230619.pdf",
+      "tipo": "externo",
+      "texto": "Ensanut 2022: Obesidad y riesgo (INSP)",
+      "status": 200,
+      "final": "https://ensanut.insp.mx/encuestas/ensanutcontinua2022/doctos/analiticos/31-Obesidad.y.riesgo-ENSANUT2022-14809-72498-2-10-20230619.pdf",
+      "problema": null,
+      "posts": [
+        {
+          "id": 1204,
+          "titulo": "Cómo bajar de peso sin hacer ejercicio: hábitos diarios que sí funcionan",
+          "url": "https://brasmed.com.mx/como-bajar-de-peso-sin-hacer-ejercicio/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
+      "url": "https://ensanut.insp.mx/encuestas/ensanutcontinua2023/doctos/analiticos/15863-Texto%20del%20art%C3%ADculo-82493-2-10-20240821.pdf",
+      "tipo": "externo",
+      "texto": "Ensanut Continua 2020-2023 (INSP)",
+      "status": 200,
+      "final": "https://ensanut.insp.mx/encuestas/ensanutcontinua2023/doctos/analiticos/15863-Texto%20del%20art%C3%ADculo-82493-2-10-20240821.pdf",
+      "problema": null,
+      "posts": [
+        {
+          "id": 1204,
+          "titulo": "Cómo bajar de peso sin hacer ejercicio: hábitos diarios que sí funcionan",
+          "url": "https://brasmed.com.mx/como-bajar-de-peso-sin-hacer-ejercicio/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
+      "url": "https://enfarma.lat/index.php/noticias/12885-en-mexico-cuatro-de-cada-10-adultos-viven-con-obesidad",
+      "tipo": "externo",
+      "texto": "Prevalencia de obesidad en adultos de 40 a 59 años",
+      "status": 200,
+      "final": "https://enfarma.lat/index.php/noticias/12885-en-mexico-cuatro-de-cada-10-adultos-viven-con-obesidad",
+      "problema": null,
+      "posts": [
+        {
+          "id": 1204,
+          "titulo": "Cómo bajar de peso sin hacer ejercicio: hábitos diarios que sí funcionan",
+          "url": "https://brasmed.com.mx/como-bajar-de-peso-sin-hacer-ejercicio/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
       "url": "https://www.gob.mx/imss/prensa/con-terapia-molecular-imss-atiende-a-pacientes-que-sufre-artritis-reumatoide",
       "tipo": "externo",
       "texto": "Fuente: IMSS",
@@ -4476,23 +4688,6 @@
       "corrigido": false
     },
     {
-      "url": "https://es.wikipedia.org/wiki/Dolor_de_rodilla",
-      "tipo": "externo",
-      "texto": "Wikipedia: dolor de rodilla",
-      "status": 200,
-      "final": "https://es.wikipedia.org/wiki/Dolor_de_rodilla",
-      "problema": null,
-      "posts": [
-        {
-          "id": 940,
-          "titulo": "Dolor de rodilla: causas, síntomas y cuándo acudir al médico",
-          "url": "https://brasmed.com.mx/dolor-de-rodilla-causas-y-alivio/"
-        }
-      ],
-      "no_catalogo": false,
-      "corrigido": false
-    },
-    {
       "url": "https://centromedicoabc.com/padecimientos/dolor-de-rodillas/",
       "tipo": "externo",
       "texto": "Centro Médico ABC: dolor de rodillas",
@@ -4798,6 +4993,11 @@
           "id": 891,
           "titulo": "Mejor probiótico en México 2027: guía de compra por cepas, UFC y conservación",
           "url": "https://brasmed.com.mx/mejor-probiotico-mexico-2026-guia-de-compra/"
+        },
+        {
+          "id": 710,
+          "titulo": "Salud ocular y cuidado de la vista: guía práctica para tus ojos",
+          "url": "https://brasmed.com.mx/cuidado-de-la-vista/"
         }
       ],
       "no_catalogo": false,
@@ -5029,7 +5229,7 @@
       "tipo": "externo",
       "texto": "Purificador de aire avera filtro HEPA hasta 30 m² (Walmart MX)",
       "status": 200,
-      "final": "https://www.walmart.com.mx/blocked?url=L2lwL3B1cmlmaWNhZG9yLWRlLWFpcmUtYXZlcmEtZmlsdHJvLWhlcGEtaGFzdGEtMzAtbS8wMDc1MDMwMjcwNjE0Mw==&uuid=875845c1-fa64-11f1-b59a-3b7cba9dedde&vid=&g=b",
+      "final": "https://www.walmart.com.mx/blocked?url=L2lwL3B1cmlmaWNhZG9yLWRlLWFpcmUtYXZlcmEtZmlsdHJvLWhlcGEtaGFzdGEtMzAtbS8wMDc1MDMwMjcwNjE0Mw==&uuid=ade41176-fa76-11f1-aa8f-e28574f94f64&vid=&g=b",
       "problema": null,
       "posts": [
         {
@@ -5080,7 +5280,7 @@
       "tipo": "externo",
       "texto": "Purificador de aire para casa con filtro, 3 modos (Mercado Libre)",
       "status": 200,
-      "final": "https://www.mercadolibre.com.mx/gz/account-verification?go=https%3A%2F%2Flistado.mercadolibre.com.mx%2Fpurificador-de-aire-precio&tid=c7167e9e-0d4a-42d1-a464-f2be286f8524",
+      "final": "https://www.mercadolibre.com.mx/gz/account-verification?go=https%3A%2F%2Flistado.mercadolibre.com.mx%2Fpurificador-de-aire-precio&tid=2f294748-7a5a-49d7-9364-00c45bd59944",
       "problema": null,
       "posts": [
         {
@@ -5097,7 +5297,7 @@
       "tipo": "externo",
       "texto": "",
       "status": 200,
-      "final": "https://mx6.diobene.cc/azghcqcFfW/XSCEENIRmAOuT53/?esub=-7EBRQCgQAAAdA1gMDg5gDrKo3FIwB_AgAAw9CWiRrEQ0aEQ0aEQ1CEQ1aA1VTA3Vzf2FkY29tYm__a3hFRVdHTU4AA1dj&site_option=0&target=-7EBNQCgQAAAdA1gMDg5gABQEBEREKEQkKEQ1CEQ0SAAF_YWRjb21ibwEx",
+      "final": "https://elxbmswbholgr3v-elunivesalmx.diobene.cc/azBSgwARQl/ElXbMswbHOlGr3V/?esub=-7EBRQCgQAAAdA1gMDg5gDrKo3-JYB_AgAAw-yeCRrEQ0aEQ0aEQ1CEQ1aA1VTA3Vzf2FkY29tYm__R3NJMFJzNFcAA0Jt&site_option=0&target=-7EBNQCgQAAAdA1gMDg5gABQEBEREKEQkKEQ1CEQ0SAAF_YWRjb21ibwEx",
       "problema": null,
       "posts": [
         {
@@ -5148,7 +5348,7 @@
       "tipo": "externo",
       "texto": "Mercado Libre México &#8211; Termómetro digital",
       "status": 200,
-      "final": "https://www.mercadolibre.com.mx/gz/account-verification?go=https%3A%2F%2Flistado.mercadolibre.com.mx%2Ftermometro-digital&tid=5ac9f507-8046-4d38-b93a-50de335b2ab6",
+      "final": "https://www.mercadolibre.com.mx/gz/account-verification?go=https%3A%2F%2Flistado.mercadolibre.com.mx%2Ftermometro-digital&tid=c222c425-9573-4c2a-b953-f3a2dc40df4c",
       "problema": null,
       "posts": [
         {
@@ -5250,7 +5450,7 @@
       "tipo": "externo",
       "texto": "Walmart MX &#8211; Almohada Sognare tamaño estándar firme",
       "status": 200,
-      "final": "https://www.walmart.com.mx/blocked?url=L2lwL2FsbW9oYWRhLXNvZ25hcmUtdGFtYW5vLWVzdGFuZGFyLWZpcm1lLzAwNzUwMjI2ODUyNDQ4&uuid=882483e0-fa64-11f1-a611-2372c1cf2992&vid=&g=b",
+      "final": "https://www.walmart.com.mx/blocked?url=L2lwL2FsbW9oYWRhLXNvZ25hcmUtdGFtYW5vLWVzdGFuZGFyLWZpcm1lLzAwNzUwMjI2ODUyNDQ4&uuid=ae7bc995-fa76-11f1-afcf-31185a2dc67f&vid=&g=b",
       "problema": null,
       "posts": [
         {
@@ -5274,6 +5474,104 @@
           "id": 797,
           "titulo": "Sognare almohadas precio en México 2027: guía de precios, tamaños y dónde comprar",
           "url": "https://brasmed.com.mx/sognare-almohadas-precio/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
+      "url": "https://y6j9e.doctorhygia.com/l/?sub1=brasmedmx",
+      "tipo": "externo",
+      "texto": "Quiero ver la guía completa &rarr;",
+      "status": 200,
+      "final": "https://y6j9e.doctorhygia.com/l?sub1=brasmedmx",
+      "problema": null,
+      "posts": [
+        {
+          "id": 710,
+          "titulo": "Salud ocular y cuidado de la vista: guía práctica para tus ojos",
+          "url": "https://brasmed.com.mx/cuidado-de-la-vista/"
+        },
+        {
+          "id": 586,
+          "titulo": "Salud ocular: guía completa para cuidar tus ojos en 2027",
+          "url": "https://brasmed.com.mx/salud-ocular-cuidado-de-los-ojos/"
+        },
+        {
+          "id": 174,
+          "titulo": "Luteína, zeaxantina y astaxantina: para qué sirve cada una",
+          "url": "https://brasmed.com.mx/luteina-zeaxantina-astaxantina-para-que-sirve/"
+        },
+        {
+          "id": 169,
+          "titulo": "Gotas para ojos cansados: cómo elegir las mejores según ingredientes y uso",
+          "url": "https://brasmed.com.mx/gotas-para-ojos-cansados-como-elegir/"
+        },
+        {
+          "id": 59,
+          "titulo": "Fatiga ocular: síntomas, causas y cómo aliviarla",
+          "url": "https://brasmed.com.mx/ojos-cansados-fatiga-ocular-sintomas-y-causas/"
+        },
+        {
+          "id": 51,
+          "titulo": "Ojo seco: síntomas y tratamiento, ojos secos al despertar",
+          "url": "https://brasmed.com.mx/ojo-seco-sintomas-y-tratamiento-ojos-secos-al-despertar/"
+        },
+        {
+          "id": 18,
+          "titulo": "Vitaminas para los ojos: ¿suplemento para mejorar la vista?",
+          "url": "https://brasmed.com.mx/vitaminas-para-los-ojos-suplemento-para-mejorar-la-vista/"
+        }
+      ],
+      "no_catalogo": true,
+      "corrigido": false
+    },
+    {
+      "url": "https://www.who.int/es/news-room/fact-sheets/detail/blindness-and-visual-impairment",
+      "tipo": "externo",
+      "texto": "Organización Mundial de la Salud &#8211; Discapacidad visual",
+      "status": 200,
+      "final": "https://www.who.int/es/news-room/fact-sheets/detail/blindness-and-visual-impairment",
+      "problema": null,
+      "posts": [
+        {
+          "id": 710,
+          "titulo": "Salud ocular y cuidado de la vista: guía práctica para tus ojos",
+          "url": "https://brasmed.com.mx/cuidado-de-la-vista/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
+      "url": "https://www.gob.mx/salud",
+      "tipo": "externo",
+      "texto": "Secretaría de Salud de México &#8211; gob.mx/salud",
+      "status": 200,
+      "final": "https://www.gob.mx/salud",
+      "problema": null,
+      "posts": [
+        {
+          "id": 710,
+          "titulo": "Salud ocular y cuidado de la vista: guía práctica para tus ojos",
+          "url": "https://brasmed.com.mx/cuidado-de-la-vista/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
+      "url": "https://www.gob.mx/profeco",
+      "tipo": "externo",
+      "texto": "PROFECO &#8211; gob.mx/profeco",
+      "status": 200,
+      "final": "https://www.gob.mx/profeco",
+      "problema": null,
+      "posts": [
+        {
+          "id": 710,
+          "titulo": "Salud ocular y cuidado de la vista: guía práctica para tus ojos",
+          "url": "https://brasmed.com.mx/cuidado-de-la-vista/"
         }
       ],
       "no_catalogo": false,
@@ -5413,48 +5711,6 @@
         }
       ],
       "no_catalogo": false,
-      "corrigido": false
-    },
-    {
-      "url": "https://y6j9e.doctorhygia.com/l/?sub1=brasmedmx",
-      "tipo": "externo",
-      "texto": "Ver cómo cuidar mi vista &rarr;",
-      "status": 200,
-      "final": "https://y6j9e.doctorhygia.com/l?sub1=brasmedmx",
-      "problema": null,
-      "posts": [
-        {
-          "id": 586,
-          "titulo": "Salud ocular: guía completa para cuidar tus ojos en 2027",
-          "url": "https://brasmed.com.mx/salud-ocular-cuidado-de-los-ojos/"
-        },
-        {
-          "id": 174,
-          "titulo": "Luteína, zeaxantina y astaxantina: para qué sirve cada una",
-          "url": "https://brasmed.com.mx/luteina-zeaxantina-astaxantina-para-que-sirve/"
-        },
-        {
-          "id": 169,
-          "titulo": "Gotas para ojos cansados: cómo elegir las mejores según ingredientes y uso",
-          "url": "https://brasmed.com.mx/gotas-para-ojos-cansados-como-elegir/"
-        },
-        {
-          "id": 59,
-          "titulo": "Fatiga ocular: síntomas, causas y cómo aliviarla",
-          "url": "https://brasmed.com.mx/ojos-cansados-fatiga-ocular-sintomas-y-causas/"
-        },
-        {
-          "id": 51,
-          "titulo": "Ojo seco: síntomas y tratamiento, ojos secos al despertar",
-          "url": "https://brasmed.com.mx/ojo-seco-sintomas-y-tratamiento-ojos-secos-al-despertar/"
-        },
-        {
-          "id": 18,
-          "titulo": "Vitaminas para los ojos: ¿suplemento para mejorar la vista?",
-          "url": "https://brasmed.com.mx/vitaminas-para-los-ojos-suplemento-para-mejorar-la-vista/"
-        }
-      ],
-      "no_catalogo": true,
       "corrigido": false
     },
     {
@@ -6160,23 +6416,6 @@
       "corrigido": false
     },
     {
-      "url": "https://www.condusef.gob.mx/?p=contenido&idc=1798&idcat=1",
-      "tipo": "externo",
-      "texto": "Indicadores del mercado de gastos médicos &#8211; CONDUSEF",
-      "status": 200,
-      "final": "https://www.condusef.gob.mx/?p=contenido&idc=1798&idcat=1",
-      "problema": null,
-      "posts": [
-        {
-          "id": 272,
-          "titulo": "Seguro de gastos médicos mayores: guía completa 2027, coberturas, costos y cómo elegir",
-          "url": "https://brasmed.com.mx/seguro-de-gastos-medicos-mayores-guia-completa/"
-        }
-      ],
-      "no_catalogo": false,
-      "corrigido": false
-    },
-    {
       "url": "https://www.msdmanuals.com",
       "tipo": "externo",
       "texto": "Manual MSD, alopecia (pérdida de pelo)",
@@ -6232,7 +6471,7 @@
       "tipo": "externo",
       "texto": "Conocer UpVision &rarr;",
       "status": 200,
-      "final": "https://mx1.upvision.cc/azATgrlSrB/xJQgJ21oEtVtKTK/?esub=-7EBRQCgQAAAdA1gMDXJADIaE3KXsB-wcAAw9HWiRrEQ0aEQ0aEQ1CEQ1aA1VTA3Vzf2FkY29tYm__aGNCZVJMVHgAA0d6&site_option=0&target=-7EBNQCgQAAAdA1gMDXJAABQEBEREKEQkKEQ1CEQ0SAAF_YWRjb21ibwEx",
+      "final": "https://mx2.upvision.cc/azJbiunzYl/6HOZ5C6DwsG0qg1/?esub=-7EBRQCgQAAAdA1gMDXJADIaE3vn0B-wcAAw-3eCRrEQ0aEQ0aEQ1CEQ1aA1VTA3Vzf2FkY29tYm__RjluY3MxZzAAA0lU&site_option=0&target=-7EBNQCgQAAAdA1gMDXJAABQEBEREKEQkKEQ1CEQ0SAAF_YWRjb21ibwEx",
       "problema": null,
       "posts": [
         {
@@ -6463,7 +6702,7 @@
       "tipo": "externo",
       "texto": "Ocuvite 50+ &#8211; Mercado Libre México",
       "status": 200,
-      "final": "https://www.mercadolibre.com.mx/gz/account-verification?go=https%3A%2F%2Fwww.mercadolibre.com.mx%2Focuvite-bausch-50-vitamina-para-los-ojos-90-caps%2Fp%2FMLM20859751&tid=d08eb596-ea06-4251-beea-c51b93805155",
+      "final": "https://www.mercadolibre.com.mx/gz/account-verification?go=https%3A%2F%2Fwww.mercadolibre.com.mx%2Focuvite-bausch-50-vitamina-para-los-ojos-90-caps%2Fp%2FMLM20859751&tid=2027d294-447b-4962-a23e-44102d1a60ee",
       "problema": null,
       "posts": [
         {
@@ -8453,7 +8692,7 @@
       "tipo": "externo",
       "texto": "",
       "status": 200,
-      "final": "https://izxxcsrbl3x5zsl-mex-cardioviva.health-line.me/azOjrbOqhi/izxXCSrbL3X5ZSl/?esub=-7EBRQCgQAAAdA1gMD150Du7I3bZsB_AgAAw9mWiRrEQ0aEQ0aEQ1CEQ1aA1VTA3Vzf2FkY29tYm__RlVYNm14a2kAAzR1&site_option=0&target=-7EBNQCgQAAAdA1gMD150ABQEBEREKEQkKEQ1CEQ0SAAF_YWRjb21ibwEx",
+      "final": "https://p4vasuo4ze5yrvo-mex-cardioviva.health-line.me/azEhBNTCwS/p4vAsuo4ZE5yrvo/?esub=-7EBRQCgQAAAdA1gMD150Du7I3a5sB_AgAAw_FeCRrEQ0aEQ0aEQ1CEQ1aA1VTA3Vzf2FkY29tYm__ampicExkOVoAA2RT&site_option=0&target=-7EBNQCgQAAAdA1gMD150ABQEBEREKEQkKEQ1CEQ0SAAF_YWRjb21ibwEx",
       "problema": null,
       "posts": [],
       "no_catalogo": true,
@@ -8464,7 +8703,7 @@
       "tipo": "externo",
       "texto": "",
       "status": 200,
-      "final": "https://2cardionix.health-line.me/azageopqMI/z6btFu7Lz6sbrGB/?esub=-7EBRQCgQAAAdA1gMDUZcDYKk3pYoBSQEAAw9TWiRrEQ0aEQ0aEQ1CEQ1aA1VTA3Vzf2FkY29tYm__MTJtY2FpQWYAA2J1&site_option=0&target=-7EBNQCgQAAAdA1gMDUZcABQEBEREKEQkKEQ1CEQ0SAAF_YWRjb21ibwEx",
+      "final": "https://1cardionix.health-line.me/aztIyufjmD/9grk0BlmRc6hgUa/?esub=-7EBRQCgQAAAdA1gMDUZcDYKk3pooBSQEAAw_FeCRrEQ0aEQ0aEQ1CEQ1aA1VTA3Vzf2FkY29tYm__SzBpT0F6NG8AAzBj&site_option=0&target=-7EBNQCgQAAAdA1gMDUZcABQEBEREKEQkKEQ1CEQ0SAAF_YWRjb21ibwEx",
       "problema": null,
       "posts": [],
       "no_catalogo": true,
@@ -8475,7 +8714,7 @@
       "tipo": "externo",
       "texto": "",
       "status": 200,
-      "final": "https://mx.toxic-off.cc/azKwlwYEPN/dDft0qKnsgoWGYo/?esub=-7EBRQCgQAAAdA1gMDfJMDMqU3Q4MB-wcAAw9TWiRrEQ0aEQ0aEQ1CEQ1aA1VTA3Vzf2FkY29tYm__ek1FYjRWQm0AA2Jo&site_option=0&target=-7EBNQCgQAAAdA1gMDfJMABQEBEREKEQkKEQ1CEQ0SAAF_YWRjb21ibwEx",
+      "final": "https://mx.toxic-off.cc/azRHRCAlfo/dDft0qKnsgoWGYo/?esub=-7EBRQCgQAAAdA1gMDfJMDMqU3Q4MB-wcAAw_FeCRrEQ0aEQ0aEQ1CEQ1aA1VTA3Vzf2FkY29tYm__cDBocnY4TmUAA09j&site_option=0&target=-7EBNQCgQAAAdA1gMDfJMABQEBEREKEQkKEQ1CEQ0SAAF_YWRjb21ibwEx",
       "problema": null,
       "posts": [],
       "no_catalogo": true,
@@ -8486,7 +8725,7 @@
       "tipo": "externo",
       "texto": "",
       "status": 200,
-      "final": "https://mx5.motion-energy.cc/azxGVrfWym/OGjGLKdin83N90Y/?esub=-7EBRQCgQAAAdA1gMDk4MCkDc6ZAH7BwADD1NaJGsRDRoRDRoRDUIRDVoDVVMDdXN_YWRjb21ib_9lRExZVDdrNQADVDM&site_option=0&target=-7EBNQCgQAAAdA1gMDk4MABQEBEREKEQkKEQ1CEQ0SAAF_YWRjb21ibwEx",
+      "final": "https://mx1.motion-energy.cc/azDvLWTbCU/twEG0RyxHXXsHW7/?esub=-7EBRQCgQAAAdA1gMDk4MCkDdLUAH7BwADD8h4JGsRDRoRDRoRDUIRDVoDVVMDdXN_YWRjb21ib_9GNmN0d3RlQQADU2c&site_option=0&target=-7EBNQCgQAAAdA1gMDk4MABQEBEREKEQkKEQ1CEQ0SAAF_YWRjb21ibwEx",
       "problema": null,
       "posts": [],
       "no_catalogo": true,
@@ -8497,7 +8736,7 @@
       "tipo": "externo",
       "texto": "",
       "status": 200,
-      "final": "https://incaflexmx.health-wealth.cc/azqnuCQuvQ/Evt50f9bLnJu2je/?esub=-7EBRQCgQAAAdA1gMDUZkDfqs3Vo4BSQEAAw9TWiRrEQ0aEQ0aEQ1CEQ1aA1VTA3Vzf2FkY29tYm__WDJnN2pob0kAA2tt&site_option=0&target=-7EBNQCgQAAAdA1gMDUZkABQEBEREKEQkKEQ1CEQ0SAAF_YWRjb21ibwEx",
+      "final": "https://incaflexmx.health-wealth.cc/azXTQLTHjg/Evt50f9bLnJu2je/?esub=-7EBRQCgQAAAdA1gMDUZkDfqs3Vo4BSQEAAw_JeCRrEQ0aEQ0aEQ1CEQ1aA1VTA3Vzf2FkY29tYm__NXFSRkx6VFAAA0I5&site_option=0&target=-7EBNQCgQAAAdA1gMDUZkABQEBEREKEQkKEQ1CEQ0SAAF_YWRjb21ibwEx",
       "problema": null,
       "posts": [],
       "no_catalogo": true,
@@ -8508,7 +8747,7 @@
       "tipo": "externo",
       "texto": "",
       "status": 200,
-      "final": "https://mx.rico-boost.cc/azSHsYgCeP/BTmDg4y1nU6rYa6/?esub=-7EBRQCgQAAAdA1gMD348DiaA393cB-wcAAw9jWiRrEQ0aEQ0aEQ1CEQ1aA1VTA3Vzf2FkY29tYm__cGlhUjRGaU4AA1da&site_option=0&target=-7EBNQCgQAAAdA1gMD348ABQEBEREKEQkKEQ1CEQ0SAAF_YWRjb21ibwEx",
+      "final": "https://rico.helptime.pro/azGAWEBBnC/GQOCCgqhu5u22W3/?esub=-7EBRQCgQAAAdA1gMD348DiaA3Y3kB-wcAAw_PeCRrEQ0aEQ0aEQ1CEQ1aA1VTA3Vzf2FkY29tYm__U2djajR5YksAA2da&site_option=0&target=-7EBNQCgQAAAdA1gMD348ABQEBEREKEQkKEQ1CEQ0SAAF_YWRjb21ibwEx",
       "problema": null,
       "posts": [],
       "no_catalogo": true,
@@ -8519,7 +8758,7 @@
       "tipo": "externo",
       "texto": "",
       "status": 200,
-      "final": "https://video.magicoa.cc/azRbwEEQYu/czHakqYDa2W77e8/?esub=-7EBRQCgQAAAdA1gMD24wDCZ03VY4B-wcAAw9lWiRrEQ0aEQ0aEQ1CEQ1aA1VTA3Vzf2FkY29tYm__ajlvMm9JcUoAA09a&site_option=0&target=-7EBNQCgQAAAdA1gMD24wABQEBEREKEQkKEQ1CEQ0SAAF_YWRjb21ibwEx",
+      "final": "https://mx8.magicoa.cc/azKLeVOSCR/r3qjxi0YNCEqeON/?esub=-7EBRQCgQAAAdA1gMD24wDCZ03RHUB-wcAAw_JeCRrEQ0aEQ0aEQ1CEQ1aA1VTA3Vzf2FkY29tYm__blluVVA1Y0UAAzFV&site_option=0&target=-7EBNQCgQAAAdA1gMD24wABQEBEREKEQkKEQ1CEQ0SAAF_YWRjb21ibwEx",
       "problema": null,
       "posts": [],
       "no_catalogo": true,
@@ -8530,7 +8769,7 @@
       "tipo": "externo",
       "texto": "",
       "status": 200,
-      "final": "https://mx2.green-coffee.me/azyCGuAulH/SM13hfqGNjUVWzu/?esub=-7EBRQCgQAAAdA1gMDj1oDZFwz9_FJAQADD1laJGsRDRoRDRoRDUIRDVoDVVMDdXN_YWRjb21ib_9lNkpIR29lSAADUkw&site_option=0&target=-7EBNQCgQAAAdA1gMDj1oABQEBEREKEQkKEQ1CEQ0SAAF_YWRjb21ibwEx",
+      "final": "https://mx23.green-coffee.me/azbWAFgXxm/pihq0wqYwFitZBw/?esub=-7EBRQCgQAAAdA1gMDj1oDZFw3C1wBSQEAAw_JeCRrEQ0aEQ0aEQ1CEQ1aA1VTA3Vzf2FkY29tYm__MjZvVVJ6Y0gAA0Vv&site_option=0&target=-7EBNQCgQAAAdA1gMDj1oABQEBEREKEQkKEQ1CEQ0SAAF_YWRjb21ibwEx",
       "problema": null,
       "posts": [],
       "no_catalogo": true,
@@ -8541,7 +8780,7 @@
       "tipo": "externo",
       "texto": "",
       "status": 200,
-      "final": "https://resederm-mx.health-line.me/azuQfbVAbJ/0fYYN9tZFFxfOEF/?esub=-7EBRQCgQAAAdA1gMDgqADSbY3Z54B-wcAAw9jWiRrEQ0aEQ0aEQ1CEQ1aA1VTA3Vzf2FkY29tYm__OUs3U3FkaXIAA3hr&site_option=0&target=-7EBNQCgQAAAdA1gMDgqAABQEBEREKEQkKEQ1CEQ0SAAF_YWRjb21ibwEx",
+      "final": "https://resederm-mx.health-line.me/azFLkVsrtr/0fYYN9tZFFxfOEF/?esub=-7EBRQCgQAAAdA1gMDgqADSbY3Z54B-wcAAw_OeCRrEQ0aEQ0aEQ1CEQ1aA1VTA3Vzf2FkY29tYm__cXVWTGV6TFQAA3hM&site_option=0&target=-7EBNQCgQAAAdA1gMDgqAABQEBEREKEQkKEQ1CEQ0SAAF_YWRjb21ibwEx",
       "problema": null,
       "posts": [],
       "no_catalogo": true,
@@ -8552,7 +8791,7 @@
       "tipo": "externo",
       "texto": "",
       "status": 200,
-      "final": "https://resederm2-mx.health-line.me/azAZcGCJha/TKwjAxIs9wa2fkX/?esub=-7EBRQCgQAAAdA1gMDgaADSLY3aJ4B-wcAAw9bWiRrEQ0aEQ0aEQ1CEQ1aA1VTA3Vzf2FkY29tYm__UXVzUFIxZm8AA2Fj&site_option=0&target=-7EBNQCgQAAAdA1gMDgaAABQEBEREKEQkKEQ1CEQ0SAAF_YWRjb21ibwEx",
+      "final": "https://resederm2-mx.health-line.me/azvMguVUKO/TKwjAxIs9wa2fkX/?esub=-7EBRQCgQAAAdA1gMDgaADSLY3aJ4B-wcAAw_JeCRrEQ0aEQ0aEQ1CEQ1aA1VTA3Vzf2FkY29tYm__TTZTNnNoRG4AAzBL&site_option=0&target=-7EBNQCgQAAAdA1gMDgaAABQEBEREKEQkKEQ1CEQ0SAAF_YWRjb21ibwEx",
       "problema": null,
       "posts": [],
       "no_catalogo": true,
@@ -8563,7 +8802,7 @@
       "tipo": "externo",
       "texto": "",
       "status": 200,
-      "final": "https://resederm3-mx.health-line.me/aznOHDygwU/tBFezvMk64SZ9nu/?esub=-7EBRQCgQAAAdA1gMDPKAD9LU3aZ4B-wcAAw9bWiRrEQ0aEQ0aEQ1CEQ1aA1VTA3Vzf2FkY29tYm__YklGQ2NjcGcAA2FZ&site_option=0&target=-7EBNQCgQAAAdA1gMDPKAABQEBEREKEQkKEQ1CEQ0SAAF_YWRjb21ibwEx",
+      "final": "https://resederm3-mx.health-line.me/azeZpQIgVN/tBFezvMk64SZ9nu/?esub=-7EBRQCgQAAAdA1gMDPKAD9LU3aZ4B-wcAAw_PeCRrEQ0aEQ0aEQ1CEQ1aA1VTA3Vzf2FkY29tYm__T0U2Um1hM0IAA2Jo&site_option=0&target=-7EBNQCgQAAAdA1gMDPKAABQEBEREKEQkKEQ1CEQ0SAAF_YWRjb21ibwEx",
       "problema": null,
       "posts": [],
       "no_catalogo": true,
@@ -8574,7 +8813,7 @@
       "tipo": "externo",
       "texto": "",
       "status": 200,
-      "final": "https://mx1antiage-cortitron.health-line.me/azalnxXsSf/k59T6NjqNxk2O7N/?esub=-7EBRQCgQAAAdA1gMDCZ0Du7E3MJkB-wcAAw9bWiRrEQ0aEQ0aEQ1CEQ1aA1VTA3Vzf2FkY29tYm__R1pYQnZzaksAA2FW&site_option=0&target=-7EBNQCgQAAAdA1gMDCZ0ABQEBEREKEQkKEQ1CEQ0SAAF_YWRjb21ibwEx",
+      "final": "https://mx1antiage-cortitron.health-line.me/azeFanmTfg/k59T6NjqNxk2O7N/?esub=-7EBRQCgQAAAdA1gMDCZ0Du7E3MJkB-wcAAw_KeCRrEQ0aEQ0aEQ1CEQ1aA1VTA3Vzf2FkY29tYm__VVJseWpFZXMAA0ha&site_option=0&target=-7EBNQCgQAAAdA1gMDCZ0ABQEBEREKEQkKEQ1CEQ0SAAF_YWRjb21ibwEx",
       "problema": null,
       "posts": [],
       "no_catalogo": true,
@@ -8585,7 +8824,7 @@
       "tipo": "externo",
       "texto": "",
       "status": 200,
-      "final": "https://audix.health-line.me/azjUOJRjBJ/SnMFhFGpZQ8SlT0/?esub=-7EBRQCgQAAAdA1gMDU5wDpLA3PJsBSQEAAw9mWiRrEQ0aEQ0aEQ1CEQ1aA1VTA3Vzf2FkY29tYm__RjJ0MmVIa2IAA3hw&site_option=0&target=-7EBNQCgQAAAdA1gMDU5wABQEBEREKEQkKEQ1CEQ0SAAF_YWRjb21ibwEx",
+      "final": "https://audix.health-line.me/azcvJAERuD/SnMFhFGpZQ8SlT0/?esub=-7EBRQCgQAAAdA1gMDU5wDpLA3PJsBSQEAAw_KeCRrEQ0aEQ0aEQ1CEQ1aA1VTA3Vzf2FkY29tYm__QXdwWFJlNHEAA3Rl&site_option=0&target=-7EBNQCgQAAAdA1gMDU5wABQEBEREKEQkKEQ1CEQ0SAAF_YWRjb21ibwEx",
       "problema": null,
       "posts": [],
       "no_catalogo": true,
@@ -8596,7 +8835,7 @@
       "tipo": "externo",
       "texto": "",
       "status": 200,
-      "final": "https://5irqvsjqicp4gfa-retime.health-line.me/azJwHdXvNS/5IrqVsJqiCp4gfa/?esub=-7EBRQCgQAAAdA1gMDH5sDUK839JMBSQEAAw9eWiRrEQ0aEQ0aEQ1CEQ1aA1VTA3Vzf2FkY29tYm__MHBBakIySGIAA3h2&site_option=0&target=-7EBNQCgQAAAdA1gMDH5sABQEBEREKEQkKEQ1CEQ0SAAF_YWRjb21ibwEx",
+      "final": "https://5irqvsjqicp4gfa-retime.health-line.me/azVnLocfWY/5IrqVsJqiCp4gfa/?esub=-7EBRQCgQAAAdA1gMDH5sDUK839JMBSQEAAw_MeCRrEQ0aEQ0aEQ1CEQ1aA1VTA3Vzf2FkY29tYm__S0FzZDhhQnIAA0hk&site_option=0&target=-7EBNQCgQAAAdA1gMDH5sABQEBEREKEQkKEQ1CEQ0SAAF_YWRjb21ibwEx",
       "problema": null,
       "posts": [],
       "no_catalogo": true,
@@ -8607,7 +8846,7 @@
       "tipo": "externo",
       "texto": "",
       "status": 200,
-      "final": "https://mx.yenki-derm.cc/azdaruLXAB/Ft0lnVa4la0d2Yh/?esub=-7EBRQCgQAAAdA1gMDGJUDHac3j4gB-wcAAw9eWiRrEQ0aEQ0aEQ1CEQ1aA1VTA3Vzf2FkY29tYm__djJ0OHpvSVEAA0dE&site_option=0&target=-7EBNQCgQAAAdA1gMDGJUABQEBEREKEQkKEQ1CEQ0SAAF_YWRjb21ibwEx",
+      "final": "https://mx.yenki-derm.cc/azFjtLzsbU/Ft0lnVa4la0d2Yh/?esub=-7EBRQCgQAAAdA1gMDGJUDHac3j4gB-wcAAw_MeCRrEQ0aEQ0aEQ1CEQ1aA1VTA3Vzf2FkY29tYm__QXpQa3FpNmkAA3hn&site_option=0&target=-7EBNQCgQAAAdA1gMDGJUABQEBEREKEQkKEQ1CEQ0SAAF_YWRjb21ibwEx",
       "problema": null,
       "posts": [],
       "no_catalogo": true,
@@ -8618,7 +8857,7 @@
       "tipo": "externo",
       "texto": "",
       "status": 200,
-      "final": "https://mx11.simpla360.cc/azcFcexUhR/cUD7gDVeNEvCqCy/?esub=-7EBRQCgQAAAdA1gMDAYwDIpw3d4UB-wcAAw9eWiRrEQ0aEQ0aEQ1CEQ1aA1VTA3Vzf2FkY29tYm__TkVGOEpEZUoAA3Vt&site_option=0&target=-7EBNQCgQAAAdA1gMDAYwABQEBEREKEQkKEQ1CEQ0SAAF_YWRjb21ibwEx",
+      "final": "https://mx5.simpla360.cc/azdarSPQUi/deYc37S961VSzqi/?esub=-7EBRQCgQAAAdA1gMDAYwDIpw3VXgB-wcAAw_OeCRrEQ0aEQ0aEQ1CEQ1aA1VTA3Vzf2FkY29tYm__cmpnbXBYMXgAA0RD&site_option=0&target=-7EBNQCgQAAAdA1gMDAYwABQEBEREKEQkKEQ1CEQ0SAAF_YWRjb21ibwEx",
       "problema": null,
       "posts": [],
       "no_catalogo": true,
@@ -8629,7 +8868,7 @@
       "tipo": "externo",
       "texto": "",
       "status": 200,
-      "final": "https://mx9.veniselle.name/azzbaghhhm/S6fBY0u0aAR3wnM/?esub=-7EBRQCgQAAAdA1gMD1IMDR5A3b3UB-wcAAw9gWiRrEQ0aEQ0aEQ1CEQ1aA1VTA3Vzf2FkY29tYm__Tjc2NldxNW0AA2lM&site_option=0&target=-7EBNQCgQAAAdA1gMD1IMABQEBEREKEQkKEQ1CEQ0SAAF_YWRjb21ibwEx",
+      "final": "https://mx5.veniselle.name/azhHkjyxfL/R1LGAqz2n431L3K/?esub=-7EBRQCgQAAAdA1gMD1IMDR5A3RGwB-wcAAw_OeCRrEQ0aEQ0aEQ1CEQ1aA1VTA3Vzf2FkY29tYm__U09ZVDN1dnkAA05B&site_option=0&target=-7EBNQCgQAAAdA1gMD1IMABQEBEREKEQkKEQ1CEQ0SAAF_YWRjb21ibwEx",
       "problema": null,
       "posts": [],
       "no_catalogo": true,
@@ -8640,7 +8879,7 @@
       "tipo": "externo",
       "texto": "",
       "status": 200,
-      "final": "https://mx9.dustongel.pro/azxAliaxyQ/tOkSvhQSHJik4tn/?esub=-7EBRQCgQAAAdA1gMDZ3wD_4M3XFUBSQEAAw9hWiRrEQ0aEQ0aEQ1CEQ1aA1VTA3Vzf2FkY29tYm__dEpGM29haDYAA3ds&site_option=0&target=-7EBNQCgQAAAdA1gMDZ3wABQEBEREKEQkKEQ1CEQ0SAAF_YWRjb21ibwEx",
+      "final": "https://mx20.dustongel.pro/azJUFrkHpc/fo9r5CsFbJ5wqle/?esub=-7EBRQCgQAAAdA1gMDZ3wD_4M3R2IBSQEAAw_OeCRrEQ0aEQ0aEQ1CEQ1aA1VTA3Vzf2FkY29tYm__dWNBQlpiR1MAA2Fu&site_option=0&target=-7EBNQCgQAAAdA1gMDZ3wABQEBEREKEQkKEQ1CEQ0SAAF_YWRjb21ibwEx",
       "problema": null,
       "posts": [],
       "no_catalogo": true,
@@ -8649,11 +8888,47 @@
   ],
   "auditoria": [
     {
+      "url": "https://brasmed.com.mx/salud-masculina-guia-chequeos-habitos-energia/",
+      "titulo": "Salud masculina: guía completa de chequeos, hábitos y energía para hombres en México",
+      "palavras": 4304,
+      "tempo": 0.7,
+      "kb": 137,
+      "title": "Salud masculina en México: chequeos, hábitos y prevención",
+      "descricao": "Guía de salud masculina para hombres mexicanos: chequeos por edad, hábitos diarios, salud mental, sistema de salud y fuentes oficiales.",
+      "links_internos": 0,
+      "imagens_sem_alt": 0,
+      "problemas": [
+        [
+          "media",
+          "só 0 link(s) interno(s): ligue a outros posts do blog"
+        ]
+      ],
+      "nota": 90
+    },
+    {
+      "url": "https://brasmed.com.mx/como-bajar-de-peso-sin-hacer-ejercicio/",
+      "titulo": "Cómo bajar de peso sin hacer ejercicio: hábitos diarios que sí funcionan",
+      "palavras": 3706,
+      "tempo": 0.7,
+      "kb": 127,
+      "title": "Cómo bajar de peso sin ejercicio: guía práctica 2027",
+      "descricao": "Guía honesta para perder peso sin ejercicio formal: déficit calórico, proteína, fibra, sueño, pasos diarios, plato del bien comer y errores comunes.",
+      "links_internos": 0,
+      "imagens_sem_alt": 0,
+      "problemas": [
+        [
+          "media",
+          "só 0 link(s) interno(s): ligue a outros posts do blog"
+        ]
+      ],
+      "nota": 90
+    },
+    {
       "url": "https://brasmed.com.mx/guias-compra-salud-bienestar-2027/",
       "titulo": "Los mejores guías de compra de salud y bienestar 2027: guía completa para México",
       "palavras": 587,
-      "tempo": 0.2,
-      "kb": 84,
+      "tempo": 0.7,
+      "kb": 85,
       "title": "2027: guías de compra de salud y bienestar que sí comparan",
       "descricao": "Compara guías de compra de salud y bienestar 2027 para México: suplementos, aparatos de medición, descanso y ergonomía, con criterios claros para elegir",
       "links_internos": 11,
@@ -8670,7 +8945,7 @@
       "url": "https://brasmed.com.mx/artritis-que-es-sintomas-tempranos-alivio-dolor/",
       "titulo": "Artritis: qué es, síntomas tempranos y cómo aliviar el dolor de articulaciones en 2027",
       "palavras": 3639,
-      "tempo": 0.2,
+      "tempo": 0.7,
       "kb": 133,
       "title": "Artritis en México: 5 síntomas tempranos y cómo aliviar el",
       "descricao": "Descubre los síntomas tempranos de la artritis, qué causa el dolor de articulaciones y qué medidas prácticas pueden aliviarlo. Consulta a tu médico si",
@@ -8688,7 +8963,7 @@
       "url": "https://brasmed.com.mx/vitaminas-para-el-cansancio-hombres/",
       "titulo": "Vitaminas para el cansancio en hombres: cómo elegir bien según tu caso",
       "palavras": 3805,
-      "tempo": 0.2,
+      "tempo": 0.7,
       "kb": 154,
       "title": "Vitaminas para el cansancio en hombres: cómo elegir la",
       "descricao": "Veja cómo elegir vitaminas para el cansancio en hombres según tu caso, qué revisar antes de comprarlas y cuándo conviene consultar a un médico.",
@@ -8705,9 +8980,9 @@
     {
       "url": "https://brasmed.com.mx/alimentacion-para-bajar-de-peso-guia-menu-2026/",
       "titulo": "Alimentación para bajar de peso: guía práctica con menú, alimentos y un café con MCT",
-      "palavras": 4242,
-      "tempo": 0.2,
-      "kb": 133,
+      "palavras": 4279,
+      "tempo": 0.7,
+      "kb": 134,
       "title": "Cómo bajar de peso comiendo bien: menú y guía práctica paso",
       "descricao": "Descubre una guía práctica para bajar de peso con un menú sencillo, alimentos recomendados y el papel del café con MCT dentro de una dieta equilibrada.",
       "links_internos": 0,
@@ -8724,7 +8999,7 @@
       "url": "https://brasmed.com.mx/tratamiento-para-varices-opciones-2026/",
       "titulo": "Tratamiento para varices en México: opciones, escleroterapia, láser y el papel de Bionica",
       "palavras": 4023,
-      "tempo": 0.2,
+      "tempo": 0.6,
       "kb": 131,
       "title": "Varices en México: escleroterapia, láser y opciones de",
       "descricao": "Compara las opciones para tratar las varices en México: escleroterapia, láser y el papel de Bionica. Aprende cuándo conviene cada una y qué esperar.",
@@ -8741,9 +9016,9 @@
     {
       "url": "https://brasmed.com.mx/perdida-de-peso-causas-ritmo-saludable-medico/",
       "titulo": "Pérdida de peso: causas, ritmo saludable y cuándo acudir al médico",
-      "palavras": 3159,
-      "tempo": 0.1,
-      "kb": 153,
+      "palavras": 3222,
+      "tempo": 0.6,
+      "kb": 155,
       "title": "Pérdida de peso: causas, ritmo saludable y cuándo ir al",
       "descricao": "Descubre las causas de la pérdida de peso, cuál es un ritmo saludable y en qué señales conviene acudir al médico sin demora.",
       "links_internos": 0,
@@ -8760,7 +9035,7 @@
       "url": "https://brasmed.com.mx/dolor-de-rodilla-causas-y-alivio/",
       "titulo": "Dolor de rodilla: causas, síntomas y cuándo acudir al médico",
       "palavras": 3408,
-      "tempo": 0.1,
+      "tempo": 0.7,
       "kb": 124,
       "title": "Dolor de rodilla: 4 causas frecuentes y cuándo acudir al",
       "descricao": "Aprende las causas más comunes del dolor de rodilla, sus síntomas y las señales de alerta que indican que debes consultar a un especialista.",
@@ -8778,7 +9053,7 @@
       "url": "https://brasmed.com.mx/estres-sintomas-causas-como-controlarlo/",
       "titulo": "Estrés: síntomas, causas y cómo controlarlo sin caer en mitos (2027)",
       "palavras": 3644,
-      "tempo": 0.1,
+      "tempo": 0.7,
       "kb": 126,
       "title": "Estrés: síntomas, causas y cómo controlarlo sin caer en",
       "descricao": "Veja qué es el estrés, cuáles son sus síntomas y causas, y qué estrategias prácticas ayudan a controlarlo, separando los mitos de la evidencia.",
@@ -8796,7 +9071,7 @@
       "url": "https://brasmed.com.mx/diabetes-tipo-2-sintomas-causas-control/",
       "titulo": "Diabetes tipo 2: qué es, síntomas, causas y cómo se controla en México (2027)",
       "palavras": 3619,
-      "tempo": 0.1,
+      "tempo": 0.6,
       "kb": 126,
       "title": "Diabetes tipo 2 en México: síntomas, causas y control en",
       "descricao": "Descubre qué es la diabetes tipo 2, sus síntomas y causas, y cómo se controla en México con hábitos y seguimiento médico.",
@@ -8814,7 +9089,7 @@
       "url": "https://brasmed.com.mx/mejor-creatina-mexico-2026-guia-de-compra/",
       "titulo": "Mejor creatina en México 2027: guía de compra, pureza y precio por porción",
       "palavras": 4921,
-      "tempo": 0.1,
+      "tempo": 0.6,
       "kb": 164,
       "title": "Creatina en México 2027: cómo elegir por pureza y precio",
       "descricao": "Aprende a elegir la mejor creatina en México según pureza, certificaciones y precio por porción. Revisa la guía de compra antes de decidir.",
@@ -8832,7 +9107,7 @@
       "url": "https://brasmed.com.mx/mejor-omega-3-mexico-guia-compra/",
       "titulo": "Mejor omega 3 en México 2027: guía de compra, EPA y DHA por porción, IFOS y precio",
       "palavras": 4858,
-      "tempo": 0.0,
+      "tempo": 0.6,
       "kb": 162,
       "title": "Omega 3 en México 2027: cómo elegir por EPA, DHA y pureza",
       "descricao": "Descubre cómo elegir un omega 3 en México comparando EPA y DHA por porción, certificación IFOS y precio. Veja la guía de compra completa.",
@@ -8850,7 +9125,7 @@
       "url": "https://brasmed.com.mx/pistola-de-masaje-guia-de-compra/",
       "titulo": "Pistola de masaje: guía de compra 2027, potencia, batería, ruido y cabezales",
       "palavras": 3764,
-      "tempo": 0.0,
+      "tempo": 0.6,
       "kb": 155,
       "title": "Pistola de masaje: 5 claves para elegir en 2027",
       "descricao": "Compara potencia, batería, ruido y cabezales antes de comprar tu pistola de masaje. Descubre qué revisar para elegir la adecuada para tu uso y tu",
@@ -8868,7 +9143,7 @@
       "url": "https://brasmed.com.mx/mejor-silla-ergonomica-guia-de-compra-mexico/",
       "titulo": "Mejor silla ergonómica en 2027: guía de compra independiente para México",
       "palavras": 5390,
-      "tempo": 0.1,
+      "tempo": 0.6,
       "kb": 166,
       "title": "Silla ergonómica en México: cómo elegirla bien",
       "descricao": "Aprende qué mirar en una silla ergonómica para México: soporte lumbar, ajustes y materiales. Veja nuestra guía de compra independiente y elige con",
@@ -8886,7 +9161,7 @@
       "url": "https://brasmed.com.mx/purificador-de-aire-precio-mexico-guia-compra/",
       "titulo": "Purificador de aire precio en México 2027: guía de compra con precios actuales, qué pagar y dónde comprar",
       "palavras": 4870,
-      "tempo": 0.0,
+      "tempo": 0.7,
       "kb": 164,
       "title": "Purificador de aire en México: precios y qué pagar",
       "descricao": "Revisa precios actuales de purificadores de aire en México, qué características valen la pena y dónde comprar. Descubre cuánto invertir según tu espacio.",
@@ -8904,7 +9179,7 @@
       "url": "https://brasmed.com.mx/termometro-digital-precio-mexico/",
       "titulo": "Termómetro digital precio en México 2027: comparativa, rangos y dónde comprar al mejor precio",
       "palavras": 4345,
-      "tempo": 0.0,
+      "tempo": 0.6,
       "kb": 160,
       "title": "Termómetro digital precio en México 2027: rangos y dónde",
       "descricao": "Revisa cuánto cuesta un termómetro digital en México en 2027, sus rangos de medición y dónde conseguirlo al mejor precio. Mira la comparativa y decide",
@@ -8922,7 +9197,7 @@
       "url": "https://brasmed.com.mx/sognare-almohadas-precio/",
       "titulo": "Sognare almohadas precio en México 2027: guía de precios, tamaños y dónde comprar",
       "palavras": 5244,
-      "tempo": 0.1,
+      "tempo": 0.5,
       "kb": 168,
       "title": "Almohadas Sognare precio en México 2027: tamaños y dónde",
       "descricao": "Consulta los precios de las almohadas Sognare en México en 2027, sus tamaños disponibles y los mejores lugares para comprarlas. Descubre qué opción se",
@@ -8940,7 +9215,7 @@
       "url": "https://brasmed.com.mx/glucometro-precio-mexico-2026/",
       "titulo": "Glucómetro precio en México 2027: cuánto cuesta y dónde comprarlo al mejor precio",
       "palavras": 4429,
-      "tempo": 0.0,
+      "tempo": 0.6,
       "kb": 160,
       "title": "Glucómetro precio en México 2027: cuánto cuesta y dónde",
       "descricao": "Descubre cuánto cuesta un glucómetro en México en 2027 y dónde comprarlo al mejor precio. Aprende qué considerar antes de elegir el tuyo.",
@@ -8955,28 +9230,10 @@
       "nota": 90
     },
     {
-      "url": "https://brasmed.com.mx/cuidado-de-la-vista/",
-      "titulo": "Salud ocular y cuidado de la vista: guía práctica para tus ojos",
-      "palavras": 490,
-      "tempo": 0.0,
-      "kb": 86,
-      "title": "Salud ocular: guía práctica para cuidar tus ojos",
-      "descricao": "Descubre hábitos sencillos para cuidar la vista en tu día a día, desde la pantalla hasta la alimentación. Aprende qué hacer hoy para proteger tus ojos.",
-      "links_internos": 5,
-      "imagens_sem_alt": 0,
-      "problemas": [
-        [
-          "media",
-          "texto curto (490 palavras): conteúdo raso indexa pior"
-        ]
-      ],
-      "nota": 90
-    },
-    {
       "url": "https://brasmed.com.mx/tensiometro-digital-guia-de-compra/",
       "titulo": "Tensiómetro digital: guía de compra 2027, brazo vs. muñeca y cómo elegir el correcto",
       "palavras": 4417,
-      "tempo": 0.0,
+      "tempo": 0.5,
       "kb": 162,
       "title": "Tensiómetro digital 2027: brazo o muñeca, cómo elegir",
       "descricao": "Compara tensiómetros de brazo y de muñeca y descubre qué criterios revisar antes de comprar el tuyo. Aprende a elegir el correcto para medir con precisión.",
@@ -8994,7 +9251,7 @@
       "url": "https://brasmed.com.mx/gotas-para-ojos-cansados-como-elegir/",
       "titulo": "Gotas para ojos cansados: cómo elegir las mejores según ingredientes y uso",
       "palavras": 4370,
-      "tempo": 0.1,
+      "tempo": 0.2,
       "kb": 136,
       "title": "Gotas para ojos cansados: cómo elegir las mejores en 2027",
       "descricao": "Descubre cómo elegir gotas para ojos cansados según sus ingredientes y forma de uso, y qué conviene evitar antes de comprarlas.",
@@ -9012,7 +9269,7 @@
       "url": "https://brasmed.com.mx/para-que-sirve-la-vitamina-e-en-el-cabello/",
       "titulo": "Vitamina E para el cabello: para qué sirve, beneficios y cómo usarla",
       "palavras": 4341,
-      "tempo": 0.2,
+      "tempo": 0.7,
       "kb": 128,
       "title": "Vitamina E para el cabello: para qué sirve y cómo usarla",
       "descricao": "Aprende para qué sirve la vitamina E en el cabello, qué beneficios tiene y cómo incorporarla a tu rutina de forma segura. Veja los pasos clave.",
@@ -9025,7 +9282,7 @@
       "url": "https://brasmed.com.mx/mejor-probiotico-mexico-2026-guia-de-compra/",
       "titulo": "Mejor probiótico en México 2027: guía de compra por cepas, UFC y conservación",
       "palavras": 5252,
-      "tempo": 0.0,
+      "tempo": 0.7,
       "kb": 169,
       "title": "Probiótico en México: cómo elegir por cepas, UFC y",
       "descricao": "Aprende qué mirar al elegir un probiótico en México: cepas, UFC por dosis y conservación. Veja la guía de compra para decidir con criterio.",
@@ -9038,7 +9295,7 @@
       "url": "https://brasmed.com.mx/sensor-para-medir-glucosa-precio-mexico/",
       "titulo": "Sensor para medir glucosa precio en México 2027: guía de compra independiente",
       "palavras": 4626,
-      "tempo": 0.1,
+      "tempo": 0.6,
       "kb": 164,
       "title": "Sensor de glucosa precio en México 2027: guía de compra",
       "descricao": "Compara precios del sensor de glucosa en México en 2027 y conoce qué revisar antes de comprar. Descubre una guía de compra independiente y elige con más",
@@ -9048,10 +9305,23 @@
       "nota": 100
     },
     {
+      "url": "https://brasmed.com.mx/cuidado-de-la-vista/",
+      "titulo": "Salud ocular y cuidado de la vista: guía práctica para tus ojos",
+      "palavras": 4475,
+      "tempo": 0.6,
+      "kb": 130,
+      "title": "Salud ocular: 7 hábitos clave para cuidar tu vista en 2027",
+      "descricao": "Aprende a cuidar tu vista con hábitos diarios, la regla 20-20-20 y señales de alerta que exigen un oftalmólogo. Guía clara, con fuentes y sin promesas de",
+      "links_internos": 4,
+      "imagens_sem_alt": 0,
+      "problemas": [],
+      "nota": 100
+    },
+    {
       "url": "https://brasmed.com.mx/es-normal-que-se-caiga-el-cabello-todos-los-dias/",
       "titulo": "Es normal que se caiga el cabello todos los días: cuánto es normal y cuándo preocuparse",
       "palavras": 3780,
-      "tempo": 0.0,
+      "tempo": 0.6,
       "kb": 132,
       "title": "Se me cae el cabello todos los días: ¿es normal?",
       "descricao": "Conoce cuánta caída capilar es normal al día y las señales que indican cuándo conviene consultar a un especialista. Veja cuándo preocuparte de verdad.",
@@ -9064,7 +9334,7 @@
       "url": "https://brasmed.com.mx/salud-ocular-cuidado-de-los-ojos/",
       "titulo": "Salud ocular: guía completa para cuidar tus ojos en 2027",
       "palavras": 3378,
-      "tempo": 0.0,
+      "tempo": 0.5,
       "kb": 125,
       "title": "Cuidado de los ojos: 7 hábitos para la vida diaria",
       "descricao": "Descubre cómo cuidar la vista en la rutina diaria con hábitos prácticos para el trabajo, el descanso y la alimentación. Veja qué cambios puedes empezar",
@@ -9077,7 +9347,7 @@
       "url": "https://brasmed.com.mx/piernas-cansadas-causas-y-como-aliviar/",
       "titulo": "Piernas cansadas: causas, síntomas y hábitos para aliviar la pesadez en 2027",
       "palavras": 3754,
-      "tempo": 0.0,
+      "tempo": 0.5,
       "kb": 133,
       "title": "Piernas cansadas: causas y hábitos que sí ayudan",
       "descricao": "Identifica las causas y los síntomas de la pesadez en las piernas y aprende hábitos sencillos para aliviarla en 2027. Descubre qué puedes hacer desde hoy.",
@@ -9090,7 +9360,7 @@
       "url": "https://brasmed.com.mx/tratamiento-de-hemorroides-opciones-y-cuando-ir-al-medico/",
       "titulo": "Tratamiento de hemorroides: opciones, remedios caseros y cuándo acudir al médico",
       "palavras": 3441,
-      "tempo": 0.0,
+      "tempo": 0.5,
       "kb": 129,
       "title": "Hemorroides: opciones, remedios y cuándo ir al médico",
       "descricao": "Revisa los tratamientos disponibles, los remedios caseros que pueden aliviar y las señales que indican que necesitas ver a un médico. Aprende a",
@@ -9103,7 +9373,7 @@
       "url": "https://brasmed.com.mx/creatina-para-mujeres-beneficios-dosis-evidencia/",
       "titulo": "Creatina para mujeres: beneficios, dosis y lo que dice la ciencia (2027)",
       "palavras": 3796,
-      "tempo": 0.0,
+      "tempo": 0.5,
       "kb": 129,
       "title": "Creatina para mujeres: beneficios y dosis según la ciencia",
       "descricao": "Descubre qué dice la ciencia sobre la creatina para mujeres: beneficios reales, dosis recomendada y cuándo conviene consultar a un especialista. Lee la",
@@ -9116,7 +9386,7 @@
       "url": "https://brasmed.com.mx/psyllium-plantago-para-que-sirve/",
       "titulo": "Psyllium plantago para qué sirve: beneficios, dosis y cómo tomarlo en México",
       "palavras": 3302,
-      "tempo": 0.0,
+      "tempo": 0.5,
       "kb": 122,
       "title": "Psyllium plantago: para qué sirve y cómo tomarlo bien",
       "descricao": "Conoce para qué sirve el psyllium plantago, sus beneficios digestivos, la dosis habitual y cómo tomarlo en México. Aprende a usarlo con seguridad y veja",
@@ -9129,7 +9399,7 @@
       "url": "https://brasmed.com.mx/magnesio-glicinato-para-que-sirve/",
       "titulo": "Magnesio glicinato para qué sirve: beneficios, dosis y para quién es recomendable",
       "palavras": 3620,
-      "tempo": 0.0,
+      "tempo": 0.5,
       "kb": 127,
       "title": "Magnesio glicinato: para qué sirve y a quién le conviene",
       "descricao": "Descubre para qué sirve el magnesio glicinato, qué beneficios tiene según la evidencia, la dosis orientativa y para quién es recomendable. Revisa la guía",
@@ -9142,7 +9412,7 @@
       "url": "https://brasmed.com.mx/melatonina-para-que-sirve/",
       "titulo": "Melatonina para qué sirve: qué dice la evidencia, dosis y cuándo consultar al médico",
       "palavras": 3829,
-      "tempo": 0.0,
+      "tempo": 0.5,
       "kb": 128,
       "title": "Melatonina: para qué sirve y cuándo consultar al médico",
       "descricao": "Aprende para qué sirve la melatonina, qué dice la evidencia científica, cómo se dosifica y en qué casos conviene consultar al médico antes de tomarla. Lee",
@@ -9155,7 +9425,7 @@
       "url": "https://brasmed.com.mx/desayunos-saludables-recetas-faciles-15-minutos/",
       "titulo": "Desayunos saludables: 10 recetas fáciles para preparar en 15 minutos",
       "palavras": 3879,
-      "tempo": 0.0,
+      "tempo": 0.5,
       "kb": 134,
       "title": "10 desayunos saludables fáciles de preparar en 15 minutos",
       "descricao": "Veja 10 recetas de desayunos saludables que puedes preparar en 15 minutos, con ingredientes sencillos y opciones para toda la semana. Descubre cuál te",
@@ -9168,7 +9438,7 @@
       "url": "https://brasmed.com.mx/suplementos-para-bajar-de-peso-que-dice-la-ciencia/",
       "titulo": "Suplementos para bajar de peso: qué dice la ciencia, qué ingredientes sirven y cómo elegir con seguridad",
       "palavras": 4868,
-      "tempo": 0.1,
+      "tempo": 0.2,
       "kb": 167,
       "title": "Suplementos para bajar de peso: qué sirve y qué evitar",
       "descricao": "Descubre qué dice la ciencia sobre los suplementos para bajar de peso, qué ingredientes tienen evidencia y qué señales revisar para elegir con seguridad.",
@@ -9181,7 +9451,7 @@
       "url": "https://brasmed.com.mx/seguro-de-gastos-medicos-mayores-guia-completa/",
       "titulo": "Seguro de gastos médicos mayores: guía completa 2027, coberturas, costos y cómo elegir",
       "palavras": 3583,
-      "tempo": 0.0,
+      "tempo": 0.5,
       "kb": 127,
       "title": "Seguro de gastos médicos mayores 2027: guía para elegir",
       "descricao": "Veja cómo funciona el seguro de gastos médicos mayores en 2027: coberturas, costos aproximados y los puntos clave para elegir el plan que mejor se adapte",
@@ -9194,7 +9464,7 @@
       "url": "https://brasmed.com.mx/calvicie-en-hombres-causas-y-tratamientos/",
       "titulo": "Calvicie en hombres: causas, tratamientos y qué funciona en México",
       "palavras": 3708,
-      "tempo": 0.1,
+      "tempo": 0.5,
       "kb": 128,
       "title": "Calvicie en hombres: causas y tratamientos que sí funcionan",
       "descricao": "Aprende las causas de la calvicie en hombres, qué tratamientos tienen respaldo científico y cuáles están disponibles en México. Revisa la guía y consulta",
@@ -9207,7 +9477,7 @@
       "url": "https://brasmed.com.mx/precio-consulta-oftalmologica-mexico/",
       "titulo": "Precio consulta oftalmológica México 2027: cuánto cuesta una consulta con oftalmólogo",
       "palavras": 4091,
-      "tempo": 0.1,
+      "tempo": 0.4,
       "kb": 130,
       "title": "Consulta oftalmológica en México 2027: cuánto cuesta",
       "descricao": "Veja cuánto cuesta una consulta con oftalmólogo en México en 2027, según el tipo de clínica y la ciudad, y qué incluye el precio. Compara antes de agendar.",
@@ -9220,7 +9490,7 @@
       "url": "https://brasmed.com.mx/caida-cabello-mujer-causas-sintomas-tratamientos/",
       "titulo": "Caída de cabello en mujeres: causas, síntomas y tratamientos",
       "palavras": 3478,
-      "tempo": 0.0,
+      "tempo": 0.5,
       "kb": 151,
       "title": "Caída de cabello en mujeres: causas, síntomas y opciones",
       "descricao": "Descubre las causas más comunes de la caída de cabello en mujeres, cómo reconocer los síntomas y qué tratamientos existen. Aprende cuándo conviene",
@@ -9233,7 +9503,7 @@
       "url": "https://brasmed.com.mx/ocuvite-para-que-sirve/",
       "titulo": "Ocuvite para qué sirve: qué es, para quién está indicado y cuándo no lo necesitas",
       "palavras": 4935,
-      "tempo": 0.0,
+      "tempo": 0.5,
       "kb": 138,
       "title": "Ocuvite para qué sirve: guía honesta, precio en México y",
       "descricao": "Ocuvite para qué sirve, ingredientes, dosis, precio en México, COFEPRIS, interacciones y cuándo consultar al médico. Guía honesta, sin promesas de cura.",
@@ -9246,7 +9516,7 @@
       "url": "https://brasmed.com.mx/sindrome-visual-informatico-que-es-sintomas-causas/",
       "titulo": "Síndrome visual informático: qué es, síntomas, causas y cómo cuidar tus ojos frente a la pantalla",
       "palavras": 4175,
-      "tempo": 0.0,
+      "tempo": 0.5,
       "kb": 133,
       "title": "Síndrome visual informático: síntomas y cómo cuidar tus ojos",
       "descricao": "Aprende qué es el síndrome visual informático, sus síntomas más comunes, sus causas y 5 hábitos sencillos para cuidar tus ojos frente a la pantalla.",
@@ -9259,7 +9529,7 @@
       "url": "https://brasmed.com.mx/parpadeo-al-usar-celular-causas-y-como-cuidar-tus-ojos/",
       "titulo": "Parpadeo al usar celular: por qué pasa, qué dice la ciencia y cómo cuidar tus ojos",
       "palavras": 4118,
-      "tempo": 0.0,
+      "tempo": 0.5,
       "kb": 137,
       "title": "Parpadeo al usar el celular: causas y cómo cuidar tus ojos",
       "descricao": "¿Parpadeas menos al usar el celular? Descubre por qué pasa, qué dice la ciencia y 5 hábitos sencillos para cuidar tu vista hoy.",
@@ -9272,7 +9542,7 @@
       "url": "https://brasmed.com.mx/cafe-para-bajar-de-peso-mct-recetas/",
       "titulo": "Café para bajar de peso: cómo puede ayudar el MCT, recetas y cómo elegir un cappuccino con MCT",
       "palavras": 4506,
-      "tempo": 0.0,
+      "tempo": 0.2,
       "kb": 157,
       "title": "Café para bajar de peso: cómo ayuda el MCT y recetas",
       "descricao": "Descubre cómo el MCT puede apoyar tu dieta, qué café elegir y recetas fáciles para preparar en casa sin complicaciones.",
@@ -9285,7 +9555,7 @@
       "url": "https://brasmed.com.mx/como-acomodar-la-pantalla-de-la-computadora-para-la-vista/",
       "titulo": "Cómo acomodar la pantalla de la computadora para la vista: guía de ajuste paso a paso",
       "palavras": 3818,
-      "tempo": 0.1,
+      "tempo": 0.2,
       "kb": 127,
       "title": "Acomodar la pantalla de la computadora para la vista: guía",
       "descricao": "Aprende a acomodar la pantalla de la computadora para la vista: distancia, altura, reflejos, brillo, pausas y ajustes en Windows 11 y macOS, con pasos",
@@ -9298,7 +9568,7 @@
       "url": "https://brasmed.com.mx/quemador-de-grasa-que-es-como-funciona-y-riesgos/",
       "titulo": "Quemador de grasa: qué es, cómo funciona, efectividad y riesgos (México)",
       "palavras": 3848,
-      "tempo": 0.1,
+      "tempo": 0.5,
       "kb": 156,
       "title": "Quemador de grasa: qué es, cómo funciona y sus riesgos",
       "descricao": "Veja qué son los quemadores de grasa, cómo funcionan, qué tan efectivos son en México y qué riesgos conviene conocer antes de usarlos.",
@@ -9311,7 +9581,7 @@
       "url": "https://brasmed.com.mx/ansiedad-sintomas-causas-como-controlarla/",
       "titulo": "Ansiedad: síntomas, causas y cómo controlarla",
       "palavras": 3744,
-      "tempo": 0.1,
+      "tempo": 0.5,
       "kb": 127,
       "title": "Ansiedad: 7 síntomas comunes y formas de controlarla",
       "descricao": "Descubre los síntomas y causas más comunes de la ansiedad, y aprende estrategias prácticas para controlarla en tu día a día.",
@@ -9324,7 +9594,7 @@
       "url": "https://brasmed.com.mx/alimentos-buenos-para-la-vista/",
       "titulo": "Alimentos buenos para la vista: guía completa para cuidar tus ojos en 2027",
       "palavras": 3418,
-      "tempo": 0.1,
+      "tempo": 0.2,
       "kb": 121,
       "title": "Alimentos buenos para la vista: guía para cuidar tus ojos",
       "descricao": "Descubre qué alimentos favorecen la salud visual, qué nutrientes contienen y cómo incluirlos fácilmente en tus comidas diarias.",
@@ -9337,7 +9607,7 @@
       "url": "https://brasmed.com.mx/como-bajar-la-glucemia/",
       "titulo": "Cómo bajar la glucemia rápido: guía completa con causas, alimentos y cuándo acudir al médico",
       "palavras": 4183,
-      "tempo": 0.0,
+      "tempo": 0.2,
       "kb": 138,
       "title": "Cómo bajar la glucemia rápido: alimentos y cuándo ir al",
       "descricao": "Aprende cómo bajar la glucemia de forma segura, qué alimentos ayudan, las causas más comunes y las señales de cuándo acudir al médico.",
@@ -9350,7 +9620,7 @@
       "url": "https://brasmed.com.mx/dolor-de-cabeza-por-pantallas-causas-sintomas-alivio/",
       "titulo": "Dolor de cabeza por pantallas: causas, síntomas y cómo aliviarlo",
       "palavras": 3815,
-      "tempo": 0.1,
+      "tempo": 0.4,
       "kb": 123,
       "title": "Dolor de cabeza por pantallas: causas y cómo aliviarlo",
       "descricao": "Veja por qué las pantallas provocan dolor de cabeza, qué síntomas revisar y los consejos prácticos que te ayudan a aliviarlo.",
@@ -9363,7 +9633,7 @@
       "url": "https://brasmed.com.mx/postres-saludables-sin-azucar-sin-gluten/",
       "titulo": "Postres saludables sin azúcar y sin gluten: recetas fáciles, rápidas y para diabéticos",
       "palavras": 4376,
-      "tempo": 0.0,
+      "tempo": 0.4,
       "kb": 132,
       "title": "Postres saludables sin azúcar ni gluten: 6 recetas fáciles",
       "descricao": "Descubre postres saludables sin azúcar y sin gluten, rápidos de preparar y pensados también para personas con diabetes. Pruébalos hoy.",
@@ -9376,7 +9646,7 @@
       "url": "https://brasmed.com.mx/luteina-zeaxantina-astaxantina-para-que-sirve/",
       "titulo": "Luteína, zeaxantina y astaxantina: para qué sirve cada una",
       "palavras": 4462,
-      "tempo": 0.0,
+      "tempo": 0.5,
       "kb": 128,
       "title": "Luteína, zeaxantina y astaxantina: para qué sirve cada una",
       "descricao": "Aprende qué hace cada carotenoide para la salud ocular, en qué alimentos se encuentran y qué diferencias importan al elegir un suplemento.",
@@ -9389,7 +9659,7 @@
       "url": "https://brasmed.com.mx/remedios-para-el-dolor-de-articulaciones/",
       "titulo": "Remedios para el dolor de articulaciones: naturales, caseros y medicamentos de venta libre",
       "palavras": 4309,
-      "tempo": 0.0,
+      "tempo": 0.4,
       "kb": 136,
       "title": "Dolor de articulaciones: remedios naturales y medicamentos",
       "descricao": "Veja qué remedios caseros y medicamentos de venta libre pueden aliviar el dolor de articulaciones, y cuándo conviene consultar al médico.",
@@ -9402,7 +9672,7 @@
       "url": "https://brasmed.com.mx/hemorroides-externas-tratamiento/",
       "titulo": "Hemorroides externas: síntomas, causas y tratamiento",
       "palavras": 4859,
-      "tempo": 0.0,
+      "tempo": 0.5,
       "kb": 136,
       "title": "Hemorroides externas: síntomas y cómo tratarlas en 2027",
       "descricao": "Conoce los síntomas más comunes de las hemorroides externas, sus causas y las opciones de tratamiento para aliviar el dolor. Descubre cuándo consultar a",
@@ -9415,7 +9685,7 @@
       "url": "https://brasmed.com.mx/varices-en-las-piernas-causas/",
       "titulo": "Várices en las piernas causas: qué las provoca, síntomas y tratamiento",
       "palavras": 5895,
-      "tempo": 0.0,
+      "tempo": 0.5,
       "kb": 140,
       "title": "Várices en las piernas causas: 5 factores que las provocan",
       "descricao": "Descubre las principales causas de las várices en las piernas, sus síntomas de alerta y los tratamientos disponibles. Aprende qué hábitos ayudan a",
@@ -9428,7 +9698,7 @@
       "url": "https://brasmed.com.mx/clave-diabetes-opiniones/",
       "titulo": "Clave Diabetes opiniones: ¿funciona o es estafa? Reseña y experiencia de usuario",
       "palavras": 5359,
-      "tempo": 0.0,
+      "tempo": 0.5,
       "kb": 168,
       "title": "Clave Diabetes opiniones: lo que dice la experiencia real",
       "descricao": "Revisa opiniones y experiencias de usuarios sobre Clave Diabetes y aprende a identificar señales de estafa antes de comprar. Veja qué información debes",
@@ -9441,7 +9711,7 @@
       "url": "https://brasmed.com.mx/vision-borrosa-con-dolor-de-cabeza-causas-y-urgencias/",
       "titulo": "Visión borrosa con dolor de cabeza: causas y urgencias",
       "palavras": 5043,
-      "tempo": 0.0,
+      "tempo": 0.5,
       "kb": 128,
       "title": "Visión borrosa con dolor de cabeza: cuándo es urgencia",
       "descricao": "Aprende las causas de la visión borrosa con dolor de cabeza y las señales que indican una urgencia médica. Veja cuándo debes acudir a urgencias de",
@@ -9454,7 +9724,7 @@
       "url": "https://brasmed.com.mx/luteina-y-zeaxantina-que-es-la-luteina-y-para-que-sirve/",
       "titulo": "Luteína y zeaxantina: qué es la luteína, para qué sirve y qué dice la evidencia",
       "palavras": 3958,
-      "tempo": 0.0,
+      "tempo": 0.4,
       "kb": 131,
       "title": "Luteína para qué sirve y qué dice la evidencia científica",
       "descricao": "Descubre para qué sirve la luteína, en qué alimentos se encuentra y qué dicen los estudios sobre sus beneficios para la vista. Aprende a interpretar la",
@@ -9467,7 +9737,7 @@
       "url": "https://brasmed.com.mx/ojos-cansados-fatiga-ocular-sintomas-y-causas/",
       "titulo": "Fatiga ocular: síntomas, causas y cómo aliviarla",
       "palavras": 5100,
-      "tempo": 0.0,
+      "tempo": 0.5,
       "kb": 141,
       "title": "Ojos cansados: 6 causas comunes y cómo aliviarlos hoy",
       "descricao": "Conoce los síntomas de la fatiga ocular, sus causas más frecuentes y consejos prácticos para aliviar los ojos cansados. Descubre hábitos que hacen la",
@@ -9480,7 +9750,7 @@
       "url": "https://brasmed.com.mx/presbicia-o-vista-cansada-que-es-causas-y-fatiga-ocular/",
       "titulo": "Presbicia o vista cansada: qué es, causas y fatiga ocular",
       "palavras": 3961,
-      "tempo": 0.0,
+      "tempo": 0.5,
       "kb": 127,
       "title": "Astigmatismo y vista cansada: qué los diferencia",
       "descricao": "Aprende qué es el astigmatismo, cómo se relaciona con la vista cansada y cuáles son sus causas y síntomas. Veja cuándo conviene una revisión visual.",
@@ -9493,7 +9763,7 @@
       "url": "https://brasmed.com.mx/ojo-seco-sintomas-y-tratamiento-ojos-secos-al-despertar/",
       "titulo": "Ojo seco: síntomas y tratamiento, ojos secos al despertar",
       "palavras": 4974,
-      "tempo": 0.0,
+      "tempo": 0.5,
       "kb": 136,
       "title": "Ojos secos al despertar: causas y cómo tratarlos",
       "descricao": "Descubre por qué despiertas con los ojos secos, qué síntomas acompañan al problema y qué tratamientos pueden ayudarte. Aprende cuándo consultar a un",
@@ -9506,7 +9776,7 @@
       "url": "https://brasmed.com.mx/vision-borrosa-repentina-causas-y-tratamiento/",
       "titulo": "Visión borrosa repentina: causas y tratamiento",
       "palavras": 5120,
-      "tempo": 0.0,
+      "tempo": 0.5,
       "kb": 133,
       "title": "Pérdida de visión repentina: causas urgentes y qué hacer",
       "descricao": "Conoce las causas de la pérdida de visión repentina, las señales de alarma y qué hacer en los primeros minutos. Veja por qué no debes esperar a consultar.",
@@ -9519,7 +9789,7 @@
       "url": "https://brasmed.com.mx/vitaminas-para-los-ojos-suplemento-para-mejorar-la-vista/",
       "titulo": "Vitaminas para los ojos: ¿suplemento para mejorar la vista?",
       "palavras": 4803,
-      "tempo": 0.0,
+      "tempo": 0.4,
       "kb": 132,
       "title": "Vitaminas para los ojos: qué dice la ciencia sobre mejorar",
       "descricao": "Descubre qué vitaminas y nutrientes se asocian con la salud ocular, qué dice la evidencia y si un suplemento realmente mejora la vista. Aprende a decidir",
@@ -9534,28 +9804,19 @@
       "url": "https://brasmed.com.mx/",
       "nota": 100,
       "lcp": "1.1 s",
-      "cls": "0.031",
+      "cls": "0",
       "tbt": "0 ms",
       "fcp": "1.1 s",
       "dicas": [],
       "auditorias": {
-        "unsized-images": {
-          "titulo": "Image elements do not have explicit `width` and `height`",
+        "network-dependency-tree-insight": {
+          "titulo": "Network dependency tree",
           "valor": null,
-          "nota": 0.5,
-          "itens": [
-            "https://brasmed.com.mx/wp-content/uploads/2026/12/brasmed-mx-logo_marca-3.png"
-          ]
-        },
-        "render-blocking-insight": {
-          "titulo": "Render-blocking requests",
-          "valor": "Est savings of 130 ms",
           "nota": 0,
           "itens": [
-            "https://brasmed.com.mx/wp-content/themes/generatepress/assets/css/unsemantic-grid.min.css?ver=3.6.1",
-            "https://brasmed.com.mx/wp-content/cache/min/1/wp-content/themes/generatepress/assets/css/components/font-icons.min.css?ver=1797539613",
-            "https://brasmed.com.mx/wp-content/themes/generatepress/assets/css/style.min.css?ver=3.6.1",
-            "https://brasmed.com.mx/wp-content/themes/generatepress/assets/css/mobile.min.css?ver=3.6.1"
+            "",
+            "",
+            ""
           ]
         },
         "image-delivery-insight": {
@@ -9566,14 +9827,23 @@
             "https://brasmed.com.mx/wp-content/uploads/2026/12/brasmed-mx-logo_marca-3.png"
           ]
         },
-        "network-dependency-tree-insight": {
-          "titulo": "Network dependency tree",
+        "unsized-images": {
+          "titulo": "Image elements do not have explicit `width` and `height`",
           "valor": null,
+          "nota": 0.5,
+          "itens": [
+            "https://brasmed.com.mx/wp-content/uploads/2026/12/brasmed-mx-logo_marca-3.png"
+          ]
+        },
+        "render-blocking-insight": {
+          "titulo": "Render-blocking requests",
+          "valor": "Est savings of 90 ms",
           "nota": 0,
           "itens": [
-            "",
-            "",
-            ""
+            "https://brasmed.com.mx/wp-content/themes/generatepress/assets/css/mobile.min.css?ver=3.6.1",
+            "https://brasmed.com.mx/wp-content/cache/min/1/wp-content/themes/generatepress/assets/css/components/font-icons.min.css?ver=1797552375",
+            "https://brasmed.com.mx/wp-content/themes/generatepress/assets/css/unsemantic-grid.min.css?ver=3.6.1",
+            "https://brasmed.com.mx/wp-content/themes/generatepress/assets/css/style.min.css?ver=3.6.1"
           ]
         }
       }
@@ -9581,12 +9851,31 @@
     {
       "url": "https://brasmed.com.mx/luteina-y-zeaxantina-que-es-la-luteina-y-para-que-sirve/",
       "nota": 100,
-      "lcp": "1.7 s",
-      "cls": "0",
+      "lcp": "1.3 s",
+      "cls": "0.031",
       "tbt": "0 ms",
       "fcp": "1.2 s",
       "dicas": [],
       "auditorias": {
+        "render-blocking-insight": {
+          "titulo": "Render-blocking requests",
+          "valor": "Est savings of 100 ms",
+          "nota": 0,
+          "itens": [
+            "https://brasmed.com.mx/wp-content/cache/min/1/wp-content/themes/generatepress/assets/css/components/font-icons.min.css?ver=1797552375",
+            "https://brasmed.com.mx/wp-content/themes/generatepress/assets/css/style.min.css?ver=3.6.1",
+            "https://brasmed.com.mx/wp-content/themes/generatepress/assets/css/mobile.min.css?ver=3.6.1",
+            "https://brasmed.com.mx/wp-content/themes/generatepress/assets/css/unsemantic-grid.min.css?ver=3.6.1"
+          ]
+        },
+        "unsized-images": {
+          "titulo": "Image elements do not have explicit `width` and `height`",
+          "valor": null,
+          "nota": 0.5,
+          "itens": [
+            "https://brasmed.com.mx/wp-content/uploads/2026/12/brasmed-mx-logo_marca-3.png"
+          ]
+        },
         "network-dependency-tree-insight": {
           "titulo": "Network dependency tree",
           "valor": null,
@@ -9595,17 +9884,6 @@
             "",
             "",
             ""
-          ]
-        },
-        "render-blocking-insight": {
-          "titulo": "Render-blocking requests",
-          "valor": "Est savings of 80 ms",
-          "nota": 0,
-          "itens": [
-            "https://brasmed.com.mx/wp-content/themes/generatepress/assets/css/unsemantic-grid.min.css?ver=3.6.1",
-            "https://brasmed.com.mx/wp-content/cache/min/1/wp-content/themes/generatepress/assets/css/components/font-icons.min.css?ver=1797539613",
-            "https://brasmed.com.mx/wp-content/themes/generatepress/assets/css/style.min.css?ver=3.6.1",
-            "https://brasmed.com.mx/wp-content/themes/generatepress/assets/css/mobile.min.css?ver=3.6.1"
           ]
         },
         "image-delivery-insight": {
@@ -9617,53 +9895,24 @@
             "https://brasmed.com.mx/wp-content/uploads/2026/12/brasmed-mx-logo_marca-3.png",
             "https://brasmed.com.mx/wp-content/uploads/2026/12/luteina-y-zeaxantina-que-es-la-luteina-y-para-que-sirve-video-poster.jpg"
           ]
-        },
-        "unsized-images": {
-          "titulo": "Image elements do not have explicit `width` and `height`",
-          "valor": null,
-          "nota": 0.5,
-          "itens": [
-            "https://brasmed.com.mx/wp-content/uploads/2026/12/brasmed-mx-logo_marca-3.png"
-          ]
         }
       }
     },
     {
       "url": "https://brasmed.com.mx/vitaminas-para-los-ojos-suplemento-para-mejorar-la-vista/",
       "nota": 100,
-      "lcp": "1.6 s",
-      "cls": "0",
+      "lcp": "1.5 s",
+      "cls": "0.031",
       "tbt": "0 ms",
       "fcp": "1.2 s",
       "dicas": [],
       "auditorias": {
-        "image-delivery-insight": {
-          "titulo": "Improve image delivery",
-          "valor": "Est savings of 61 KiB",
-          "nota": 0.5,
-          "itens": [
-            "https://brasmed.com.mx/wp-content/uploads/2026/12/vitaminas-para-los-ojos-suplemento-para-mejorar-la-vista-1.jpg",
-            "https://brasmed.com.mx/wp-content/uploads/2026/12/brasmed-mx-logo_marca-3.png",
-            "https://brasmed.com.mx/wp-content/uploads/2026/12/vitaminas-para-los-ojos-suplemento-para-mejorar-la-vista-video-poster.jpg"
-          ]
-        },
         "unsized-images": {
           "titulo": "Image elements do not have explicit `width` and `height`",
           "valor": null,
           "nota": 0.5,
           "itens": [
             "https://brasmed.com.mx/wp-content/uploads/2026/12/brasmed-mx-logo_marca-3.png"
-          ]
-        },
-        "render-blocking-insight": {
-          "titulo": "Render-blocking requests",
-          "valor": "Est savings of 110 ms",
-          "nota": 0,
-          "itens": [
-            "https://brasmed.com.mx/wp-content/themes/generatepress/assets/css/mobile.min.css?ver=3.6.1",
-            "https://brasmed.com.mx/wp-content/themes/generatepress/assets/css/style.min.css?ver=3.6.1",
-            "https://brasmed.com.mx/wp-content/cache/min/1/wp-content/themes/generatepress/assets/css/components/font-icons.min.css?ver=1797539613",
-            "https://brasmed.com.mx/wp-content/themes/generatepress/assets/css/unsemantic-grid.min.css?ver=3.6.1"
           ]
         },
         "network-dependency-tree-insight": {
@@ -9674,6 +9923,27 @@
             "",
             "",
             ""
+          ]
+        },
+        "render-blocking-insight": {
+          "titulo": "Render-blocking requests",
+          "valor": "Est savings of 110 ms",
+          "nota": 0,
+          "itens": [
+            "https://brasmed.com.mx/wp-content/themes/generatepress/assets/css/style.min.css?ver=3.6.1",
+            "https://brasmed.com.mx/wp-content/themes/generatepress/assets/css/unsemantic-grid.min.css?ver=3.6.1",
+            "https://brasmed.com.mx/wp-content/cache/min/1/wp-content/themes/generatepress/assets/css/components/font-icons.min.css?ver=1797552375",
+            "https://brasmed.com.mx/wp-content/themes/generatepress/assets/css/mobile.min.css?ver=3.6.1"
+          ]
+        },
+        "image-delivery-insight": {
+          "titulo": "Improve image delivery",
+          "valor": "Est savings of 61 KiB",
+          "nota": 0.5,
+          "itens": [
+            "https://brasmed.com.mx/wp-content/uploads/2026/12/vitaminas-para-los-ojos-suplemento-para-mejorar-la-vista-1.jpg",
+            "https://brasmed.com.mx/wp-content/uploads/2026/12/brasmed-mx-logo_marca-3.png",
+            "https://brasmed.com.mx/wp-content/uploads/2026/12/vitaminas-para-los-ojos-suplemento-para-mejorar-la-vista-video-poster.jpg"
           ]
         }
       }
