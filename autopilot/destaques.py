@@ -15,7 +15,7 @@ import requests
 from .config import Blog
 from .storage import read_json, write_json
 
-UA = {"User-Agent": "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)"}
+UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36", "Accept-Language": "de,en;q=0.8,pt;q=0.6"}
 
 
 def _tipos(node, out: set) -> None:
