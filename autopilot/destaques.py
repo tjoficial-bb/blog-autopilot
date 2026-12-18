@@ -101,12 +101,16 @@ def _um(url: str) -> dict:
     return r
 
 
-def rodar(blog: Blog, limite: int = 120) -> str:
+def rodar(blog: Blog, limite: int = 400) -> str:
     seo = read_json(blog.data_dir / "seo.json", {})
-    urls = [p["url"] for p in (seo.get("posts") or []) if p.get("url")][:limite]
+    urls = [p["url"] for p in (seo.get("posts") or []) if p.get("url")]
+    for r in read_json(blog.data_dir / "posicoes_gsc.json", {}).get("palavras", []):  # paginas que aparecem no Google
+        if r.get("pagina") and r["pagina"] not in urls:
+            urls.append(r["pagina"])
+    urls = urls[:limite]
     if not urls:
         return "sem artigos"
-    with ThreadPoolExecutor(6) as ex:
+    with ThreadPoolExecutor(8) as ex:
         res = list(ex.map(_um, urls))
     ok = [x for x in res if "erro" not in x]
     cont = lambda f: sum(1 for x in ok if f(x))
