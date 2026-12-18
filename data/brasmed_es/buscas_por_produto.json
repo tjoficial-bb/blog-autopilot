@@ -1,6 +1,6 @@
 {
   "fonte": "dataforseo",
-  "criado": "2026-12-17T22:01:49",
+  "criado": "2026-12-18T00:11:37",
   "pautas": [
     {
       "keyword": "rodilla",
@@ -9,86 +9,86 @@
       "difficulty": 30,
       "intent": "informational",
       "article_type": "guia",
-      "angle": "Guía sobre el dolor de rodilla y cómo aliviarlo con gel y ejercicios",
+      "angle": "Dolor de rodilla: causas, cuándo preocuparse y cómo aliviarlo con gel y ejercicios suaves",
       "category": "Articulaciones",
-      "why": "Quien busca rodilla suele tener dolor articular; el gel Fisio Forte y los ejercicios para la rodilla responden directamente a ese problema."
+      "why": "Quien busca rodilla suele tener dolor o molestia; el gel Fisio Forte Gel encaja como alivio local junto a ejercicios para la rodilla."
     },
     {
       "keyword": "dolor en la rodilla",
-      "product_id": "dc-30215",
+      "product_id": "dc-30744",
       "volume": 5400,
+      "difficulty": 30,
+      "intent": "commercial",
+      "article_type": "review",
+      "angle": "Fisio Forte Gel para el dolor de rodilla: qué es, cómo se usa y para quién sirve",
+      "category": "Articulaciones",
+      "why": "El lector con dolor de rodilla busca solución concreta; el producto es un gel específico para rodilla."
+    },
+    {
+      "keyword": "artrosis",
+      "product_id": "dc-30215",
+      "volume": 27100,
       "difficulty": 30,
       "intent": "informational",
       "article_type": "guia",
-      "angle": "Causas del dolor en la rodilla y opciones de apoyo para el cartílago",
+      "angle": "Artrosis: síntomas, cartílago y opciones de apoyo articular como Artronol",
       "category": "Articulaciones",
-      "why": "El lector con dolor en la rodilla busca alivio; Artronol actúa sobre el cartílago y la artrosis de rodilla."
+      "why": "La artrosis desgasta el cartílago y Artronol menciona artrosis y cartílago entre sus temas, por lo que el lector puede llegar a la recomendación."
+    },
+    {
+      "keyword": "cartílago",
+      "product_id": "dc-30215",
+      "volume": 4400,
+      "difficulty": 30,
+      "intent": "informational",
+      "article_type": "guia",
+      "angle": "Cómo cuidar el cartílago de las articulaciones y qué suplementos ayudan",
+      "category": "Articulaciones",
+      "why": "Quien busca cartílago se preocupa por la salud articular; Artronol está orientado a cartílago."
     },
     {
       "keyword": "gonartrosis",
-      "product_id": "dc-32857",
+      "product_id": "wv-osteonova-es",
       "volume": 5400,
       "difficulty": 30,
       "intent": "commercial",
-      "article_type": "comparativa",
-      "angle": "Comparativa de suplementos para la gonartrosis y salud articular de rodilla",
+      "article_type": "review",
+      "angle": "Osteonova para la gonartrosis: cuándo considerarlo y qué esperar",
       "category": "Articulaciones",
-      "why": "La gonartrosis es artrosis de rodilla; Flexosamine PRO está indicado para salud articular y rodilla."
+      "why": "La gonartrosis es artrosis de rodilla y Osteonova cubre cartílago, huesos y rodilla."
     },
     {
-      "keyword": "artrosis de cadera",
-      "product_id": "wv-osteonova-es",
-      "volume": 4400,
-      "difficulty": 30,
-      "intent": "transactional",
-      "article_type": "reseña de producto",
-      "angle": "Osteonova como apoyo para huesos y cartílago en artrosis de cadera",
-      "category": "Articulaciones",
-      "why": "Quien padece artrosis de cadera busca apoyo para cartílago y huesos, que es lo que promete Osteonova."
-    },
-    {
-      "keyword": "ligamento cruzado anterior",
+      "keyword": "artrosis rodilla",
       "product_id": "wv-artroflex-es",
-      "volume": 3600,
+      "volume": 6600,
+      "difficulty": 50,
+      "intent": "commercial",
+      "article_type": "review",
+      "angle": "Artroflex Active para la artrosis de rodilla: opciones y cómo elegir",
+      "category": "Articulaciones",
+      "why": "Quien tiene artrosis de rodilla busca alivio articular; Artroflex Active incluye artrosis y rodilla."
+    },
+    {
+      "keyword": "artrosis degenerativa",
+      "product_id": "dc-25018",
+      "volume": 880,
       "difficulty": 30,
       "intent": "informational",
       "article_type": "guia",
-      "angle": "Cuidado de ligamentos y tendones de la rodilla con apoyo articular",
+      "angle": "Artrosis degenerativa: qué la provoca y cómo apoyar tus articulaciones día a día",
       "category": "Articulaciones",
-      "why": "Quien tiene lesiones de ligamento de rodilla busca recuperación y apoyo para tendones, cubierto por Artroflex Active."
+      "why": "La artrosis degenerativa es un desgaste articular que Flexosamine aborda con salud articular y rodilla."
     },
     {
-      "keyword": "tendinitis rotuliana",
-      "product_id": "wv-artroflex-cream-es",
-      "volume": 5400,
-      "difficulty": 50,
-      "intent": "commercial",
-      "article_type": "guia",
-      "angle": "Cremas y gel para aliviar la tendinitis rotuliana y el dolor muscular",
-      "category": "Articulaciones",
-      "why": "La tendinitis rotuliana genera dolor local que una crema articular puede aliviar, según el uso de Artroflex Cream."
-    },
-    {
-      "keyword": "dolor muscular",
-      "product_id": "dc-30744",
-      "volume": 1600,
-      "difficulty": 30,
-      "intent": "transactional",
-      "article_type": "reseña de producto",
-      "angle": "Fisio Forte Gel para el dolor muscular y articular tras el esfuerzo",
-      "category": "Articulaciones",
-      "why": "Quien busca dolor muscular necesita alivio tópico, que es el uso del gel Fisio Forte."
-    },
-    {
-      "keyword": "dolor de cadera",
-      "product_id": "wv-osteonova-cream-es",
+      "keyword": "osteoartritis",
+      "product_id": "wv-osteonova-es",
       "volume": 2400,
       "difficulty": 30,
       "intent": "informational",
       "article_type": "guia",
-      "angle": "Opciones de crema y apoyo articular para el dolor de cadera",
+      "angle": "Osteoartritis: síntomas, diferencias con la artritis y apoyo articular",
       "category": "Articulaciones",
-      "why": "El dolor de cadera es un problema articular que Osteonova Cream puede acompañar como crema de apoyo."
+      "why": "La osteoartritis afecta cartílago y huesos, temas centrales de Osteonova."
     }
   ]
 }
