@@ -48,18 +48,32 @@ def pixabay_search(query: str, n: int = 3) -> list[dict[str, Any]]:
         return []
 
 
+_BUSCAS: dict[tuple, list] = {}
+
+
 def pexels_search(query: str, n: int = 3, orientation: str = "landscape") -> list[dict[str, Any]]:
-    """Busca fotos: Pexels se houver chave, senao Pixabay."""
+    """Busca fotos: Pexels se houver chave, senao Pixabay. Guarda a busca ja feita (nao gasta limite) e,
+    se o Pexels disser que passou do limite por hora (429), espera e tenta de novo em vez de ficar sem foto."""
     key = env("PEXELS_API_KEY", False)
     if not key:
         return pixabay_search(query, n)
-    try:
-        r = requests.get("https://api.pexels.com/v1/search", headers={"Authorization": key},
-                         params={"query": query, "per_page": n, "orientation": orientation}, timeout=30)
-        r.raise_for_status()
-        return r.json().get("photos", [])
-    except Exception:  # noqa: BLE001
-        return []
+    ck = (query, n, orientation)
+    if ck in _BUSCAS:
+        return _BUSCAS[ck]
+    import time
+    for tentativa in range(8):
+        try:
+            r = requests.get("https://api.pexels.com/v1/search", headers={"Authorization": key},
+                             params={"query": query, "per_page": n, "orientation": orientation}, timeout=30)
+            if r.status_code == 429:
+                time.sleep(min(int(r.headers.get("Retry-After", "0") or 0) or 90, 600))
+                continue
+            r.raise_for_status()
+            _BUSCAS[ck] = r.json().get("photos", [])
+            return _BUSCAS[ck]
+        except Exception:  # noqa: BLE001
+            time.sleep(5)
+    return []
 
 
 def download(url: str) -> bytes | None:
