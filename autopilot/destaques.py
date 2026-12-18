@@ -18,6 +18,29 @@ from .storage import read_json, write_json
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36", "Accept-Language": "de,en;q=0.8,pt;q=0.6"}
 
 
+def _extras(node, ex: dict) -> None:
+    """Pega o que a prévia precisa: nota das estrelas, perguntas do FAQ e miniatura do video."""
+    if isinstance(node, dict):
+        t = node.get("@type")
+        ts = t if isinstance(t, list) else [t]
+        if "Rating" in ts or "AggregateRating" in ts:
+            v = node.get("ratingValue")
+            if v and "nota" not in ex:
+                ex["nota"] = str(v)
+                ex["notas_n"] = str(node.get("ratingCount") or node.get("reviewCount") or "")
+        if "Question" in ts and node.get("name") and len(ex.setdefault("faqs", [])) < 3:
+            ex["faqs"].append(str(node["name"])[:110])
+        if "VideoObject" in ts and "video_thumb" not in ex:
+            th = node.get("thumbnailUrl")
+            ex["video_thumb"] = (th[0] if isinstance(th, list) and th else th) or ""
+            ex["video_nome"] = str(node.get("name") or "")[:90]
+        for v in node.values():
+            _extras(v, ex)
+    elif isinstance(node, list):
+        for v in node:
+            _extras(v, ex)
+
+
 def _tipos(node, out: set) -> None:
     if isinstance(node, dict):
         t = node.get("@type")
@@ -39,15 +62,25 @@ def _um(url: str) -> dict:
     except Exception as e:  # noqa: BLE001
         return {**r, "erro": str(e)[:80]}
     tipos: set = set()
+    ex: dict = {}
     for m in re.finditer(r'<script[^>]*application/ld\+json[^>]*>(.*?)</script>', html, re.S | re.I):
         try:
-            _tipos(json.loads(m.group(1)), tipos)
+            _j = json.loads(m.group(1))
+            _tipos(_j, tipos)
+            _extras(_j, ex)
         except Exception:  # noqa: BLE001
             r["json_ld_invalido"] = True
     meta = lambda rx: (re.search(rx, html, re.I | re.S) or [None, ""])[1]
     titulo = meta(r"<title[^>]*>(.*?)</title>").strip()
     desc = meta(r'<meta[^>]+name=["\']description["\'][^>]+content=["\'](.*?)["\']')
     r.update({
+        **ex,
+        "img": meta(r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\'](.*?)["\']'),
+        "ico": meta(r'<link[^>]+rel=["\'](?:shortcut )?icon["\'][^>]+href=["\'](.*?)["\']'),
+        "site": meta(r'<meta[^>]+property=["\']og:site_name["\'][^>]+content=["\'](.*?)["\']'),
+        "data": meta(r'<meta[^>]+property=["\']article:published_time["\'][^>]+content=["\'](.*?)["\']')[:10],
+        "titulo_txt": re.sub(r"\s+", " ", titulo)[:160],
+        "desc_txt": desc[:300],
         "tipos": sorted(tipos),
         "titulo": len(re.sub(r"&[a-z#0-9]+;", "x", titulo)),
         "descricao": len(desc),
