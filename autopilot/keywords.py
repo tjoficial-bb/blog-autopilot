@@ -241,6 +241,20 @@ def traduzir_tema(blog: Blog, tema: str) -> list[str]:
 def niche_research(blog: Blog, theme: str) -> dict[str, Any]:
     """Pesquisa de nicho: tema amplo -> palavras com volume e pouca concorrencia (DataForSEO)."""
     from . import dataforseo
+    # historico: nao repete a mesma pesquisa (30 dias); devolve o resultado salvo
+    hist_arq = blog.data_dir / "nicho_historico.json"
+    hist = read_json(hist_arq, {})
+    chave = _norm(theme)
+    h0 = hist.get(chave)
+    if h0 and h0.get("arquivo") and (blog.data_dir / h0["arquivo"]).exists():
+        try:
+            if (date.today() - date.fromisoformat(h0["data"][:10])).days < 30:
+                print(f"Tema ja pesquisado em {h0['data'][:10]}: usando o resultado salvo (sem gastar de novo)")
+                res = read_json(blog.data_dir / h0["arquivo"], {})
+                res["cache"] = True
+                return res
+        except ValueError:
+            pass
     termos = traduzir_tema(blog, theme)
     seeds = list(termos)
     for t in termos[:2]:
@@ -265,6 +279,8 @@ def niche_research(blog: Blog, theme: str) -> dict[str, Any]:
     result = {"tema": theme, "tema_original": theme_orig, "termos": termos, "blog": blog.key, "pais": blog.country, "criado": now(), "ideias": opps}
     safe = "".join(ch if ch.isalnum() else "-" for ch in theme.lower())[:40]
     write_json(blog.data_dir / f"nicho-{safe}.json", result)
+    hist[chave] = {"tema": theme_orig, "termos": termos, "data": now(), "arquivo": f"nicho-{safe}.json", "ideias": len(opps)}
+    write_json(hist_arq, hist)
     return result
 
 
