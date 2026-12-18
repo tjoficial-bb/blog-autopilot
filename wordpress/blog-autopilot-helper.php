@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Blog Autopilot Helper
  * Description: Blog Autopilot: campos SEO (Rank Math/Yoast/All in One SEO) pela API, barra de CTA no celular, robots.txt liberado para IAs, /llms.txt e aviso IndexNow (Bing/ChatGPT) ao publicar.
- * Version: 3.5
+ * Version: 3.6
  *
  * Instalacao: envie este arquivo para wp-content/mu-plugins/ (crie a pasta se nao existir).
  * Ou compacte em .zip e instale em Plugins > Adicionar novo > Enviar plugin.
@@ -19,7 +19,7 @@ if (defined('BAP_CARREGADO') || function_exists('bap_indexnow_key')) {
     return;
 }
 define('BAP_CARREGADO', __FILE__);
-defined('BAP_VERSION') || define('BAP_VERSION', '3.5');
+defined('BAP_VERSION') || define('BAP_VERSION', '3.6');
 // Seguranca: se este arquivo causar um erro fatal, volta sozinho para a copia anterior (.bak) no proximo acesso
 register_shutdown_function(function () {
     $e = error_get_last();
@@ -1298,6 +1298,21 @@ add_filter('pre_get_document_title', function ($t) {
     if (is_array($s) && !empty($s['titulo']) && is_front_page() && !bap_serp_tem_plugin_seo()) return $s['titulo'];
     return $t;
 }, 20);
+
+// titulo de paginas/categorias/tags curto demais (Bing: "page titles too short"): completa com o assunto do site, ate ~60 caracteres
+add_filter('document_title', function ($t) {
+    if (is_front_page() || is_404() || is_search() || bap_serp_tem_plugin_seo()) return $t;
+    $t = (string) $t;
+    if (mb_strlen($t) >= 40) return $t;
+    $s = get_option('bap_serp');
+    $extra = (is_array($s) && !empty($s['titulo'])) ? (string) $s['titulo'] : (string) get_bloginfo('description');
+    $extra = trim(wp_strip_all_tags($extra));
+    if ($extra === '' || mb_stripos($t, $extra) !== false) return $t;
+    $room = 60 - mb_strlen($t) - 3;
+    if ($room < 12) return $t;
+    if (mb_strlen($extra) > $room) { $extra = mb_substr($extra, 0, $room); $sp = mb_strrpos($extra, ' '); if ($sp !== false && $sp > 8) $extra = mb_substr($extra, 0, $sp); $extra = rtrim($extra, " -|,:;"); }
+    return $extra === '' ? $t : $t . ' | ' . $extra;
+}, 30);
 
 add_action('wp_head', function () {
     if (bap_serp_tem_plugin_seo()) return;
