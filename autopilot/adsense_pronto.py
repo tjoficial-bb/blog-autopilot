@@ -20,7 +20,7 @@ from .aluguel import slug as slug_de
 from .storage import read_json, write_json
 
 META_PADRAO = 30
-MAX_POR_DIA_NA_META = 4
+MAX_POR_DIA_NA_META = 8
 UA = {"User-Agent": "Mozilla/5.0 (compatible; blog-autopilot/1.0)"}
 
 PAGINAS = {
