@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Blog Autopilot Helper
  * Description: Blog Autopilot: campos SEO (Rank Math/Yoast/All in One SEO) pela API, barra de CTA no celular, robots.txt liberado para IAs, /llms.txt e aviso IndexNow (Bing/ChatGPT) ao publicar.
- * Version: 3.4
+ * Version: 3.5
  *
  * Instalacao: envie este arquivo para wp-content/mu-plugins/ (crie a pasta se nao existir).
  * Ou compacte em .zip e instale em Plugins > Adicionar novo > Enviar plugin.
@@ -19,7 +19,7 @@ if (defined('BAP_CARREGADO') || function_exists('bap_indexnow_key')) {
     return;
 }
 define('BAP_CARREGADO', __FILE__);
-defined('BAP_VERSION') || define('BAP_VERSION', '3.4');
+defined('BAP_VERSION') || define('BAP_VERSION', '3.5');
 // Seguranca: se este arquivo causar um erro fatal, volta sozinho para a copia anterior (.bak) no proximo acesso
 register_shutdown_function(function () {
     $e = error_get_last();
@@ -2214,6 +2214,9 @@ add_action('wp_head', function () {
     $logo = get_site_icon_url(512);
     $org = array('@type' => 'Organization', '@id' => $home . '#org', 'name' => $nome, 'url' => $home);
     if ($logo) $org['logo'] = array('@type' => 'ImageObject', 'url' => $logo);
+    // publisher completo dentro do Article (varias ferramentas nao resolvem a referencia por @id)
+    $org_pub = array('@type' => 'Organization', '@id' => $home . '#org', 'name' => $nome, 'url' => $home);
+    if ($logo) $org_pub['logo'] = array('@type' => 'ImageObject', 'url' => $logo);
     $neg = get_option('bap_negocio');
     if (is_array($neg) && !empty($neg['nome'])) {   // negocio local (aluguel de sites): LocalBusiness com cidade e contato
         $org['@type'] = array('Organization', 'LocalBusiness');
@@ -2237,7 +2240,7 @@ add_action('wp_head', function () {
                 'description' => trim(preg_replace('/\s+/', ' ', (string) $desc)), 'mainEntityOfPage' => $url, 'inLanguage' => get_bloginfo('language'),
                 'datePublished' => get_the_date('c', $p), 'dateModified' => get_the_modified_date('c', $p),
                 'author' => array('@type' => 'Person', 'name' => get_the_author_meta('display_name', $p->post_author), 'url' => get_author_posts_url($p->post_author), 'description' => wp_strip_all_tags((string) get_the_author_meta('description', $p->post_author))),
-                'publisher' => array('@id' => $home . '#org'));
+                'publisher' => $org_pub);
             if (has_post_thumbnail($p)) {
                 $aid = get_post_thumbnail_id($p); $imgs = array(wp_get_attachment_image_url($aid, 'full'));
                 $cr = function_exists('bap_img_crops') ? bap_img_crops($aid) : array();
@@ -2450,7 +2453,11 @@ add_action('wp_head', function () {
     if (!is_singular()) return;
     $m = get_option('bap_hreflang', array());
     $id = get_queried_object_id();
-    if (empty($m[$id]) || !is_array($m[$id])) return;
+    if (empty($m[$id]) || !is_array($m[$id])) {   // sem traducao mapeada: hreflang proprio (idioma-pais do site) + x-default
+        $lg = get_option('bap_hreflang_self', '') ?: get_bloginfo('language');
+        if ($lg) { $u = esc_url(get_permalink($id)); echo '<link rel="alternate" hreflang="' . esc_attr($lg) . '" href="' . $u . '">' . "\n" . '<link rel="alternate" hreflang="x-default" href="' . $u . '">' . "\n"; }
+        return;
+    }
     $mine = get_option('bap_hreflang_self', '');
     if ($mine) echo '<link rel="alternate" hreflang="' . esc_attr($mine) . '" href="' . esc_url(get_permalink($id)) . '">' . "\n";
     foreach ($m[$id] as $lang => $url) echo '<link rel="alternate" hreflang="' . esc_attr($lang) . '" href="' . esc_url($url) . '">' . "\n";
