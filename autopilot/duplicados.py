@@ -119,3 +119,70 @@ def juntar(blog: Blog, pares: list[tuple[int, int]]) -> list[str]:
     if feitos:
         registrar(blog.data_dir, "duplicados juntados", f"{len(feitos)} posts repetidos juntados", blog.url, feitos)
     return feitos
+
+
+# ---- mesmo assunto com palavras trocadas ("abnehmen essen" x "essen zum abnehmen") ----
+_STOP2 = {"und", "die", "der", "das", "was", "wie", "im", "in", "ihr", "zum", "zur", "mit", "bei", "fur", "fuer", "von", "ein", "eine", "den",
+          "dem", "es", "ist", "sind", "oder", "tipps", "ratgeber", "test", "the", "and", "for", "with", "para", "con", "los", "las", "del",
+          "que", "una", "por", "les", "des", "pour", "dans", "avec", "jak", "dla", "oraz", "com", "uma", "como", "guide", "best"}
+
+
+def _toks(t: str) -> set[str]:
+    t = unicodedata.normalize("NFKD", html.unescape(t or "").lower())
+    return {w[:7] for w in re.findall(r"[a-z0-9]+", t) if w not in _STOP2 and len(w) > 2}
+
+
+def plano_semantico(blog: Blog, limiar: float = 0.6) -> list[dict[str, Any]]:
+    """Grupos de artigos publicados sobre a MESMA busca. Fica o que mais aparece/clica no Google (empate: o mais antigo)."""
+    wp = WordPress(blog)
+    posts = {p["id"]: p for p in wp.all_posts()}
+    kw = {h["wp_id"]: h.get("keyword") for h in read_json(blog.data_dir / "history.json", []) if h.get("wp_id")}
+    T = {i: _toks(kw.get(i) or html.unescape(p["title"]["rendered"])) for i, p in posts.items()}
+    pai = {i: i for i in posts}
+
+    def raiz(i):
+        while pai[i] != i:
+            pai[i] = pai[pai[i]]
+            i = pai[i]
+        return i
+    ids = sorted(posts)
+    for n, a in enumerate(ids):
+        for b in ids[n + 1:]:
+            A, B = T[a], T[b]
+            if not A or not B:
+                continue
+            if {x for x in A if x.isdigit() or any(c.isdigit() for c in x)} != {x for x in B if x.isdigit() or any(c.isdigit() for c in x)}:
+                continue  # modelos/numeros diferentes (BM 27 x HK 55)
+            if len(A & B) / len(A | B) >= limiar and len(A & B) >= 1 and (len(A) > 1 or A == B):
+                pai[raiz(a)] = raiz(b)
+    grupos: dict[int, list[int]] = {}
+    for i in posts:
+        grupos.setdefault(raiz(i), []).append(i)
+    metr: dict[str, tuple[int, int]] = {}
+    try:
+        from . import seo_data
+        svc, prop = seo_data._gsc(), blog.get("gsc_property")
+        if svc and prop:
+            for r in seo_data._gsc_query(svc, prop, ["page"], days=90, limit=5000, fresco=False):
+                metr[r["page"].rstrip("/")] = (r["cliques"], r["impressoes"])
+    except Exception:  # noqa: BLE001
+        pass
+    out = []
+    for g in grupos.values():
+        if len(g) < 2:
+            continue
+        def chave(i):
+            c, im = metr.get(posts[i]["link"].rstrip("/"), (0, 0))
+            return (-c, -im, i)
+        g.sort(key=chave)
+        man = g[0]
+        out.append({"manter": man, "manter_url": posts[man]["link"], "titulo": html.unescape(posts[man]["title"]["rendered"]),
+                    "remover": [{"id": i, "url": posts[i]["link"], "titulo": html.unescape(posts[i]["title"]["rendered"]),
+                                 "gsc": metr.get(posts[i]["link"].rstrip("/"), (0, 0))} for i in g[1:]],
+                    "gsc_manter": metr.get(posts[man]["link"].rstrip("/"), (0, 0))})
+    return out
+
+
+def aplicar_semantico(blog: Blog) -> list[str]:
+    pares = [(r["id"], g["manter"]) for g in plano_semantico(blog) for r in g["remover"]]
+    return juntar(blog, pares) if pares else ["nada para juntar"]

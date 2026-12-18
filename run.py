@@ -1955,6 +1955,13 @@ def main() -> None:
             if (args.kw or "").startswith("juntar:"):
                 pares = [tuple(int(x) for x in p.split(">")) for p in args.kw[7:].split(",") if ">" in p]
                 print(f"[{key}] JUNTADOS:", *duplicados.juntar(b, pares), sep="\n  - ")
+            elif (args.kw or "") == "semantico-plano":
+                for g in duplicados.plano_semantico(b):
+                    print(f"[{key}] FICA: {g['titulo']} {g['manter_url']} gsc={g['gsc_manter']}")
+                    for r in g["remover"]:
+                        print(f"    sai: {r['titulo']} {r['url']} gsc={r['gsc']}")
+            elif (args.kw or "") == "semantico":
+                print(f"[{key}] JUNTADOS:", *duplicados.aplicar_semantico(b), sep="\n  - ")
             elif (args.kw or "") == "aplicar":
                 print(f"[{key}] JUNTADOS:", *duplicados.aplicar(b), sep="\n  - ")
             else:
