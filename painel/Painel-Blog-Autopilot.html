@@ -1625,7 +1625,7 @@ $("lBody").addEventListener("click",e=>{const x=e.target.closest("button[data-lx
   if(!/^https?:\/\/\S+$/.test(novo)){toast("Cole o link novo completo (começando com https://).");return}
   run(()=>acao("trocar-link",k,l.url+" => "+novo,"Trocando o link em todos os posts. Leva 1 a 2 minutos."))({currentTarget:b})});
 $("lAud").addEventListener("click",e=>{const b=e.target.closest("button[data-lm]");if(!b)return;const k=$("gBlog").value;run(()=>pedido(k+"-melhorar",[{blog:k,atualizar:b.dataset.lm}],"Melhorando o post. Acompanhe em Início → Seus pedidos."))({currentTarget:b})});
-const TIPO_BL={recursos:"página de links úteis",autoajuda:"grupo de autoajuda / associação",convidado:"aceita artigo de convidado"};
+const TIPO_BL={quebrado:"link quebrado: seu artigo substitui",recursos:"página de links úteis",autoajuda:"grupo de autoajuda / associação",convidado:"aceita artigo de convidado"};
 const BLSEL=new Set();
 function blSelN(){const n=BLSEL.size;$("blSelN").textContent=n?`${n} selecionado${n>1?"s":""}. Serão enviados (até 25 por vez) por sac@brasmed.de.`:"Nenhum selecionado.";$("blEnviar").textContent=n?`Enviar ${Math.min(n,25)} selecionado${n>1?"s":""}`:"Enviar selecionados"}
 function blEnviarIds(k,ids,rotulo){if(!ids.length)return false;if(!confirm(`Enviar ${ids.length} e-mail${ids.length>1?"s":""} de backlink agora pela caixa ${D.blogs[k]?.email_envio?.usuario||(k==="brasmed"?"sac@brasmed.de":"(ainda sem e-mail: informe nos Ajustes)")}?\n\n${rotulo}\n\nO envio não pode ser desfeito. A senha da caixa deste site precisa estar no GitHub (Secret SMTP_PASSWORD_${k.toUpperCase()}).`))return false;
