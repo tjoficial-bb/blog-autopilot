@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Blog Autopilot Helper
  * Description: Blog Autopilot: campos SEO (Rank Math/Yoast/All in One SEO) pela API, barra de CTA no celular, robots.txt liberado para IAs, /llms.txt e aviso IndexNow (Bing/ChatGPT) ao publicar.
- * Version: 3.7
+ * Version: 3.8
  *
  * Instalacao: envie este arquivo para wp-content/mu-plugins/ (crie a pasta se nao existir).
  * Ou compacte em .zip e instale em Plugins > Adicionar novo > Enviar plugin.
@@ -19,7 +19,7 @@ if (defined('BAP_CARREGADO') || function_exists('bap_indexnow_key')) {
     return;
 }
 define('BAP_CARREGADO', __FILE__);
-defined('BAP_VERSION') || define('BAP_VERSION', '3.7');
+defined('BAP_VERSION') || define('BAP_VERSION', '3.8');
 // Seguranca: se este arquivo causar um erro fatal, volta sozinho para a copia anterior (.bak) no proximo acesso
 register_shutdown_function(function () {
     $e = error_get_last();
@@ -2799,6 +2799,9 @@ add_filter('the_content', function ($c) {
     if (!$href) return $c;
     $loc = strtolower(substr(get_locale(), 0, 2));
     $d = array('de' => 'Zur offiziellen Seite', 'fr' => 'Voir le site officiel', 'es' => 'Ver el sitio oficial', 'pl' => 'Zobacz oficjalną stronę', 'pt' => 'Ver o site oficial', 'en' => 'Visit the official site');
+    if (stripos($href, 'amazon.') !== false) {  // link da Amazon nao e "site oficial": diz onde o leitor vai cair
+        $d = array('de' => 'Auf Amazon ansehen', 'fr' => 'Voir sur Amazon', 'es' => 'Ver en Amazon', 'pl' => 'Zobacz na Amazon', 'pt' => 'Ver na Amazon', 'en' => 'See it on Amazon');
+    }
     $txt = $label !== '' ? preg_replace('/\s*[→\x{2192}]+\s*$/u', '', $label) : (isset($d[$loc]) ? $d[$loc] : $d['en']);
     if (mb_strlen($txt) > 46) $txt = isset($d[$loc]) ? $d[$loc] : $d['en'];
     $bar = '<p class="bap-vcta" style="text-align:center;margin:10px 0 26px"><a href="' . esc_url($href) . '" target="_blank" rel="nofollow sponsored noopener" style="display:inline-block;background:#e8590c;color:#fff;font-weight:700;font-size:15px;padding:10px 22px;border-radius:8px;text-decoration:none;line-height:1.2">' . esc_html($txt) . ' &rarr;</a></p>';
