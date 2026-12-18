@@ -1,83 +1,28 @@
 {
   "fonte": "dataforseo",
-  "criado": "2026-12-17T21:59:58",
+  "criado": "2026-12-18T00:09:39",
   "pautas": [
     {
-      "keyword": "diabetes tipo 2",
-      "product_id": "ds-clave-diabetes",
-      "volume": 49500,
-      "difficulty": 30,
-      "intent": "informational",
-      "article_type": "guía",
-      "angle": "Qué es la diabetes tipo 2, síntomas y cómo un suplemento de apoyo puede complementar el control de azúcar",
-      "category": "Diabetes",
-      "why": "Quien busca diabetes tipo 2 tiene el problema que Clave Diabetes busca atender y puede considerar una solución de apoyo"
-    },
-    {
-      "keyword": "dieta para diabéticos",
-      "product_id": "ds-recetas-sin-azucar",
-      "volume": 8100,
-      "difficulty": 30,
-      "intent": "commercial",
-      "article_type": "listado de recetas",
-      "angle": "Menú semanal sin azúcar para diabéticos con recetas prácticas del libro de 380 recetas",
-      "category": "Recetas",
-      "why": "El lector busca alimentación para diabéticos y encuentra una solución concreta de recetas sin azúcar"
-    },
-    {
-      "keyword": "recetas para diabéticos fáciles",
-      "product_id": "ds-recetas-sin-azucar",
-      "volume": 720,
-      "difficulty": 30,
-      "intent": "transactional",
-      "article_type": "reseña de producto",
-      "angle": "Cómo cocinar recetas fáciles sin azúcar y sin gluten, y qué incluye el recetario de 380 recetas",
-      "category": "Recetas",
-      "why": "Búsqueda de recetas para diabéticos que se resuelve directamente con el recetario"
-    },
-    {
-      "keyword": "glucosa alta",
-      "product_id": "np-sugar-control-mx",
-      "volume": 5400,
-      "difficulty": 30,
-      "intent": "commercial",
-      "article_type": "guía de compra",
-      "angle": "Qué hacer cuando la glucosa está alta y cómo NuviaLab Sugar Control puede ayudar a controlar la glucosa",
-      "category": "Diabetes",
-      "why": "Quien tiene glucosa alta busca soluciones para controlarla y el producto está pensado para ese problema"
-    },
-    {
-      "keyword": "niveles de glucosa",
-      "product_id": "np-sugar-control-mx",
-      "volume": 8100,
-      "difficulty": 30,
-      "intent": "informational",
-      "article_type": "guía",
-      "angle": "Rangos normales de glucosa, cómo interpretarlos y hábitos para mantenerlos estables",
-      "category": "Diabetes",
-      "why": "Búsqueda de niveles de glucosa conecta con el interés de controlar el azúcar en sangre"
-    },
-    {
-      "keyword": "ansiedad",
+      "keyword": "síntomas de ansiedad",
       "product_id": "np-restilen-mx",
-      "volume": 74000,
+      "volume": 22200,
       "difficulty": 30,
       "intent": "informational",
-      "article_type": "guía",
-      "angle": "Síntomas de la ansiedad, causas comunes y estrategias de manejo diario, incluyendo opciones de apoyo natural",
+      "article_type": "guía informativa",
+      "angle": "Cómo reconocer los síntomas de la ansiedad y qué hábitos y opciones naturales pueden ayudar a calmarla",
       "category": "Salud mental",
-      "why": "Quien busca información sobre ansiedad tiene el problema que Restilen apoya a aliviar"
+      "why": "Quien busca síntomas de ansiedad suele estar buscando alivio; Restilen se presenta para estrés, nervios y ansiedad"
     },
     {
       "keyword": "estrés",
       "product_id": "np-restilen-mx",
       "volume": 33100,
       "difficulty": 30,
-      "intent": "informational",
-      "article_type": "guía",
-      "angle": "Cómo reconocer el estrés crónico y qué hábitos y suplementos de apoyo pueden ayudar",
+      "intent": "commercial",
+      "article_type": "guía de solución",
+      "angle": "Manejo del estrés diario y cómo un suplemento como Restilen puede apoyar la calma y el descanso",
       "category": "Salud mental",
-      "why": "El estrés es el problema central que Restilen busca atender"
+      "why": "El tema estrés coincide directamente con los temas declarados de Restilen"
     },
     {
       "keyword": "dormir mejor",
@@ -86,20 +31,75 @@
       "difficulty": 30,
       "intent": "commercial",
       "article_type": "guía de solución",
-      "angle": "Rutina nocturna y hábitos para dormir mejor, con Restilen como apoyo para relajación",
-      "category": "Sueño",
-      "why": "Quien busca dormir mejor suele tener estrés o nervios que Restilen aborda"
+      "angle": "Consejos para dormir mejor y el papel de los nervios y el estrés en el sueño",
+      "category": "Salud mental",
+      "why": "Restilen declara dormir mejor entre sus temas; el lector busca una solución de descanso"
     },
     {
-      "keyword": "Diabetes tipo 2 y visión: qué revisar cada año",
-      "product_id": "ac-41021",
+      "keyword": "glucosa alta",
+      "product_id": "np-sugar-control-mx",
+      "volume": 5400,
+      "difficulty": 30,
+      "intent": "commercial",
+      "article_type": "guía de solución",
+      "angle": "Qué hacer cuando la glucosa está alta y cómo apoyar el control del azúcar en la sangre de forma natural",
+      "category": "Diabetes",
+      "why": "Busca una solución directa al problema de azúcar en sangre que NuviaLab Sugar Control atiende"
+    },
+    {
+      "keyword": "azúcar en la sangre",
+      "product_id": "np-sugar-control-mx",
+      "volume": 1900,
+      "difficulty": 30,
+      "intent": "informational",
+      "article_type": "guía informativa",
+      "angle": "Qué significa tener azúcar en la sangre alta, síntomas y hábitos para controlarla",
+      "category": "Diabetes",
+      "why": "Tema central de NuviaLab Sugar Control; el lector quiere entender y controlar su glucosa"
+    },
+    {
+      "keyword": "niveles de glucosa",
+      "product_id": "np-sugar-control-mx",
+      "volume": 8100,
+      "difficulty": 30,
+      "intent": "informational",
+      "article_type": "guía informativa",
+      "angle": "Rangos normales de glucosa y cómo mantenerlos con alimentación y suplementos de apoyo",
+      "category": "Diabetes",
+      "why": "Lector que monitorea su glucosa busca soluciones de control, puerta a NuviaLab"
+    },
+    {
+      "keyword": "antojos de dulce",
+      "product_id": "np-sugar-control-mx",
       "volume": null,
       "difficulty": null,
       "intent": "informational",
-      "article_type": "guía",
-      "angle": "Revisiones oftalmológicas y cuidado visual para personas con diabetes",
-      "category": "Salud visual",
-      "why": "Conecta la diabetes con la salud ocular y el producto de salud visual"
+      "article_type": "guía de solución",
+      "angle": "Por qué aparecen los antojos de dulce y cómo controlarlos para estabilizar la glucosa",
+      "category": "Diabetes",
+      "why": "Antojos de dulce es un tema declarado de NuviaLab Sugar Control; el lector busca control"
+    },
+    {
+      "keyword": "dieta para diabéticos",
+      "product_id": "ds-clave-diabetes",
+      "volume": 8100,
+      "difficulty": 30,
+      "intent": "informational",
+      "article_type": "guía de dieta",
+      "angle": "Pautas de alimentación para diabéticos tipo 2 y cómo complementar la dieta con un programa de control de azúcar",
+      "category": "Diabetes",
+      "why": "Lector con diabetes busca dieta; Clave Diabetes trata control de azúcar y dieta para diabéticos"
+    },
+    {
+      "keyword": "diabetes tipo 2",
+      "product_id": "ds-clave-diabetes",
+      "volume": 49500,
+      "difficulty": 30,
+      "intent": "commercial",
+      "article_type": "guía de solución",
+      "angle": "Qué es la diabetes tipo 2, cómo controlarla de forma natural y qué opciones de apoyo existen",
+      "category": "Diabetes",
+      "why": "Búsqueda de alto volumen de personas que necesitan controlar su diabetes; Clave Diabetes es el producto principal"
     }
   ]
 }
