@@ -1,6 +1,6 @@
 {
   "fonte": "dataforseo",
-  "criado": "2026-12-17T22:02:18",
+  "criado": "2026-12-18T00:12:03",
   "pautas": [
     {
       "keyword": "grzybica skóry",
@@ -8,21 +8,43 @@
       "volume": 18100,
       "difficulty": 30,
       "intent": "transactional",
-      "article_type": "poradnik zakupowy",
-      "angle": "Jak skutecznie leczyć grzybicę skóry i czy Fungokiller jest dobrym wyborem",
-      "category": "Zdrowie",
-      "why": "Osoba szukająca leczenia grzybicy skóry ma dokładnie problem, który Fungokiller atende, więc artykuł prowadzi do rozwiązania."
+      "article_type": "recenzja produktu",
+      "angle": "Jak skutecznie leczyć grzybicę skóry — opinia o Fungokiller i gdzie go kupić",
+      "category": "Grzybica",
+      "why": "Osoba szukająca leczenia grzybicy skóry jest w fazie rozwiązania problemu, a Fungokiller bezpośrednio adresuje grzybicę stóp i paznokci."
     },
     {
       "keyword": "grzybica",
-      "product_id": "ac-38813",
+      "product_id": "dc-30809",
       "volume": 5400,
       "difficulty": 30,
-      "intent": "informational",
-      "article_type": "poradnik",
-      "angle": "Grzybica: objawy, przyczyny i metody leczenia z naciskiem na preparaty przeciwgrzybicze",
-      "category": "Zdrowie",
-      "why": "Ogólne zapytanie o grzybicę prowadzi czytelnika do szukania skutecznego preparatu, co naturalnie łączy się z Fungokillerem."
+      "intent": "commercial",
+      "article_type": "poradnik zakupowy",
+      "angle": "Dr. Merritz Multi jako wsparcie przy grzybicy — co warto wiedzieć przed zakupem",
+      "category": "Grzybica",
+      "why": "Ogólne hasło grzybica prowadzi do szukających rozwiązania; Dr. Merritz Multi jest oferowany właśnie przy grzybicy paznokci i stóp."
+    },
+    {
+      "keyword": "grzyb",
+      "product_id": "dc-30809",
+      "volume": 74000,
+      "difficulty": 30,
+      "intent": "commercial",
+      "article_type": "poradnik zakupowy",
+      "angle": "Grzyb na ciele i paznokciach — przegląd preparatów z recenzją Dr. Merritz Multi",
+      "category": "Grzybica",
+      "why": "Duży wolumen i niska trudność; czytelnik szukający grzyba jest otwarty na preparat wspierający leczenie grzybicy paznokci."
+    },
+    {
+      "keyword": "grzyb",
+      "product_id": "ac-38813",
+      "volume": 74000,
+      "difficulty": 30,
+      "intent": "commercial",
+      "article_type": "recenzja produktu",
+      "angle": "Fungokiller na grzyba stóp i paznokci — co obiecuje, jak stosować i ile kosztuje",
+      "category": "Grzybica",
+      "why": "Hasło grzyb ma ogromny zasięg; Fungokiller jest dedykowanym produktem przeciw grzybicy stóp i paznokci."
     },
     {
       "keyword": "grzybica odbytu",
@@ -31,75 +53,42 @@
       "difficulty": 30,
       "intent": "informational",
       "article_type": "poradnik",
-      "angle": "Grzybica odbytu: rozpoznanie i skuteczne sposoby leczenia",
-      "category": "Zdrowie",
-      "why": "Osoba z grzybicą odbytu potrzebuje preparatu przeciwgrzybiczego, a Fungokiller jest jego rozwiązaniem."
-    },
-    {
-      "keyword": "grzyb",
-      "product_id": "dc-30809",
-      "volume": 74000,
-      "difficulty": 30,
-      "intent": "informational",
-      "article_type": "poradnik",
-      "angle": "Grzyb na skórze i paznokciach: jak rozpoznać zakażenie i je zwalczyć",
-      "category": "Zdrowie",
-      "why": "Szeroka fraza o grzybie przyciąga osoby z grzybicą, które mogą wybrać preparat Dr. Merritz Multi."
+      "angle": "Grzybica odbytu — objawy, przyczyny i sposoby leczenia",
+      "category": "Grzybica",
+      "why": "Czytelnik z grzybicą w okolicy odbytu szuka rozwiązania; produkt przeciwgrzybiczy jest naturalną odpowiedzią."
     },
     {
       "keyword": "grzybica paznokci",
       "product_id": "dc-30809",
       "volume": 27100,
       "difficulty": 70,
-      "intent": "transactional",
+      "intent": "commercial",
       "article_type": "poradnik zakupowy",
-      "angle": "Grzybica paznokci: jak leczyć i które preparaty wybrać, w tym Dr. Merritz Multi",
-      "category": "Zdrowie",
-      "why": "Osoby z grzybicą paznokci szukają skutecznego preparatu, co prowadzi bezpośrednio do Dr. Merritz Multi."
+      "angle": "Grzybica paznokci — jak leczyć i czy suplement Dr. Merritz Multi pomaga",
+      "category": "Grzybica",
+      "why": "Osoba z grzybicą paznokci szuka terapii; produkt jest powiązany z tym tematem, choć trudność jest wyższa."
     },
     {
-      "keyword": "grzybica stop",
-      "product_id": "dc-30809",
-      "volume": 4400,
-      "difficulty": 50,
-      "intent": "transactional",
-      "article_type": "poradnik",
-      "angle": "Grzybica stóp: leczenie domowe i kiedy sięgnąć po preparat wieloskładnikowy",
-      "category": "Zdrowie",
-      "why": "Czytelnik z grzybicą stóp szuka rozwiązania, a Dr. Merritz Multi obejmuje ten problem."
-    },
-    {
-      "keyword": "ból kolana",
-      "product_id": "dc-30930",
-      "volume": 9900,
-      "difficulty": 50,
+      "keyword": "grzybica w jamie ustnej",
+      "product_id": "ac-38813",
+      "volume": 590,
+      "difficulty": 30,
       "intent": "informational",
       "article_type": "poradnik",
-      "angle": "Ból kolana: przyczyny i sposoby łagodzenia, w tym suplementy na ruchomość",
-      "category": "Zdrowie",
-      "why": "Osoba z bólem kolana szuka ulgi, co naturalnie prowadzi do preparatów na stawy jak Flex Sana."
+      "angle": "Grzybica w jamie ustnej — objawy i kiedy sięgnąć po preparat przeciwgrzybiczy",
+      "category": "Grzybica",
+      "why": "Grzybica w jamie ustnej to pokrewny problem grzybiczy, a czytelnik szuka skutecznego leczenia."
     },
     {
-      "keyword": "ból w kolanie",
-      "product_id": "dc-30930",
-      "volume": 1900,
+      "keyword": "infekcja grzybicza",
+      "product_id": "ac-38813",
+      "volume": 390,
       "difficulty": 30,
-      "intent": "commercial",
-      "article_type": "poradnik zakupowy",
-      "angle": "Ból w kolanie: jak go łagodzić i jaki suplement wybrać",
-      "category": "Zdrowie",
-      "why": "Czytelnik z bólem w kolanie chce rozwiązania, które Flex Sana oferuje."
-    },
-    {
-      "keyword": "ból stawów",
-      "product_id": "wv-artroflex-pl",
-      "volume": 3600,
-      "difficulty": 50,
-      "intent": "commercial",
-      "article_type": "poradnik zakupowy",
-      "angle": "Ból stawów: jak go łagodzić i czy Artroflex Active pomaga",
-      "category": "Zdrowie",
-      "why": "Osoby z bólem stawów szukają preparatu wspierającego stawy, a Artroflex Active jest odpowiedzią na ten problem."
+      "intent": "informational",
+      "article_type": "poradnik",
+      "angle": "Infekcja grzybicza skóry i paznokci — jak ją rozpoznać i leczyć",
+      "category": "Grzybica",
+      "why": "Ogólne hasło infekcji grzybiczej prowadzi do osób szukających terapii, do których pasuje Fungokiller."
     }
   ]
 }
