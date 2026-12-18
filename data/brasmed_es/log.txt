@@ -1300,3 +1300,5 @@
 [2026-12-18T15:26:26] Produto: Flexosamine
 [2026-12-18T15:26:30] NeuronWriter indisponivel (429 Client Error: Too Many Requests for url: https://app.neuronwriter.com/neuron-api/0.5/writer/new-query); usando briefing proprio
 [2026-12-18T15:26:30] Briefing proprio pronto: 50 termos, meta ~2600 palavras
+[2026-12-18T18:04:24] capa 51: HTTPSConnectionPool(host='brasmed.es', port=443): Read timed out. (read timeout=60)
+[2026-12-18T18:05:23] capa 427: 500 Server Error: Internal Server Error for url: https://brasmed.es/wp-json/wp/v2/posts/427
