@@ -621,6 +621,8 @@ HOME_CSS = """.bap-hm{font-family:inherit}.bap-hm h2{font-size:clamp(18px,2.2vw,
 .bap-hm-portal .bap-hm-hero,.bap-hm-vitrine .bap-hm-hero{background:none!important;color:inherit!important;padding:0!important;margin:0 0 8px!important;border-radius:0!important}
 .bap-hm-portal .bap-hm-hero .bap-hm-kicker,.bap-hm-portal .bap-hm-hero .bap-hm-sub,.bap-hm-portal .bap-hm-hero .bap-hm-selos,.bap-hm-vitrine .bap-hm-hero .bap-hm-kicker,.bap-hm-vitrine .bap-hm-hero .bap-hm-sub,.bap-hm-vitrine .bap-hm-hero .bap-hm-selos{display:none!important}
 .bap-hm-portal .bap-hm-hero h1,.bap-hm-vitrine .bap-hm-hero h1{font-size:clamp(20px,2.4vw,26px)!important;margin:0!important}
+.bap-hm-portal .bap-hm-hero,.bap-hm-vitrine .bap-hm-hero{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;margin:0!important;padding:0!important;border:0!important}
+.bap-hm-portal,.bap-hm-vitrine{margin-top:0!important;padding-top:0!important}.bap-hm-portal>.bap-hm-sec:first-of-type,.bap-hm-vitrine>.bap-hm-sec:first-of-type{margin-top:0!important;padding-top:0!important}
 @media(max-width:760px){.bap-hm-dest{grid-template-columns:1fr}.bap-hm-hero{padding:24px 18px;border-radius:14px}.bap-hm h1{font-size:28px!important}.bap-hm-grid{grid-template-columns:1fr}}"""
 
 
