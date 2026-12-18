@@ -1,8 +1,8 @@
 {
-  "atualizado": "2026-12-18T01:31:02",
+  "atualizado": "2026-12-18T01:43:09",
   "publicados": 19,
   "meta": 30,
-  "pct": 36,
+  "pct": 52,
   "pronto": false,
   "itens": [
     {
@@ -54,18 +54,18 @@
     {
       "id": "pg_afiliados",
       "rotulo": "Página: Ujawnienie linków afiliacyjnych",
-      "ok": false,
-      "detalhe": "falta",
+      "ok": true,
+      "detalhe": "https://brasmed.pl/ujawnienie-linkow-afiliacyjnych/",
       "peso": 2,
-      "criavel": true
+      "criavel": false
     },
     {
       "id": "pg_cookies",
       "rotulo": "Página: Polityka cookies",
-      "ok": false,
-      "detalhe": "falta",
+      "ok": true,
+      "detalhe": "https://brasmed.pl/polityka-cookies/",
       "peso": 2,
-      "criavel": true
+      "criavel": false
     },
     {
       "id": "https",
@@ -85,7 +85,7 @@
       "id": "menu",
       "rotulo": "Páginas obrigatórias ligadas no menu ou no rodapé",
       "ok": false,
-      "detalhe": "0 de 0 aparecem na página inicial; coloque no menu ou rodapé (Aparência > Menus)",
+      "detalhe": "0 de 2 aparecem na página inicial; coloque no menu ou rodapé (Aparência > Menus)",
       "peso": 1
     },
     {
