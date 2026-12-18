@@ -131,12 +131,32 @@ def _trim_white(img: Image.Image) -> Image.Image:
 SAFE_W = 640
 
 
+PALETAS = [((232, 89, 12), (255, 247, 237)), ((13, 148, 136), (240, 253, 250)), ((37, 99, 235), (239, 246, 255)),
+           ((219, 39, 119), (253, 242, 248)), ((22, 163, 74), (240, 253, 244)), ((124, 58, 237), (245, 243, 255))]
+
+
+def titulo_curto(title: str, max_palavras: int = 5) -> str:
+    """Tema do artigo em poucas palavras para a capa: o que vem antes de ':', ' - ', '?' ou ' | '."""
+    t = re.split(r"\s*[:|?–—]\s*|\s+-\s+", (title or "").strip())[0].strip() or (title or "")
+    t = re.sub(r"\b(20\d\d)\b", "", t).strip()
+    palavras = t.split()
+    if len(palavras) < 2 or len(t) < 14:  # so uma palavra: completa com o resto do titulo ("Tinnitus Ursachen Symptome")
+        resto = re.sub(r"[:|?–—,]", " ", re.sub(r"\b(20\d\d)\b", "", title or "")).split()
+        palavras = resto[:max_palavras - 1]
+    palavras = palavras[:max_palavras]
+    while len(palavras) > 2 and palavras[-1].lower() in {"und", "und", "y", "e", "et", "i", "and", "the", "de", "la", "el", "para", "der", "die", "das", "zum", "zur", "bei", "mit", "oder", "of", "for", "to", "a", "o", "do", "da"}:
+        palavras.pop()
+    return " ".join(palavras)
+
+
 def make_cover(title: str, site: str, photo: bytes | None = None, packshot: bytes | None = None,
-               label: str = "") -> bytes:
-    """Capa 1200x675 a prova de corte: foto tematica, produto centralizado e etiqueta pequena no centro.
-    O titulo NAO vai na imagem (o tema ja mostra o titulo embaixo e o texto era cortado nas listas)."""
-    dark, accent, cream = (24, 22, 20), (232, 89, 12), (255, 247, 237)
-    bg = Image.new("RGB", (W, H), dark)
+               label: str = "", headline: str = "") -> bytes:
+    """Capa 1200x675: foto viva e colorida + o assunto em poucas palavras, grande, numa faixa de cor no centro
+    (a zona central de 640 px sobrevive ao corte quadrado dos resultados do Google e das listas do tema)."""
+    import hashlib
+    h = int(hashlib.md5((title or "x").encode()).hexdigest(), 16)
+    accent, cream = PALETAS[h % len(PALETAS)]
+    dark = (24, 22, 20)
     pack = None
     if packshot:
         try:
@@ -146,27 +166,26 @@ def make_cover(title: str, site: str, photo: bytes | None = None, packshot: byte
         except Exception:  # noqa: BLE001
             pack = None
     has_photo = False
+    bg = Image.new("RGB", (W, H), dark)
     if photo:
         try:
             ph = _fit_cover(Image.open(io.BytesIO(photo)).convert("RGB"))
-            if pack is not None:
-                ph = ImageEnhance.Brightness(ph.filter(ImageFilter.GaussianBlur(10))).enhance(0.5)
+            ph = ImageEnhance.Color(ph).enhance(1.3)
+            ph = ImageEnhance.Contrast(ph).enhance(1.08)
             bg.paste(ph)
             has_photo = True
         except Exception:  # noqa: BLE001
             pass
-    if not has_photo:  # fundo liso com brilho suave no centro
-        glow = Image.new("L", (W, H), 0)
-        ImageDraw.Draw(glow).ellipse([300, -100, 900, 700], fill=150)
-        bg = Image.composite(Image.new("RGB", (W, H), (120, 45, 10)), bg, glow.filter(ImageFilter.GaussianBlur(140)))
-    # escurece so a parte de baixo (onde fica a etiqueta)
-    grad = Image.new("L", (1, H))
-    for y in range(H):
-        t = (y - H * 0.55) / (H * 0.45)
-        grad.putpixel((0, y), int(170 * max(0.0, min(1.0, t))))
-    bg = Image.composite(Image.new("RGB", (W, H), dark), bg, grad.resize((W, H)))
+    if not has_photo:  # sem foto: degrade vivo da cor do artigo
+        bg = _gradient(tuple(int(c * 0.55) for c in accent), accent)
+    else:  # escurece levemente o centro-baixo so para o texto ler bem; o resto da foto fica vivo
+        grad = Image.new("L", (1, H))
+        for y in range(H):
+            t = 1 - abs(y - H * 0.55) / (H * 0.55)
+            grad.putpixel((0, y), int(95 * max(0.0, min(1.0, t))))
+        bg = Image.composite(Image.new("RGB", (W, H), dark), bg, grad.resize((W, H)))
     d = ImageDraw.Draw(bg)
-    if pack is not None:
+    if pack is not None:  # resenha: produto num circulo claro
         cx, cy, r = W // 2, 300, 225
         circle = Image.new("L", (W, H), 0)
         ImageDraw.Draw(circle).ellipse([cx - r, cy - r, cx + r, cy + r], fill=255)
@@ -176,24 +195,28 @@ def make_cover(title: str, site: str, photo: bytes | None = None, packshot: byte
         bg.paste(sh, (cx - sh.width // 2, cy - sh.height // 2 + 10), sh)
         bg.paste(pack, (cx - pack.width // 2, cy - pack.height // 2), pack)
         d = ImageDraw.Draw(bg)
-    if not has_photo and pack is None:  # sem nenhuma imagem: titulo curto no centro, dentro da zona segura
-        for size in (56, 50, 44, 38):
+    else:  # assunto grande, em faixas de cor, no centro
+        texto = (headline or titulo_curto(title)).upper()
+        for size in (84, 74, 66, 58, 50, 44):
             font = ImageFont.truetype(FONT_BOLD, size)
-            lines = _wrap(title, font, SAFE_W)
-            if len(lines) <= 4:
+            lines = _wrap(texto, font, 600)
+            if len(lines) <= 3 and all(font.getlength(x) <= 600 for x in lines):
                 break
-        lh = int(size * 1.2)
-        y = (H - lh * len(lines[:4])) // 2 - 30
-        for line in lines[:4]:
-            d.text(((W - font.getlength(line)) / 2, y), line, font=font, fill=(255, 255, 255))
+        lh = int(size * 1.32)
+        y = (H - lh * len(lines[:3])) // 2 - (20 if label else 0)
+        for line in lines[:3]:
+            tw = int(font.getlength(line))
+            x0 = (W - tw) // 2
+            d.rounded_rectangle([x0 - 22, y - 2, x0 + tw + 22, y + lh - 8], radius=14, fill=accent if has_photo else (255, 255, 255))
+            d.text((x0, y + (lh - size) // 2 - 8), line, font=font, fill=(255, 255, 255) if has_photo else accent)
             y += lh
-    if label:
+    if label:  # etiqueta pequena e discreta embaixo, dentro da zona segura
         f_lab = ImageFont.truetype(FONT_BOLD, 24)
         txt = label.upper()
-        tw = int(f_lab.getlength(txt)) + 44
-        x0, y0 = (W - tw) // 2, H - 92
-        d.rounded_rectangle([x0, y0, x0 + tw, y0 + 46], radius=23, fill=accent)
-        d.text((x0 + 22, y0 + 10), txt, font=f_lab, fill=(255, 255, 255))
+        tw = int(f_lab.getlength(txt)) + 40
+        x0, y0 = (W - tw) // 2, H - 96
+        d.rounded_rectangle([x0, y0, x0 + tw, y0 + 44], radius=22, fill=(255, 255, 255) if has_photo else accent)
+        d.text((x0 + 20, y0 + 9), txt, font=f_lab, fill=accent if has_photo else (255, 255, 255))
     out = io.BytesIO()
     bg.save(out, "JPEG", quality=88, optimize=True, progressive=True)
     return out.getvalue()
@@ -231,8 +254,10 @@ def escolher_foto(pasta, query: str, tamanho: str = "large") -> tuple[dict[str, 
     ids, hashes = set(map(str, reg.get("ids", []))), set(reg.get("md5", []))
     palavras = re.findall(r"[a-zA-Z]+", query)
     consultas = [query] + ([" ".join(palavras[:3])] if len(palavras) > 3 else []) + ([" ".join(palavras[:2])] if len(palavras) > 2 else [])
-    for q in consultas:
+    for q, so_vivas in [(q, True) for q in consultas] + [(q, False) for q in consultas]:
         for p in pesquisar_muitas(q):
+            if so_vivas and not _foto_viva(p):
+                continue
             pid = str(p.get("id") or p["src"].get(tamanho) or p["src"]["large"])
             if pid in ids:
                 continue
@@ -248,6 +273,20 @@ def escolher_foto(pasta, query: str, tamanho: str = "large") -> tuple[dict[str, 
             write_json(arq, {"ids": sorted(ids), "md5": sorted(hashes)})
             return p, data
     return None, None
+
+
+def _foto_viva(p: dict[str, Any]) -> bool:
+    """Descarta fotos escuras ou acinzentadas (a cor media vem na busca do Pexels): capa precisa chamar atencao."""
+    c = str(p.get("avg_color") or "").lstrip("#")
+    if len(c) != 6:
+        return True
+    try:
+        r, g, b = (int(c[i:i + 2], 16) for i in (0, 2, 4))
+    except ValueError:
+        return True
+    lum = 0.299 * r + 0.587 * g + 0.114 * b
+    sat = (max(r, g, b) - min(r, g, b)) / max(1, max(r, g, b))
+    return lum >= 95 and sat >= 0.16
 
 
 def pesquisar_muitas(query: str) -> list[dict[str, Any]]:
