@@ -168,3 +168,51 @@ def aplicar(blog: Blog, forcar: bool = False) -> list[str]:
     write_json(pasta / "marca.json", {"nome": nome, "estilo": estilo, "cor": cor, "cor2": cor2, "logo_id": lid})
     registrar(pasta, "logomarca aplicada", nome, blog.url, out)
     return out
+
+
+# ---- icone do site (favicon) forte: quadrado inteiro vermelho + circulo amarelo, sem cantos transparentes ----
+VERMELHO, AMARELO = "#E11D2E", "#FFC300"
+
+
+def gerar_favicon(nome: str, estilo: str, destino: Path, fundo: str = VERMELHO, destaque: str = AMARELO) -> Path:
+    """512x512 opaco (sem transparencia: no Google o fundo transparente vira branco e o icone some). Circulo de destaque
+    com a inicial (ou a pata) na cor do fundo: contraste maximo e continua legivel em 16 px e quando o Google corta em circulo."""
+    S = 3
+    t = 512 * S
+    im = Image.new("RGB", (t, t), fundo)
+    d = ImageDraw.Draw(im)
+    r = int(t * 0.40)
+    c = t // 2
+    d.ellipse((c - r, c - r, c + r, c + r), fill=destaque)
+    if estilo == "pata":
+        s_ = t
+        cx, cy = c, c + int(t * .04)
+        d.ellipse((cx - s_ * .15, cy - s_ * .02, cx + s_ * .15, cy + s_ * .21), fill=fundo)
+        for dx, dy, rr in ((-.19, -.04, .055), (-.065, -.155, .06), (.065, -.155, .06), (.19, -.04, .055)):
+            d.ellipse((cx + dx * s_ - rr * s_, cy + dy * s_ - rr * s_ * 1.2, cx + dx * s_ + rr * s_, cy + dy * s_ + rr * s_ * 1.2), fill=fundo)
+    else:
+        ini = (nome.strip()[:1] or "?").upper()
+        f = _f("Poppins-Bold.ttf", int(t * 0.52))
+        bb = d.textbbox((0, 0), ini, font=f)
+        d.text((c - (bb[0] + bb[2]) / 2, c - (bb[1] + bb[3]) / 2), ini, font=f, fill=fundo)
+    destino.parent.mkdir(parents=True, exist_ok=True)
+    im.resize((512, 512), Image.LANCZOS).save(destino, optimize=True)
+    return destino
+
+
+def aplicar_favicon(blog: Blog) -> list[str]:
+    pasta = blog.data_dir
+    wp = WordPress(blog)
+    m = read_json(pasta / "marca.json", {})
+    prefs = read_json(pasta / "preferencias.json", {})
+    nome = m.get("nome") or _nome_do_site(blog, wp, prefs)
+    estilo = "pata" if m.get("estilo") == "pata" else "letra"
+    arq = gerar_favicon(nome, estilo, pasta / "favicon_forte.png")
+    up = wp.upload_media(arq.read_bytes(), f"{blog.key.replace('_', '-')}-favicon-forte.png", alt=f"{nome} icon", mime="image/png")
+    r = wp.session.post(f"{blog.url}/wp-json/autopilot/v1/logo", json={"icone_id": up["id"]}, timeout=120)
+    r.raise_for_status()
+    m["favicon_id"] = up["id"]
+    write_json(pasta / "marca.json", m)
+    out = [f"favicon forte (vermelho/amarelo, {estilo}) aplicado: anexo {up['id']}"] + r.json().get("passos", [])
+    registrar(pasta, "favicon forte", nome, blog.url, out)
+    return out

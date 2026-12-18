@@ -6,6 +6,7 @@
 """
 from __future__ import annotations
 
+import html
 import re
 from urllib.parse import parse_qs, quote_plus, unquote_plus, urlparse
 
@@ -60,6 +61,7 @@ def auditar(blog: Blog, corrigir: bool = True) -> str:
         total_busca += len(buscas)
         novo = raw
         trocou = 0
+        trocou_nome = 0
         if corrigir:
             for nome, tag in buscas.items():
                 if nome not in cache:
@@ -75,6 +77,25 @@ def auditar(blog: Blog, corrigir: bool = True) -> str:
                                   f"https://{loja}/dp/{asin}?tag={tag}", novo)
                     trocou += 1
                     total_ok += 1
+            # produto sem ASIN confirmado: a busca passa a usar o NOME QUE O ARTIGO MOSTRA (no idioma do site),
+            # em vez do nome em ingles/feed; o leitor cai na lista com esse produto em primeiro
+            for nome, tag in buscas.items():
+                if cache.get(nome, ("", ""))[0]:
+                    continue
+                padrao = re.compile(r'https://www\.amazon\.[a-z.]+/s\?k=' + re.escape(quote_plus(nome)) + r'&(?:amp;)?tag=' + re.escape(tag))
+                loja = amazon.LOJA.get(blog.country.upper(), "www.amazon.com")
+
+                def _troca(m):
+                    ant = novo[max(0, m.start() - 1800):m.start()]
+                    nm = re.findall(r'class="bap-(?:hr|lx)-name">([^<]{3,90})<', ant)
+                    if not nm:
+                        return m.group(0)
+                    vis = re.sub(r"\s+", " ", html.unescape(nm[-1])).strip()
+                    return f"https://{loja}/s?k={quote_plus(vis)}{'&amp;' if '&amp;' in m.group(0) else '&'}tag={tag}"
+                antes = novo
+                novo = padrao.sub(_troca, novo)
+                if novo != antes:
+                    trocou_nome += 1
             novo, nfig = FIGURA.subn("", novo)
             if novo != raw:
                 try:
@@ -83,7 +104,7 @@ def auditar(blog: Blog, corrigir: bool = True) -> str:
                     linhas.append(f"{p['link']}: NAO SALVOU ({str(e)[:60]})")
                     continue
         linhas.append(f"{p['link']}: {len(diretos)} diretos, {len(buscas)} de busca"
-                      + (f", {trocou} trocados por link direto, {nfig} foto(s) de banco removida(s)" if corrigir else ""))
+                      + (f", {trocou} trocados por link direto, {trocou_nome} busca(s) com o nome do artigo, {nfig} foto(s) de banco removida(s)" if corrigir else ""))
     ruins = [n for n, (a, _) in cache.items() if not a]
     resumo = (f"{total_dir} links diretos, {total_busca} de busca antes; {total_ok} trocados; "
               f"{len(ruins)} sem ASIN confirmado: " + "; ".join(ruins[:15]))
