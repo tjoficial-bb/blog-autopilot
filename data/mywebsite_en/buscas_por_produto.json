@@ -1,7 +1,18 @@
 {
   "fonte": "dataforseo",
-  "criado": "2026-12-18T00:15:25",
+  "criado": "2026-12-18T00:40:30",
   "pautas": [
+    {
+      "keyword": "prostate test",
+      "product_id": "ds-prostadine",
+      "volume": 60500,
+      "difficulty": 30,
+      "intent": "informational",
+      "article_type": "guia",
+      "angle": "Guia sobre sintomas de problemas de prostata e como o suplemento Prostadine pode complementar o cuidado",
+      "category": "Prostate Health",
+      "why": "Homens com sintomas urinarios buscam entender opcoes antes de consultar o medico, e Prostadine e um suplemento de suporte prostatico"
+    },
     {
       "keyword": "enlarged prostate",
       "product_id": "ds-prostadine",
@@ -9,20 +20,9 @@
       "difficulty": 30,
       "intent": "informational",
       "article_type": "guia",
-      "angle": "O que causa a prostata aumentada e como suplementos naturais como saw palmetto podem apoiar a saude urinaria masculina",
+      "angle": "O que causa a prostata aumentada e opcoes naturais de suporte, apresentando Prostadine como uma delas",
       "category": "Prostate Health",
-      "why": "Leitor com sintomas de prostata aumentada busca solucoes naturais e pode chegar ao Prostadine como opcao de suplemento"
-    },
-    {
-      "keyword": "frequent urination men",
-      "product_id": "ds-prostadine",
-      "volume": 8100,
-      "difficulty": 30,
-      "intent": "commercial",
-      "article_type": "review",
-      "angle": "Review do Prostadine para homens que urinam com frequencia, com ingredientes e expectativas realistas",
-      "category": "Prostate Health",
-      "why": "Quem sofre com urinar muito busca alivio direto e a resposta natural leva ao produto"
+      "why": "Leitores com prostata aumentada procuram solucoes naturais, criando ponte direta para o produto"
     },
     {
       "keyword": "prostadine review",
@@ -31,31 +31,20 @@
       "difficulty": 30,
       "intent": "review",
       "article_type": "review",
-      "angle": "Analise completa do Prostadine: ingredientes, pros, contras e para quem faz sentido",
+      "angle": "Review honesta do Prostadine: ingredientes, para quem serve e quais sao as limitacoes",
       "category": "Reviews",
-      "why": "Busca direta por review do produto com intencao de decisao de compra"
+      "why": "Busca explicita pelo produto com intencao de avaliacao antes da compra"
     },
     {
-      "keyword": "nocturia",
-      "product_id": "ds-prostadine",
-      "volume": 49500,
+      "keyword": "frequent urination men",
+      "product_id": "ds-viriflow",
+      "volume": 8100,
       "difficulty": 30,
       "intent": "informational",
       "article_type": "guia",
-      "angle": "Causas de acordar varias vezes a noite para urinar em homens e opcoes de suporte natural",
-      "category": "Prostate Health",
-      "why": "Nocturia em homens frequentemente esta ligada a prostata, levando a suplementos de suporte"
-    },
-    {
-      "keyword": "viriflow reviews and complaints",
-      "product_id": "ds-viriflow",
-      "volume": null,
-      "difficulty": null,
-      "intent": "review",
-      "article_type": "review",
-      "angle": "O que dizem os usuarios do ViriFlow, pontos fortes e reclamacoes comuns",
-      "category": "Reviews",
-      "why": "Leitor cetico busca reclamacoes antes de comprar, e a analise honesta leva ao produto"
+      "angle": "Por que homens urinam com frequencia e como suplementos de suporte urinario, como ViriFlow, podem ajudar",
+      "category": "Urinary Health",
+      "why": "Quem sofre com urinacao frequente busca solucoes e o ViriFlow atende esse problema"
     },
     {
       "keyword": "urinary tract infection men",
@@ -64,31 +53,20 @@
       "difficulty": 30,
       "intent": "informational",
       "article_type": "guia",
-      "angle": "Sintomas de infeccao urinaria em homens e como manter a saude da bexiga no dia a dia",
+      "angle": "Sintomas de infeccao urinaria em homens e formas de cuidar da saude da bexiga no dia a dia",
       "category": "Urinary Health",
-      "why": "Homens com problemas urinarios buscam suporte para bexiga, tema central do ViriFlow"
+      "why": "Leitores preocupados com a saude urinaria masculina podem se interessar por suporte da bexiga"
     },
     {
-      "keyword": "uti in men",
-      "product_id": "ds-viriflow",
-      "volume": 33100,
-      "difficulty": 30,
+      "keyword": "nocturia",
+      "product_id": "ds-advanced-prostate-formula",
+      "volume": null,
+      "difficulty": null,
       "intent": "informational",
       "article_type": "guia",
-      "angle": "UTI em homens: causas, sinais de alerta e suplementos de apoio para a bexiga",
-      "category": "Urinary Health",
-      "why": "Leitor preocupado com UTI pode buscar apoio natural para bexiga e chegar ao ViriFlow"
-    },
-    {
-      "keyword": "bladder infection symptoms",
-      "product_id": "ds-viriflow",
-      "volume": 49500,
-      "difficulty": 30,
-      "intent": "informational",
-      "article_type": "guia",
-      "angle": "Sintomas de infeccao da bexiga e quando procurar medico versus apoio natural",
-      "category": "Urinary Health",
-      "why": "Busca de sintomas leva a leitura de prevencao e suporte, com o ViriFlow como opcao"
+      "angle": "Nocturia explicada: causas, quando procurar medico e suplementos com saw palmetto como apoio",
+      "category": "Prostate Health",
+      "why": "Quem acorda varias vezes a noite para urinar busca alivio e o Advanced Prostate Formula usa saw palmetto"
     },
     {
       "keyword": "saw palmetto",
@@ -97,20 +75,141 @@
       "difficulty": 70,
       "intent": "informational",
       "article_type": "guia",
-      "angle": "Saw palmetto para saude da prostata: o que a ciencia diz e como escolher um suplemento",
+      "angle": "O que a pesquisa diz sobre saw palmetto para a prostata e como escolher um suplemento de qualidade",
       "category": "Supplements",
-      "why": "Quem pesquisa saw palmetto esta avaliando suplementos de prostata, incluindo a Advanced Prostate Formula"
+      "why": "Leitores interessados em saw palmetto podem ser direcionados ao Advanced Prostate Formula"
     },
     {
-      "keyword": "prostate health supplements",
+      "keyword": "signs of enlarged prostate",
       "product_id": "ds-advanced-prostate-formula",
-      "volume": 12100,
+      "volume": 5400,
+      "difficulty": 30,
+      "intent": "commercial",
+      "article_type": "lista",
+      "angle": "Sinais de prostata aumentada e um guia de suplementos para saude prostatica apos os 50",
+      "category": "Prostate Health",
+      "why": "Homens que reconhecem os sinais procuram formas de suporte, o que leva ao produto"
+    },
+    {
+      "keyword": "keyslim drops review",
+      "product_id": "ds-keyslim",
+      "volume": 90,
+      "difficulty": 30,
+      "intent": "review",
+      "article_type": "review",
+      "angle": "Review do Keyslim Drops: como funciona, ingredientes e expectativas realistas para perda de peso",
+      "category": "Reviews",
+      "why": "Busca direta pelo produto com intencao de avaliacao antes de comprar"
+    },
+    {
+      "keyword": "keyslim",
+      "product_id": "ds-keyslim",
+      "volume": 30,
+      "difficulty": 30,
+      "intent": "commercial",
+      "article_type": "comparativo",
+      "angle": "Keyslim versus outras opcoes de suporte para perda de peso apos os 40",
+      "category": "Weight Loss",
+      "why": "Leitores que buscam a marca ja estao avaliando o produto"
+    },
+    {
+      "keyword": "tingling feet",
+      "product_id": "ds-nerve-fresh",
+      "volume": 27100,
+      "difficulty": 30,
+      "intent": "informational",
+      "article_type": "guia",
+      "angle": "Formigamento nos pes: causas comuns e como o suplemento Nerve Fresh pode apoiar a saude dos nervos",
+      "category": "Nerve Health",
+      "why": "Quem sente formigamento nos pes busca solucoes e o Nerve Fresh atende esse sintoma"
+    },
+    {
+      "keyword": "pins and needles in feet",
+      "product_id": "ds-nerve-fresh",
+      "volume": 6600,
+      "difficulty": 30,
+      "intent": "informational",
+      "article_type": "guia",
+      "angle": "Agulhadas nos pes: quando e normal, quando preocupa e opcoes de suporte nervoso",
+      "category": "Nerve Health",
+      "why": "Leitores com agulhadas procuram alivio e o Nerve Fresh e uma opcao de suporte"
+    },
+    {
+      "keyword": "diabetic neuropathy",
+      "product_id": "ds-nerve-fresh",
+      "volume": 74000,
+      "difficulty": 30,
+      "intent": "informational",
+      "article_type": "guia",
+      "angle": "Neuropatia diabetica: sintomas, tratamentos convencionais e suplementos de apoio aos nervos",
+      "category": "Nerve Health",
+      "why": "Pacientes com neuropatia buscam complementos e o Nerve Fresh se encaixa como suporte"
+    },
+    {
+      "keyword": "igenics review",
+      "product_id": "ds-igenics",
+      "volume": 480,
+      "difficulty": 30,
+      "intent": "review",
+      "article_type": "review",
+      "angle": "Review do iGenics: ingredientes para saude ocular, para quem serve e o que esperar",
+      "category": "Reviews",
+      "why": "Busca direta pelo produto com intencao de avaliacao"
+    },
+    {
+      "keyword": "eye health supplement",
+      "product_id": "ds-igenics",
+      "volume": 18100,
       "difficulty": 70,
       "intent": "commercial",
-      "article_type": "comparacao",
-      "angle": "Comparativo de suplementos para prostata e o que observar em uma formula com saw palmetto",
-      "category": "Supplements",
-      "why": "Leitor comparando opcoes pode escolher a Advanced Prostate Formula"
+      "article_type": "lista",
+      "angle": "Melhores suplementos para saude ocular e o papel de luteina e zeaxantina, com destaque para o iGenics",
+      "category": "Eye Health",
+      "why": "Quem busca suplementos oculares esta pronto para comparar opcoes e o iGenics entra na lista"
+    },
+    {
+      "keyword": "dizziness remedies",
+      "product_id": "ds-vertigenics",
+      "volume": 1900,
+      "difficulty": 50,
+      "intent": "informational",
+      "article_type": "guia",
+      "angle": "Remedios para tontura: causas comuns, exercicios e o suplemento Vertigenics como apoio ao equilibrio",
+      "category": "Balance Health",
+      "why": "Quem sofre de tontura busca alivio e o Vertigenics atende esse problema"
+    },
+    {
+      "keyword": "balance problems",
+      "product_id": "ds-vertigenics",
+      "volume": 5400,
+      "difficulty": 30,
+      "intent": "informational",
+      "article_type": "guia",
+      "angle": "Problemas de equilibrio apos os 50: causas, prevencao de quedas e suporte com suplementos",
+      "category": "Balance Health",
+      "why": "Leitores com problemas de equilibrio procuram solucoes e o Vertigenics e uma opcao"
+    },
+    {
+      "keyword": "nail fungus treatment",
+      "product_id": "ds-kerassentials",
+      "volume": 60500,
+      "difficulty": 70,
+      "intent": "commercial",
+      "article_type": "lista",
+      "angle": "Tratamentos para fungo nas unhas: opcoes topicas, orais e o oleo Kerassentials",
+      "category": "Nail Health",
+      "why": "Quem busca tratamento para fungo nas unhas compara opcoes e o Kerassentials se encaixa"
+    },
+    {
+      "keyword": "kerassentials review",
+      "product_id": "ds-kerassentials",
+      "volume": 880,
+      "difficulty": 50,
+      "intent": "review",
+      "article_type": "review",
+      "angle": "Review do Kerassentials: ingredientes, aplicacao e o que dizem as expectativas realistas",
+      "category": "Reviews",
+      "why": "Busca direta pelo produto com intencao de avaliacao antes da compra"
     }
   ]
 }
