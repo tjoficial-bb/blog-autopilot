@@ -1235,7 +1235,7 @@ def main() -> None:
     if args.acao in ("lacunas", "perguntas"):  # buscas sem pagina (viram pautas) e perguntas longas (viram H2 + resposta)
         from autopilot import lacunas
         for key, b in blogs.items():
-            if args.blog and key != args.blog:
+            if args.blog not in (None, "", "todos") and key != args.blog:
                 continue
             try:
                 ap_ = "plano" not in (args.kw or "")
