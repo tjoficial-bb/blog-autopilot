@@ -1,6 +1,6 @@
 {
   "fonte": "dataforseo",
-  "criado": "2026-12-18T00:37:41",
+  "criado": "2026-12-18T01:31:29",
   "pautas": [
     {
       "keyword": "grzybica skóry",
@@ -9,42 +9,75 @@
       "difficulty": 30,
       "intent": "commercial",
       "article_type": "guia de produto",
-      "angle": "Jak wybrać skuteczny preparat na grzybicę skóry i gdzie szukać Fungokiller",
+      "angle": "Jak skutecznie leczyć grzybicę skóry i kiedy warto sięgnąć po preparat wspomagający",
       "category": "Grzybica",
-      "why": "Leitor com grzybica skóry busca solução tópica; Fungokiller atende diretamente esse problema."
+      "why": "Quem busca tratamento de grzybica skóry procura solução para o mesmo problema que o Fungokiller atende"
     },
     {
-      "keyword": "grzybica paznokci",
-      "product_id": "ac-38813",
-      "volume": 27100,
-      "difficulty": 70,
-      "intent": "commercial",
-      "article_type": "guia de tratamento",
-      "angle": "Grzybica paznokci: objawy, leczenie i quando o Fungokiller pode pomóc",
+      "keyword": "grzybica",
+      "product_id": "dc-30809",
+      "volume": 5400,
+      "difficulty": 30,
+      "intent": "informational",
+      "article_type": "artigo informativo",
+      "angle": "Grzybica: objawy, przyczyny i sposoby leczenia, z opcjami wspomagającymi",
       "category": "Grzybica",
-      "why": "Quem pesquisa grzybica paznokci quer tratamento; Fungokiller cobre o tema."
-    },
-    {
-      "keyword": "grzybica stop",
-      "product_id": "ac-38813",
-      "volume": 4400,
-      "difficulty": 50,
-      "intent": "transactional",
-      "article_type": "review",
-      "angle": "Opinie o Fungokiller na grzybicę stóp: co mówią użytkownicy",
-      "category": "Grzybica",
-      "why": "Busca de grzybica stóp leva a produto antifúngico para pés."
+      "why": "Busca genérica por grzybica leva ao problema que o Dr. Merritz Multi trata"
     },
     {
       "keyword": "grzyb",
-      "product_id": "ac-38813",
+      "product_id": "dc-30809",
       "volume": 74000,
       "difficulty": 30,
       "intent": "informational",
       "article_type": "artigo informativo",
-      "angle": "Grzyb na skórze i paznokciach: rozpoznanie i szybkie kroki leczenia",
+      "angle": "Grzyb na ciele i paznokciach: jak rozpoznać zakażenie i jak je zwalczać",
       "category": "Grzybica",
-      "why": "Volume alto e dificuldade baixa; leitor que busca grzyb pode ser encaminhado a tratamento tópico."
+      "why": "Leitor que pesquisa grzyb tem o problema de infecção fúngica tratada pelo produto"
+    },
+    {
+      "keyword": "grzybica odbytu",
+      "product_id": "ac-38813",
+      "volume": 2400,
+      "difficulty": 30,
+      "intent": "informational",
+      "article_type": "artigo informativo",
+      "angle": "Grzybica odbytu: objawy, przyczyny i jak ją leczyć",
+      "category": "Grzybica",
+      "why": "Infecção fúngica localizada que o Fungokiller pode ajudar a combater"
+    },
+    {
+      "keyword": "grzybica w jamie ustnej",
+      "product_id": "ac-38813",
+      "volume": 590,
+      "difficulty": 30,
+      "intent": "informational",
+      "article_type": "artigo informativo",
+      "angle": "Grzybica w jamie ustnej (pleśniawka): objawy i domowe sposoby",
+      "category": "Grzybica",
+      "why": "Pleśniawka é grzybica que o produto atende"
+    },
+    {
+      "keyword": "infekcja grzybicza",
+      "product_id": "ac-38813",
+      "volume": 390,
+      "difficulty": 30,
+      "intent": "informational",
+      "article_type": "artigo informativo",
+      "angle": "Infekcja grzybicza: jak rozpoznać i jak ją skutecznie leczyć",
+      "category": "Grzybica",
+      "why": "Busca por infecção fúngica leva ao tratamento antifúngico oferecido"
+    },
+    {
+      "keyword": "grzybica po antybiotyku",
+      "product_id": "ac-38813",
+      "volume": 320,
+      "difficulty": 30,
+      "intent": "informational",
+      "article_type": "artigo informativo",
+      "angle": "Grzybica po antybiotyku: dlaczego występuje i jak ją leczyć",
+      "category": "Grzybica",
+      "why": "Grzybica wtórna po antybiotykach é problema que o Fungokiller trata"
     },
     {
       "keyword": "hemoroidy",
@@ -53,9 +86,9 @@
       "difficulty": 30,
       "intent": "commercial",
       "article_type": "guia de produto",
-      "angle": "Hemoroidy: jak złagodzić objawy i kiedy pomoże Proctowell",
+      "angle": "Hemoroidy: jak złagodzić objawy i kiedy warto wesprzeć leczenie preparatem",
       "category": "Hemoroidy",
-      "why": "Maior volume do nicho; leitor com hemoroidy procura alívio, Proctowell atende."
+      "why": "Quem busca hemoroidy tem exatamente o problema que o Proctowell atende"
     },
     {
       "keyword": "objawy hemoroidów",
@@ -64,20 +97,9 @@
       "difficulty": 30,
       "intent": "informational",
       "article_type": "artigo informativo",
-      "angle": "Objawy hemoroidów zewnętrznych i wewnętrznych oraz opcje ulgi",
+      "angle": "Objawy hemoroidów i sposoby ulgi w dolegliwościach",
       "category": "Hemoroidy",
-      "why": "Quem reconhece sintomas busca solução para aliviá-los; Proctowell é indicado."
-    },
-    {
-      "keyword": "świąd odbytu",
-      "product_id": "ac-38732",
-      "volume": 2900,
-      "difficulty": 50,
-      "intent": "commercial",
-      "article_type": "guia de produto",
-      "angle": "Świąd odbytu: przyczyny i preparaty łagodzące, w tym Proctowell",
-      "category": "Hemoroidy",
-      "why": "Świąd odbytu é sintoma comum de hemorroidas, levando ao produto."
+      "why": "Leitor com sintomas procura alívio, que o Proctowell oferece"
     },
     {
       "keyword": "hemoroidy wewnętrzne",
@@ -86,42 +108,53 @@
       "difficulty": 30,
       "intent": "informational",
       "article_type": "artigo informativo",
-      "angle": "Hemoroidy wewnętrzne: co warto wiedzieć i jak łagodzić dolegliwości",
+      "angle": "Hemoroidy wewnętrzne: objawy, przyczyny i leczenie",
       "category": "Hemoroidy",
-      "why": "Leitor com hemorroidas internas busca orientação e alívio local."
+      "why": "Condição tratada pelo Proctowell, buscada por quem sente sintomas"
+    },
+    {
+      "keyword": "guzki krwawnicze odbytu",
+      "product_id": "ac-38732",
+      "volume": 2900,
+      "difficulty": 30,
+      "intent": "informational",
+      "article_type": "artigo informativo",
+      "angle": "Guzki krwawnicze odbytu: co to jest i jak im zaradzić",
+      "category": "Hemoroidy",
+      "why": "Guzki krwawnicze são o tema central do produto"
     },
     {
       "keyword": "krwawiące hemoroidy",
       "product_id": "ac-38732",
       "volume": 1000,
       "difficulty": 50,
-      "intent": "commercial",
-      "article_type": "guia de tratamento",
-      "angle": "Krwawiące hemoroidy: co robić na początku i jak wspierać leczenie",
-      "category": "Hemoroidy",
-      "why": "Sangramento por hemorroidas leva a busca de tratamento e produto."
-    },
-    {
-      "keyword": "szumy uszne",
-      "product_id": "dc-34054",
-      "volume": 6600,
-      "difficulty": 30,
-      "intent": "commercial",
-      "article_type": "guia de produto",
-      "angle": "Szumy uszne: jak sobie radzić i jak Mellow Zen może wspierać słuch",
-      "category": "Słuch",
-      "why": "Quem sofre com szumy busca solução; Mellow Zen trata o tema."
-    },
-    {
-      "keyword": "szum w uszach",
-      "product_id": "dc-34054",
-      "volume": 8100,
-      "difficulty": 30,
       "intent": "informational",
       "article_type": "artigo informativo",
-      "angle": "Szum w uszach: przyczyny i metody łagodzenia dolegliwości",
-      "category": "Słuch",
-      "why": "Busca de alto volume; leva naturalmente a suplementos de apoio auditivo."
+      "angle": "Krwawiące hemoroidy: co robić i kiedy iść do lekarza",
+      "category": "Hemoroidy",
+      "why": "Sintoma de sangramento leva a busca de alívio com o Proctowell"
+    },
+    {
+      "keyword": "hemoroidy leczenie domowe",
+      "product_id": "dc-26365",
+      "volume": 70,
+      "difficulty": 50,
+      "intent": "transactional",
+      "article_type": "guia de produto",
+      "angle": "Leczenie hemoroidów w domu: sprawdzone metody i wspomaganie preparatem",
+      "category": "Hemoroidy",
+      "why": "Busca por tratamento doméstico leva ao preparat Proctowell como suporte"
+    },
+    {
+      "keyword": "świąd odbytu",
+      "product_id": "dc-26365",
+      "volume": 2900,
+      "difficulty": 50,
+      "intent": "informational",
+      "article_type": "artigo informativo",
+      "angle": "Świąd odbytu: przyczyny i skuteczne sposoby na ulgę",
+      "category": "Hemoroidy",
+      "why": "Świąd odbytu é sintoma tratado pelo Proctowell"
     },
     {
       "keyword": "dzwonienie w uszach",
@@ -130,9 +163,31 @@
       "difficulty": 30,
       "intent": "informational",
       "article_type": "artigo informativo",
-      "angle": "Dzwonienie w uszach: kiedy się martwić i jak wspierać zdrowie uszu",
+      "angle": "Dzwonienie w uszach: przyczyny i co pomaga",
       "category": "Słuch",
-      "why": "Sintoma semelhante ao zumbido; leitor busca suporte para audição."
+      "why": "Sintoma de dzwonienie leva ao Mellow Zen para saúde auditiva"
+    },
+    {
+      "keyword": "szumy uszne",
+      "product_id": "dc-34054",
+      "volume": 6600,
+      "difficulty": 30,
+      "intent": "commercial",
+      "article_type": "guia de produto",
+      "angle": "Szumy uszne: jak sobie radzić i czy suplementy mogą pomóc",
+      "category": "Słuch",
+      "why": "Quem sofre de szumy uszne busca solução que o Mellow Zen oferece"
+    },
+    {
+      "keyword": "szum w uszach",
+      "product_id": "dc-33117",
+      "volume": 8100,
+      "difficulty": 30,
+      "intent": "commercial",
+      "article_type": "guia de produto",
+      "angle": "Szum w uszach: przyczyny, objawy i wsparcie dla słuchu",
+      "category": "Słuch",
+      "why": "Busca por szum w uszach leva ao Aurivit para cuidado auditivo"
     },
     {
       "keyword": "niedosłuch",
@@ -141,9 +196,9 @@
       "difficulty": 30,
       "intent": "informational",
       "article_type": "artigo informativo",
-      "angle": "Niedosłuch: przyczyny, objawy i wsparcie dla słuchu, w tym Aurivit",
+      "angle": "Niedosłuch: objawy, przyczyny i jak wspierać słuch",
       "category": "Słuch",
-      "why": "Quem tem perda auditiva procura apoio; Aurivit é voltado para isso."
+      "why": "Problema de audição que o Aurivit trata"
     },
     {
       "keyword": "szum w uszach przyczyny",
@@ -152,31 +207,20 @@
       "difficulty": 30,
       "intent": "informational",
       "article_type": "artigo informativo",
-      "angle": "Przyczyny szumu w uszach i suplementacja wspierająca słuch",
+      "angle": "Szum w uszach: najczęstsze przyczyny i co z tym zrobić",
       "category": "Słuch",
-      "why": "Leitor que investiga causas pode buscar produto de suporte, como Aurivit."
+      "why": "Leitor que busca causas procura alívio com o Aurivit"
     },
     {
       "keyword": "wypadające włosy",
       "product_id": "dc-33513",
       "volume": 1300,
-      "difficulty": 70,
+      "difficulty": 30,
       "intent": "commercial",
       "article_type": "guia de produto",
-      "angle": "Wypadanie włosów: co pomaga i jak Tricore może wspierać porost",
+      "angle": "Wypadające włosy: przyczyny i jak wzmocnić włosy suplementem",
       "category": "Włosy",
-      "why": "Quem sofre com queda de cabelo busca tratamento; Tricore atende."
-    },
-    {
-      "keyword": "łysienie plackowate",
-      "product_id": "dc-33513",
-      "volume": 8100,
-      "difficulty": 30,
-      "intent": "informational",
-      "article_type": "artigo informativo",
-      "angle": "Łysienie plackowate: objawy, przebieg i wsparcie w odrastaniu włosów",
-      "category": "Włosy",
-      "why": "Alta busca e baixa dificuldade; leitor pode procurar apoio para crescimento capilar."
+      "why": "Quem sofre com cabelo caindo busca o Tricore"
     },
     {
       "keyword": "łysienie",
@@ -185,251 +229,9 @@
       "difficulty": 30,
       "intent": "informational",
       "article_type": "artigo informativo",
-      "angle": "Łysienie u kobiet i mężczyzn: przyczyny i metody wspierające włosy",
+      "angle": "Łysienie: rodzaje, przyczyny i metody wspomagające porost włosów",
       "category": "Włosy",
-      "why": "Tema geral de perda de cabelo com possível indicação de Tricore."
-    },
-    {
-      "keyword": "pasożyty jelitowe",
-      "product_id": "dc-32806",
-      "volume": 260,
-      "difficulty": 50,
-      "intent": "commercial",
-      "article_type": "guia de produto",
-      "angle": "Pasożyty jelitowe: objawy i jak Helmiron wspiera odrobaczanie",
-      "category": "Pasożyty",
-      "why": "Quem suspeita de parasitas busca solução de odrobaczanie; Helmiron atende."
-    },
-    {
-      "keyword": "objawy pasożytów",
-      "product_id": "dc-32806",
-      "volume": 1600,
-      "difficulty": 30,
-      "intent": "informational",
-      "article_type": "artigo informativo",
-      "angle": "Objawy pasożytów w organizmie i kiedy rozważyć odrobaczanie",
-      "category": "Pasożyty",
-      "why": "Leitor com sintomas busca diagnóstico inicial e opções de tratamento."
-    },
-    {
-      "keyword": "pasożyty",
-      "product_id": "dc-33161",
-      "volume": 2900,
-      "difficulty": 30,
-      "intent": "commercial",
-      "article_type": "guia de produto",
-      "angle": "Pasożyty w jelitach: jak oczyścić organizm i rola Clora Balance",
-      "category": "Pasożyty",
-      "why": "Busca genérica por parasitas leva a produtos de oczyszczanie jelit."
-    },
-    {
-      "keyword": "żylaki",
-      "product_id": "dc-29140",
-      "volume": 8100,
-      "difficulty": 30,
-      "intent": "commercial",
-      "article_type": "guia de produto",
-      "angle": "Żylaki nóg: objawy, profilaktyka i wsparcie krążenia z Fleboxin",
-      "category": "Żylaki",
-      "why": "Alto volume; leitor com varizes busca alívio e produto para circulação."
-    },
-    {
-      "keyword": "opuchnięte nogi",
-      "product_id": "dc-29140",
-      "volume": 5400,
-      "difficulty": 50,
-      "intent": "informational",
-      "article_type": "artigo informativo",
-      "angle": "Opuchnięte nogi: przyczyny i jak wspomóc krążenie",
-      "category": "Żylaki",
-      "why": "Sintoma comum de insuficiência venosa; Fleboxin é indicado."
-    },
-    {
-      "keyword": "ciężkie nogi",
-      "product_id": "dc-29140",
-      "volume": 880,
-      "difficulty": 50,
-      "intent": "informational",
-      "article_type": "artigo informativo",
-      "angle": "Ciężkie nogi: domowe sposoby i suplementy wspierające krążenie",
-      "category": "Żylaki",
-      "why": "Sensação de peso nas pernas leva a busca de alívio circulatório."
-    },
-    {
-      "keyword": "zapalenie pęcherza",
-      "product_id": "wv-cystobact-pl",
-      "volume": 18100,
-      "difficulty": 30,
-      "intent": "commercial",
-      "article_type": "guia de produto",
-      "angle": "Zapalenie pęcherza: objawy, domowe wsparcie i rola Cystobact",
-      "category": "Pęcherz",
-      "why": "Alto volume com dificuldade baixa; quem tem cistite busca produto de apoio."
-    },
-    {
-      "keyword": "częste oddawanie moczu",
-      "product_id": "dc-30320",
-      "volume": 5400,
-      "difficulty": 30,
-      "intent": "informational",
-      "article_type": "artigo informativo",
-      "angle": "Częste oddawanie moczu: przyczyny i wsparcie z Bladder Health",
-      "category": "Pęcherz",
-      "why": "Sintoma que pode levar à busca de suplementos para pęcherz."
-    },
-    {
-      "keyword": "ból stawów",
-      "product_id": "dc-30930",
-      "volume": 3600,
-      "difficulty": 50,
-      "intent": "commercial",
-      "article_type": "guia de produto",
-      "angle": "Ból stawów: co pomaga i jak działa Flex Sana",
-      "category": "Stawy",
-      "why": "Quem sente dor nas articulações busca alívio; Flex Sana é indicado."
-    },
-    {
-      "keyword": "ból kolana",
-      "product_id": "wv-artroflex-pl",
-      "volume": 9900,
-      "difficulty": 50,
-      "intent": "commercial",
-      "article_type": "guia de produto",
-      "angle": "Ból kolana: przyczyny, ćwiczenia i wsparcie z Artroflex Active",
-      "category": "Stawy",
-      "why": "Alto volume; leitor com dor no joelho busca suplemento articular."
-    },
-    {
-      "keyword": "ból kolana po bieganiu",
-      "product_id": "wv-artroflex-cream-pl",
-      "volume": 880,
-      "difficulty": 50,
-      "intent": "commercial",
-      "article_type": "guia de produto",
-      "angle": "Ból kolana po bieganiu: jak ulżyć i rola kremu Artroflex Cream",
-      "category": "Stawy",
-      "why": "Corredores com dor no joelho procuram creme de alívio local."
-    },
-    {
-      "keyword": "ból kolana w nocy",
-      "product_id": "dc-34045",
-      "volume": 1000,
-      "difficulty": 30,
-      "intent": "commercial",
-      "article_type": "guia de produto",
-      "angle": "Ból kolana w nocy: przyczyny i wsparcie stawów z Hondrovix",
-      "category": "Stawy",
-      "why": "Dor noturna no joelho leva a busca de suplemento para cartilagem."
-    },
-    {
-      "keyword": "ruchomość stawów",
-      "product_id": "dc-30930",
-      "volume": 30,
-      "difficulty": 30,
-      "intent": "informational",
-      "article_type": "artigo informativo",
-      "angle": "Ruchomość stawów: ćwiczenia i wsparcie ruchomości z Flex Sana",
-      "category": "Stawy",
-      "why": "Quem quer mais mobilidade procura suplementos como Flex Sana."
-    },
-    {
-      "keyword": "chrząstka stawowa",
-      "product_id": "dc-33249",
-      "volume": 480,
-      "difficulty": 30,
-      "intent": "informational",
-      "article_type": "artigo informativo",
-      "angle": "Chrząstka stawowa: jak ją wspierać i rola kolagenu",
-      "category": "Stawy",
-      "why": "Leitor preocupado com cartilagem busca kolagen para stawy."
-    },
-    {
-      "keyword": "kolagen na stawy",
-      "product_id": "dc-33249",
-      "volume": 27100,
-      "difficulty": 70,
-      "intent": "commercial",
-      "article_type": "guia de produto",
-      "angle": "Kolagen na stawy: jak wybrać i czy Collagen Complex pomaga",
-      "category": "Stawy",
-      "why": "Busca direta de kolagen para articulações; Collagen Complex atende."
-    },
-    {
-      "keyword": "zdrowe stawy",
-      "product_id": "dc-34045",
-      "volume": null,
-      "difficulty": null,
-      "intent": "informational",
-      "article_type": "artigo informativo",
-      "angle": "Jak dbać o zdrowe stawy na co dzień i kiedy wesprzeć je suplementacją",
-      "category": "Stawy",
-      "why": "Tema geral de saúde articular que pode levar a Hondrovix."
-    },
-    {
-      "keyword": "hemoroidy leczenie domowe",
-      "product_id": "dc-26365",
-      "volume": 70,
-      "difficulty": 50,
-      "intent": "informational",
-      "article_type": "artigo informativo",
-      "angle": "Hemoroidy leczenie domowe: co działa i kiedy sięgnąć po Proctowell",
-      "category": "Hemoroidy",
-      "why": "Quem busca tratamento caseiro pode ser levado ao produto de apoio."
-    },
-    {
-      "keyword": "krwawienie z odbytu",
-      "product_id": "dc-26365",
-      "volume": 5400,
-      "difficulty": 30,
-      "intent": "informational",
-      "article_type": "artigo informativo",
-      "angle": "Krwawienie z odbytu: kiedy to hemoroidy i jak sobie pomóc",
-      "category": "Hemoroidy",
-      "why": "Sintoma que pode levar à busca de Proctowell como apoio."
-    },
-    {
-      "keyword": "ból przy wypróżnianiu",
-      "product_id": "dc-26365",
-      "volume": 480,
-      "difficulty": 30,
-      "intent": "informational",
-      "article_type": "artigo informativo",
-      "angle": "Ból przy wypróżnianiu: przyczyny i łagodzenie dolegliwości",
-      "category": "Hemoroidy",
-      "why": "Dor evacuatória frequentemente associada a hemorroidas; Proctowell é indicado."
-    },
-    {
-      "keyword": "zdrowie oczu",
-      "product_id": "dc-34314",
-      "volume": 140,
-      "difficulty": 30,
-      "intent": "informational",
-      "article_type": "artigo informativo",
-      "angle": "Zdrowie oczu na co dzień: nawyki i wsparcie z Optivex Forte",
-      "category": "Wzrok",
-      "why": "Quem cuida da visão pode ser apresentado a suplemento para olhos."
-    },
-    {
-      "keyword": "zmęczone oczy",
-      "product_id": "dc-34314",
-      "volume": 720,
-      "difficulty": 50,
-      "intent": "commercial",
-      "article_type": "guia de produto",
-      "angle": "Zmęczone oczy od ekranu: jak ulżyć i rola Optivex Forte",
-      "category": "Wzrok",
-      "why": "Leitor com fadiga visual busca alívio e suplemento de apoio."
-    },
-    {
-      "keyword": "suche oczy",
-      "product_id": "dc-34314",
-      "volume": 320,
-      "difficulty": 50,
-      "intent": "commercial",
-      "article_type": "guia de produto",
-      "angle": "Suche oczy: przyczyny i jak Optivex Forte może pomóc",
-      "category": "Wzrok",
-      "why": "Sintoma de olho seco leva a produto de apoio à saúde ocular."
+      "why": "Busca por łysienie leva à solução de porost oferecida pelo Tricore"
     }
   ]
 }
