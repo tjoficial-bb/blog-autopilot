@@ -1,6 +1,6 @@
 {
   "fonte": "dataforseo",
-  "criado": "2026-12-18T00:11:37",
+  "criado": "2026-12-18T00:37:06",
   "pautas": [
     {
       "keyword": "rodilla",
@@ -9,9 +9,9 @@
       "difficulty": 30,
       "intent": "informational",
       "article_type": "guia",
-      "angle": "Dolor de rodilla: causas, cuándo preocuparse y cómo aliviarlo con gel y ejercicios suaves",
+      "angle": "Dolor de rodilla: causas y cómo aliviarlo con un gel articular como Fisio Forte Gel, junto con ejercicios para la rodilla",
       "category": "Articulaciones",
-      "why": "Quien busca rodilla suele tener dolor o molestia; el gel Fisio Forte Gel encaja como alivio local junto a ejercicios para la rodilla."
+      "why": "Quien busca información sobre la rodilla suele tener dolor o molestias y puede encontrar en el gel una solución de alivio local"
     },
     {
       "keyword": "dolor en la rodilla",
@@ -20,75 +20,75 @@
       "difficulty": 30,
       "intent": "commercial",
       "article_type": "review",
-      "angle": "Fisio Forte Gel para el dolor de rodilla: qué es, cómo se usa y para quién sirve",
+      "angle": "Fisio Forte Gel para el dolor en la rodilla: qué contiene, para quién es y cómo usarlo",
       "category": "Articulaciones",
-      "why": "El lector con dolor de rodilla busca solución concreta; el producto es un gel específico para rodilla."
+      "why": "El lector busca alivio del dolor de rodilla y el gel está diseñado para aplicarse en la zona afectada"
     },
     {
       "keyword": "artrosis",
       "product_id": "dc-30215",
       "volume": 27100,
       "difficulty": 30,
+      "intent": "commercial",
+      "article_type": "review",
+      "angle": "Artronol para la artrosis: cuándo considerarlo como apoyo para el cartílago y el movimiento",
+      "category": "Articulaciones",
+      "why": "La artrosis desgasta el cartílago y Artronol está orientado a la salud del cartílago y las articulaciones"
+    },
+    {
+      "keyword": "gonartrosis",
+      "product_id": "dc-30215",
+      "volume": 5400,
+      "difficulty": 30,
       "intent": "informational",
       "article_type": "guia",
-      "angle": "Artrosis: síntomas, cartílago y opciones de apoyo articular como Artronol",
+      "angle": "Gonartrosis de rodilla: síntomas, causas y apoyo nutricional para el cartílago con Artronol",
       "category": "Articulaciones",
-      "why": "La artrosis desgasta el cartílago y Artronol menciona artrosis y cartílago entre sus temas, por lo que el lector puede llegar a la recomendación."
+      "why": "La gonartrosis es artrosis de rodilla; quien la investiga busca opciones para proteger el cartílago articular"
     },
     {
       "keyword": "cartílago",
-      "product_id": "dc-30215",
+      "product_id": "dc-32857",
       "volume": 4400,
       "difficulty": 30,
       "intent": "informational",
       "article_type": "guia",
-      "angle": "Cómo cuidar el cartílago de las articulaciones y qué suplementos ayudan",
+      "angle": "Cómo cuidar el cartílago de las articulaciones y el papel de Flexosamine PRO",
       "category": "Articulaciones",
-      "why": "Quien busca cartílago se preocupa por la salud articular; Artronol está orientado a cartílago."
+      "why": "Quien se preocupa por el cartílago busca soluciones de soporte articular, que es lo que ofrece Flexosamine PRO"
     },
     {
-      "keyword": "gonartrosis",
+      "keyword": "ligamento cruzado anterior",
       "product_id": "wv-osteonova-es",
-      "volume": 5400,
+      "volume": 3600,
       "difficulty": 30,
-      "intent": "commercial",
-      "article_type": "review",
-      "angle": "Osteonova para la gonartrosis: cuándo considerarlo y qué esperar",
+      "intent": "informational",
+      "article_type": "guia",
+      "angle": "Lesiones de ligamento cruzado y rodilla: recuperación y apoyo articular con Osteonova",
       "category": "Articulaciones",
-      "why": "La gonartrosis es artrosis de rodilla y Osteonova cubre cartílago, huesos y rodilla."
+      "why": "Tras una lesión de rodilla el lector busca recuperación; Osteonova apoya cartílago y huesos de la rodilla"
     },
     {
-      "keyword": "artrosis rodilla",
-      "product_id": "wv-artroflex-es",
-      "volume": 6600,
+      "keyword": "tendinitis rotuliana",
+      "product_id": "wv-artroflex-cream-es",
+      "volume": 5400,
       "difficulty": 50,
       "intent": "commercial",
       "article_type": "review",
-      "angle": "Artroflex Active para la artrosis de rodilla: opciones y cómo elegir",
+      "angle": "Crema Artroflex para la tendinitis rotuliana y el dolor muscular de la rodilla",
       "category": "Articulaciones",
-      "why": "Quien tiene artrosis de rodilla busca alivio articular; Artroflex Active incluye artrosis y rodilla."
+      "why": "La tendinitis rotuliana provoca dolor en la rodilla que una crema tópica puede aliviar localmente"
     },
     {
-      "keyword": "artrosis degenerativa",
-      "product_id": "dc-25018",
-      "volume": 880,
+      "keyword": "dolor muscular",
+      "product_id": "wv-artroflex-cream-es",
+      "volume": 1600,
       "difficulty": 30,
-      "intent": "informational",
-      "article_type": "guia",
-      "angle": "Artrosis degenerativa: qué la provoca y cómo apoyar tus articulaciones día a día",
+      "intent": "transactional",
+      "article_type": "review",
+      "angle": "Crema Artroflex para el dolor muscular: cómo aplicarla y cuándo usarla",
       "category": "Articulaciones",
-      "why": "La artrosis degenerativa es un desgaste articular que Flexosamine aborda con salud articular y rodilla."
-    },
-    {
-      "keyword": "osteoartritis",
-      "product_id": "wv-osteonova-es",
-      "volume": 2400,
-      "difficulty": 30,
-      "intent": "informational",
-      "article_type": "guia",
-      "angle": "Osteoartritis: síntomas, diferencias con la artritis y apoyo articular",
-      "category": "Articulaciones",
-      "why": "La osteoartritis afecta cartílago y huesos, temas centrales de Osteonova."
+      "why": "Quien tiene dolor muscular busca una crema de alivio local, que es el uso principal de Artroflex Cream"
     }
   ]
 }
