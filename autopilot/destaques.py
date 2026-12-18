@@ -1,0 +1,90 @@
+"""Auditoria dos 'destaques' que o artigo pode ter no Google: logo, imagem, titulo/descricao, FAQ, video, estrelas.
+
+Abre cada artigo publicado (a pagina real, como o Google ve) e confere o que existe. Grava data/<blog>/destaques.json.
+Estrelas so valem com avaliacao real (o Google pune estrela inventada): aqui so conta se ja existir no site.
+"""
+from __future__ import annotations
+
+import json
+import re
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime
+
+import requests
+
+from .config import Blog
+from .storage import read_json, write_json
+
+UA = {"User-Agent": "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)"}
+
+
+def _tipos(node, out: set) -> None:
+    if isinstance(node, dict):
+        t = node.get("@type")
+        for x in (t if isinstance(t, list) else [t]):
+            if x:
+                out.add(str(x))
+        for v in node.values():
+            _tipos(v, out)
+    elif isinstance(node, list):
+        for v in node:
+            _tipos(v, out)
+
+
+def _um(url: str) -> dict:
+    r = {"url": url}
+    try:
+        resp = requests.get(url, headers=UA, timeout=25)
+        html = resp.text
+    except Exception as e:  # noqa: BLE001
+        return {**r, "erro": str(e)[:80]}
+    tipos: set = set()
+    for m in re.finditer(r'<script[^>]*application/ld\+json[^>]*>(.*?)</script>', html, re.S | re.I):
+        try:
+            _tipos(json.loads(m.group(1)), tipos)
+        except Exception:  # noqa: BLE001
+            r["json_ld_invalido"] = True
+    meta = lambda rx: (re.search(rx, html, re.I | re.S) or [None, ""])[1]
+    titulo = meta(r"<title[^>]*>(.*?)</title>").strip()
+    desc = meta(r'<meta[^>]+name=["\']description["\'][^>]+content=["\'](.*?)["\']')
+    r.update({
+        "tipos": sorted(tipos),
+        "titulo": len(re.sub(r"&[a-z#0-9]+;", "x", titulo)),
+        "descricao": len(desc),
+        "og_image": bool(meta(r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\'](.*?)["\']')),
+        "imagem_grande": "max-image-preview:large" in html,
+        "favicon": bool(re.search(r'rel=["\'](shortcut )?icon["\']', html, re.I)),
+        "video": bool(re.search(r"<iframe[^>]+(youtube|youtu\.be|vimeo)|<video[ >]", html, re.I)),
+        "estrelas_visiveis": bool(re.search(r"aggregateRating|ratingValue", html)),
+        "faq_visivel": bool(re.search(r"<h[23][^>]*>[^<]*(FAQ|Häufige Fragen|Preguntas frecuentes|Questions fréquentes|Perguntas frequentes|Często zadawane|Frequently asked)", html, re.I)),
+    })
+    return r
+
+
+def rodar(blog: Blog, limite: int = 120) -> str:
+    seo = read_json(blog.data_dir / "seo.json", {})
+    urls = [p["url"] for p in (seo.get("posts") or []) if p.get("url")][:limite]
+    if not urls:
+        return "sem artigos"
+    with ThreadPoolExecutor(6) as ex:
+        res = list(ex.map(_um, urls))
+    ok = [x for x in res if "erro" not in x]
+    cont = lambda f: sum(1 for x in ok if f(x))
+    resumo = {
+        "artigos": len(ok),
+        "article": cont(lambda x: "Article" in x["tipos"] or "BlogPosting" in x["tipos"]),
+        "faq": cont(lambda x: "FAQPage" in x["tipos"]),
+        "faq_no_texto_sem_schema": cont(lambda x: x["faq_visivel"] and "FAQPage" not in x["tipos"]),
+        "breadcrumb": cont(lambda x: "BreadcrumbList" in x["tipos"]),
+        "organizacao_logo": cont(lambda x: "Organization" in x["tipos"]),
+        "video_na_pagina": cont(lambda x: x["video"]),
+        "video_com_schema": cont(lambda x: x["video"] and "VideoObject" in x["tipos"]),
+        "estrelas": cont(lambda x: x["estrelas_visiveis"]),
+        "og_image": cont(lambda x: x["og_image"]),
+        "imagem_grande": cont(lambda x: x["imagem_grande"]),
+        "favicon": cont(lambda x: x["favicon"]),
+        "titulo_ok": cont(lambda x: 30 <= x["titulo"] <= 60),
+        "descricao_ok": cont(lambda x: 70 <= x["descricao"] <= 160),
+    }
+    write_json(blog.data_dir / "destaques.json", {"atualizado": datetime.now().isoformat(timespec="seconds"), "resumo": resumo, "paginas": res})
+    return json.dumps(resumo)
