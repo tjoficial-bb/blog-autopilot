@@ -78,7 +78,7 @@ def _consultas(blog: Blog) -> list[tuple[str, str]]:
         ideias = []
     base = (temas[:3] + ideias[:5])[:7]
     padroes = [q for q, t in B.BUSCAS.get(blog.language_code, B.BUSCAS["en"]) if t == "recursos"][:2]
-    return [(t, p) for t in base for p in padroes][:10]
+    return [(t, p) for t in base for p in padroes][:16]
 
 
 def rodar(blog: Blog, maximo: int = 15) -> list[str]:
@@ -98,7 +98,7 @@ def rodar(blog: Blog, maximo: int = 15) -> list[str]:
                 cands[d] = {**it, "dominio": d, "tipo": "quebrado", "tema": tema}
         except Exception as e:  # noqa: BLE001
             log(blog.data_dir, f"links-quebrados serp: {str(e)[:80]}")
-    lista = list(cands.values())[:70]
+    lista = list(cands.values())[:110]
     with ThreadPoolExecutor(8) as ex:
         lista = list(ex.map(_mortos_da_pagina, lista))
     com_mortos = [c for c in lista if c.get("mortos") and not c.get("erro")]
