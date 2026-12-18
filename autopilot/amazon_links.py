@@ -47,7 +47,11 @@ def auditar(blog: Blog, corrigir: bool = True) -> str:
     linhas, total_dir, total_busca, total_ok = [], 0, 0, 0
     cache: dict[str, tuple[str, str]] = {}
     for p in wp.all_posts():
-        raw = wp.get_post(p["id"])["content"]["raw"]
+        try:
+            raw = wp.get_post(p["id"])["content"]["raw"]
+        except Exception as e:  # noqa: BLE001  post que responde erro 500: pula e segue
+            linhas.append(f"{p['link']}: PULADO ({str(e)[:60]})")
+            continue
         if "amazon." not in raw or "bap-lx" not in raw:
             continue
         diretos = set(DIRETO.findall(raw))
@@ -73,7 +77,11 @@ def auditar(blog: Blog, corrigir: bool = True) -> str:
                     total_ok += 1
             novo, nfig = FIGURA.subn("", novo)
             if novo != raw:
-                wp.update_post(p["id"], {"content": novo})
+                try:
+                    wp.update_post(p["id"], {"content": novo})
+                except Exception as e:  # noqa: BLE001
+                    linhas.append(f"{p['link']}: NAO SALVOU ({str(e)[:60]})")
+                    continue
         linhas.append(f"{p['link']}: {len(diretos)} diretos, {len(buscas)} de busca"
                       + (f", {trocou} trocados por link direto, {nfig} foto(s) de banco removida(s)" if corrigir else ""))
     ruins = [n for n, (a, _) in cache.items() if not a]
