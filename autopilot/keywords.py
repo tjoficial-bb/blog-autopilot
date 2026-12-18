@@ -217,10 +217,36 @@ def pop_item(blog: Blog, keyword: str) -> None:
     write_json(blog.data_dir / "queue.json", queue)
 
 
+def traduzir_tema(blog: Blog, tema: str) -> list[str]:
+    """Tema digitado em portugues -> como as pessoas buscam isso no idioma/pais do blog (1 a 3 termos; o 1o e o principal)."""
+    if blog.language_code.startswith("pt") or not tema.strip():
+        return [tema]
+    from . import llm
+    from .videos import LANG
+    idioma = LANG.get(blog.language_code, blog.language_code)
+    try:
+        r = llm.structured(
+            f"Tema digitado pelo dono do site (provavelmente em portugues): \"{tema}\".\n"
+            f"Dê de 1 a 3 termos de busca que as pessoas REALMENTE digitam no Google em {idioma} ({blog.country}) sobre esse assunto, "
+            "o mais natural/popular primeiro. Se o tema ja estiver em " + idioma + ", mantenha-o. So os termos, sem explicar.",
+            {"type": "object", "properties": {"termos": {"type": "array", "items": {"type": "string"}}},
+             "required": ["termos"], "additionalProperties": False}, max_tokens=200, tag="nicho-traducao")
+        t = [x.strip() for x in r.get("termos", []) if x and x.strip()]
+        return t[:3] or [tema]
+    except Exception as e:  # noqa: BLE001
+        print(f"traducao do tema falhou: {str(e)[:100]}")
+        return [tema]
+
+
 def niche_research(blog: Blog, theme: str) -> dict[str, Any]:
     """Pesquisa de nicho: tema amplo -> palavras com volume e pouca concorrencia (DataForSEO)."""
     from . import dataforseo
-    seeds = [theme] + autocomplete(theme, blog.language_code, blog.country)[:19]
+    termos = traduzir_tema(blog, theme)
+    seeds = list(termos)
+    for t in termos[:2]:
+        seeds += autocomplete(t, blog.language_code, blog.country)[:12]
+    seeds = list(dict.fromkeys(seeds))[:25]
+    theme_orig, theme = theme, termos[0]
     opps = None
     if dataforseo.enabled():
         try:
@@ -236,7 +262,7 @@ def niche_research(blog: Blog, theme: str) -> dict[str, Any]:
         for i in ideias:
             print(f"autocomplete: {i}")
         return {"tema": theme, "aviso": "sem volume (DataForSEO indisponivel)", "ideias": ideias}
-    result = {"tema": theme, "blog": blog.key, "pais": blog.country, "criado": now(), "ideias": opps}
+    result = {"tema": theme, "tema_original": theme_orig, "termos": termos, "blog": blog.key, "pais": blog.country, "criado": now(), "ideias": opps}
     safe = "".join(ch if ch.isalnum() else "-" for ch in theme.lower())[:40]
     write_json(blog.data_dir / f"nicho-{safe}.json", result)
     return result
