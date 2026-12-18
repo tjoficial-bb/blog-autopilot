@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Blog Autopilot Helper
  * Description: Blog Autopilot: campos SEO (Rank Math/Yoast/All in One SEO) pela API, barra de CTA no celular, robots.txt liberado para IAs, /llms.txt e aviso IndexNow (Bing/ChatGPT) ao publicar.
- * Version: 3.6
+ * Version: 3.7
  *
  * Instalacao: envie este arquivo para wp-content/mu-plugins/ (crie a pasta se nao existir).
  * Ou compacte em .zip e instale em Plugins > Adicionar novo > Enviar plugin.
@@ -19,7 +19,7 @@ if (defined('BAP_CARREGADO') || function_exists('bap_indexnow_key')) {
     return;
 }
 define('BAP_CARREGADO', __FILE__);
-defined('BAP_VERSION') || define('BAP_VERSION', '3.6');
+defined('BAP_VERSION') || define('BAP_VERSION', '3.7');
 // Seguranca: se este arquivo causar um erro fatal, volta sozinho para a copia anterior (.bak) no proximo acesso
 register_shutdown_function(function () {
     $e = error_get_last();
@@ -1342,8 +1342,22 @@ add_action('wp_head', function () {
     if ($desc) echo '<meta property="og:description" content="' . esc_attr($desc) . '">' . "\n";
     echo '<meta property="og:url" content="' . esc_url($url) . '">' . "\n";
     echo '<meta property="og:site_name" content="' . esc_attr(get_bloginfo('name')) . '">' . "\n";
+    if (is_singular('post') && !is_front_page()) {  // data de publicacao/atualizacao: o Google mostra a data no resultado
+        $pp = get_queried_object();
+        echo '<meta property="article:published_time" content="' . esc_attr(get_the_date('c', $pp)) . '">' . "\n";
+        echo '<meta property="article:modified_time" content="' . esc_attr(get_the_modified_date('c', $pp)) . '">' . "\n";
+        echo '<meta property="og:updated_time" content="' . esc_attr(get_the_modified_date('c', $pp)) . '">' . "\n";
+    }
     if ($img) {
         echo '<meta property="og:image" content="' . esc_url($img) . '">' . "\n";
+        if (is_singular() && has_post_thumbnail(get_queried_object())) {
+            $im = wp_get_attachment_image_src(get_post_thumbnail_id(get_queried_object()), 'full');
+            if ($im) {
+                echo '<meta property="og:image:width" content="' . (int) $im[1] . '">' . "\n";
+                echo '<meta property="og:image:height" content="' . (int) $im[2] . '">' . "\n";
+            }
+            echo '<meta property="og:image:alt" content="' . esc_attr(wp_strip_all_tags(get_the_title(get_queried_object()))) . '">' . "\n";
+        }
         echo '<meta name="twitter:card" content="summary_large_image">' . "\n";
         echo '<meta name="twitter:image" content="' . esc_url($img) . '">' . "\n";
     }
