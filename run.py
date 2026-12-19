@@ -1345,6 +1345,16 @@ def main() -> None:
             except Exception as e:  # noqa: BLE001
                 print(f"[{key}] erro: {str(e)[:200]}")
         raise SystemExit(0)
+    if args.acao == "https-teste" and (args.kw or "") in ("redir404", "redir404-plano"):  # 404 antigos viram 301 para o artigo mais parecido
+        from autopilot import redirecionar_404 as _r4
+        for key, b in blogs.items():
+            if args.blog not in (None, "", "todos") and key != args.blog:
+                continue
+            try:
+                print(f"[{key}] 404:", _r4.rodar(b, aplicar=args.kw == "redir404"), flush=True)
+            except Exception as e:  # noqa: BLE001
+                print(f"[{key}] erro redir404: {str(e)[:200]}")
+        raise SystemExit(0)
     if args.acao == "https-teste" and (args.kw or "") == "robots":  # mostra o robots.txt de cada site
         import requests as _rq2
         for key, b in blogs.items():
