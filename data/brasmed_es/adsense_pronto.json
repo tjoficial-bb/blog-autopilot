@@ -1,9 +1,9 @@
 {
-  "atualizado": "2026-12-19T17:57:40",
+  "atualizado": "2026-12-19T17:56:32",
   "publicados": 66,
   "meta": 30,
-  "pct": 100,
-  "pronto": true,
+  "pct": 32,
+  "pronto": false,
   "itens": [
     {
       "id": "artigos",
@@ -22,50 +22,50 @@
     {
       "id": "pg_sobre",
       "rotulo": "Página: Quiénes somos",
-      "ok": true,
-      "detalhe": "https://brasmed.es/quienes-somos/",
+      "ok": false,
+      "detalhe": "falta",
       "peso": 2,
-      "criavel": false
+      "criavel": true
     },
     {
       "id": "pg_contato",
       "rotulo": "Página: Contacto",
-      "ok": true,
-      "detalhe": "https://brasmed.es/contacto/",
+      "ok": false,
+      "detalhe": "falta",
       "peso": 2,
-      "criavel": false
+      "criavel": true
     },
     {
       "id": "pg_privacidade",
       "rotulo": "Página: Política de Privacidad",
-      "ok": true,
-      "detalhe": "https://brasmed.es/politica-de-privacidad/",
+      "ok": false,
+      "detalhe": "falta",
       "peso": 2,
-      "criavel": false
+      "criavel": true
     },
     {
       "id": "pg_termos",
       "rotulo": "Página: Términos de Uso y Aviso Legal",
-      "ok": true,
-      "detalhe": "https://brasmed.es/terminos-de-uso-y-aviso-legal/",
+      "ok": false,
+      "detalhe": "falta",
       "peso": 2,
-      "criavel": false
+      "criavel": true
     },
     {
       "id": "pg_afiliados",
       "rotulo": "Página: Divulgación de Afiliados",
-      "ok": true,
-      "detalhe": "https://brasmed.es/divulgacion-de-afiliados/",
+      "ok": false,
+      "detalhe": "falta",
       "peso": 2,
-      "criavel": false
+      "criavel": true
     },
     {
       "id": "pg_cookies",
       "rotulo": "Página: Política de Cookies",
-      "ok": true,
-      "detalhe": "https://brasmed.es/politica-de-cookies/",
+      "ok": false,
+      "detalhe": "falta",
       "peso": 2,
-      "criavel": false
+      "criavel": true
     },
     {
       "id": "https",
@@ -75,31 +75,10 @@
       "peso": 1
     },
     {
-      "id": "noindex",
-      "rotulo": "Site aberto para o Google (sem noindex)",
-      "ok": true,
-      "detalhe": "ok",
-      "peso": 3
-    },
-    {
-      "id": "menu",
-      "rotulo": "Páginas obrigatórias ligadas no menu ou no rodapé",
-      "ok": true,
-      "detalhe": "6 de 6 aparecem na página inicial; coloque no menu ou rodapé (Aparência > Menus)",
-      "peso": 1
-    },
-    {
-      "id": "robots",
-      "rotulo": "robots.txt não bloqueia o site",
-      "ok": true,
-      "detalhe": "ok",
-      "peso": 2
-    },
-    {
       "id": "sitemap",
       "rotulo": "Mapa do site (sitemap) disponível",
-      "ok": true,
-      "detalhe": "https://brasmed.es/wp-sitemap.xml",
+      "ok": false,
+      "detalhe": "não encontrei",
       "peso": 1
     },
     {
