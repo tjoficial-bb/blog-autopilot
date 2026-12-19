@@ -1307,6 +1307,43 @@ def main() -> None:
                 print(f"[{key}] ERRO limpar: {traceback.format_exc()[-300:]}")
         return
 
+    if args.acao == "https-teste" and (args.kw or "") == "gsc":  # diagnostico do Search Console: sitemaps com erro + inspecao de uma amostra de URLs
+        from autopilot import seo_data as _sd
+        from autopilot.wordpress import WordPress as _WP
+        import collections as _co
+        _svc = _sd._gsc()
+        for key, b in blogs.items():
+            if args.blog not in (None, "", "todos") and key != args.blog:
+                continue
+            try:
+                prop = b.gsc_property
+                print(f"[{key}] propriedade: {prop}")
+                for sm in (_svc.sitemaps().list(siteUrl=prop).execute().get("sitemap") or []):
+                    print(f"[{key}] sitemap {sm.get('path')} erros={sm.get('errors')} avisos={sm.get('warnings')} pendente={sm.get('isPending')} enviado={sm.get('lastSubmitted','')[:10]} lido={sm.get('lastDownloaded','')[:10]}")
+                    for c in sm.get("contents") or []:
+                        print(f"[{key}]   {c.get('type')}: enviados={c.get('submitted')} indexados={c.get('indexed')}")
+                posts = _WP(b).all_posts()
+                urls = [b.url.rstrip("/") + "/"] + [p["link"] for p in posts[:60]]
+                cont = _co.Counter(); ex = {}
+                for u in urls:
+                    try:
+                        r_ = _svc.urlInspection().index().inspect(body={"inspectionUrl": u, "siteUrl": prop}).execute()["inspectionResult"]
+                        st = r_.get("indexStatusResult", {})
+                        k = f"{st.get('verdict')} | {st.get('coverageState')}"
+                        extra = [x for x in (st.get("robotsTxtState"), st.get("indexingState"), st.get("pageFetchState")) if x and not x.endswith("ALLOWED") and x not in ("PASS", "SUCCESSFUL", "INDEXING_ALLOWED")]
+                        if extra: k += " | " + ",".join(extra)
+                        for nm in ("mobileUsabilityResult", "richResultsResult"):
+                            v = r_.get(nm, {})
+                            if v.get("verdict") not in (None, "PASS", "VERDICT_UNSPECIFIED"):
+                                k += f" | {nm[:6]}:{v.get('verdict')}" + "".join(" " + (i.get("issueType") or i.get("rating", "")) for i in (v.get("issues") or [])[:2])
+                        cont[k] += 1; ex.setdefault(k, u)
+                    except Exception as e:  # noqa: BLE001
+                        cont["ERRO API: " + str(e)[:90]] += 1
+                for k, n in cont.most_common():
+                    print(f"[{key}] {n}x {k}  ex: {ex.get(k, '')}")
+            except Exception as e:  # noqa: BLE001
+                print(f"[{key}] erro: {str(e)[:200]}")
+        raise SystemExit(0)
     if args.acao == "https-teste" and (args.kw or "") == "robots":  # mostra o robots.txt de cada site
         import requests as _rq2
         for key, b in blogs.items():
