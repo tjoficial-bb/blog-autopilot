@@ -103,7 +103,7 @@ SCHEMA = {"type": "object", "properties": {
     "required": ["pular", "titulo", "resposta"], "additionalProperties": False}
 
 
-def perguntas(blog: Blog, aplicar: bool = True, maximo: int = 10, palavras: int = 6) -> str:
+def perguntas(blog: Blog, aplicar: bool = True, maximo: int = 10, palavras: int = 6, forcar: bool = False) -> str:
     if blog.get("tipo") == "local":
         return "site local: pulado"
     linhas = _dados(blog, 90)
@@ -112,19 +112,24 @@ def perguntas(blog: Blog, aplicar: bool = True, maximo: int = 10, palavras: int 
     arq = blog.data_dir / "perguntas.json"
     feito = read_json(arq, {"itens": []})
     ja = {x["q"] for x in feito["itens"]}
-    cand = [r for r in linhas if len(r["query"].split()) >= palavras and r["impressoes"] >= 5 and r["ctr"] < 1 and r["posicao"] <= 50
-            and r["query"] not in ja and not PROIBIDOS.search(r["query"])]
+    vols = read_json(blog.data_dir / "volumes_google.json", {}).get("palavras", {}) if forcar else {}
+    if forcar:  # buscas grandes (volume do Planejador do Google) em que o site aparece fora do top 10
+        cand = [r for r in linhas if vols.get(r["query"], {}).get("vol", 0) >= 5000 and r["posicao"] > 10 and r["query"] not in ja
+                and not PROIBIDOS.search(r["query"])]
+    else:
+        cand = [r for r in linhas if len(r["query"].split()) >= palavras and r["impressoes"] >= 5 and r["ctr"] < 1 and r["posicao"] <= 50
+                and r["query"] not in ja and not PROIBIDOS.search(r["query"])]
     cand.sort(key=lambda r: (0 if 8 <= r["posicao"] <= 15 else 1, -r["impressoes"]))
     wp = WordPress(blog)
     por_link = {p["link"].rstrip("/"): p for p in wp.all_posts()}
     feitos = 0
-    usadas: set[str] = set()
+    usadas: dict[str, int] = {}
     for r in cand:
         if feitos >= maximo:
             break
         link = r["page"].rstrip("/")
         p = por_link.get(link)
-        if not p or link in usadas:
+        if not p or usadas.get(link, 0) >= (2 if forcar else 1):
             continue
         try:
             raw = wp.get_post(p["id"])["content"]["raw"]
@@ -147,11 +152,14 @@ def perguntas(blog: Blog, aplicar: bool = True, maximo: int = 10, palavras: int 
             if aplicar:
                 from html import escape
                 bloco = f'<h2 class="bap-pq">{escape(item["titulo"])}</h2><p>{escape(item["resposta"])}</p>'
-                novo, n = re.subn(r"</p>", "</p>" + bloco, raw, count=1)
+                pos_p = [m.end() for m in re.finditer(r"</p>", raw)]
+                alvo_p = pos_p[min(len(pos_p) - 1, 2 * usadas.get(link, 0))] if pos_p else -1
+                n = 1 if alvo_p >= 0 else 0
+                novo = raw[:alvo_p] + bloco + raw[alvo_p:] if n else raw
                 if n:
                     wp.update_post(p["id"], {"content": novo})
                     item["feito"] = True
-                    usadas.add(link)
+                    usadas[link] = usadas.get(link, 0) + 1
                     feitos += 1
         feito["itens"].append(item)
     write_json(arq, feito)

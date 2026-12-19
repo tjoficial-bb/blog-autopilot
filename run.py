@@ -1239,7 +1239,7 @@ def main() -> None:
                 continue
             try:
                 ap_ = "plano" not in (args.kw or "")
-                print(f"[{key}]", (lacunas.lacunas if args.acao == "lacunas" else lacunas.perguntas)(b, aplicar=ap_))
+                print(f"[{key}]", (lacunas.lacunas(b, aplicar=ap_) if args.acao == "lacunas" else lacunas.perguntas(b, aplicar=ap_, forcar="reforcar" in (args.kw or ""))))
             except Exception:  # noqa: BLE001
                 print(f"[{key}] ERRO {args.acao}: {traceback.format_exc()[-300:]}")
         return
