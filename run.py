@@ -1297,6 +1297,16 @@ def main() -> None:
         return
 
     if args.acao == "https-teste":
+        import requests as _rq0
+        _t = args.kw or ""
+        if _t.startswith("http"):  # teste de uma URL: --kw "https://..."
+            for _u in (_t, _t.replace("https://", "http://", 1)):
+                try:
+                    _r = _rq0.get(_u, timeout=25, allow_redirects=True, headers={"User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148"})
+                    print(f"TESTE {_u[:60]}: {_r.status_code} -> {_r.url[:140]} | historico {[x.status_code for x in _r.history]}", flush=True)
+                except Exception as _e:  # noqa: BLE001
+                    print(f"TESTE {_u[:60]}: FALHOU {type(_e).__name__} {str(_e)[:140]}", flush=True)
+            return
         import re as _re
         import requests as _rq
         from urllib.parse import urlparse as _up
