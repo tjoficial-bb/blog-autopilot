@@ -11,8 +11,8 @@ Exemplos:
   python run.py atualizar brasmed [--url URL]   # reescreve um post antigo (rascunho "🔄")
   python run.py pedidos                        # escreve os pedidos feitos pelo chat (pasta pedidos/)
 """
-from __future__ import re
-import annotations
+from __future__ import annotations
+import re
 
 import html
 import os
