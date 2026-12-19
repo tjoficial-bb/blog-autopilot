@@ -1,22 +1,22 @@
 {
-  "atualizado": "2026-12-19T16:09:44",
-  "publicados": 69,
+  "atualizado": "2026-12-19T17:42:53",
+  "publicados": 71,
   "meta": 30,
-  "pct": 91,
-  "pronto": false,
+  "pct": 100,
+  "pronto": true,
   "itens": [
     {
       "id": "artigos",
       "rotulo": "30 artigos publicados",
       "ok": true,
-      "detalhe": "69 no ar",
+      "detalhe": "71 no ar",
       "peso": 3
     },
     {
       "id": "tamanho",
       "rotulo": "Artigos com conteúdo de verdade (mais de 800 palavras)",
       "ok": true,
-      "detalhe": "mediana de 2721 palavras; 0 artigo(s) com menos de 600",
+      "detalhe": "mediana de 2728 palavras; 0 artigo(s) com menos de 600",
       "peso": 1
     },
     {
@@ -54,10 +54,10 @@
     {
       "id": "pg_afiliados",
       "rotulo": "Página: Affiliate Disclosure",
-      "ok": false,
-      "detalhe": "falta",
+      "ok": true,
+      "detalhe": "https://mywebsiteofficial.com/affiliate-disclosure/",
       "peso": 2,
-      "criavel": true
+      "criavel": false
     },
     {
       "id": "https",
@@ -77,7 +77,7 @@
       "id": "menu",
       "rotulo": "Páginas obrigatórias ligadas no menu ou no rodapé",
       "ok": true,
-      "detalhe": "6 de 6 aparecem na página inicial; coloque no menu ou rodapé (Aparência > Menus)",
+      "detalhe": "7 de 7 aparecem na página inicial; coloque no menu ou rodapé (Aparência > Menus)",
       "peso": 1
     },
     {
