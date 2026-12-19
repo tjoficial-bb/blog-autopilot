@@ -33,7 +33,7 @@ def rodar(blog, aplicar: bool = True, minimo_n: int = 2) -> str:
             continue
         melhor = max(vivos, key=lambda x: len(tk & x[1]) / max(1, len(tk | x[1])), default=None)
         sc = len(tk & melhor[1]) / max(1, len(tk | melhor[1])) if melhor else 0
-        if melhor and sc >= 0.34:
+        if melhor and sc >= (0.2 if "fr" in blog.key.split("_")[-1:] else 0.34):
             add[base + path] = melhor[0]
         else:
             sem.append(path)
