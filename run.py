@@ -1296,6 +1296,30 @@ def main() -> None:
             print(f"[{b.key}]", *_funil.planejar(b), sep="\n  ", flush=True)
         return
 
+    if args.acao == "https-teste" and (args.kw or "") == "landings":  # quais ofertas AdCombo estao com a pagina de destino fora do ar (dominio nao resolve)
+        import socket as _sk
+        from urllib.parse import urlparse as _up2
+        from autopilot.storage import write_json as _wj
+        from autopilot.config import DATA_DIR
+        _of = read_json_safe(DATA_DIR / "ofertas" / "adcombo.json") or {}
+        _cache: dict = {}
+        _mortas = {}
+        for _o in _of.get("ofertas", []):
+            _ok = False
+            for _l in _o.get("landing_urls") or []:
+                _h = _up2(_l).netloc
+                if _h not in _cache:
+                    try:
+                        _sk.gethostbyname(_h); _cache[_h] = True
+                    except Exception:  # noqa: BLE001
+                        _cache[_h] = False
+                _ok = _ok or _cache[_h]
+            if not _ok:
+                _mortas[str(_o["id"])] = _o["name"]
+        _wj(DATA_DIR / "ofertas" / "landings_mortas.json", {"ofertas": _mortas, "hosts_testados": len(_cache)})
+        print(f"LANDINGS: {len(_mortas)} de {len(_of.get('ofertas', []))} ofertas com destino fora do ar ({len(_cache)} dominios testados)", flush=True)
+        return
+
     if args.acao == "https-teste":
         import requests as _rq0
         _t = args.kw or ""
