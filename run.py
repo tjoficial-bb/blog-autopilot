@@ -2160,6 +2160,18 @@ def main() -> None:
         from datetime import datetime, timedelta, timezone
         today = datetime.now(timezone(timedelta(hours=-3))).weekday()  # horario de Brasilia
         failed = False
+        _semana_of = None
+        try:  # toda semana: testa o destino das ofertas AdCombo; as que morreram saem dos artigos e o artigo ganha uma oferta que funciona
+            from autopilot import ofertas_mortas as _om
+            from autopilot.config import DATA_DIR as _DD
+            _sem0 = datetime.now(timezone(timedelta(hours=-3))).strftime("%G-W%V")
+            _arq0 = _DD / "ofertas" / "landings_semana.json"
+            if (read_json_safe(_arq0) or {}).get("semana") != _sem0:
+                print("ofertas AdCombo fora do ar:", _om.verificar())
+                __import__("autopilot.storage", fromlist=["write_json"]).write_json(_arq0, {"semana": _sem0})
+                _semana_of = _om
+        except Exception as _e:  # noqa: BLE001
+            print(f"teste semanal de ofertas: {str(_e)[:120]}")
         for key, blog in blogs.items():
             if args.blog and args.blog != key:
                 continue
@@ -2168,6 +2180,11 @@ def main() -> None:
                 continue
             from autopilot.pipeline import preferencias
             prefs = preferencias(blog)
+            if _semana_of:
+                try:
+                    print(f"[{key}] ofertas fora do ar:", _semana_of.rodar(blog), "|", _semana_of.religar(blog))
+                except Exception as _e:  # noqa: BLE001
+                    print(f"[{key}] ofertas fora do ar: {str(_e)[:120]}")
             # toda semana (a partir de segunda), uma vez por site: lacunas do Search Console viram pautas e perguntas longas viram H2 + resposta
             try:
                 from autopilot import lacunas as _lac

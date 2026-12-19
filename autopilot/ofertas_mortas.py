@@ -112,3 +112,24 @@ def religar(blog: Blog) -> str:
     write_json(blog.data_dir / "vinculos.json", vinc)
     r = vincular_produtos.rodar(blog, limite=len(paginas), so_links=paginas)
     return f"{n} artigos limpos; " + " | ".join(r)[:400]
+
+
+def verificar() -> int:
+    """Testa o dominio de destino de todas as ofertas AdCombo (em paralelo) e grava landings_mortas.json."""
+    import socket
+    from concurrent.futures import ThreadPoolExecutor
+    from urllib.parse import urlparse
+    ofertas = read_json(DATA_DIR / "ofertas" / "adcombo.json", {}).get("ofertas", [])
+    hosts = {urlparse(l).netloc for o in ofertas for l in (o.get("landing_urls") or [])}
+
+    def ok(h: str) -> bool:
+        try:
+            socket.gethostbyname(h)
+            return True
+        except Exception:  # noqa: BLE001
+            return False
+    with ThreadPoolExecutor(32) as ex:
+        vivo = dict(zip(hosts, ex.map(ok, hosts)))
+    mortas = {str(o["id"]): o["name"] for o in ofertas if not any(vivo.get(urlparse(l).netloc) for l in (o.get("landing_urls") or []))}
+    write_json(DATA_DIR / "ofertas" / "landings_mortas.json", {"ofertas": mortas, "hosts_testados": len(hosts)})
+    return len(mortas)
