@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Blog Autopilot Helper
  * Description: Blog Autopilot: campos SEO (Rank Math/Yoast/All in One SEO) pela API, barra de CTA no celular, robots.txt liberado para IAs, /llms.txt e aviso IndexNow (Bing/ChatGPT) ao publicar.
- * Version: 3.10
+ * Version: 3.11
  *
  * Instalacao: envie este arquivo para wp-content/mu-plugins/ (crie a pasta se nao existir).
  * Ou compacte em .zip e instale em Plugins > Adicionar novo > Enviar plugin.
@@ -2215,6 +2215,13 @@ add_action('rss2_item', function () {
     echo '<enclosure url="' . $url . '" length="' . intval($len) . '" type="' . esc_attr($mime) . '" />' . "\n";
     echo '<media:content url="' . $url . '" medium="image" type="' . esc_attr($mime) . '" width="' . intval($img[1]) . '" height="' . intval($img[2]) . '" />' . "\n";
 });
+// feed enxuto para o Pinterest: 50 itens mais recentes, so o resumo de cada um (o feed completo passava de 400 KB e dava erro)
+add_filter('pre_option_posts_per_rss', function () { return 50; });
+add_filter('pre_option_rss_use_excerpt', function () { return 1; });
+add_filter('bloginfo_rss', function ($v, $show) {
+    if ($show === 'description' && strlen(trim(wp_strip_all_tags($v))) < 12) return get_bloginfo('name');
+    return $v;
+}, 10, 2);
 // o WordPress poe o video do artigo como <enclosure>; o Pinterest leria o video no lugar da imagem
 add_filter('rss_enclosure', function ($html) {
     return (strpos($html, 'video/') !== false || strpos($html, 'audio/') !== false) ? '' : $html;
