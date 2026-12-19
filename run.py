@@ -11,7 +11,8 @@ Exemplos:
   python run.py atualizar brasmed [--url URL]   # reescreve um post antigo (rascunho "🔄")
   python run.py pedidos                        # escreve os pedidos feitos pelo chat (pasta pedidos/)
 """
-from __future__ import annotations
+from __future__ import re
+import annotations
 
 import html
 import os
@@ -1363,6 +1364,29 @@ def main() -> None:
                 print(f"[{key}] 404:", _r4.rodar(b, aplicar=args.kw == "redir404"), flush=True)
             except Exception as e:  # noqa: BLE001
                 print(f"[{key}] erro redir404: {str(e)[:200]}")
+        raise SystemExit(0)
+    if args.acao == "https-teste" and (args.kw or "") == "dedup-paginas":  # manda para a lixeira copias -2/-3 de paginas criadas hoje por engano
+        from autopilot.wordpress import WordPress as _WP2
+        from datetime import date as _d
+        for key, b in blogs.items():
+            if args.blog not in (None, "", "todos") and key != args.blog:
+                continue
+            try:
+                wp = _WP2(b)
+                pgs = wp.session.get(f"{b.url}/wp-json/wp/v2/pages", params={"per_page": 100, "status": "publish,draft", "_fields": "id,slug,title,date"}, timeout=60).json()
+                por = {}
+                for p_ in pgs:
+                    por.setdefault(re.sub(r"<[^>]+>", "", p_["title"]["rendered"]).strip().lower(), []).append(p_)
+                for t, l in por.items():
+                    if len(l) < 2:
+                        continue
+                    l.sort(key=lambda x: x["id"])
+                    for d_ in l[1:]:
+                        if re.search(r"-\d+$", d_["slug"]) and d_["date"].startswith(str(_d.today())):
+                            rr = wp.session.delete(f"{b.url}/wp-json/wp/v2/pages/{d_['id']}", timeout=60)
+                            print(f"[{key}] lixeira: {d_['slug']} ({rr.status_code})", flush=True)
+            except Exception as e:  # noqa: BLE001
+                print(f"[{key}] erro dedup: {str(e)[:150]}")
         raise SystemExit(0)
     if args.acao == "https-teste" and (args.kw or "") == "robots":  # mostra o robots.txt de cada site
         import requests as _rq2

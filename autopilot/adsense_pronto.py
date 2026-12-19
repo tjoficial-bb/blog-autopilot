@@ -24,14 +24,14 @@ MAX_POR_DIA_NA_META = 8
 UA = {"User-Agent": "Mozilla/5.0 (compatible; blog-autopilot/1.0)"}
 
 PAGINAS = {
-    "sobre": {"rx": r"about|sobre|ueber-uns|uber-uns|quienes-somos|nosotros|a-propos|qui-sommes|equipe|equipo|team",
+    "sobre": {"rx": r"about|sobre|ueber-uns|uber-uns|quienes-somos|nosotros|a-propos|qui-sommes|equipe|equipo|team|o-nas|o nas",
               "nome": {"pt": "Sobre nós", "en": "About Us", "de": "Über uns", "es": "Quiénes somos", "fr": "À propos", "pl": "O nas", "it": "Chi siamo"}},
     "contato": {"rx": r"contact|contato|kontakt|contacto",
                 "nome": {"pt": "Contato", "en": "Contact", "de": "Kontakt", "es": "Contacto", "fr": "Contact", "pl": "Kontakt", "it": "Contatti"}},
-    "privacidade": {"rx": r"privacy|privacidade|datenschutz|privacidad|confidentialite|politica-de-priv",
+    "privacidade": {"rx": r"privacy|privacidade|datenschutz|privacidad|confidentialite|politica-de-priv|prywatnosci|prywatności",
                     "nome": {"pt": "Política de Privacidade", "en": "Privacy Policy", "de": "Datenschutzerklärung",
                              "es": "Política de Privacidad", "fr": "Politique de confidentialité", "pl": "Polityka prywatności", "it": "Informativa sulla privacy"}},
-    "termos": {"rx": r"terms|termos|disclaimer|aviso-legal|haftungsausschluss|nutzungsbedingungen|terminos|condiciones|mentions|aviso",
+    "termos": {"rx": r"terms|termos|disclaimer|aviso-legal|haftungsausschluss|nutzungsbedingungen|terminos|condiciones|mentions|aviso|regulamin|zastrzezenia|zastrzeżenia",
                "nome": {"pt": "Termos de Uso e Aviso Legal", "en": "Terms of Use and Disclaimer", "de": "Nutzungsbedingungen und Haftungsausschluss",
                         "es": "Términos de Uso y Aviso Legal", "fr": "Conditions d'utilisation et avertissement", "pl": "Regulamin i zastrzeżenia prawne", "it": "Termini di utilizzo e avvertenze legali"}},
 }
