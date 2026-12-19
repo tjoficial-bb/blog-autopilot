@@ -876,6 +876,15 @@ def main() -> None:
     if args.acao == "seo-saude":
         from autopilot import seo_saude
         print("SEO SAUDE:", *seo_saude.rodar(blogs, args.blog or "", (args.kw or "") != "ver"), sep="\n  ")
+        if (args.kw or "") != "ver":  # 404 antigos viram 301 para o artigo vivo mais parecido
+            from autopilot import redirecionar_404 as _r4
+            for key, b in blogs.items():
+                if args.blog and key != args.blog:
+                    continue
+                try:
+                    print(f"[{key}] 404 -> 301:", _r4.rodar(b), flush=True)
+                except Exception as e:  # noqa: BLE001
+                    print(f"[{key}] redir404: {str(e)[:120]}")
         return
 
     if args.acao == "hreflang":
