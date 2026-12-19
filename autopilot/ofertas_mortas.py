@@ -68,3 +68,47 @@ def rodar(blog: Blog, aplicar: bool = True) -> str:
             pass
     write_json(blog.data_dir / "ofertas_mortas.json", {"paginas": vistos, "links_removidos": tot})
     return f"{tot} botoes de ofertas fora do ar em {len(vistos)} artigos" + (f"; {pags} atualizados" if aplicar else " (so plano)")
+
+
+def _sem_blocos_cta(raw: str) -> str:
+    """Tira os blocos <div class="bap-cta ..."> inteiros (contando as divs de dentro) e o marcador bap-vinc."""
+    out, i = [], 0
+    for ini in [x.start() for x in re.finditer(r'<div\b[^>]*class="[^"]*\bbap-cta\b', raw)]:
+        if ini < i:
+            continue
+        prof, j = 0, ini
+        for t in re.finditer(r"<(/?)div\b", raw[ini:]):
+            prof += -1 if t.group(1) else 1
+            if prof == 0:
+                j = ini + t.end()
+                j = raw.index(">", j) + 1
+                break
+        else:
+            continue
+        out.append(raw[i:ini])
+        i = j
+    out.append(raw[i:])
+    return "".join(out).replace("<!-- bap-vinc -->", "")
+
+
+def religar(blog: Blog) -> str:
+    """Nos artigos que perderam o botao (ofertas_mortas.json), tira o que sobrou do bloco antigo e poe uma oferta que funciona (mesmo tema)."""
+    from . import vincular_produtos
+    paginas = {x.rstrip("/") for x in read_json(blog.data_dir / "ofertas_mortas.json", {}).get("paginas", [])}
+    if not paginas:
+        return "nada a religar"
+    wp = WordPress(blog)
+    vinc = read_json(blog.data_dir / "vinculos.json", {})
+    n = 0
+    for p in wp.all_posts():
+        if p["link"].rstrip("/") not in paginas:
+            continue
+        raw = wp.get_post(p["id"])["content"]["raw"]
+        novo = _sem_blocos_cta(raw)
+        if novo != raw:
+            wp.update_post(p["id"], {"content": novo})
+        vinc.pop(str(p["id"]), None)
+        n += 1
+    write_json(blog.data_dir / "vinculos.json", vinc)
+    r = vincular_produtos.rodar(blog, limite=len(paginas), so_links=paginas)
+    return f"{n} artigos limpos; " + " | ".join(r)[:400]

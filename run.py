@@ -1296,13 +1296,13 @@ def main() -> None:
             print(f"[{b.key}]", *_funil.planejar(b), sep="\n  ", flush=True)
         return
 
-    if args.acao == "https-teste" and (args.kw or "").startswith("limpar"):  # tira dos artigos os botoes de ofertas AdCombo fora do ar ("limpar-plano" so conta)
+    if args.acao == "https-teste" and (args.kw or "").startswith(("limpar", "religar")):  # tira dos artigos os botoes de ofertas AdCombo fora do ar ("limpar-plano" so conta)
         from autopilot import ofertas_mortas
         for key, b in blogs.items():
             if args.blog not in (None, "", "todos") and key != args.blog:
                 continue
             try:
-                print(f"[{key}] LIMPAR:", ofertas_mortas.rodar(b, aplicar="plano" not in args.kw))
+                print(f"[{key}] LIMPAR:", ofertas_mortas.religar(b) if "religar" in args.kw else ofertas_mortas.rodar(b, aplicar="plano" not in args.kw))
             except Exception:  # noqa: BLE001
                 print(f"[{key}] ERRO limpar: {traceback.format_exc()[-300:]}")
         return

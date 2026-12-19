@@ -32,7 +32,7 @@ def _candidatos(blog: Blog, texto: str, n: int = 12):
     return [p for s, p in pont[:n] if s > 0] or [p for s, p in pont[:n]]
 
 
-def rodar(blog: Blog, limite: int = 40) -> list[str]:
+def rodar(blog: Blog, limite: int = 40, so_links: set | None = None) -> list[str]:
     if blog.get("tipo") == "local" or not blog.products:
         return ["sem catalogo de produtos ou site local: nada a vincular"]
     wp = WordPress(blog)
@@ -40,6 +40,8 @@ def rodar(blog: Blog, limite: int = 40) -> list[str]:
     for post in wp.all_posts():
         if len(feitos) >= limite:
             break
+        if so_links is not None and post["link"].rstrip("/") not in so_links:
+            continue
         html_ = (post.get("content") or {}).get("rendered") or ""
         if "sponsored" in html_ or "bap-cta" in html_ or "bap-vinc" in html_ or str(post["id"]) in vinculos:
             continue
