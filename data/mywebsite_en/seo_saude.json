@@ -3,16 +3,18 @@
   "problemas": [
     "enderecos com muitos erros 404: /, /sitemap.rss, /post-sitemap.html/page/2/"
   ],
-  "corrigidos": [],
+  "corrigidos": [
+    2541
+  ],
   "versao": "3.11",
-  "paginas": 79,
+  "paginas": 80,
   "sem_descricao": [],
   "titulos_duplicados": [],
   "noindex": [],
   "sem_imagem": [],
   "top_404": {
     "/": {
-      "n": 61,
+      "n": 64,
       "ultimo": "2026-12-19"
     },
     "/sitemap.rss": {
@@ -39,6 +41,10 @@
       "n": 3,
       "ultimo": "2026-12-18"
     },
+    "/sitemap-misc.xml/page/2/": {
+      "n": 2,
+      "ultimo": "2026-12-19"
+    },
     "/wordpress/": {
       "n": 2,
       "ultimo": "2026-12-17"
@@ -56,10 +62,6 @@
       "ultimo": "2026-12-13"
     },
     "/post-sitemap.xml/page/3/": {
-      "n": 1,
-      "ultimo": "2026-12-13"
-    },
-    "/sitemap-misc.xml/page/2/": {
       "n": 1,
       "ultimo": "2026-12-13"
     },
