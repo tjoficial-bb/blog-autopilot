@@ -73,7 +73,11 @@ class Blog:
         if auto.exists():
             known = {p.id for p in items}
             fields = Product.__dataclass_fields__
+            _m = DATA_DIR / "ofertas" / "landings_mortas.json"  # ofertas AdCombo com a pagina de destino fora do ar nao entram mais nos artigos
+            mortas = set((json.loads(_m.read_text(encoding="utf-8")).get("ofertas") or {}).keys()) if _m.exists() else set()
             for p in json.loads(auto.read_text(encoding="utf-8")):
+                if str(p.get("offer_id", "")) in mortas:
+                    continue
                 if p.get("id") not in known:
                     items.append(Product(**{k: v for k, v in p.items() if k in fields}))
         return items
