@@ -1307,6 +1307,16 @@ def main() -> None:
                 print(f"[{key}] ERRO limpar: {traceback.format_exc()[-300:]}")
         return
 
+    if args.acao == "https-teste" and (args.kw or "") == "robots":  # mostra o robots.txt de cada site
+        import requests as _rq2
+        for key, b in blogs.items():
+            try:
+                _r = _rq2.get(b.url.rstrip("/") + "/robots.txt", timeout=25, headers={"User-Agent": "Mozilla/5.0"})
+                print(f"ROBOTS [{key}] {_r.status_code}: " + " ¦ ".join(_r.text.strip().splitlines())[:900], flush=True)
+            except Exception as _e:  # noqa: BLE001
+                print(f"ROBOTS [{key}] FALHOU {str(_e)[:100]}", flush=True)
+        return
+
     if args.acao == "https-teste" and (args.kw or "") == "landings":  # quais ofertas AdCombo estao com a pagina de destino fora do ar (dominio nao resolve)
         import socket as _sk
         from urllib.parse import urlparse as _up2
