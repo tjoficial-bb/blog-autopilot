@@ -1,22 +1,22 @@
 {
-  "atualizado": "2026-12-19T16:01:50",
-  "publicados": 29,
+  "atualizado": "2026-12-19T17:43:02",
+  "publicados": 31,
   "meta": 30,
-  "pct": 52,
+  "pct": 72,
   "pronto": false,
   "itens": [
     {
       "id": "artigos",
       "rotulo": "30 artigos publicados",
-      "ok": false,
-      "detalhe": "29 no ar; faltam 1 (o sistema escreve até 8 por dia até chegar lá)",
+      "ok": true,
+      "detalhe": "31 no ar",
       "peso": 3
     },
     {
       "id": "tamanho",
       "rotulo": "Artigos com conteúdo de verdade (mais de 800 palavras)",
       "ok": true,
-      "detalhe": "mediana de 2278 palavras; 0 artigo(s) com menos de 600",
+      "detalhe": "mediana de 2249 palavras; 0 artigo(s) com menos de 600",
       "peso": 1
     },
     {
@@ -30,8 +30,8 @@
     {
       "id": "pg_contato",
       "rotulo": "Página: Kontakt",
-      "ok": false,
-      "detalhe": "falta (informe o e-mail de contato)",
+      "ok": true,
+      "detalhe": "https://brasmed.pl/kontakt/",
       "peso": 2,
       "criavel": false
     },
@@ -85,7 +85,7 @@
       "id": "menu",
       "rotulo": "Páginas obrigatórias ligadas no menu ou no rodapé",
       "ok": false,
-      "detalhe": "0 de 2 aparecem na página inicial; coloque no menu ou rodapé (Aparência > Menus)",
+      "detalhe": "0 de 3 aparecem na página inicial; coloque no menu ou rodapé (Aparência > Menus)",
       "peso": 1
     },
     {
