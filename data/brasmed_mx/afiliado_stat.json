@@ -1,32 +1,57 @@
 {
   "dias": {
-    "2026-12-14": 1
+    "2026-12-14": 1,
+    "2026-12-18": 2
   },
   "links": {
     "2026-12": {
-      "rsvo5.doctorthetran.com/l/#brasmedmx": 1
+      "rsvo5.doctorthetran.com/l/#brasmedmx": 1,
+      "www.amazon.com.mx/s": 1,
+      "www.amazon.com.mx/dp/B09X26CPK6": 1
     }
   },
   "pags": {
     "2026-12": {
       "/hemorroides-externas-tratamiento/": {
         "rsvo5.doctorthetran.com/l/#brasmedmx": 1
+      },
+      "/termometro-digital-precio-mexico/": {
+        "www.amazon.com.mx/s": 1
+      },
+      "/sognare-almohadas-precio/": {
+        "www.amazon.com.mx/dp/B09X26CPK6": 1
       }
     }
   },
   "ab": {
     "2026-12": {
       "B": {
-        "views": 3,
+        "views": 4,
         "clicks": 0
       },
       "A": {
-        "views": 3,
+        "views": 5,
         "clicks": 0
       }
     }
   },
+  "log": [
+    {
+      "t": "2026-12-18 23:58",
+      "c": "~BR",
+      "p": "/termometro-digital-precio-mexico/",
+      "k": "www.amazon.com.mx/s",
+      "i": "2phz7mfux2"
+    },
+    {
+      "t": "2026-12-18 23:59",
+      "c": "~BR",
+      "p": "/sognare-almohadas-precio/",
+      "k": "www.amazon.com.mx/dp/B09X26CPK6",
+      "i": "5ffeavgqzp"
+    }
+  ],
   "chave": "s1Rpyk7EeRAIBwQF0jH9ghcL",
   "postback": "https://brasmed.com.mx/wp-json/autopilot/v1/conversao?rede=adcombo&oferta={offer_id}&status=confirmed&payout={revenue}",
-  "atualizado": "2026-12-18T23:47:31"
+  "atualizado": "2026-12-19T02:25:27"
 }
