@@ -141,6 +141,8 @@ def perguntas(blog: Blog, aplicar: bool = True, maximo: int = 10, palavras: int 
                 f"Busca real do Google: \"{r['query']}\".\nTexto da pagina que aparece para ela:\n{texto}\n\n"
                 "Escreva (no idioma da busca) um titulo H2 que seja a pergunta/busca, ajustada so para ficar uma frase natural, e uma resposta direta de "
                 "NO MAXIMO 2 frases, usando SOMENTE fatos que estao no texto da pagina. Linguagem de bem-estar, sem prometer cura nem diagnostico. "
+                f"IDIOMA OBRIGATORIO: tudo (titulo e resposta) em {blog.language_code}, o mesmo idioma da pagina, nunca em portugues se a pagina nao for em portugues. "
+                "Escreva na voz do proprio artigo: NUNCA diga 'laut Text', 'laut der Seite', 'o texto explica', 'the article says' ou similar. "
                 "Se a pagina nao traz a resposta com seguranca ou a busca nao e algo que a pagina deve responder, pular=true.",
                 SCHEMA, model=blog.model, max_tokens=700, tag="perguntas")
         except Exception as e:  # noqa: BLE001
@@ -169,3 +171,19 @@ def perguntas(blog: Blog, aplicar: bool = True, maximo: int = 10, palavras: int 
         except Exception:  # noqa: BLE001
             pass
     return f"{len(cand)} perguntas candidatas; {feitos} paginas atualizadas"
+
+
+def desfazer(blog: Blog) -> str:
+    """Tira todos os blocos H2+resposta que o robo colocou (class bap-pq) e zera perguntas.json, para refazer."""
+    wp = WordPress(blog)
+    n = 0
+    for p in wp.all_posts():
+        if "bap-pq" not in (p.get("content") or {}).get("rendered", ""):
+            continue
+        raw = wp.get_post(p["id"])["content"]["raw"]
+        novo = re.sub(r'<h2 class="bap-pq">.*?</h2>\s*<p>.*?</p>', "", raw, flags=re.S)
+        if novo != raw:
+            wp.update_post(p["id"], {"content": novo})
+            n += 1
+    write_json(blog.data_dir / "perguntas.json", {"itens": []})
+    return f"{n} paginas voltaram ao original"
