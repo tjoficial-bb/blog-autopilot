@@ -1,8 +1,8 @@
 {
-  "atualizado": "2026-12-19T17:57:46",
+  "atualizado": "2026-12-19T23:52:41",
   "publicados": 31,
   "meta": 30,
-  "pct": 72,
+  "pct": 96,
   "pronto": false,
   "itens": [
     {
@@ -22,10 +22,10 @@
     {
       "id": "pg_sobre",
       "rotulo": "Página: O nas",
-      "ok": false,
-      "detalhe": "falta",
+      "ok": true,
+      "detalhe": "https://brasmed.pl/o-nas/",
       "peso": 2,
-      "criavel": true
+      "criavel": false
     },
     {
       "id": "pg_contato",
@@ -38,18 +38,18 @@
     {
       "id": "pg_privacidade",
       "rotulo": "Página: Polityka prywatności",
-      "ok": false,
-      "detalhe": "falta",
+      "ok": true,
+      "detalhe": "https://brasmed.pl/polityka-prywatnosci/",
       "peso": 2,
-      "criavel": true
+      "criavel": false
     },
     {
       "id": "pg_termos",
       "rotulo": "Página: Regulamin i zastrzeżenia prawne",
-      "ok": false,
-      "detalhe": "falta",
+      "ok": true,
+      "detalhe": "https://brasmed.pl/regulamin-i-zastrzezenia-prawne/",
       "peso": 2,
-      "criavel": true
+      "criavel": false
     },
     {
       "id": "pg_afiliados",
@@ -85,7 +85,7 @@
       "id": "menu",
       "rotulo": "Páginas obrigatórias ligadas no menu ou no rodapé",
       "ok": false,
-      "detalhe": "0 de 3 aparecem na página inicial; coloque no menu ou rodapé (Aparência > Menus)",
+      "detalhe": "0 de 6 aparecem na página inicial; coloque no menu ou rodapé (Aparência > Menus)",
       "peso": 1
     },
     {
