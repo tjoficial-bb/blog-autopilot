@@ -1,19 +1,21 @@
 {
-  "atualizado": "2026-12-18T22:55:44",
+  "atualizado": "2026-12-19T16:21:05",
   "paginas": [
     {
       "url": "https://desentupebh.com.br/",
-      "nota": 90,
-      "lcp": "3.7 s",
-      "cls": "0.021",
-      "tbt": "60 ms",
-      "fcp": "0.9 s",
-      "dicas": [],
+      "nota": 100,
+      "lcp": "1.0 s",
+      "cls": "0",
+      "tbt": "30 ms",
+      "fcp": "1.0 s",
+      "dicas": [
+        "Reduce unused JavaScript"
+      ],
       "auditorias": {
         "unused-javascript": {
           "titulo": "Reduce unused JavaScript",
           "valor": "Est savings of 76 KiB",
-          "nota": 0,
+          "nota": 0.5,
           "itens": [
             "https://www.googletagmanager.com/gtag/js?id=G-F4XR8YYHSF"
           ]
@@ -21,49 +23,42 @@
         "image-delivery-insight": {
           "titulo": "Improve image delivery",
           "valor": "Est savings of 18 KiB",
-          "nota": 0,
+          "nota": 0.5,
           "itens": [
             "https://desentupebh.com.br/wp-content/uploads/2026/12/desentupebh-logo_site.png"
           ]
         },
-        "largest-contentful-paint": {
-          "titulo": "Largest Contentful Paint",
-          "valor": "3.7 s",
-          "nota": 0.58,
-          "itens": []
+        "network-dependency-tree-insight": {
+          "titulo": "Network dependency tree",
+          "valor": null,
+          "nota": 0,
+          "itens": [
+            "",
+            "",
+            ""
+          ]
         }
       }
     },
     {
       "url": "https://desentupebh.com.br/como-usar-veda-rosca/",
-      "nota": 90,
-      "lcp": "2.9 s",
-      "cls": "0",
-      "tbt": "10 ms",
-      "fcp": "2.9 s",
-      "dicas": [],
+      "nota": 100,
+      "lcp": "1.3 s",
+      "cls": "0.021",
+      "tbt": "20 ms",
+      "fcp": "1.3 s",
+      "dicas": [
+        "Reduce unused JavaScript"
+      ],
       "auditorias": {
-        "first-contentful-paint": {
-          "titulo": "First Contentful Paint",
-          "valor": "2.9 s",
-          "nota": 0.53,
-          "itens": []
-        },
-        "image-delivery-insight": {
-          "titulo": "Improve image delivery",
-          "valor": "Est savings of 36 KiB",
-          "nota": 0.5,
-          "itens": [
-            "https://desentupebh.com.br/wp-content/uploads/2026/12/desentupebh-logo_site.png",
-            "https://desentupebh.com.br/wp-content/uploads/2026/12/como-usar-veda-rosca-1.jpg"
-          ]
-        },
-        "unused-javascript": {
-          "titulo": "Reduce unused JavaScript",
-          "valor": "Est savings of 76 KiB",
+        "network-dependency-tree-insight": {
+          "titulo": "Network dependency tree",
+          "valor": null,
           "nota": 0,
           "itens": [
-            "https://www.googletagmanager.com/gtag/js?id=G-F4XR8YYHSF"
+            "",
+            "",
+            ""
           ]
         },
         "cache-insight": {
@@ -74,37 +69,69 @@
             "https://i.ytimg.com/vi/1HEG0gbAQZs/hqdefault.jpg"
           ]
         },
-        "largest-contentful-paint": {
-          "titulo": "Largest Contentful Paint",
-          "valor": "2.9 s",
-          "nota": 0.81,
-          "itens": []
+        "unused-javascript": {
+          "titulo": "Reduce unused JavaScript",
+          "valor": "Est savings of 76 KiB",
+          "nota": 0.5,
+          "itens": [
+            "https://www.googletagmanager.com/gtag/js?id=G-F4XR8YYHSF"
+          ]
         },
         "forced-reflow-insight": {
           "titulo": "Forced reflow",
           "valor": null,
           "nota": 0,
           "itens": [
-            "",
             ""
+          ]
+        },
+        "image-delivery-insight": {
+          "titulo": "Improve image delivery",
+          "valor": "Est savings of 36 KiB",
+          "nota": 0.5,
+          "itens": [
+            "https://desentupebh.com.br/wp-content/uploads/2026/12/desentupebh-logo_site.png",
+            "https://desentupebh.com.br/wp-content/uploads/2026/12/como-usar-veda-rosca-1.jpg"
           ]
         }
       }
     },
     {
       "url": "https://desentupebh.com.br/como-instalar-torneira-gourmet-de-parede/",
-      "nota": 90,
-      "lcp": "2.9 s",
+      "nota": 100,
+      "lcp": "1.3 s",
       "cls": "0",
-      "tbt": "10 ms",
-      "fcp": "2.9 s",
-      "dicas": [],
+      "tbt": "20 ms",
+      "fcp": "1.3 s",
+      "dicas": [
+        "Reduce unused JavaScript"
+      ],
       "auditorias": {
-        "first-contentful-paint": {
-          "titulo": "First Contentful Paint",
-          "valor": "2.9 s",
-          "nota": 0.54,
-          "itens": []
+        "network-dependency-tree-insight": {
+          "titulo": "Network dependency tree",
+          "valor": null,
+          "nota": 0,
+          "itens": [
+            "",
+            "",
+            ""
+          ]
+        },
+        "cache-insight": {
+          "titulo": "Use efficient cache lifetimes",
+          "valor": "Est savings of 12 KiB",
+          "nota": 0.5,
+          "itens": [
+            "https://i.ytimg.com/vi/XDosxaXQiBQ/hqdefault.jpg"
+          ]
+        },
+        "unused-javascript": {
+          "titulo": "Reduce unused JavaScript",
+          "valor": "Est savings of 76 KiB",
+          "nota": 0.5,
+          "itens": [
+            "https://www.googletagmanager.com/gtag/js?id=G-F4XR8YYHSF"
+          ]
         },
         "image-delivery-insight": {
           "titulo": "Improve image delivery",
@@ -120,30 +147,7 @@
           "valor": null,
           "nota": 0,
           "itens": [
-            "",
             ""
-          ]
-        },
-        "largest-contentful-paint": {
-          "titulo": "Largest Contentful Paint",
-          "valor": "2.9 s",
-          "nota": 0.81,
-          "itens": []
-        },
-        "cache-insight": {
-          "titulo": "Use efficient cache lifetimes",
-          "valor": "Est savings of 12 KiB",
-          "nota": 0.5,
-          "itens": [
-            "https://i.ytimg.com/vi/XDosxaXQiBQ/hqdefault.jpg"
-          ]
-        },
-        "unused-javascript": {
-          "titulo": "Reduce unused JavaScript",
-          "valor": "Est savings of 76 KiB",
-          "nota": 0,
-          "itens": [
-            "https://www.googletagmanager.com/gtag/js?id=G-F4XR8YYHSF"
           ]
         }
       }
@@ -152,15 +156,15 @@
   "antes": [
     {
       "url": "https://desentupebh.com.br/",
-      "nota": 86
+      "nota": 90
     },
     {
       "url": "https://desentupebh.com.br/como-usar-veda-rosca/",
-      "nota": 82
+      "nota": 90
     },
     {
       "url": "https://desentupebh.com.br/como-instalar-torneira-gourmet-de-parede/",
-      "nota": 83
+      "nota": 90
     }
   ],
   "correcoes": {
@@ -173,7 +177,6 @@
     },
     "motivos": [
       "arquivos sem cache longo: cache de 1 ano para CSS, JS, fontes e imagens"
-    ],
-    "manual": true
+    ]
   }
 }
