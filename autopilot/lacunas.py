@@ -130,10 +130,12 @@ def perguntas(blog: Blog, aplicar: bool = True, maximo: int = 10, palavras: int 
         link = r["page"].rstrip("/")
         p = por_link.get(link)
         if not p or usadas.get(link, 0) >= (2 if forcar else 1):
+            print(f"  sem pagina publicada para '{r['query']}' ({link[-50:]})" if not p else f"  pagina ja recebeu o maximo: {link[-50:]}")
             continue
         try:
             raw = wp.get_post(p["id"])["content"]["raw"]
             if "bap-pq" in raw and keywords._norm(r["query"]) in keywords._norm(raw):
+                print(f"  '{r['query']}' ja respondida na pagina")
                 continue
             texto = re.sub(r"<[^>]+>", " ", raw)
             texto = re.sub(r"\s+", " ", texto)[:3500]
