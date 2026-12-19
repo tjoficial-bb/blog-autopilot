@@ -98,6 +98,45 @@ def lacunas(blog: Blog, aplicar: bool = True, topo: int = 10) -> str:
     return f"{len(grupos)} lacunas; {len(novas)} pautas na frente da fila"
 
 
+def pautas_volume(blog: Blog, aplicar: bool = True, topo: int = 8, minimo: int = 1000) -> str:
+    """Buscas de alto volume (Planejador de Palavras-chave) sem artigo viram pautas na frente da fila."""
+    vol = read_json(blog.data_dir / "volumes_google.json", {}).get("palavras") or {}
+    if not vol or blog.get("tipo") == "local":
+        return "sem volumes"
+    wp = WordPress(blog)
+    titulos = [_tk(re.sub(r"<[^>]+>", " ", (p.get("title") or {}).get("rendered", "")) + " " + (p.get("slug") or "").replace("-", " ")) for p in wp.all_posts()]
+    marca = _marca(blog)
+    fila = read_json(blog.data_dir / "queue.json", [])
+    na_fila = [_tk(q.get("keyword", "")) for q in fila]
+    cand = []
+    for q, d in vol.items():
+        v = d.get("vol", 0)
+        tk = _tk(q)
+        if v < minimo or len(tk) < 2 or (tk & marca) or PROIBIDOS.search(q) or len(q.split()) > 9:
+            continue
+        if max((len(tk & t) / len(tk) for t in titulos), default=0) >= 0.6:
+            continue
+        if any(len(tk & t) / max(1, len(tk | t)) >= 0.6 for t in na_fila):
+            continue
+        cand.append((v, q, tk))
+    cand.sort(reverse=True)
+    esc: list = []
+    for v, q, tk in cand:
+        if any(len(tk & t) / max(1, len(tk | t)) >= 0.5 for _, _, t in esc):
+            continue
+        esc.append((v, q, tk))
+        if len(esc) >= topo:
+            break
+    if aplicar and esc:
+        agora = datetime.now().isoformat(timespec="seconds")
+        novas = [{"keyword": q, "secondary": [], "intent": "informational", "article_type": "guia",
+                  "angle": f"Busca com {v} pesquisas/mes no Google (Planejador de Palavras-chave) e o site ainda nao tem artigo sobre isso",
+                  "why": "Volume Google Ads", "priority": 100, "product_id": "", "category": "", "volume": v,
+                  "difficulty": None, "origem": "volume_google", "added_at": agora} for v, q, _ in esc]
+        write_json(blog.data_dir / "queue.json", novas + fila)
+    return f"{len(cand)} candidatas; {len(esc)} pautas: " + "; ".join(f"{q} ({v})" for v, q, _ in esc)
+
+
 SCHEMA = {"type": "object", "properties": {
     "pular": {"type": "boolean"}, "titulo": {"type": "string"}, "resposta": {"type": "string"}},
     "required": ["pular", "titulo", "resposta"], "additionalProperties": False}
