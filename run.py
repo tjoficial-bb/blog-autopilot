@@ -1311,6 +1311,7 @@ def main() -> None:
         from autopilot import seo_data as _sd
         from autopilot.wordpress import WordPress as _WP
         import collections as _co
+        import sys as _sys; _sys.stdout.reconfigure(line_buffering=True)
         _svc = _sd._gsc()
         for key, b in blogs.items():
             if args.blog not in (None, "", "todos") and key != args.blog:
@@ -1323,7 +1324,7 @@ def main() -> None:
                     for c in sm.get("contents") or []:
                         print(f"[{key}]   {c.get('type')}: enviados={c.get('submitted')} indexados={c.get('indexed')}")
                 posts = _WP(b).all_posts()
-                urls = [b.url.rstrip("/") + "/"] + [p["link"] for p in posts[:60]]
+                urls = [b.url.rstrip("/") + "/"] + [p["link"] for p in posts[:12]]
                 cont = _co.Counter(); ex = {}
                 for u in urls:
                     try:
