@@ -1296,6 +1296,17 @@ def main() -> None:
             print(f"[{b.key}]", *_funil.planejar(b), sep="\n  ", flush=True)
         return
 
+    if args.acao == "https-teste" and (args.kw or "").startswith("limpar"):  # tira dos artigos os botoes de ofertas AdCombo fora do ar ("limpar-plano" so conta)
+        from autopilot import ofertas_mortas
+        for key, b in blogs.items():
+            if args.blog not in (None, "", "todos") and key != args.blog:
+                continue
+            try:
+                print(f"[{key}] LIMPAR:", ofertas_mortas.rodar(b, aplicar="plano" not in args.kw))
+            except Exception:  # noqa: BLE001
+                print(f"[{key}] ERRO limpar: {traceback.format_exc()[-300:]}")
+        return
+
     if args.acao == "https-teste" and (args.kw or "") == "landings":  # quais ofertas AdCombo estao com a pagina de destino fora do ar (dominio nao resolve)
         import socket as _sk
         from urllib.parse import urlparse as _up2
