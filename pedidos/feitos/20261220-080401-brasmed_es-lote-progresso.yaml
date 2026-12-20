@@ -21,3 +21,14 @@ resultados:
     \ intencao de busca do post {canibal}: \"\nRuntimeError: 'artrosis degenerativa'\
     \ tem a mesma intencao de busca do post https://brasmed.es/?p=90: melhore aquele\
     \ em vez de criar outro (evita canibalizacao no Google)\n"
+- blog: brasmed_es
+  keyword: tratamiento para la artrosis
+  produto: sa-movana
+  publicar: sim
+  volume_planner: 720
+  erro: "to\"), publicar=publicar,\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\
+    \  File \"/home/runner/work/blog-autopilot/blog-autopilot/autopilot/pipeline.py\"\
+    , line 289, in run_one\n    raise RuntimeError(f\"'{item['keyword']}' tem a mesma\
+    \ intencao de busca do post {canibal}: \"\nRuntimeError: 'tratamiento para la\
+    \ artrosis' tem a mesma intencao de busca do post https://brasmed.es/?p=90: melhore\
+    \ aquele em vez de criar outro (evita canibalizacao no Google)\n"
