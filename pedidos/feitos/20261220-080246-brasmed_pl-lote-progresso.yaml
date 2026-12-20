@@ -18,3 +18,14 @@ resultados:
     \ intencao de busca do post {canibal}: \"\nRuntimeError: 'dzwonienie w uszach'\
     \ tem a mesma intencao de busca do post https://brasmed.pl/szum-w-uszach-przyczyny-objawy-wsparcie/:\
     \ melhore aquele em vez de criar outro (evita canibalizacao no Google)\n"
+- blog: brasmed_pl
+  keyword: hemoroidy wewnętrzne
+  produto: ac-38732
+  publicar: sim
+  volume_planner: 1900
+  erro: "(\"produto\"), publicar=publicar,\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\
+    \  File \"/home/runner/work/blog-autopilot/blog-autopilot/autopilot/pipeline.py\"\
+    , line 289, in run_one\n    raise RuntimeError(f\"'{item['keyword']}' tem a mesma\
+    \ intencao de busca do post {canibal}: \"\nRuntimeError: 'hemoroidy wewnętrzne'\
+    \ tem a mesma intencao de busca do post https://brasmed.pl/?p=212: melhore aquele\
+    \ em vez de criar outro (evita canibalizacao no Google)\n"
