@@ -70,3 +70,14 @@ resultados:
     \ intencao de busca do post {canibal}: \"\nRuntimeError: 'traitement bouffées\
     \ de chaleur et sueurs nocturnes' tem a mesma intencao de busca do post https://brasmed.fr/?p=3096:\
     \ melhore aquele em vez de criar outro (evita canibalizacao no Google)\n"
+- blog: brasmed_fr
+  keyword: exercices pour les yeux
+  produto: ac-38946
+  publicar: sim
+  volume_planner: 480
+  erro: "oduto\"), publicar=publicar,\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\
+    \  File \"/home/runner/work/blog-autopilot/blog-autopilot/autopilot/pipeline.py\"\
+    , line 289, in run_one\n    raise RuntimeError(f\"'{item['keyword']}' tem a mesma\
+    \ intencao de busca do post {canibal}: \"\nRuntimeError: 'exercices pour les yeux'\
+    \ tem a mesma intencao de busca do post https://brasmed.fr/?p=3131: melhore aquele\
+    \ em vez de criar outro (evita canibalizacao no Google)\n"
