@@ -1,45 +1,5 @@
 [
   {
-    "keyword": "Blueair Blue Pure 311i Max review",
-    "secondary": [],
-    "intent": "review",
-    "article_type": "review",
-    "layout": "produto",
-    "origem": "amazon_us",
-    "priority": 1,
-    "category": "",
-    "angle": "Honest single-product review of Blueair Blue Pure 311i Max: who it suits, key specs, pros and cons, what to check before buying. Link to our buying guide 'Best Air Purifier 2026: How to Choose for Allergies, Smoke, and Large Rooms' for alternatives. Editorial opinion only: no price, no Amazon stars, wellness language, no cure or treatment claims.",
-    "why": "Review de produto do guia https://mywebsiteofficial.com/best-air-purifier-buying-guide-2026/",
-    "volume": 30
-  },
-  {
-    "keyword": "Real Health Prostate Complete review",
-    "secondary": [],
-    "intent": "review",
-    "article_type": "review",
-    "layout": "produto",
-    "origem": "amazon_us",
-    "priority": 1,
-    "category": "",
-    "angle": "Honest single-product review of Real Health Prostate Complete: who it suits, key specs, pros and cons, what to check before buying. Link to our buying guide 'Prostate Health Supplements Reviews: Top Picks, Ingredients and What Actually Works' for alternatives. Editorial opinion only: no price, no Amazon stars, wellness language, no cure or treatment claims.",
-    "why": "Review de produto do guia https://mywebsiteofficial.com/prostate-health-supplements-reviews/",
-    "volume": 30
-  },
-  {
-    "keyword": "best compression socks",
-    "secondary": [
-      "best compression socks for circulation and long days"
-    ],
-    "intent": "commercial",
-    "article_type": "best-of",
-    "angle": "Buyer's guide: compression levels, sizing, comfort, when to ask a doctor.",
-    "category": "Pain and Mobility",
-    "why": "Artigo de compra Amazon (tag US ativa)",
-    "priority": 1,
-    "origem": "amazon_us",
-    "layout": "ranking"
-  },
-  {
     "keyword": "best posture corrector",
     "secondary": [
       "best posture correctors and lumbar support cushions"
@@ -52,6 +12,21 @@
     "priority": 1,
     "origem": "amazon_us",
     "layout": "ranking"
+  },
+  {
+    "keyword": "Copper Fit review",
+    "secondary": [
+      "Copper Fit Energy Compression Socks review"
+    ],
+    "intent": "review",
+    "article_type": "review",
+    "layout": "produto",
+    "origem": "amazon_us",
+    "priority": 1,
+    "category": "",
+    "angle": "Honest single-product review of Copper Fit Energy Compression Socks: who it suits, key specs, pros and cons, what to check before buying. Link to our buying guide 'Best Compression Socks for Circulation and Long Days: A 2026 Buyer's Guide' for alternatives. Editorial opinion only: no price, no Amazon stars, wellness language, no cure or treatment claims.",
+    "why": "Review de produto do guia https://mywebsiteofficial.com/best-compression-socks-circulation-long-days/",
+    "volume": 70
   },
   {
     "keyword": "best glucose meter",
@@ -97,17 +72,17 @@
   },
   {
     "keyword": "tinnitus",
-    "product_id": "ds-zeneara",
+    "product_id": "np-zeneara-tinnitus",
     "volume": 368000,
     "difficulty": 30,
-    "intent": "informational",
-    "article_type": "guia",
-    "angle": "Guia sobre tinnitus (zumbido) e como suplementos de suporte auditivo como o Zeneara podem ajudar a entender as opcoes",
+    "intent": "commercial",
+    "article_type": "review de produto",
+    "angle": "Zeneara como suplemento de apoio para zumbido nos ouvidos: o que se sabe sobre os ingredientes e quem pode se beneficiar",
     "category": "Hearing Health",
-    "why": "Quem busca tinnitus tem o problema que o Zeneara atende (ringing in ears / suporte auditivo)",
+    "why": "Quem pesquisa zumbido nos ouvidos e procura alivio busca uma solucao de suporte auditivo como o Zeneara",
     "secondary": [],
     "priority": 1,
-    "added_at": "2026-12-19T16:08:57",
+    "added_at": "2026-12-20T16:13:52",
     "origem": "buscas_por_produto"
   },
   {
@@ -115,14 +90,14 @@
     "product_id": "ds-zeneara",
     "volume": 368000,
     "difficulty": 30,
-    "intent": "informational",
-    "article_type": "guia",
-    "angle": "Zumbido no ouvido: causas, o que fazer e como o suplemento Zeneara pode apoiar a audicao",
+    "intent": "transactional",
+    "article_type": "review de produto",
+    "angle": "Zeneara review: suplemento para zumbido nos ouvidos, ingredientes, modo de uso e expectativas realistas",
     "category": "Hearing Health",
-    "why": "Volume enorme de pessoas com zumbido que buscam solucoes naturais",
+    "why": "Pessoas com ringing in ears que buscam suplementos para tinnitus sao o publico direto do Zeneara",
     "secondary": [],
     "priority": 1,
-    "added_at": "2026-12-18T01:34:48",
+    "added_at": "2026-12-20T16:13:52",
     "origem": "buscas_por_produto"
   },
   {
@@ -186,6 +161,21 @@
     "origem": "buscas_por_produto"
   },
   {
+    "keyword": "toenail fungus treatment",
+    "product_id": "ds-kerassentials",
+    "volume": 60500,
+    "difficulty": 70,
+    "intent": "commercial",
+    "article_type": "comparacao de produtos",
+    "angle": "Tratamentos para fungo nas unhas dos pes: opcoes OTC, remedios caseiros e o Kerassentials como alternativa",
+    "category": "Nail Health",
+    "why": "Quem busca tratamento para fungo nas unhas esta comparando solucoes, incluindo o Kerassentials",
+    "secondary": [],
+    "priority": 1,
+    "added_at": "2026-12-20T16:13:52",
+    "origem": "buscas_por_produto"
+  },
+  {
     "keyword": "prostate test",
     "product_id": "ds-prostadine",
     "volume": 60500,
@@ -236,13 +226,13 @@
     "volume": 49500,
     "difficulty": 30,
     "intent": "informational",
-    "article_type": "guia",
-    "angle": "O que e a prostata aumentada, causas e como suplementos naturais podem ajudar a aliviar os sintomas, apresentando a Prostadine",
+    "article_type": "guia de saude",
+    "angle": "O que causa a prostata aumentada e como suplementos naturais como o Prostadine podem ajudar a aliviar sintomas urinarios",
     "category": "Prostate Health",
-    "why": "Leitor com prostata aumentada procura formas de aliviar o problema sem remedios pesados",
+    "why": "Leitores que pesquisam prostata aumentada sofrem de sintomas urinarios e podem considerar um suplemento de suporte prostatico",
     "secondary": [],
     "priority": 1,
-    "added_at": "2026-12-18T04:22:45",
+    "added_at": "2026-12-20T16:13:52",
     "origem": "buscas_por_produto"
   },
   {
@@ -396,13 +386,13 @@
     "volume": 27100,
     "difficulty": 30,
     "intent": "informational",
-    "article_type": "guia",
-    "angle": "Causas do formigamento nos pes e opcoes de suporte natural para os nervos, incluindo o Nerve Fresh",
+    "article_type": "guia de saude",
+    "angle": "Por que os pes formigam e como suplementos de saude nervosa como o Nerve Fresh podem apoiar o conforto",
     "category": "Nerve Health",
-    "why": "Quem sente formigamento nos pes busca exatamente o alivio que o Nerve Fresh promete",
+    "why": "Leitores com formigamento nos pes frequentemente procuram solucoes naturais para nervos",
     "secondary": [],
     "priority": 1,
-    "added_at": "2026-12-19T16:08:57",
+    "added_at": "2026-12-20T16:13:52",
     "origem": "buscas_por_produto"
   },
   {
@@ -426,13 +416,13 @@
     "volume": 22200,
     "difficulty": 70,
     "intent": "commercial",
-    "article_type": "review",
-    "angle": "Review do GLP-1 Plus como suplemento natural de apoio ao controle do apetite, com comparacao honesta frente a medicamentos GLP-1",
+    "article_type": "review de produto",
+    "angle": "GLP-1 Plus: suplemento natural de apoio ao controle de apetite, o que considerar antes de comprar",
     "category": "Weight Management",
-    "why": "Leitores buscando suplemento GLP-1 querem alternativa natural para apetite, exatamente o posicionamento do GLP-1 Plus",
+    "why": "Quem busca suplemento GLP-1 e alternativas naturais ao Ozempic pode ser direcionado ao GLP-1 Plus",
     "secondary": [],
     "priority": 1,
-    "added_at": "2026-12-18T22:37:04",
+    "added_at": "2026-12-20T16:13:52",
     "origem": "buscas_por_produto"
   },
   {
@@ -456,13 +446,13 @@
     "volume": 18100,
     "difficulty": 70,
     "intent": "commercial",
-    "article_type": "review",
-    "angle": "Comparativo de suplementos para saude ocular e review do iGenics",
+    "article_type": "comparacao de produtos",
+    "angle": "Suplementos para saude ocular: como escolher e por que o iGenics e uma opcao com luteina e zeaxantina",
     "category": "Eye Health",
-    "why": "Quem busca suplemento para saude dos olhos tem o problema que o iGenics atende",
+    "why": "Quem pesquisa suplemento para saude dos olhos esta pronto para avaliar produtos como o iGenics",
     "secondary": [],
     "priority": 1,
-    "added_at": "2026-12-19T16:08:57",
+    "added_at": "2026-12-20T16:13:52",
     "origem": "buscas_por_produto"
   },
   {
@@ -512,17 +502,17 @@
   },
   {
     "keyword": "frequent urination at night",
-    "product_id": "ds-prostadine",
+    "product_id": "np-nuprostate-us",
     "volume": 12100,
     "difficulty": 30,
-    "intent": "informational",
-    "article_type": "guia",
-    "angle": "Causas de urinar muitas vezes a noite (nocturia) em homens e como o Prostadine pode ajudar",
+    "intent": "commercial",
+    "article_type": "comparacao de produtos",
+    "angle": "Como reduzir as idas noturnas ao banheiro e por que o NuProstate e uma opcao natural para homens com prostata aumentada",
     "category": "Prostate Health",
-    "why": "Quem urina muito a noite tem o problema que o Prostadine atende",
+    "why": "Quem sofre com urinar muitas vezes a noite busca solucao natural e pode ser direcionado a um suplemento prostatico",
     "secondary": [],
     "priority": 1,
-    "added_at": "2026-12-19T16:08:57",
+    "added_at": "2026-12-20T16:13:52",
     "origem": "buscas_por_produto"
   },
   {
@@ -701,6 +691,21 @@
     "added_at": "2026-12-18T01:11:24"
   },
   {
+    "keyword": "sugar cravings",
+    "product_id": "np-sugar-control-us",
+    "volume": 6600,
+    "difficulty": 30,
+    "intent": "informational",
+    "article_type": "guia de saude",
+    "angle": "Por que surgem vontades de doce e como o NuviaLab Sugar Control pode ajudar a manter a glicose estavel",
+    "category": "Blood Sugar",
+    "why": "Quem sofre com desejo por acucar busca apoio para controlar glicose e pode ser levado ao Sugar Control",
+    "secondary": [],
+    "priority": 1,
+    "added_at": "2026-12-20T16:13:52",
+    "origem": "buscas_por_produto"
+  },
+  {
     "keyword": "pins and needles in feet",
     "product_id": "ds-nerve-fresh",
     "volume": 6600,
@@ -716,33 +721,18 @@
     "origem": "buscas_por_produto"
   },
   {
-    "keyword": "sugar cravings",
-    "product_id": "np-sugar-control-us",
-    "volume": 6600,
-    "difficulty": 30,
-    "intent": "informational",
-    "article_type": "guia",
-    "angle": "Por que surgem vontades de doce e como suplementos como o Sugar Control podem ajudar",
-    "category": "Blood Sugar",
-    "why": "Leitor com desejo por acucar pode ser levado ao produto",
-    "secondary": [],
-    "priority": 1,
-    "added_at": "2026-12-18T01:34:48",
-    "origem": "buscas_por_produto"
-  },
-  {
     "keyword": "balance problems",
     "product_id": "ds-vertigenics",
     "volume": 5400,
     "difficulty": 30,
     "intent": "informational",
-    "article_type": "guia",
-    "angle": "Causas de problemas de equilibrio e como suplementos como o Vertigenics se encaixam em uma rotina de cuidado",
+    "article_type": "guia de saude",
+    "angle": "Problemas de equilibrio e tontura: causas comuns e opcoes de suporte natural como o Vertigenics",
     "category": "Balance Health",
-    "why": "Quem tem problemas de equilibrio busca o alivio que o Vertigenics propoe",
+    "why": "Leitores com problemas de equilibrio buscam suporte e podem ser direcionados ao Vertigenics",
     "secondary": [],
     "priority": 1,
-    "added_at": "2026-12-19T16:08:57",
+    "added_at": "2026-12-20T16:13:52",
     "origem": "buscas_por_produto"
   },
   {
@@ -866,13 +856,13 @@
     "volume": 3600,
     "difficulty": 70,
     "intent": "commercial",
-    "article_type": "review",
-    "angle": "Review do Nerve Fresh como suplemento para formigamento e neuropatia nos pes",
+    "article_type": "review de produto",
+    "angle": "Nerve Fresh review: suplemento para formigamento e dormencia nos pes, o que dizem os ingredientes e como usar",
     "category": "Nerve Health",
-    "why": "Quem busca suplemento para neuropatia tem o problema que o Nerve Fresh atende",
+    "why": "Quem busca suplemento para neuropatia tem o problema de formigamento que o Nerve Fresh atende",
     "secondary": [],
     "priority": 1,
-    "added_at": "2026-12-19T16:08:57",
+    "added_at": "2026-12-20T16:13:52",
     "origem": "buscas_por_produto"
   },
   {
@@ -911,13 +901,13 @@
     "volume": 2900,
     "difficulty": 50,
     "intent": "commercial",
-    "article_type": "review",
-    "angle": "Review do NuviaLab Sugar Control como suporte para glicemia, explicando como suplementos de apoio funcionam junto a dieta e exercicio",
+    "article_type": "comparacao de produtos",
+    "angle": "Suplementos de suporte a glicemia: como escolher e quando o NuviaLab Sugar Control pode fazer sentido",
     "category": "Blood Sugar",
-    "why": "Quem busca apoio para glicemia procura suplementos de suporte, e o Sugar Control se posiciona exatamente nesse nicho",
+    "why": "Leitores buscando suporte para glicose estao prontos para avaliar suplementos como o Sugar Control",
     "secondary": [],
     "priority": 1,
-    "added_at": "2026-12-18T22:37:04",
+    "added_at": "2026-12-20T16:13:52",
     "origem": "buscas_por_produto"
   },
   {
@@ -1008,14 +998,14 @@
     "product_id": "ds-glp1-plus",
     "volume": 1900,
     "difficulty": 50,
-    "intent": "commercial",
-    "article_type": "review",
-    "angle": "Como o GLP-1 Plus funciona como alternativa natural para controle de apetite",
-    "category": "Weight Loss",
-    "why": "Quem busca controle de apetite procura o suporte natural que o GLP-1 Plus oferece",
+    "intent": "informational",
+    "article_type": "guia de saude",
+    "angle": "Como controlar o apetite de forma natural e o papel de suplementos como o GLP-1 Plus",
+    "category": "Weight Management",
+    "why": "Leitores que buscam controle de apetite podem considerar suplementos de apoio ao emagrecimento",
     "secondary": [],
     "priority": 1,
-    "added_at": "2026-12-19T16:08:57",
+    "added_at": "2026-12-20T16:13:52",
     "origem": "buscas_por_produto"
   },
   {
@@ -1204,6 +1194,26 @@
     "origem": "buscas_por_produto"
   },
   {
+    "keyword": "ringing in ears dizziness pressure in head",
+    "secondary": [
+      "ringing in ear pressure",
+      "headache ringing in ears high blood pressure",
+      "ringing in ears headache and eye pressure"
+    ],
+    "intent": "informational",
+    "article_type": "lista",
+    "angle": "Lista de combinacoes de sintomas (zumbido, tontura, pressao na cabeca) com possiveis causas e quando buscar atendimento urgente, deixando claro que nao substitui diagnostico.",
+    "why": "Volume de 1000 com CPC de US$ 12,92 e dificuldade 30; formato de lista responde diretamente a busca por sintomas combinados.",
+    "priority": 8,
+    "category": "Hearing Aids & Ear Care",
+    "product_id": "ds-zeneara",
+    "volume": 1000,
+    "difficulty": 30,
+    "cpc": 12.92,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-20T16:14:01"
+  },
+  {
     "keyword": "hands stiff in morning",
     "secondary": [],
     "intent": "informational",
@@ -1224,6 +1234,21 @@
     "added_at": "2026-12-18T01:06:26"
   },
   {
+    "keyword": "kerassentials review",
+    "product_id": "ds-kerassentials",
+    "volume": 880,
+    "difficulty": 50,
+    "intent": "review",
+    "article_type": "review de produto",
+    "angle": "Kerassentials review: funciona para fungo nas unhas? Ingredientes, uso e expectativas realistas",
+    "category": "Nail Health",
+    "why": "Leitores que pesquisam review do Kerassentials ja estao avaliando a compra",
+    "secondary": [],
+    "priority": 1,
+    "added_at": "2026-12-20T16:13:52",
+    "origem": "buscas_por_produto"
+  },
+  {
     "keyword": "prostadine review",
     "product_id": "ds-prostadine",
     "volume": 880,
@@ -1236,21 +1261,6 @@
     "secondary": [],
     "priority": 1,
     "added_at": "2026-12-18T04:22:45",
-    "origem": "buscas_por_produto"
-  },
-  {
-    "keyword": "kerassentials review",
-    "product_id": "ds-kerassentials",
-    "volume": 880,
-    "difficulty": 50,
-    "intent": "review",
-    "article_type": "review",
-    "angle": "Review do Kerassentials: ingredientes, aplicacao e o que dizem as expectativas realistas",
-    "category": "Reviews",
-    "why": "Busca direta pelo produto com intencao de avaliacao antes da compra",
-    "secondary": [],
-    "priority": 1,
-    "added_at": "2026-12-18T00:40:30",
     "origem": "buscas_por_produto"
   },
   {
@@ -1438,6 +1448,21 @@
     "added_at": "2026-12-18T01:06:26"
   },
   {
+    "keyword": "igenics review",
+    "product_id": "ds-igenics",
+    "volume": 480,
+    "difficulty": 30,
+    "intent": "review",
+    "article_type": "review de produto",
+    "angle": "iGenics review: ingredientes, beneficios para a visao e o que considerar antes de comprar",
+    "category": "Eye Health",
+    "why": "Leitores que pesquisam review do iGenics ja estao na fase de decisao de compra",
+    "secondary": [],
+    "priority": 1,
+    "added_at": "2026-12-20T16:13:52",
+    "origem": "buscas_por_produto"
+  },
+  {
     "keyword": "uti prevention supplements",
     "product_id": "np-uticarin-us",
     "volume": 480,
@@ -1450,21 +1475,6 @@
     "secondary": [],
     "priority": 1,
     "added_at": "2026-12-19T16:08:57",
-    "origem": "buscas_por_produto"
-  },
-  {
-    "keyword": "igenics review",
-    "product_id": "ds-igenics",
-    "volume": 480,
-    "difficulty": 30,
-    "intent": "review",
-    "article_type": "review",
-    "angle": "Review do iGenics: ingredientes para saude ocular, para quem serve e o que esperar",
-    "category": "Reviews",
-    "why": "Busca direta pelo produto com intencao de avaliacao",
-    "secondary": [],
-    "priority": 1,
-    "added_at": "2026-12-18T00:40:30",
     "origem": "buscas_por_produto"
   },
   {
@@ -1886,19 +1896,24 @@
     "origem": "buscas_por_produto"
   },
   {
-    "keyword": "toenail fungus treatment",
-    "product_id": "ds-kerassentials",
+    "keyword": "ringing in ears and high blood pressure",
+    "secondary": [
+      "ringing in ears from high blood pressure",
+      "blood pressure and ear ringing",
+      "ringing in ears blood pressure"
+    ],
+    "intent": "informational",
+    "article_type": "guia completo",
+    "angle": "Explicar a relacao entre pressao alta e zumbido, quando procurar medico e como diferenciar causas comuns de sinais de alerta, sem prometer cura.",
+    "why": "Volume de 4400 com dificuldade 30, CPC de US$ 9,18 e bom potencial de AdSense; tema de saude tratado de forma informativa e honesta.",
+    "priority": 1,
+    "category": "Hearing Aids & Ear Care",
+    "product_id": "cb-bloodpress",
     "volume": null,
     "difficulty": null,
-    "intent": "informational",
-    "article_type": "guia",
-    "angle": "Opcoes de tratamento para fungo nas unhas dos pes, apresentando o Kerassentials como uma alternativa natural",
-    "category": "Nail Health",
-    "why": "Quem busca tratamento para fungo nas unhas tem o problema que o Kerassentials atende",
-    "secondary": [],
-    "priority": 1,
-    "added_at": "2026-12-19T16:08:57",
-    "origem": "buscas_por_produto"
+    "cpc": null,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-20T16:14:01"
   },
   {
     "keyword": "vertigo supplement",
@@ -1906,13 +1921,58 @@
     "volume": null,
     "difficulty": null,
     "intent": "commercial",
-    "article_type": "review",
-    "angle": "Review do Vertigenics como suplemento de apoio para vertigem e equilibrio",
+    "article_type": "review de produto",
+    "angle": "Vertigenics review: suplemento de apoio para vertigem e equilibrio, o que observar antes de comprar",
     "category": "Balance Health",
-    "why": "Quem busca suplemento para vertigem tem o problema que o Vertigenics atende",
+    "why": "Quem sofre de vertigem e procura suplemento de suporte encontra no Vertigenics uma opcao direta",
     "secondary": [],
     "priority": 1,
-    "added_at": "2026-12-19T16:08:57",
+    "added_at": "2026-12-20T16:13:52",
+    "origem": "buscas_por_produto"
+  },
+  {
+    "keyword": "cholesterol supplement",
+    "product_id": "np-lipid-control-us",
+    "volume": null,
+    "difficulty": null,
+    "intent": "commercial",
+    "article_type": "review de produto",
+    "angle": "Lipid Control Plus: suplemento de apoio ao colesterol, ingredientes e o que observar antes de comprar",
+    "category": "Heart Health",
+    "why": "Quem procura suplemento para colesterol busca exatamente o tipo de apoio oferecido pelo Lipid Control Plus",
+    "secondary": [],
+    "priority": 1,
+    "added_at": "2026-12-20T16:13:52",
+    "origem": "buscas_por_produto"
+  },
+  {
+    "keyword": "urinary tract infection supplement",
+    "product_id": "np-uticarin-us",
+    "volume": null,
+    "difficulty": null,
+    "intent": "commercial",
+    "article_type": "review de produto",
+    "angle": "Uticarin: suplemento natural de apoio a saude urinaria e prevencao de infeccoes, o que saber antes de comprar",
+    "category": "Urinary Health",
+    "why": "Leitores que buscam suplemento para infeccao urinaria sao o publico direto do Uticarin",
+    "secondary": [],
+    "priority": 1,
+    "added_at": "2026-12-20T16:13:52",
+    "origem": "buscas_por_produto"
+  },
+  {
+    "keyword": "insomnia sleep disorder",
+    "product_id": "cb-4insomnia",
+    "volume": null,
+    "difficulty": null,
+    "intent": "informational",
+    "article_type": "guia de saude",
+    "angle": "Insonia: causas, sintomas e programas naturais de sono como o Natural Insomnia Program",
+    "category": "Sleep",
+    "why": "Quem sofre de insonia procura programas e metodos naturais para dormir melhor",
+    "secondary": [],
+    "priority": 1,
+    "added_at": "2026-12-20T16:13:52",
     "origem": "buscas_por_produto"
   },
   {
@@ -2066,21 +2126,6 @@
     "origem": "buscas_por_produto"
   },
   {
-    "keyword": "insomnia sleep disorder",
-    "product_id": "cb-4insomnia",
-    "volume": null,
-    "difficulty": null,
-    "intent": "informational",
-    "article_type": "guia",
-    "angle": "Guia sobre insonia como transtorno do sono, causas, habitos que ajudam e o Natural Insomnia Program como opcao para quem busca abordagem natural",
-    "category": "Sleep Health",
-    "why": "Quem sofre com insonia procura metodos naturais de sono, o que aproxima diretamente do Natural Insomnia Program",
-    "secondary": [],
-    "priority": 1,
-    "added_at": "2026-12-18T22:37:04",
-    "origem": "buscas_por_produto"
-  },
-  {
     "keyword": "oral health",
     "product_id": "cb-dentabiome",
     "volume": null,
@@ -2168,36 +2213,6 @@
     "secondary": [],
     "priority": 1,
     "added_at": "2026-12-18T04:22:45",
-    "origem": "buscas_por_produto"
-  },
-  {
-    "keyword": "cholesterol supplement",
-    "product_id": "np-lipid-control-us",
-    "volume": null,
-    "difficulty": null,
-    "intent": "comparison",
-    "article_type": "guia",
-    "angle": "Suplementos para colesterol versus estatinas e o Lipid Control Plus",
-    "category": "Heart Health",
-    "why": "Busca direta por suplemento de colesterol leva ao produto",
-    "secondary": [],
-    "priority": 1,
-    "added_at": "2026-12-18T01:34:48",
-    "origem": "buscas_por_produto"
-  },
-  {
-    "keyword": "urinary tract infection supplement",
-    "product_id": "np-uticarin-us",
-    "volume": null,
-    "difficulty": null,
-    "intent": "comparison",
-    "article_type": "guia",
-    "angle": "Suplementos para infeccao urinaria: o que considerar e o Uticarin como opcao",
-    "category": "Urinary Health",
-    "why": "Busca por suplemento urinario leva diretamente ao Uticarin",
-    "secondary": [],
-    "priority": 1,
-    "added_at": "2026-12-18T01:34:48",
     "origem": "buscas_por_produto"
   },
   {
@@ -4883,22 +4898,6 @@
     "added_at": "2026-12-18T01:36:07"
   },
   {
-    "keyword": "kerassentials review",
-    "secondary": [
-      "kerassentials results",
-      "kerassentials ingredients",
-      "does kerassentials work"
-    ],
-    "intent": "review",
-    "article_type": "review",
-    "angle": "Does Kerassentials clear toenail fungus? Review with ingredients, timeline and cost",
-    "product_id": "ds-kerassentials",
-    "category": "Toenail Fungus",
-    "priority": 27,
-    "why": "Gap principal do cluster de unha e pe; intencao de review transacional",
-    "added_at": "2026-12-18T04:23:59"
-  },
-  {
     "keyword": "Lipid Control Plus review",
     "secondary": [
       "lower cholesterol naturally",
@@ -4927,38 +4926,6 @@
     "priority": 28,
     "why": "Produto com cluster próprio e lacuna de review; público de fungo de unha responde bem a reviews honestos",
     "added_at": "2026-12-18T00:16:44"
-  },
-  {
-    "keyword": "kerassentials review",
-    "secondary": [
-      "does kerassentials clear toenail fungus",
-      "kerassentials ingredients",
-      "kerassentials results"
-    ],
-    "intent": "review",
-    "article_type": "review",
-    "angle": "Kerassentials realmente limpa fungo nas unhas dos pes? Review com ingredientes e linha do tempo",
-    "product_id": "ds-kerassentials",
-    "category": "Toenail and Nail Fungus",
-    "priority": 28,
-    "why": "Lacuna explicita do cluster de unha; termo de review com intencao de compra",
-    "added_at": "2026-12-18T00:41:43"
-  },
-  {
-    "keyword": "kerassentials review",
-    "secondary": [
-      "kerassentials does it work",
-      "kerassentials toenail fungus results",
-      "kerassentials ingredients"
-    ],
-    "intent": "review",
-    "article_type": "review",
-    "angle": "Review do Kerassentials focado em fungo de unha: ingredientes, tempo de resultado e limites",
-    "product_id": "ds-kerassentials",
-    "category": "Toenail and nail fungus",
-    "priority": 28,
-    "why": "Lacuna principal do cluster de unha; termo de review com baixa dificuldade",
-    "added_at": "2026-12-18T01:36:07"
   },
   {
     "keyword": "kerassentials vs nail fix",
@@ -5221,6 +5188,27 @@
     "cpc": 5.64,
     "origem": "nicho-novo",
     "added_at": "2026-12-03T21:04:42"
+  },
+  {
+    "keyword": "whole house water filtration system",
+    "secondary": [
+      "whole home water filter system",
+      "whole house water filter cost",
+      "whole house water treatment systems",
+      "whole house filter installation"
+    ],
+    "intent": "commercial",
+    "article_type": "guia de compra com custos",
+    "angle": "Guia para entender o que um sistema de filtragem para casa inteira faz, quanto custa a instalacao e a manutencao, e quando ele compensa frente a filtros pontuais.",
+    "why": "Volume de 165.000/mes e CPC de US$69,38 mostram um dos maiores potenciais de receita da categoria, com intencao de compra forte.",
+    "priority": 7,
+    "category": "Water Quality & Hydration",
+    "product_id": null,
+    "volume": 165000,
+    "difficulty": 50,
+    "cpc": 69.38,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-20T16:14:13"
   },
   {
     "keyword": "insomnia therapies",
@@ -5543,6 +5531,27 @@
     "added_at": "2026-12-16T01:52:14"
   },
   {
+    "keyword": "water filtration system for well water",
+    "secondary": [
+      "well water filter",
+      "well water treatment",
+      "well water testing",
+      "whole house well water filter"
+    ],
+    "intent": "comparison",
+    "article_type": "comparativo e guia de compra",
+    "angle": "Comparativo dos tipos de filtragem para agua de poco (sedimentos, UV, osmose reversa), explicando quando cada um faz sentido antes de testar a agua.",
+    "why": "Dificuldade 30, volume 49.500/mes e CPC de US$60,83; volume muito alto com monetizacao excelente e intencao comercial clara.",
+    "priority": 2,
+    "category": "Water Quality & Hydration",
+    "product_id": null,
+    "volume": 49500,
+    "difficulty": 30,
+    "cpc": 60.83,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-20T16:14:13"
+  },
+  {
     "keyword": "weight loss clinic",
     "secondary": [
       "weight loss clinic cost",
@@ -5600,6 +5609,27 @@
     "cpc": 0.55,
     "origem": "nicho-novo",
     "added_at": "2026-12-14T04:33:58"
+  },
+  {
+    "keyword": "best water filter for home",
+    "secondary": [
+      "best home water filtration",
+      "good water filter for home",
+      "water filter pitcher vs faucet",
+      "home water filter comparison"
+    ],
+    "intent": "comparison",
+    "article_type": "lista comparativa",
+    "angle": "Lista dos filtros domesticos mais adequados por orcamento e necessidade (jarra, torneira, sob a pia), explicando o que cada certificacao NSF realmente garante.",
+    "why": "Dificuldade 50 e volume 40.500/mes com CPC de US$31,37; comparativo de compra com bom potencial de afiliados e AdSense.",
+    "priority": 5,
+    "category": "Water Quality & Hydration",
+    "product_id": null,
+    "volume": 40500,
+    "difficulty": 50,
+    "cpc": 31.37,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-20T16:14:13"
   },
   {
     "keyword": "k2 and d3",
@@ -5837,6 +5867,27 @@
     "cpc": 1.74,
     "origem": "nicho-novo",
     "added_at": "2026-12-03T21:03:35"
+  },
+  {
+    "keyword": "benefits of alkaline water",
+    "secondary": [
+      "alkaline water good for you",
+      "alkaline water side effects",
+      "what the research says about alkaline water",
+      "ph of drinking water"
+    ],
+    "intent": "informational",
+    "article_type": "artigo de evidencias",
+    "angle": "O que as pesquisas dizem de fato sobre agua alcalina, separando marketing de evidencia cientifica e apontando possiveis efeitos colaterais.",
+    "why": "Dificuldade 30 a 50 com volume combinado acima de 20.000/mes; tema recorrente no nicho de hidratacao, tratado de forma honesta e sem promessas.",
+    "priority": 6,
+    "category": "Water Quality & Hydration",
+    "product_id": null,
+    "volume": 18100,
+    "difficulty": 50,
+    "cpc": 0.74,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-20T16:14:13"
   },
   {
     "keyword": "chronic kidney disease symptoms",
@@ -6095,6 +6146,27 @@
     "added_at": "2026-12-03T21:04:08"
   },
   {
+    "keyword": "best reverse osmosis water filter",
+    "secondary": [
+      "best reverse osmosis system",
+      "reverse osmosis pros and cons",
+      "reverse osmosis water waste",
+      "reverse osmosis vs carbon filter"
+    ],
+    "intent": "review",
+    "article_type": "review comparativo",
+    "angle": "Analise dos sistemas de osmose reversa mais recomendados, com pros e contras (desperdicio de agua, remineralizacao, custo) para quem quer decidir com clareza.",
+    "why": "Volume de 12.100/mes, CPC de US$25,24 e intencao de review; alinha-se a comparativos de compra com boa monetizacao e tema tecnico que gera autoridade.",
+    "priority": 8,
+    "category": "Water Quality & Hydration",
+    "product_id": null,
+    "volume": 12100,
+    "difficulty": 70,
+    "cpc": 25.24,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-20T16:14:13"
+  },
+  {
     "keyword": "chronic fatigue syndrome symptoms",
     "secondary": [
       "symptoms of chronic fatigue",
@@ -6249,6 +6321,27 @@
     "cpc": 8.37,
     "origem": "nicho-novo",
     "added_at": "2026-12-16T05:27:32"
+  },
+  {
+    "keyword": "is tap water safe to drink",
+    "secondary": [
+      "tap water safety",
+      "check tap water quality",
+      "water contaminants list",
+      "lead in tap water"
+    ],
+    "intent": "informational",
+    "article_type": "guia completo",
+    "angle": "Guia honesto de como descobrir se a agua da torneira e segura: relatorios de confianca do consumidor, testes caseiros e sinais de alerta, sem alarmismo.",
+    "why": "Dificuldade 30, volume 8.100/mes e CPC alto (US$11,33); pergunta de alta intencao com potencial forte de AdSense e encaixe direto na categoria.",
+    "priority": 1,
+    "category": "Water Quality & Hydration",
+    "product_id": null,
+    "volume": 8100,
+    "difficulty": 30,
+    "cpc": 11.33,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-20T16:14:13"
   },
   {
     "keyword": "turmeric ginger tea benefits",
@@ -7105,6 +7198,26 @@
     "added_at": "2026-12-03T21:04:42"
   },
   {
+    "keyword": "feeling of fullness in ear",
+    "secondary": [
+      "fullness in ear dizziness",
+      "feeling of fullness in one ear",
+      "pressure and muffled hearing in one ear"
+    ],
+    "intent": "informational",
+    "article_type": "guia completo",
+    "angle": "Explicar causas comuns de sensacao de ouvido tampado, como resfriado, alergia, cerume e mudancas de pressao, com orientacao sobre sinais que pedem avaliacao medica.",
+    "why": "Volume de 3600 com dificuldade 30, baixa concorrencia e tema de saude da categoria Ear Care com grande volume de buscas.",
+    "priority": 7,
+    "category": "Hearing Aids & Ear Care",
+    "product_id": null,
+    "volume": 3600,
+    "difficulty": 30,
+    "cpc": 1.12,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-20T16:14:01"
+  },
+  {
     "keyword": "teeth whitening for sensitive teeth",
     "secondary": [
       "best whitening for sensitive teeth",
@@ -7626,6 +7739,27 @@
     "added_at": "2026-12-14T00:44:57"
   },
   {
+    "keyword": "symptoms of dehydration in elderly",
+    "secondary": [
+      "signs of dehydration in older adults",
+      "how much water seniors need",
+      "dehydration risk elderly",
+      "hydration tips for seniors"
+    ],
+    "intent": "informational",
+    "article_type": "guia de saude",
+    "angle": "Sinais precoces de desidratacao em idosos, por que o risco aumenta com a idade e habitos simples de hidratacao, com orientacao para procurar medico quando necessario.",
+    "why": "Dificuldade 30, volume 1.900/mes e CPC de US$4,38; tema de saude sensivel tratado de forma informativa, alinhado ao foco de hidratacao e saude.",
+    "priority": 3,
+    "category": "Water Quality & Hydration",
+    "product_id": null,
+    "volume": 1900,
+    "difficulty": 30,
+    "cpc": 4.38,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-20T16:14:13"
+  },
+  {
     "keyword": "chronic fatigue specialist",
     "secondary": [
       "chronic fatigue doctor",
@@ -7803,6 +7937,26 @@
     "added_at": "2026-12-18T16:04:37"
   },
   {
+    "keyword": "are hearing aids covered by medicare",
+    "secondary": [
+      "are hearing aids covered under medicare",
+      "what hearing aids are covered by medicare",
+      "are hearing tests covered by medicare"
+    ],
+    "intent": "informational",
+    "article_type": "guia completo",
+    "angle": "Explicar o que o Medicare cobre e nao cobre em aparelhos auditivos e exames, diferencas entre Original Medicare e Medicare Advantage, e opcoes de compra fora do seguro.",
+    "why": "Volume de 1600, CPC de US$ 10,41 e dificuldade 30; tema financeiro tratado de forma informativa, com alto valor comercial.",
+    "priority": 3,
+    "category": "Hearing Aids & Ear Care",
+    "product_id": null,
+    "volume": 1600,
+    "difficulty": 30,
+    "cpc": 10.41,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-20T16:14:01"
+  },
+  {
     "keyword": "best exercise for lower back strength",
     "secondary": [
       "best core exercises for lower back pain",
@@ -7913,6 +8067,26 @@
     "cpc": 0.97,
     "origem": "nicho-novo",
     "added_at": "2026-12-12T04:02:49"
+  },
+  {
+    "keyword": "sinus infection ringing in the ears",
+    "secondary": [
+      "ringing ears sinus infection",
+      "ear ringing and sinus pressure",
+      "ear pressure and ringing causes"
+    ],
+    "intent": "informational",
+    "article_type": "guia completo",
+    "angle": "Mostrar como infeccao de seios da face pode causar zumbido e pressao no ouvido, quais sintomas indicam visita ao medico e quando esperar a melhora.",
+    "why": "Volume de 1300 somado a variantes de 390, dificuldade 30 e CPC acima de US$ 9, com intencao clara de busca por causa e orientacao.",
+    "priority": 2,
+    "category": "Hearing Aids & Ear Care",
+    "product_id": null,
+    "volume": 1300,
+    "difficulty": 30,
+    "cpc": 9.85,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-20T16:14:01"
   },
   {
     "keyword": "does vitamin b12 help with neuropathy",
@@ -8906,6 +9080,26 @@
     "added_at": "2026-12-18T22:38:55"
   },
   {
+    "keyword": "early signs of hearing loss in adults",
+    "secondary": [
+      "signs of hearing loss in adults",
+      "hearing loss symptoms in adults",
+      "signs of deafness in adults"
+    ],
+    "intent": "informational",
+    "article_type": "lista",
+    "angle": "Lista de sinais iniciais de perda auditiva em adultos, com perguntas simples de autoavaliacao e orientacao sobre quando agendar um teste de audicao.",
+    "why": "Volume de 320 mais variantes somando cerca de 500, CPC alto (US$ 18,77) e dificuldade 30; formato de lista facilita leitura e compartilhamento.",
+    "priority": 5,
+    "category": "Hearing Aids & Ear Care",
+    "product_id": null,
+    "volume": 320,
+    "difficulty": 30,
+    "cpc": 18.77,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-20T16:14:01"
+  },
+  {
     "keyword": "best herbs for headache",
     "secondary": [
       "herbs to help with headaches",
@@ -9730,6 +9924,25 @@
     "cpc": 2.39,
     "origem": "nicho-novo",
     "added_at": "2026-12-13T05:07:57"
+  },
+  {
+    "keyword": "how to properly clean out ear wax",
+    "secondary": [
+      "ear wax removal safe methods",
+      "earwax buildup symptoms"
+    ],
+    "intent": "informational",
+    "article_type": "guia completo",
+    "angle": "Passo a passo de limpeza segura de cerume, o que nunca usar no ouvido (como cotonetes), e quando o cerume exige remocao profissional.",
+    "why": "Tema pedido na categoria, dificuldade 50 mas com volume util e perfil de conteudo confiavel que tende a acumular trafego evergreen.",
+    "priority": 6,
+    "category": "Hearing Aids & Ear Care",
+    "product_id": null,
+    "volume": 50,
+    "difficulty": 50,
+    "cpc": 1.26,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-20T16:14:01"
   },
   {
     "keyword": "reasons for peeing a lot at night",
@@ -11689,6 +11902,86 @@
     "origem": "palavra sem artigo (concorrentes)"
   },
   {
+    "keyword": "average cost of a hearing aid",
+    "secondary": [],
+    "intent": "informational",
+    "article_type": "guia",
+    "angle": "cobrir a busca melhor que os concorrentes",
+    "priority": 2,
+    "added_at": "2026-12-20T16:13:52",
+    "origem": "palavra sem artigo (concorrentes)"
+  },
+  {
+    "keyword": "hearing aids for seniors",
+    "secondary": [],
+    "intent": "informational",
+    "article_type": "guia",
+    "angle": "cobrir a busca melhor que os concorrentes",
+    "priority": 2,
+    "added_at": "2026-12-20T16:13:52",
+    "origem": "palavra sem artigo (concorrentes)"
+  },
+  {
+    "keyword": "hearing aid financing",
+    "secondary": [],
+    "intent": "informational",
+    "article_type": "guia",
+    "angle": "cobrir a busca melhor que os concorrentes",
+    "priority": 2,
+    "added_at": "2026-12-20T16:13:52",
+    "origem": "palavra sem artigo (concorrentes)"
+  },
+  {
+    "keyword": "starkey hearing aids cost",
+    "secondary": [],
+    "intent": "informational",
+    "article_type": "guia",
+    "angle": "cobrir a busca melhor que os concorrentes",
+    "priority": 2,
+    "added_at": "2026-12-20T16:13:52",
+    "origem": "palavra sem artigo (concorrentes)"
+  },
+  {
+    "keyword": "hearing specialist",
+    "secondary": [],
+    "intent": "informational",
+    "article_type": "guia",
+    "angle": "cobrir a busca melhor que os concorrentes",
+    "priority": 2,
+    "added_at": "2026-12-20T16:13:52",
+    "origem": "palavra sem artigo (concorrentes)"
+  },
+  {
+    "keyword": "hearing test audiologist",
+    "secondary": [],
+    "intent": "informational",
+    "article_type": "guia",
+    "angle": "cobrir a busca melhor que os concorrentes",
+    "priority": 2,
+    "added_at": "2026-12-20T16:13:52",
+    "origem": "palavra sem artigo (concorrentes)"
+  },
+  {
+    "keyword": "best hearing aids on the market",
+    "secondary": [],
+    "intent": "informational",
+    "article_type": "guia",
+    "angle": "cobrir a busca melhor que os concorrentes",
+    "priority": 2,
+    "added_at": "2026-12-20T16:13:52",
+    "origem": "palavra sem artigo (concorrentes)"
+  },
+  {
+    "keyword": "best in ear hearing aids",
+    "secondary": [],
+    "intent": "informational",
+    "article_type": "guia",
+    "angle": "cobrir a busca melhor que os concorrentes",
+    "priority": 2,
+    "added_at": "2026-12-20T16:13:52",
+    "origem": "palavra sem artigo (concorrentes)"
+  },
+  {
     "keyword": "nicotinamide riboside vs NMN",
     "secondary": [
       "NMN supplement review",
@@ -11925,6 +12218,46 @@
     "cpc": null,
     "origem": "nicho-novo",
     "added_at": "2026-12-05T23:56:33"
+  },
+  {
+    "keyword": "how much water should you drink a day",
+    "secondary": [
+      "daily water intake",
+      "water needs by body weight",
+      "how much water per day adults",
+      "hydration needs calculator"
+    ],
+    "intent": "informational",
+    "article_type": "guia completo",
+    "angle": "Quanto de agua uma pessoa realmente precisa por dia, considerando idade, clima, atividade fisica e alimentacao, com ressalvas sobre mitos da regra dos 8 copos.",
+    "why": "Pauta central da categoria 'Water Quality & Hydration' pedida pelo blog, com demanda ampla e base para internalizar outros artigos.",
+    "priority": 4,
+    "category": "Water Quality & Hydration",
+    "product_id": null,
+    "volume": null,
+    "difficulty": null,
+    "cpc": null,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-20T16:14:13"
+  },
+  {
+    "keyword": "best hearing aids on the market",
+    "secondary": [
+      "hearing aid financing",
+      "average cost of a hearing aid"
+    ],
+    "intent": "comparison",
+    "article_type": "comparativo",
+    "angle": "Comparar aparelhos auditivos over-the-counter por faixa de preco, nivel de perda auditiva indicado e recursos, orientando quando um teste com audiologista continua necessario.",
+    "why": "Categoria central do blog (escolha de aparelhos OTC), com potencial comercial e de afiliados; dificuldade baixa para ranquear.",
+    "priority": 4,
+    "category": "Hearing Aids & Ear Care",
+    "product_id": null,
+    "volume": null,
+    "difficulty": null,
+    "cpc": null,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-20T16:14:01"
   },
   {
     "keyword": "causes of psoriasis flare up",

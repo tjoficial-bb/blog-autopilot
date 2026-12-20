@@ -1,29 +1,5 @@
 [
   {
-    "keyword": "best dog gates and playpens for puppies",
-    "secondary": [],
-    "intent": "commercial",
-    "article_type": "best-of",
-    "angle": "Buyer's guide: pressure vs hardware mount, height, pens for safe puppy space.",
-    "category": "Gear",
-    "why": "Artigo de compra Amazon (tag US ativa)",
-    "priority": 1,
-    "origem": "amazon_us",
-    "layout": "ranking"
-  },
-  {
-    "keyword": "best dog training clickers and treat pouches",
-    "secondary": [],
-    "intent": "commercial",
-    "article_type": "best-of",
-    "angle": "Buyer's guide to basic positive-reinforcement training tools.",
-    "category": "Training",
-    "why": "Artigo de compra Amazon (tag US ativa)",
-    "priority": 1,
-    "origem": "amazon_us",
-    "layout": "ranking"
-  },
-  {
     "keyword": "best calming beds and anti anxiety dog beds",
     "secondary": [],
     "intent": "commercial",
@@ -182,13 +158,13 @@
     "volume": 110000,
     "difficulty": 50,
     "intent": "commercial",
-    "article_type": "comparison guide",
-    "angle": "Comparar treinadores presenciais locais com o curso Brain Training for Dogs para quem nao consegue encontrar ou pagar um treinador perto de casa, mostrando como treinar o cerebro do cao em casa.",
+    "article_type": "guia de comparacao",
+    "angle": "Como escolher um programa de treino para cachorros que realmente funciona, e por que o treino mental complementa a obediencia tradicional",
     "category": "Dog Training",
-    "why": "Quem busca treinador local tem o problema de treinar o cao; o Brain Training for Dogs e uma alternativa de treino em casa. Dificuldade 50 esta acima do ideal de 30, por isso a pauta deve ser tratada como secundaria.",
+    "why": "Quem busca treino de cachorro perto de casa esta avaliando opcoes; o Brain Training for Dogs oferece uma alternativa em casa focada em estimulacao mental.",
     "secondary": [],
     "priority": 1,
-    "added_at": "2026-12-18T17:09:48",
+    "added_at": "2026-12-20T16:34:26",
     "origem": "buscas_por_produto"
   },
   {
@@ -2010,6 +1986,25 @@
     "added_at": "2026-12-13T05:34:30"
   },
   {
+    "keyword": "how to stop dog stealing food",
+    "secondary": [
+      "how to stop dog from stealing food off counter",
+      "how to stop dog stealing food from the table"
+    ],
+    "intent": "informational",
+    "article_type": "lista pratica",
+    "angle": "Lista de medidas de prevencao e manejo (bancada limpa, comandos, gaiola de treino) para reduzir o roubo de comida.",
+    "why": "Dificuldade 30 com CPC US$5.89 e intencao de resolver um problema imediato da casa.",
+    "priority": 5,
+    "category": "Jumping, Begging & Bad Habits",
+    "product_id": "mw-pawbiotix",
+    "volume": 50,
+    "difficulty": 30,
+    "cpc": 5.89,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-20T16:36:32"
+  },
+  {
     "keyword": "best collar and leash for training",
     "secondary": [
       "best collar for leash training",
@@ -2124,6 +2119,141 @@
     "added_at": "2026-12-13T05:34:39"
   },
   {
+    "keyword": "dog mental stimulation games indoors",
+    "product_id": "cb-brain-training-for-dogs",
+    "volume": null,
+    "difficulty": null,
+    "intent": "informational",
+    "article_type": "lista de jogos",
+    "angle": "Jogos de estimulacao mental para cachorros dentro de casa que gastam energia sem sair de casa",
+    "category": "Dog Training",
+    "why": "O leitor quer atividades mentais para o cachorro e o Brain Training for Dogs entrega exatamente isso em formato de programa.",
+    "secondary": [],
+    "priority": 1,
+    "added_at": "2026-12-20T16:34:26",
+    "origem": "buscas_por_produto"
+  },
+  {
+    "keyword": "signs of poor gut health in dogs",
+    "product_id": "mw-ultrak9-pro",
+    "volume": null,
+    "difficulty": null,
+    "intent": "informational",
+    "article_type": "guia de sintomas",
+    "angle": "Sinais de saude intestinal ruim em cachorros e como um suplemento de probioticos e enzimas pode ajudar na rotina",
+    "category": "Dog Health",
+    "why": "Quem percebe sinais de problema digestivo busca solucoes de suporte intestinal, e o UltraK9 Pro atende esse problema.",
+    "secondary": [],
+    "priority": 1,
+    "added_at": "2026-12-20T16:34:26",
+    "origem": "buscas_por_produto"
+  },
+  {
+    "keyword": "how to improve dog digestion naturally",
+    "product_id": "mw-ultrak9-pro",
+    "volume": null,
+    "difficulty": null,
+    "intent": "informational",
+    "article_type": "guia pratico",
+    "angle": "Formas naturais de melhorar a digestao do cachorro, com foco em alimentacao e suplementacao diaria",
+    "category": "Dog Health",
+    "why": "A busca por digestao natural leva ao suplemento UltraK9 Pro como parte da solucao recomendada.",
+    "secondary": [],
+    "priority": 1,
+    "added_at": "2026-12-20T16:34:26",
+    "origem": "buscas_por_produto"
+  },
+  {
+    "keyword": "best probiotics for dogs with upset stomach",
+    "product_id": "mw-pawbiotix",
+    "volume": null,
+    "difficulty": null,
+    "intent": "commercial",
+    "article_type": "guia de melhores produtos",
+    "angle": "Como escolher probiotico para cachorro com estomago sensivel e por que o PawBiotix e uma opcao para esse caso",
+    "category": "Dog Health",
+    "why": "Quem busca probiotico para estomago revirado esta pronto para comprar e o PawBiotix atende diretamente essa necessidade.",
+    "secondary": [],
+    "priority": 1,
+    "added_at": "2026-12-20T16:34:26",
+    "origem": "buscas_por_produto"
+  },
+  {
+    "keyword": "how to help your dog live longer",
+    "product_id": "mw-pawbiotix",
+    "volume": null,
+    "difficulty": null,
+    "intent": "informational",
+    "article_type": "guia de longevidade",
+    "angle": "Fatores de longevidade canina, com destaque para saude intestinal e suplementacao com probioticos",
+    "category": "Dog Health",
+    "why": "A busca por longevidade leva a suplementos de saude geral, onde o PawBiotix se encaixa como apoio digestivo.",
+    "secondary": [],
+    "priority": 1,
+    "added_at": "2026-12-20T16:34:26",
+    "origem": "buscas_por_produto"
+  },
+  {
+    "keyword": "gps dog collar",
+    "product_id": "awin33889-gps",
+    "volume": null,
+    "difficulty": null,
+    "intent": "commercial",
+    "article_type": "guia de compra",
+    "angle": "Como escolher um GPS para coleira de cachorro e por que rastreamento evita perdas",
+    "category": "Dog Gear",
+    "why": "Quem busca coleira com GPS quer rastrear o cachorro, e o Petcube GPS Tracker resolve isso diretamente.",
+    "secondary": [],
+    "priority": 1,
+    "added_at": "2026-12-20T16:34:26",
+    "origem": "buscas_por_produto"
+  },
+  {
+    "keyword": "found lost dog",
+    "product_id": "awin33889-gps",
+    "volume": null,
+    "difficulty": null,
+    "intent": "informational",
+    "article_type": "guia de emergencia",
+    "angle": "O que fazer quando um cachorro se perde e como um rastreador GPS evita essa situacao",
+    "category": "Dog Safety",
+    "why": "Quem esta com um cachorro perdido ou teme isso busca rastreamento, e o Petcube GPS Tracker atende essa urgencia.",
+    "secondary": [],
+    "priority": 1,
+    "added_at": "2026-12-20T16:34:26",
+    "origem": "buscas_por_produto"
+  },
+  {
+    "keyword": "best pet camera for dogs",
+    "product_id": "awin33889-cameras",
+    "volume": null,
+    "difficulty": null,
+    "intent": "commercial",
+    "article_type": "guia de comparacao",
+    "angle": "Melhores cameras pet para monitorar o cachorro em casa, com recurso de petisco e audio bidirecional",
+    "category": "Dog Gear",
+    "why": "A busca por melhor camera pet e de compra direta, e as cameras Petcube atendem exatamente esse pedido.",
+    "secondary": [],
+    "priority": 1,
+    "added_at": "2026-12-20T16:34:26",
+    "origem": "buscas_por_produto"
+  },
+  {
+    "keyword": "dog water fountain",
+    "product_id": "awin33889-fountain",
+    "volume": null,
+    "difficulty": null,
+    "intent": "commercial",
+    "article_type": "guia de compra",
+    "angle": "Por que uma fonte de agua para cachorros estimula a hidratacao e quais modelos valem a pena",
+    "category": "Dog Gear",
+    "why": "Quem busca fonte de agua para cachorro quer um produto para incentivar hidratacao, e a fonte Petcube atende isso.",
+    "secondary": [],
+    "priority": 1,
+    "added_at": "2026-12-20T16:34:26",
+    "origem": "buscas_por_produto"
+  },
+  {
     "keyword": "dog supplements: what vets say",
     "product_id": "mw-ultrak9-pro",
     "volume": null,
@@ -2133,21 +2263,6 @@
     "angle": "O que veterinarios dizem sobre suplementos para caes e como o UltraK9 Pro se encaixa",
     "category": "Supplements",
     "why": "O leitor busca orientacao veterinaria sobre suplementos, problema que o UltraK9 Pro (probiotico, vitaminas e saude articular) atende.",
-    "secondary": [],
-    "priority": 1,
-    "added_at": "2026-12-19T16:25:42",
-    "origem": "buscas_por_produto"
-  },
-  {
-    "keyword": "best probiotics for dogs with upset stomach",
-    "product_id": "mw-pawbiotix",
-    "volume": null,
-    "difficulty": null,
-    "intent": "transactional",
-    "article_type": "Review de produto",
-    "angle": "Por que o PawBiotix e uma opcao forte para caes com estomago sensivel e diarreia",
-    "category": "Digestive Health",
-    "why": "Quem busca probioticos para estomago sensivel tem exatamente o problema de digestao que o PawBiotix trata.",
     "secondary": [],
     "priority": 1,
     "added_at": "2026-12-19T16:25:42",
@@ -2169,21 +2284,6 @@
     "origem": "buscas_por_produto"
   },
   {
-    "keyword": "best pet camera for dogs",
-    "product_id": "awin33889-cameras",
-    "volume": null,
-    "difficulty": null,
-    "intent": "commercial",
-    "article_type": "Guia de compra",
-    "angle": "Como escolher uma camera pet para caes com recompensa e monitoramento remoto",
-    "category": "Pet Tech",
-    "why": "Quem busca camera para caes quer monitorar o pet em casa, exatamente o uso das cameras Petcube.",
-    "secondary": [],
-    "priority": 1,
-    "added_at": "2026-12-19T16:25:42",
-    "origem": "buscas_por_produto"
-  },
-  {
     "keyword": "dog gps tracker",
     "product_id": "awin33889-gps",
     "volume": null,
@@ -2196,51 +2296,6 @@
     "secondary": [],
     "priority": 1,
     "added_at": "2026-12-19T16:25:42",
-    "origem": "buscas_por_produto"
-  },
-  {
-    "keyword": "dog water fountain",
-    "product_id": "awin33889-fountain",
-    "volume": null,
-    "difficulty": null,
-    "intent": "commercial",
-    "article_type": "Guia de compra",
-    "angle": "Por que uma fonte de agua incentiva caes a beber mais e como escolher a certa",
-    "category": "Pet Products",
-    "why": "Quem busca fonte de agua para caes quer estimular a hidratacao, e a fonte Petcube resolve isso.",
-    "secondary": [],
-    "priority": 1,
-    "added_at": "2026-12-19T16:25:42",
-    "origem": "buscas_por_produto"
-  },
-  {
-    "keyword": "how to improve dog digestion naturally",
-    "product_id": "mw-pawbiotix",
-    "volume": null,
-    "difficulty": null,
-    "intent": "informational",
-    "article_type": "guia",
-    "angle": "Melhorar a digestão do cão naturalmente: alimentação, probióticos e hábitos",
-    "category": "Saúde e Nutrição",
-    "why": "Busca de solução para digestão; o PawBiotix entra como suporte probiótico recomendado.",
-    "secondary": [],
-    "priority": 1,
-    "added_at": "2026-12-18T04:24:56",
-    "origem": "buscas_por_produto"
-  },
-  {
-    "keyword": "how to help your dog live longer",
-    "product_id": "mw-ultrak9-pro",
-    "volume": null,
-    "difficulty": null,
-    "intent": "informational",
-    "article_type": "guia",
-    "angle": "Hábitos, nutrição e suplementos que contribuem para a longevidade do cão",
-    "category": "Saúde e Nutrição",
-    "why": "Tutores que querem longevidade buscam suplementos nutricionais como o UltraK9 Pro.",
-    "secondary": [],
-    "priority": 1,
-    "added_at": "2026-12-18T04:24:56",
     "origem": "buscas_por_produto"
   },
   {
@@ -2268,21 +2323,6 @@
     "angle": "Jogos de estimulação mental para cães que realmente funcionam, com o programa Brain Training como solução estruturada",
     "category": "Brain Training",
     "why": "Leitor com cão entediado ou com pouca estimulação mental busca exatamente esse tipo de atividade, que o produto atende",
-    "secondary": [],
-    "priority": 1,
-    "added_at": "2026-12-18T00:21:41",
-    "origem": "buscas_por_produto"
-  },
-  {
-    "keyword": "dog mental stimulation games indoors",
-    "product_id": "cb-brain-training-for-dogs",
-    "volume": null,
-    "difficulty": null,
-    "intent": "transactional",
-    "article_type": "guia prático",
-    "angle": "Atividades de estimulação mental para cães dentro de casa e como o Brain Training organiza esse treino diário",
-    "category": "Brain Training",
-    "why": "Dono que precisa ocupar o cão em casa tem o problema de tédio que o programa resolve",
     "secondary": [],
     "priority": 1,
     "added_at": "2026-12-18T00:21:41",
@@ -2358,21 +2398,6 @@
     "angle": "Quanto tempo leva para ver resultados no treino de cães e como um plano diário acelera o progresso",
     "category": "Brain Training",
     "why": "Leitor que quer saber a duração do treino tende a buscar um plano guiado como o produto",
-    "secondary": [],
-    "priority": 1,
-    "added_at": "2026-12-18T00:21:41",
-    "origem": "buscas_por_produto"
-  },
-  {
-    "keyword": "signs of poor gut health in dogs",
-    "product_id": "mw-ultrak9-pro",
-    "volume": null,
-    "difficulty": null,
-    "intent": "informational",
-    "article_type": "artigo educativo",
-    "angle": "Sinais de saúde intestinal ruim em cães e como um suplemento com probióticos pode ajudar",
-    "category": "Saúde e Nutrição",
-    "why": "Quem identifica sinais de gut ruim busca solução e o UltraK9 Pro atende esse problema",
     "secondary": [],
     "priority": 1,
     "added_at": "2026-12-18T00:21:41",
@@ -2478,36 +2503,6 @@
     "angle": "Causas de diarreia em cães, cuidados caseiros e suporte digestivo com PawBiotix para recuperação",
     "category": "Saúde e Nutrição",
     "why": "Diarreia é problema digestivo que o PawBiotix ajuda a apoiar na recuperação intestinal",
-    "secondary": [],
-    "priority": 1,
-    "added_at": "2026-12-18T00:21:41",
-    "origem": "buscas_por_produto"
-  },
-  {
-    "keyword": "gps dog collar",
-    "product_id": "awin33889-gps",
-    "volume": null,
-    "difficulty": null,
-    "intent": "transactional",
-    "article_type": "guia de compra",
-    "angle": "Como escolher uma coleira GPS para cães e vantagens do Petcube GPS Tracker",
-    "category": "Gadgets para Cães",
-    "why": "Quem busca coleira GPS quer exatamente o rastreador do produto",
-    "secondary": [],
-    "priority": 1,
-    "added_at": "2026-12-18T00:21:41",
-    "origem": "buscas_por_produto"
-  },
-  {
-    "keyword": "found lost dog",
-    "product_id": "awin33889-gps",
-    "volume": null,
-    "difficulty": null,
-    "intent": "informational",
-    "article_type": "guia de prevenção",
-    "angle": "O que fazer quando um cão se perde e como um rastreador GPS evita essa situação",
-    "category": "Gadgets para Cães",
-    "why": "Leitor com cão perdido ou com medo de perder busca rastreamento, solução do produto",
     "secondary": [],
     "priority": 1,
     "added_at": "2026-12-18T00:21:41",
@@ -2884,6 +2879,25 @@
     "added_at": "2026-12-11T04:50:28"
   },
   {
+    "keyword": "how to stop dog jumping vs dog jumping on guests comparison of training methods",
+    "secondary": [
+      "best way to stop dog jumping",
+      "positive reinforcement vs corrections for jumping dogs"
+    ],
+    "intent": "comparison",
+    "article_type": "comparativo de metodos",
+    "angle": "Comparativo honesto entre ignorar o pulo, pedir 'sit' e usar guia, com pros, contras e para quais caes cada um funciona melhor.",
+    "why": "Formato comparativo pedido na categoria, atende quem ja tentou e quer saber qual metodo escolher.",
+    "priority": 7,
+    "category": "Jumping, Begging & Bad Habits",
+    "product_id": "cb-brain-training-for-dogs",
+    "volume": null,
+    "difficulty": null,
+    "cpc": null,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-20T16:36:32"
+  },
+  {
     "keyword": "off leash dog training safety",
     "secondary": [
       "off leash dog habits",
@@ -2902,6 +2916,26 @@
     "cpc": null,
     "origem": "nicho-novo",
     "added_at": "2026-12-19T16:28:12"
+  },
+  {
+    "keyword": "how to stop counter surfing in dogs",
+    "secondary": [
+      "how to stop dog from counter surfing",
+      "why does my dog counter surf",
+      "how to stop dog getting on kitchen counter"
+    ],
+    "intent": "informational",
+    "article_type": "guia completo",
+    "angle": "Por que o cachorro sobe na bancada (comida, tedio, reforco passado) e como treinar 'off' e controlar o ambiente, sem punicao.",
+    "why": "Cobre o terceiro comportamento citado na categoria (counter surfing), que nao aparece nas palavras de maior volume e abre espaco para novo conteudo.",
+    "priority": 8,
+    "category": "Jumping, Begging & Bad Habits",
+    "product_id": "cb-brain-training-for-dogs",
+    "volume": null,
+    "difficulty": null,
+    "cpc": null,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-20T16:36:32"
   },
   {
     "keyword": "puppy house training tips for apartments",
@@ -3134,6 +3168,26 @@
     "added_at": "2026-12-18T17:12:05"
   },
   {
+    "keyword": "how to stop dog jumping on people",
+    "secondary": [
+      "how to stop a dog from jumping up on people",
+      "how do you stop a dog from jumping on people",
+      "how to get dog to stop jumping on people"
+    ],
+    "intent": "informational",
+    "article_type": "guia completo",
+    "angle": "Guia passo a passo para ensinar o cachorro a cumprimentar sem pular, com treino de 'four on the floor' e manejo de visitas.",
+    "why": "Volume alto (1900/mes) com dificuldade 50 e CPC ~US$4.82; e o cluster central da categoria, com intencao clara de resolver o problema.",
+    "priority": 1,
+    "category": "Jumping, Begging & Bad Habits",
+    "product_id": null,
+    "volume": 1900,
+    "difficulty": 50,
+    "cpc": 4.82,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-20T16:36:32"
+  },
+  {
     "keyword": "how much is a dog dental cleaning",
     "secondary": [
       "how much is a teeth cleaning for dogs",
@@ -3291,6 +3345,26 @@
     "cpc": 5.23,
     "origem": "nicho-novo",
     "added_at": "2026-12-14T05:41:48"
+  },
+  {
+    "keyword": "how to train a dog not to jump on people",
+    "secondary": [
+      "how to train your dog not to jump on you",
+      "how do you train a dog not to jump",
+      "how to teach a dog not to jump on people"
+    ],
+    "intent": "informational",
+    "article_type": "tutorial de treinamento",
+    "angle": "Metodo de treino com recompensa e pedido de sentar antes do cumprimento, com cronograma semanal para tutores.",
+    "why": "Volume de 1600/mes e CPC US$6.71, alto para AdSense; complementa a pauta de guia com foco em metodo pratico.",
+    "priority": 2,
+    "category": "Jumping, Begging & Bad Habits",
+    "product_id": null,
+    "volume": 1600,
+    "difficulty": 50,
+    "cpc": 6.71,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-20T16:36:32"
   },
   {
     "keyword": "best dog breeds for first time owners",
@@ -3828,6 +3902,25 @@
     "added_at": "2026-12-16T06:32:55"
   },
   {
+    "keyword": "puppy supplies checklist",
+    "secondary": [
+      "new puppy supplies checklist",
+      "new dog supplies checklist"
+    ],
+    "intent": "comparison",
+    "article_type": "comparativo de produtos",
+    "angle": "Comparativo de caminhas, caixas de transporte, comedouros e brinquedos para filhotes, com critérios de escolha por tamanho e fase de crescimento.",
+    "why": "Dificuldade 70 mas 480 buscas/mês e CPC de US$ 7,58; intenção de comparação direta de produtos com bom potencial de afiliação.",
+    "priority": 6,
+    "category": "New Dog Owner Starter Guide",
+    "product_id": null,
+    "volume": 480,
+    "difficulty": 70,
+    "cpc": 7.58,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-20T16:36:22"
+  },
+  {
     "keyword": "best dog breeds for beginners",
     "secondary": [
       "good dog breeds for beginners",
@@ -3887,6 +3980,25 @@
     "added_at": "2026-12-13T05:34:30"
   },
   {
+    "keyword": "how to train a dog to stop jumping",
+    "secondary": [
+      "how do you train a dog to stop jumping",
+      "how to train a dog to stop jumping on you"
+    ],
+    "intent": "informational",
+    "article_type": "tutorial curto com lista de passos",
+    "angle": "Versao enxuta e direta: 5 passos para parar o pulo em cachorros de qualquer idade, incluindo erros comuns que reforcam o comportamento.",
+    "why": "Dificuldade 30 (baixa) com 390 buscas/mes e CPC US$6.43, otima para ranquear rapido.",
+    "priority": 3,
+    "category": "Jumping, Begging & Bad Habits",
+    "product_id": null,
+    "volume": 390,
+    "difficulty": 30,
+    "cpc": 6.43,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-20T16:36:32"
+  },
+  {
     "keyword": "how to introduce a puppy to a cat",
     "secondary": [
       "how do you introduce a puppy to a cat",
@@ -3944,6 +4056,25 @@
     "cpc": 10.53,
     "origem": "nicho-novo",
     "added_at": "2026-12-18T17:12:05"
+  },
+  {
+    "keyword": "how to prepare for a new puppy",
+    "secondary": [
+      "how to get ready for a new puppy",
+      "preparing home for puppy"
+    ],
+    "intent": "informational",
+    "article_type": "guia de preparação da casa",
+    "angle": "Como preparar a casa para o filhote com foco em segurança: prevenção de acidentes, cantos de descanso e áreas proibidas, com um checklist de puppy-proofing.",
+    "why": "Dificuldade 70 mas com 320 buscas/mês e CPC de US$ 12,09; volume relevante que complementa bem o guia de adoção.",
+    "priority": 4,
+    "category": "New Dog Owner Starter Guide",
+    "product_id": null,
+    "volume": 320,
+    "difficulty": 70,
+    "cpc": 12.09,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-20T16:36:22"
   },
   {
     "keyword": "dog stress yawn",
@@ -4160,6 +4291,25 @@
     "added_at": "2026-12-19T16:28:03"
   },
   {
+    "keyword": "first time dog owner checklist",
+    "secondary": [
+      "first dog checklist",
+      "checklist for new dog owners"
+    ],
+    "intent": "review",
+    "article_type": "checklist para primeiro tutor",
+    "angle": "Revisão honesta do que um primeiro tutor de cachorro realmente precisa, incluindo itens que muitos guias ignoram como seguro, veterinário de referência e plano para emergências.",
+    "why": "Dificuldade 70 com 170 buscas/mês e CPC de US$ 10,85; tema de saúde e custos pede tom informativo e honesto, sem promessas.",
+    "priority": 7,
+    "category": "New Dog Owner Starter Guide",
+    "product_id": null,
+    "volume": 170,
+    "difficulty": 70,
+    "cpc": 10.85,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-20T16:36:22"
+  },
+  {
     "keyword": "dog not drinking water after surgery",
     "secondary": [
       "dog not drinking after surgery",
@@ -4253,6 +4403,25 @@
     "cpc": 12.14,
     "origem": "nicho-novo",
     "added_at": "2026-12-18T17:12:26"
+  },
+  {
+    "keyword": "puppy essentials checklist",
+    "secondary": [
+      "puppy list essentials",
+      "list of puppy essentials"
+    ],
+    "intent": "commercial",
+    "article_type": "checklist comparativo",
+    "angle": "Checklist essencial organizado por categoria (alimentação, higiene, descanso, identificação e saúde), com comparação de opções de custo baixo e médio para cada item.",
+    "why": "Volume de 720 buscas/mês e CPC de US$ 8,47, o maior volume da lista; permite comparar produtos e gerar receita de afiliados.",
+    "priority": 5,
+    "category": "New Dog Owner Starter Guide",
+    "product_id": null,
+    "volume": 140,
+    "difficulty": 70,
+    "cpc": 10.11,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-20T16:36:22"
   },
   {
     "keyword": "best small dog breeds for first time owners",
@@ -4616,6 +4785,44 @@
     "added_at": "2026-12-12T04:19:36"
   },
   {
+    "keyword": "what do i need for a new dog",
+    "secondary": [
+      "what to get for a new dog",
+      "what do you need for a new dog"
+    ],
+    "intent": "informational",
+    "article_type": "guia para adoção de cachorro adulto",
+    "angle": "Diferenças entre preparar a casa para um cachorro adulto de abrigo e para um filhote, com foco em adaptação, rotina e custos iniciais estimados.",
+    "why": "Dificuldade 70 com 70 buscas/mês e CPC de US$ 7,91; amplia a categoria para adotantes de cães adultos, público que a categoria ainda não cobre.",
+    "priority": 8,
+    "category": "New Dog Owner Starter Guide",
+    "product_id": null,
+    "volume": 70,
+    "difficulty": 70,
+    "cpc": 7.91,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-20T16:36:22"
+  },
+  {
+    "keyword": "how to prepare to adopt a dog",
+    "secondary": [
+      "what to do before adopting a dog",
+      "adopting a dog checklist"
+    ],
+    "intent": "informational",
+    "article_type": "guia completo",
+    "angle": "Passo a passo para se preparar antes de trazer um cachorro para casa: espaço, rotina, orçamento e documentação, com pontos honestos sobre custos e compromisso de longo prazo.",
+    "why": "Dificuldade 50 com 50 buscas/mês e CPC de US$ 6,92; é o guia mais amplo da categoria e puxa tráfego de quem ainda está decidindo.",
+    "priority": 1,
+    "category": "New Dog Owner Starter Guide",
+    "product_id": null,
+    "volume": 50,
+    "difficulty": 50,
+    "cpc": 6.92,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-20T16:36:22"
+  },
+  {
     "keyword": "why does my dog destroy things when i leave",
     "secondary": [
       "dog separation anxiety signs and fixes",
@@ -4711,6 +4918,63 @@
     "cpc": 6.49,
     "origem": "nicho-novo",
     "added_at": "2026-12-16T06:32:55"
+  },
+  {
+    "keyword": "how to stop a dog from jumping on guests",
+    "secondary": [
+      "how to stop dogs from jumping on visitors",
+      "how to stop a dog from jumping on visitors"
+    ],
+    "intent": "informational",
+    "article_type": "guia de manejo de visitas",
+    "angle": "Protocolo para receber visitas: preparar o cachorro antes da chegada, usar guia e pedir ao convidado para ignorar o pulo.",
+    "why": "Foco em situacao social especifica (visitas) com dificuldade 30, pauta de nicho com boa chance de ranquear.",
+    "priority": 6,
+    "category": "Jumping, Begging & Bad Habits",
+    "product_id": null,
+    "volume": 40,
+    "difficulty": 30,
+    "cpc": null,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-20T16:36:32"
+  },
+  {
+    "keyword": "what to buy before puppy comes home",
+    "secondary": [
+      "puppy shopping list before pickup",
+      "what to buy before getting a puppy"
+    ],
+    "intent": "commercial",
+    "article_type": "lista de compras com checklist",
+    "angle": "Lista priorizada do que comprar antes da chegada do filhote, separando o essencial do supérfluo e explicando por que cada item importa na primeira semana.",
+    "why": "Dificuldade 50 e CPC alto de US$ 12,19, o maior da lista de baixa dificuldade; intenção comercial forte para monetização.",
+    "priority": 2,
+    "category": "New Dog Owner Starter Guide",
+    "product_id": null,
+    "volume": 30,
+    "difficulty": 50,
+    "cpc": 12.19,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-20T16:36:22"
+  },
+  {
+    "keyword": "first few days with a new puppy",
+    "secondary": [
+      "first days with puppy tips",
+      "new puppy first 3 days"
+    ],
+    "intent": "informational",
+    "article_type": "guia de primeira semana",
+    "angle": "Cronograma dia a dia para os primeiros dias do filhote em casa: sono, potty training, socialização inicial e como lidar com o choro na primeira noite.",
+    "why": "Dificuldade 50 e CPC de US$ 8,35 com intenção clara de quem acabou de receber o filhote; ótimo para conteúdo prático e recorrente.",
+    "priority": 3,
+    "category": "New Dog Owner Starter Guide",
+    "product_id": null,
+    "volume": 30,
+    "difficulty": 50,
+    "cpc": 8.35,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-20T16:36:22"
   },
   {
     "keyword": "socialization checklist",
@@ -5138,6 +5402,26 @@
     "cpc": null,
     "origem": "nicho-novo",
     "added_at": "2026-12-11T04:50:47"
+  },
+  {
+    "keyword": "how to stop dog begging at the table",
+    "secondary": [
+      "how to stop dog begging for food",
+      "how to stop my dog from begging while eating",
+      "dog begging at dinner table training"
+    ],
+    "intent": "informational",
+    "article_type": "guia completo",
+    "angle": "Como manter o cachorro fora da mesa: rotina de 'place' (cama de descanso), recompensas e o que evitar para nao reforcar a mendicancia.",
+    "why": "Tema de 'begging' pedido na categoria, com angulo proprio de rotina e lugar de descanso, distinto das pautas de pulo.",
+    "priority": 4,
+    "category": "Jumping, Begging & Bad Habits",
+    "product_id": null,
+    "volume": null,
+    "difficulty": null,
+    "cpc": null,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-20T16:36:32"
   },
   {
     "keyword": "how to help an old dog with stiff joints",

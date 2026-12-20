@@ -1,17 +1,120 @@
 {
-  "atualizado": "2026-12-19T16:21:05",
+  "atualizado": "2026-12-20T16:28:25",
   "paginas": [
     {
       "url": "https://desentupebh.com.br/",
       "nota": 100,
-      "lcp": "1.0 s",
+      "lcp": "0.9 s",
       "cls": "0",
-      "tbt": "30 ms",
-      "fcp": "1.0 s",
+      "tbt": "40 ms",
+      "fcp": "0.9 s",
       "dicas": [
         "Reduce unused JavaScript"
       ],
       "auditorias": {
+        "image-delivery-insight": {
+          "titulo": "Improve image delivery",
+          "valor": "Est savings of 18 KiB",
+          "nota": 0.5,
+          "itens": [
+            "https://desentupebh.com.br/wp-content/uploads/2026/12/desentupebh-logo_site.png"
+          ]
+        },
+        "unused-javascript": {
+          "titulo": "Reduce unused JavaScript",
+          "valor": "Est savings of 76 KiB",
+          "nota": 0.5,
+          "itens": [
+            "https://www.googletagmanager.com/gtag/js?id=G-F4XR8YYHSF"
+          ]
+        },
+        "network-dependency-tree-insight": {
+          "titulo": "Network dependency tree",
+          "valor": null,
+          "nota": 0,
+          "itens": [
+            "",
+            "",
+            ""
+          ]
+        }
+      }
+    },
+    {
+      "url": "https://desentupebh.com.br/como-consertar-cano-furado/",
+      "nota": 96,
+      "lcp": "2.7 s",
+      "cls": "0",
+      "tbt": "10 ms",
+      "fcp": "1.3 s",
+      "dicas": [
+        "Reduce unused JavaScript"
+      ],
+      "auditorias": {
+        "unused-javascript": {
+          "titulo": "Reduce unused JavaScript",
+          "valor": "Est savings of 76 KiB",
+          "nota": 0.5,
+          "itens": [
+            "https://www.googletagmanager.com/gtag/js?id=G-F4XR8YYHSF"
+          ]
+        },
+        "largest-contentful-paint": {
+          "titulo": "Largest Contentful Paint",
+          "valor": "2.7 s",
+          "nota": 0.84,
+          "itens": []
+        },
+        "forced-reflow-insight": {
+          "titulo": "Forced reflow",
+          "valor": null,
+          "nota": 0,
+          "itens": [
+            ""
+          ]
+        },
+        "image-delivery-insight": {
+          "titulo": "Improve image delivery",
+          "valor": "Est savings of 28 KiB",
+          "nota": 0.5,
+          "itens": [
+            "https://desentupebh.com.br/wp-content/uploads/2026/12/desentupebh-logo_site.png",
+            "https://desentupebh.com.br/wp-content/uploads/2026/12/como-consertar-cano-furado-1.jpg"
+          ]
+        },
+        "network-dependency-tree-insight": {
+          "titulo": "Network dependency tree",
+          "valor": null,
+          "nota": 0,
+          "itens": [
+            "",
+            "",
+            ""
+          ]
+        }
+      }
+    },
+    {
+      "url": "https://desentupebh.com.br/como-desentupir-banheira/",
+      "nota": 98,
+      "lcp": "2.4 s",
+      "cls": "0",
+      "tbt": "10 ms",
+      "fcp": "1.1 s",
+      "dicas": [
+        "Reduce unused JavaScript"
+      ],
+      "auditorias": {
+        "network-dependency-tree-insight": {
+          "titulo": "Network dependency tree",
+          "valor": null,
+          "nota": 0,
+          "itens": [
+            "",
+            "",
+            ""
+          ]
+        },
         "unused-javascript": {
           "titulo": "Reduce unused JavaScript",
           "valor": "Est savings of 76 KiB",
@@ -27,128 +130,6 @@
           "itens": [
             "https://desentupebh.com.br/wp-content/uploads/2026/12/desentupebh-logo_site.png"
           ]
-        },
-        "network-dependency-tree-insight": {
-          "titulo": "Network dependency tree",
-          "valor": null,
-          "nota": 0,
-          "itens": [
-            "",
-            "",
-            ""
-          ]
-        }
-      }
-    },
-    {
-      "url": "https://desentupebh.com.br/como-usar-veda-rosca/",
-      "nota": 100,
-      "lcp": "1.3 s",
-      "cls": "0.021",
-      "tbt": "20 ms",
-      "fcp": "1.3 s",
-      "dicas": [
-        "Reduce unused JavaScript"
-      ],
-      "auditorias": {
-        "network-dependency-tree-insight": {
-          "titulo": "Network dependency tree",
-          "valor": null,
-          "nota": 0,
-          "itens": [
-            "",
-            "",
-            ""
-          ]
-        },
-        "cache-insight": {
-          "titulo": "Use efficient cache lifetimes",
-          "valor": "Est savings of 20 KiB",
-          "nota": 0.5,
-          "itens": [
-            "https://i.ytimg.com/vi/1HEG0gbAQZs/hqdefault.jpg"
-          ]
-        },
-        "unused-javascript": {
-          "titulo": "Reduce unused JavaScript",
-          "valor": "Est savings of 76 KiB",
-          "nota": 0.5,
-          "itens": [
-            "https://www.googletagmanager.com/gtag/js?id=G-F4XR8YYHSF"
-          ]
-        },
-        "forced-reflow-insight": {
-          "titulo": "Forced reflow",
-          "valor": null,
-          "nota": 0,
-          "itens": [
-            ""
-          ]
-        },
-        "image-delivery-insight": {
-          "titulo": "Improve image delivery",
-          "valor": "Est savings of 36 KiB",
-          "nota": 0.5,
-          "itens": [
-            "https://desentupebh.com.br/wp-content/uploads/2026/12/desentupebh-logo_site.png",
-            "https://desentupebh.com.br/wp-content/uploads/2026/12/como-usar-veda-rosca-1.jpg"
-          ]
-        }
-      }
-    },
-    {
-      "url": "https://desentupebh.com.br/como-instalar-torneira-gourmet-de-parede/",
-      "nota": 100,
-      "lcp": "1.3 s",
-      "cls": "0",
-      "tbt": "20 ms",
-      "fcp": "1.3 s",
-      "dicas": [
-        "Reduce unused JavaScript"
-      ],
-      "auditorias": {
-        "network-dependency-tree-insight": {
-          "titulo": "Network dependency tree",
-          "valor": null,
-          "nota": 0,
-          "itens": [
-            "",
-            "",
-            ""
-          ]
-        },
-        "cache-insight": {
-          "titulo": "Use efficient cache lifetimes",
-          "valor": "Est savings of 12 KiB",
-          "nota": 0.5,
-          "itens": [
-            "https://i.ytimg.com/vi/XDosxaXQiBQ/hqdefault.jpg"
-          ]
-        },
-        "unused-javascript": {
-          "titulo": "Reduce unused JavaScript",
-          "valor": "Est savings of 76 KiB",
-          "nota": 0.5,
-          "itens": [
-            "https://www.googletagmanager.com/gtag/js?id=G-F4XR8YYHSF"
-          ]
-        },
-        "image-delivery-insight": {
-          "titulo": "Improve image delivery",
-          "valor": "Est savings of 24 KiB",
-          "nota": 0.5,
-          "itens": [
-            "https://desentupebh.com.br/wp-content/uploads/2026/12/desentupebh-logo_site.png",
-            "https://desentupebh.com.br/wp-content/uploads/2026/12/como-instalar-torneira-gourmet-de-parede-3.jpg"
-          ]
-        },
-        "forced-reflow-insight": {
-          "titulo": "Forced reflow",
-          "valor": null,
-          "nota": 0,
-          "itens": [
-            ""
-          ]
         }
       }
     }
@@ -156,15 +137,15 @@
   "antes": [
     {
       "url": "https://desentupebh.com.br/",
-      "nota": 90
+      "nota": 100
     },
     {
       "url": "https://desentupebh.com.br/como-usar-veda-rosca/",
-      "nota": 90
+      "nota": 100
     },
     {
       "url": "https://desentupebh.com.br/como-instalar-torneira-gourmet-de-parede/",
-      "nota": 90
+      "nota": 100
     }
   ],
   "correcoes": {

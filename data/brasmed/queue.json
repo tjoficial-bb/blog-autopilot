@@ -1,20 +1,5 @@
 [
   {
-    "keyword": "ldl cholesterin",
-    "product_id": "np-lipid-control",
-    "volume": 22200,
-    "difficulty": 30,
-    "intent": "informational",
-    "article_type": "guia",
-    "angle": "LDL-Cholesterin verstehen und welche Lebensstil- und Nahrungsergänzungs-Ansätze unterstützen können",
-    "category": "Herz und Gefäße",
-    "why": "Hohe Suchlast und geringe Schwierigkeit; Leser suchen Erklärung und Unterstützung zur Blutfett-Regulation.",
-    "secondary": [],
-    "priority": 1,
-    "added_at": "2026-12-18T04:16:23",
-    "origem": "buscas_por_produto"
-  },
-  {
     "keyword": "Bauchfett verlieren",
     "product_id": "wv-curcuma-complex",
     "volume": 22200,
@@ -65,13 +50,28 @@
     "volume": 18100,
     "difficulty": 30,
     "intent": "informational",
-    "article_type": "artikel de sintomas e primeiros passos",
-    "angle": "Panikattacken erkennen: Symptome, Auslöser und was du im Moment tun kannst, bevor du einen Weg zur dauerhaften Angstbewältigung suchst.",
-    "category": "Angst & Panik",
-    "why": "Betroffene, die Symptome googeln, sind offen für einen strukturierten Selbsthilfeweg wie Mission Angstfrei 2.0 als nächsten Schritt.",
+    "article_type": "guia",
+    "angle": "Panikattacken erkennen: Symptome, Soforthilfe und der Weg aus der Angst",
+    "category": "Psychische Gesundheit",
+    "why": "Betroffene suchen Symptome und Hilfe; das Programm Mission Angstfrei 2.0 bietet einen strukturierten Weg aus der Angst.",
     "secondary": [],
     "priority": 1,
-    "added_at": "2026-12-17T22:12:34",
+    "added_at": "2026-12-20T15:52:14",
+    "origem": "buscas_por_produto"
+  },
+  {
+    "keyword": "schnell abnehmen",
+    "product_id": "np-night-mega-burner",
+    "volume": 18100,
+    "difficulty": 70,
+    "intent": "commercial",
+    "article_type": "review",
+    "angle": "Schnell abnehmen: Was realistisch ist und wie Night Mega Burner im Test abschneidet",
+    "category": "Abnehmen",
+    "why": "Wer schnell abnehmen will, sucht Produkte wie Night Mega Burner, die Fettverbrennung über Nacht versprechen.",
+    "secondary": [],
+    "priority": 1,
+    "added_at": "2026-12-20T15:52:14",
     "origem": "buscas_por_produto"
   },
   {
@@ -90,33 +90,33 @@
     "origem": "buscas_por_produto"
   },
   {
+    "keyword": "vergrößerte prostata",
+    "product_id": "np-nuprostate",
+    "volume": 12100,
+    "difficulty": 50,
+    "intent": "commercial",
+    "article_type": "review",
+    "angle": "Vergrößerte Prostata: Symptome, Ernährung und NuProstate im Erfahrungstest",
+    "category": "Männergesundheit",
+    "why": "Betroffene einer vergrößerten Prostata suchen ergänzende Unterstützung; NuProstate ist darauf zugeschnitten.",
+    "secondary": [],
+    "priority": 1,
+    "added_at": "2026-12-20T15:52:14",
+    "origem": "buscas_por_produto"
+  },
+  {
     "keyword": "innere unruhe",
     "product_id": "np-nuvialab-relax",
     "volume": 12100,
     "difficulty": 50,
     "intent": "commercial",
     "article_type": "guia",
-    "angle": "Innere Unruhe loswerden: Ursachen, Entspannungstechniken und Unterstützung mit NuviaLab Relax",
+    "angle": "Innere Unruhe loswerden: Ursachen, Entspannungstipps und NuviaLab Relax",
     "category": "Stress & Entspannung",
-    "why": "Quem sente inquietação interna busca alívio, e o NuviaLab Relax é voltado a relaxamento.",
+    "why": "Wer innere Unruhe spürt, sucht Entspannung und Soforthilfe; NuviaLab Relax zielt genau darauf.",
     "secondary": [],
     "priority": 1,
-    "added_at": "2026-12-19T15:37:47",
-    "origem": "buscas_por_produto"
-  },
-  {
-    "keyword": "vergrößerte prostata",
-    "product_id": "np-nuprostate",
-    "volume": 12100,
-    "difficulty": 50,
-    "intent": "commercial",
-    "article_type": "guia de prostata",
-    "angle": "Vergrößerte Prostata: Symptome, Ursachen und natürliche Unterstützung mit Nahrungsergänzung",
-    "category": "Männergesundheit",
-    "why": "Betroffene mit Harndrang suchen natürliche Optionen; NuProstate adressiert genau diese Beschwerden.",
-    "secondary": [],
-    "priority": 1,
-    "added_at": "2026-12-18T14:12:37",
+    "added_at": "2026-12-20T15:52:14",
     "origem": "buscas_por_produto"
   },
   {
@@ -192,6 +192,21 @@
     "secondary": [],
     "priority": 1,
     "added_at": "2026-12-13T04:52:24",
+    "origem": "buscas_por_produto"
+  },
+  {
+    "keyword": "abnehmen ohne sport",
+    "product_id": "ds-schlank-ohne-diaet",
+    "volume": 8100,
+    "difficulty": 30,
+    "intent": "commercial",
+    "article_type": "guia",
+    "angle": "Abnehmen ohne Sport und ohne Diät: Ernährungsumstellung Schritt für Schritt",
+    "category": "Abnehmen",
+    "why": "Der Leser möchte ohne Diät abnehmen; der Abnehmkurs Schlank ohne Diät setzt genau dort an.",
+    "secondary": [],
+    "priority": 1,
+    "added_at": "2026-12-20T15:52:14",
     "origem": "buscas_por_produto"
   },
   {
@@ -285,21 +300,6 @@
     "origem": "buscas_por_produto"
   },
   {
-    "keyword": "cholesterin senken natürlich",
-    "product_id": "np-lipid-control",
-    "volume": 5400,
-    "difficulty": 70,
-    "intent": "commercial",
-    "article_type": "guia",
-    "angle": "Cholesterin natürlich senken: Lebensmittel, Alltag und Unterstützung mit Lipid Control Plus",
-    "category": "Herz & Blutfette",
-    "why": "Quem busca reduzir colesterol sem remédios convencionais pode se interessar pelo Lipid Control Plus.",
-    "secondary": [],
-    "priority": 1,
-    "added_at": "2026-12-19T15:37:47",
-    "origem": "buscas_por_produto"
-  },
-  {
     "keyword": "ohrensausen",
     "product_id": "ds-tinnitus-coach",
     "volume": 5400,
@@ -320,13 +320,13 @@
     "volume": 4400,
     "difficulty": 50,
     "intent": "informational",
-    "article_type": "ratgeber",
-    "angle": "Ohrgeräusche verstehen und was im Alltag wirklich hilft",
-    "category": "Tinnitus",
-    "why": "Quem sente ruídos no ouvido tem o mesmo problema que o Tinnitus Coach trata.",
+    "article_type": "guia",
+    "angle": "Ohrgeräusche verstehen und Selbsthilfe: Was bei Tinnitus wirklich hilft",
+    "category": "Gesundheit",
+    "why": "Wer Ohrgeräusche googelt, sucht Orientierung und Selbsthilfe, die der Tinnitus Coach konkret anbietet.",
     "secondary": [],
     "priority": 1,
-    "added_at": "2026-12-19T15:37:47",
+    "added_at": "2026-12-20T15:52:14",
     "origem": "buscas_por_produto"
   },
   {
@@ -742,17 +742,17 @@
   },
   {
     "keyword": "tinnitus stress",
-    "product_id": "ds-tinnitus-coach",
+    "product_id": "wv-acustan-ch",
     "volume": 880,
-    "difficulty": 30,
-    "intent": "informational",
-    "article_type": "artikel",
-    "angle": "Tinnitus durch Stress: Zusammenhang erklärt und Entspannung als Selbsthilfe",
-    "category": "Tinnitus",
-    "why": "Stressbedingter Tinnitus ist ein klares Problem, das der Coach mit Bewältigungsstrategien adressiert.",
+    "difficulty": 50,
+    "intent": "commercial",
+    "article_type": "guia",
+    "angle": "Tinnitus durch Stress: Zusammenhang, Entspannung und ACUSTAN CH",
+    "category": "Ohrgesundheit",
+    "why": "Wer Tinnitus auf Stress zurückführt, sucht Entlastung; ACUSTAN CH richtet sich an Ohrgeräusche und Gehör.",
     "secondary": [],
     "priority": 1,
-    "added_at": "2026-12-18T01:22:18",
+    "added_at": "2026-12-20T15:52:14",
     "origem": "buscas_por_produto"
   },
   {
@@ -974,14 +974,14 @@
     "product_id": "np-nuvialab-immune",
     "volume": 260,
     "difficulty": 30,
-    "intent": "informational",
-    "article_type": "artikel",
-    "angle": "Abwehrkräfte stärken: Was der Körper wirklich braucht",
-    "category": "Immunsystem",
-    "why": "Wer Abwehrkräfte stärken will, kann NuviaLab Immune als Ergänzung finden.",
+    "intent": "commercial",
+    "article_type": "guia",
+    "angle": "Abwehrkräfte stärken im Winter: Alltagstipps und NuviaLab Immune",
+    "category": "Gesundheit",
+    "why": "Leser, die ihre Abwehrkräfte stärken wollen, finden in NuviaLab Immune eine passende Ergänzung.",
     "secondary": [],
     "priority": 1,
-    "added_at": "2026-12-18T01:22:18",
+    "added_at": "2026-12-20T15:52:14",
     "origem": "buscas_por_produto"
   },
   {
@@ -1212,6 +1212,25 @@
     "added_at": "2026-12-14T00:49:06"
   },
   {
+    "keyword": "gesund sitzen am schreibtisch",
+    "secondary": [
+      "gesund sitzen schreibtisch",
+      "gesund am schreibtisch sitzen"
+    ],
+    "intent": "informational",
+    "article_type": "guia completo",
+    "angle": "Rotina diaria de trabalho sentado saudavel: pausas, hidratacao, iluminacao e posicao do monitor, em formato de plano de 8 horas",
+    "why": "Dificuldade 70 com alto CPC de US$ 6,09; tema de entrada para a categoria Ergonomie & Homeoffice e boa base de links internos",
+    "priority": 8,
+    "category": "Ergonomie & Homeoffice",
+    "product_id": "otto-buerostuhl",
+    "volume": 40,
+    "difficulty": 70,
+    "cpc": 6.09,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-20T15:56:06"
+  },
+  {
     "keyword": "medisana Pulsoximeter PM 100 erfahrungen",
     "secondary": [],
     "intent": "commercial",
@@ -1334,6 +1353,96 @@
     "added_at": "2026-12-14T13:45:48"
   },
   {
+    "keyword": "prostata natürlich",
+    "product_id": "ds-vigorsana",
+    "volume": null,
+    "difficulty": null,
+    "intent": "commercial",
+    "article_type": "review",
+    "angle": "Prostata natürlich unterstützen: Kürbiskerne, Sägepalme und was VigorSana bietet",
+    "category": "Männergesundheit",
+    "why": "Männer, die Prostata natürlich unterstützen wollen, finden in VigorSana eine passende Männergesundheits-Option.",
+    "secondary": [],
+    "priority": 1,
+    "added_at": "2026-12-20T15:52:14",
+    "origem": "buscas_por_produto"
+  },
+  {
+    "keyword": "blutzucker senken natürlich",
+    "product_id": "np-sugar-control",
+    "volume": null,
+    "difficulty": null,
+    "intent": "commercial",
+    "article_type": "review",
+    "angle": "Blutzucker natürlich senken: Ernährung, Alltag und NuviaLab Sugar Control im Test",
+    "category": "Gesundheit",
+    "why": "Wer den Blutzucker natürlich senken will, sucht eine ergänzende Lösung; Sugar Control adressiert genau dieses Bedürfnis.",
+    "secondary": [],
+    "priority": 1,
+    "added_at": "2026-12-20T15:52:14",
+    "origem": "buscas_por_produto"
+  },
+  {
+    "keyword": "cholesterin senken natürlich",
+    "product_id": "np-lipid-control",
+    "volume": null,
+    "difficulty": null,
+    "intent": "commercial",
+    "article_type": "review",
+    "angle": "Cholesterin natürlich senken: Lebensmittel, Tipps und Lipid Control Plus im Vergleich",
+    "category": "Gesundheit",
+    "why": "Leser mit erhöhtem Cholesterin suchen natürliche Unterstützung; Lipid Control Plus passt zu dieser Suchintention.",
+    "secondary": [],
+    "priority": 1,
+    "added_at": "2026-12-20T15:52:14",
+    "origem": "buscas_por_produto"
+  },
+  {
+    "keyword": "gelenkschmerzen natürlich",
+    "product_id": "np-nuvialab-flex",
+    "volume": null,
+    "difficulty": null,
+    "intent": "commercial",
+    "article_type": "review",
+    "angle": "Gelenkschmerzen natürlich lindern: Bewegung, Ernährung und NuviaLab Flex im Test",
+    "category": "Gelenkgesundheit",
+    "why": "Wer Gelenkschmerzen natürlich behandeln will, sucht Ergänzungen; NuviaLab Flex ist darauf ausgerichtet.",
+    "secondary": [],
+    "priority": 1,
+    "added_at": "2026-12-20T15:52:14",
+    "origem": "buscas_por_produto"
+  },
+  {
+    "keyword": "harnwegsinfekt",
+    "product_id": "np-uticarin",
+    "volume": null,
+    "difficulty": null,
+    "intent": "commercial",
+    "article_type": "guia",
+    "angle": "Harnwegsinfekt vorbeugen: Symptome erkennen und Uticarin als Begleitung",
+    "category": "Blasengesundheit",
+    "why": "Betroffene und Vorbeugende suchen Infekt-Hilfe; Uticarin wird für Blasengesundheit angeboten.",
+    "secondary": [],
+    "priority": 1,
+    "added_at": "2026-12-20T15:52:14",
+    "origem": "buscas_por_produto"
+  },
+  {
+    "keyword": "darmreinigung",
+    "product_id": "np-detoxyn",
+    "volume": null,
+    "difficulty": null,
+    "intent": "commercial",
+    "article_type": "review",
+    "angle": "Darmreinigung zu Hause: Sinn, Risiken und Detoxyn im Erfahrungsbericht",
+    "category": "Darmgesundheit",
+    "why": "Leser, die eine Darmreinigung suchen, finden mit Detoxyn ein direkt passendes Produkt.",
+    "secondary": [],
+    "priority": 1,
+    "added_at": "2026-12-20T15:52:14",
+    "origem": "buscas_por_produto"
+  },
+  {
     "keyword": "männer ab 50",
     "product_id": "ds-vigorsana",
     "volume": null,
@@ -1379,21 +1488,6 @@
     "origem": "buscas_por_produto"
   },
   {
-    "keyword": "blutzucker senken natürlich",
-    "product_id": "np-sugar-control",
-    "volume": null,
-    "difficulty": null,
-    "intent": "commercial",
-    "article_type": "guia",
-    "angle": "Blutzucker natürlich senken: Ernährung, Bewegung und Unterstützung mit Sugar Control",
-    "category": "Blutzucker",
-    "why": "Quem quer controlar a glicemia de forma natural é o público do NuviaLab Sugar Control.",
-    "secondary": [],
-    "priority": 1,
-    "added_at": "2026-12-19T15:37:47",
-    "origem": "buscas_por_produto"
-  },
-  {
     "keyword": "blutzucker natürlich senken",
     "product_id": "dc-24802",
     "volume": null,
@@ -1418,21 +1512,6 @@
     "angle": "Blasenentzündung vorbeugen: Trinkgewohnheiten, Hygiene und Unterstützung mit Uticarin",
     "category": "Blase & Harnwege",
     "why": "Quem quer prevenir infecções urinárias procura um suplemento de cuidado urinário como o Uticarin.",
-    "secondary": [],
-    "priority": 1,
-    "added_at": "2026-12-19T15:37:47",
-    "origem": "buscas_por_produto"
-  },
-  {
-    "keyword": "gelenkschmerzen natürlich",
-    "product_id": "np-flexomore",
-    "volume": null,
-    "difficulty": null,
-    "intent": "commercial",
-    "article_type": "guia",
-    "angle": "Gelenkschmerzen natürlich lindern: Bewegung, Ernährung und Unterstützung mit Flexomore",
-    "category": "Gelenke",
-    "why": "Quem sofre com dor nas articulações e busca abordagens naturais é o público do Flexomore.",
     "secondary": [],
     "priority": 1,
     "added_at": "2026-12-19T15:37:47",
@@ -1838,21 +1917,6 @@
     "angle": "Verstopfung was tun: Sofortmaßnahmen und langfristige Verdauung",
     "category": "Darm",
     "why": "Verstopfungs-Suchende suchen Hilfe; die Magen-Darm-Edition passt als Begleitung.",
-    "secondary": [],
-    "priority": 1,
-    "added_at": "2026-12-18T01:22:18",
-    "origem": "buscas_por_produto"
-  },
-  {
-    "keyword": "darmreinigung",
-    "product_id": "np-detoxyn",
-    "volume": null,
-    "difficulty": null,
-    "intent": "commercial",
-    "article_type": "review",
-    "angle": "Darmreinigung: Sinnvoll oder Hype? Ehrliche Einordnung",
-    "category": "Darm",
-    "why": "Leser, die Darmreinigung suchen, sind direkte Interessenten für Detoxyn.",
     "secondary": [],
     "priority": 1,
     "added_at": "2026-12-18T01:22:18",
@@ -2807,17 +2871,6 @@
     "cpc": null,
     "origem": "nicho-novo",
     "added_at": "2026-12-06T01:43:04"
-  },
-  {
-    "keyword": "schnell abnehmen",
-    "secondary": [],
-    "intent": "informational",
-    "article_type": "guia",
-    "angle": "cobrir a busca melhor que os concorrentes",
-    "priority": 2,
-    "added_at": "2026-12-13T04:52:24",
-    "origem": "palavra sem artigo (concorrentes)",
-    "product_id": "ds-ketosana"
   },
   {
     "keyword": "abnehmen schnell",
@@ -3870,6 +3923,25 @@
     "priority": 6,
     "why": "Termo já sugerido no autocomplete e na lista de ideias; conecta tinnitus a estresse, tema do Tinnitus Coach.",
     "added_at": "2026-12-18T00:04:08"
+  },
+  {
+    "keyword": "muskelaufbau für frauen ab 50 wechseljahre",
+    "secondary": [
+      "muskelabbau wechseljahre frauen",
+      "krafttraining menopause"
+    ],
+    "intent": "informational",
+    "article_type": "guia completo",
+    "angle": "Explica por que a perda muscular tende a acelerar na menopausa e como o treino de força pode ser adaptado, com linguagem informativa e sem prometer resultados.",
+    "why": "Liga o tema de muskelerhalt à menopausa, ângulo de saúde sensível tratado de forma honesta; ampliar a relevância da categoria.",
+    "priority": 7,
+    "category": "Muskelaufbau & Kraft ab 50",
+    "product_id": "np-nuvialab-meno",
+    "volume": null,
+    "difficulty": null,
+    "cpc": null,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-20T15:55:56"
   },
   {
     "keyword": "Beweglichkeit im Alltag verbessern",
@@ -7245,6 +7317,26 @@
     "added_at": "2026-12-16T01:52:14"
   },
   {
+    "keyword": "muskelaufbau frauen ab 50 übungen ohne geräte",
+    "secondary": [
+      "krafttraining ohne geräte ab 50",
+      "körpergewichtsübungen frauen 50plus",
+      "muskeln aufbauen ohne fitnessstudio"
+    ],
+    "intent": "informational",
+    "article_type": "lista",
+    "angle": "Lista de 10 exercícios com peso corporal para mulheres acima de 50, com nível de dificuldade e progressão segura.",
+    "why": "Dificuldade 50 com 480 buscas/mês e CPC de US$ 5,82; alta intenção e bom potencial de AdSense.",
+    "priority": 1,
+    "category": "Muskelaufbau & Kraft ab 50",
+    "product_id": null,
+    "volume": 480,
+    "difficulty": 50,
+    "cpc": 5.82,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-20T15:55:56"
+  },
+  {
     "keyword": "nervenschmerzen im bein was tun",
     "secondary": [
       "nervenschmerzen fuß was hilft",
@@ -7337,6 +7429,26 @@
     "cpc": 2.55,
     "origem": "demanda",
     "added_at": "2026-12-16T01:52:14"
+  },
+  {
+    "keyword": "richtige sitzposition am schreibtisch",
+    "secondary": [
+      "richtige sitzposition schreibtisch",
+      "sitzposition schreibtisch",
+      "schreibtisch sitzposition"
+    ],
+    "intent": "informational",
+    "article_type": "guia completo",
+    "angle": "Passo a passo para ajustar cadeira, mesa e monitor para sentar com a coluna neutra, com medidas de referencia e erros comuns",
+    "why": "Dificuldade 30, 390 buscas/mes e CPC de US$ 3,23; guia pratico com alto potencial de AdSense",
+    "priority": 1,
+    "category": "Ergonomie & Homeoffice",
+    "product_id": null,
+    "volume": 390,
+    "difficulty": 30,
+    "cpc": 3.23,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-20T15:56:06"
   },
   {
     "keyword": "tonsillensteine ursache",
@@ -7723,6 +7835,25 @@
     "added_at": "2026-12-14T00:48:49"
   },
   {
+    "keyword": "bürostuhl bei rückenschmerzen",
+    "secondary": [
+      "bürostuhl für rückenschmerzen",
+      "bürostuhl gut für rücken"
+    ],
+    "intent": "comparison",
+    "article_type": "comparativo",
+    "angle": "Comparativo de bürostühle por tipo (ergonomico, dinamico, com lombar ajustavel) e para quais perfis de dor cada um faz sentido, sem promessa de cura",
+    "why": "Volume de 260 e CPC de US$ 9,54, um dos mais altos da lista; intencao comercial com tom informativo e honesto",
+    "priority": 3,
+    "category": "Ergonomie & Homeoffice",
+    "product_id": null,
+    "volume": 260,
+    "difficulty": 70,
+    "cpc": 9.54,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-20T15:56:06"
+  },
+  {
     "keyword": "hornhaut an zehen entfernen",
     "secondary": [
       "hornhaut am zeh entfernen",
@@ -7893,6 +8024,25 @@
     "added_at": "2026-12-16T01:52:14"
   },
   {
+    "keyword": "muskelaufbau frauen ab 50 trainingsplan",
+    "secondary": [
+      "trainingsplan frauen 50plus wochenplan",
+      "krafttraining plan 3x pro woche frauen"
+    ],
+    "intent": "informational",
+    "article_type": "guia completo",
+    "angle": "Guia de como montar um plano semanal de força para mulheres 50+, com frequência, séries e descanso, sem promessas de resultados rápidos.",
+    "why": "Dificuldade 50, 210 buscas/mês e CPC de US$ 5,62; guia completo com bom valor comercial.",
+    "priority": 2,
+    "category": "Muskelaufbau & Kraft ab 50",
+    "product_id": null,
+    "volume": 210,
+    "difficulty": 50,
+    "cpc": 5.62,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-20T15:55:56"
+  },
+  {
     "keyword": "ruhe finden",
     "secondary": [
       "innerliche ruhe finden",
@@ -8061,6 +8211,44 @@
     "cpc": 3.59,
     "origem": "nicho-novo",
     "added_at": "2026-12-12T03:48:23"
+  },
+  {
+    "keyword": "muskelaufbau frau ab 50 zu hause",
+    "secondary": [
+      "krafttraining zu hause frauen 50",
+      "heimtraining muskeln frauen ab 50 anfänger"
+    ],
+    "intent": "informational",
+    "article_type": "tipps",
+    "angle": "Dicas práticas para treinar força em casa com pouco espaço e equipamento mínimo, incluindo elásticos e garrafas de água como carga.",
+    "why": "Dificuldade 50, 170 buscas/mês e CPC de US$ 5,27; ângulo de treino doméstico diferente da lista de exercícios.",
+    "priority": 3,
+    "category": "Muskelaufbau & Kraft ab 50",
+    "product_id": null,
+    "volume": 170,
+    "difficulty": 50,
+    "cpc": 5.27,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-20T15:55:56"
+  },
+  {
+    "keyword": "rückenprobleme bürostuhl",
+    "secondary": [
+      "bürostuhl rückenprobleme",
+      "sitzen am schreibtisch"
+    ],
+    "intent": "informational",
+    "article_type": "guia completo",
+    "angle": "Quando o problema de costas vem do assento e quando vem da postura ou da falta de pausas, com sinais de alerta para procurar medico",
+    "why": "CPC de US$ 11,53 e 170 buscas/mes; tema sensivel de saude, por isso abordagem informativa e responsavel",
+    "priority": 4,
+    "category": "Ergonomie & Homeoffice",
+    "product_id": null,
+    "volume": 170,
+    "difficulty": 70,
+    "cpc": 11.53,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-20T15:56:06"
   },
   {
     "keyword": "Gräserallergie Symptome",
@@ -8811,6 +8999,25 @@
     "added_at": "2026-12-14T00:48:30"
   },
   {
+    "keyword": "sitzhaltung schreibtisch",
+    "secondary": [
+      "richtige sitzhaltung schreibtisch",
+      "schreibtisch sitzhaltung"
+    ],
+    "intent": "informational",
+    "article_type": "tipps",
+    "angle": "Exercicios e pausas de 5 minutos para compensar horas sentado, com foco em mobilidade de quadril e alongamento da nuca",
+    "why": "Dificuldade 50 com 70 buscas/mes e CPC de US$ 2,32; ligacao natural com a categoria de homeoffice",
+    "priority": 5,
+    "category": "Ergonomie & Homeoffice",
+    "product_id": null,
+    "volume": 70,
+    "difficulty": 50,
+    "cpc": 2.32,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-20T15:56:06"
+  },
+  {
     "keyword": "welchen fisch darf man bei gicht essen",
     "secondary": [
       "fisch bei gicht",
@@ -9001,6 +9208,25 @@
     "added_at": "2026-12-14T00:48:30"
   },
   {
+    "keyword": "krafttraining zu hause für senioren",
+    "secondary": [
+      "seniorengymnastik kraft zu hause",
+      "sturzprophylaxe krafttraining senioren"
+    ],
+    "intent": "informational",
+    "article_type": "guia completo",
+    "angle": "Guia de segurança para iniciar força em casa na terceira idade, com foco em equilíbrio, postura e quando buscar orientação profissional.",
+    "why": "Dificuldade 70 mas CPC de US$ 3,69 e público amplo; complementa o público 60+ dentro da categoria.",
+    "priority": 5,
+    "category": "Muskelaufbau & Kraft ab 50",
+    "product_id": null,
+    "volume": 50,
+    "difficulty": 70,
+    "cpc": 3.69,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-20T15:55:56"
+  },
+  {
     "keyword": "superfoods liste mit wirkung",
     "secondary": [
       "superfoods für vitalität",
@@ -9175,6 +9401,25 @@
     "added_at": "2026-12-18T22:10:06"
   },
   {
+    "keyword": "ideale sitzposition schreibtisch",
+    "secondary": [
+      "optimale sitzposition schreibtisch",
+      "korrekte sitzposition schreibtisch"
+    ],
+    "intent": "informational",
+    "article_type": "lista",
+    "angle": "Lista de posicoes ideais (angulo do joelho, quadril, pulsos e altura dos olhos) com ilustracoes descritivas e checklist rapido",
+    "why": "Dificuldade baixa (30) com volume consistente e CPC acima de US$ 2,35; formato de lista facilita leitura e retencao",
+    "priority": 2,
+    "category": "Ergonomie & Homeoffice",
+    "product_id": null,
+    "volume": 40,
+    "difficulty": 30,
+    "cpc": 2.35,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-20T15:56:06"
+  },
+  {
     "keyword": "Reizhusten loswerden schnell",
     "secondary": [
       "Reizhusten Ursachen",
@@ -9234,6 +9479,25 @@
     "added_at": "2026-12-17T23:35:53"
   },
   {
+    "keyword": "vorteile höhenverstellbarer schreibtisch",
+    "secondary": [
+      "höhenverstellbarer schreibtisch gesund",
+      "stehschreibtisch vorteile"
+    ],
+    "intent": "informational",
+    "article_type": "guia completo",
+    "angle": "O que um schreibtisch hoehenverstellbar realmente muda na ergonomia, como ajustar a altura e limites de seu uso",
+    "why": "Dificuldade 70 mas CPC de US$ 7,94; conteudo util para quem monta homeoffice e gera receita de afiliados",
+    "priority": 6,
+    "category": "Ergonomie & Homeoffice",
+    "product_id": null,
+    "volume": 40,
+    "difficulty": 70,
+    "cpc": 7.94,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-20T15:56:06"
+  },
+  {
     "keyword": "arthritis großzehengrundgelenk",
     "secondary": [
       "großzehe gelenk entzündung",
@@ -9251,6 +9515,25 @@
     "cpc": 1.72,
     "origem": "nicho-novo",
     "added_at": "2026-12-18T14:18:01"
+  },
+  {
+    "keyword": "schreibtischstuhl gut für rücken",
+    "secondary": [
+      "guter stuhl für rücken",
+      "bürostühle gut für den rücken"
+    ],
+    "intent": "review",
+    "article_type": "lista",
+    "angle": "Lista de criterios para escolher uma cadeira de escritorio (ajuste de assento, profundidade, apoio lombar, material) e modelos de referencia por faixa de preco",
+    "why": "CPC de US$ 7,58 e intencao de avaliacao; permite conteudo de afiliados com criterios objetivos",
+    "priority": 7,
+    "category": "Ergonomie & Homeoffice",
+    "product_id": null,
+    "volume": 40,
+    "difficulty": 70,
+    "cpc": 7.58,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-20T15:56:06"
   },
   {
     "keyword": "schimmel im schlafzimmer vermeiden",
@@ -9310,6 +9593,25 @@
     "added_at": "2026-12-12T03:48:23"
   },
   {
+    "keyword": "muskelaufbau frauen ab 50 ernährung",
+    "secondary": [
+      "proteinbedarf frauen ab 50",
+      "eiweiß ernährung muskelerhalt wechseljahre"
+    ],
+    "intent": "informational",
+    "article_type": "guia completo",
+    "angle": "Explica o papel da proteína e da alimentação no ganho e manutenção de massa muscular após os 50, com orientação geral e recomendação de consultar médico ou nutricionista.",
+    "why": "Dificuldade 50 e tema central da categoria (Eiweißversorgung); conteúdo educativo com tom responsável.",
+    "priority": 4,
+    "category": "Muskelaufbau & Kraft ab 50",
+    "product_id": null,
+    "volume": 30,
+    "difficulty": 50,
+    "cpc": null,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-20T15:55:56"
+  },
+  {
     "keyword": "nordic walking ausrüstung für anfänger",
     "secondary": [
       "nordic walking stöcke kaufen",
@@ -9366,6 +9668,25 @@
     "cpc": 2.26,
     "origem": "nicho-novo",
     "added_at": "2026-12-18T22:09:56"
+  },
+  {
+    "keyword": "muskelaufbau ab 50 männer",
+    "secondary": [
+      "krafttraining männer 50plus",
+      "testosteron und muskelaufbau ab 50 männer"
+    ],
+    "intent": "comparison",
+    "article_type": "comparativo",
+    "angle": "Comparativo entre treino de força com pesos livres, máquinas e elásticos para homens acima de 50, com prós, contras e perfil indicado de cada um.",
+    "why": "Dificuldade 70, 30 buscas/mês; abre a versão masculina da categoria com ângulo comparativo distinto.",
+    "priority": 6,
+    "category": "Muskelaufbau & Kraft ab 50",
+    "product_id": null,
+    "volume": 30,
+    "difficulty": 70,
+    "cpc": 4.46,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-20T15:55:56"
   },
   {
     "keyword": "meditation innere ruhe finden",
@@ -12589,6 +12910,25 @@
     "cpc": null,
     "origem": "nicho-novo",
     "added_at": "2026-12-06T01:47:23"
+  },
+  {
+    "keyword": "muskelerhalt ab 50 tipps",
+    "secondary": [
+      "muskelverlust vermeiden ab 50",
+      "sarkopenie vorbeugen alltag"
+    ],
+    "intent": "informational",
+    "article_type": "lista",
+    "angle": "Lista de hábitos diários (caminhar, subir escadas, sono, proteína distribuída no dia) que ajudam a preservar a massa muscular após os 50.",
+    "why": "Pauta de manutenção (Muskelerhalt) com ângulo de hábitos do dia a dia, distinto dos treinos estruturados, com potencial de tráfego evergreen.",
+    "priority": 8,
+    "category": "Muskelaufbau & Kraft ab 50",
+    "product_id": null,
+    "volume": null,
+    "difficulty": null,
+    "cpc": null,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-20T15:55:56"
   },
   {
     "keyword": "Erkältung Husten Tipps Ratgeber",

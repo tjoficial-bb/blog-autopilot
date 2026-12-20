@@ -1,39 +1,94 @@
 {
   "fonte": "dataforseo",
-  "criado": "2026-12-19T16:25:42",
+  "criado": "2026-12-20T16:34:26",
   "pautas": [
     {
-      "keyword": "dog supplements: what vets say",
+      "keyword": "dog training near me",
+      "product_id": "cb-brain-training-for-dogs",
+      "volume": 110000,
+      "difficulty": 50,
+      "intent": "commercial",
+      "article_type": "guia de comparacao",
+      "angle": "Como escolher um programa de treino para cachorros que realmente funciona, e por que o treino mental complementa a obediencia tradicional",
+      "category": "Dog Training",
+      "why": "Quem busca treino de cachorro perto de casa esta avaliando opcoes; o Brain Training for Dogs oferece uma alternativa em casa focada em estimulacao mental."
+    },
+    {
+      "keyword": "dog mental stimulation games indoors",
+      "product_id": "cb-brain-training-for-dogs",
+      "volume": null,
+      "difficulty": null,
+      "intent": "informational",
+      "article_type": "lista de jogos",
+      "angle": "Jogos de estimulacao mental para cachorros dentro de casa que gastam energia sem sair de casa",
+      "category": "Dog Training",
+      "why": "O leitor quer atividades mentais para o cachorro e o Brain Training for Dogs entrega exatamente isso em formato de programa."
+    },
+    {
+      "keyword": "signs of poor gut health in dogs",
       "product_id": "mw-ultrak9-pro",
       "volume": null,
       "difficulty": null,
-      "intent": "review",
-      "article_type": "Guia de comparacao de suplementos",
-      "angle": "O que veterinarios dizem sobre suplementos para caes e como o UltraK9 Pro se encaixa",
-      "category": "Supplements",
-      "why": "O leitor busca orientacao veterinaria sobre suplementos, problema que o UltraK9 Pro (probiotico, vitaminas e saude articular) atende."
+      "intent": "informational",
+      "article_type": "guia de sintomas",
+      "angle": "Sinais de saude intestinal ruim em cachorros e como um suplemento de probioticos e enzimas pode ajudar na rotina",
+      "category": "Dog Health",
+      "why": "Quem percebe sinais de problema digestivo busca solucoes de suporte intestinal, e o UltraK9 Pro atende esse problema."
+    },
+    {
+      "keyword": "how to improve dog digestion naturally",
+      "product_id": "mw-ultrak9-pro",
+      "volume": null,
+      "difficulty": null,
+      "intent": "informational",
+      "article_type": "guia pratico",
+      "angle": "Formas naturais de melhorar a digestao do cachorro, com foco em alimentacao e suplementacao diaria",
+      "category": "Dog Health",
+      "why": "A busca por digestao natural leva ao suplemento UltraK9 Pro como parte da solucao recomendada."
     },
     {
       "keyword": "best probiotics for dogs with upset stomach",
       "product_id": "mw-pawbiotix",
       "volume": null,
       "difficulty": null,
-      "intent": "transactional",
-      "article_type": "Review de produto",
-      "angle": "Por que o PawBiotix e uma opcao forte para caes com estomago sensivel e diarreia",
-      "category": "Digestive Health",
-      "why": "Quem busca probioticos para estomago sensivel tem exatamente o problema de digestao que o PawBiotix trata."
+      "intent": "commercial",
+      "article_type": "guia de melhores produtos",
+      "angle": "Como escolher probiotico para cachorro com estomago sensivel e por que o PawBiotix e uma opcao para esse caso",
+      "category": "Dog Health",
+      "why": "Quem busca probiotico para estomago revirado esta pronto para comprar e o PawBiotix atende diretamente essa necessidade."
     },
     {
-      "keyword": "best online dog training",
-      "product_id": "cb-brain-training-for-dogs",
+      "keyword": "how to help your dog live longer",
+      "product_id": "mw-pawbiotix",
       "volume": null,
       "difficulty": null,
-      "intent": "comparison",
-      "article_type": "Comparacao de cursos",
-      "angle": "Como escolher um treinamento online de caes e por que o Brain Training for Dogs funciona para mental stimulation",
-      "category": "Dog Training",
-      "why": "Leitor que busca treino online quer uma solucao estruturada, que o Brain Training for Dogs oferece."
+      "intent": "informational",
+      "article_type": "guia de longevidade",
+      "angle": "Fatores de longevidade canina, com destaque para saude intestinal e suplementacao com probioticos",
+      "category": "Dog Health",
+      "why": "A busca por longevidade leva a suplementos de saude geral, onde o PawBiotix se encaixa como apoio digestivo."
+    },
+    {
+      "keyword": "gps dog collar",
+      "product_id": "awin33889-gps",
+      "volume": null,
+      "difficulty": null,
+      "intent": "commercial",
+      "article_type": "guia de compra",
+      "angle": "Como escolher um GPS para coleira de cachorro e por que rastreamento evita perdas",
+      "category": "Dog Gear",
+      "why": "Quem busca coleira com GPS quer rastrear o cachorro, e o Petcube GPS Tracker resolve isso diretamente."
+    },
+    {
+      "keyword": "found lost dog",
+      "product_id": "awin33889-gps",
+      "volume": null,
+      "difficulty": null,
+      "intent": "informational",
+      "article_type": "guia de emergencia",
+      "angle": "O que fazer quando um cachorro se perde e como um rastreador GPS evita essa situacao",
+      "category": "Dog Safety",
+      "why": "Quem esta com um cachorro perdido ou teme isso busca rastreamento, e o Petcube GPS Tracker atende essa urgencia."
     },
     {
       "keyword": "best pet camera for dogs",
@@ -41,21 +96,10 @@
       "volume": null,
       "difficulty": null,
       "intent": "commercial",
-      "article_type": "Guia de compra",
-      "angle": "Como escolher uma camera pet para caes com recompensa e monitoramento remoto",
-      "category": "Pet Tech",
-      "why": "Quem busca camera para caes quer monitorar o pet em casa, exatamente o uso das cameras Petcube."
-    },
-    {
-      "keyword": "dog gps tracker",
-      "product_id": "awin33889-gps",
-      "volume": null,
-      "difficulty": null,
-      "intent": "transactional",
-      "article_type": "Review de produto",
-      "angle": "Como o rastreador GPS Petcube ajuda a encontrar um cao perdido",
-      "category": "Pet Tech",
-      "why": "Leitor que busca GPS para caes tem o problema de evitar perder o pet, que o rastreador resolve."
+      "article_type": "guia de comparacao",
+      "angle": "Melhores cameras pet para monitorar o cachorro em casa, com recurso de petisco e audio bidirecional",
+      "category": "Dog Gear",
+      "why": "A busca por melhor camera pet e de compra direta, e as cameras Petcube atendem exatamente esse pedido."
     },
     {
       "keyword": "dog water fountain",
@@ -63,10 +107,10 @@
       "volume": null,
       "difficulty": null,
       "intent": "commercial",
-      "article_type": "Guia de compra",
-      "angle": "Por que uma fonte de agua incentiva caes a beber mais e como escolher a certa",
-      "category": "Pet Products",
-      "why": "Quem busca fonte de agua para caes quer estimular a hidratacao, e a fonte Petcube resolve isso."
+      "article_type": "guia de compra",
+      "angle": "Por que uma fonte de agua para cachorros estimula a hidratacao e quais modelos valem a pena",
+      "category": "Dog Gear",
+      "why": "Quem busca fonte de agua para cachorro quer um produto para incentivar hidratacao, e a fonte Petcube atende isso."
     }
   ]
 }
