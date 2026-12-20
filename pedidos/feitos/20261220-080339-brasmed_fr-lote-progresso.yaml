@@ -48,3 +48,14 @@ resultados:
     \ intencao de busca do post {canibal}: \"\nRuntimeError: 'sucre dans le sang'\
     \ tem a mesma intencao de busca do post https://brasmed.fr/glycemie-comprendre-taux-sucre-stable/:\
     \ melhore aquele em vez de criar outro (evita canibalizacao no Google)\n"
+- blog: brasmed_fr
+  keyword: uriner souvent homme
+  produto: np-nuprostate-fr
+  publicar: sim
+  volume_planner: 1300
+  erro: "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\
+    \  File \"/home/runner/work/blog-autopilot/blog-autopilot/autopilot/pipeline.py\"\
+    , line 289, in run_one\n    raise RuntimeError(f\"'{item['keyword']}' tem a mesma\
+    \ intencao de busca do post {canibal}: \"\nRuntimeError: 'uriner souvent homme'\
+    \ tem a mesma intencao de busca do post https://brasmed.fr/envies-frequentes-d-uriner-causes-et-soulagement/:\
+    \ melhore aquele em vez de criar outro (evita canibalizacao no Google)\n"
