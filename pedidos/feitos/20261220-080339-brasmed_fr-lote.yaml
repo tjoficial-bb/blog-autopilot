@@ -1,0 +1,124 @@
+artigos:
+- blog: brasmed_fr
+  keyword: lecteur de glycémie
+  produto: ds-glucotrust-fr
+  publicar: sim
+  volume_planner: 2400
+- blog: brasmed_fr
+  keyword: prostate gonflée
+  produto: ds-primalflow-fr
+  publicar: sim
+  volume_planner: 1900
+- blog: brasmed_fr
+  keyword: problème de prostate
+  produto: np-nuprostate-fr
+  publicar: sim
+  volume_planner: 1600
+- blog: brasmed_fr
+  keyword: envies fréquentes d uriner
+  produto: np-nuprostate-fr
+  publicar: sim
+  volume_planner: 1600
+- blog: brasmed_fr
+  keyword: sucre dans le sang
+  produto: ds-glucotrust-fr
+  publicar: sim
+  volume_planner: 1300
+- blog: brasmed_fr
+  keyword: uriner souvent homme
+  produto: np-nuprostate-fr
+  publicar: sim
+  volume_planner: 1300
+- blog: brasmed_fr
+  keyword: traitement bouffées de chaleur et sueurs nocturnes
+  produto: np-meno-fr
+  publicar: sim
+  volume_planner: 480
+- blog: brasmed_fr
+  keyword: exercices pour les yeux
+  produto: ac-38946
+  publicar: sim
+  volume_planner: 480
+resultados:
+- blog: brasmed_fr
+  keyword: lecteur de glycémie
+  produto: ds-glucotrust-fr
+  publicar: sim
+  volume_planner: 2400
+  url: https://brasmed.fr/lecteur-de-glycemie-guide-achat/
+  palavras: 2270
+  nota: 98.7
+- blog: brasmed_fr
+  keyword: prostate gonflée
+  produto: ds-primalflow-fr
+  publicar: sim
+  volume_planner: 1900
+  erro: "          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\
+    \  File \"/home/runner/work/blog-autopilot/blog-autopilot/autopilot/pipeline.py\"\
+    , line 289, in run_one\n    raise RuntimeError(f\"'{item['keyword']}' tem a mesma\
+    \ intencao de busca do post {canibal}: \"\nRuntimeError: 'prostate gonflée' tem\
+    \ a mesma intencao de busca do post https://brasmed.fr/prostate-symptomes-causes-soutien-naturel/:\
+    \ melhore aquele em vez de criar outro (evita canibalizacao no Google)\n"
+- blog: brasmed_fr
+  keyword: problème de prostate
+  produto: np-nuprostate-fr
+  publicar: sim
+  volume_planner: 1600
+  erro: "      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\
+    \  File \"/home/runner/work/blog-autopilot/blog-autopilot/autopilot/pipeline.py\"\
+    , line 289, in run_one\n    raise RuntimeError(f\"'{item['keyword']}' tem a mesma\
+    \ intencao de busca do post {canibal}: \"\nRuntimeError: 'problème de prostate'\
+    \ tem a mesma intencao de busca do post https://brasmed.fr/prostate-symptomes-causes-soutien-naturel/:\
+    \ melhore aquele em vez de criar outro (evita canibalizacao no Google)\n"
+- blog: brasmed_fr
+  keyword: envies fréquentes d uriner
+  produto: np-nuprostate-fr
+  publicar: sim
+  volume_planner: 1600
+  url: https://brasmed.fr/envies-frequentes-d-uriner-causes-et-soulagement/
+  palavras: 2157
+  nota: 95.2
+- blog: brasmed_fr
+  keyword: sucre dans le sang
+  produto: ds-glucotrust-fr
+  publicar: sim
+  volume_planner: 1300
+  erro: ",\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\
+    \  File \"/home/runner/work/blog-autopilot/blog-autopilot/autopilot/pipeline.py\"\
+    , line 289, in run_one\n    raise RuntimeError(f\"'{item['keyword']}' tem a mesma\
+    \ intencao de busca do post {canibal}: \"\nRuntimeError: 'sucre dans le sang'\
+    \ tem a mesma intencao de busca do post https://brasmed.fr/glycemie-comprendre-taux-sucre-stable/:\
+    \ melhore aquele em vez de criar outro (evita canibalizacao no Google)\n"
+- blog: brasmed_fr
+  keyword: uriner souvent homme
+  produto: np-nuprostate-fr
+  publicar: sim
+  volume_planner: 1300
+  erro: "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\
+    \  File \"/home/runner/work/blog-autopilot/blog-autopilot/autopilot/pipeline.py\"\
+    , line 289, in run_one\n    raise RuntimeError(f\"'{item['keyword']}' tem a mesma\
+    \ intencao de busca do post {canibal}: \"\nRuntimeError: 'uriner souvent homme'\
+    \ tem a mesma intencao de busca do post https://brasmed.fr/envies-frequentes-d-uriner-causes-et-soulagement/:\
+    \ melhore aquele em vez de criar outro (evita canibalizacao no Google)\n"
+- blog: brasmed_fr
+  keyword: traitement bouffées de chaleur et sueurs nocturnes
+  produto: np-meno-fr
+  publicar: sim
+  volume_planner: 480
+  erro: "\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\
+    \  File \"/home/runner/work/blog-autopilot/blog-autopilot/autopilot/pipeline.py\"\
+    , line 289, in run_one\n    raise RuntimeError(f\"'{item['keyword']}' tem a mesma\
+    \ intencao de busca do post {canibal}: \"\nRuntimeError: 'traitement bouffées\
+    \ de chaleur et sueurs nocturnes' tem a mesma intencao de busca do post https://brasmed.fr/?p=3096:\
+    \ melhore aquele em vez de criar outro (evita canibalizacao no Google)\n"
+- blog: brasmed_fr
+  keyword: exercices pour les yeux
+  produto: ac-38946
+  publicar: sim
+  volume_planner: 480
+  erro: "oduto\"), publicar=publicar,\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\
+    \  File \"/home/runner/work/blog-autopilot/blog-autopilot/autopilot/pipeline.py\"\
+    , line 289, in run_one\n    raise RuntimeError(f\"'{item['keyword']}' tem a mesma\
+    \ intencao de busca do post {canibal}: \"\nRuntimeError: 'exercices pour les yeux'\
+    \ tem a mesma intencao de busca do post https://brasmed.fr/?p=3131: melhore aquele\
+    \ em vez de criar outro (evita canibalizacao no Google)\n"
