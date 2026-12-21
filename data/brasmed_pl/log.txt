@@ -756,3 +756,14 @@ requests.exceptions.HTTPError: 500 Server Error: Internal Server Error for url: 
 [2026-12-21T02:23:22] Produto: Aurivit
 [2026-12-21T02:23:24] Pulado: 'niedosłuch' tem a mesma intencao de busca de https://brasmed.pl/szum-w-uszach-przyczyny-objawy-wsparcie/
 [2026-12-21T02:23:24] pauta descartada (ja existe post com a mesma intencao): niedosłuch
+[2026-12-21T02:23:25] == Artigo: 'ciężkie nogi'
+[2026-12-21T02:23:25] Produto: Fleboxin
+[2026-12-21T02:23:28] NeuronWriter indisponivel (429 Client Error: Too Many Requests for url: https://app.neuronwriter.com/neuron-api/0.5/writer/new-query); usando briefing proprio
+[2026-12-21T02:23:56] Briefing proprio pronto: 53 termos, meta ~2750 palavras
+[2026-12-21T02:24:50] Rascunho escrito: 1274 palavras
+[2026-12-21T02:24:50] Rodada 0: nota=61.3 | palavras=1274 | promessas proibidas=0
+[2026-12-21T02:24:50] Termos do NeuronWriter faltando: 27 -> uczucie ciężkości w nogach, zastój krwi, zastój żylny, praca stojąca, długotrwałe stanie, napięcie w nogach, pompa mięśniowa łydki, zastawki żylne, ucisk uciskowy, rajstopy uciskowe, ruch na co dzień, hormony, gorąca pogoda, badanie USG dopplerowskie, zakrzepica
+[2026-12-21T02:25:05] Revisado: Dodano 8 nowych sekcji H2 (pytanie + bezpośrednia odpowiedź) pokrywających brakujące terminy: uczucie ciężkości, zastój krwi/żylny, praca stojąca, zastawki, ucisk uciskowy, hormony, gorąca pogoda, USG
+[2026-12-21T02:25:05] Rodada 1: nota=93.3 | palavras=1913 | promessas proibidas=0
+[2026-12-21T02:25:11] Imagens: capa + 3 imagens no corpo
+[2026-12-21T02:25:13] WordPress: post 427 salvo como 'publish'
