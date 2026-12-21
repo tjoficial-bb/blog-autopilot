@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Blog Autopilot Helper
  * Description: Blog Autopilot: campos SEO (Rank Math/Yoast/All in One SEO) pela API, barra de CTA no celular, robots.txt liberado para IAs, /llms.txt e aviso IndexNow (Bing/ChatGPT) ao publicar.
- * Version: 3.11
+ * Version: 3.12
  *
  * Instalacao: envie este arquivo para wp-content/mu-plugins/ (crie a pasta se nao existir).
  * Ou compacte em .zip e instale em Plugins > Adicionar novo > Enviar plugin.
@@ -210,6 +210,8 @@ add_action('rest_api_init', function () {
         'callback' => function ($req) {
             $e = sanitize_key($req->get_param('cta_estilo'));
             if (in_array($e, array('barra', 'flutuante', 'ambos', 'nenhum'), true)) update_option('bap_cta_estilo', $e);
+            $ap = $req->get_param('adsense_pub');   // ex.: pub-1234567890123456 (identificador publico do AdSense)
+            if (is_string($ap) && preg_match('/^pub-\d{10,20}$/', $ap)) update_option('bap_adsense_pub', $ap);
             $rl = $req->get_param('rodape_legal');   // links fixos no fim de todas as paginas (ex.: privacidade e termos)
             if (is_array($rl)) {
                 $lim = array();
@@ -221,6 +223,18 @@ add_action('rest_api_init', function () {
             return array('cta_estilo' => get_option('bap_cta_estilo', 'ambos'), 'rodape_legal' => get_option('bap_rodape_legal', array()));
         },
     ));
+});
+add_action('wp_head', function () {   // codigo do AdSense (verificacao do site + anuncios automaticos)
+    $p = get_option('bap_adsense_pub', '');
+    if (!$p || is_admin()) return;
+    echo '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-' . esc_attr($p) . '" crossorigin="anonymous"></script>' . "\n";
+}, 1);
+add_action('init', function () {   // /ads.txt do AdSense
+    $p = get_option('bap_adsense_pub', '');
+    if (!$p || !isset($_SERVER['REQUEST_URI']) || strtok($_SERVER['REQUEST_URI'], '?') !== '/ads.txt') return;
+    header('Content-Type: text/plain; charset=utf-8');
+    echo 'google.com, ' . $p . ', DIRECT, f08c47fec0942fa0' . "\n";
+    exit;
 });
 add_action('wp_footer', function () {
     $l = get_option('bap_rodape_legal', array());

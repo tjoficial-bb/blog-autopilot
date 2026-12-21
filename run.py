@@ -1365,6 +1365,18 @@ def main() -> None:
             except Exception as e:  # noqa: BLE001
                 print(f"[{key}] erro redir404: {str(e)[:200]}")
         raise SystemExit(0)
+    if args.acao == "https-teste" and (args.kw or "").startswith("adsense-ligar:"):  # liga o codigo do AdSense (id publico pub-...) no blog escolhido
+        from autopilot.wordpress import WordPress as _WP3
+        _pub = (args.kw or "").split(":", 1)[1].strip()
+        for key, b in blogs.items():
+            if key != args.blog:
+                continue
+            try:
+                rr = _WP3(b).session.post(f"{b.url.rstrip('/')}/wp-json/autopilot/v1/config", json={"adsense_pub": _pub}, timeout=60)
+                print(f"[{key}] adsense-ligar: {rr.status_code}", flush=True)
+            except Exception as e:  # noqa: BLE001
+                print(f"[{key}] erro adsense-ligar: {str(e)[:150]}")
+        raise SystemExit(0)
     if args.acao == "https-teste" and (args.kw or "") == "dedup-paginas":  # manda para a lixeira copias -2/-3 de paginas criadas hoje por engano
         from autopilot.wordpress import WordPress as _WP2
         from datetime import date as _d
