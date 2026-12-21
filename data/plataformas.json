@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-15T02:55:09",
+  "atualizado": "2026-12-21T03:18:21",
   "plataformas": [
     {
       "id": "digistore24",
@@ -28,7 +28,7 @@
         "brasmed_mx",
         "mywebsite_en"
       ],
-      "artigos": 17,
+      "artigos": 53,
       "links_quebrados": 0,
       "ofertas_coletadas": 0,
       "ofertas_em": "2026-12-03T00:30:47"
@@ -50,12 +50,12 @@
       "tenho_conta": true,
       "estado": "sem_chave",
       "detalhe": "falta o secret CLICKBANK_API_KEY",
-      "produtos": 18,
+      "produtos": 20,
       "sites": [
         "mywebsite_en",
         "thedogbehaviorexpert"
       ],
-      "artigos": 39,
+      "artigos": 56,
       "links_quebrados": 0,
       "ofertas_coletadas": 0,
       "ofertas_em": null
@@ -85,8 +85,8 @@
         "brasmed_mx",
         "mywebsite_en"
       ],
-      "artigos": 22,
-      "links_quebrados": 1,
+      "artigos": 49,
+      "links_quebrados": 2,
       "ofertas_coletadas": 0,
       "ofertas_em": null
     },
@@ -113,6 +113,35 @@
       "links_quebrados": 0,
       "ofertas_coletadas": 25,
       "ofertas_em": null
+    },
+    {
+      "id": "smartadv",
+      "nome": "SmartADV",
+      "area": "info",
+      "paises": [
+        "US",
+        "DE",
+        "MX"
+      ],
+      "chaves": [],
+      "api": "postback por oferta (Everflow); sem API de ofertas",
+      "ofertas": "coletadas pelo seu navegador logado",
+      "como": "peça aprovação nas ofertas (Organic/SEO); o sistema usa os links aprovados e o postback com o código do clique",
+      "modelo": "CPA por venda (suplementos DTC)",
+      "tenho_conta": true,
+      "estado": "sem_api",
+      "detalhe": "postback por oferta (Everflow); sem API de ofertas",
+      "produtos": 21,
+      "sites": [
+        "brasmed",
+        "brasmed_es",
+        "brasmed_mx",
+        "mywebsite_en"
+      ],
+      "artigos": 9,
+      "links_quebrados": 0,
+      "ofertas_coletadas": 67,
+      "ofertas_em": "2026-12-16T00:36:59"
     },
     {
       "id": "maxweb",
@@ -179,16 +208,18 @@
       "tenho_conta": true,
       "estado": "sem_api",
       "detalhe": "catálogo público de ofertas (o sistema busca sozinho toda segunda)",
-      "produtos": 27,
+      "produtos": 49,
       "sites": [
         "brasmed",
+        "brasmed_es",
         "brasmed_mx",
+        "brasmed_pl",
         "mywebsite_en"
       ],
-      "artigos": 6,
-      "links_quebrados": 1,
-      "ofertas_coletadas": 480,
-      "ofertas_em": "2026-12-14T06:26:08"
+      "artigos": 33,
+      "links_quebrados": 5,
+      "ofertas_coletadas": 488,
+      "ofertas_em": "2026-12-21T03:18:13"
     },
     {
       "id": "terraleads",
@@ -322,12 +353,13 @@
       "modelo": "",
       "tenho_conta": true,
       "estado": "conectada",
-      "detalhe": "3 programas aprovados",
-      "produtos": 18,
+      "detalhe": "7 programas aprovados",
+      "produtos": 23,
       "sites": [
-        "brasmed"
+        "brasmed",
+        "thedogbehaviorexpert"
       ],
-      "artigos": 36,
+      "artigos": 38,
       "links_quebrados": 0,
       "ofertas_coletadas": 0,
       "ofertas_em": null

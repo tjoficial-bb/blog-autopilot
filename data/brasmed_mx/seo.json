@@ -1,6 +1,6 @@
 {
   "blog": "brasmed_mx",
-  "atualizado": "2026-12-19T12:35:56",
+  "atualizado": "2026-12-21T02:54:38",
   "fonte": "search_console",
   "avisos": [
     "DataForSEO: DataForSEO dataforseo_labs/google/ranked_keywords/live: HTTP 402 {\"version\":\"0.1.20261210\",\"status_code\":20000,\"status_message\":\"Ok.\",\"time\":\"0 sec.\",\"cost\":0,\"tasks_count\":1,\"tasks_error\":1,\"tasks\":["
@@ -11,8 +11,8 @@
     "sitemaps": [
       {
         "url": "https://brasmed.com.mx/sitemap_index.xml",
-        "enviado": "2026-12-18T22:54:57.813Z",
-        "lido": "2026-12-18T22:54:59.564Z",
+        "enviado": "2026-12-20T16:46:35.065Z",
+        "lido": "2026-12-20T16:46:36.365Z",
         "erros": 0,
         "avisos": 0
       },
@@ -34,8 +34,8 @@
     "inspecao": [
       {
         "url": "https://brasmed.com.mx/luteina-y-zeaxantina-que-es-la-luteina-y-para-que-sirve/",
-        "veredito": "NEUTRAL",
-        "estado": "Crawled - currently not indexed",
+        "veredito": "PASS",
+        "estado": "Submitted and indexed",
         "ultimo_rastreio": "2026-12-19T10:49:06Z"
       },
       {
@@ -48,7 +48,7 @@
         "url": "https://brasmed.com.mx/presbicia-o-vista-cansada-que-es-causas-y-fatiga-ocular/",
         "veredito": "PASS",
         "estado": "Submitted and indexed",
-        "ultimo_rastreio": "2026-12-18T16:46:31Z"
+        "ultimo_rastreio": "2026-12-19T10:27:00Z"
       },
       {
         "url": "https://brasmed.com.mx/ojo-seco-sintomas-y-tratamiento-ojos-secos-al-despertar/",
@@ -84,7 +84,7 @@
         "url": "https://brasmed.com.mx/varices-en-las-piernas-causas/",
         "veredito": "PASS",
         "estado": "Submitted and indexed",
-        "ultimo_rastreio": "2026-12-05T00:10:21Z"
+        "ultimo_rastreio": "2026-12-20T08:37:38Z"
       },
       {
         "url": "https://brasmed.com.mx/clave-diabetes-opiniones/",
@@ -179,7 +179,7 @@
       {
         "url": "https://brasmed.com.mx/cafe-para-bajar-de-peso-mct-recetas/",
         "veredito": "NEUTRAL",
-        "estado": "Discovered - currently not indexed",
+        "estado": "URL is unknown to Google",
         "ultimo_rastreio": null
       },
       {
@@ -209,7 +209,7 @@
       {
         "url": "https://brasmed.com.mx/como-bajar-la-glucemia/",
         "veredito": "NEUTRAL",
-        "estado": "Discovered - currently not indexed",
+        "estado": "URL is unknown to Google",
         "ultimo_rastreio": null
       },
       {
@@ -288,7 +288,7 @@
         "url": "https://brasmed.com.mx/vitaminas-para-el-cansancio-hombres/",
         "veredito": "PASS",
         "estado": "Submitted and indexed",
-        "ultimo_rastreio": "2026-12-18T17:17:01Z"
+        "ultimo_rastreio": "2026-12-20T00:56:45Z"
       },
       {
         "url": "https://brasmed.com.mx/alimentacion-para-bajar-de-peso-guia-menu-2026/",
@@ -427,17 +427,59 @@
         "veredito": "PASS",
         "estado": "Submitted and indexed",
         "ultimo_rastreio": "2026-12-18T17:02:41Z"
+      },
+      {
+        "url": "https://brasmed.com.mx/dolor-en-el-hombro-al-levantar-el-brazo/",
+        "veredito": "PASS",
+        "estado": "Submitted and indexed",
+        "ultimo_rastreio": "2026-12-19T18:44:51Z"
+      },
+      {
+        "url": "https://brasmed.com.mx/etiologia-de-la-hipertension-arterial/",
+        "veredito": "PASS",
+        "estado": "Submitted and indexed",
+        "ultimo_rastreio": "2026-12-20T17:35:30Z"
+      },
+      {
+        "url": "https://brasmed.com.mx/bioperina-que-es-y-si-es-lo-mismo-que-la-pimienta-negra/",
+        "veredito": "PASS",
+        "estado": "Submitted and indexed",
+        "ultimo_rastreio": "2026-12-20T16:46:05Z"
       }
     ]
   },
-  "posts_publicados": 66,
+  "posts_publicados": 69,
   "posts": [
+    {
+      "id": 1654,
+      "url": "https://brasmed.com.mx/etiologia-de-la-hipertension-arterial/",
+      "titulo": "Etiología de la hipertensión arterial: causas, tipos y qué dice la ciencia",
+      "data": "2026-12-20",
+      "palavras": 3924,
+      "produto": "dc-tonerin"
+    },
+    {
+      "id": 1659,
+      "url": "https://brasmed.com.mx/bioperina-que-es-y-si-es-lo-mismo-que-la-pimienta-negra/",
+      "titulo": "Bioperina: qué es, beneficios y si es lo mismo que la pimienta negra",
+      "data": "2026-12-20",
+      "palavras": 4921,
+      "produto": "np-piperinox-mx"
+    },
+    {
+      "id": 1570,
+      "url": "https://brasmed.com.mx/dolor-en-el-hombro-al-levantar-el-brazo/",
+      "titulo": "Dolor en el hombro al levantar el brazo: causas, síntomas y tratamiento",
+      "data": "2026-12-19",
+      "palavras": 5272,
+      "produto": "dc-25942"
+    },
     {
       "id": 1518,
       "url": "https://brasmed.com.mx/cansancio-causas-sintomas-cuando-ir-al-medico/",
       "titulo": "Cansancio: causas, síntomas y cuándo acudir al médico",
       "data": "2026-12-18",
-      "palavras": 4558,
+      "palavras": 4754,
       "produto": "np-restilen-mx"
     },
     {
@@ -445,7 +487,7 @@
       "url": "https://brasmed.com.mx/niveles-de-glucosa-normales-tabla-mexico/",
       "titulo": "Niveles de glucosa normales: tabla en ayunas y después de comer en México",
       "data": "2026-12-18",
-      "palavras": 2979,
+      "palavras": 3179,
       "produto": "np-sugar-control-mx"
     },
     {
@@ -453,7 +495,7 @@
       "url": "https://brasmed.com.mx/comidas-para-diabeticos-ideas-faciles/",
       "titulo": "Comidas para diabéticos: 25 ideas fáciles para 2027 y cómo llevarlas a la práctica",
       "data": "2026-12-18",
-      "palavras": 2804,
+      "palavras": 2900,
       "produto": "ds-recetas-sin-azucar"
     },
     {
@@ -461,7 +503,7 @@
       "url": "https://brasmed.com.mx/sintomas-de-ansiedad-como-saber-si-los-tengo/",
       "titulo": "Síntomas de ansiedad: cómo saber si los tengo y qué hacer",
       "data": "2026-12-18",
-      "palavras": 4233,
+      "palavras": 4404,
       "produto": "np-restilen-mx"
     },
     {
@@ -469,7 +511,7 @@
       "url": "https://brasmed.com.mx/salud-masculina-guia-chequeos-habitos-energia/",
       "titulo": "Salud masculina: guía completa de chequeos, hábitos y energía para hombres en México",
       "data": "2026-12-17",
-      "palavras": 5332,
+      "palavras": 5418,
       "produto": "ds-prime-perform-es"
     },
     {
@@ -477,7 +519,7 @@
       "url": "https://brasmed.com.mx/como-bajar-de-peso-sin-hacer-ejercicio/",
       "titulo": "Cómo bajar de peso sin hacer ejercicio: hábitos diarios que sí funcionan",
       "data": "2026-12-17",
-      "palavras": 4691,
+      "palavras": 4791,
       "produto": "np-fat-burn-mx"
     },
     {
@@ -485,7 +527,7 @@
       "url": "https://brasmed.com.mx/guias-compra-salud-bienestar-2027/",
       "titulo": "Guías de compra de salud y bienestar 2027 México: qué comprar, precios y cómo elegir",
       "data": "2026-12-17",
-      "palavras": 3762,
+      "palavras": 3857,
       "produto": ""
     },
     {
@@ -493,7 +535,7 @@
       "url": "https://brasmed.com.mx/artritis-que-es-sintomas-tempranos-alivio-dolor/",
       "titulo": "Artritis: qué es, síntomas tempranos y cómo aliviar el dolor de articulaciones en 2027",
       "data": "2026-12-16",
-      "palavras": 4630,
+      "palavras": 4703,
       "produto": ""
     },
     {
@@ -501,7 +543,7 @@
       "url": "https://brasmed.com.mx/para-que-sirve-la-vitamina-e-en-el-cabello/",
       "titulo": "Vitamina E para el cabello: para qué sirve, beneficios y cómo usarla",
       "data": "2026-12-16",
-      "palavras": 5180,
+      "palavras": 5265,
       "produto": "np-locerin-mx"
     },
     {
@@ -509,7 +551,7 @@
       "url": "https://brasmed.com.mx/vitaminas-para-el-cansancio-hombres/",
       "titulo": "Vitaminas para el cansancio en hombres: cómo elegir bien según tu caso",
       "data": "2026-12-16",
-      "palavras": 4737,
+      "palavras": 4832,
       "produto": "ds-prime-perform-es"
     },
     {
@@ -517,7 +559,7 @@
       "url": "https://brasmed.com.mx/alimentacion-para-bajar-de-peso-guia-menu-2026/",
       "titulo": "Alimentación para bajar de peso: guía práctica con menú, alimentos y un café con MCT",
       "data": "2026-12-16",
-      "palavras": 5074,
+      "palavras": 5171,
       "produto": "np-cappuccino-mct-mx"
     },
     {
@@ -525,7 +567,7 @@
       "url": "https://brasmed.com.mx/tratamiento-para-varices-opciones-2026/",
       "titulo": "Tratamiento para varices en México: opciones, escleroterapia, láser y el papel de Bionica",
       "data": "2026-12-16",
-      "palavras": 4722,
+      "palavras": 4791,
       "produto": "dc-28588"
     },
     {
@@ -533,7 +575,7 @@
       "url": "https://brasmed.com.mx/perdida-de-peso-causas-ritmo-saludable-medico/",
       "titulo": "Pérdida de peso: causas, ritmo saludable y cuándo acudir al médico",
       "data": "2026-12-16",
-      "palavras": 4129,
+      "palavras": 4305,
       "produto": "np-fat-burn-mx"
     },
     {
@@ -541,7 +583,7 @@
       "url": "https://brasmed.com.mx/dolor-de-rodilla-causas-y-alivio/",
       "titulo": "Dolor de rodilla: causas, síntomas y cuándo acudir al médico",
       "data": "2026-12-16",
-      "palavras": 4199,
+      "palavras": 4278,
       "produto": ""
     },
     {
@@ -549,7 +591,7 @@
       "url": "https://brasmed.com.mx/estres-sintomas-causas-como-controlarlo/",
       "titulo": "Estrés: síntomas, causas y cómo controlarlo sin caer en mitos (2027)",
       "data": "2026-12-16",
-      "palavras": 4456,
+      "palavras": 4529,
       "produto": "np-restilen-mx"
     },
     {
@@ -557,7 +599,7 @@
       "url": "https://brasmed.com.mx/diabetes-tipo-2-sintomas-causas-control/",
       "titulo": "Diabetes tipo 2: qué es, síntomas, causas y cómo se controla en México (2027)",
       "data": "2026-12-16",
-      "palavras": 4558,
+      "palavras": 4628,
       "produto": "ds-clave-diabetes"
     },
     {
@@ -565,7 +607,7 @@
       "url": "https://brasmed.com.mx/mejor-creatina-mexico-2026-guia-de-compra/",
       "titulo": "Mejor creatina en México 2027: guía de compra, pureza y precio por porción",
       "data": "2026-12-16",
-      "palavras": 5882,
+      "palavras": 6080,
       "produto": ""
     },
     {
@@ -573,7 +615,7 @@
       "url": "https://brasmed.com.mx/mejor-omega-3-mexico-guia-compra/",
       "titulo": "Mejor omega 3 en México 2027: guía de compra, EPA y DHA por porción, IFOS y precio",
       "data": "2026-12-16",
-      "palavras": 5902,
+      "palavras": 6101,
       "produto": ""
     },
     {
@@ -581,7 +623,7 @@
       "url": "https://brasmed.com.mx/mejor-probiotico-mexico-2026-guia-de-compra/",
       "titulo": "Mejor probiótico en México 2027: guía de compra por cepas, UFC y conservación",
       "data": "2026-12-16",
-      "palavras": 6145,
+      "palavras": 6344,
       "produto": ""
     },
     {
@@ -589,7 +631,7 @@
       "url": "https://brasmed.com.mx/pistola-de-masaje-guia-de-compra/",
       "titulo": "Pistola de masaje: guía de compra 2027, potencia, batería, ruido y cabezales",
       "data": "2026-12-16",
-      "palavras": 4654,
+      "palavras": 4945,
       "produto": ""
     },
     {
@@ -597,7 +639,7 @@
       "url": "https://brasmed.com.mx/mejor-silla-ergonomica-guia-de-compra-mexico/",
       "titulo": "Mejor silla ergonómica en 2027: guía de compra independiente para México",
       "data": "2026-12-16",
-      "palavras": 6439,
+      "palavras": 6527,
       "produto": ""
     },
     {
@@ -605,7 +647,7 @@
       "url": "https://brasmed.com.mx/purificador-de-aire-precio-mexico-guia-compra/",
       "titulo": "Purificador de aire precio en México 2027: guía de compra con precios actuales, qué pagar y dónde comprar",
       "data": "2026-12-16",
-      "palavras": 5910,
+      "palavras": 6099,
       "produto": ""
     },
     {
@@ -613,7 +655,7 @@
       "url": "https://brasmed.com.mx/sensor-para-medir-glucosa-precio-mexico/",
       "titulo": "Sensor para medir glucosa precio en México 2027: guía de compra independiente",
       "data": "2026-12-16",
-      "palavras": 5710,
+      "palavras": 5803,
       "produto": "ac-40407"
     },
     {
@@ -621,7 +663,7 @@
       "url": "https://brasmed.com.mx/termometro-digital-precio-mexico/",
       "titulo": "Termómetro digital precio en México 2027: comparativa, rangos y dónde comprar al mejor precio",
       "data": "2026-12-16",
-      "palavras": 5307,
+      "palavras": 5402,
       "produto": ""
     },
     {
@@ -629,7 +671,7 @@
       "url": "https://brasmed.com.mx/sognare-almohadas-precio/",
       "titulo": "Sognare almohadas precio en México 2027: guía de precios, tamaños y dónde comprar",
       "data": "2026-12-16",
-      "palavras": 6401,
+      "palavras": 6594,
       "produto": ""
     },
     {
@@ -637,7 +679,7 @@
       "url": "https://brasmed.com.mx/glucometro-precio-mexico-2026/",
       "titulo": "Glucómetro precio en México 2027: cuánto cuesta y dónde comprarlo al mejor precio",
       "data": "2026-12-16",
-      "palavras": 5338,
+      "palavras": 5528,
       "produto": ""
     },
     {
@@ -645,7 +687,7 @@
       "url": "https://brasmed.com.mx/cuidado-de-la-vista/",
       "titulo": "Salud ocular y cuidado de la vista: guía práctica para tus ojos",
       "data": "2026-12-14",
-      "palavras": 5271,
+      "palavras": 5359,
       "produto": "dc-oculax"
     },
     {
@@ -653,7 +695,7 @@
       "url": "https://brasmed.com.mx/es-normal-que-se-caiga-el-cabello-todos-los-dias/",
       "titulo": "Es normal que se caiga el cabello todos los días: cuánto es normal y cuándo preocuparse",
       "data": "2026-12-14",
-      "palavras": 4623,
+      "palavras": 4704,
       "produto": "np-folisin-mx"
     },
     {
@@ -661,7 +703,7 @@
       "url": "https://brasmed.com.mx/tensiometro-digital-guia-de-compra/",
       "titulo": "Tensiómetro digital: guía de compra 2027, brazo vs. muñeca y cómo elegir el correcto",
       "data": "2026-12-14",
-      "palavras": 5413,
+      "palavras": 5511,
       "produto": ""
     },
     {
@@ -669,7 +711,7 @@
       "url": "https://brasmed.com.mx/salud-ocular-cuidado-de-los-ojos/",
       "titulo": "Salud ocular: guía completa para cuidar tus ojos en 2027",
       "data": "2026-12-13",
-      "palavras": 4168,
+      "palavras": 4261,
       "produto": "dc-oculax"
     },
     {
@@ -677,7 +719,7 @@
       "url": "https://brasmed.com.mx/piernas-cansadas-causas-y-como-aliviar/",
       "titulo": "Piernas cansadas: causas, síntomas y hábitos para aliviar la pesadez en 2027",
       "data": "2026-12-13",
-      "palavras": 4663,
+      "palavras": 4664,
       "produto": "dc-28588"
     },
     {
@@ -685,7 +727,7 @@
       "url": "https://brasmed.com.mx/tratamiento-de-hemorroides-opciones-y-cuando-ir-al-medico/",
       "titulo": "Tratamiento de hemorroides: opciones, remedios caseros y cuándo acudir al médico",
       "data": "2026-12-13",
-      "palavras": 4204,
+      "palavras": 4199,
       "produto": "dc-27517"
     },
     {
@@ -693,7 +735,7 @@
       "url": "https://brasmed.com.mx/creatina-para-mujeres-beneficios-dosis-evidencia/",
       "titulo": "Creatina para mujeres: beneficios, dosis y lo que dice la ciencia (2027)",
       "data": "2026-12-11",
-      "palavras": 4545,
+      "palavras": 4538,
       "produto": "np-fat-burn-mx"
     },
     {
@@ -701,7 +743,7 @@
       "url": "https://brasmed.com.mx/psyllium-plantago-para-que-sirve/",
       "titulo": "Psyllium plantago para qué sirve: beneficios, dosis y cómo tomarlo en México",
       "data": "2026-12-11",
-      "palavras": 3896,
+      "palavras": 3902,
       "produto": ""
     },
     {
@@ -709,7 +751,7 @@
       "url": "https://brasmed.com.mx/magnesio-glicinato-para-que-sirve/",
       "titulo": "Magnesio glicinato para qué sirve: beneficios, dosis y para quién es recomendable",
       "data": "2026-12-11",
-      "palavras": 4342,
+      "palavras": 4338,
       "produto": "np-restilen-mx"
     },
     {
@@ -717,7 +759,7 @@
       "url": "https://brasmed.com.mx/melatonina-para-que-sirve/",
       "titulo": "Melatonina para qué sirve: qué dice la evidencia, dosis y cuándo consultar al médico",
       "data": "2026-12-06",
-      "palavras": 4539,
+      "palavras": 4533,
       "produto": "np-restilen-mx"
     },
     {
@@ -733,7 +775,7 @@
       "url": "https://brasmed.com.mx/suplementos-para-bajar-de-peso-que-dice-la-ciencia/",
       "titulo": "Suplementos para bajar de peso: qué dice la ciencia, qué ingredientes sirven y cómo elegir con seguridad",
       "data": "2026-12-06",
-      "palavras": 5839,
+      "palavras": 5935,
       "produto": "np-fat-burn-mx"
     },
     {
@@ -741,7 +783,7 @@
       "url": "https://brasmed.com.mx/seguro-de-gastos-medicos-mayores-guia-completa/",
       "titulo": "Seguro de gastos médicos mayores: guía completa 2027, coberturas, costos y cómo elegir",
       "data": "2026-12-06",
-      "palavras": 4226,
+      "palavras": 4338,
       "produto": ""
     },
     {
@@ -749,7 +791,7 @@
       "url": "https://brasmed.com.mx/calvicie-en-hombres-causas-y-tratamientos/",
       "titulo": "Calvicie en hombres: causas, tratamientos y qué funciona en México",
       "data": "2026-12-06",
-      "palavras": 4566,
+      "palavras": 4689,
       "produto": "np-folisin-mx"
     },
     {
@@ -757,7 +799,7 @@
       "url": "https://brasmed.com.mx/precio-consulta-oftalmologica-mexico/",
       "titulo": "Precio consulta oftalmológica México 2027: cuánto cuesta una consulta con oftalmólogo",
       "data": "2026-12-06",
-      "palavras": 4799,
+      "palavras": 4925,
       "produto": "ac-40407"
     },
     {
@@ -765,7 +807,7 @@
       "url": "https://brasmed.com.mx/caida-cabello-mujer-causas-sintomas-tratamientos/",
       "titulo": "Caída de cabello en mujeres: causas, síntomas y tratamientos",
       "data": "2026-12-06",
-      "palavras": 4328,
+      "palavras": 4441,
       "produto": "np-locerin-mx"
     },
     {
@@ -773,7 +815,7 @@
       "url": "https://brasmed.com.mx/ocuvite-para-que-sirve/",
       "titulo": "Ocuvite para qué sirve: qué es, para quién está indicado y cuándo no lo necesitas",
       "data": "2026-12-06",
-      "palavras": 5700,
+      "palavras": 5796,
       "produto": "ac-40407"
     },
     {
@@ -781,7 +823,7 @@
       "url": "https://brasmed.com.mx/sindrome-visual-informatico-que-es-sintomas-causas/",
       "titulo": "Síndrome visual informático: qué es, síntomas, causas y cómo cuidar tus ojos frente a la pantalla",
       "data": "2026-12-06",
-      "palavras": 4943,
+      "palavras": 5021,
       "produto": "ac-40407"
     },
     {
@@ -789,7 +831,7 @@
       "url": "https://brasmed.com.mx/parpadeo-al-usar-celular-causas-y-como-cuidar-tus-ojos/",
       "titulo": "Parpadeo al usar celular: por qué pasa, qué dice la ciencia y cómo cuidar tus ojos",
       "data": "2026-12-06",
-      "palavras": 4818,
+      "palavras": 4914,
       "produto": "ac-40407"
     },
     {
@@ -797,7 +839,7 @@
       "url": "https://brasmed.com.mx/cafe-para-bajar-de-peso-mct-recetas/",
       "titulo": "Café para bajar de peso: cómo puede ayudar el MCT, recetas y cómo elegir un cappuccino con MCT",
       "data": "2026-12-06",
-      "palavras": 5405,
+      "palavras": 5409,
       "produto": "np-cappuccino-mct-mx"
     },
     {
@@ -805,7 +847,7 @@
       "url": "https://brasmed.com.mx/como-acomodar-la-pantalla-de-la-computadora-para-la-vista/",
       "titulo": "Cómo acomodar la pantalla de la computadora para la vista: guía de ajuste paso a paso",
       "data": "2026-12-06",
-      "palavras": 4469,
+      "palavras": 4626,
       "produto": "ac-40407"
     },
     {
@@ -821,7 +863,7 @@
       "url": "https://brasmed.com.mx/ansiedad-sintomas-causas-como-controlarla/",
       "titulo": "Ansiedad: síntomas, causas y cómo controlarla",
       "data": "2026-12-06",
-      "palavras": 4504,
+      "palavras": 4583,
       "produto": "np-restilen-mx"
     },
     {
@@ -829,7 +871,7 @@
       "url": "https://brasmed.com.mx/alimentos-buenos-para-la-vista/",
       "titulo": "Alimentos buenos para la vista: guía completa para cuidar tus ojos en 2027",
       "data": "2026-12-06",
-      "palavras": 3909,
+      "palavras": 3895,
       "produto": "ac-40407"
     },
     {
@@ -877,7 +919,7 @@
       "url": "https://brasmed.com.mx/remedios-para-el-dolor-de-articulaciones/",
       "titulo": "Remedios para el dolor de articulaciones: naturales, caseros y medicamentos de venta libre",
       "data": "2026-12-04",
-      "palavras": 5225,
+      "palavras": 5235,
       "produto": ""
     },
     {
@@ -885,7 +927,7 @@
       "url": "https://brasmed.com.mx/hemorroides-externas-tratamiento/",
       "titulo": "Hemorroides externas: síntomas, causas y tratamiento",
       "data": "2026-12-04",
-      "palavras": 4753,
+      "palavras": 4822,
       "produto": "dc-27517"
     },
     {
@@ -893,7 +935,7 @@
       "url": "https://brasmed.com.mx/varices-en-las-piernas-causas/",
       "titulo": "Várices en las piernas: causas, síntomas y tratamiento",
       "data": "2026-12-04",
-      "palavras": 4863,
+      "palavras": 4933,
       "produto": "ac-40407"
     },
     {
@@ -901,7 +943,7 @@
       "url": "https://brasmed.com.mx/clave-diabetes-opiniones/",
       "titulo": "Clave Diabetes opiniones: ¿funciona o es estafa? Reseña y experiencia de usuario",
       "data": "2026-12-04",
-      "palavras": 6411,
+      "palavras": 6396,
       "produto": "ds-clave-diabetes"
     },
     {
@@ -909,7 +951,7 @@
       "url": "https://brasmed.com.mx/vision-borrosa-con-dolor-de-cabeza-causas-y-urgencias/",
       "titulo": "Visión borrosa con dolor de cabeza: causas y urgencias",
       "data": "2026-12-04",
-      "palavras": 5569,
+      "palavras": 5556,
       "produto": "ac-40407"
     },
     {
@@ -925,7 +967,7 @@
       "url": "https://brasmed.com.mx/ojos-cansados-fatiga-ocular-sintomas-y-causas/",
       "titulo": "Fatiga ocular: síntomas, causas y cómo aliviarla",
       "data": "2026-09-04",
-      "palavras": 6050,
+      "palavras": 6036,
       "produto": "dc-oculax"
     },
     {
@@ -933,7 +975,7 @@
       "url": "https://brasmed.com.mx/presbicia-o-vista-cansada-que-es-causas-y-fatiga-ocular/",
       "titulo": "Presbicia o vista cansada: qué es, causas y fatiga ocular",
       "data": "2026-09-04",
-      "palavras": 4579,
+      "palavras": 4567,
       "produto": "dc-oculax"
     },
     {
@@ -941,7 +983,7 @@
       "url": "https://brasmed.com.mx/ojo-seco-sintomas-y-tratamiento-ojos-secos-al-despertar/",
       "titulo": "Ojo seco: síntomas y tratamiento, ojos secos al despertar",
       "data": "2026-09-04",
-      "palavras": 5718,
+      "palavras": 5699,
       "produto": "dc-oculax"
     },
     {
@@ -949,7 +991,7 @@
       "url": "https://brasmed.com.mx/vision-borrosa-repentina-causas-y-tratamiento/",
       "titulo": "Visión borrosa repentina: causas y tratamiento",
       "data": "2026-09-04",
-      "palavras": 5766,
+      "palavras": 5753,
       "produto": ""
     },
     {
@@ -957,7 +999,7 @@
       "url": "https://brasmed.com.mx/vitaminas-para-los-ojos-suplemento-para-mejorar-la-vista/",
       "titulo": "Vitaminas para los ojos: ¿suplemento para mejorar la vista?",
       "data": "2026-09-04",
-      "palavras": 5532,
+      "palavras": 5529,
       "produto": "dc-oculax"
     }
   ],
@@ -970,7 +1012,7 @@
     {
       "nome": "Blog Autopilot Helper",
       "ativo": true,
-      "versao": "3.10"
+      "versao": "3.12"
     },
     {
       "nome": "Kirki",
@@ -991,26 +1033,16 @@
   "helper_instalado": true,
   "totais": {
     "cliques": 1,
-    "impressoes": 544,
-    "ctr": 0.18,
+    "impressoes": 644,
+    "ctr": 0.16,
     "posicao": 63.8,
     "periodo": "ultimos 28 dias",
     "anterior": {
       "cliques": 0,
-      "impressoes": 126
+      "impressoes": 121
     }
   },
   "serie": [
-    {
-      "data": "2026-11-20",
-      "cliques": 0,
-      "impressoes": 5
-    },
-    {
-      "data": "2026-11-21",
-      "cliques": 0,
-      "impressoes": 2
-    },
     {
       "data": "2026-11-22",
       "cliques": 0,
@@ -1140,13 +1172,23 @@
       "data": "2026-12-17",
       "cliques": 0,
       "impressoes": 24
+    },
+    {
+      "data": "2026-12-18",
+      "cliques": 0,
+      "impressoes": 36
+    },
+    {
+      "data": "2026-12-19",
+      "cliques": 0,
+      "impressoes": 71
     }
   ],
   "paginas": [
     {
       "page": "https://brasmed.com.mx/luteina-y-zeaxantina-que-es-la-luteina-y-para-que-sirve/",
       "cliques": 0,
-      "impressoes": 145,
+      "impressoes": 140,
       "ctr": 0,
       "posicao": 77.1
     },
@@ -1158,25 +1200,18 @@
       "posicao": 74.0
     },
     {
+      "page": "https://brasmed.com.mx/magnesio-glicinato-para-que-sirve/",
+      "cliques": 0,
+      "impressoes": 58,
+      "ctr": 0,
+      "posicao": 64.0
+    },
+    {
       "page": "https://brasmed.com.mx/ojos-cansados-sintomas-y-causas-de-la-fatiga-ocular-y-visual/",
       "cliques": 0,
       "impressoes": 43,
       "ctr": 0,
       "posicao": 84.6
-    },
-    {
-      "page": "https://brasmed.com.mx/magnesio-glicinato-para-que-sirve/",
-      "cliques": 0,
-      "impressoes": 41,
-      "ctr": 0,
-      "posicao": 60
-    },
-    {
-      "page": "https://brasmed.com.mx/ojos-cansados-fatiga-ocular-sintomas-y-causas/",
-      "cliques": 0,
-      "impressoes": 36,
-      "ctr": 0,
-      "posicao": 85.8
     },
     {
       "page": "https://brasmed.com.mx/ocuvite-para-que-sirve/",
@@ -1186,11 +1221,18 @@
       "posicao": 20.3
     },
     {
+      "page": "https://brasmed.com.mx/ojos-cansados-fatiga-ocular-sintomas-y-causas/",
+      "cliques": 0,
+      "impressoes": 35,
+      "ctr": 0,
+      "posicao": 85.5
+    },
+    {
       "page": "https://brasmed.com.mx/presbicia-o-vista-cansada-que-es-causas-y-fatiga-ocular/",
       "cliques": 0,
-      "impressoes": 28,
+      "impressoes": 27,
       "ctr": 0,
-      "posicao": 84.3
+      "posicao": 83.9
     },
     {
       "page": "https://brasmed.com.mx/precio-consulta-oftalmologica-mexico/",
@@ -1198,6 +1240,20 @@
       "impressoes": 25,
       "ctr": 0,
       "posicao": 32.2
+    },
+    {
+      "page": "https://brasmed.com.mx/piernas-cansadas-causas-y-como-aliviar/",
+      "cliques": 0,
+      "impressoes": 23,
+      "ctr": 0,
+      "posicao": 86.6
+    },
+    {
+      "page": "https://brasmed.com.mx/mejor-omega-3-mexico-guia-compra/",
+      "cliques": 0,
+      "impressoes": 20,
+      "ctr": 0,
+      "posicao": 62.5
     },
     {
       "page": "https://brasmed.com.mx/vision-borrosa-repentina-causas-y-tratamiento/",
@@ -1221,11 +1277,32 @@
       "posicao": 78.2
     },
     {
-      "page": "https://brasmed.com.mx/piernas-cansadas-causas-y-como-aliviar/",
+      "page": "https://brasmed.com.mx/niveles-de-glucosa-normales-tabla-mexico/",
       "cliques": 0,
       "impressoes": 11,
       "ctr": 0,
-      "posicao": 82.2
+      "posicao": 94.8
+    },
+    {
+      "page": "https://brasmed.com.mx/sognare-almohadas-precio/",
+      "cliques": 0,
+      "impressoes": 11,
+      "ctr": 0,
+      "posicao": 25.4
+    },
+    {
+      "page": "https://brasmed.com.mx/para-que-sirve-la-vitamina-e-en-el-cabello/",
+      "cliques": 0,
+      "impressoes": 9,
+      "ctr": 0,
+      "posicao": 62.4
+    },
+    {
+      "page": "https://brasmed.com.mx/termometro-digital-precio-mexico/",
+      "cliques": 0,
+      "impressoes": 8,
+      "ctr": 0,
+      "posicao": 31.5
     },
     {
       "page": "https://brasmed.com.mx/alimentos-buenos-para-la-vista/",
@@ -1244,9 +1321,30 @@
     {
       "page": "https://brasmed.com.mx/?p=250",
       "cliques": 0,
+      "impressoes": 6,
+      "ctr": 0,
+      "posicao": 38.3
+    },
+    {
+      "page": "https://brasmed.com.mx/sensor-para-medir-glucosa-precio-mexico/",
+      "cliques": 0,
+      "impressoes": 6,
+      "ctr": 0,
+      "posicao": 14.2
+    },
+    {
+      "page": "https://brasmed.com.mx/tratamiento-de-hemorroides-opciones-y-cuando-ir-al-medico/",
+      "cliques": 0,
+      "impressoes": 6,
+      "ctr": 0,
+      "posicao": 76
+    },
+    {
+      "page": "https://brasmed.com.mx/glucometro-precio-mexico-2026/",
+      "cliques": 0,
       "impressoes": 5,
       "ctr": 0,
-      "posicao": 41.2
+      "posicao": 74.6
     },
     {
       "page": "https://brasmed.com.mx/sindrome-visual-informatico-que-es-sintomas-causas/",
@@ -1256,25 +1354,39 @@
       "posicao": 35.2
     },
     {
-      "page": "https://brasmed.com.mx/termometro-digital-precio-mexico/",
+      "page": "https://brasmed.com.mx/tag/psyllium/",
+      "cliques": 0,
+      "impressoes": 5,
+      "ctr": 0,
+      "posicao": 9.2
+    },
+    {
+      "page": "https://brasmed.com.mx/tag/oftalmologia/",
       "cliques": 0,
       "impressoes": 4,
       "ctr": 0,
-      "posicao": 23.2
+      "posicao": 72
     },
     {
-      "page": "https://brasmed.com.mx/sensor-para-medir-glucosa-precio-mexico/",
+      "page": "https://brasmed.com.mx/tag/plantago-ovata/",
+      "cliques": 0,
+      "impressoes": 4,
+      "ctr": 0,
+      "posicao": 57.8
+    },
+    {
+      "page": "https://brasmed.com.mx/tag/preexistencias/",
+      "cliques": 0,
+      "impressoes": 4,
+      "ctr": 0,
+      "posicao": 6.8
+    },
+    {
+      "page": "https://brasmed.com.mx/mejor-silla-ergonomica-guia-de-compra-mexico/",
       "cliques": 0,
       "impressoes": 3,
       "ctr": 0,
-      "posicao": 5.7
-    },
-    {
-      "page": "https://brasmed.com.mx/sognare-almohadas-precio/",
-      "cliques": 0,
-      "impressoes": 3,
-      "ctr": 0,
-      "posicao": 30.3
+      "posicao": 53.7
     },
     {
       "page": "https://brasmed.com.mx/tag/calvicie-en-hombres/",
@@ -1284,25 +1396,11 @@
       "posicao": 70.3
     },
     {
-      "page": "https://brasmed.com.mx/tag/oftalmologia/",
+      "page": "https://brasmed.com.mx/tag/estrenimiento/",
       "cliques": 0,
       "impressoes": 3,
       "ctr": 0,
-      "posicao": 93
-    },
-    {
-      "page": "https://brasmed.com.mx/tag/preexistencias/",
-      "cliques": 0,
-      "impressoes": 3,
-      "ctr": 0,
-      "posicao": 7.7
-    },
-    {
-      "page": "https://brasmed.com.mx/tag/psyllium/",
-      "cliques": 0,
-      "impressoes": 3,
-      "ctr": 0,
-      "posicao": 6.7
+      "posicao": 20
     },
     {
       "page": "https://brasmed.com.mx/tag/vision-borrosa/",
@@ -1312,6 +1410,13 @@
       "posicao": 9
     },
     {
+      "page": "https://brasmed.com.mx/tensiometro-digital-guia-de-compra/",
+      "cliques": 0,
+      "impressoes": 3,
+      "ctr": 0,
+      "posicao": 65.7
+    },
+    {
       "page": "https://brasmed.com.mx/",
       "cliques": 0,
       "impressoes": 2,
@@ -1319,18 +1424,18 @@
       "posicao": 2
     },
     {
-      "page": "https://brasmed.com.mx/mejor-omega-3-mexico-guia-compra/",
+      "page": "https://brasmed.com.mx/comidas-para-diabeticos-ideas-faciles/",
       "cliques": 0,
       "impressoes": 2,
       "ctr": 0,
-      "posicao": 83
+      "posicao": 79
     },
     {
-      "page": "https://brasmed.com.mx/tag/estrenimiento/",
+      "page": "https://brasmed.com.mx/cuidado-de-la-vista/",
       "cliques": 0,
       "impressoes": 2,
       "ctr": 0,
-      "posicao": 5.5
+      "posicao": 77
     },
     {
       "page": "https://brasmed.com.mx/tag/fibra-dietetica/",
@@ -1368,20 +1473,6 @@
       "posicao": 42.5
     },
     {
-      "page": "https://brasmed.com.mx/tag/plantago-ovata/",
-      "cliques": 0,
-      "impressoes": 2,
-      "ctr": 0,
-      "posicao": 42.5
-    },
-    {
-      "page": "https://brasmed.com.mx/tensiometro-digital-guia-de-compra/",
-      "cliques": 0,
-      "impressoes": 2,
-      "ctr": 0,
-      "posicao": 49.5
-    },
-    {
       "page": "https://brasmed.com.mx/category/salud-mental-y-sueno/",
       "cliques": 0,
       "impressoes": 1,
@@ -1389,14 +1480,7 @@
       "posicao": 2
     },
     {
-      "page": "https://brasmed.com.mx/cuidado-de-la-vista/",
-      "cliques": 0,
-      "impressoes": 1,
-      "ctr": 0,
-      "posicao": 73
-    },
-    {
-      "page": "https://brasmed.com.mx/glucometro-precio-mexico-2026/",
+      "page": "https://brasmed.com.mx/diabetes-tipo-2-sintomas-causas-control/",
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
@@ -1435,9 +1519,9 @@
     {
       "keyword": "glicinato de magnesio",
       "url": "https://brasmed.com.mx/magnesio-glicinato-para-que-sirve/",
-      "posicao": 33.7,
+      "posicao": 33.1,
       "cliques": 0,
-      "impressoes": 14,
+      "impressoes": 16,
       "ctr": 0,
       "volume": null
     },
@@ -1446,7 +1530,7 @@
       "url": "https://brasmed.com.mx/presbicia-o-vista-cansada-que-es-causas-y-fatiga-ocular/",
       "posicao": 96.4,
       "cliques": 0,
-      "impressoes": 12,
+      "impressoes": 11,
       "ctr": 0,
       "volume": null
     },
@@ -1456,15 +1540,6 @@
       "posicao": 97.3,
       "cliques": 0,
       "impressoes": 10,
-      "ctr": 0,
-      "volume": null
-    },
-    {
-      "keyword": "luteina para que sirve",
-      "url": "https://brasmed.com.mx/luteina-y-zeaxantina-que-es-la-luteina-y-para-que-sirve/",
-      "posicao": 87.8,
-      "cliques": 0,
-      "impressoes": 9,
       "ctr": 0,
       "volume": null
     },
@@ -1510,6 +1585,15 @@
       "posicao": 80,
       "cliques": 0,
       "impressoes": 8,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "luteina para que sirve",
+      "url": "https://brasmed.com.mx/luteina-y-zeaxantina-que-es-la-luteina-y-para-que-sirve/",
+      "posicao": 85.3,
+      "cliques": 0,
+      "impressoes": 7,
       "ctr": 0,
       "volume": null
     },
@@ -1577,9 +1661,9 @@
       "volume": null
     },
     {
-      "keyword": "luteina",
-      "url": "https://brasmed.com.mx/luteina-y-zeaxantina-que-es-la-luteina-y-para-que-sirve/",
-      "posicao": 85.6,
+      "keyword": "cual es el mejor glucometro en mexico",
+      "url": "https://brasmed.com.mx/glucometro-precio-mexico-2026/",
+      "posicao": 74.6,
       "cliques": 0,
       "impressoes": 5,
       "ctr": 0,
@@ -1591,6 +1675,24 @@
       "posicao": 80,
       "cliques": 0,
       "impressoes": 5,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "almohadas sognare precio",
+      "url": "https://brasmed.com.mx/sognare-almohadas-precio/",
+      "posicao": 28.2,
+      "cliques": 0,
+      "impressoes": 4,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "luteina",
+      "url": "https://brasmed.com.mx/luteina-y-zeaxantina-que-es-la-luteina-y-para-que-sirve/",
+      "posicao": 82.5,
+      "cliques": 0,
+      "impressoes": 4,
       "ctr": 0,
       "volume": null
     },
@@ -1622,11 +1724,29 @@
       "volume": null
     },
     {
+      "keyword": "seguro de gastos médicos mayores enfermedades preexistentes",
+      "url": "https://brasmed.com.mx/tag/preexistencias/",
+      "posicao": 6.8,
+      "cliques": 0,
+      "impressoes": 4,
+      "ctr": 0,
+      "volume": null
+    },
+    {
       "keyword": "vitamina para la vista",
       "url": "https://brasmed.com.mx/vitaminas-para-los-ojos-suplemento-para-mejorar-la-vista/",
       "posicao": 86.2,
       "cliques": 0,
       "impressoes": 4,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "efectos secundarios del glicinato de magnesio",
+      "url": "https://brasmed.com.mx/magnesio-glicinato-para-que-sirve/",
+      "posicao": 72.7,
+      "cliques": 0,
+      "impressoes": 3,
       "ctr": 0,
       "volume": null
     },
@@ -1685,9 +1805,18 @@
       "volume": null
     },
     {
-      "keyword": "seguro de gastos médicos mayores enfermedades preexistentes",
-      "url": "https://brasmed.com.mx/tag/preexistencias/",
-      "posicao": 7.7,
+      "keyword": "para qué sirve el glicinato de magnesio",
+      "url": "https://brasmed.com.mx/magnesio-glicinato-para-que-sirve/",
+      "posicao": 94.7,
+      "cliques": 0,
+      "impressoes": 3,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "psyllium",
+      "url": "https://brasmed.com.mx/tag/psyllium/",
+      "posicao": 10.3,
       "cliques": 0,
       "impressoes": 3,
       "ctr": 0,
@@ -1721,7 +1850,7 @@
       "volume": null
     },
     {
-      "keyword": "almohadas sognare precio",
+      "keyword": "almohada sognare precio",
       "url": "https://brasmed.com.mx/sognare-almohadas-precio/",
       "posicao": 30,
       "cliques": 0,
@@ -1739,6 +1868,24 @@
       "volume": null
     },
     {
+      "keyword": "como elegir omega 3",
+      "url": "https://brasmed.com.mx/mejor-omega-3-mexico-guia-compra/",
+      "posicao": 99,
+      "cliques": 0,
+      "impressoes": 2,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "cuidados visión",
+      "url": "https://brasmed.com.mx/cuidado-de-la-vista/",
+      "posicao": 77,
+      "cliques": 0,
+      "impressoes": 2,
+      "ctr": 0,
+      "volume": null
+    },
+    {
       "keyword": "dolor de cabeza y vista borrosa",
       "url": "https://brasmed.com.mx/tag/vision-borrosa/",
       "posicao": 11,
@@ -1748,9 +1895,18 @@
       "volume": null
     },
     {
-      "keyword": "efectos secundarios del glicinato de magnesio",
+      "keyword": "glicinato de magnesio beneficios y contraindicaciones",
       "url": "https://brasmed.com.mx/magnesio-glicinato-para-que-sirve/",
-      "posicao": 67,
+      "posicao": 87.5,
+      "cliques": 0,
+      "impressoes": 2,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "glicinato de magnesio para que sirve",
+      "url": "https://brasmed.com.mx/magnesio-glicinato-para-que-sirve/",
+      "posicao": 97,
       "cliques": 0,
       "impressoes": 2,
       "ctr": 0,
@@ -1838,6 +1994,24 @@
       "volume": null
     },
     {
+      "keyword": "magnesio glicinato",
+      "url": "https://brasmed.com.mx/magnesio-glicinato-para-que-sirve/",
+      "posicao": 24.5,
+      "cliques": 0,
+      "impressoes": 2,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "mejor omega",
+      "url": "https://brasmed.com.mx/mejor-omega-3-mexico-guia-compra/",
+      "posicao": 87.5,
+      "cliques": 0,
+      "impressoes": 2,
+      "ctr": 0,
+      "volume": null
+    },
+    {
       "keyword": "mercado mexicano de suplementos para la salud ocular",
       "url": "https://brasmed.com.mx/vitaminas-para-los-ojos-suplemento-para-mejorar-la-vista/",
       "posicao": 48,
@@ -1859,15 +2033,6 @@
       "keyword": "ocuvite propiedades y contraindicaciones",
       "url": "https://brasmed.com.mx/ocuvite-para-que-sirve/",
       "posicao": 8.5,
-      "cliques": 0,
-      "impressoes": 2,
-      "ctr": 0,
-      "volume": null
-    },
-    {
-      "keyword": "ojo cansado",
-      "url": "https://brasmed.com.mx/ojos-cansados-fatiga-ocular-sintomas-y-causas/",
-      "posicao": 87.5,
       "cliques": 0,
       "impressoes": 2,
       "ctr": 0,
@@ -1946,18 +2111,36 @@
       "volume": null
     },
     {
-      "keyword": "para qué sirve el glicinato de magnesio",
-      "url": "https://brasmed.com.mx/magnesio-glicinato-para-que-sirve/",
-      "posicao": 99,
+      "keyword": "perdida de la vision repentina",
+      "url": "https://brasmed.com.mx/vision-borrosa-repentina-causas-y-tratamiento/",
+      "posicao": 93,
       "cliques": 0,
       "impressoes": 2,
       "ctr": 0,
       "volume": null
     },
     {
-      "keyword": "perdida de la vision repentina",
-      "url": "https://brasmed.com.mx/vision-borrosa-repentina-causas-y-tratamiento/",
-      "posicao": 93,
+      "keyword": "piernas cansadas",
+      "url": "https://brasmed.com.mx/piernas-cansadas-causas-y-como-aliviar/",
+      "posicao": 88.5,
+      "cliques": 0,
+      "impressoes": 2,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "piernas cansadas y pesadas",
+      "url": "https://brasmed.com.mx/piernas-cansadas-causas-y-como-aliviar/",
+      "posicao": 85,
+      "cliques": 0,
+      "impressoes": 2,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "piernas pesadas y cansadas",
+      "url": "https://brasmed.com.mx/piernas-cansadas-causas-y-como-aliviar/",
+      "posicao": 89,
       "cliques": 0,
       "impressoes": 2,
       "ctr": 0,
@@ -2063,6 +2246,24 @@
       "volume": null
     },
     {
+      "keyword": "termómetro digital",
+      "url": "https://brasmed.com.mx/termometro-digital-precio-mexico/",
+      "posicao": 66,
+      "cliques": 0,
+      "impressoes": 2,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "tratamiento para hemorroides",
+      "url": "https://brasmed.com.mx/tratamiento-de-hemorroides-opciones-y-cuando-ir-al-medico/",
+      "posicao": 88.5,
+      "cliques": 0,
+      "impressoes": 2,
+      "ctr": 0,
+      "volume": null
+    },
+    {
       "keyword": "vision borrosa en un ojo repentina",
       "url": "https://brasmed.com.mx/vision-borrosa-repentina-causas-y-tratamiento/",
       "posicao": 93,
@@ -2093,6 +2294,15 @@
       "keyword": "vista cansada sintomas",
       "url": "https://brasmed.com.mx/presbicia-o-vista-cansada-que-es-causas-y-fatiga-ocular/",
       "posicao": 83.5,
+      "cliques": 0,
+      "impressoes": 2,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "vitamina e sirve para el cabello",
+      "url": "https://brasmed.com.mx/para-que-sirve-la-vitamina-e-en-el-cabello/",
+      "posicao": 73.5,
       "cliques": 0,
       "impressoes": 2,
       "ctr": 0,
@@ -2180,18 +2390,18 @@
       "volume": null
     },
     {
-      "keyword": "almohada sognare precio",
-      "url": "https://brasmed.com.mx/sognare-almohadas-precio/",
-      "posicao": 31,
+      "keyword": "alopecia en las mujeres",
+      "url": "https://brasmed.com.mx/?p=250",
+      "posicao": 10,
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
       "volume": null
     },
     {
-      "keyword": "alopecia en las mujeres",
-      "url": "https://brasmed.com.mx/?p=250",
-      "posicao": 10,
+      "keyword": "alternativa a herman miller méxico",
+      "url": "https://brasmed.com.mx/mejor-silla-ergonomica-guia-de-compra-mexico/",
+      "posicao": 80,
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
@@ -2219,6 +2429,24 @@
       "keyword": "aura de migraña",
       "url": "https://brasmed.com.mx/tag/migrana-con-aura/",
       "posicao": 67,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "azucar normal",
+      "url": "https://brasmed.com.mx/niveles-de-glucosa-normales-tabla-mexico/",
+      "posicao": 89,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "baumanometro digital es confiable",
+      "url": "https://brasmed.com.mx/tensiometro-digital-guia-de-compra/",
+      "posicao": 98,
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
@@ -2306,6 +2534,24 @@
       "volume": null
     },
     {
+      "keyword": "comida de diabetico",
+      "url": "https://brasmed.com.mx/comidas-para-diabeticos-ideas-faciles/",
+      "posicao": 79,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "comida para diabeticos",
+      "url": "https://brasmed.com.mx/comidas-para-diabeticos-ideas-faciles/",
+      "posicao": 79,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
       "keyword": "como recuperar la vista borrosa",
       "url": "https://brasmed.com.mx/vision-borrosa-repentina-causas-y-tratamiento/",
       "posicao": 81,
@@ -2324,8 +2570,17 @@
       "volume": null
     },
     {
-      "keyword": "cual es el mejor glucometro en mexico",
-      "url": "https://brasmed.com.mx/glucometro-precio-mexico-2026/",
+      "keyword": "cual es el nivel de azucar normal",
+      "url": "https://brasmed.com.mx/niveles-de-glucosa-normales-tabla-mexico/",
+      "posicao": 98,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "cual es la glucosa normal",
+      "url": "https://brasmed.com.mx/niveles-de-glucosa-normales-tabla-mexico/",
       "posicao": 92,
       "cliques": 0,
       "impressoes": 1,
@@ -2378,6 +2633,15 @@
       "volume": null
     },
     {
+      "keyword": "cuanto es lo normal de la glucosa",
+      "url": "https://brasmed.com.mx/niveles-de-glucosa-normales-tabla-mexico/",
+      "posicao": 93,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
       "keyword": "cuanto glicinato de magnesio tomar al dia",
       "url": "https://brasmed.com.mx/magnesio-glicinato-para-que-sirve/",
       "posicao": 85,
@@ -2387,9 +2651,18 @@
       "volume": null
     },
     {
-      "keyword": "cuidados visión",
-      "url": "https://brasmed.com.mx/cuidado-de-la-vista/",
-      "posicao": 73,
+      "keyword": "cuál es el mejor omega 3 del mercado",
+      "url": "https://brasmed.com.mx/mejor-omega-3-mexico-guia-compra/",
+      "posicao": 76,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "cuánto es lo normal de azúcar en la sangre",
+      "url": "https://brasmed.com.mx/niveles-de-glucosa-normales-tabla-mexico/",
+      "posicao": 97,
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
@@ -2417,6 +2690,42 @@
       "keyword": "dosis de glicinato de magnesio",
       "url": "https://brasmed.com.mx/magnesio-glicinato-para-que-sirve/",
       "posicao": 11,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "dosis de glicinato de magnesio para mujeres",
+      "url": "https://brasmed.com.mx/magnesio-glicinato-para-que-sirve/",
+      "posicao": 90,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "el glicinato de magnesio para qué sirve",
+      "url": "https://brasmed.com.mx/magnesio-glicinato-para-que-sirve/",
+      "posicao": 93,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "el mejor omega 3 en mexico",
+      "url": "https://brasmed.com.mx/mejor-omega-3-mexico-guia-compra/",
+      "posicao": 84,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "el mejor tratamiento para las hemorroides",
+      "url": "https://brasmed.com.mx/tratamiento-de-hemorroides-opciones-y-cuando-ir-al-medico/",
+      "posicao": 89,
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
@@ -2522,6 +2831,15 @@
       "volume": null
     },
     {
+      "keyword": "glicinato de magnesio b life para que sirve",
+      "url": "https://brasmed.com.mx/magnesio-glicinato-para-que-sirve/",
+      "posicao": 70,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
       "keyword": "glicinato de magnesio contraindicaciones",
       "url": "https://brasmed.com.mx/magnesio-glicinato-para-que-sirve/",
       "posicao": 77,
@@ -2534,6 +2852,15 @@
       "keyword": "glicinato de magnesio cuanto tomar",
       "url": "https://brasmed.com.mx/magnesio-glicinato-para-que-sirve/",
       "posicao": 83,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "glicinato de magnesio para que sirve como se toma",
+      "url": "https://brasmed.com.mx/magnesio-glicinato-para-que-sirve/",
+      "posicao": 79,
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
@@ -2561,6 +2888,51 @@
       "keyword": "glicinato magnesio",
       "url": "https://brasmed.com.mx/magnesio-glicinato-para-que-sirve/",
       "posicao": 60,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "glucosa en ayunas normal",
+      "url": "https://brasmed.com.mx/niveles-de-glucosa-normales-tabla-mexico/",
+      "posicao": 100,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "glucosa en sangre normal",
+      "url": "https://brasmed.com.mx/niveles-de-glucosa-normales-tabla-mexico/",
+      "posicao": 96,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "glucosa niveles normales",
+      "url": "https://brasmed.com.mx/niveles-de-glucosa-normales-tabla-mexico/",
+      "posicao": 91,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "hemorroides tratamiento",
+      "url": "https://brasmed.com.mx/tratamiento-de-hemorroides-opciones-y-cuando-ir-al-medico/",
+      "posicao": 89,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "la vitamina e sirve para el cabello",
+      "url": "https://brasmed.com.mx/para-que-sirve-la-vitamina-e-en-el-cabello/",
+      "posicao": 77,
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
@@ -2711,6 +3083,24 @@
       "volume": null
     },
     {
+      "keyword": "magnesio glicinato para que sirve",
+      "url": "https://brasmed.com.mx/magnesio-glicinato-para-que-sirve/",
+      "posicao": 92,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "magnesio glycinate para que sirve y como se toma",
+      "url": "https://brasmed.com.mx/magnesio-glicinato-para-que-sirve/",
+      "posicao": 95,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
       "keyword": "magnesium glycinate para que sirve",
       "url": "https://brasmed.com.mx/magnesio-glicinato-para-que-sirve/",
       "posicao": 86,
@@ -2732,6 +3122,42 @@
       "keyword": "me pesan los ojos",
       "url": "https://brasmed.com.mx/ojos-cansados-sintomas-y-causas-de-la-fatiga-ocular-y-visual/",
       "posicao": 98,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "medicamento para las hemorroides",
+      "url": "https://brasmed.com.mx/tratamiento-de-hemorroides-opciones-y-cuando-ir-al-medico/",
+      "posicao": 7,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "mejores omega 3",
+      "url": "https://brasmed.com.mx/mejor-omega-3-mexico-guia-compra/",
+      "posicao": 70,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "mejores omegas",
+      "url": "https://brasmed.com.mx/mejor-omega-3-mexico-guia-compra/",
+      "posicao": 72,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "mejores sillas ergonomicas",
+      "url": "https://brasmed.com.mx/mejor-silla-ergonomica-guia-de-compra-mexico/",
+      "posicao": 79,
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
@@ -2765,6 +3191,24 @@
       "volume": null
     },
     {
+      "keyword": "nivel de azúcar normal",
+      "url": "https://brasmed.com.mx/niveles-de-glucosa-normales-tabla-mexico/",
+      "posicao": 95,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "niveles de glucosa en sangre",
+      "url": "https://brasmed.com.mx/niveles-de-glucosa-normales-tabla-mexico/",
+      "posicao": 99,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
       "keyword": "ocuvite capsulas",
       "url": "https://brasmed.com.mx/ocuvite-para-que-sirve/",
       "posicao": 4,
@@ -2786,6 +3230,15 @@
       "keyword": "oftalmólogo precio consulta",
       "url": "https://brasmed.com.mx/tag/oftalmologia/",
       "posicao": 95,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "ojo cansado",
+      "url": "https://brasmed.com.mx/ojos-cansados-fatiga-ocular-sintomas-y-causas/",
+      "posicao": 80,
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
@@ -2882,6 +3335,15 @@
       "volume": null
     },
     {
+      "keyword": "omega 3 de buena calidad",
+      "url": "https://brasmed.com.mx/mejor-omega-3-mexico-guia-compra/",
+      "posicao": 59,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
       "keyword": "operacion de los ojos precio",
       "url": "https://brasmed.com.mx/precio-consulta-oftalmologica-mexico/",
       "posicao": 75,
@@ -2909,6 +3371,15 @@
       "volume": null
     },
     {
+      "keyword": "para que es bueno el glicinato de magnesio",
+      "url": "https://brasmed.com.mx/magnesio-glicinato-para-que-sirve/",
+      "posicao": 89,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
       "keyword": "para que es el glicinato de magnesio",
       "url": "https://brasmed.com.mx/magnesio-glicinato-para-que-sirve/",
       "posicao": 95,
@@ -2930,6 +3401,24 @@
       "keyword": "para que sirve el glycinate de magnesium",
       "url": "https://brasmed.com.mx/magnesio-glicinato-para-que-sirve/",
       "posicao": 89,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "para que sirve la vitamina e en el cabello",
+      "url": "https://brasmed.com.mx/para-que-sirve-la-vitamina-e-en-el-cabello/",
+      "posicao": 76,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "para que sirve la vitamina e en el pelo",
+      "url": "https://brasmed.com.mx/para-que-sirve-la-vitamina-e-en-el-cabello/",
+      "posicao": 49,
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
@@ -2972,6 +3461,24 @@
       "volume": null
     },
     {
+      "keyword": "pesadez de piernas causas",
+      "url": "https://brasmed.com.mx/piernas-cansadas-causas-y-como-aliviar/",
+      "posicao": 94,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "pesadez en las piernas",
+      "url": "https://brasmed.com.mx/piernas-cansadas-causas-y-como-aliviar/",
+      "posicao": 96,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
       "keyword": "pesadez en los ojos",
       "url": "https://brasmed.com.mx/ojos-cansados-fatiga-ocular-sintomas-y-causas/",
       "posicao": 97,
@@ -2981,16 +3488,16 @@
       "volume": null
     },
     {
-      "keyword": "piernas agotadas",
+      "keyword": "pesadez en los pies",
       "url": "https://brasmed.com.mx/piernas-cansadas-causas-y-como-aliviar/",
-      "posicao": 78,
+      "posicao": 65,
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
       "volume": null
     },
     {
-      "keyword": "piernas cansadas",
+      "keyword": "piernas agotadas",
       "url": "https://brasmed.com.mx/piernas-cansadas-causas-y-como-aliviar/",
       "posicao": 78,
       "cliques": 0,
@@ -3017,18 +3524,45 @@
       "volume": null
     },
     {
-      "keyword": "piernas cansadas y pesadas",
+      "keyword": "piernas cansadas y pesadas que hacer",
       "url": "https://brasmed.com.mx/piernas-cansadas-causas-y-como-aliviar/",
-      "posicao": 75,
+      "posicao": 85,
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
       "volume": null
     },
     {
-      "keyword": "piernas cansadas y pesadas que hacer",
+      "keyword": "piernas doloridas y pesadas",
       "url": "https://brasmed.com.mx/piernas-cansadas-causas-y-como-aliviar/",
-      "posicao": 85,
+      "posicao": 100,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "piernas pesadas",
+      "url": "https://brasmed.com.mx/piernas-cansadas-causas-y-como-aliviar/",
+      "posicao": 94,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "piernas pesadas causas",
+      "url": "https://brasmed.com.mx/piernas-cansadas-causas-y-como-aliviar/",
+      "posicao": 90,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "plantago",
+      "url": "https://brasmed.com.mx/tag/plantago-ovata/",
+      "posicao": 75,
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
@@ -3045,8 +3579,26 @@
     },
     {
       "keyword": "plantago ovata",
+      "url": "https://brasmed.com.mx/tag/estrenimiento/",
+      "posicao": 49,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "plantago ovata",
       "url": "https://brasmed.com.mx/tag/fibra-dietetica/",
       "posicao": 5,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "plantago ovata",
+      "url": "https://brasmed.com.mx/tag/plantago-ovata/",
+      "posicao": 71,
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
@@ -3143,15 +3695,6 @@
       "volume": null
     },
     {
-      "keyword": "psyllium",
-      "url": "https://brasmed.com.mx/tag/psyllium/",
-      "posicao": 5,
-      "cliques": 0,
-      "impressoes": 1,
-      "ctr": 0,
-      "volume": null
-    },
-    {
       "keyword": "psyllium plantago como se toma",
       "url": "https://brasmed.com.mx/tag/plantago-ovata/",
       "posicao": 10,
@@ -3173,15 +3716,6 @@
       "keyword": "que es la luteína y para que sirve",
       "url": "https://brasmed.com.mx/luteina-y-zeaxantina-que-es-la-luteina-y-para-que-sirve/",
       "posicao": 91,
-      "cliques": 0,
-      "impressoes": 1,
-      "ctr": 0,
-      "volume": null
-    },
-    {
-      "keyword": "que es luteina y para que sirve",
-      "url": "https://brasmed.com.mx/luteina-y-zeaxantina-que-es-la-luteina-y-para-que-sirve/",
-      "posicao": 82,
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
@@ -3224,6 +3758,15 @@
       "volume": null
     },
     {
+      "keyword": "rango de glucosa normal",
+      "url": "https://brasmed.com.mx/niveles-de-glucosa-normales-tabla-mexico/",
+      "posicao": 93,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
       "keyword": "se me cansan los ojos",
       "url": "https://brasmed.com.mx/ojos-cansados-fatiga-ocular-sintomas-y-causas/",
       "posicao": 87,
@@ -3251,9 +3794,36 @@
       "volume": null
     },
     {
+      "keyword": "sensación de piernas cansadas y pesadas",
+      "url": "https://brasmed.com.mx/piernas-cansadas-causas-y-como-aliviar/",
+      "posicao": 92,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "sensor medir glucosa",
+      "url": "https://brasmed.com.mx/sensor-para-medir-glucosa-precio-mexico/",
+      "posicao": 60,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
       "keyword": "sensores para diabeticos",
       "url": "https://brasmed.com.mx/sensor-para-medir-glucosa-precio-mexico/",
       "posicao": 3,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "sindrome de piernas cansadas",
+      "url": "https://brasmed.com.mx/piernas-cansadas-causas-y-como-aliviar/",
+      "posicao": 84,
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
@@ -3323,6 +3893,15 @@
       "volume": null
     },
     {
+      "keyword": "síntomas de diabetes tipo 2",
+      "url": "https://brasmed.com.mx/diabetes-tipo-2-sintomas-causas-control/",
+      "posicao": 92,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
       "keyword": "síntomas de la presbicia",
       "url": "https://brasmed.com.mx/presbicia-o-vista-cansada-que-es-causas-y-fatiga-ocular/",
       "posicao": 85,
@@ -3368,9 +3947,36 @@
       "volume": null
     },
     {
-      "keyword": "termómetro digital",
+      "keyword": "termometro digital",
       "url": "https://brasmed.com.mx/termometro-digital-precio-mexico/",
-      "posicao": 65,
+      "posicao": 53,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "termómetro digital precio",
+      "url": "https://brasmed.com.mx/termometro-digital-precio-mexico/",
+      "posicao": 38,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "tratamiento hemorroides",
+      "url": "https://brasmed.com.mx/tratamiento-de-hemorroides-opciones-y-cuando-ir-al-medico/",
+      "posicao": 94,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "tratamiento para la caída del cabello en mujeres",
+      "url": "https://brasmed.com.mx/?p=250",
+      "posicao": 24,
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
@@ -3503,6 +4109,33 @@
       "volume": null
     },
     {
+      "keyword": "vitamina e en el cabello",
+      "url": "https://brasmed.com.mx/para-que-sirve-la-vitamina-e-en-el-cabello/",
+      "posicao": 70,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "vitamina e es buena para el cabello",
+      "url": "https://brasmed.com.mx/para-que-sirve-la-vitamina-e-en-el-cabello/",
+      "posicao": 73,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "vitamina e sirve para el pelo",
+      "url": "https://brasmed.com.mx/para-que-sirve-la-vitamina-e-en-el-cabello/",
+      "posicao": 65,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
       "keyword": "vitamina ojos",
       "url": "https://brasmed.com.mx/vitaminas-para-los-ojos-suplemento-para-mejorar-la-vista/",
       "posicao": 65,
@@ -3582,78 +4215,6 @@
       "impressoes": 1,
       "ctr": 0,
       "volume": null
-    },
-    {
-      "keyword": "vitaminas para vista",
-      "url": "https://brasmed.com.mx/vitaminas-para-los-ojos-suplemento-para-mejorar-la-vista/",
-      "posicao": 60,
-      "cliques": 0,
-      "impressoes": 1,
-      "ctr": 0,
-      "volume": null
-    },
-    {
-      "keyword": "vitaminas para vista cansada",
-      "url": "https://brasmed.com.mx/vitaminas-para-los-ojos-suplemento-para-mejorar-la-vista/",
-      "posicao": 85,
-      "cliques": 0,
-      "impressoes": 1,
-      "ctr": 0,
-      "volume": null
-    },
-    {
-      "keyword": "zeaxanthin",
-      "url": "https://brasmed.com.mx/luteina-y-zeaxantina-que-es-la-luteina-y-para-que-sirve/",
-      "posicao": 97,
-      "cliques": 0,
-      "impressoes": 1,
-      "ctr": 0,
-      "volume": null
-    },
-    {
-      "keyword": "zeaxantina efectos secundarios",
-      "url": "https://brasmed.com.mx/luteina-y-zeaxantina-que-es-la-luteina-y-para-que-sirve/",
-      "posicao": 75,
-      "cliques": 0,
-      "impressoes": 1,
-      "ctr": 0,
-      "volume": null
-    },
-    {
-      "keyword": "zeaxantina luteína",
-      "url": "https://brasmed.com.mx/luteina-y-zeaxantina-que-es-la-luteina-y-para-que-sirve/",
-      "posicao": 86,
-      "cliques": 0,
-      "impressoes": 1,
-      "ctr": 0,
-      "volume": null
-    },
-    {
-      "keyword": "zeaxantina y luteína para que sirve",
-      "url": "https://brasmed.com.mx/luteina-y-zeaxantina-que-es-la-luteina-y-para-que-sirve/",
-      "posicao": 92,
-      "cliques": 0,
-      "impressoes": 1,
-      "ctr": 0,
-      "volume": null
-    },
-    {
-      "keyword": "¿cuál es la mejor vitamina para la vista?",
-      "url": "https://brasmed.com.mx/alimentos-buenos-para-la-vista/",
-      "posicao": 7,
-      "cliques": 0,
-      "impressoes": 1,
-      "ctr": 0,
-      "volume": null
-    },
-    {
-      "keyword": "¿qué son las lágrimas artificiales y para qué sirven?",
-      "url": "https://brasmed.com.mx/tag/lagrimas-artificiales/",
-      "posicao": 2,
-      "cliques": 0,
-      "impressoes": 1,
-      "ctr": 0,
-      "volume": null
     }
   ],
   "bing": {
@@ -3661,6 +4222,18 @@
     "impressoes": 0
   },
   "kw_principal": {
+    "https://brasmed.com.mx/etiologia-de-la-hipertension-arterial/": {
+      "kw": "etiologia de hipertension arterial",
+      "vol": 390
+    },
+    "https://brasmed.com.mx/bioperina-que-es-y-si-es-lo-mismo-que-la-pimienta-negra/": {
+      "kw": "bioperine",
+      "vol": 260
+    },
+    "https://brasmed.com.mx/dolor-en-el-hombro-al-levantar-el-brazo/": {
+      "kw": "dolor en el hombro al levantar el brazo",
+      "vol": 480
+    },
     "https://brasmed.com.mx/cansancio-causas-sintomas-cuando-ir-al-medico/": {
       "kw": "cansancio",
       "vol": 8100
@@ -3902,8 +4475,8 @@
       "vol": 0
     },
     "https://brasmed.com.mx/luteina-y-zeaxantina-que-es-la-luteina-y-para-que-sirve/": {
-      "kw": "luteina para que sirve",
-      "vol": 6600
+      "kw": "luteina zeaxantina astaxantina hibiscus sabdariffa para que sirve",
+      "vol": 70
     },
     "https://brasmed.com.mx/ojos-cansados-fatiga-ocular-sintomas-y-causas/": {
       "kw": "ojos cansados",
@@ -3929,6 +4502,15 @@
   "oportunidades": [
     {
       "tipo": "quase_topo",
+      "keyword": "seguro de gastos médicos mayores enfermedades preexistentes",
+      "url": "https://brasmed.com.mx/tag/preexistencias/",
+      "posicao": 6.8,
+      "impressoes": 4,
+      "volume": null,
+      "acao": "Esta em 7o. Melhorar o post com os termos e perguntas que os concorrentes do topo cobrem, resposta direta no inicio e FAQ. Subir para o top 3 pode multiplicar os cliques."
+    },
+    {
+      "tipo": "quase_topo",
       "keyword": "lagrimas artificiales",
       "url": "https://brasmed.com.mx/tag/lagrimas-artificiales/",
       "posicao": 5.3,
@@ -3947,12 +4529,12 @@
     },
     {
       "tipo": "quase_topo",
-      "keyword": "seguro de gastos médicos mayores enfermedades preexistentes",
-      "url": "https://brasmed.com.mx/tag/preexistencias/",
-      "posicao": 7.7,
+      "keyword": "psyllium",
+      "url": "https://brasmed.com.mx/tag/psyllium/",
+      "posicao": 10.3,
       "impressoes": 3,
       "volume": null,
-      "acao": "Esta em 8o. Melhorar o post com os termos e perguntas que os concorrentes do topo cobrem, resposta direta no inicio e FAQ. Subir para o top 3 pode multiplicar os cliques."
+      "acao": "Esta em 10o. Melhorar o post com os termos e perguntas que os concorrentes do topo cobrem, resposta direta no inicio e FAQ. Subir para o top 3 pode multiplicar os cliques."
     },
     {
       "tipo": "quase_topo",
@@ -4009,32 +4591,30 @@
       "acao": "Esta em 11o. Melhorar o post com os termos e perguntas que os concorrentes do topo cobrem, resposta direta no inicio e FAQ. Subir para o top 3 pode multiplicar os cliques."
     },
     {
-      "tipo": "quase_topo",
-      "keyword": "glaucoma agudo que es",
-      "url": "https://brasmed.com.mx/tag/glaucoma-agudo/",
-      "posicao": 9,
-      "impressoes": 1,
-      "volume": null,
-      "acao": "Esta em 9o. Melhorar o post com os termos e perguntas que os concorrentes do topo cobrem, resposta direta no inicio e FAQ. Subir para o top 3 pode multiplicar os cliques."
+      "tipo": "sem_trafego",
+      "keyword": null,
+      "url": "https://brasmed.com.mx/etiologia-de-la-hipertension-arterial/",
+      "posicao": null,
+      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
+    },
+    {
+      "tipo": "sem_trafego",
+      "keyword": null,
+      "url": "https://brasmed.com.mx/bioperina-que-es-y-si-es-lo-mismo-que-la-pimienta-negra/",
+      "posicao": null,
+      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
+    },
+    {
+      "tipo": "sem_trafego",
+      "keyword": null,
+      "url": "https://brasmed.com.mx/dolor-en-el-hombro-al-levantar-el-brazo/",
+      "posicao": null,
+      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
     },
     {
       "tipo": "sem_trafego",
       "keyword": null,
       "url": "https://brasmed.com.mx/cansancio-causas-sintomas-cuando-ir-al-medico/",
-      "posicao": null,
-      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
-    },
-    {
-      "tipo": "sem_trafego",
-      "keyword": null,
-      "url": "https://brasmed.com.mx/niveles-de-glucosa-normales-tabla-mexico/",
-      "posicao": null,
-      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
-    },
-    {
-      "tipo": "sem_trafego",
-      "keyword": null,
-      "url": "https://brasmed.com.mx/comidas-para-diabeticos-ideas-faciles/",
       "posicao": null,
       "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
     },
@@ -4070,13 +4650,6 @@
       "tipo": "sem_trafego",
       "keyword": null,
       "url": "https://brasmed.com.mx/artritis-que-es-sintomas-tempranos-alivio-dolor/",
-      "posicao": null,
-      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
-    },
-    {
-      "tipo": "sem_trafego",
-      "keyword": null,
-      "url": "https://brasmed.com.mx/para-que-sirve-la-vitamina-e-en-el-cabello/",
       "posicao": null,
       "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
     },
@@ -4125,13 +4698,6 @@
     {
       "tipo": "sem_trafego",
       "keyword": null,
-      "url": "https://brasmed.com.mx/diabetes-tipo-2-sintomas-causas-control/",
-      "posicao": null,
-      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
-    },
-    {
-      "tipo": "sem_trafego",
-      "keyword": null,
       "url": "https://brasmed.com.mx/mejor-creatina-mexico-2026-guia-de-compra/",
       "posicao": null,
       "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
@@ -4153,13 +4719,6 @@
     {
       "tipo": "sem_trafego",
       "keyword": null,
-      "url": "https://brasmed.com.mx/mejor-silla-ergonomica-guia-de-compra-mexico/",
-      "posicao": null,
-      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
-    },
-    {
-      "tipo": "sem_trafego",
-      "keyword": null,
       "url": "https://brasmed.com.mx/purificador-de-aire-precio-mexico-guia-compra/",
       "posicao": null,
       "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
@@ -4175,13 +4734,6 @@
       "tipo": "sem_trafego",
       "keyword": null,
       "url": "https://brasmed.com.mx/salud-ocular-cuidado-de-los-ojos/",
-      "posicao": null,
-      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
-    },
-    {
-      "tipo": "sem_trafego",
-      "keyword": null,
-      "url": "https://brasmed.com.mx/tratamiento-de-hemorroides-opciones-y-cuando-ir-al-medico/",
       "posicao": null,
       "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
     },
@@ -4224,6 +4776,27 @@
       "tipo": "sem_trafego",
       "keyword": null,
       "url": "https://brasmed.com.mx/seguro-de-gastos-medicos-mayores-guia-completa/",
+      "posicao": null,
+      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
+    },
+    {
+      "tipo": "sem_trafego",
+      "keyword": null,
+      "url": "https://brasmed.com.mx/calvicie-en-hombres-causas-y-tratamientos/",
+      "posicao": null,
+      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
+    },
+    {
+      "tipo": "sem_trafego",
+      "keyword": null,
+      "url": "https://brasmed.com.mx/caida-cabello-mujer-causas-sintomas-tratamientos/",
+      "posicao": null,
+      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
+    },
+    {
+      "tipo": "sem_trafego",
+      "keyword": null,
+      "url": "https://brasmed.com.mx/parpadeo-al-usar-celular-causas-y-como-cuidar-tus-ojos/",
       "posicao": null,
       "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
     }

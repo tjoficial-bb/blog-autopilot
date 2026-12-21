@@ -1,6 +1,6 @@
 {
   "blog": "brasmed_es",
-  "atualizado": "2026-12-19T12:18:09",
+  "atualizado": "2026-12-21T02:34:57",
   "fonte": "search_console",
   "avisos": [
     "DataForSEO: DataForSEO dataforseo_labs/google/ranked_keywords/live: HTTP 402 {\"version\":\"0.1.20261210\",\"status_code\":20000,\"status_message\":\"Ok.\",\"time\":\"0 sec.\",\"cost\":0,\"tasks_count\":1,\"tasks_error\":1,\"tasks\":["
@@ -11,8 +11,8 @@
     "sitemaps": [
       {
         "url": "https://brasmed.es/wp-sitemap.xml",
-        "enviado": "2026-12-18T22:21:25.567Z",
-        "lido": "2026-12-18T22:21:28.342Z",
+        "enviado": "2026-12-20T16:46:20.833Z",
+        "lido": "2026-12-20T16:46:25.176Z",
         "erros": 0,
         "avisos": 0
       }
@@ -33,7 +33,7 @@
       {
         "url": "https://brasmed.es/arrugas-entrecejo-causas-tratamientos-prevencion/",
         "veredito": "NEUTRAL",
-        "estado": "URL is unknown to Google",
+        "estado": "Discovered - currently not indexed",
         "ultimo_rastreio": null
       },
       {
@@ -57,7 +57,7 @@
       {
         "url": "https://brasmed.es/meditacion-para-principiantes-guia-paso-a-paso/",
         "veredito": "NEUTRAL",
-        "estado": "URL is unknown to Google",
+        "estado": "Discovered - currently not indexed",
         "ultimo_rastreio": null
       },
       {
@@ -147,13 +147,13 @@
       {
         "url": "https://brasmed.es/granos-en-la-cara-causas-acne-cuidar-piel/",
         "veredito": "NEUTRAL",
-        "estado": "URL is unknown to Google",
+        "estado": "Discovered - currently not indexed",
         "ultimo_rastreio": null
       },
       {
         "url": "https://brasmed.es/hongos-en-las-unas-de-los-pies/",
         "veredito": "NEUTRAL",
-        "estado": "URL is unknown to Google",
+        "estado": "Discovered - currently not indexed",
         "ultimo_rastreio": null
       },
       {
@@ -381,8 +381,8 @@
       {
         "url": "https://brasmed.es/osteoartritis-que-es-como-progresa-opciones/",
         "veredito": "NEUTRAL",
-        "estado": "URL is unknown to Google",
-        "ultimo_rastreio": null
+        "estado": "Crawled - currently not indexed",
+        "ultimo_rastreio": "2026-12-20T02:47:37Z"
       },
       {
         "url": "https://brasmed.es/gonartrosis-sintomas-grados-tratamiento/",
@@ -398,20 +398,34 @@
       },
       {
         "url": "https://brasmed.es/tendinitis-rotuliana-causas-ejercicios-artroflex-active/",
-        "veredito": "NEUTRAL",
-        "estado": "URL is unknown to Google",
-        "ultimo_rastreio": null
+        "veredito": "PASS",
+        "estado": "Submitted and indexed",
+        "ultimo_rastreio": "2026-12-19T15:05:45Z"
       },
       {
         "url": "https://brasmed.es/rodilla-dolor-causas-cuando-preocuparse/",
         "veredito": "PASS",
         "estado": "Submitted and indexed",
         "ultimo_rastreio": "2026-12-18T21:03:44Z"
+      },
+      {
+        "url": "https://brasmed.es/crema-artroflex-dolor-muscular/",
+        "veredito": "PASS",
+        "estado": "Submitted and indexed",
+        "ultimo_rastreio": "2026-12-20T01:06:53Z"
       }
     ]
   },
-  "posts_publicados": 65,
+  "posts_publicados": 66,
   "posts": [
+    {
+      "id": 1012,
+      "url": "https://brasmed.es/crema-artroflex-dolor-muscular/",
+      "titulo": "Crema Artroflex para el dolor muscular: cómo aplicarla y cuándo usarla",
+      "data": "2026-12-19",
+      "palavras": 4009,
+      "produto": "wv-artroflex-cream-es"
+    },
     {
       "id": 964,
       "url": "https://brasmed.es/tendinitis-rotuliana-causas-ejercicios-artroflex-active/",
@@ -425,7 +439,7 @@
       "url": "https://brasmed.es/rodilla-dolor-causas-cuando-preocuparse/",
       "titulo": "Rodilla: anatomía, función, dolor y lesiones",
       "data": "2026-12-18",
-      "palavras": 3505,
+      "palavras": 3609,
       "produto": "dc-30744"
     },
     {
@@ -463,9 +477,9 @@
     {
       "id": 588,
       "url": "https://brasmed.es/guias-compra-salud-bienestar-2027/",
-      "titulo": "Mejores guías de compra de salud y bienestar 2027: todo lo que necesitas saber",
+      "titulo": "Guías de compra de salud y bienestar 2027: criterios, productos y qué evitar",
       "data": "2026-12-17",
-      "palavras": 699,
+      "palavras": 3774,
       "produto": ""
     },
     {
@@ -545,7 +559,7 @@
       "url": "https://brasmed.es/tendinitis-hombro-tratamiento/",
       "titulo": "Tendinitis de hombro: tratamiento paso a paso, qué funciona y cuándo acudir al médico",
       "data": "2026-12-16",
-      "palavras": 4104,
+      "palavras": 4202,
       "produto": "sa-movana"
     },
     {
@@ -569,7 +583,7 @@
       "url": "https://brasmed.es/limpieza-de-oidos-guia-segura/",
       "titulo": "Limpieza de oídos: guía completa, cuándo y cómo hacerlo de forma segura",
       "data": "2026-12-16",
-      "palavras": 4027,
+      "palavras": 4143,
       "produto": "ac-39629"
     },
     {
@@ -585,7 +599,7 @@
       "url": "https://brasmed.es/dolor-de-hombro-causas-sintomas-tratamiento/",
       "titulo": "Dolor de hombro: causas, síntomas y tratamiento en 2027",
       "data": "2026-12-16",
-      "palavras": 5694,
+      "palavras": 5794,
       "produto": "dc-32857"
     },
     {
@@ -593,7 +607,7 @@
       "url": "https://brasmed.es/que-es-la-cistitis/",
       "titulo": "Qué es la cistitis: síntomas, causas y cuándo acudir al médico en 2027",
       "data": "2026-12-16",
-      "palavras": 4607,
+      "palavras": 4703,
       "produto": "ac-39629"
     },
     {
@@ -601,7 +615,7 @@
       "url": "https://brasmed.es/dolor-en-el-codo-causas-tratamiento/",
       "titulo": "Dolor en el codo: causas, tratamiento en casa y cuándo acudir al médico",
       "data": "2026-12-16",
-      "palavras": 5276,
+      "palavras": 5364,
       "produto": "sa-movana"
     },
     {
@@ -609,7 +623,7 @@
       "url": "https://brasmed.es/dolor-cadera-derecha-causas-sintomas-tratamiento/",
       "titulo": "Dolor cadera derecha: causas, síntomas y tratamiento en 2027",
       "data": "2026-12-16",
-      "palavras": 3708,
+      "palavras": 3800,
       "produto": "dc-30744"
     },
     {
@@ -617,7 +631,7 @@
       "url": "https://brasmed.es/dolor-detras-de-la-rodilla-causas-tratamiento/",
       "titulo": "Dolor detrás de la rodilla: causas, señales de alarma y cuándo acudir al médico",
       "data": "2026-12-16",
-      "palavras": 5081,
+      "palavras": 5185,
       "produto": "sa-movana"
     },
     {
@@ -625,7 +639,7 @@
       "url": "https://brasmed.es/parasitos-intestinales-sintomas-causas-tratamiento/",
       "titulo": "Parásitos intestinales: síntomas, causas y tratamiento en 2027",
       "data": "2026-12-16",
-      "palavras": 3872,
+      "palavras": 3983,
       "produto": "wv-parazicid-es"
     },
     {
@@ -633,7 +647,7 @@
       "url": "https://brasmed.es/tendinitis-en-la-rodilla/",
       "titulo": "Tendinitis en la rodilla: causas, síntomas y qué hacer en 2027",
       "data": "2026-12-16",
-      "palavras": 4043,
+      "palavras": 4140,
       "produto": "sa-movana"
     },
     {
@@ -641,7 +655,7 @@
       "url": "https://brasmed.es/granos-en-la-cara-causas-acne-cuidar-piel/",
       "titulo": "Granos en la cara: causas del acné y cómo cuidar la piel en 2027",
       "data": "2026-12-16",
-      "palavras": 3210,
+      "palavras": 3322,
       "produto": ""
     },
     {
@@ -649,7 +663,7 @@
       "url": "https://brasmed.es/hongos-en-las-unas-de-los-pies/",
       "titulo": "Hongos en las uñas de los pies: síntomas, causas, tratamiento y prevención",
       "data": "2026-12-16",
-      "palavras": 3636,
+      "palavras": 3862,
       "produto": "ac-39629"
     },
     {
@@ -657,7 +671,7 @@
       "url": "https://brasmed.es/que-es-el-tinnitus/",
       "titulo": "Qué es el tinnitus: causas, síntomas y tratamiento",
       "data": "2026-12-16",
-      "palavras": 4570,
+      "palavras": 4696,
       "produto": "dc-33164"
     },
     {
@@ -665,7 +679,7 @@
       "url": "https://brasmed.es/hongos-en-el-pie-sintomas-causas-tratamiento/",
       "titulo": "Hongos en el pie: síntomas, causas y tratamiento en 2027",
       "data": "2026-12-16",
-      "palavras": 4121,
+      "palavras": 4204,
       "produto": "ac-39629"
     },
     {
@@ -673,7 +687,7 @@
       "url": "https://brasmed.es/artritis-reumatoide-sintomas/",
       "titulo": "Artritis reumatoide síntomas: qué es, cómo se manifiesta y cuándo acudir al médico",
       "data": "2026-12-16",
-      "palavras": 4870,
+      "palavras": 4965,
       "produto": "ac-39629"
     },
     {
@@ -681,7 +695,7 @@
       "url": "https://brasmed.es/anisakis-sintomas/",
       "titulo": "Anisakis síntomas: cómo reconocerlos, cuándo ir al médico y cómo prevenirlo en 2027",
       "data": "2026-12-16",
-      "palavras": 4106,
+      "palavras": 4089,
       "produto": "dc-29015"
     },
     {
@@ -689,7 +703,7 @@
       "url": "https://brasmed.es/que-es-la-artrosis/",
       "titulo": "Qué es la artrosis: síntomas, causas y cuándo acudir al médico en 2027",
       "data": "2026-12-16",
-      "palavras": 4465,
+      "palavras": 4576,
       "produto": "ac-39629"
     },
     {
@@ -697,7 +711,7 @@
       "url": "https://brasmed.es/sintomas-otitis/",
       "titulo": "Síntomas de otitis: qué es, causas, señales de alarma y cuándo acudir al médico",
       "data": "2026-12-16",
-      "palavras": 4589,
+      "palavras": 4687,
       "produto": "ac-39629"
     },
     {
@@ -713,7 +727,7 @@
       "url": "https://brasmed.es/prostata-sintomas-causas-cuidados/",
       "titulo": "Próstata: qué es, funciones, síntomas, causas y tratamiento en 2027",
       "data": "2026-12-16",
-      "palavras": 3993,
+      "palavras": 4081,
       "produto": "ac-39629"
     },
     {
@@ -873,7 +887,7 @@
       "url": "https://brasmed.es/infeccion-de-orina-sintomas-causas-tratamiento/",
       "titulo": "Infección de orina: síntomas, causas y tratamiento",
       "data": "2026-12-16",
-      "palavras": 3531,
+      "palavras": 3633,
       "produto": "ac-39629"
     },
     {
@@ -921,7 +935,7 @@
       "url": "https://brasmed.es/varices-sintomas-causas-tratamiento/",
       "titulo": "Várices: síntomas, causas y tratamiento en 2027",
       "data": "2026-12-16",
-      "palavras": 3794,
+      "palavras": 3884,
       "produto": "ac-39629"
     },
     {
@@ -929,7 +943,7 @@
       "url": "https://brasmed.es/minoxidil-para-el-pelo/",
       "titulo": "Minoxidil para el pelo: cómo usarlo, resultados y efectos secundarios",
       "data": "2026-12-16",
-      "palavras": 3485,
+      "palavras": 3578,
       "produto": ""
     }
   ],
@@ -937,15 +951,15 @@
     {
       "nome": "Blog Autopilot Helper",
       "ativo": true,
-      "versao": "3.10"
+      "versao": "3.12"
     }
   ],
-  "helper_instalado": true,
+  "helper_instalado": false,
   "totais": {
     "cliques": 0,
-    "impressoes": 87,
+    "impressoes": 564,
     "ctr": 0.0,
-    "posicao": 44.0,
+    "posicao": 50.8,
     "periodo": "ultimos 28 dias",
     "anterior": {
       "cliques": 0,
@@ -967,111 +981,254 @@
       "data": "2026-12-17",
       "cliques": 0,
       "impressoes": 85
+    },
+    {
+      "data": "2026-12-18",
+      "cliques": 0,
+      "impressoes": 220
+    },
+    {
+      "data": "2026-12-19",
+      "cliques": 0,
+      "impressoes": 257
     }
   ],
   "paginas": [
     {
       "page": "https://brasmed.es/quitar-varices-precio/",
       "cliques": 0,
-      "impressoes": 23,
+      "impressoes": 97,
       "ctr": 0,
-      "posicao": 40.2
+      "posicao": 31.6
     },
     {
       "page": "https://brasmed.es/quitar-aranas-vasculares-precio/",
       "cliques": 0,
-      "impressoes": 20,
+      "impressoes": 79,
       "ctr": 0,
-      "posicao": 23
-    },
-    {
-      "page": "https://brasmed.es/vitaminas-para-la-memoria/",
-      "cliques": 0,
-      "impressoes": 8,
-      "ctr": 0,
-      "posicao": 49.8
-    },
-    {
-      "page": "https://brasmed.es/quitar-venitas-cara-precio/",
-      "cliques": 0,
-      "impressoes": 6,
-      "ctr": 0,
-      "posicao": 77.3
-    },
-    {
-      "page": "https://brasmed.es/tag/precio/",
-      "cliques": 0,
-      "impressoes": 6,
-      "ctr": 0,
-      "posicao": 65.8
-    },
-    {
-      "page": "https://brasmed.es/remedios-caseros-infeccion-de-orina/",
-      "cliques": 0,
-      "impressoes": 4,
-      "ctr": 0,
-      "posicao": 38
-    },
-    {
-      "page": "https://brasmed.es/ronquidos-causas-tratamiento-cuando-consultar-medico/",
-      "cliques": 0,
-      "impressoes": 4,
-      "ctr": 0,
-      "posicao": 72
+      "posicao": 22.4
     },
     {
       "page": "https://brasmed.es/sintomas-otitis/",
       "cliques": 0,
-      "impressoes": 4,
+      "impressoes": 34,
       "ctr": 0,
-      "posicao": 34.5
+      "posicao": 46.4
+    },
+    {
+      "page": "https://brasmed.es/remedios-caseros-infeccion-de-orina/",
+      "cliques": 0,
+      "impressoes": 28,
+      "ctr": 0,
+      "posicao": 46.0
+    },
+    {
+      "page": "https://brasmed.es/hongos-en-el-pie-sintomas-causas-tratamiento/",
+      "cliques": 0,
+      "impressoes": 27,
+      "ctr": 0,
+      "posicao": 83.9
+    },
+    {
+      "page": "https://brasmed.es/vitaminas-para-la-memoria/",
+      "cliques": 0,
+      "impressoes": 26,
+      "ctr": 0,
+      "posicao": 62.1
     },
     {
       "page": "https://brasmed.es/anisakis-sintomas/",
       "cliques": 0,
-      "impressoes": 3,
+      "impressoes": 25,
       "ctr": 0,
-      "posicao": 7.7
-    },
-    {
-      "page": "https://brasmed.es/artritis-reumatoide-sintomas/",
-      "cliques": 0,
-      "impressoes": 2,
-      "ctr": 0,
-      "posicao": 96.5
+      "posicao": 54.9
     },
     {
       "page": "https://brasmed.es/dolor-articular-causas-sintomas/",
       "cliques": 0,
-      "impressoes": 2,
+      "impressoes": 19,
       "ctr": 0,
-      "posicao": 81.5
+      "posicao": 82.6
+    },
+    {
+      "page": "https://brasmed.es/dolor-de-garganta-y-oido/",
+      "cliques": 0,
+      "impressoes": 19,
+      "ctr": 0,
+      "posicao": 32.9
+    },
+    {
+      "page": "https://brasmed.es/quitar-venitas-cara-precio/",
+      "cliques": 0,
+      "impressoes": 19,
+      "ctr": 0,
+      "posicao": 70.7
+    },
+    {
+      "page": "https://brasmed.es/ronquidos-causas-tratamiento-cuando-consultar-medico/",
+      "cliques": 0,
+      "impressoes": 18,
+      "ctr": 0,
+      "posicao": 55.4
     },
     {
       "page": "https://brasmed.es/leishmania-sintomas/",
       "cliques": 0,
-      "impressoes": 2,
+      "impressoes": 17,
       "ctr": 0,
-      "posicao": 9.5
+      "posicao": 54.4
     },
     {
-      "page": "https://brasmed.es/no-puedo-dormir-que-hacer/",
+      "page": "https://brasmed.es/que-es-el-tinnitus/",
       "cliques": 0,
-      "impressoes": 2,
+      "impressoes": 17,
       "ctr": 0,
-      "posicao": 85
+      "posicao": 58.9
     },
     {
-      "page": "https://brasmed.es/para-que-sirven-las-medias-de-compresion/",
+      "page": "https://brasmed.es/tag/precio/",
       "cliques": 0,
-      "impressoes": 2,
+      "impressoes": 17,
       "ctr": 0,
-      "posicao": 81.5
+      "posicao": 52.2
     },
     {
       "page": "https://brasmed.es/artrosis-de-cadera-ejercicios-prohibidos/",
       "cliques": 0,
-      "impressoes": 1,
+      "impressoes": 16,
+      "ctr": 0,
+      "posicao": 53.6
+    },
+    {
+      "page": "https://brasmed.es/artritis-reumatoide-sintomas/",
+      "cliques": 0,
+      "impressoes": 14,
+      "ctr": 0,
+      "posicao": 95.2
+    },
+    {
+      "page": "https://brasmed.es/oxiuros-tratamiento/",
+      "cliques": 0,
+      "impressoes": 11,
+      "ctr": 0,
+      "posicao": 49.5
+    },
+    {
+      "page": "https://brasmed.es/no-puedo-dormir-que-hacer/",
+      "cliques": 0,
+      "impressoes": 9,
+      "ctr": 0,
+      "posicao": 86
+    },
+    {
+      "page": "https://brasmed.es/infeccion-de-orina-sintomas-causas-tratamiento/",
+      "cliques": 0,
+      "impressoes": 8,
+      "ctr": 0,
+      "posicao": 71.4
+    },
+    {
+      "page": "https://brasmed.es/trastorno-del-sueno-sintomas-causas-tratamiento/",
+      "cliques": 0,
+      "impressoes": 8,
+      "ctr": 0,
+      "posicao": 64.1
+    },
+    {
+      "page": "https://brasmed.es/antiarrugas-frente-guia-practica/",
+      "cliques": 0,
+      "impressoes": 7,
+      "ctr": 0,
+      "posicao": 36.4
+    },
+    {
+      "page": "https://brasmed.es/home/",
+      "cliques": 0,
+      "impressoes": 7,
+      "ctr": 0,
+      "posicao": 48.4
+    },
+    {
+      "page": "https://brasmed.es/para-que-sirven-las-medias-de-compresion/",
+      "cliques": 0,
+      "impressoes": 7,
+      "ctr": 0,
+      "posicao": 87.1
+    },
+    {
+      "page": "https://brasmed.es/por-que-se-hinchan-los-pies/",
+      "cliques": 0,
+      "impressoes": 7,
+      "ctr": 0,
+      "posicao": 87
+    },
+    {
+      "page": "https://brasmed.es/que-son-las-varices/",
+      "cliques": 0,
+      "impressoes": 6,
+      "ctr": 0,
+      "posicao": 83.5
+    },
+    {
+      "page": "https://brasmed.es/tendinitis-hombro-tratamiento/",
+      "cliques": 0,
+      "impressoes": 6,
+      "ctr": 0,
+      "posicao": 67.5
+    },
+    {
+      "page": "https://brasmed.es/tendinitis-en-la-rodilla/",
+      "cliques": 0,
+      "impressoes": 5,
+      "ctr": 0,
+      "posicao": 85
+    },
+    {
+      "page": "https://brasmed.es/que-es-la-artrosis/",
+      "cliques": 0,
+      "impressoes": 4,
+      "ctr": 0,
+      "posicao": 84.5
+    },
+    {
+      "page": "https://brasmed.es/cartilago-cuidados-rodilla/",
+      "cliques": 0,
+      "impressoes": 3,
+      "ctr": 0,
+      "posicao": 22.3
+    },
+    {
+      "page": "https://brasmed.es/giardia-lamblia-tratamiento/",
+      "cliques": 0,
+      "impressoes": 3,
+      "ctr": 0,
+      "posicao": 75
+    },
+    {
+      "page": "https://brasmed.es/minoxidil-para-el-pelo/",
+      "cliques": 0,
+      "impressoes": 3,
+      "ctr": 0,
+      "posicao": 21.3
+    },
+    {
+      "page": "https://brasmed.es/sintomas-artrosis-cadera/",
+      "cliques": 0,
+      "impressoes": 3,
+      "ctr": 0,
+      "posicao": 87.7
+    },
+    {
+      "page": "https://brasmed.es/suplementos-para-estudiar/",
+      "cliques": 0,
+      "impressoes": 2,
+      "ctr": 0,
+      "posicao": 75.5
+    },
+    {
+      "page": "https://brasmed.es/tag/laser-vascular/",
+      "cliques": 0,
+      "impressoes": 2,
       "ctr": 0,
       "posicao": 80
     },
@@ -1083,39 +1240,46 @@
       "posicao": 21
     },
     {
-      "page": "https://brasmed.es/dolor-de-garganta-y-oido/",
+      "page": "https://brasmed.es/dolor-cadera-derecha-causas-sintomas-tratamiento/",
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "posicao": 63
+      "posicao": 61
     },
     {
-      "page": "https://brasmed.es/hongos-en-el-pie-sintomas-causas-tratamiento/",
+      "page": "https://brasmed.es/dolor-de-hombro-causas-sintomas-tratamiento/",
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "posicao": 87
+      "posicao": 62
     },
     {
-      "page": "https://brasmed.es/minoxidil-para-el-pelo/",
+      "page": "https://brasmed.es/ejercicios-tendinitis-hombro/",
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "posicao": 34
+      "posicao": 86
     },
     {
-      "page": "https://brasmed.es/oxiuros-tratamiento/",
+      "page": "https://brasmed.es/gonartrosis-sintomas-grados-tratamiento/",
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "posicao": 2
+      "posicao": 90
     },
     {
-      "page": "https://brasmed.es/que-es-el-tinnitus/",
+      "page": "https://brasmed.es/remedios-artrosis-rodilla/",
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
-      "posicao": 93
+      "posicao": 3
+    },
+    {
+      "page": "https://brasmed.es/tag/kala-azar/",
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "posicao": 39
     },
     {
       "page": "https://brasmed.es/tag/mmhg/",
@@ -1123,36 +1287,193 @@
       "impressoes": 1,
       "ctr": 0,
       "posicao": 91
-    },
-    {
-      "page": "https://brasmed.es/tendinitis-hombro-tratamiento/",
-      "cliques": 0,
-      "impressoes": 1,
-      "ctr": 0,
-      "posicao": 81
-    },
-    {
-      "page": "https://brasmed.es/trastorno-del-sueno-sintomas-causas-tratamiento/",
-      "cliques": 0,
-      "impressoes": 1,
-      "ctr": 0,
-      "posicao": 10
     }
   ],
   "palavras": [
     {
+      "keyword": "otitis adultos sintomas",
+      "url": "https://brasmed.es/sintomas-otitis/",
+      "posicao": 49.0,
+      "cliques": 0,
+      "impressoes": 22,
+      "ctr": 0,
+      "volume": null
+    },
+    {
       "keyword": "venaseal precio",
       "url": "https://brasmed.es/quitar-varices-precio/",
-      "posicao": 52.4,
+      "posicao": 50.9,
+      "cliques": 0,
+      "impressoes": 12,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "dolor articular",
+      "url": "https://brasmed.es/dolor-articular-causas-sintomas/",
+      "posicao": 84.7,
       "cliques": 0,
       "impressoes": 9,
       "ctr": 0,
       "volume": null
     },
     {
+      "keyword": "láser vascular precio",
+      "url": "https://brasmed.es/quitar-aranas-vasculares-precio/",
+      "posicao": 41.9,
+      "cliques": 0,
+      "impressoes": 9,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "hongos en los pies",
+      "url": "https://brasmed.es/hongos-en-el-pie-sintomas-causas-tratamiento/",
+      "posicao": 86.2,
+      "cliques": 0,
+      "impressoes": 8,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "que pasa si comes anisakis",
+      "url": "https://brasmed.es/anisakis-sintomas/",
+      "posicao": 87,
+      "cliques": 0,
+      "impressoes": 8,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "quitar arañas vasculares madrid precio",
+      "url": "https://brasmed.es/quitar-aranas-vasculares-precio/",
+      "posicao": 21.6,
+      "cliques": 0,
+      "impressoes": 7,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "cistitis remedios caseros",
+      "url": "https://brasmed.es/remedios-caseros-infeccion-de-orina/",
+      "posicao": 58.3,
+      "cliques": 0,
+      "impressoes": 6,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "cuáles son las mejores vitaminas para la memoria",
+      "url": "https://brasmed.es/vitaminas-para-la-memoria/",
+      "posicao": 85.2,
+      "cliques": 0,
+      "impressoes": 6,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "láser vascular precio",
+      "url": "https://brasmed.es/quitar-varices-precio/",
+      "posicao": 77.7,
+      "cliques": 0,
+      "impressoes": 6,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "láser vascular precio",
+      "url": "https://brasmed.es/quitar-venitas-cara-precio/",
+      "posicao": 90.2,
+      "cliques": 0,
+      "impressoes": 6,
+      "ctr": 0,
+      "volume": null
+    },
+    {
       "keyword": "venaseal precio",
       "url": "https://brasmed.es/tag/precio/",
-      "posicao": 63.2,
+      "posicao": 64.3,
+      "cliques": 0,
+      "impressoes": 6,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "artrosis lumbar ejercicios prohibidos",
+      "url": "https://brasmed.es/artrosis-de-cadera-ejercicios-prohibidos/",
+      "posicao": 79.6,
+      "cliques": 0,
+      "impressoes": 5,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "diagnóstico de ronquidos",
+      "url": "https://brasmed.es/ronquidos-causas-tratamiento-cuando-consultar-medico/",
+      "posicao": 55.8,
+      "cliques": 0,
+      "impressoes": 5,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "eliminar varices madrid precio",
+      "url": "https://brasmed.es/quitar-varices-precio/",
+      "posicao": 24.4,
+      "cliques": 0,
+      "impressoes": 5,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "legvass cápsulas efectos secundarios",
+      "url": "https://brasmed.es/home/",
+      "posicao": 65.8,
+      "cliques": 0,
+      "impressoes": 5,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "leishmania en humanos",
+      "url": "https://brasmed.es/leishmania-sintomas/",
+      "posicao": 83.2,
+      "cliques": 0,
+      "impressoes": 5,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "quitar arañas vasculares madrid precio",
+      "url": "https://brasmed.es/quitar-varices-precio/",
+      "posicao": 67.4,
+      "cliques": 0,
+      "impressoes": 5,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "ronquidos",
+      "url": "https://brasmed.es/ronquidos-causas-tratamiento-cuando-consultar-medico/",
+      "posicao": 74.6,
+      "cliques": 0,
+      "impressoes": 5,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "tratamiento varices madrid precio",
+      "url": "https://brasmed.es/quitar-varices-precio/",
+      "posicao": 70.4,
+      "cliques": 0,
+      "impressoes": 5,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "varices",
+      "url": "https://brasmed.es/que-son-las-varices/",
+      "posicao": 80.8,
       "cliques": 0,
       "impressoes": 5,
       "ctr": 0,
@@ -1161,51 +1482,348 @@
     {
       "keyword": "venaseal precio",
       "url": "https://brasmed.es/quitar-venitas-cara-precio/",
-      "posicao": 70.2,
+      "posicao": 71,
+      "cliques": 0,
+      "impressoes": 5,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "beneficios medias compresion",
+      "url": "https://brasmed.es/para-que-sirven-las-medias-de-compresion/",
+      "posicao": 81.5,
       "cliques": 0,
       "impressoes": 4,
       "ctr": 0,
       "volume": null
     },
     {
-      "keyword": "láser vascular precio",
-      "url": "https://brasmed.es/quitar-aranas-vasculares-precio/",
-      "posicao": 25.7,
+      "keyword": "que ejercicios no hacer con bursitis de cadera",
+      "url": "https://brasmed.es/artrosis-de-cadera-ejercicios-prohibidos/",
+      "posicao": 71.5,
       "cliques": 0,
-      "impressoes": 3,
+      "impressoes": 4,
       "ctr": 0,
       "volume": null
     },
     {
-      "keyword": "otitis adultos sintomas",
-      "url": "https://brasmed.es/sintomas-otitis/",
-      "posicao": 43.3,
+      "keyword": "quitar arañas vasculares seguridad social",
+      "url": "https://brasmed.es/quitar-aranas-vasculares-precio/",
+      "posicao": 13.2,
       "cliques": 0,
-      "impressoes": 3,
+      "impressoes": 4,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "quitar verices madrid precio",
+      "url": "https://brasmed.es/quitar-varices-precio/",
+      "posicao": 30.5,
+      "cliques": 0,
+      "impressoes": 4,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "ronquidos causas",
+      "url": "https://brasmed.es/ronquidos-causas-tratamiento-cuando-consultar-medico/",
+      "posicao": 46.5,
+      "cliques": 0,
+      "impressoes": 4,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "sintomas de infeccion de orina",
+      "url": "https://brasmed.es/infeccion-de-orina-sintomas-causas-tratamiento/",
+      "posicao": 82.2,
+      "cliques": 0,
+      "impressoes": 4,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "síntomas en la piel leishmaniosis",
+      "url": "https://brasmed.es/leishmania-sintomas/",
+      "posicao": 16.5,
+      "cliques": 0,
+      "impressoes": 4,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "tinnitus",
+      "url": "https://brasmed.es/que-es-el-tinnitus/",
+      "posicao": 88.8,
+      "cliques": 0,
+      "impressoes": 4,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "tinnitus que es",
+      "url": "https://brasmed.es/que-es-el-tinnitus/",
+      "posicao": 76.5,
+      "cliques": 0,
+      "impressoes": 4,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "trastorno del sueño causas",
+      "url": "https://brasmed.es/trastorno-del-sueno-sintomas-causas-tratamiento/",
+      "posicao": 89,
+      "cliques": 0,
+      "impressoes": 4,
       "ctr": 0,
       "volume": null
     },
     {
       "keyword": "venaseal precio",
       "url": "https://brasmed.es/quitar-aranas-vasculares-precio/",
-      "posicao": 58.7,
+      "posicao": 59,
+      "cliques": 0,
+      "impressoes": 4,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "anisakis sintomas",
+      "url": "https://brasmed.es/anisakis-sintomas/",
+      "posicao": 68.7,
       "cliques": 0,
       "impressoes": 3,
       "ctr": 0,
       "volume": null
     },
     {
-      "keyword": "cuáles son las mejores vitaminas para la memoria",
+      "keyword": "artritis reumatoide y cansancio",
+      "url": "https://brasmed.es/artritis-reumatoide-sintomas/",
+      "posicao": 96.3,
+      "cliques": 0,
+      "impressoes": 3,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "artrosis porque se produce",
+      "url": "https://brasmed.es/que-es-la-artrosis/",
+      "posicao": 87.7,
+      "cliques": 0,
+      "impressoes": 3,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "eliminar xantelasmas precio",
+      "url": "https://brasmed.es/quitar-aranas-vasculares-precio/",
+      "posicao": 85,
+      "cliques": 0,
+      "impressoes": 3,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "pies hinchados y como combatirlos",
+      "url": "https://brasmed.es/por-que-se-hinchan-los-pies/",
+      "posicao": 92.3,
+      "cliques": 0,
+      "impressoes": 3,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "problemas para dormir soluciones",
+      "url": "https://brasmed.es/no-puedo-dormir-que-hacer/",
+      "posicao": 97.3,
+      "cliques": 0,
+      "impressoes": 3,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "quitar arañas vasculares precio",
+      "url": "https://brasmed.es/quitar-aranas-vasculares-precio/",
+      "posicao": 18,
+      "cliques": 0,
+      "impressoes": 3,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "quitar varices precio madrid",
+      "url": "https://brasmed.es/quitar-varices-precio/",
+      "posicao": 23.7,
+      "cliques": 0,
+      "impressoes": 3,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "suplementos para la memoria",
       "url": "https://brasmed.es/vitaminas-para-la-memoria/",
       "posicao": 75,
+      "cliques": 0,
+      "impressoes": 3,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "síntomas leishmania",
+      "url": "https://brasmed.es/leishmania-sintomas/",
+      "posicao": 83.7,
+      "cliques": 0,
+      "impressoes": 3,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "tendinitis hombro tratamiento",
+      "url": "https://brasmed.es/tendinitis-hombro-tratamiento/",
+      "posicao": 83.3,
+      "cliques": 0,
+      "impressoes": 3,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "tinnitus sintomas",
+      "url": "https://brasmed.es/que-es-el-tinnitus/",
+      "posicao": 81.3,
+      "cliques": 0,
+      "impressoes": 3,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "tratamiento varices madrid precios",
+      "url": "https://brasmed.es/quitar-varices-precio/",
+      "posicao": 28.7,
+      "cliques": 0,
+      "impressoes": 3,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "vitaminas para ayudar a la memoria",
+      "url": "https://brasmed.es/vitaminas-para-la-memoria/",
+      "posicao": 63.7,
+      "cliques": 0,
+      "impressoes": 3,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "anginas y dolor de oido",
+      "url": "https://brasmed.es/dolor-de-garganta-y-oido/",
+      "posicao": 61.5,
       "cliques": 0,
       "impressoes": 2,
       "ctr": 0,
       "volume": null
     },
     {
-      "keyword": "dolor articular",
-      "url": "https://brasmed.es/dolor-articular-causas-sintomas/",
+      "keyword": "artritis reumatoide sintomas",
+      "url": "https://brasmed.es/artritis-reumatoide-sintomas/",
+      "posicao": 93.5,
+      "cliques": 0,
+      "impressoes": 2,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "artritis reumatoide sintomas iniciales",
+      "url": "https://brasmed.es/artritis-reumatoide-sintomas/",
+      "posicao": 96.5,
+      "cliques": 0,
+      "impressoes": 2,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "artrosis caderas sintomas",
+      "url": "https://brasmed.es/sintomas-artrosis-cadera/",
+      "posicao": 85,
+      "cliques": 0,
+      "impressoes": 2,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "calcetines compresivos para que sirven",
+      "url": "https://brasmed.es/para-que-sirven-las-medias-de-compresion/",
+      "posicao": 95.5,
+      "cliques": 0,
+      "impressoes": 2,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "cartílago",
+      "url": "https://brasmed.es/cartilago-cuidados-rodilla/",
+      "posicao": 8.5,
+      "cliques": 0,
+      "impressoes": 2,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "causas ronquidos",
+      "url": "https://brasmed.es/ronquidos-causas-tratamiento-cuando-consultar-medico/",
+      "posicao": 32.5,
+      "cliques": 0,
+      "impressoes": 2,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "cirugia varices precio",
+      "url": "https://brasmed.es/quitar-varices-precio/",
+      "posicao": 19,
+      "cliques": 0,
+      "impressoes": 2,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "cirugía vascular precio",
+      "url": "https://brasmed.es/quitar-varices-precio/",
+      "posicao": 12,
+      "cliques": 0,
+      "impressoes": 2,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "como curar la infeccion de orina",
+      "url": "https://brasmed.es/remedios-caseros-infeccion-de-orina/",
+      "posicao": 54,
+      "cliques": 0,
+      "impressoes": 2,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "crema antiarrugas para la frente",
+      "url": "https://brasmed.es/antiarrugas-frente-guia-practica/",
+      "posicao": 24.5,
+      "cliques": 0,
+      "impressoes": 2,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "cuanto cuesta quitarse las arañas vasculares",
+      "url": "https://brasmed.es/quitar-aranas-vasculares-precio/",
+      "posicao": 8,
+      "cliques": 0,
+      "impressoes": 2,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "cómo detectar la leishmaniosis",
+      "url": "https://brasmed.es/leishmania-sintomas/",
       "posicao": 81.5,
       "cliques": 0,
       "impressoes": 2,
@@ -1213,9 +1831,72 @@
       "volume": null
     },
     {
-      "keyword": "láser vascular precio",
-      "url": "https://brasmed.es/quitar-varices-precio/",
-      "posicao": 70,
+      "keyword": "dolor de articulaciones en todo el cuerpo",
+      "url": "https://brasmed.es/dolor-articular-causas-sintomas/",
+      "posicao": 89.5,
+      "cliques": 0,
+      "impressoes": 2,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "dolor de oido y garganta que tomar",
+      "url": "https://brasmed.es/dolor-de-garganta-y-oido/",
+      "posicao": 48,
+      "cliques": 0,
+      "impressoes": 2,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "eliminar arañas vasculares",
+      "url": "https://brasmed.es/quitar-aranas-vasculares-precio/",
+      "posicao": 11,
+      "cliques": 0,
+      "impressoes": 2,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "eliminar cuperosis laser precio",
+      "url": "https://brasmed.es/quitar-venitas-cara-precio/",
+      "posicao": 96,
+      "cliques": 0,
+      "impressoes": 2,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "eliminar varices precio",
+      "url": "https://brasmed.es/tag/precio/",
+      "posicao": 38,
+      "cliques": 0,
+      "impressoes": 2,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "enfermedad del sueño sintomas",
+      "url": "https://brasmed.es/trastorno-del-sueno-sintomas-causas-tratamiento/",
+      "posicao": 44.5,
+      "cliques": 0,
+      "impressoes": 2,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "giardia lamblia tratamiento",
+      "url": "https://brasmed.es/giardia-lamblia-tratamiento/",
+      "posicao": 82,
+      "cliques": 0,
+      "impressoes": 2,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "laser vascular cara precio",
+      "url": "https://brasmed.es/quitar-venitas-cara-precio/",
+      "posicao": 68,
       "cliques": 0,
       "impressoes": 2,
       "ctr": 0,
@@ -1223,8 +1904,53 @@
     },
     {
       "keyword": "láser vascular precio",
-      "url": "https://brasmed.es/quitar-venitas-cara-precio/",
-      "posicao": 91.5,
+      "url": "https://brasmed.es/tag/laser-vascular/",
+      "posicao": 80,
+      "cliques": 0,
+      "impressoes": 2,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "microespuma varices precio",
+      "url": "https://brasmed.es/quitar-varices-precio/",
+      "posicao": 23,
+      "cliques": 0,
+      "impressoes": 2,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "otitis sintomas",
+      "url": "https://brasmed.es/sintomas-otitis/",
+      "posicao": 51,
+      "cliques": 0,
+      "impressoes": 2,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "precio de tratamiento de varices sin cirugia españa",
+      "url": "https://brasmed.es/quitar-varices-precio/",
+      "posicao": 12.5,
+      "cliques": 0,
+      "impressoes": 2,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "pulpo anisakis",
+      "url": "https://brasmed.es/anisakis-sintomas/",
+      "posicao": 73,
+      "cliques": 0,
+      "impressoes": 2,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "quitar arañas vasculares cara precio",
+      "url": "https://brasmed.es/quitar-aranas-vasculares-precio/",
+      "posicao": 15,
       "cliques": 0,
       "impressoes": 2,
       "ctr": 0,
@@ -1240,9 +1966,90 @@
       "volume": null
     },
     {
-      "keyword": "ronquidos",
-      "url": "https://brasmed.es/ronquidos-causas-tratamiento-cuando-consultar-medico/",
-      "posicao": 94.5,
+      "keyword": "quitar venitas de la cara precio",
+      "url": "https://brasmed.es/tag/precio/",
+      "posicao": 16,
+      "cliques": 0,
+      "impressoes": 2,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "remedios caseros para la infección urinaria",
+      "url": "https://brasmed.es/remedios-caseros-infeccion-de-orina/",
+      "posicao": 55,
+      "cliques": 0,
+      "impressoes": 2,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "sintoma artrite",
+      "url": "https://brasmed.es/artritis-reumatoide-sintomas/",
+      "posicao": 99,
+      "cliques": 0,
+      "impressoes": 2,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "sintomas artritis reumatoide",
+      "url": "https://brasmed.es/artritis-reumatoide-sintomas/",
+      "posicao": 95.5,
+      "cliques": 0,
+      "impressoes": 2,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "sintomas infeccion orina",
+      "url": "https://brasmed.es/infeccion-de-orina-sintomas-causas-tratamiento/",
+      "posicao": 66.5,
+      "cliques": 0,
+      "impressoes": 2,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "site:tinnitus.tips",
+      "url": "https://brasmed.es/que-es-el-tinnitus/",
+      "posicao": 1,
+      "cliques": 0,
+      "impressoes": 2,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "tratamiento varices precio",
+      "url": "https://brasmed.es/tag/precio/",
+      "posicao": 84.5,
+      "cliques": 0,
+      "impressoes": 2,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "varicentro precios",
+      "url": "https://brasmed.es/quitar-varices-precio/",
+      "posicao": 18,
+      "cliques": 0,
+      "impressoes": 2,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "vitaminas para la memoria en adultos",
+      "url": "https://brasmed.es/vitaminas-para-la-memoria/",
+      "posicao": 53,
+      "cliques": 0,
+      "impressoes": 2,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "¿qué ejercicios no hacer con bursitis de cadera?",
+      "url": "https://brasmed.es/artrosis-de-cadera-ejercicios-prohibidos/",
+      "posicao": 69,
       "cliques": 0,
       "impressoes": 2,
       "ctr": 0,
@@ -1258,17 +2065,125 @@
       "volume": null
     },
     {
-      "keyword": "artritis reumatoide sintomas",
-      "url": "https://brasmed.es/artritis-reumatoide-sintomas/",
-      "posicao": 94,
+      "keyword": "anisakis cura",
+      "url": "https://brasmed.es/anisakis-sintomas/",
+      "posicao": 85,
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
       "volume": null
     },
     {
-      "keyword": "artrosis lumbar ejercicios prohibidos",
-      "url": "https://brasmed.es/artrosis-de-cadera-ejercicios-prohibidos/",
+      "keyword": "anisakis en humanos",
+      "url": "https://brasmed.es/anisakis-sintomas/",
+      "posicao": 86,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "arañas vasculares cara precio",
+      "url": "https://brasmed.es/tag/precio/",
+      "posicao": 10,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "arrugas frente eliminar",
+      "url": "https://brasmed.es/antiarrugas-frente-guia-practica/",
+      "posicao": 47,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "artritis cadera sintomas",
+      "url": "https://brasmed.es/sintomas-artrosis-cadera/",
+      "posicao": 93,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "artrosis sintomas",
+      "url": "https://brasmed.es/que-es-la-artrosis/",
+      "posicao": 75,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "cartilagos que es",
+      "url": "https://brasmed.es/cartilago-cuidados-rodilla/",
+      "posicao": 50,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "causas de hongos en los pies",
+      "url": "https://brasmed.es/hongos-en-el-pie-sintomas-causas-tratamiento/",
+      "posicao": 64,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "cirugía vascular precio",
+      "url": "https://brasmed.es/quitar-aranas-vasculares-precio/",
+      "posicao": 30,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "como quitar el mal de orin remedios caseros",
+      "url": "https://brasmed.es/remedios-caseros-infeccion-de-orina/",
+      "posicao": 66,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "como quitar infección de orina rapido",
+      "url": "https://brasmed.es/remedios-caseros-infeccion-de-orina/",
+      "posicao": 47,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "como quitar infección de orina rápido remedios caseros",
+      "url": "https://brasmed.es/remedios-caseros-infeccion-de-orina/",
+      "posicao": 33,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "como saber si tengo otitis",
+      "url": "https://brasmed.es/sintomas-otitis/",
+      "posicao": 79,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "como saber si tengo reumatismo",
+      "url": "https://brasmed.es/artritis-reumatoide-sintomas/",
       "posicao": 80,
       "cliques": 0,
       "impressoes": 1,
@@ -1276,27 +2191,18 @@
       "volume": null
     },
     {
-      "keyword": "beneficios medias compresion",
-      "url": "https://brasmed.es/para-que-sirven-las-medias-de-compresion/",
-      "posicao": 69,
+      "keyword": "crema antiarrugas frente",
+      "url": "https://brasmed.es/antiarrugas-frente-guia-practica/",
+      "posicao": 23,
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
       "volume": null
     },
     {
-      "keyword": "calcetines compresivos para que sirven",
-      "url": "https://brasmed.es/para-que-sirven-las-medias-de-compresion/",
-      "posicao": 94,
-      "cliques": 0,
-      "impressoes": 1,
-      "ctr": 0,
-      "volume": null
-    },
-    {
-      "keyword": "causas ronquidos",
-      "url": "https://brasmed.es/ronquidos-causas-tratamiento-cuando-consultar-medico/",
-      "posicao": 15,
+      "keyword": "crema arrugas frente",
+      "url": "https://brasmed.es/antiarrugas-frente-guia-practica/",
+      "posicao": 25,
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
@@ -1312,9 +2218,171 @@
       "volume": null
     },
     {
+      "keyword": "cura calvicie",
+      "url": "https://brasmed.es/minoxidil-para-el-pelo/",
+      "posicao": 20,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "desgaste de rodilla tratamiento natural",
+      "url": "https://brasmed.es/remedios-artrosis-rodilla/",
+      "posicao": 3,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "dolor cadera derecha",
+      "url": "https://brasmed.es/dolor-cadera-derecha-causas-sintomas-tratamiento/",
+      "posicao": 61,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "dolor de garganta y oido",
+      "url": "https://brasmed.es/dolor-de-garganta-y-oido/",
+      "posicao": 61,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
       "keyword": "dolor de garganta y oidos tapados",
       "url": "https://brasmed.es/dolor-de-garganta-y-oido/",
       "posicao": 63,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "dolor de oido y cuello",
+      "url": "https://brasmed.es/dolor-de-garganta-y-oido/",
+      "posicao": 69,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "dolor de oído izquierdo y garganta",
+      "url": "https://brasmed.es/dolor-de-garganta-y-oido/",
+      "posicao": 70,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "dolor de oído y garganta lado izquierdo",
+      "url": "https://brasmed.es/dolor-de-garganta-y-oido/",
+      "posicao": 61,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "dolor en la articulacion",
+      "url": "https://brasmed.es/dolor-articular-causas-sintomas/",
+      "posicao": 84,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "dolor en las articulaciones causas",
+      "url": "https://brasmed.es/dolor-articular-causas-sintomas/",
+      "posicao": 81,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "dolor en todas las articulaciones del cuerpo",
+      "url": "https://brasmed.es/dolor-articular-causas-sintomas/",
+      "posicao": 88,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "dolores articulaciones",
+      "url": "https://brasmed.es/dolor-articular-causas-sintomas/",
+      "posicao": 84,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "dolores articulares",
+      "url": "https://brasmed.es/dolor-articular-causas-sintomas/",
+      "posicao": 92,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "edema en pies",
+      "url": "https://brasmed.es/por-que-se-hinchan-los-pies/",
+      "posicao": 86,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "eliminar arrugas frente",
+      "url": "https://brasmed.es/antiarrugas-frente-guia-practica/",
+      "posicao": 13,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "eliminar varices bilbao precio",
+      "url": "https://brasmed.es/quitar-varices-precio/",
+      "posicao": 86,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "eliminar varices bilbao precio",
+      "url": "https://brasmed.es/tag/precio/",
+      "posicao": 97,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "eliminar varices precio",
+      "url": "https://brasmed.es/quitar-aranas-vasculares-precio/",
+      "posicao": 78,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "eliminar varices precio",
+      "url": "https://brasmed.es/quitar-varices-precio/",
+      "posicao": 43,
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
@@ -1330,9 +2398,54 @@
       "volume": null
     },
     {
-      "keyword": "enfermedad del sueño sintomas",
+      "keyword": "eliminar varices sin cirugía precios",
+      "url": "https://brasmed.es/tag/precio/",
+      "posicao": 29,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "enfermedad del trastorno del sueño",
       "url": "https://brasmed.es/trastorno-del-sueno-sintomas-causas-tratamiento/",
-      "posicao": 10,
+      "posicao": 41,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "es peligroso tener los pies hinchados",
+      "url": "https://brasmed.es/por-que-se-hinchan-los-pies/",
+      "posicao": 80,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "gonartrosis",
+      "url": "https://brasmed.es/gonartrosis-sintomas-grados-tratamiento/",
+      "posicao": 90,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "hongo en el pie",
+      "url": "https://brasmed.es/hongos-en-el-pie-sintomas-causas-tratamiento/",
+      "posicao": 87,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "hongo en la planta del pie",
+      "url": "https://brasmed.es/hongos-en-el-pie-sintomas-causas-tratamiento/",
+      "posicao": 96,
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
@@ -1348,6 +2461,213 @@
       "volume": null
     },
     {
+      "keyword": "hongo en planta de los pies",
+      "url": "https://brasmed.es/hongos-en-el-pie-sintomas-causas-tratamiento/",
+      "posicao": 91,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "hongo en planta del pie",
+      "url": "https://brasmed.es/hongos-en-el-pie-sintomas-causas-tratamiento/",
+      "posicao": 88,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "hongo entre los dedos del pie",
+      "url": "https://brasmed.es/hongos-en-el-pie-sintomas-causas-tratamiento/",
+      "posicao": 76,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "hongos de pie",
+      "url": "https://brasmed.es/hongos-en-el-pie-sintomas-causas-tratamiento/",
+      "posicao": 69,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "hongos en el pie",
+      "url": "https://brasmed.es/hongos-en-el-pie-sintomas-causas-tratamiento/",
+      "posicao": 63,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "hongos en la planta del pie",
+      "url": "https://brasmed.es/hongos-en-el-pie-sintomas-causas-tratamiento/",
+      "posicao": 90,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "hongos en los dedos delos pies",
+      "url": "https://brasmed.es/hongos-en-el-pie-sintomas-causas-tratamiento/",
+      "posicao": 87,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "hongos en los pies entre los dedos",
+      "url": "https://brasmed.es/hongos-en-el-pie-sintomas-causas-tratamiento/",
+      "posicao": 83,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "hongos entre los dedos delos pies",
+      "url": "https://brasmed.es/hongos-en-el-pie-sintomas-causas-tratamiento/",
+      "posicao": 89,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "hongos planta del pie",
+      "url": "https://brasmed.es/hongos-en-el-pie-sintomas-causas-tratamiento/",
+      "posicao": 87,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "infeccion de orina mujer",
+      "url": "https://brasmed.es/infeccion-de-orina-sintomas-causas-tratamiento/",
+      "posicao": 29,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "infeccion de orina remedios",
+      "url": "https://brasmed.es/remedios-caseros-infeccion-de-orina/",
+      "posicao": 42,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "infeccion en oidos sintomas",
+      "url": "https://brasmed.es/sintomas-otitis/",
+      "posicao": 80,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "infeccion urinaria remedios caseros vinagre",
+      "url": "https://brasmed.es/remedios-caseros-infeccion-de-orina/",
+      "posicao": 65,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "infección de orina sintomas",
+      "url": "https://brasmed.es/infeccion-de-orina-sintomas-causas-tratamiento/",
+      "posicao": 80,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "kala azar",
+      "url": "https://brasmed.es/tag/kala-azar/",
+      "posicao": 39,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "la otitis da fiebre",
+      "url": "https://brasmed.es/sintomas-otitis/",
+      "posicao": 83,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "la otitis es dolorosa",
+      "url": "https://brasmed.es/sintomas-otitis/",
+      "posicao": 88,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "las medias de compresión son buenas",
+      "url": "https://brasmed.es/para-que-sirven-las-medias-de-compresion/",
+      "posicao": 93,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "láser arañas vasculares cara precio",
+      "url": "https://brasmed.es/quitar-aranas-vasculares-precio/",
+      "posicao": 32,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "láser endovenoso precio",
+      "url": "https://brasmed.es/quitar-varices-precio/",
+      "posicao": 7,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "medicamento para oxiuros",
+      "url": "https://brasmed.es/oxiuros-tratamiento/",
+      "posicao": 69,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "mejores suplementos para la memoria",
+      "url": "https://brasmed.es/vitaminas-para-la-memoria/",
+      "posicao": 84,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
       "keyword": "mmhg que significa",
       "url": "https://brasmed.es/tag/mmhg/",
       "posicao": 91,
@@ -1357,9 +2677,153 @@
       "volume": null
     },
     {
+      "keyword": "no dormir para regular el sueño",
+      "url": "https://brasmed.es/no-puedo-dormir-que-hacer/",
+      "posicao": 61,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "no poder dormir en toda la noche",
+      "url": "https://brasmed.es/no-puedo-dormir-que-hacer/",
+      "posicao": 84,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
       "keyword": "no puedo dormir",
       "url": "https://brasmed.es/no-puedo-dormir-que-hacer/",
       "posicao": 81,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "operacion de varices precio",
+      "url": "https://brasmed.es/quitar-varices-precio/",
+      "posicao": 37,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "otitis",
+      "url": "https://brasmed.es/sintomas-otitis/",
+      "posicao": 20,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "oxiuriasis tratamiento",
+      "url": "https://brasmed.es/oxiuros-tratamiento/",
+      "posicao": 71,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "oxiuros en adultos causas",
+      "url": "https://brasmed.es/oxiuros-tratamiento/",
+      "posicao": 125,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "oxiuros tratamento",
+      "url": "https://brasmed.es/oxiuros-tratamiento/",
+      "posicao": 90,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "oxiuros tratamiento",
+      "url": "https://brasmed.es/oxiuros-tratamiento/",
+      "posicao": 83,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "oxyuris vermicularis",
+      "url": "https://brasmed.es/oxiuros-tratamiento/",
+      "posicao": 81,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "pastillas concentración estudiar",
+      "url": "https://brasmed.es/suplementos-para-estudiar/",
+      "posicao": 65,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "pastillas para la memoria estudiantes",
+      "url": "https://brasmed.es/suplementos-para-estudiar/",
+      "posicao": 86,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "pie hongo",
+      "url": "https://brasmed.es/hongos-en-el-pie-sintomas-causas-tratamiento/",
+      "posicao": 90,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "pies hinchados en personas mayores",
+      "url": "https://brasmed.es/por-que-se-hinchan-los-pies/",
+      "posicao": 90,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "pies inflamados",
+      "url": "https://brasmed.es/por-que-se-hinchan-los-pies/",
+      "posicao": 76,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "por las noches no puedo dormir",
+      "url": "https://brasmed.es/no-puedo-dormir-que-hacer/",
+      "posicao": 72,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "porque duelen las articulaciones",
+      "url": "https://brasmed.es/dolor-articular-causas-sintomas/",
+      "posicao": 99,
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
@@ -1384,6 +2848,33 @@
       "volume": null
     },
     {
+      "keyword": "problemas para dormir solución",
+      "url": "https://brasmed.es/no-puedo-dormir-que-hacer/",
+      "posicao": 95,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "que es la tendinitis en la rodilla",
+      "url": "https://brasmed.es/tendinitis-en-la-rodilla/",
+      "posicao": 89,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "que es tendinitis en la rodilla",
+      "url": "https://brasmed.es/tendinitis-en-la-rodilla/",
+      "posicao": 84,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
       "keyword": "que hacer cuando no puedes dormir",
       "url": "https://brasmed.es/no-puedo-dormir-que-hacer/",
       "posicao": 89,
@@ -1393,45 +2884,54 @@
       "volume": null
     },
     {
-      "keyword": "quitar arañas vasculares cara precio",
-      "url": "https://brasmed.es/quitar-aranas-vasculares-precio/",
-      "posicao": 15,
+      "keyword": "que tomar para la memoria",
+      "url": "https://brasmed.es/vitaminas-para-la-memoria/",
+      "posicao": 64,
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
       "volume": null
     },
     {
-      "keyword": "quitar arañas vasculares madrid precio",
-      "url": "https://brasmed.es/quitar-aranas-vasculares-precio/",
-      "posicao": 25,
+      "keyword": "que vitamina es buena para la memoria",
+      "url": "https://brasmed.es/vitaminas-para-la-memoria/",
+      "posicao": 61,
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
       "volume": null
     },
     {
-      "keyword": "quitar arañas vasculares precio",
-      "url": "https://brasmed.es/quitar-aranas-vasculares-precio/",
-      "posicao": 19,
+      "keyword": "que vitamina es bueno para la memoria",
+      "url": "https://brasmed.es/vitaminas-para-la-memoria/",
+      "posicao": 66,
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
       "volume": null
     },
     {
-      "keyword": "quitar arañas vasculares seguridad social",
+      "keyword": "quitar varices precio",
       "url": "https://brasmed.es/quitar-aranas-vasculares-precio/",
-      "posicao": 12,
+      "posicao": 75,
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
       "volume": null
     },
     {
-      "keyword": "quitar varices precio madrid",
-      "url": "https://brasmed.es/quitar-varices-precio/",
-      "posicao": 25,
+      "keyword": "quitar varices precio",
+      "url": "https://brasmed.es/tag/precio/",
+      "posicao": 9,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "quitar venas nariz precio",
+      "url": "https://brasmed.es/quitar-venitas-cara-precio/",
+      "posicao": 11,
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
@@ -1447,18 +2947,108 @@
       "volume": null
     },
     {
-      "keyword": "quitar verices madrid precio",
-      "url": "https://brasmed.es/quitar-varices-precio/",
-      "posicao": 35,
+      "keyword": "quitar venitas de la cara precio",
+      "url": "https://brasmed.es/quitar-venitas-cara-precio/",
+      "posicao": 9,
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
       "volume": null
     },
     {
-      "keyword": "remedios caseros para la infección urinaria",
+      "keyword": "rehabilitación tendinitis hombro",
+      "url": "https://brasmed.es/ejercicios-tendinitis-hombro/",
+      "posicao": 86,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "rellenar arrugas frente",
+      "url": "https://brasmed.es/antiarrugas-frente-guia-practica/",
+      "posicao": 98,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "remedio natural para la infección de orina",
       "url": "https://brasmed.es/remedios-caseros-infeccion-de-orina/",
-      "posicao": 53,
+      "posicao": 40,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "remedio para dor ombro",
+      "url": "https://brasmed.es/tendinitis-hombro-tratamiento/",
+      "posicao": 6,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "remedio para giardia",
+      "url": "https://brasmed.es/giardia-lamblia-tratamiento/",
+      "posicao": 61,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "remedios caseros infeccion orina",
+      "url": "https://brasmed.es/remedios-caseros-infeccion-de-orina/",
+      "posicao": 38,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "remedios caseros mal de orina",
+      "url": "https://brasmed.es/remedios-caseros-infeccion-de-orina/",
+      "posicao": 37,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "remedios caseros para el mal de orín",
+      "url": "https://brasmed.es/remedios-caseros-infeccion-de-orina/",
+      "posicao": 31,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "remedios naturales para infección de orina",
+      "url": "https://brasmed.es/remedios-caseros-infeccion-de-orina/",
+      "posicao": 38,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "remedios naturales para la infección de orina",
+      "url": "https://brasmed.es/remedios-caseros-infeccion-de-orina/",
+      "posicao": 39,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "rodilla tendinitis",
+      "url": "https://brasmed.es/tendinitis-en-la-rodilla/",
+      "posicao": 83,
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
@@ -1474,7 +3064,16 @@
       "volume": null
     },
     {
-      "keyword": "sintoma artrite",
+      "keyword": "signos y sintomas de artritis reumatoide",
+      "url": "https://brasmed.es/artritis-reumatoide-sintomas/",
+      "posicao": 96,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "sintomas de artritis reumatoide",
       "url": "https://brasmed.es/artritis-reumatoide-sintomas/",
       "posicao": 99,
       "cliques": 0,
@@ -1483,17 +3082,53 @@
       "volume": null
     },
     {
-      "keyword": "suplementos para la memoria",
-      "url": "https://brasmed.es/vitaminas-para-la-memoria/",
-      "posicao": 84,
+      "keyword": "sintomas hongos en los pies",
+      "url": "https://brasmed.es/hongos-en-el-pie-sintomas-causas-tratamiento/",
+      "posicao": 74,
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
       "volume": null
     },
     {
-      "keyword": "tinnitus",
+      "keyword": "sintomas oido medio",
+      "url": "https://brasmed.es/sintomas-otitis/",
+      "posicao": 14,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "site:tinnitus.com.tw",
       "url": "https://brasmed.es/que-es-el-tinnitus/",
+      "posicao": 1,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "site:tinnitus.org",
+      "url": "https://brasmed.es/que-es-el-tinnitus/",
+      "posicao": 1,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "tendinitis del hombro tratamiento",
+      "url": "https://brasmed.es/tendinitis-hombro-tratamiento/",
+      "posicao": 68,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "tendones de rodilla inflamados",
+      "url": "https://brasmed.es/tendinitis-en-la-rodilla/",
       "posicao": 93,
       "cliques": 0,
       "impressoes": 1,
@@ -1501,18 +3136,108 @@
       "volume": null
     },
     {
-      "keyword": "tratamiento varices madrid precio",
-      "url": "https://brasmed.es/quitar-varices-precio/",
-      "posicao": 81,
+      "keyword": "tinnitua",
+      "url": "https://brasmed.es/que-es-el-tinnitus/",
+      "posicao": 84,
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
       "volume": null
     },
     {
-      "keyword": "vitaminas para ayudar a la memoria",
+      "keyword": "tipo de hongos en la planta del pie",
+      "url": "https://brasmed.es/hongos-en-el-pie-sintomas-causas-tratamiento/",
+      "posicao": 92,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "tipos de hongos en los pies",
+      "url": "https://brasmed.es/hongos-en-el-pie-sintomas-causas-tratamiento/",
+      "posicao": 89,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "trastornos del sueño",
+      "url": "https://brasmed.es/trastorno-del-sueno-sintomas-causas-tratamiento/",
+      "posicao": 27,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "tratamiento hombro doloroso",
+      "url": "https://brasmed.es/dolor-de-hombro-causas-sintomas-tratamiento/",
+      "posicao": 62,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "tratamiento para varices y arañitas precio",
+      "url": "https://brasmed.es/quitar-aranas-vasculares-precio/",
+      "posicao": 10,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "tratamiento varices precio",
+      "url": "https://brasmed.es/quitar-varices-precio/",
+      "posicao": 67,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "varices sintomas",
+      "url": "https://brasmed.es/que-son-las-varices/",
+      "posicao": 97,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "varitek bilbao precios",
+      "url": "https://brasmed.es/quitar-varices-precio/",
+      "posicao": 75,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "venitas cara",
+      "url": "https://brasmed.es/quitar-venitas-cara-precio/",
+      "posicao": 91,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "vitamina para memoria",
       "url": "https://brasmed.es/vitaminas-para-la-memoria/",
-      "posicao": 64,
+      "posicao": 51,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "vitaminas para la memoria",
+      "url": "https://brasmed.es/vitaminas-para-la-memoria/",
+      "posicao": 61,
       "cliques": 0,
       "impressoes": 1,
       "ctr": 0,
@@ -1526,6 +3251,15 @@
       "impressoes": 1,
       "ctr": 0,
       "volume": null
+    },
+    {
+      "keyword": "vitaminas para la memoria y concentración",
+      "url": "https://brasmed.es/vitaminas-para-la-memoria/",
+      "posicao": 89,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
     }
   ],
   "bing": {
@@ -1533,6 +3267,10 @@
     "impressoes": 0
   },
   "kw_principal": {
+    "https://brasmed.es/crema-artroflex-dolor-muscular/": {
+      "kw": "dolor muscular",
+      "vol": 1600
+    },
     "https://brasmed.es/tendinitis-rotuliana-causas-ejercicios-artroflex-active/": {
       "kw": "tendinitis rotuliana",
       "vol": 5400
@@ -1558,7 +3296,7 @@
       "vol": 5400
     },
     "https://brasmed.es/guias-compra-salud-bienestar-2027/": {
-      "kw": "mejores guías de compra de salud y bienestar 2027",
+      "kw": "guías de compra de salud y bienestar 2027",
       "vol": 0
     },
     "https://brasmed.es/giardia-lamblia-tratamiento/": {
@@ -1797,21 +3535,48 @@
   "oportunidades": [
     {
       "tipo": "quase_topo",
-      "keyword": "quitar venas nariz precio",
+      "keyword": "quitar arañas vasculares seguridad social",
       "url": "https://brasmed.es/quitar-aranas-vasculares-precio/",
-      "posicao": 7.5,
+      "posicao": 13.2,
+      "impressoes": 4,
+      "volume": null,
+      "acao": "Esta em 13o. Melhorar o post com os termos e perguntas que os concorrentes do topo cobrem, resposta direta no inicio e FAQ. Subir para o top 3 pode multiplicar os cliques."
+    },
+    {
+      "tipo": "quase_topo",
+      "keyword": "síntomas en la piel leishmaniosis",
+      "url": "https://brasmed.es/leishmania-sintomas/",
+      "posicao": 16.5,
+      "impressoes": 4,
+      "volume": null,
+      "acao": "Esta em 16o. Melhorar o post com os termos e perguntas que os concorrentes do topo cobrem, resposta direta no inicio e FAQ. Subir para o top 3 pode multiplicar os cliques."
+    },
+    {
+      "tipo": "quase_topo",
+      "keyword": "cartílago",
+      "url": "https://brasmed.es/cartilago-cuidados-rodilla/",
+      "posicao": 8.5,
       "impressoes": 2,
       "volume": null,
       "acao": "Esta em 8o. Melhorar o post com os termos e perguntas que os concorrentes do topo cobrem, resposta direta no inicio e FAQ. Subir para o top 3 pode multiplicar os cliques."
     },
     {
       "tipo": "quase_topo",
-      "keyword": "causas ronquidos",
-      "url": "https://brasmed.es/ronquidos-causas-tratamiento-cuando-consultar-medico/",
-      "posicao": 15,
-      "impressoes": 1,
+      "keyword": "cirugia varices precio",
+      "url": "https://brasmed.es/quitar-varices-precio/",
+      "posicao": 19,
+      "impressoes": 2,
       "volume": null,
-      "acao": "Esta em 15o. Melhorar o post com os termos e perguntas que os concorrentes do topo cobrem, resposta direta no inicio e FAQ. Subir para o top 3 pode multiplicar os cliques."
+      "acao": "Esta em 19o. Melhorar o post com os termos e perguntas que os concorrentes do topo cobrem, resposta direta no inicio e FAQ. Subir para o top 3 pode multiplicar os cliques."
+    },
+    {
+      "tipo": "quase_topo",
+      "keyword": "quitar venitas de la cara precio",
+      "url": "https://brasmed.es/tag/precio/",
+      "posicao": 16,
+      "impressoes": 2,
+      "volume": null,
+      "acao": "Esta em 16o. Melhorar o post com os termos e perguntas que os concorrentes do topo cobrem, resposta direta no inicio e FAQ. Subir para o top 3 pode multiplicar os cliques."
     },
     {
       "tipo": "quase_topo",
@@ -1824,30 +3589,46 @@
     },
     {
       "tipo": "quase_topo",
-      "keyword": "enfermedad del sueño sintomas",
-      "url": "https://brasmed.es/trastorno-del-sueno-sintomas-causas-tratamiento/",
-      "posicao": 10,
+      "keyword": "cura calvicie",
+      "url": "https://brasmed.es/minoxidil-para-el-pelo/",
+      "posicao": 20,
       "impressoes": 1,
       "volume": null,
-      "acao": "Esta em 10o. Melhorar o post com os termos e perguntas que os concorrentes do topo cobrem, resposta direta no inicio e FAQ. Subir para o top 3 pode multiplicar os cliques."
+      "acao": "Esta em 20o. Melhorar o post com os termos e perguntas que os concorrentes do topo cobrem, resposta direta no inicio e FAQ. Subir para o top 3 pode multiplicar os cliques."
     },
     {
       "tipo": "quase_topo",
-      "keyword": "precio microespuma varices",
-      "url": "https://brasmed.es/quitar-varices-precio/",
-      "posicao": 18,
+      "keyword": "eliminar arrugas frente",
+      "url": "https://brasmed.es/antiarrugas-frente-guia-practica/",
+      "posicao": 13,
       "impressoes": 1,
       "volume": null,
-      "acao": "Esta em 18o. Melhorar o post com os termos e perguntas que os concorrentes do topo cobrem, resposta direta no inicio e FAQ. Subir para o top 3 pode multiplicar os cliques."
+      "acao": "Esta em 13o. Melhorar o post com os termos e perguntas que os concorrentes do topo cobrem, resposta direta no inicio e FAQ. Subir para o top 3 pode multiplicar os cliques."
     },
     {
       "tipo": "quase_topo",
-      "keyword": "signos de alarma otitis",
+      "keyword": "otitis",
       "url": "https://brasmed.es/sintomas-otitis/",
-      "posicao": 8,
+      "posicao": 20,
       "impressoes": 1,
       "volume": null,
-      "acao": "Esta em 8o. Melhorar o post com os termos e perguntas que os concorrentes do topo cobrem, resposta direta no inicio e FAQ. Subir para o top 3 pode multiplicar os cliques."
+      "acao": "Esta em 20o. Melhorar o post com os termos e perguntas que os concorrentes do topo cobrem, resposta direta no inicio e FAQ. Subir para o top 3 pode multiplicar os cliques."
+    },
+    {
+      "tipo": "quase_topo",
+      "keyword": "quitar venas nariz precio",
+      "url": "https://brasmed.es/quitar-venitas-cara-precio/",
+      "posicao": 11,
+      "impressoes": 1,
+      "volume": null,
+      "acao": "Esta em 11o. Melhorar o post com os termos e perguntas que os concorrentes do topo cobrem, resposta direta no inicio e FAQ. Subir para o top 3 pode multiplicar os cliques."
+    },
+    {
+      "tipo": "sem_trafego",
+      "keyword": null,
+      "url": "https://brasmed.es/crema-artroflex-dolor-muscular/",
+      "posicao": null,
+      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
     },
     {
       "tipo": "sem_trafego",
@@ -1860,13 +3641,6 @@
       "tipo": "sem_trafego",
       "keyword": null,
       "url": "https://brasmed.es/rodilla-dolor-causas-cuando-preocuparse/",
-      "posicao": null,
-      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
-    },
-    {
-      "tipo": "sem_trafego",
-      "keyword": null,
-      "url": "https://brasmed.es/cartilago-cuidados-rodilla/",
       "posicao": null,
       "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
     },
@@ -1887,28 +3661,7 @@
     {
       "tipo": "sem_trafego",
       "keyword": null,
-      "url": "https://brasmed.es/gonartrosis-sintomas-grados-tratamiento/",
-      "posicao": null,
-      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
-    },
-    {
-      "tipo": "sem_trafego",
-      "keyword": null,
       "url": "https://brasmed.es/guias-compra-salud-bienestar-2027/",
-      "posicao": null,
-      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
-    },
-    {
-      "tipo": "sem_trafego",
-      "keyword": null,
-      "url": "https://brasmed.es/giardia-lamblia-tratamiento/",
-      "posicao": null,
-      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
-    },
-    {
-      "tipo": "sem_trafego",
-      "keyword": null,
-      "url": "https://brasmed.es/antiarrugas-frente-guia-practica/",
       "posicao": null,
       "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
     },
@@ -1922,13 +3675,6 @@
     {
       "tipo": "sem_trafego",
       "keyword": null,
-      "url": "https://brasmed.es/sintomas-artrosis-cadera/",
-      "posicao": null,
-      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
-    },
-    {
-      "tipo": "sem_trafego",
-      "keyword": null,
       "url": "https://brasmed.es/meditacion-para-principiantes-guia-paso-a-paso/",
       "posicao": null,
       "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
@@ -1936,28 +3682,7 @@
     {
       "tipo": "sem_trafego",
       "keyword": null,
-      "url": "https://brasmed.es/ejercicios-tendinitis-hombro/",
-      "posicao": null,
-      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
-    },
-    {
-      "tipo": "sem_trafego",
-      "keyword": null,
-      "url": "https://brasmed.es/que-son-las-varices/",
-      "posicao": null,
-      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
-    },
-    {
-      "tipo": "sem_trafego",
-      "keyword": null,
       "url": "https://brasmed.es/limpieza-de-oidos-guia-segura/",
-      "posicao": null,
-      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
-    },
-    {
-      "tipo": "sem_trafego",
-      "keyword": null,
-      "url": "https://brasmed.es/dolor-de-hombro-causas-sintomas-tratamiento/",
       "posicao": null,
       "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
     },
@@ -1978,13 +3703,6 @@
     {
       "tipo": "sem_trafego",
       "keyword": null,
-      "url": "https://brasmed.es/dolor-cadera-derecha-causas-sintomas-tratamiento/",
-      "posicao": null,
-      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
-    },
-    {
-      "tipo": "sem_trafego",
-      "keyword": null,
       "url": "https://brasmed.es/dolor-detras-de-la-rodilla-causas-tratamiento/",
       "posicao": null,
       "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
@@ -1999,13 +3717,6 @@
     {
       "tipo": "sem_trafego",
       "keyword": null,
-      "url": "https://brasmed.es/tendinitis-en-la-rodilla/",
-      "posicao": null,
-      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
-    },
-    {
-      "tipo": "sem_trafego",
-      "keyword": null,
       "url": "https://brasmed.es/granos-en-la-cara-causas-acne-cuidar-piel/",
       "posicao": null,
       "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
@@ -2014,13 +3725,6 @@
       "tipo": "sem_trafego",
       "keyword": null,
       "url": "https://brasmed.es/hongos-en-las-unas-de-los-pies/",
-      "posicao": null,
-      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
-    },
-    {
-      "tipo": "sem_trafego",
-      "keyword": null,
-      "url": "https://brasmed.es/que-es-la-artrosis/",
       "posicao": null,
       "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
     },
@@ -2055,21 +3759,7 @@
     {
       "tipo": "sem_trafego",
       "keyword": null,
-      "url": "https://brasmed.es/por-que-se-hinchan-los-pies/",
-      "posicao": null,
-      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
-    },
-    {
-      "tipo": "sem_trafego",
-      "keyword": null,
       "url": "https://brasmed.es/remedios-caseros-circulacion-sangre/",
-      "posicao": null,
-      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
-    },
-    {
-      "tipo": "sem_trafego",
-      "keyword": null,
-      "url": "https://brasmed.es/suplementos-para-estudiar/",
       "posicao": null,
       "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
     },
@@ -2084,6 +3774,62 @@
       "tipo": "sem_trafego",
       "keyword": null,
       "url": "https://brasmed.es/hemorroides-sintomas-tipos-tratamiento/",
+      "posicao": null,
+      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
+    },
+    {
+      "tipo": "sem_trafego",
+      "keyword": null,
+      "url": "https://brasmed.es/psoriasis-que-es-sintomas-rutina-cuidado/",
+      "posicao": null,
+      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
+    },
+    {
+      "tipo": "sem_trafego",
+      "keyword": null,
+      "url": "https://brasmed.es/ejercicios-para-el-dolor-de-rodilla/",
+      "posicao": null,
+      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
+    },
+    {
+      "tipo": "sem_trafego",
+      "keyword": null,
+      "url": "https://brasmed.es/mejor-tratamiento-caida-cabello-mujer/",
+      "posicao": null,
+      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
+    },
+    {
+      "tipo": "sem_trafego",
+      "keyword": null,
+      "url": "https://brasmed.es/mejores-cremas-antiarrugas-2026/",
+      "posicao": null,
+      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
+    },
+    {
+      "tipo": "sem_trafego",
+      "keyword": null,
+      "url": "https://brasmed.es/como-dormir-rapido/",
+      "posicao": null,
+      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
+    },
+    {
+      "tipo": "sem_trafego",
+      "keyword": null,
+      "url": "https://brasmed.es/vejiga-hiperactiva-sintomas-causas-tratamiento/",
+      "posicao": null,
+      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
+    },
+    {
+      "tipo": "sem_trafego",
+      "keyword": null,
+      "url": "https://brasmed.es/olistic-mujer-opiniones-precio-ingredientes/",
+      "posicao": null,
+      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
+    },
+    {
+      "tipo": "sem_trafego",
+      "keyword": null,
+      "url": "https://brasmed.es/varices-sintomas-causas-tratamiento/",
       "posicao": null,
       "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
     }

@@ -1,12 +1,7 @@
 {
-  "atualizado": "2026-12-20T16:11:49",
+  "atualizado": "2026-12-21T02:46:53",
   "site": "https://mywebsiteofficial.com/",
   "serie": [
-    {
-      "data": "2026-09-20",
-      "cliques": 0,
-      "impressoes": 0
-    },
     {
       "data": "2026-09-21",
       "cliques": 0,
@@ -451,6 +446,11 @@
       "data": "2026-12-18",
       "cliques": 0,
       "impressoes": 0
+    },
+    {
+      "data": "2026-12-19",
+      "cliques": 0,
+      "impressoes": 0
     }
   ],
   "totais": {
@@ -526,17 +526,17 @@
     },
     {
       "data": "2026-10-09",
-      "keyword": "glucotonic official",
-      "cliques": 0,
-      "impressoes": 1,
-      "posicao": 9
-    },
-    {
-      "data": "2026-10-09",
       "keyword": "glucotonic official website",
       "cliques": 0,
       "impressoes": 1,
       "posicao": 8
+    },
+    {
+      "data": "2026-10-09",
+      "keyword": "glucotonic official",
+      "cliques": 0,
+      "impressoes": 1,
+      "posicao": 9
     }
   ],
   "paginas_dia": [
@@ -603,9 +603,9 @@
     }
   ],
   "rastreamento": {
-    "data": "2026-12-19",
+    "data": "2026-12-20",
     "paginas_no_indice": 71,
-    "rastreadas": 10,
+    "rastreadas": 26,
     "erros": 0,
     "bloqueadas_robots": 0,
     "links_recebidos": 4
@@ -613,6 +613,6 @@
   "cota_envio": {
     "__type": "UrlSubmissionQuota:#Microsoft.Bing.Webmaster.Api",
     "DailyQuota": 100,
-    "MonthlyQuota": 1200
+    "MonthlyQuota": 1100
   }
 }
