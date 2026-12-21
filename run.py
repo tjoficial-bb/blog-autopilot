@@ -1369,7 +1369,7 @@ def main() -> None:
         from autopilot.wordpress import WordPress as _WP3
         _pub = (args.kw or "").split(":", 1)[1].strip()
         for key, b in blogs.items():
-            if key != args.blog:
+            if key == "desentupebh" or (args.blog not in (None, "", "todos") and key != args.blog):
                 continue
             try:
                 rr = _WP3(b).session.post(f"{b.url.rstrip('/')}/wp-json/autopilot/v1/config", json={"adsense_pub": _pub}, timeout=60)
