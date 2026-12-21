@@ -1374,6 +1374,10 @@ def main() -> None:
             try:
                 rr = _WP3(b).session.post(f"{b.url.rstrip('/')}/wp-json/autopilot/v1/config", json={"adsense_pub": _pub}, timeout=60)
                 print(f"[{key}] adsense-ligar: {rr.status_code}", flush=True)
+                import requests as _rq3
+                for _u in (b.url.rstrip("/") + "/?x=" + _pub[-4:], b.url.rstrip("/") + "/ads.txt"):
+                    _t = _rq3.get(_u, timeout=30, headers={"User-Agent": "Mozilla/5.0"})
+                    print(f"[{key}] {_u} -> {_t.status_code} adsbygoogle={'adsbygoogle.js' in _t.text} pub={_pub in _t.text}", flush=True)
             except Exception as e:  # noqa: BLE001
                 print(f"[{key}] erro adsense-ligar: {str(e)[:150]}")
         raise SystemExit(0)
