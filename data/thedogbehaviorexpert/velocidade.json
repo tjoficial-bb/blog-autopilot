@@ -1,15 +1,23 @@
 {
-  "atualizado": "2026-12-20T16:36:55",
+  "atualizado": "2026-12-21T20:52:19",
   "paginas": [
     {
       "url": "https://thedogbehaviorexpert.com/",
-      "nota": 100,
-      "lcp": "1.5 s",
-      "cls": "0.03",
-      "tbt": "0 ms",
-      "fcp": "1.1 s",
+      "nota": 86,
+      "lcp": "3.4 s",
+      "cls": "0.005",
+      "tbt": "10 ms",
+      "fcp": "3.0 s",
       "dicas": [],
       "auditorias": {
+        "font-display-insight": {
+          "titulo": "Font display",
+          "valor": "Est savings of 100 ms",
+          "nota": 0,
+          "itens": [
+            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/fonts/generatepress.woff2"
+          ]
+        },
         "unsized-images": {
           "titulo": "Image elements do not have explicit `width` and `height`",
           "valor": null,
@@ -18,32 +26,11 @@
             "https://thedogbehaviorexpert.com/wp-content/uploads/2026/12/thedogbehaviorexpert-logo_marca-5.png"
           ]
         },
-        "render-blocking-insight": {
-          "titulo": "Render-blocking requests",
-          "valor": "Est savings of 120 ms",
-          "nota": 0,
-          "itens": [
-            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/css/style.min.css?ver=3.6.1",
-            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/css/components/font-icons.min.css?ver=3.6.1",
-            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/css/unsemantic-grid.min.css?ver=3.6.1",
-            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/css/mobile.min.css?ver=3.6.1"
-          ]
-        },
-        "font-display-insight": {
-          "titulo": "Font display",
-          "valor": "Est savings of 40 ms",
-          "nota": 0,
-          "itens": [
-            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/fonts/generatepress.woff2"
-          ]
-        },
-        "cache-insight": {
-          "titulo": "Use efficient cache lifetimes",
-          "valor": "Est savings of 0 KiB",
-          "nota": 0.5,
-          "itens": [
-            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/css/unsemantic-grid.min.css?ver=3.6.1"
-          ]
+        "first-contentful-paint": {
+          "titulo": "First Contentful Paint",
+          "valor": "3.0 s",
+          "nota": 0.49,
+          "itens": []
         },
         "network-dependency-tree-insight": {
           "titulo": "Network dependency tree",
@@ -53,6 +40,17 @@
             "",
             "",
             ""
+          ]
+        },
+        "render-blocking-insight": {
+          "titulo": "Render-blocking requests",
+          "valor": null,
+          "nota": 0.5,
+          "itens": [
+            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/css/mobile.min.css?ver=3.6.1",
+            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/css/components/font-icons.min.css?ver=3.6.1",
+            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/css/unsemantic-grid.min.css?ver=3.6.1",
+            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/css/style.min.css?ver=3.6.1"
           ]
         },
         "image-delivery-insight": {
@@ -63,75 +61,61 @@
             "https://thedogbehaviorexpert.com/wp-content/uploads/2026/12/thedogbehaviorexpert-logo_marca-5.png",
             "https://thedogbehaviorexpert.com/wp-content/uploads/2026/12/casper-dog-bed-review-capa-2-768x432.jpg"
           ]
+        },
+        "largest-contentful-paint": {
+          "titulo": "Largest Contentful Paint",
+          "valor": "3.4 s",
+          "nota": 0.66,
+          "itens": []
+        },
+        "cache-insight": {
+          "titulo": "Use efficient cache lifetimes",
+          "valor": "Est savings of 17 KiB",
+          "nota": 0.5,
+          "itens": [
+            "https://pagead2.googlesyndication.com/pagead/managed/js/adsense/m202612100101/show_ads_impl_fy2021.js"
+          ]
+        },
+        "unused-javascript": {
+          "titulo": "Reduce unused JavaScript",
+          "valor": "Est savings of 157 KiB",
+          "nota": 0,
+          "itens": [
+            "https://pagead2.googlesyndication.com/pagead/managed/js/adsense/m202612100101/show_ads_impl_fy2021.js",
+            "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2391232084773378"
+          ]
         }
       }
     },
     {
-      "url": "https://thedogbehaviorexpert.com/best-slow-feeder-dog-bowls/",
+      "url": "https://thedogbehaviorexpert.com/best-dog-training-clickers-and-treat-pouches/",
       "nota": 100,
       "lcp": "1.4 s",
-      "cls": "0.03",
-      "tbt": "0 ms",
+      "cls": "0",
+      "tbt": "50 ms",
       "fcp": "1.2 s",
-      "dicas": [],
+      "dicas": [
+        "Reduce unused JavaScript"
+      ],
       "auditorias": {
-        "unsized-images": {
-          "titulo": "Image elements do not have explicit `width` and `height`",
-          "valor": null,
-          "nota": 0.5,
-          "itens": [
-            "https://thedogbehaviorexpert.com/wp-content/uploads/2026/12/thedogbehaviorexpert-logo_marca-5.png"
-          ]
-        },
-        "network-dependency-tree-insight": {
-          "titulo": "Network dependency tree",
-          "valor": null,
-          "nota": 0,
-          "itens": [
-            "",
-            "",
-            ""
-          ]
-        },
-        "render-blocking-insight": {
-          "titulo": "Render-blocking requests",
-          "valor": "Est savings of 110 ms",
-          "nota": 0,
-          "itens": [
-            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/css/mobile.min.css?ver=3.6.1",
-            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/css/style.min.css?ver=3.6.1",
-            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/css/components/font-icons.min.css?ver=3.6.1",
-            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/css/unsemantic-grid.min.css?ver=3.6.1"
-          ]
-        },
         "image-delivery-insight": {
           "titulo": "Improve image delivery",
           "valor": "Est savings of 14 KiB",
           "nota": 0.5,
           "itens": [
-            "https://thedogbehaviorexpert.com/wp-content/uploads/2026/12/best-slow-feeder-bowls-for-dogs-top.jpg",
+            "https://thedogbehaviorexpert.com/wp-content/uploads/2026/12/best-dog-training-clickers-and-treat-pouches-top.jpg",
             "https://thedogbehaviorexpert.com/wp-content/uploads/2026/12/thedogbehaviorexpert-logo_marca-5.png"
           ]
         },
-        "font-display-insight": {
-          "titulo": "Font display",
-          "valor": "Est savings of 100 ms",
-          "nota": 0,
+        "unused-javascript": {
+          "titulo": "Reduce unused JavaScript",
+          "valor": "Est savings of 157 KiB",
+          "nota": 0.5,
           "itens": [
-            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/fonts/generatepress.woff2"
+            "https://pagead2.googlesyndication.com/pagead/managed/js/adsense/m202612100101/show_ads_impl_fy2021.js",
+            "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2391232084773378"
           ]
-        }
-      }
-    },
-    {
-      "url": "https://thedogbehaviorexpert.com/furbo-dog-camera-review/",
-      "nota": 100,
-      "lcp": "1.7 s",
-      "cls": "0",
-      "tbt": "0 ms",
-      "fcp": "1.2 s",
-      "dicas": [],
-      "auditorias": {
+        },
         "unsized-images": {
           "titulo": "Image elements do not have explicit `width` and `height`",
           "valor": null,
@@ -142,11 +126,21 @@
         },
         "cache-insight": {
           "titulo": "Use efficient cache lifetimes",
-          "valor": "Est savings of 26 KiB",
+          "valor": "Est savings of 17 KiB",
           "nota": 0.5,
           "itens": [
-            "https://i.ytimg.com/vi/PI7y9NttkxU/hqdefault.jpg",
-            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/css/unsemantic-grid.min.css?ver=3.6.1"
+            "https://pagead2.googlesyndication.com/pagead/managed/js/adsense/m202612100101/show_ads_impl_fy2021.js"
+          ]
+        },
+        "render-blocking-insight": {
+          "titulo": "Render-blocking requests",
+          "valor": "Est savings of 60 ms",
+          "nota": 0,
+          "itens": [
+            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/css/unsemantic-grid.min.css?ver=3.6.1",
+            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/css/style.min.css?ver=3.6.1",
+            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/css/mobile.min.css?ver=3.6.1",
+            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/css/components/font-icons.min.css?ver=3.6.1"
           ]
         },
         "network-dependency-tree-insight": {
@@ -159,33 +153,89 @@
             ""
           ]
         },
-        "image-delivery-insight": {
-          "titulo": "Improve image delivery",
-          "valor": "Est savings of 18 KiB",
-          "nota": 0.5,
+        "font-display-insight": {
+          "titulo": "Font display",
+          "valor": "Est savings of 40 ms",
+          "nota": 0,
           "itens": [
-            "https://thedogbehaviorexpert.com/wp-content/uploads/2026/12/furbo-dog-camera-review-1-1.jpg",
-            "https://i.ytimg.com/vi/PI7y9NttkxU/hqdefault.jpg",
-            "https://thedogbehaviorexpert.com/wp-content/uploads/2026/12/thedogbehaviorexpert-logo_marca-5.png"
+            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/fonts/generatepress.woff2"
+          ]
+        }
+      }
+    },
+    {
+      "url": "https://thedogbehaviorexpert.com/best-dog-gates-and-playpens-for-puppies/",
+      "nota": 100,
+      "lcp": "1.6 s",
+      "cls": "0",
+      "tbt": "40 ms",
+      "fcp": "1.2 s",
+      "dicas": [
+        "Reduce unused JavaScript"
+      ],
+      "auditorias": {
+        "font-display-insight": {
+          "titulo": "Font display",
+          "valor": "Est savings of 40 ms",
+          "nota": 0,
+          "itens": [
+            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/fonts/generatepress.woff2"
           ]
         },
         "render-blocking-insight": {
           "titulo": "Render-blocking requests",
-          "valor": "Est savings of 110 ms",
+          "valor": "Est savings of 30 ms",
           "nota": 0,
           "itens": [
             "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/css/mobile.min.css?ver=3.6.1",
-            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/css/style.min.css?ver=3.6.1",
+            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/css/components/font-icons.min.css?ver=3.6.1",
             "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/css/unsemantic-grid.min.css?ver=3.6.1",
-            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/css/components/font-icons.min.css?ver=3.6.1"
+            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/css/style.min.css?ver=3.6.1"
           ]
         },
-        "font-display-insight": {
-          "titulo": "Font display",
-          "valor": "Est savings of 50 ms",
+        "image-delivery-insight": {
+          "titulo": "Improve image delivery",
+          "valor": "Est savings of 27 KiB",
+          "nota": 0.5,
+          "itens": [
+            "https://thedogbehaviorexpert.com/wp-content/uploads/2026/12/best-dog-gates-and-playpens-for-puppies-cover-768x432.jpg",
+            "https://thedogbehaviorexpert.com/wp-content/uploads/2026/12/best-dog-gates-and-playpens-for-puppies-top.jpg",
+            "https://thedogbehaviorexpert.com/wp-content/uploads/2026/12/thedogbehaviorexpert-logo_marca-5.png"
+          ]
+        },
+        "unsized-images": {
+          "titulo": "Image elements do not have explicit `width` and `height`",
+          "valor": null,
+          "nota": 0.5,
+          "itens": [
+            "https://thedogbehaviorexpert.com/wp-content/uploads/2026/12/thedogbehaviorexpert-logo_marca-5.png"
+          ]
+        },
+        "network-dependency-tree-insight": {
+          "titulo": "Network dependency tree",
+          "valor": null,
           "nota": 0,
           "itens": [
-            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/fonts/generatepress.woff2"
+            "",
+            "",
+            ""
+          ]
+        },
+        "cache-insight": {
+          "titulo": "Use efficient cache lifetimes",
+          "valor": "Est savings of 17 KiB",
+          "nota": 0.5,
+          "itens": [
+            "https://pagead2.googlesyndication.com/pagead/managed/js/adsense/m202612100101/show_ads_impl_fy2021.js"
+          ]
+        },
+        "unused-javascript": {
+          "titulo": "Reduce unused JavaScript",
+          "valor": "Est savings of 157 KiB",
+          "nota": 0.5,
+          "itens": [
+            "https://pagead2.googlesyndication.com/pagead/managed/js/adsense/m202612100101/show_ads_impl_fy2021.js",
+            "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2391232084773378"
           ]
         }
       }
@@ -197,11 +247,11 @@
       "nota": 100
     },
     {
-      "url": "https://thedogbehaviorexpert.com/furbo-dog-camera-review/",
+      "url": "https://thedogbehaviorexpert.com/best-slow-feeder-dog-bowls/",
       "nota": 100
     },
     {
-      "url": "https://thedogbehaviorexpert.com/easy-walk-harness-review/",
+      "url": "https://thedogbehaviorexpert.com/furbo-dog-camera-review/",
       "nota": 100
     }
   ],

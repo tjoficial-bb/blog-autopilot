@@ -1,63 +1,63 @@
 {
-  "atualizado": "2026-12-20T16:36:55",
-  "publicados": 68,
+  "atualizado": "2026-12-21T20:52:20",
+  "publicados": 70,
   "meta": 30,
-  "pct": 52,
-  "pronto": false,
+  "pct": 100,
+  "pronto": true,
   "itens": [
     {
       "id": "artigos",
       "rotulo": "30 artigos publicados",
       "ok": true,
-      "detalhe": "68 no ar",
+      "detalhe": "70 no ar",
       "peso": 3
     },
     {
       "id": "tamanho",
       "rotulo": "Artigos com conteúdo de verdade (mais de 800 palavras)",
       "ok": true,
-      "detalhe": "mediana de 2689 palavras; 0 artigo(s) com menos de 600",
+      "detalhe": "mediana de 2649 palavras; 0 artigo(s) com menos de 600",
       "peso": 1
     },
     {
       "id": "pg_sobre",
       "rotulo": "Página: About Us",
-      "ok": false,
-      "detalhe": "falta",
+      "ok": true,
+      "detalhe": "https://thedogbehaviorexpert.com/about-us/",
       "peso": 2,
-      "criavel": true
+      "criavel": false
     },
     {
       "id": "pg_contato",
       "rotulo": "Página: Contact",
-      "ok": false,
-      "detalhe": "falta",
+      "ok": true,
+      "detalhe": "https://thedogbehaviorexpert.com/contact/",
       "peso": 2,
-      "criavel": true
+      "criavel": false
     },
     {
       "id": "pg_privacidade",
       "rotulo": "Página: Privacy Policy",
-      "ok": false,
-      "detalhe": "falta",
+      "ok": true,
+      "detalhe": "https://thedogbehaviorexpert.com/privacy-policy/",
       "peso": 2,
-      "criavel": true
+      "criavel": false
     },
     {
       "id": "pg_termos",
       "rotulo": "Página: Terms of Use and Disclaimer",
-      "ok": false,
-      "detalhe": "falta",
+      "ok": true,
+      "detalhe": "https://thedogbehaviorexpert.com/terms-of-use-and-disclaimer/",
       "peso": 2,
-      "criavel": true
+      "criavel": false
     },
     {
       "id": "pg_afiliados",
       "rotulo": "Página: Affiliate Disclosure",
-      "ok": false,
-      "detalhe": "falta",
+      "ok": true,
+      "detalhe": "https://thedogbehaviorexpert.com/affiliate-disclosure/",
       "peso": 2,
-      "criavel": true
+      "criavel": false
     },
     {
       "id": "https",
@@ -76,8 +76,8 @@
     {
       "id": "menu",
       "rotulo": "Páginas obrigatórias ligadas no menu ou no rodapé",
-      "ok": false,
-      "detalhe": "0 de 0 aparecem na página inicial; coloque no menu ou rodapé (Aparência > Menus)",
+      "ok": true,
+      "detalhe": "5 de 5 aparecem na página inicial; coloque no menu ou rodapé (Aparência > Menus)",
       "peso": 1
     },
     {

@@ -1,50 +1,61 @@
 {
   "fonte": "dataforseo",
-  "criado": "2026-12-20T15:52:14",
+  "criado": "2026-12-21T19:59:08",
   "pautas": [
+    {
+      "keyword": "tinnitus",
+      "product_id": "ds-tinnitus-coach",
+      "volume": 40500,
+      "difficulty": 50,
+      "intent": "informational",
+      "article_type": "guia",
+      "angle": "Tinnitus: o que ajuda de verdade no dia a dia, incluindo técnicas de autoajuda e apoio de programas estruturados como o Tinnitus Coach",
+      "category": "Ohrgeräusche",
+      "why": "Quem pesquisa tinnitus tem o problema central que o Tinnitus Coach atende (autoajuda para lidar com os ruídos)"
+    },
+    {
+      "keyword": "angststörung",
+      "product_id": "ds-mission-angstfrei",
+      "volume": 22200,
+      "difficulty": 30,
+      "intent": "informational",
+      "article_type": "guia",
+      "angle": "Angststörung: sintomas, causas e caminhos de autoajuda; apresentar o Mission Angstfrei 2.0 como programa de apoio estruturado",
+      "category": "Angst",
+      "why": "Quem busca angststörung procura alívio e método, que o Mission Angstfrei 2.0 oferece"
+    },
     {
       "keyword": "pilates",
       "product_id": "ds-yoga-praevention",
       "volume": 135000,
       "difficulty": 30,
-      "intent": "informational",
-      "article_type": "guia",
-      "angle": "Pilates für Anfänger zu Hause: Einstieg mit Online-Kurs, Übungen und Trainingsplan",
-      "category": "Fitness & Bewegung",
-      "why": "Leser, die nach Pilates suchen, möchten einsteigen; ein strukturierter Online-Präventionskurs ist die naheliegende Lösung."
+      "intent": "commercial",
+      "article_type": "comparação",
+      "angle": "Pilates ou Yoga: diferenças, para quem cada um serve e como começar em casa com o curso online de prevenção",
+      "category": "Yoga & Pilates",
+      "why": "Quem pesquisa pilates está comparando práticas de movimento e pode aderir a um curso online de yoga/pilates de prevenção"
     },
     {
-      "keyword": "ohrgeräusche",
-      "product_id": "ds-tinnitus-coach",
-      "volume": 4400,
-      "difficulty": 50,
-      "intent": "informational",
-      "article_type": "guia",
-      "angle": "Ohrgeräusche verstehen und Selbsthilfe: Was bei Tinnitus wirklich hilft",
-      "category": "Gesundheit",
-      "why": "Wer Ohrgeräusche googelt, sucht Orientierung und Selbsthilfe, die der Tinnitus Coach konkret anbietet."
-    },
-    {
-      "keyword": "panikattacken symptome",
-      "product_id": "ds-mission-angstfrei",
-      "volume": 18100,
+      "keyword": "prostata",
+      "product_id": "ds-vigorsana",
+      "volume": 74000,
       "difficulty": 30,
       "intent": "informational",
       "article_type": "guia",
-      "angle": "Panikattacken erkennen: Symptome, Soforthilfe und der Weg aus der Angst",
-      "category": "Psychische Gesundheit",
-      "why": "Betroffene suchen Symptome und Hilfe; das Programm Mission Angstfrei 2.0 bietet einen strukturierten Weg aus der Angst."
+      "angle": "Prostata e saúde masculina: sinais de alerta, hábitos que ajudam e o papel de um suplemento como o VigorSana",
+      "category": "Männergesundheit",
+      "why": "Quem busca prostata quer entender a saúde masculina e pode considerar apoio natural como o VigorSana"
     },
     {
-      "keyword": "ketogene diät",
+      "keyword": "abnehmen ohne sport",
       "product_id": "ds-ketosana",
-      "volume": 90500,
-      "difficulty": 50,
+      "volume": 8100,
+      "difficulty": 30,
       "intent": "commercial",
-      "article_type": "review",
-      "angle": "Ketogene Diät im Alltag: Erfahrungen, Vor- und Nachteile und ob KetoSana sinnvoll ist",
+      "article_type": "guia",
+      "angle": "Abnehmen ohne Sport: estratégias de alimentação e como a dieta cetogênica com KetoSana pode apoiar o processo",
       "category": "Abnehmen",
-      "why": "Leser der ketogenen Diät suchen Unterstützung beim Abnehmen; KetoSana ist das passende Begleitprodukt."
+      "why": "Quem quer abnehmen ohne sport busca um método simples, que o KetoSana promete apoiar"
     },
     {
       "keyword": "stoffwechsel anregen",
@@ -52,98 +63,21 @@
       "volume": 27100,
       "difficulty": 70,
       "intent": "commercial",
-      "article_type": "review",
-      "angle": "Stoffwechsel anregen: Tipps und Erfahrungen mit MetaboSana",
-      "category": "Abnehmen",
-      "why": "Wer den Stoffwechsel anregen will, sucht genau die Wirkung, die MetaboSana verspricht."
+      "article_type": "guia",
+      "angle": "Stoffwechsel anregen: hábitos práticos e como o MetaboSana pode complementar a rotina",
+      "category": "Stoffwechsel",
+      "why": "Quem quer stoffwechsel anregen procura exatamente o efeito que o MetaboSana busca"
     },
     {
-      "keyword": "abnehmen ohne sport",
+      "keyword": "abnehmen ohne diät",
       "product_id": "ds-schlank-ohne-diaet",
-      "volume": 8100,
-      "difficulty": 30,
-      "intent": "commercial",
+      "volume": null,
+      "difficulty": null,
+      "intent": "transactional",
       "article_type": "guia",
-      "angle": "Abnehmen ohne Sport und ohne Diät: Ernährungsumstellung Schritt für Schritt",
+      "angle": "Abnehmen ohne Diät: como mudar hábitos sem dieta restritiva e como o curso Schlank ohne Diät estrutura esse caminho",
       "category": "Abnehmen",
-      "why": "Der Leser möchte ohne Diät abnehmen; der Abnehmkurs Schlank ohne Diät setzt genau dort an."
-    },
-    {
-      "keyword": "prostata natürlich",
-      "product_id": "ds-vigorsana",
-      "volume": null,
-      "difficulty": null,
-      "intent": "commercial",
-      "article_type": "review",
-      "angle": "Prostata natürlich unterstützen: Kürbiskerne, Sägepalme und was VigorSana bietet",
-      "category": "Männergesundheit",
-      "why": "Männer, die Prostata natürlich unterstützen wollen, finden in VigorSana eine passende Männergesundheits-Option."
-    },
-    {
-      "keyword": "vergrößerte prostata",
-      "product_id": "np-nuprostate",
-      "volume": 12100,
-      "difficulty": 50,
-      "intent": "commercial",
-      "article_type": "review",
-      "angle": "Vergrößerte Prostata: Symptome, Ernährung und NuProstate im Erfahrungstest",
-      "category": "Männergesundheit",
-      "why": "Betroffene einer vergrößerten Prostata suchen ergänzende Unterstützung; NuProstate ist darauf zugeschnitten."
-    },
-    {
-      "keyword": "moringa wirkung",
-      "product_id": "np-moringa-actives",
-      "volume": 27100,
-      "difficulty": 70,
-      "intent": "review",
-      "article_type": "review",
-      "angle": "Moringa Wirkung im Test: Was Moringa Actives leisten kann und was Studien sagen",
-      "category": "Nahrungsergänzung",
-      "why": "Leser, die die Moringa-Wirkung prüfen, landen beim Produkt Moringa Actives als konkreter Kaufoption."
-    },
-    {
-      "keyword": "blutzucker senken natürlich",
-      "product_id": "np-sugar-control",
-      "volume": null,
-      "difficulty": null,
-      "intent": "commercial",
-      "article_type": "review",
-      "angle": "Blutzucker natürlich senken: Ernährung, Alltag und NuviaLab Sugar Control im Test",
-      "category": "Gesundheit",
-      "why": "Wer den Blutzucker natürlich senken will, sucht eine ergänzende Lösung; Sugar Control adressiert genau dieses Bedürfnis."
-    },
-    {
-      "keyword": "cholesterin senken natürlich",
-      "product_id": "np-lipid-control",
-      "volume": null,
-      "difficulty": null,
-      "intent": "commercial",
-      "article_type": "review",
-      "angle": "Cholesterin natürlich senken: Lebensmittel, Tipps und Lipid Control Plus im Vergleich",
-      "category": "Gesundheit",
-      "why": "Leser mit erhöhtem Cholesterin suchen natürliche Unterstützung; Lipid Control Plus passt zu dieser Suchintention."
-    },
-    {
-      "keyword": "innere unruhe",
-      "product_id": "np-nuvialab-relax",
-      "volume": 12100,
-      "difficulty": 50,
-      "intent": "commercial",
-      "article_type": "guia",
-      "angle": "Innere Unruhe loswerden: Ursachen, Entspannungstipps und NuviaLab Relax",
-      "category": "Stress & Entspannung",
-      "why": "Wer innere Unruhe spürt, sucht Entspannung und Soforthilfe; NuviaLab Relax zielt genau darauf."
-    },
-    {
-      "keyword": "abwehrkräfte",
-      "product_id": "np-nuvialab-immune",
-      "volume": 260,
-      "difficulty": 30,
-      "intent": "commercial",
-      "article_type": "guia",
-      "angle": "Abwehrkräfte stärken im Winter: Alltagstipps und NuviaLab Immune",
-      "category": "Gesundheit",
-      "why": "Leser, die ihre Abwehrkräfte stärken wollen, finden in NuviaLab Immune eine passende Ergänzung."
+      "why": "Quem busca abnehmen ohne diät quer exatamente a proposta do curso sem dieta"
     },
     {
       "keyword": "gelenkschmerzen natürlich",
@@ -151,65 +85,87 @@
       "volume": null,
       "difficulty": null,
       "intent": "commercial",
-      "article_type": "review",
-      "angle": "Gelenkschmerzen natürlich lindern: Bewegung, Ernährung und NuviaLab Flex im Test",
-      "category": "Gelenkgesundheit",
-      "why": "Wer Gelenkschmerzen natürlich behandeln will, sucht Ergänzungen; NuviaLab Flex ist darauf ausgerichtet."
+      "article_type": "guia",
+      "angle": "Gelenkschmerzen natürlich lindern: alimentação, movimento e suplementação com NuviaLab Flex",
+      "category": "Gelenke",
+      "why": "Quem busca gelenkschmerzen natürlich procura apoio natural para as articulações, atendido pelo NuviaLab Flex"
     },
     {
-      "keyword": "harnwegsinfekt",
-      "product_id": "np-uticarin",
+      "keyword": "blutzucker senken natürlich",
+      "product_id": "np-sugar-control",
       "volume": null,
       "difficulty": null,
       "intent": "commercial",
       "article_type": "guia",
-      "angle": "Harnwegsinfekt vorbeugen: Symptome erkennen und Uticarin als Begleitung",
-      "category": "Blasengesundheit",
-      "why": "Betroffene und Vorbeugende suchen Infekt-Hilfe; Uticarin wird für Blasengesundheit angeboten."
+      "angle": "Blutzucker natürlich senken: alimentação, rotina e o papel do NuviaLab Sugar Control",
+      "category": "Blutzucker",
+      "why": "Quem busca blutzucker senken natürlich quer o mesmo resultado que o Sugar Control apoia"
     },
     {
-      "keyword": "darmreinigung",
-      "product_id": "np-detoxyn",
+      "keyword": "cholesterin senken natürlich",
+      "product_id": "np-lipid-control",
       "volume": null,
       "difficulty": null,
       "intent": "commercial",
-      "article_type": "review",
-      "angle": "Darmreinigung zu Hause: Sinn, Risiken und Detoxyn im Erfahrungsbericht",
-      "category": "Darmgesundheit",
-      "why": "Leser, die eine Darmreinigung suchen, finden mit Detoxyn ein direkt passendes Produkt."
+      "article_type": "guia",
+      "angle": "Cholesterin natürlich senken: alimentação, exercício e a suplementação com Lipid Control Plus",
+      "category": "Cholesterin",
+      "why": "Quem busca cholesterin senken natürlich procura exatamente o que o Lipid Control Plus propõe"
     },
     {
-      "keyword": "schnell abnehmen",
-      "product_id": "np-night-mega-burner",
-      "volume": 18100,
-      "difficulty": 70,
-      "intent": "commercial",
-      "article_type": "review",
-      "angle": "Schnell abnehmen: Was realistisch ist und wie Night Mega Burner im Test abschneidet",
-      "category": "Abnehmen",
-      "why": "Wer schnell abnehmen will, sucht Produkte wie Night Mega Burner, die Fettverbrennung über Nacht versprechen."
+      "keyword": "innere unruhe",
+      "product_id": "np-nuvialab-relax",
+      "volume": 12100,
+      "difficulty": 50,
+      "intent": "informational",
+      "article_type": "guia",
+      "angle": "Innere Unruhe: causas, técnicas de relaxamento e como o NuviaLab Relax pode apoiar",
+      "category": "Stress & Entspannung",
+      "why": "Quem sente innere unruhe busca alívio de estresse e entspannung, que o NuviaLab Relax aborda"
     },
     {
-      "keyword": "stoffwechsel anregen",
-      "product_id": "wv-curcuma-complex",
+      "keyword": "immunsystem stärken",
+      "product_id": "np-nuvialab-immune",
       "volume": 27100,
       "difficulty": 70,
       "intent": "commercial",
-      "article_type": "review",
-      "angle": "Stoffwechsel anregen mit Kurkuma: Tipps und Erfahrungen mit Curcuma Complex",
-      "category": "Abnehmen",
-      "why": "Leser, die den Stoffwechsel anregen wollen, suchen natürliche Unterstützung; Curcuma Complex verbindet das mit Kurkuma."
+      "article_type": "guia",
+      "angle": "Immunsystem stärken: hábitos do dia a dia e o NuviaLab Immune como complemento",
+      "category": "Immunsystem",
+      "why": "Quem busca immunsystem stärken procura exatamente o apoio que o NuviaLab Immune oferece"
     },
     {
-      "keyword": "tinnitus stress",
-      "product_id": "wv-acustan-ch",
-      "volume": 880,
-      "difficulty": 50,
+      "keyword": "blutdruck senken ohne medikamente",
+      "product_id": "wv-cardiobalance",
+      "volume": null,
+      "difficulty": null,
       "intent": "commercial",
       "article_type": "guia",
-      "angle": "Tinnitus durch Stress: Zusammenhang, Entspannung und ACUSTAN CH",
-      "category": "Ohrgesundheit",
-      "why": "Wer Tinnitus auf Stress zurückführt, sucht Entlastung; ACUSTAN CH richtet sich an Ohrgeräusche und Gehör."
+      "angle": "Blutdruck senken ohne Medikamente: mudanças de estilo de vida e o papel de um suplemento como o CardioBalance",
+      "category": "Herz & Kreislauf",
+      "why": "Quem busca blutdruck senken ohne medikamente quer alternativas naturais, que o CardioBalance apoia"
+    },
+    {
+      "keyword": "Blasenentzündung Hausmittel",
+      "product_id": "wv-cystobact",
+      "volume": null,
+      "difficulty": null,
+      "intent": "commercial",
+      "article_type": "guia",
+      "angle": "Blasenentzündung Hausmittel: o que ajuda, quando procurar o médico e como o Cystobact pode complementar",
+      "category": "Blase & Harnwege",
+      "why": "Quem busca Blasenentzündung Hausmittel procura alívio natural, que o Cystobact oferece"
+    },
+    {
+      "keyword": "Verstopfung was tun",
+      "product_id": "ds-magen-darm-edition",
+      "volume": null,
+      "difficulty": null,
+      "intent": "commercial",
+      "article_type": "guia",
+      "angle": "Verstopfung was tun: alimentação, hidratação e o programa Zurück zum Ursprung – Magen Darm Edition",
+      "category": "Darmgesundheit",
+      "why": "Quem busca Verstopfung was tun tem o problema que a Magen Darm Edition atende"
     }
   ]
 }

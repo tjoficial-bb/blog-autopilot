@@ -1,0 +1,368 @@
+{
+  "atualizado": "2026-12-21T20:23:10",
+  "paginas": [
+    {
+      "url": "https://brasmed.pl/",
+      "nota": 78,
+      "lcp": "3.0 s",
+      "cls": "0.22",
+      "tbt": "10 ms",
+      "fcp": "3.0 s",
+      "dicas": [],
+      "auditorias": {
+        "cls-culprits-insight": {
+          "titulo": "Layout shift culprits",
+          "valor": null,
+          "nota": 0,
+          "itens": [
+            ""
+          ]
+        },
+        "unsized-images": {
+          "titulo": "Image elements do not have explicit `width` and `height`",
+          "valor": null,
+          "nota": 0.5,
+          "itens": [
+            "https://brasmed.pl/wp-content/uploads/2026/12/brasmed-pl-logo_marca-2.png"
+          ]
+        },
+        "cumulative-layout-shift": {
+          "titulo": "Cumulative Layout Shift",
+          "valor": "0.22",
+          "nota": 0.56,
+          "itens": [
+            ""
+          ]
+        },
+        "layout-shifts": {
+          "titulo": "Avoid large layout shifts",
+          "valor": "1 layout shift found",
+          "nota": 0,
+          "itens": [
+            "<div class=\"site grid-container container hfeed grid-parent\" id=\"page\">"
+          ]
+        },
+        "first-contentful-paint": {
+          "titulo": "First Contentful Paint",
+          "valor": "3.0 s",
+          "nota": 0.5,
+          "itens": []
+        },
+        "largest-contentful-paint": {
+          "titulo": "Largest Contentful Paint",
+          "valor": "3.0 s",
+          "nota": 0.78,
+          "itens": []
+        },
+        "cache-insight": {
+          "titulo": "Use efficient cache lifetimes",
+          "valor": "Est savings of 31 KiB",
+          "nota": 0.5,
+          "itens": [
+            "https://pagead2.googlesyndication.com/pagead/managed/js/adsense/m202612100101/show_ads_impl_fy2021.js",
+            "https://brasmed.pl/wp-content/uploads/2026/12/cwiczenia-na-bolace-kolana-cover-768x432.jpg",
+            "https://pagead2.googlesyndication.com/pagead/js/r20261217/r20190131/rum_fy2021.js",
+            "https://brasmed.pl/wp-content/uploads/2026/12/brasmed-pl-logo_marca-2.png"
+          ]
+        },
+        "render-blocking-insight": {
+          "titulo": "Render-blocking requests",
+          "valor": null,
+          "nota": 0.5,
+          "itens": [
+            "https://brasmed.pl/wp-content/themes/generatepress/assets/css/components/font-icons.min.css?ver=3.6.1",
+            "https://brasmed.pl/wp-content/themes/generatepress/assets/css/unsemantic-grid.min.css?ver=3.6.1",
+            "https://brasmed.pl/wp-content/themes/generatepress/assets/css/mobile.min.css?ver=3.6.1",
+            "https://brasmed.pl/wp-content/themes/generatepress/assets/css/style.min.css?ver=3.6.1"
+          ]
+        },
+        "font-display-insight": {
+          "titulo": "Font display",
+          "valor": "Est savings of 60 ms",
+          "nota": 0,
+          "itens": [
+            "https://brasmed.pl/wp-content/themes/generatepress/assets/fonts/generatepress.woff2"
+          ]
+        },
+        "network-dependency-tree-insight": {
+          "titulo": "Network dependency tree",
+          "valor": null,
+          "nota": 0,
+          "itens": [
+            "",
+            "",
+            ""
+          ]
+        },
+        "unused-javascript": {
+          "titulo": "Reduce unused JavaScript",
+          "valor": "Est savings of 157 KiB",
+          "nota": 0,
+          "itens": [
+            "https://pagead2.googlesyndication.com/pagead/managed/js/adsense/m202612100101/show_ads_impl_fy2021.js",
+            "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2391232084773378"
+          ]
+        },
+        "image-delivery-insight": {
+          "titulo": "Improve image delivery",
+          "valor": "Est savings of 21 KiB",
+          "nota": 0.5,
+          "itens": [
+            "https://brasmed.pl/wp-content/uploads/2026/12/brasmed-pl-logo_marca-2.png",
+            "https://brasmed.pl/wp-content/uploads/2026/12/cwiczenia-na-bolace-kolana-cover-768x432.jpg"
+          ]
+        }
+      }
+    },
+    {
+      "url": "https://brasmed.pl/suche-oczy-przyczyny-optivex-forte/",
+      "nota": 76,
+      "lcp": "3.3 s",
+      "cls": "0.22",
+      "tbt": "10 ms",
+      "fcp": "3.0 s",
+      "dicas": [],
+      "auditorias": {
+        "unused-javascript": {
+          "titulo": "Reduce unused JavaScript",
+          "valor": "Est savings of 157 KiB",
+          "nota": 0,
+          "itens": [
+            "https://pagead2.googlesyndication.com/pagead/managed/js/adsense/m202612100101/show_ads_impl_fy2021.js",
+            "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2391232084773378"
+          ]
+        },
+        "cls-culprits-insight": {
+          "titulo": "Layout shift culprits",
+          "valor": null,
+          "nota": 0,
+          "itens": [
+            ""
+          ]
+        },
+        "forced-reflow-insight": {
+          "titulo": "Forced reflow",
+          "valor": null,
+          "nota": 0,
+          "itens": [
+            ""
+          ]
+        },
+        "font-display-insight": {
+          "titulo": "Font display",
+          "valor": "Est savings of 140 ms",
+          "nota": 0,
+          "itens": [
+            "https://brasmed.pl/wp-content/themes/generatepress/assets/fonts/generatepress.woff2"
+          ]
+        },
+        "first-contentful-paint": {
+          "titulo": "First Contentful Paint",
+          "valor": "3.0 s",
+          "nota": 0.51,
+          "itens": []
+        },
+        "render-blocking-insight": {
+          "titulo": "Render-blocking requests",
+          "valor": null,
+          "nota": 0.5,
+          "itens": [
+            "https://brasmed.pl/wp-content/themes/generatepress/assets/css/unsemantic-grid.min.css?ver=3.6.1",
+            "https://brasmed.pl/wp-content/themes/generatepress/assets/css/style.min.css?ver=3.6.1",
+            "https://brasmed.pl/wp-content/themes/generatepress/assets/css/components/font-icons.min.css?ver=3.6.1",
+            "https://brasmed.pl/wp-content/themes/generatepress/assets/css/mobile.min.css?ver=3.6.1"
+          ]
+        },
+        "image-delivery-insight": {
+          "titulo": "Improve image delivery",
+          "valor": "Est savings of 25 KiB",
+          "nota": 0.5,
+          "itens": [
+            "https://brasmed.pl/wp-content/uploads/2026/12/brasmed-pl-logo_marca-2.png",
+            "https://brasmed.pl/wp-content/uploads/2026/12/suche-oczy-przyczyny-optivex-forte-1.jpg"
+          ]
+        },
+        "largest-contentful-paint": {
+          "titulo": "Largest Contentful Paint",
+          "valor": "3.3 s",
+          "nota": 0.69,
+          "itens": []
+        },
+        "unsized-images": {
+          "titulo": "Image elements do not have explicit `width` and `height`",
+          "valor": null,
+          "nota": 0.5,
+          "itens": [
+            "https://brasmed.pl/wp-content/uploads/2026/12/brasmed-pl-logo_marca-2.png"
+          ]
+        },
+        "network-dependency-tree-insight": {
+          "titulo": "Network dependency tree",
+          "valor": null,
+          "nota": 0,
+          "itens": [
+            "",
+            "",
+            ""
+          ]
+        },
+        "layout-shifts": {
+          "titulo": "Avoid large layout shifts",
+          "valor": "1 layout shift found",
+          "nota": 0,
+          "itens": [
+            "<div class=\"site grid-container container hfeed grid-parent\" id=\"page\">"
+          ]
+        },
+        "cache-insight": {
+          "titulo": "Use efficient cache lifetimes",
+          "valor": "Est savings of 26 KiB",
+          "nota": 0.5,
+          "itens": [
+            "https://pagead2.googlesyndication.com/pagead/managed/js/adsense/m202612100101/show_ads_impl_fy2021.js",
+            "https://brasmed.pl/wp-content/uploads/2026/12/suche-oczy-przyczyny-optivex-forte-1.jpg",
+            "https://brasmed.pl/wp-content/uploads/2026/12/brasmed-pl-logo_marca-2.png",
+            "https://brasmed.pl/wp-content/uploads/2026/12/suche-oczy-przyczyny-optivex-forte-cover.jpg"
+          ]
+        },
+        "cumulative-layout-shift": {
+          "titulo": "Cumulative Layout Shift",
+          "valor": "0.22",
+          "nota": 0.56,
+          "itens": [
+            ""
+          ]
+        }
+      }
+    },
+    {
+      "url": "https://brasmed.pl/grzybica-po-antybiotyku-przyczyny-leczenie/",
+      "nota": 80,
+      "lcp": "3.0 s",
+      "cls": "0.185",
+      "tbt": "10 ms",
+      "fcp": "3.0 s",
+      "dicas": [],
+      "auditorias": {
+        "cache-insight": {
+          "titulo": "Use efficient cache lifetimes",
+          "valor": "Est savings of 26 KiB",
+          "nota": 0.5,
+          "itens": [
+            "https://pagead2.googlesyndication.com/pagead/managed/js/adsense/m202612100101/show_ads_impl_fy2021.js",
+            "https://brasmed.pl/wp-content/uploads/2026/12/grzybica-po-antybiotyku-przyczyny-leczenie-cover.jpg",
+            "https://brasmed.pl/wp-content/uploads/2026/12/grzybica-po-antybiotyku-przyczyny-leczenie-1.jpg",
+            "https://brasmed.pl/wp-content/uploads/2026/12/grzybica-po-antybiotyku-przyczyny-leczenie-cover-768x432.jpg"
+          ]
+        },
+        "cumulative-layout-shift": {
+          "titulo": "Cumulative Layout Shift",
+          "valor": "0.185",
+          "nota": 0.66,
+          "itens": [
+            ""
+          ]
+        },
+        "render-blocking-insight": {
+          "titulo": "Render-blocking requests",
+          "valor": null,
+          "nota": 0.5,
+          "itens": [
+            "https://brasmed.pl/wp-content/themes/generatepress/assets/css/mobile.min.css?ver=3.6.1",
+            "https://brasmed.pl/wp-content/themes/generatepress/assets/css/style.min.css?ver=3.6.1",
+            "https://brasmed.pl/wp-content/themes/generatepress/assets/css/components/font-icons.min.css?ver=3.6.1",
+            "https://brasmed.pl/wp-content/themes/generatepress/assets/css/unsemantic-grid.min.css?ver=3.6.1"
+          ]
+        },
+        "unsized-images": {
+          "titulo": "Image elements do not have explicit `width` and `height`",
+          "valor": null,
+          "nota": 0.5,
+          "itens": [
+            "https://brasmed.pl/wp-content/uploads/2026/12/brasmed-pl-logo_marca-2.png"
+          ]
+        },
+        "forced-reflow-insight": {
+          "titulo": "Forced reflow",
+          "valor": null,
+          "nota": 0,
+          "itens": [
+            ""
+          ]
+        },
+        "first-contentful-paint": {
+          "titulo": "First Contentful Paint",
+          "valor": "3.0 s",
+          "nota": 0.5,
+          "itens": []
+        },
+        "cls-culprits-insight": {
+          "titulo": "Layout shift culprits",
+          "valor": null,
+          "nota": 0,
+          "itens": [
+            ""
+          ]
+        },
+        "largest-contentful-paint": {
+          "titulo": "Largest Contentful Paint",
+          "valor": "3.0 s",
+          "nota": 0.78,
+          "itens": []
+        },
+        "network-dependency-tree-insight": {
+          "titulo": "Network dependency tree",
+          "valor": null,
+          "nota": 0,
+          "itens": [
+            "",
+            "",
+            ""
+          ]
+        },
+        "font-display-insight": {
+          "titulo": "Font display",
+          "valor": "Est savings of 80 ms",
+          "nota": 0,
+          "itens": [
+            "https://brasmed.pl/wp-content/themes/generatepress/assets/fonts/generatepress.woff2"
+          ]
+        },
+        "unused-javascript": {
+          "titulo": "Reduce unused JavaScript",
+          "valor": "Est savings of 157 KiB",
+          "nota": 0,
+          "itens": [
+            "https://pagead2.googlesyndication.com/pagead/managed/js/adsense/m202612100101/show_ads_impl_fy2021.js",
+            "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2391232084773378"
+          ]
+        },
+        "layout-shifts": {
+          "titulo": "Avoid large layout shifts",
+          "valor": "1 layout shift found",
+          "nota": 0,
+          "itens": [
+            "<div class=\"site grid-container container hfeed grid-parent\" id=\"page\">"
+          ]
+        },
+        "image-delivery-insight": {
+          "titulo": "Improve image delivery",
+          "valor": "Est savings of 13 KiB",
+          "nota": 0.5,
+          "itens": [
+            "https://brasmed.pl/wp-content/uploads/2026/12/brasmed-pl-logo_marca-2.png"
+          ]
+        }
+      }
+    }
+  ],
+  "antes": [],
+  "correcoes": {
+    "ligadas": {
+      "cache_estatico": true
+    },
+    "motivos": [
+      "arquivos sem cache longo: cache de 1 ano para CSS, JS, fontes e imagens"
+    ]
+  }
+}

@@ -1,151 +1,62 @@
 {
-  "atualizado": "2026-12-14T05:02:34",
+  "atualizado": "2026-12-21T20:37:59",
   "paginas": [
     {
       "url": "https://brasmed.com.mx/",
-      "nota": 100,
-      "lcp": "1.1 s",
-      "cls": "0.031",
+      "nota": 77,
+      "lcp": "3.3 s",
+      "cls": "0.211",
       "tbt": "0 ms",
-      "fcp": "1.1 s",
-      "dicas": [
-        "Reduce unused JavaScript"
-      ],
+      "fcp": "3.0 s",
+      "dicas": [],
       "auditorias": {
-        "unsized-images": {
-          "titulo": "Image elements do not have explicit `width` and `height`",
-          "valor": null,
-          "nota": 0.5,
-          "itens": [
-            "https://brasmed.com.mx/wp-content/uploads/2026/12/brasmed-mx-logo_marca-3.png"
-          ]
-        },
-        "unused-javascript": {
-          "titulo": "Reduce unused JavaScript",
-          "valor": "Est savings of 69 KiB",
-          "nota": 0.5,
-          "itens": [
-            "https://www.googletagmanager.com/gtag/js?id=G-423E78GJYB"
-          ]
-        },
-        "image-delivery-insight": {
-          "titulo": "Improve image delivery",
-          "valor": "Est savings of 14 KiB",
-          "nota": 0.5,
-          "itens": [
-            "https://brasmed.com.mx/wp-content/uploads/2026/12/brasmed-mx-logo_marca-3.png"
-          ]
-        },
-        "network-dependency-tree-insight": {
-          "titulo": "Network dependency tree",
-          "valor": null,
-          "nota": 0,
-          "itens": [
-            "",
-            "",
-            ""
-          ]
+        "largest-contentful-paint": {
+          "titulo": "Largest Contentful Paint",
+          "valor": "3.3 s",
+          "nota": 0.69,
+          "itens": []
         },
         "render-blocking-insight": {
           "titulo": "Render-blocking requests",
-          "valor": "Est savings of 130 ms",
-          "nota": 0,
+          "valor": null,
+          "nota": 0.5,
           "itens": [
-            "https://brasmed.com.mx/wp-content/cache/min/1/wp-content/themes/generatepress/assets/css/components/font-icons.min.css?ver=1797224394",
-            "https://brasmed.com.mx/wp-content/themes/generatepress/assets/css/style.min.css?ver=3.6.1",
-            "https://brasmed.com.mx/wp-content/themes/generatepress/assets/css/mobile.min.css?ver=3.6.1",
-            "https://brasmed.com.mx/wp-content/themes/generatepress/assets/css/unsemantic-grid.min.css?ver=3.6.1"
-          ]
-        }
-      }
-    },
-    {
-      "url": "https://brasmed.com.mx/tensiometro-digital-guia-de-compra/",
-      "nota": 100,
-      "lcp": "1.2 s",
-      "cls": "0",
-      "tbt": "0 ms",
-      "fcp": "1.2 s",
-      "dicas": [
-        "Reduce unused JavaScript"
-      ],
-      "auditorias": {
-        "render-blocking-insight": {
-          "titulo": "Render-blocking requests",
-          "valor": "Est savings of 110 ms",
-          "nota": 0,
-          "itens": [
+            "https://brasmed.com.mx/wp-content/cache/min/1/wp-content/themes/generatepress/assets/css/components/font-icons.min.css?ver=1797885408",
             "https://brasmed.com.mx/wp-content/themes/generatepress/assets/css/unsemantic-grid.min.css?ver=3.6.1",
-            "https://brasmed.com.mx/wp-content/cache/min/1/wp-content/themes/generatepress/assets/css/components/font-icons.min.css?ver=1797224394",
-            "https://brasmed.com.mx/wp-content/themes/generatepress/assets/css/style.min.css?ver=3.6.1",
-            "https://brasmed.com.mx/wp-content/themes/generatepress/assets/css/mobile.min.css?ver=3.6.1"
+            "https://brasmed.com.mx/wp-content/themes/generatepress/assets/css/mobile.min.css?ver=3.6.1",
+            "https://brasmed.com.mx/wp-content/themes/generatepress/assets/css/style.min.css?ver=3.6.1"
           ]
         },
-        "network-dependency-tree-insight": {
-          "titulo": "Network dependency tree",
-          "valor": null,
-          "nota": 0,
-          "itens": [
-            "",
-            "",
-            ""
-          ]
-        },
-        "unused-javascript": {
-          "titulo": "Reduce unused JavaScript",
-          "valor": "Est savings of 69 KiB",
-          "nota": 0.5,
-          "itens": [
-            "https://www.googletagmanager.com/gtag/js?id=G-423E78GJYB"
-          ]
-        },
-        "unsized-images": {
-          "titulo": "Image elements do not have explicit `width` and `height`",
-          "valor": null,
-          "nota": 0.5,
-          "itens": [
-            "https://brasmed.com.mx/wp-content/uploads/2026/12/brasmed-mx-logo_marca-3.png"
-          ]
+        "first-contentful-paint": {
+          "titulo": "First Contentful Paint",
+          "valor": "3.0 s",
+          "nota": 0.51,
+          "itens": []
         },
         "image-delivery-insight": {
           "titulo": "Improve image delivery",
           "valor": "Est savings of 20 KiB",
           "nota": 0.5,
           "itens": [
-            "https://brasmed.com.mx/wp-content/uploads/2026/12/brasmed-mx-logo_marca-3.png",
-            "https://brasmed.com.mx/wp-content/uploads/2026/12/tensi-metro-digital-top-2.jpg"
-          ]
-        }
-      }
-    },
-    {
-      "url": "https://brasmed.com.mx/salud-ocular-cuidado-de-los-ojos/",
-      "nota": 100,
-      "lcp": "1.1 s",
-      "cls": "0.031",
-      "tbt": "0 ms",
-      "fcp": "1.1 s",
-      "dicas": [
-        "Reduce unused JavaScript"
-      ],
-      "auditorias": {
-        "unsized-images": {
-          "titulo": "Image elements do not have explicit `width` and `height`",
-          "valor": null,
-          "nota": 0.5,
-          "itens": [
-            "https://brasmed.com.mx/wp-content/uploads/2026/12/brasmed-mx-logo_marca-3.png"
+            "https://brasmed.com.mx/wp-content/uploads/2026/12/brasmed-mx-logo_marca-5.png",
+            "https://brasmed.com.mx/wp-content/uploads/2026/12/piernas-cansadas-causas-y-como-aliviar-cover-768x432.jpg"
           ]
         },
-        "render-blocking-insight": {
-          "titulo": "Render-blocking requests",
-          "valor": "Est savings of 120 ms",
+        "layout-shifts": {
+          "titulo": "Avoid large layout shifts",
+          "valor": "2 layout shifts found",
           "nota": 0,
           "itens": [
-            "https://brasmed.com.mx/wp-content/cache/min/1/wp-content/themes/generatepress/assets/css/components/font-icons.min.css?ver=1797224394",
-            "https://brasmed.com.mx/wp-content/themes/generatepress/assets/css/mobile.min.css?ver=3.6.1",
-            "https://brasmed.com.mx/wp-content/themes/generatepress/assets/css/style.min.css?ver=3.6.1",
-            "https://brasmed.com.mx/wp-content/themes/generatepress/assets/css/unsemantic-grid.min.css?ver=3.6.1"
+            "<div class=\"entry-content\" itemprop=\"text\">",
+            "<div data-rocket-location-hash=\"8ba7ff4f31300d8fe3b33f1973b49175\" class=\"site grid-container container hfeed grid-parent\" id=\"page\">"
+          ]
+        },
+        "cls-culprits-insight": {
+          "titulo": "Layout shift culprits",
+          "valor": null,
+          "nota": 0,
+          "itens": [
+            ""
           ]
         },
         "network-dependency-tree-insight": {
@@ -158,21 +69,281 @@
             ""
           ]
         },
-        "image-delivery-insight": {
-          "titulo": "Improve image delivery",
-          "valor": "Est savings of 14 KiB",
+        "cumulative-layout-shift": {
+          "titulo": "Cumulative Layout Shift",
+          "valor": "0.211",
+          "nota": 0.59,
+          "itens": [
+            ""
+          ]
+        },
+        "cache-insight": {
+          "titulo": "Use efficient cache lifetimes",
+          "valor": "Est savings of 17 KiB",
           "nota": 0.5,
           "itens": [
-            "https://brasmed.com.mx/wp-content/uploads/2026/12/brasmed-mx-logo_marca-3.png"
+            "https://pagead2.googlesyndication.com/pagead/managed/js/adsense/m202612100101/show_ads_impl_fy2021.js"
           ]
         },
         "unused-javascript": {
           "titulo": "Reduce unused JavaScript",
-          "valor": "Est savings of 104 KiB",
+          "valor": "Est savings of 157 KiB",
+          "nota": 0,
+          "itens": [
+            "https://pagead2.googlesyndication.com/pagead/managed/js/adsense/m202612100101/show_ads_impl_fy2021.js",
+            "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2391232084773378"
+          ]
+        },
+        "unsized-images": {
+          "titulo": "Image elements do not have explicit `width` and `height`",
+          "valor": null,
           "nota": 0.5,
           "itens": [
-            "https://www.googletagmanager.com/gtag/js?id=G-423E78GJYB"
+            "https://brasmed.com.mx/wp-content/uploads/2026/12/brasmed-mx-logo_marca-5.png"
           ]
+        }
+      }
+    },
+    {
+      "url": "https://brasmed.com.mx/etiologia-de-la-hipertension-arterial/",
+      "nota": 75,
+      "lcp": "3.3 s",
+      "cls": "0.207",
+      "tbt": "80 ms",
+      "fcp": "3.3 s",
+      "dicas": [],
+      "auditorias": {
+        "forced-reflow-insight": {
+          "titulo": "Forced reflow",
+          "valor": null,
+          "nota": 0,
+          "itens": [
+            ""
+          ]
+        },
+        "unsized-images": {
+          "titulo": "Image elements do not have explicit `width` and `height`",
+          "valor": null,
+          "nota": 0.5,
+          "itens": [
+            "https://brasmed.com.mx/wp-content/uploads/2026/12/brasmed-mx-logo_marca-5.png"
+          ]
+        },
+        "unused-javascript": {
+          "titulo": "Reduce unused JavaScript",
+          "valor": "Est savings of 225 KiB",
+          "nota": 0,
+          "itens": [
+            "https://pagead2.googlesyndication.com/pagead/managed/js/adsense/m202612100101/show_ads_impl_fy2021.js",
+            "https://www.googletagmanager.com/gtag/js?id=G-423E78GJYB",
+            "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2391232084773378"
+          ]
+        },
+        "max-potential-fid": {
+          "titulo": "Max Potential First Input Delay",
+          "valor": "200 ms",
+          "nota": 0.66,
+          "itens": []
+        },
+        "layout-shifts": {
+          "titulo": "Avoid large layout shifts",
+          "valor": "1 layout shift found",
+          "nota": 0,
+          "itens": [
+            "<main class=\"site-main\" id=\"main\">"
+          ]
+        },
+        "image-delivery-insight": {
+          "titulo": "Improve image delivery",
+          "valor": "Est savings of 13 KiB",
+          "nota": 0.5,
+          "itens": [
+            "https://brasmed.com.mx/wp-content/uploads/2026/12/brasmed-mx-logo_marca-5.png"
+          ]
+        },
+        "cache-insight": {
+          "titulo": "Use efficient cache lifetimes",
+          "valor": "Est savings of 19 KiB",
+          "nota": 0.5,
+          "itens": [
+            "https://pagead2.googlesyndication.com/pagead/managed/js/adsense/m202612100101/show_ads_impl_fy2021.js",
+            "https://pagead2.googlesyndication.com/pagead/js/r20261217/r20190131/rum_fy2021.js"
+          ]
+        },
+        "cumulative-layout-shift": {
+          "titulo": "Cumulative Layout Shift",
+          "valor": "0.207",
+          "nota": 0.6,
+          "itens": [
+            ""
+          ]
+        },
+        "largest-contentful-paint": {
+          "titulo": "Largest Contentful Paint",
+          "valor": "3.3 s",
+          "nota": 0.69,
+          "itens": []
+        },
+        "network-dependency-tree-insight": {
+          "titulo": "Network dependency tree",
+          "valor": null,
+          "nota": 0,
+          "itens": [
+            "",
+            "",
+            ""
+          ]
+        },
+        "first-contentful-paint": {
+          "titulo": "First Contentful Paint",
+          "valor": "3.3 s",
+          "nota": 0.39,
+          "itens": []
+        },
+        "cls-culprits-insight": {
+          "titulo": "Layout shift culprits",
+          "valor": null,
+          "nota": 0,
+          "itens": [
+            ""
+          ]
+        },
+        "render-blocking-insight": {
+          "titulo": "Render-blocking requests",
+          "valor": null,
+          "nota": 0.5,
+          "itens": [
+            "https://brasmed.com.mx/wp-content/themes/generatepress/assets/css/style.min.css?ver=3.6.1",
+            "https://brasmed.com.mx/wp-content/themes/generatepress/assets/css/mobile.min.css?ver=3.6.1",
+            "https://brasmed.com.mx/wp-content/themes/generatepress/assets/css/unsemantic-grid.min.css?ver=3.6.1",
+            "https://brasmed.com.mx/wp-content/cache/min/1/wp-content/themes/generatepress/assets/css/components/font-icons.min.css?ver=1797885408"
+          ]
+        }
+      }
+    },
+    {
+      "url": "https://brasmed.com.mx/bioperina-que-es-y-si-es-lo-mismo-que-la-pimienta-negra/",
+      "nota": 75,
+      "lcp": "3.2 s",
+      "cls": "0.22",
+      "tbt": "90 ms",
+      "fcp": "3.2 s",
+      "dicas": [],
+      "auditorias": {
+        "render-blocking-insight": {
+          "titulo": "Render-blocking requests",
+          "valor": null,
+          "nota": 0.5,
+          "itens": [
+            "https://brasmed.com.mx/wp-content/themes/generatepress/assets/css/unsemantic-grid.min.css?ver=3.6.1",
+            "https://brasmed.com.mx/wp-content/themes/generatepress/assets/css/mobile.min.css?ver=3.6.1",
+            "https://brasmed.com.mx/wp-content/themes/generatepress/assets/css/style.min.css?ver=3.6.1",
+            "https://brasmed.com.mx/wp-content/cache/min/1/wp-content/themes/generatepress/assets/css/components/font-icons.min.css?ver=1797885408"
+          ]
+        },
+        "cache-insight": {
+          "titulo": "Use efficient cache lifetimes",
+          "valor": "Est savings of 17 KiB",
+          "nota": 0.5,
+          "itens": [
+            "https://pagead2.googlesyndication.com/pagead/managed/js/adsense/m202612100101/show_ads_impl_fy2021.js"
+          ]
+        },
+        "network-dependency-tree-insight": {
+          "titulo": "Network dependency tree",
+          "valor": null,
+          "nota": 0,
+          "itens": [
+            "",
+            "",
+            ""
+          ]
+        },
+        "interactive": {
+          "titulo": "Time to Interactive",
+          "valor": "5.3 s",
+          "nota": 0.73,
+          "itens": []
+        },
+        "modern-http-insight": {
+          "titulo": "Modern HTTP",
+          "valor": null,
+          "nota": 0.5,
+          "itens": [
+            "https://brasmed.com.mx/wp-content/themes/generatepress/assets/css/unsemantic-grid.min.css?ver=3.6.1",
+            "https://brasmed.com.mx/wp-content/uploads/2026/12/brasmed-mx-logo_marca-5.png",
+            "https://brasmed.com.mx/wp-content/themes/generatepress/assets/js/menu.min.js?ver=3.6.1",
+            "https://brasmed.com.mx/wp-content/themes/generatepress/assets/fonts/generatepress.woff2"
+          ]
+        },
+        "image-delivery-insight": {
+          "titulo": "Improve image delivery",
+          "valor": "Est savings of 13 KiB",
+          "nota": 0.5,
+          "itens": [
+            "https://brasmed.com.mx/wp-content/uploads/2026/12/brasmed-mx-logo_marca-5.png"
+          ]
+        },
+        "largest-contentful-paint": {
+          "titulo": "Largest Contentful Paint",
+          "valor": "3.2 s",
+          "nota": 0.73,
+          "itens": []
+        },
+        "layout-shifts": {
+          "titulo": "Avoid large layout shifts",
+          "valor": "1 layout shift found",
+          "nota": 0,
+          "itens": [
+            "<div data-rocket-location-hash=\"8ba7ff4f31300d8fe3b33f1973b49175\" class=\"site grid-container container hfeed grid-parent\" id=\"page\">"
+          ]
+        },
+        "unsized-images": {
+          "titulo": "Image elements do not have explicit `width` and `height`",
+          "valor": null,
+          "nota": 0.5,
+          "itens": [
+            "https://brasmed.com.mx/wp-content/uploads/2026/12/brasmed-mx-logo_marca-5.png"
+          ]
+        },
+        "forced-reflow-insight": {
+          "titulo": "Forced reflow",
+          "valor": null,
+          "nota": 0,
+          "itens": [
+            ""
+          ]
+        },
+        "cls-culprits-insight": {
+          "titulo": "Layout shift culprits",
+          "valor": null,
+          "nota": 0,
+          "itens": [
+            ""
+          ]
+        },
+        "unused-javascript": {
+          "titulo": "Reduce unused JavaScript",
+          "valor": "Est savings of 157 KiB",
+          "nota": 0,
+          "itens": [
+            "https://pagead2.googlesyndication.com/pagead/managed/js/adsense/m202612100101/show_ads_impl_fy2021.js",
+            "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2391232084773378"
+          ]
+        },
+        "cumulative-layout-shift": {
+          "titulo": "Cumulative Layout Shift",
+          "valor": "0.22",
+          "nota": 0.56,
+          "itens": [
+            ""
+          ]
+        },
+        "first-contentful-paint": {
+          "titulo": "First Contentful Paint",
+          "valor": "3.2 s",
+          "nota": 0.43,
+          "itens": []
         }
       }
     }
@@ -183,11 +354,11 @@
       "nota": 100
     },
     {
-      "url": "https://brasmed.com.mx/melatonina-para-que-sirve/",
+      "url": "https://brasmed.com.mx/tensiometro-digital-guia-de-compra/",
       "nota": 100
     },
     {
-      "url": "https://brasmed.com.mx/desayunos-saludables-recetas-faciles-15-minutos/",
+      "url": "https://brasmed.com.mx/salud-ocular-cuidado-de-los-ojos/",
       "nota": 100
     }
   ],
