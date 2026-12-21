@@ -775,3 +775,17 @@ requests.exceptions.HTTPError: 500 Server Error: Internal Server Error for url: 
 [2026-12-21T02:25:19] Produto: Tricore
 [2026-12-21T02:25:21] Pulado: 'łysienie' tem a mesma intencao de busca de https://brasmed.pl/lysienie-plackowate-objawy-przebieg/
 [2026-12-21T02:25:21] pauta descartada (ja existe post com a mesma intencao): łysienie
+[2026-12-21T02:25:23] == Artigo: 'zmęczone oczy'
+[2026-12-21T02:25:23] Produto: Optivex Forte
+[2026-12-21T02:25:25] NeuronWriter indisponivel (429 Client Error: Too Many Requests for url: https://app.neuronwriter.com/neuron-api/0.5/writer/new-query); usando briefing proprio
+[2026-12-21T02:25:52] Briefing proprio pronto: 47 termos, meta ~2800 palavras
+[2026-12-21T02:26:34] Rascunho escrito: 812 palavras
+[2026-12-21T02:26:34] Rodada 0: nota=35.6 | palavras=812 | promessas proibidas=0
+[2026-12-21T02:26:34] Termos do NeuronWriter faltando: 44 -> zespół widzenia komputerowego, łzy sztuczne, ekran komputera, ostrość widzenia, przekrwienie oczu, światło niebieskie, oczyszczanie powiek, kompres z zimnej wody, przerwy w pracy, ergonomia stanowiska pracy, odległość od monitora, oświetlenie pomieszczenia, okulary korekcyjne, okulista, jaskra
+[2026-12-21T02:26:50] Revisado: Dodano 8 nowych sekcji H2-pergunta z odpowiedziami i przykładami, rozszerzono opisy o brakujące terminy (zespół widzenia komputerowego, łzy sztuczne, ostrość widzenia, przekrwienie oczu, światło niebi
+[2026-12-21T02:26:50] Rodada 1: nota=75.3 | palavras=1435 | promessas proibidas=0
+[2026-12-21T02:26:50] Termos do NeuronWriter faltando: 17 -> ekran komputera, okulary korekcyjne, jaskra, zespół suchego oka, nawyki higieniczne, sen i regeneracja, nadmiar pracy wzrokowej, alergia, klimatyzacja i wiatr, witamina A, wrażliwość na światło, zmęczone oczy po pracy, szkła antyrefleksyjne, rogówka, spojówka
+[2026-12-21T02:27:07] Revisado: Dodano nowe sekcje i akapity z brakującymi terminami (ekran komputera, okulary korekcyjne, jaskra, zespół suchego oka, nawyki higieniczne, sen i regeneracja, nadmiar pracy wzrokowej, alergia, klimatyz
+[2026-12-21T02:27:07] Rodada 2: nota=94.5 | palavras=2150 | promessas proibidas=0
+[2026-12-21T02:27:12] Imagens: capa + 3 imagens no corpo
+[2026-12-21T02:27:15] WordPress: post 432 salvo como 'publish'
