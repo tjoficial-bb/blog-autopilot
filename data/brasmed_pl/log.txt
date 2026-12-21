@@ -829,3 +829,17 @@ requests.exceptions.HTTPError: 500 Server Error: Internal Server Error for url: 
 [2026-12-21T02:32:57] Produto: Fungokiller
 [2026-12-21T02:32:59] Pulado: 'infekcja grzybicza' tem a mesma intencao de busca de https://brasmed.pl/grzybica-w-jamie-ustnej-objawy-leczenie/
 [2026-12-21T02:32:59] pauta descartada (ja existe post com a mesma intencao): infekcja grzybicza
+[2026-12-21T02:33:00] == Artigo: 'grzybica po antybiotyku'
+[2026-12-21T02:33:00] Produto: Dr. Merritz Multi
+[2026-12-21T02:33:03] NeuronWriter indisponivel (429 Client Error: Too Many Requests for url: https://app.neuronwriter.com/neuron-api/0.5/writer/new-query); usando briefing proprio
+[2026-12-21T02:33:31] Briefing proprio pronto: 50 termos, meta ~2750 palavras
+[2026-12-21T02:34:19] Rascunho escrito: 1038 palavras
+[2026-12-21T02:34:19] Rodada 0: nota=58.3 | palavras=1038 | promessas proibidas=0
+[2026-12-21T02:34:19] Termos do NeuronWriter faltando: 29 -> antybiotykoterapia, mikroflora jelitowa, drożdżyca, biały serowaty upławy, kremy dopochwowe, lekarz ginekolog, wizyta u lekarza, diagnostyka mikrobiologiczna, czynniki ryzyka, higiena intymna, dieta bogata w cukier, leczenie przyczynowe, interakcje lekowe, skutki uboczne, terapia skojarzona
+[2026-12-21T02:34:40] Revisado: Dodano nowe sekcje H3 z przebiegiem choroby, czynnikami ryzyka, mikroflorą jelitową, diagnostyką, interakcjami lekowymi, skutkami ubocznymi, terapią skojarzoną, leczeniem przyczynowym, lekarzem rodzin
+[2026-12-21T02:34:40] Rodada 1: nota=75.0 | palavras=1990 | promessas proibidas=0
+[2026-12-21T02:34:40] Termos do NeuronWriter faltando: 18 -> antybiotykoterapia, drożdżyca, biały serowaty upławy, kremy dopochwowe, wizyta u lekarza, diagnostyka mikrobiologiczna, układ moczowy, pierwsza pomoc, samoleczenie, powikłania, wyjałowienie pochwy, przebieg choroby, leczenie domowe, flora bakteryjna pochwy, mikolog
+[2026-12-21T02:34:51] Revisado: Dodano sześć nowych sekcji uzupełniających brakujące terminy (antybiotykoterapia, drożdżyca, biały serowaty upław, kremy dopochwowe, diagnostyka mikrobiologiczna, wizyta u lekarza, mikolog, lekarz rod
+[2026-12-21T02:34:51] Rodada 2: nota=87.5 | palavras=2263 | promessas proibidas=0
+[2026-12-21T02:34:57] Imagens: capa + 3 imagens no corpo
+[2026-12-21T02:34:59] WordPress: post 452 salvo como 'publish'
