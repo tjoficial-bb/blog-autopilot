@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-21T22:01:01",
+  "atualizado": "2026-12-21T23:44:50",
   "site": "https://brasmed.fr/",
   "serie": [
     {
@@ -366,6 +366,11 @@
       "data": "2026-12-19",
       "cliques": 0,
       "impressoes": 0
+    },
+    {
+      "data": "2026-12-20",
+      "cliques": 0,
+      "impressoes": 0
     }
   ],
   "totais": {
@@ -375,24 +380,10 @@
   },
   "palavras": [
     {
-      "keyword": "tinnitus vs acouphèbnes",
-      "cliques": 0,
-      "impressoes": 1,
-      "posicao": 6.0,
-      "ctr": 0.0
-    },
-    {
       "keyword": "tinnitus en fr",
       "cliques": 0,
       "impressoes": 1,
       "posicao": 9.0,
-      "ctr": 0.0
-    },
-    {
-      "keyword": "différence significative haute concentration glucose",
-      "cliques": 0,
-      "impressoes": 1,
-      "posicao": 6.0,
       "ctr": 0.0
     },
     {
@@ -401,16 +392,23 @@
       "impressoes": 1,
       "posicao": 7.0,
       "ctr": 0.0
-    }
-  ],
-  "palavras_dia": [
+    },
     {
-      "data": "2026-12-18",
       "keyword": "tinnitus vs acouphèbnes",
       "cliques": 0,
       "impressoes": 1,
-      "posicao": 6
+      "posicao": 6.0,
+      "ctr": 0.0
     },
+    {
+      "keyword": "différence significative haute concentration glucose",
+      "cliques": 0,
+      "impressoes": 1,
+      "posicao": 6.0,
+      "ctr": 0.0
+    }
+  ],
+  "palavras_dia": [
     {
       "data": "2026-12-18",
       "keyword": "tinnitus en fr",
@@ -420,17 +418,24 @@
     },
     {
       "data": "2026-12-18",
-      "keyword": "différence significative haute concentration glucose",
+      "keyword": "tinnitus vs acouphènes",
+      "cliques": 0,
+      "impressoes": 1,
+      "posicao": 7
+    },
+    {
+      "data": "2026-12-18",
+      "keyword": "tinnitus vs acouphèbnes",
       "cliques": 0,
       "impressoes": 1,
       "posicao": 6
     },
     {
       "data": "2026-12-18",
-      "keyword": "tinnitus vs acouphènes",
+      "keyword": "différence significative haute concentration glucose",
       "cliques": 0,
       "impressoes": 1,
-      "posicao": 7
+      "posicao": 6
     }
   ],
   "paginas_dia": [
@@ -464,12 +469,12 @@
     }
   ],
   "rastreamento": {
-    "data": "2026-12-20",
-    "paginas_no_indice": 15,
-    "rastreadas": 12,
-    "erros": 9,
+    "data": "2026-12-21",
+    "paginas_no_indice": 14,
+    "rastreadas": 0,
+    "erros": 0,
     "bloqueadas_robots": 0,
-    "links_recebidos": 14
+    "links_recebidos": 12
   },
   "cota_envio": {
     "__type": "UrlSubmissionQuota:#Microsoft.Bing.Webmaster.Api",
