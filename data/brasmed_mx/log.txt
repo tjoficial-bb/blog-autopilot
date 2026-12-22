@@ -1696,3 +1696,12 @@ requests.exceptions.HTTPError: 500 Server Error: Internal Server Error for url: 
 [2026-12-21T22:45:03] concorrencia filtro: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiFgViGN4SztJkGYbPZYL, path: /v1/messages, type: invalid_request_error)
 [2026-12-22T00:09:21] concorrentes 'seguro de gastos médicos mayores enfermedades preexistentes': DataForSEO serp/google/organic/live/regular: HTTP 402 {"version":"0.1.20261210","status_code":40200,"status_message":"Payment Required.","time":"0 sec.","cost":0,"tasks_count":1,"tasks_error":1,"tasks":null}
 [2026-12-22T00:28:50] concorrencia filtro: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiFpQjdFx8PUMRJv2GzGu, path: /v1/messages, type: invalid_request_error)
+[2026-12-22T04:28:01] acoes auto https://brasmed.com.mx/caida-cabello-mujer-causas-sintomas-tratamientos/: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiG8ec7Z5KZL6KP9VdgLD, path: /v1/messages, type: invalid_request_error)
+[2026-12-22T04:28:22] == Artigo: 'dolor de cabeza presión alta'
+[2026-12-22T04:28:22] Produto: Cardionix
+[2026-12-22T04:28:25] NeuronWriter indisponivel (429 Client Error: Too Many Requests for url: https://app.neuronwriter.com/neuron-api/0.5/writer/new-query); usando briefing proprio
+[2026-12-22T04:28:25] Briefing proprio falhou (400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiG8gQsvggxvFLYk3jBqq, path: /v1/messages, type: invalid_request_error)); seguindo so com a pesquisa
+[2026-12-22T04:28:25] == Artigo: 'dolor de cabeza presión alta'
+[2026-12-22T04:28:25] Produto: Cardionix
+[2026-12-22T04:28:28] NeuronWriter indisponivel (429 Client Error: Too Many Requests for url: https://app.neuronwriter.com/neuron-api/0.5/writer/new-query); usando briefing proprio
+[2026-12-22T04:28:29] Briefing proprio falhou (400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiG8gfwJ4QfuE2Pt9MNSi, path: /v1/messages, type: invalid_request_error)); seguindo so com a pesquisa
