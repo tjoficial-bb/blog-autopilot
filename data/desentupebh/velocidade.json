@@ -1,13 +1,13 @@
 {
-  "atualizado": "2026-12-22T04:29:16",
+  "atualizado": "2026-12-23T03:48:12",
   "paginas": [
     {
       "url": "https://desentupebh.com.br/",
-      "nota": 91,
+      "nota": 87,
       "lcp": "3.5 s",
-      "cls": "0.021",
-      "tbt": "40 ms",
-      "fcp": "0.9 s",
+      "cls": "0.002",
+      "tbt": "20 ms",
+      "fcp": "2.7 s",
       "dicas": [],
       "auditorias": {
         "unused-javascript": {
@@ -16,6 +16,15 @@
           "nota": 0,
           "itens": [
             "https://www.googletagmanager.com/gtag/js?id=G-F4XR8YYHSF"
+          ]
+        },
+        "forced-reflow-insight": {
+          "titulo": "Forced reflow",
+          "valor": null,
+          "nota": 0,
+          "itens": [
+            "",
+            ""
           ]
         },
         "network-dependency-tree-insight": {
@@ -31,7 +40,7 @@
         "largest-contentful-paint": {
           "titulo": "Largest Contentful Paint",
           "valor": "3.5 s",
-          "nota": 0.63,
+          "nota": 0.65,
           "itens": []
         },
         "image-delivery-insight": {
@@ -41,30 +50,26 @@
           "itens": [
             "https://desentupebh.com.br/wp-content/uploads/2026/12/desentupebh-logo_site.png"
           ]
+        },
+        "first-contentful-paint": {
+          "titulo": "First Contentful Paint",
+          "valor": "2.7 s",
+          "nota": 0.58,
+          "itens": []
         }
       }
     },
     {
       "url": "https://desentupebh.com.br/como-detectar-vazamento-de-agua-na-parede/",
-      "nota": 99,
-      "lcp": "1.3 s",
-      "cls": "0",
-      "tbt": "110 ms",
-      "fcp": "1.3 s",
+      "nota": 100,
+      "lcp": "1.1 s",
+      "cls": "0.021",
+      "tbt": "10 ms",
+      "fcp": "1.1 s",
       "dicas": [
         "Reduce unused JavaScript"
       ],
       "auditorias": {
-        "network-dependency-tree-insight": {
-          "titulo": "Network dependency tree",
-          "valor": null,
-          "nota": 0,
-          "itens": [
-            "",
-            "",
-            ""
-          ]
-        },
         "image-delivery-insight": {
           "titulo": "Improve image delivery",
           "valor": "Est savings of 72 KiB",
@@ -74,23 +79,19 @@
             "https://desentupebh.com.br/wp-content/uploads/2026/12/desentupebh-logo_site.png"
           ]
         },
-        "max-potential-fid": {
-          "titulo": "Max Potential First Input Delay",
-          "valor": "160 ms",
-          "nota": 0.82,
-          "itens": []
-        },
-        "forced-reflow-insight": {
-          "titulo": "Forced reflow",
+        "network-dependency-tree-insight": {
+          "titulo": "Network dependency tree",
           "valor": null,
           "nota": 0,
           "itens": [
+            "",
+            "",
             ""
           ]
         },
         "unused-javascript": {
           "titulo": "Reduce unused JavaScript",
-          "valor": "Est savings of 75 KiB",
+          "valor": "Est savings of 76 KiB",
           "nota": 0.5,
           "itens": [
             "https://www.googletagmanager.com/gtag/js?id=G-F4XR8YYHSF"
@@ -100,18 +101,30 @@
     },
     {
       "url": "https://desentupebh.com.br/ralo-sifonado-como-funciona/",
-      "nota": 82,
-      "lcp": "3.9 s",
-      "cls": "0.049",
-      "tbt": "20 ms",
-      "fcp": "2.9 s",
-      "dicas": [],
+      "nota": 100,
+      "lcp": "1.3 s",
+      "cls": "0",
+      "tbt": "50 ms",
+      "fcp": "1.3 s",
+      "dicas": [
+        "Reduce unused JavaScript"
+      ],
       "auditorias": {
-        "first-contentful-paint": {
-          "titulo": "First Contentful Paint",
-          "valor": "2.9 s",
-          "nota": 0.53,
-          "itens": []
+        "image-delivery-insight": {
+          "titulo": "Improve image delivery",
+          "valor": "Est savings of 18 KiB",
+          "nota": 0.5,
+          "itens": [
+            "https://desentupebh.com.br/wp-content/uploads/2026/12/desentupebh-logo_site.png"
+          ]
+        },
+        "unused-javascript": {
+          "titulo": "Reduce unused JavaScript",
+          "valor": "Est savings of 76 KiB",
+          "nota": 0.5,
+          "itens": [
+            "https://www.googletagmanager.com/gtag/js?id=G-F4XR8YYHSF"
+          ]
         },
         "network-dependency-tree-insight": {
           "titulo": "Network dependency tree",
@@ -123,41 +136,12 @@
             ""
           ]
         },
-        "image-delivery-insight": {
-          "titulo": "Improve image delivery",
-          "valor": "Est savings of 18 KiB",
-          "nota": 0.5,
-          "itens": [
-            "https://desentupebh.com.br/wp-content/uploads/2026/12/desentupebh-logo_site.png"
-          ]
-        },
         "forced-reflow-insight": {
           "titulo": "Forced reflow",
           "valor": null,
           "nota": 0,
           "itens": [
-            "",
             ""
-          ]
-        },
-        "largest-contentful-paint": {
-          "titulo": "Largest Contentful Paint",
-          "valor": "3.9 s",
-          "nota": 0.51,
-          "itens": []
-        },
-        "interactive": {
-          "titulo": "Time to Interactive",
-          "valor": "3.9 s",
-          "nota": 0.88,
-          "itens": []
-        },
-        "unused-javascript": {
-          "titulo": "Reduce unused JavaScript",
-          "valor": "Est savings of 76 KiB",
-          "nota": 0,
-          "itens": [
-            "https://www.googletagmanager.com/gtag/js?id=G-F4XR8YYHSF"
           ]
         }
       }
@@ -166,15 +150,15 @@
   "antes": [
     {
       "url": "https://desentupebh.com.br/",
-      "nota": 85
+      "nota": 91
     },
     {
       "url": "https://desentupebh.com.br/como-detectar-vazamento-de-agua-na-parede/",
-      "nota": 100
+      "nota": 99
     },
     {
       "url": "https://desentupebh.com.br/ralo-sifonado-como-funciona/",
-      "nota": 100
+      "nota": 82
     }
   ],
   "correcoes": {
