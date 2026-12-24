@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-23T03:25:32",
+  "atualizado": "2026-12-24T02:25:56",
   "site": "https://brasmed.de/",
   "serie": [
     {
@@ -319,17 +319,17 @@
       "ctr": 0.0
     },
     {
-      "keyword": "definition von verlustangst",
-      "cliques": 0,
-      "impressoes": 1,
-      "posicao": 10.0,
-      "ctr": 0.0
-    },
-    {
       "keyword": "furcht vor verlust",
       "cliques": 0,
       "impressoes": 1,
       "posicao": 4.0,
+      "ctr": 0.0
+    },
+    {
+      "keyword": "definition von verlustangst",
+      "cliques": 0,
+      "impressoes": 1,
+      "posicao": 10.0,
       "ctr": 0.0
     }
   ],
@@ -350,17 +350,17 @@
     },
     {
       "data": "2026-09-25",
-      "keyword": "definition von verlustangst",
-      "cliques": 0,
-      "impressoes": 1,
-      "posicao": 10
-    },
-    {
-      "data": "2026-09-25",
       "keyword": "furcht vor verlust",
       "cliques": 0,
       "impressoes": 1,
       "posicao": 4
+    },
+    {
+      "data": "2026-09-25",
+      "keyword": "definition von verlustangst",
+      "cliques": 0,
+      "impressoes": 1,
+      "posicao": 10
     }
   ],
   "paginas_dia": [
@@ -388,9 +388,9 @@
     }
   ],
   "rastreamento": {
-    "data": "2026-12-22",
+    "data": "2026-12-23",
     "paginas_no_indice": 21,
-    "rastreadas": 7,
+    "rastreadas": 9,
     "erros": 0,
     "bloqueadas_robots": 0,
     "links_recebidos": 2
@@ -398,6 +398,6 @@
   "cota_envio": {
     "__type": "UrlSubmissionQuota:#Microsoft.Bing.Webmaster.Api",
     "DailyQuota": 100,
-    "MonthlyQuota": 900
+    "MonthlyQuota": 800
   }
 }
