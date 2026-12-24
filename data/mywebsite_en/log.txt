@@ -2107,3 +2107,19 @@ requests.exceptions.ConnectionError: HTTPSConnectionPool(host='mywebsiteofficial
 [2026-12-23T03:46:24] Produto: 14 Day Rapid
 [2026-12-23T03:46:26] NeuronWriter indisponivel (429 Client Error: Too Many Requests for url: https://app.neuronwriter.com/neuron-api/0.5/writer/new-query); usando briefing proprio
 [2026-12-23T03:46:26] Briefing proprio falhou (400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiHyHg1aZrvQQjCMgMZVV, path: /v1/messages, type: invalid_request_error)); seguindo so com a pesquisa
+[2026-12-24T02:17:42] Atualizando https://mywebsiteofficial.com/hair-loss-treatment/ (keyword: hair loss treatment, 560 palavras hoje)
+[2026-12-24T02:17:42] == Artigo: 'hair loss treatment'
+[2026-12-24T02:17:42] Produto: Folicerin
+[2026-12-24T02:17:43] NeuronWriter indisponivel (429 Client Error: Too Many Requests for url: https://app.neuronwriter.com/neuron-api/0.5/writer/new-query); usando briefing proprio
+[2026-12-24T02:18:10] Briefing proprio pronto: 58 termos, meta ~2750 palavras
+[2026-12-24T02:18:55] Rascunho escrito: 1493 palavras
+[2026-12-24T02:18:55] Rodada 0: nota=64.1 | palavras=1493 | promessas proibidas=1
+[2026-12-24T02:18:55] Termos do NeuronWriter faltando: 36 -> hair thinning, underlying cause, healthcare provider, clinical trials, evidence-based, oral minoxidil, corticosteroids, results take months, maintenance treatment, hair loss causes, nutritional deficiencies, iron deficiency, cosmetic solutions, hair systems, wigs
+[2026-12-24T02:19:05] Revisado: Adicionadas seções novas sobre causas e avaliação por healthcare provider, oral minoxidil, dutasteride, Rogaine, Propecia, Proscar, azelaic acid e isotretinoin (com contexto de risco), candidatos a tr
+[2026-12-24T02:19:05] Rodada 1: nota=83.5 | palavras=1988 | promessas proibidas=1
+[2026-12-24T02:19:05] Termos do NeuronWriter faltando: 17 -> clinical trials, evidence-based, corticosteroids, hair loss causes, out-of-pocket cost, hair growth products, snake oil, unproven claims, consult a doctor, stem cell treatment, U.S. Food and Drug Administration, U.S. Patent and Trademark Office, Mayo Clinic, Cleveland Clinic, American Hair Loss Association
+[2026-12-24T02:19:13] Revisado: Adicionadas seções novas (custo-benefício, quem deve evitar tratamentos, como ensaios clínicos mostram eficácia, erros comuns) com termos como clinical trials, evidence-based, corticosteroids, out-of-
+[2026-12-24T02:19:13] Rodada 2: nota=84.5 | palavras=2381 | promessas proibidas=1
+[2026-12-24T02:19:20] Imagens: capa + 3 imagens no corpo
+[2026-12-24T02:19:20] Publicacao direta BLOQUEADA pela trava de qualidade (frases de promessa proibidas): fica como rascunho
+[2026-12-24T02:19:23] WordPress: post 2658 salvo como 'draft'
