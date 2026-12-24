@@ -701,7 +701,7 @@ def main() -> None:
 
     if args.acao == "seo-saude" and (args.kw or "") == "conteudo":
         from autopilot import auditoria_conteudo
-        print("AUDITORIA DE CONTEUDO:", *auditoria_conteudo.rodar(blogs, args.blog or ""), sep="\n  ")
+        print("AUDITORIA DE CONTEUDO:", *auditoria_conteudo.rodar(blogs, "" if args.blog in (None, "", "todos") else args.blog), sep="\n  ")
         return
 
     if args.acao == "seo-saude" and (args.kw or "") == "packshots":
