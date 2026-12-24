@@ -1412,6 +1412,21 @@ def main() -> None:
                 _r = _wp.session.post(_u, json={"content": _html, "status": "publish"}, timeout=90)
                 print(f"[{key}] publicado: {_r.status_code} {_r.json().get('link', '')}", flush=True)
         raise SystemExit(0)
+    if args.acao == "https-teste" and (args.kw or "").startswith("trocar-slug:"):  # trocar-slug:<id_novo>:<slug_antigo> -> manda o antigo para a lixeira e o novo assume o endereco
+        from autopilot.wordpress import WordPress as _WP6
+        _, _pid, _slug = (args.kw or "").split(":", 2)
+        for key, b in blogs.items():
+            if key != args.blog:
+                continue
+            _wp = _WP6(b)
+            _base = f"{b.url.rstrip('/')}/wp-json/wp/v2/posts"
+            _old = _wp.session.get(_base, params={"slug": _slug, "status": "publish", "_fields": "id,slug"}, timeout=60).json()
+            for _o in _old:
+                if str(_o["id"]) != _pid:
+                    print(f"[{key}] lixeira {_o['id']}: {_wp.session.delete(f'{_base}/{_o['id']}', timeout=60).status_code}", flush=True)
+            _r = _wp.session.post(f"{_base}/{_pid}", json={"slug": _slug}, timeout=60)
+            print(f"[{key}] slug novo: {_r.status_code} {_r.json().get('link', '')}", flush=True)
+        raise SystemExit(0)
     if args.acao == "https-teste" and (args.kw or "") == "dedup-paginas":  # manda para a lixeira copias -2/-3 de paginas criadas hoje por engano
         from autopilot.wordpress import WordPress as _WP2
         from datetime import date as _d
