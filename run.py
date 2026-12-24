@@ -1381,6 +1381,19 @@ def main() -> None:
             except Exception as e:  # noqa: BLE001
                 print(f"[{key}] erro adsense-ligar: {str(e)[:150]}")
         raise SystemExit(0)
+    if args.acao == "https-teste" and (args.kw or "").startswith("rascunho-claims:"):  # mostra as frases de promessa proibida de um rascunho
+        from autopilot.wordpress import WordPress as _WP4
+        from autopilot import compliance as _cp
+        _pid = (args.kw or "").split(":", 1)[1].strip()
+        for key, b in blogs.items():
+            if key != args.blog:
+                continue
+            _wp = _WP4(b)
+            _p = _wp.session.get(f"{b.url.rstrip('/')}/wp-json/wp/v2/posts/{_pid}", params={"context": "edit"}, timeout=60).json()
+            _html = (_p.get("content") or {}).get("raw") or (_p.get("content") or {}).get("rendered", "")
+            for _h in _cp.banned_claims(_html, getattr(b, "language", None) or "en"):
+                print(f"[{key}] CLAIM: {_h}", flush=True)
+        raise SystemExit(0)
     if args.acao == "https-teste" and (args.kw or "") == "dedup-paginas":  # manda para a lixeira copias -2/-3 de paginas criadas hoje por engano
         from autopilot.wordpress import WordPress as _WP2
         from datetime import date as _d
