@@ -1394,6 +1394,24 @@ def main() -> None:
             for _h in _cp.banned_claims(_html, getattr(b, "language", None) or "en"):
                 print(f"[{key}] CLAIM: {_h}", flush=True)
         raise SystemExit(0)
+    if args.acao == "https-teste" and (args.kw or "").startswith("rascunho-publicar:"):  # troca a expressao sinalizada, reconfere e publica o rascunho
+        from autopilot.wordpress import WordPress as _WP5
+        from autopilot import compliance as _cp2
+        _pid = (args.kw or "").split(":", 1)[1].strip()
+        for key, b in blogs.items():
+            if key != args.blog:
+                continue
+            _wp = _WP5(b)
+            _u = f"{b.url.rstrip('/')}/wp-json/wp/v2/posts/{_pid}"
+            _p = _wp.session.get(_u, params={"context": "edit"}, timeout=60).json()
+            _html = (_p.get("content") or {}).get("raw") or ""
+            _html = re.sub(r"breakthrough cures?", "dramatic new treatment claims", _html, flags=re.I)
+            _left = _cp2.banned_claims(_html, getattr(b, "language", None) or "en")
+            print(f"[{key}] restantes: {len(_left)}", flush=True)
+            if not _left:
+                _r = _wp.session.post(_u, json={"content": _html, "status": "publish"}, timeout=90)
+                print(f"[{key}] publicado: {_r.status_code} {_r.json().get('link', '')}", flush=True)
+        raise SystemExit(0)
     if args.acao == "https-teste" and (args.kw or "") == "dedup-paginas":  # manda para a lixeira copias -2/-3 de paginas criadas hoje por engano
         from autopilot.wordpress import WordPress as _WP2
         from datetime import date as _d
