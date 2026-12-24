@@ -2123,3 +2123,19 @@ requests.exceptions.ConnectionError: HTTPSConnectionPool(host='mywebsiteofficial
 [2026-12-24T02:19:20] Imagens: capa + 3 imagens no corpo
 [2026-12-24T02:19:20] Publicacao direta BLOQUEADA pela trava de qualidade (frases de promessa proibidas): fica como rascunho
 [2026-12-24T02:19:23] WordPress: post 2658 salvo como 'draft'
+[2026-12-24T04:24:05] == Artigo: 'Copper Fit review'
+[2026-12-24T04:24:05] Produto: 14 Day Rapid
+[2026-12-24T04:24:10] NeuronWriter indisponivel (429 Client Error: Too Many Requests for url: https://app.neuronwriter.com/neuron-api/0.5/writer/new-query); usando briefing proprio
+[2026-12-24T04:24:46] Briefing proprio pronto: 51 termos, meta ~2800 palavras
+[2026-12-24T04:28:25] == Artigo: 'Copper Fit review'
+[2026-12-24T04:28:25] Produto: 14 Day Rapid
+[2026-12-24T04:28:30] NeuronWriter indisponivel (429 Client Error: Too Many Requests for url: https://app.neuronwriter.com/neuron-api/0.5/writer/new-query); usando briefing proprio
+[2026-12-24T04:28:30] Briefing proprio pronto: 51 termos, meta ~2800 palavras
+[2026-12-24T04:31:39] Rascunho escrito: 1354 palavras
+[2026-12-24T04:31:39] Rodada 0: nota=45.6 | palavras=1354 | promessas proibidas=0
+[2026-12-24T04:31:39] Termos do NeuronWriter faltando: 43 -> compression therapy, stability, ankle swelling, sciatica, lower back pain, knee sleeve, knee support, back brace, hype, over-hyped, placebo effect, true to size, elasticity, sleeve rolls down, budget-friendly
+[2026-12-24T04:32:12] Revisado: Adicionadas seções novas com H2 de pergunta e resposta direta sobre compressão graduada, quem não deve usar, efeito placebo e hype do cobre, tamanho (true to size), preço e custo-benefício, comparação
+[2026-12-24T04:32:12] Rodada 1: nota=98.9 | palavras=2511 | promessas proibidas=0
+[2026-12-24T04:32:23] Imagens: capa + 3 imagens no corpo
+[2026-12-24T04:33:01] Layout 'produto' (fisico) aplicado no artigo
+[2026-12-24T04:33:07] WordPress: post 2691 salvo como 'publish'

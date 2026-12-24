@@ -1,29 +1,5 @@
 [
   {
-    "keyword": "best calming beds and anti anxiety dog beds",
-    "secondary": [],
-    "intent": "commercial",
-    "article_type": "best-of",
-    "angle": "Buyer's guide to calming beds, with honest limits and when to see a vet or behaviorist.",
-    "category": "Anxiety",
-    "why": "Artigo de compra Amazon (tag US ativa)",
-    "priority": 1,
-    "origem": "amazon_us",
-    "layout": "ranking"
-  },
-  {
-    "keyword": "best interactive dog puzzle toys for mental stimulation",
-    "secondary": [],
-    "intent": "commercial",
-    "article_type": "best-of",
-    "angle": "Buyer's guide: difficulty levels, safety, supervision, boredom and destructive chewing.",
-    "category": "Enrichment",
-    "why": "Artigo de compra Amazon (tag US ativa)",
-    "priority": 1,
-    "origem": "amazon_us",
-    "layout": "ranking"
-  },
-  {
     "keyword": "best puppy training treats",
     "secondary": [],
     "intent": "commercial",
@@ -42,6 +18,18 @@
     "article_type": "best-of",
     "angle": "Buyer's guide: front-clip vs back-clip, fit, materials, how they help loose-leash walking.",
     "category": "Gear",
+    "why": "Artigo de compra Amazon (tag US ativa)",
+    "priority": 1,
+    "origem": "amazon_us",
+    "layout": "ranking"
+  },
+  {
+    "keyword": "best calming beds and anti anxiety dog beds",
+    "secondary": [],
+    "intent": "commercial",
+    "article_type": "best-of",
+    "angle": "Buyer's guide to calming beds, with honest limits and when to see a vet or behaviorist.",
+    "category": "Anxiety",
     "why": "Artigo de compra Amazon (tag US ativa)",
     "priority": 1,
     "origem": "amazon_us",
@@ -138,6 +126,36 @@
     "origem": "buscas_por_produto"
   },
   {
+    "keyword": "osteoarthritis",
+    "product_id": "mw-ultrak9-pro",
+    "volume": 201000,
+    "difficulty": 30,
+    "intent": "informational",
+    "article_type": "guide",
+    "angle": "Osteoartrite em cães: sinais, causas e como suplementos de articulação e nutrição podem ajudar na rotina do cão idoso",
+    "category": "Dog Health",
+    "why": "Tutores que buscam osteoartrite têm o problema que o UltraK9 Pro atende (suporte articular, vitaminas e nutrição); o artigo deve tratar do cão, não do humano",
+    "secondary": [],
+    "priority": 1,
+    "added_at": "2026-12-24T04:56:22",
+    "origem": "buscas_por_produto"
+  },
+  {
+    "keyword": "online courses",
+    "product_id": "cb-brain-training-for-dogs",
+    "volume": 165000,
+    "difficulty": 30,
+    "intent": "commercial",
+    "article_type": "buyer guide",
+    "angle": "Vale a pena fazer um curso online de treino para cães? Como escolher um formato e quando o Brain Training for Dogs faz sentido para o tutor que treina em casa",
+    "category": "Dog Training",
+    "why": "Busca por cursos online com dificuldade 30 e volume alto; o leitor que pesquisa cursos online quer treinar o cão em casa, que é exatamente o que o produto oferece",
+    "secondary": [],
+    "priority": 1,
+    "added_at": "2026-12-24T04:56:22",
+    "origem": "buscas_por_produto"
+  },
+  {
     "keyword": "dog training",
     "product_id": "cb-brain-training-for-dogs",
     "volume": 135000,
@@ -195,6 +213,21 @@
     "secondary": [],
     "priority": 1,
     "added_at": "2026-12-18T04:24:56",
+    "origem": "buscas_por_produto"
+  },
+  {
+    "keyword": "irritable bowel syndrome",
+    "product_id": "mw-pawbiotix",
+    "volume": 90500,
+    "difficulty": 30,
+    "intent": "informational",
+    "article_type": "guide",
+    "angle": "Sinais de intestino sensível em cães, o papel dos probióticos e como um suplemento como o PawBiotix entra no cuidado diário com a digestão",
+    "category": "Dog Health",
+    "why": "Busca ligada a problemas intestinais crônicos com dificuldade 30; o leitor que procura isso tem o problema de digestão e gut que o PawBiotix (probiótico) atende",
+    "secondary": [],
+    "priority": 1,
+    "added_at": "2026-12-24T04:56:22",
     "origem": "buscas_por_produto"
   },
   {
@@ -897,6 +930,25 @@
     "added_at": "2026-12-16T17:13:11"
   },
   {
+    "keyword": "brain games for dogs",
+    "secondary": [
+      "mental games for dogs",
+      "dog mind stimulation games"
+    ],
+    "intent": "informational",
+    "article_type": "Guia completo com custos",
+    "angle": "Panorama dos tipos de jogos cerebrais (farejo, desafios de lógica, comandos novos), o que cada um treina e quanto custa começar, sem prometer mudança de comportamento.",
+    "why": "1900/mês com CPC US$4,25, o maior volume da categoria. Dificuldade 70 e concorrência alta, então exige conteúdo mais profundo que o concorrente para ranquear.",
+    "priority": 7,
+    "category": "Dog Intelligence & Brain Games",
+    "product_id": "cb-brain-training-for-dogs",
+    "volume": 1900,
+    "difficulty": 70,
+    "cpc": 4.25,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-24T04:59:49"
+  },
+  {
     "keyword": "best dental treats for dogs",
     "secondary": [
       "best dog teeth cleaning treats",
@@ -1458,6 +1510,26 @@
     "cpc": 17.59,
     "origem": "nicho-novo",
     "added_at": "2026-12-18T17:12:26"
+  },
+  {
+    "keyword": "why do dogs dig holes in the yard",
+    "secondary": [
+      "why does my dog dig holes in the yard",
+      "why do dogs dig in the dirt",
+      "do dogs dig when they are bored"
+    ],
+    "intent": "informational",
+    "article_type": "guia completo (explicativo)",
+    "angle": "Explicar as causas mais comuns (caça a pequenos animais, calor, tédio, enterrar objetos, buscar frescor) e como identificar qual é o motivo no seu cão, sem promessas de solução rápida.",
+    "why": "Não há palavra com dificuldade abaixo de 25 na lista; esta é a de menor dificuldade (30) e tem 320 buscas/mês com CPC de US$ 0,53. Serve como porta de entrada da categoria e leva às pautas de solução.",
+    "priority": 1,
+    "category": "Dog Digging & Escape Behavior",
+    "product_id": "cb-brain-training-for-dogs",
+    "volume": 320,
+    "difficulty": 30,
+    "cpc": 0.53,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-24T05:00:09"
   },
   {
     "keyword": "waterproof gps tracker for dogs",
@@ -2098,6 +2170,25 @@
     "cpc": 7.36,
     "origem": "nicho-novo",
     "added_at": "2026-12-14T05:41:48"
+  },
+  {
+    "keyword": "petsmart brain games class",
+    "secondary": [
+      "brain games for dogs",
+      "dog brain games class"
+    ],
+    "intent": "commercial",
+    "article_type": "Análise de custo e custo-benefício",
+    "angle": "O que se aprende numa aula de jogos cerebrais em loja, quanto custa e quando vale mais a pena fazer em casa com materiais simples.",
+    "why": "CPC altíssimo (US$10,26) com dificuldade 30. Tema comercial com intenção de compra clara, por isso precisa de tom honesto e sem promessas de resultado.",
+    "priority": 4,
+    "category": "Dog Intelligence & Brain Games",
+    "product_id": "cb-brain-training-for-dogs",
+    "volume": 30,
+    "difficulty": 30,
+    "cpc": 10.26,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-24T04:59:49"
   },
   {
     "keyword": "mental stimulation for senior dogs",
@@ -3073,6 +3164,26 @@
     "added_at": "2026-12-14T00:51:21"
   },
   {
+    "keyword": "how to stop a dog from digging",
+    "secondary": [
+      "how do you stop a dog from digging",
+      "how to discourage a dog from digging",
+      "how to prevent dogs from digging"
+    ],
+    "intent": "informational",
+    "article_type": "pilar da categoria (guia completo)",
+    "angle": "Visão geral que resume causas, prevenção e treinamento, com links para as pautas específicas (cerca, porta, reparo de gramado), servindo de hub para a categoria Dog Digging & Escape Behavior.",
+    "why": "5.400 buscas/mês e CPC de US$ 1,72, mas dificuldade 70. Entra por último porque é competitivo; funciona melhor como hub depois que as pautas de dificuldade baixa tiverem autoridade.",
+    "priority": 8,
+    "category": "Dog Digging & Escape Behavior",
+    "product_id": null,
+    "volume": 5400,
+    "difficulty": 70,
+    "cpc": 1.72,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-24T05:00:09"
+  },
+  {
     "keyword": "dog rash",
     "secondary": [],
     "intent": "informational",
@@ -3086,6 +3197,26 @@
     "difficulty": null,
     "origem": "volume_google",
     "added_at": "2026-12-19T03:13:16"
+  },
+  {
+    "keyword": "top 10 smartest dog breeds",
+    "secondary": [
+      "top 10 smartest dogs",
+      "smartest dog breeds ranked",
+      "10 most intelligent dog breeds"
+    ],
+    "intent": "informational",
+    "article_type": "Lista ranqueada (top 10)",
+    "angle": "Ranking das 10 raças mais inteligentes explicando o critério usado (obediência, trabalho ou aprendizado rápido) e deixando claro que é uma média, não uma regra para cada cão.",
+    "why": "Maior volume do grupo (2900/mês, CPC US$0,51) com dificuldade 30, o menor disponível. Serve de porta de entrada para a categoria e para os outros artigos.",
+    "priority": 1,
+    "category": "Dog Intelligence & Brain Games",
+    "product_id": null,
+    "volume": 2900,
+    "difficulty": 30,
+    "cpc": 0.51,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-24T04:59:49"
   },
   {
     "keyword": "how much water should a dog drink a day",
@@ -3347,6 +3478,26 @@
     "added_at": "2026-12-14T05:41:48"
   },
   {
+    "keyword": "dog intelligence ranking",
+    "secondary": [
+      "dog intelligence by breed ranking",
+      "dog breed ranking by intelligence",
+      "dog intelligence ranking list"
+    ],
+    "intent": "informational",
+    "article_type": "Guia completo",
+    "angle": "Como a inteligência canina é medida na prática: pesquisas de Stanley Coren, testes de obediência e de resolução de problemas, com as limitações de cada método.",
+    "why": "1600/mês com CPC US$1,25 e dificuldade 30. O guia explica o método por trás do ranking e dá autoridade ao artigo de lista.",
+    "priority": 2,
+    "category": "Dog Intelligence & Brain Games",
+    "product_id": null,
+    "volume": 1600,
+    "difficulty": 30,
+    "cpc": 1.25,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-24T04:59:49"
+  },
+  {
     "keyword": "how to train a dog not to jump on people",
     "secondary": [
       "how to train your dog not to jump on you",
@@ -3603,6 +3754,26 @@
     "cpc": 4.62,
     "origem": "nicho-novo",
     "added_at": "2026-12-14T00:52:44"
+  },
+  {
+    "keyword": "dog breed intelligence rank",
+    "secondary": [
+      "dog breed intelligence list",
+      "dog iq rank",
+      "dog breed iq ranking"
+    ],
+    "intent": "comparison",
+    "article_type": "Comparativo de fontes",
+    "angle": "Comparação entre os principais rankings de inteligência por raça, mostrando em que eles concordam e em que divergem, e por quê.",
+    "why": "880/mês com CPC US$1,38 e dificuldade 30. Pauta de comparação, diferente das listas, e facilita conteúdo honesto sobre ranking subjetivo.",
+    "priority": 3,
+    "category": "Dog Intelligence & Brain Games",
+    "product_id": null,
+    "volume": 880,
+    "difficulty": 30,
+    "cpc": 1.38,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-24T04:59:49"
   },
   {
     "keyword": "what to do if your dog eats rat poison",
@@ -3882,6 +4053,45 @@
     "added_at": "2026-12-14T05:42:06"
   },
   {
+    "keyword": "how to prevent dog jumping fence",
+    "secondary": [
+      "how to stop dog jumping over fence",
+      "dog fence jumping prevention",
+      "fence height for dogs that jump"
+    ],
+    "intent": "commercial",
+    "article_type": "lista de soluções com recomendações",
+    "angle": "Lista de opções para cães que saltam a cerca (altura da cerca, extensores de topo, treino de recall, enriquecimento, supervisão), indicando quando é preciso ajuda profissional e o que evitar por segurança.",
+    "why": "Dificuldade 70, 590 buscas/mês e CPC de US$ 8,71, o maior da lista. Forte para AdSense e ligado ao tema de fuga, com ângulo distinto de escavação.",
+    "priority": 7,
+    "category": "Dog Digging & Escape Behavior",
+    "product_id": null,
+    "volume": 590,
+    "difficulty": 70,
+    "cpc": 8.71,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-24T05:00:09"
+  },
+  {
+    "keyword": "diy dog puzzle games",
+    "secondary": [
+      "dog treat puzzle games",
+      "doggie treat puzzle"
+    ],
+    "intent": "transactional",
+    "article_type": "Tutorial passo a passo",
+    "angle": "Cinco jogos de quebra-cabeça caseiros feitos com caixas, copos e petiscos, com nível de dificuldade e cuidados de segurança para cada um.",
+    "why": "480/mês com CPC US$1,58 e dificuldade 50, a mais baixa entre as palavras com intenção prática. Atende quem quer exercitar o cão sem gastar com produtos.",
+    "priority": 5,
+    "category": "Dog Intelligence & Brain Games",
+    "product_id": null,
+    "volume": 480,
+    "difficulty": 50,
+    "cpc": 1.58,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-24T04:59:49"
+  },
+  {
     "keyword": "how to stop dog chewing furniture",
     "secondary": [
       "how to stop dog chewing furniture",
@@ -4017,6 +4227,25 @@
     "cpc": 2.03,
     "origem": "nicho-novo",
     "added_at": "2026-12-18T17:12:05"
+  },
+  {
+    "keyword": "mental games for puppies",
+    "secondary": [
+      "mind stimulating games for puppies",
+      "mental stimulation games for dogs"
+    ],
+    "intent": "informational",
+    "article_type": "Guia por idade",
+    "angle": "Jogos mentais adequados para filhotes por fase de desenvolvimento, com limites de tempo de sessão e sinais de cansaço para não sobrecarregar o animal.",
+    "why": "390/mês com CPC US$4,16. Dá um ângulo específico de filhote, separado dos jogos gerais para cães adultos.",
+    "priority": 6,
+    "category": "Dog Intelligence & Brain Games",
+    "product_id": null,
+    "volume": 390,
+    "difficulty": 70,
+    "cpc": 4.16,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-24T04:59:49"
   },
   {
     "keyword": "nutramax welactin omega 3",
@@ -4176,6 +4405,25 @@
     "added_at": "2026-12-16T06:32:55"
   },
   {
+    "keyword": "dog intelligence list top 100",
+    "secondary": [
+      "canine intelligence list",
+      "smartest breeds of dogs in order"
+    ],
+    "intent": "informational",
+    "article_type": "Tabela de referência",
+    "angle": "Tabela extensa das raças avaliadas em estudos de inteligência, com a fonte de cada posição e a explicação de quais raças não entram no ranking e por quê.",
+    "why": "320/mês com CPC US$3,83 e dificuldade 30. Conteúdo de referência longa, com alto valor para quem busca dados e cita fontes.",
+    "priority": 8,
+    "category": "Dog Intelligence & Brain Games",
+    "product_id": null,
+    "volume": 320,
+    "difficulty": 30,
+    "cpc": 3.83,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-24T04:59:49"
+  },
+  {
     "keyword": "how to introduce a new cat to your dog",
     "secondary": [
       "how do i introduce a new cat to my dog",
@@ -4232,6 +4480,26 @@
     "cpc": 11.81,
     "origem": "nicho-novo",
     "added_at": "2026-12-14T05:42:06"
+  },
+  {
+    "keyword": "how to stop your dog from digging under the fence",
+    "secondary": [
+      "how to keep dogs from digging under fence",
+      "how to deter dogs from digging under fence",
+      "fence digging barriers for dogs"
+    ],
+    "intent": "comparison",
+    "article_type": "comparativo de soluções",
+    "angle": "Comparar barreiras e soluções para cerca (barreira enterrada em L, pedras ou pavers, tela de arame no chão, extensores de cerca, rolos de contenção) com prós, contras, custo aproximado e quando cada uma funciona melhor.",
+    "why": "210 buscas/mês com dificuldade 50 e CPC de US$ 4,08. Comparativo tem alta intenção de compra e cobre um tema diferente dos guias de treino.",
+    "priority": 6,
+    "category": "Dog Digging & Escape Behavior",
+    "product_id": null,
+    "volume": 210,
+    "difficulty": 50,
+    "cpc": 4.08,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-24T05:00:09"
   },
   {
     "keyword": "most energetic dog",
@@ -4540,6 +4808,26 @@
     "added_at": "2026-12-14T00:51:03"
   },
   {
+    "keyword": "how to train a dog not to dig",
+    "secondary": [
+      "how do you teach a dog not to dig",
+      "how to train a dog to stop digging",
+      "redirect dog digging to digging box"
+    ],
+    "intent": "informational",
+    "article_type": "guia completo de treinamento",
+    "angle": "Método de redirecionamento: criar uma caixa de escavação permitida, supervisionar, recompensar o local certo e reduzir o acesso ao quintal sem supervisão, com um cronograma de expectativas realistas.",
+    "why": "Dificuldade 50 e 110 buscas/mês somadas às variações; CPC de US$ 4,02. Um guia de treinamento completo pode cobrir uma parte grande do volume sem duplicar outras pautas.",
+    "priority": 5,
+    "category": "Dog Digging & Escape Behavior",
+    "product_id": null,
+    "volume": 110,
+    "difficulty": 50,
+    "cpc": 4.02,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-24T05:00:09"
+  },
+  {
     "keyword": "how to get my dog to come when called",
     "secondary": [
       "how to make your dog come when called",
@@ -4707,6 +4995,26 @@
     "cpc": 5.54,
     "origem": "nicho-novo",
     "added_at": "2026-12-12T04:19:36"
+  },
+  {
+    "keyword": "how to get dog to stop eating dirt",
+    "secondary": [
+      "why does my dog eat dirt",
+      "dog eating dirt and grass causes",
+      "dog pica signs when to see a vet"
+    ],
+    "intent": "informational",
+    "article_type": "guia de saúde e comportamento",
+    "angle": "Diferenciar comportamento (tédio, ansiedade, falta de fibra) de possíveis problemas médicos ou de pica, com sinais de alerta para procurar veterinário e dicas comportamentais gerais, sem diagnóstico.",
+    "why": "Dificuldade 30, 70 buscas/mês e CPC de US$ 2,37. Tema sensível (saúde): o ângulo honesto e orientado ao veterinário protege a marca e combina com a intenção de quem cava e come terra.",
+    "priority": 2,
+    "category": "Dog Digging & Escape Behavior",
+    "product_id": null,
+    "volume": 70,
+    "difficulty": 30,
+    "cpc": 2.37,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-24T05:00:09"
   },
   {
     "keyword": "dog growling at strangers",
@@ -4901,6 +5209,26 @@
     "added_at": "2026-12-13T05:34:39"
   },
   {
+    "keyword": "how to fix holes in yard from dog digging",
+    "secondary": [
+      "how to repair dog holes in lawn",
+      "how to fill dog dig holes",
+      "best grass seed for dog damage"
+    ],
+    "intent": "informational",
+    "article_type": "tutorial prático com passo a passo",
+    "angle": "Passo a passo para reparar buracos no gramado (nivelar, preencher com solo, replantar, proteger a área) e um checklist de materiais, com foco em resultados realistas e no tempo que a grama leva para se recuperar.",
+    "why": "Dificuldade 50, 40 buscas/mês; o CPC aparece vazio nos dados, então a monetização é incerta. Intenção muito prática, com potencial de conteúdo útil para dono de casa.",
+    "priority": 3,
+    "category": "Dog Digging & Escape Behavior",
+    "product_id": null,
+    "volume": 40,
+    "difficulty": 50,
+    "cpc": null,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-24T05:00:09"
+  },
+  {
     "keyword": "how to train a puppy not to chew",
     "secondary": [
       "how to train dog to stop chewing on everything",
@@ -5012,6 +5340,26 @@
     "cpc": 5.11,
     "origem": "nicho-novo",
     "added_at": "2026-12-12T04:19:36"
+  },
+  {
+    "keyword": "how to stop dog from bolting out the door",
+    "secondary": [
+      "how to stop dog running out the front door",
+      "how to stop dog from darting out door",
+      "dog bolting out door safety tips"
+    ],
+    "intent": "informational",
+    "article_type": "guia prático com treino",
+    "angle": "Treino de porta em etapas (sinal de espera, ensaios com a porta entreaberta, recompensa por ficar), além de medidas de segurança como identificação e coleira com placa, sem prometer resultado em prazo fixo.",
+    "why": "Dificuldade 50, CPC de US$ 6,55 (um dos maiores da lista) e 30 buscas/mês. Tema de segurança do cão, então o ângulo deve ser honesto sobre riscos de fuga.",
+    "priority": 4,
+    "category": "Dog Digging & Escape Behavior",
+    "product_id": null,
+    "volume": 30,
+    "difficulty": 50,
+    "cpc": 6.55,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-24T05:00:09"
   },
   {
     "keyword": "puppy socialization list",
@@ -5892,5 +6240,17 @@
     "priority": 90,
     "origem": "ano-novo-2027",
     "category": ""
+  },
+  {
+    "keyword": "best interactive dog puzzle toys for mental stimulation",
+    "secondary": [],
+    "intent": "commercial",
+    "article_type": "best-of",
+    "angle": "Buyer's guide: difficulty levels, safety, supervision, boredom and destructive chewing.",
+    "category": "Enrichment",
+    "why": "Artigo de compra Amazon (tag US ativa)",
+    "priority": 1,
+    "origem": "amazon_us",
+    "layout": "ranking"
   }
 ]

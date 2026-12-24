@@ -97,10 +97,6 @@
       "nome": "Snoran Plus"
     },
     {
-      "id": "np-folicerin-us",
-      "nome": "Folicerin"
-    },
-    {
       "id": "np-zinamax-us",
       "nome": "Zinamax"
     },
@@ -178,62 +174,6 @@
     }
   ],
   "palavras_sem_artigo": [
-    {
-      "keyword": "clothing sale",
-      "volume": 27100,
-      "kd": null,
-      "fonte": "concorrentes",
-      "produto": null
-    },
-    {
-      "keyword": "womens clothing sale",
-      "volume": 27100,
-      "kd": null,
-      "fonte": "concorrentes",
-      "produto": null
-    },
-    {
-      "keyword": "shop clothes",
-      "volume": 27100,
-      "kd": null,
-      "fonte": "concorrentes",
-      "produto": null
-    },
-    {
-      "keyword": "designer clothes",
-      "volume": 27100,
-      "kd": null,
-      "fonte": "concorrentes",
-      "produto": null
-    },
-    {
-      "keyword": "hearing clinics",
-      "volume": 2400,
-      "kd": null,
-      "fonte": "concorrentes",
-      "produto": null
-    },
-    {
-      "keyword": "plus size stores",
-      "volume": 22200,
-      "kd": null,
-      "fonte": "concorrentes",
-      "produto": null
-    },
-    {
-      "keyword": "cotton clothing",
-      "volume": 22200,
-      "kd": null,
-      "fonte": "concorrentes",
-      "produto": null
-    },
-    {
-      "keyword": "boutique clothing for women",
-      "volume": 22200,
-      "kd": null,
-      "fonte": "concorrentes",
-      "produto": null
-    },
     {
       "keyword": "plus size shops",
       "volume": 22200,
@@ -597,11 +537,39 @@
       "kd": null,
       "fonte": "concorrentes",
       "produto": null
+    },
+    {
+      "keyword": "black clothing",
+      "volume": 6600,
+      "kd": null,
+      "fonte": "concorrentes",
+      "produto": null
+    },
+    {
+      "keyword": "new clothes",
+      "volume": 6600,
+      "kd": null,
+      "fonte": "concorrentes",
+      "produto": null
+    },
+    {
+      "keyword": "life hearing",
+      "volume": 6600,
+      "kd": null,
+      "fonte": "concorrentes",
+      "produto": null
+    },
+    {
+      "keyword": "hearing doctor",
+      "volume": 6600,
+      "kd": null,
+      "fonte": "concorrentes",
+      "produto": null
     }
   ],
-  "atualizado": "2026-12-23T03:41:45",
+  "atualizado": "2026-12-24T04:20:48",
   "ultimo": [
-    "produtos: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase cred",
+    "produtos: Resposta cortada (max_tokens); aumente max_tokens | saida=12000 blocos=['thinking'] chars=0 fim=''",
     "8 palavras sem artigo entraram na fila"
   ]
 }

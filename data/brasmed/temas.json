@@ -1,5 +1,5 @@
 {
-  "nucleo": "Blog de saúde e bem-estar em alemão para adultos de 30 a 65 anos que buscam informação sobre sintomas, suplementos naturais, equilíbrio emocional e exercícios leves.",
+  "nucleo": "Blog de saúde e bem-estar em alemão para adultos de 30 a 65 anos que buscam informação sobre sintomas, suplementos naturais, bem-estar emocional e exercício leve.",
   "proibidos": [
     "financas, investimentos, previdencia, emprestimos, cartao de credito, ganhar dinheiro",
     "criptomoedas e apostas",
@@ -8,7 +8,7 @@
     "armas, drogas e medicamentos com receita para compra",
     "assuntos sem relacao com o publico do site (carros, tecnologia, games, viagens)"
   ],
-  "atualizado": "2026-12-18T14:17:14",
+  "atualizado": "2026-12-24T03:35:08",
   "propostas": [
     {
       "categoria": "Prostata & Männergesundheit",
@@ -940,6 +940,214 @@
       "sugerido": "2026-12-18T14:17:14",
       "automatico": true,
       "decidido": "2026-12-22T04:07:01"
+    },
+    {
+      "categoria": "Pilates & Rumpftraining",
+      "descricao": "Pilates für Anfänger, Core-Übungen und sanftes Training für zu Hause.",
+      "distancia": 1,
+      "por_que": "Já existe um post sobre Pilates para iniciantes. Quem busca exercício leve em casa procura também treino de core, e o leitor 40+ quer fortalecer as costas sem sobrecarregar as articulações.",
+      "seeds": [
+        "pilates für anfänger zu hause",
+        "pilates übungen rücken stärken",
+        "pilates oder yoga was ist besser",
+        "beckenboden training pilates",
+        "pilates ring übungen"
+      ],
+      "produtos": "Tapetes de pilates, anéis, bolas e faixas elásticas na OTTO DE (Awin). Cursos online de pilates em redes de infoprodutos.",
+      "buscas": 1970,
+      "status": "proposta",
+      "sugerido": "2026-12-24T03:35:08"
+    },
+    {
+      "categoria": "Unruhige Beine & Nächtliche Unruhe",
+      "descricao": "Ursachen und sanfte Hilfen bei Restless-Legs-Syndrom, Kribbeln und innerer Unruhe am Abend.",
+      "distancia": 1,
+      "por_que": "Combina com o post sobre inquietação interna e com quem sofre de ansiedade ou má qualidade de sono. É o mesmo leitor com sintomas nervosos e noites agitadas.",
+      "seeds": [
+        "restless legs was hilft",
+        "unruhige beine abends was tun",
+        "restless legs syndrom magnesium",
+        "innere unruhe in den beinen",
+        "kribbeln in den beinen nachts"
+      ],
+      "produtos": "Suplementos de magnésio e complexos para os nervos, via Dr.Cash (categorias Nerves e Neuropathy, pagamento na entrega). Almofadas e produtos de relaxamento na OTTO DE.",
+      "buscas": 620,
+      "status": "proposta",
+      "sugerido": "2026-12-24T03:35:08"
+    },
+    {
+      "categoria": "Schwindel & Gleichgewicht",
+      "descricao": "Schwindel verstehen, Gleichgewicht trainieren und Stürze im Alter vermeiden.",
+      "distancia": 1,
+      "por_que": "Zumbido e tontura costumam vir juntos, e o público tem 50+ anos. É um tema de grande busca ligado à audição e à prevenção de quedas.",
+      "seeds": [
+        "schwindel ursachen was tun",
+        "schwindel beim aufstehen",
+        "gleichgewichtstraining für senioren",
+        "schwindel und tinnitus",
+        "lagerungsschwindel übungen"
+      ],
+      "produtos": "Produtos para equilíbrio e segurança (tapetes antiderrapantes, bengalas, bandas de treino) na OTTO DE. Suplementos para circulação e nervos via Dr.Cash.",
+      "buscas": 23150,
+      "status": "ativo",
+      "sugerido": "2026-12-24T03:35:08",
+      "automatico": true,
+      "decidido": "2026-12-24T03:35:08"
+    },
+    {
+      "categoria": "Chronische Schmerzen & Fibromyalgie",
+      "descricao": "Umgang mit anhaltenden Schmerzen, Fibromyalgie und natürliche Linderung im Alltag.",
+      "distancia": 1,
+      "por_que": "Quem tem articulações doloridas, nervos sensíveis ou estresse crônico também procura alívio geral da dor. O público com diagnósticos crônicos é amplo.",
+      "seeds": [
+        "fibromyalgie symptome und behandlung",
+        "chronische schmerzen was hilft",
+        "fibromyalgie ernährung",
+        "schmerztagebuch führen",
+        "tens gerät bei schmerzen"
+      ],
+      "produtos": "Aparelhos TENS, almofadas térmicas e cremes na OTTO DE (Awin). Produtos para articulações e nervos via Dr.Cash (Joints, Nerves).",
+      "buscas": 510,
+      "status": "proposta",
+      "sugerido": "2026-12-24T03:35:08"
+    },
+    {
+      "categoria": "Hämorrhoiden & Analbeschwerden",
+      "descricao": "Hilfe bei Hämorrhoiden, Juckreiz und Beschwerden im Enddarmbereich.",
+      "distancia": 2,
+      "por_que": "Complementa Darm & Verdauung e Prostata. O leitor com problemas íntimos prefere informação discreta e procura produtos sem receita.",
+      "seeds": [
+        "hämorrhoiden was hilft schnell",
+        "hämorrhoiden hausmittel",
+        "hämorrhoiden salbe ohne rezept",
+        "analekzem was tun",
+        "hämorrhoiden vorbeugen ernährung"
+      ],
+      "produtos": "Cremes, suplementos de fibras e almofadas de assento na OTTO DE (Awin). Produtos de saúde geral e digestiva via Dr.Cash (General health, Gut Health).",
+      "buscas": 540,
+      "status": "proposta",
+      "sugerido": "2026-12-24T03:35:08"
+    },
+    {
+      "categoria": "Unverträglichkeiten & Intoleranzen",
+      "descricao": "Laktose, Gluten, Histamin und andere Nahrungsmittelunverträglichkeiten erkennen und damit leben.",
+      "distancia": 2,
+      "por_que": "Quem tem problemas digestivos ou de pele e quer mudar a alimentação costuma suspeitar de intolerâncias. Muita busca e muita dúvida.",
+      "seeds": [
+        "histaminintoleranz symptome",
+        "laktoseintoleranz was darf man essen",
+        "glutenunverträglichkeit test",
+        "nahrungsmittelunverträglichkeit symptome",
+        "fructoseintoleranz ernährung"
+      ],
+      "produtos": "Alimentos sem lactose e sem glúten e enzimas digestivas (OTTO DE, HOMO NATURALS na Awin). Suplementos para o intestino via Dr.Cash (Gut Health).",
+      "buscas": 23150,
+      "status": "proposta",
+      "sugerido": "2026-12-24T03:35:08"
+    },
+    {
+      "categoria": "Heißhunger & Zuckerverzicht",
+      "descricao": "Heißhunger stoppen, Zucker reduzieren und Blutzucker im Alltag stabil halten.",
+      "distancia": 1,
+      "por_que": "Liga emagrecimento, glicemia e metabolismo, que já são interesses do leitor. Busca prática e de grande volume.",
+      "seeds": [
+        "heißhunger auf süßes was tun",
+        "zucker reduzieren tipps",
+        "zuckerfrei leben erfahrungen",
+        "heißhunger attacken abends",
+        "zuckerersatz gesund"
+      ],
+      "produtos": "Suplementos para controle de glicemia e apetite via Dr.Cash (Diet - Weight Loss, Diabetes). Adoçantes e snacks saudáveis na OTTO DE e HOMO NATURALS (Awin).",
+      "buscas": 2450,
+      "status": "ativo",
+      "sugerido": "2026-12-24T03:35:08",
+      "automatico": true,
+      "decidido": "2026-12-24T03:35:08"
+    },
+    {
+      "categoria": "Lymphe & Wassereinlagerungen",
+      "descricao": "Geschwollene Beine, Ödeme und Lymphfluss auf natürliche Weise unterstützen.",
+      "distancia": 2,
+      "por_que": "É vizinho de veias e circulação e de detox. Mulheres e homens 40+ com pernas pesadas buscam esse tema com frequência.",
+      "seeds": [
+        "wassereinlagerungen in den beinen was hilft",
+        "lymphstau symptome",
+        "lymphdrainage selber machen",
+        "geschwollene füße ursachen",
+        "entwässern natürlich hausmittel"
+      ],
+      "produtos": "Meias de compressão, escovas de massagem e aparelhos de drenagem na OTTO DE (Awin). Produtos para varizes e detox via Dr.Cash (Varicose, Detox).",
+      "buscas": 8840,
+      "status": "proposta",
+      "sugerido": "2026-12-24T03:35:08"
+    },
+    {
+      "categoria": "Winterblues & Lichttherapie",
+      "descricao": "Stimmungstief im Herbst und Winter, Vitamin D und Tageslichtlampen.",
+      "distancia": 2,
+      "por_que": "Complementa Psyche, Schlaf e Stress. O leitor com tensão emocional e cansaço procura saídas simples e naturais para a estação escura.",
+      "seeds": [
+        "winterdepression was hilft",
+        "tageslichtlampe test",
+        "lichttherapie bei winterblues",
+        "vitamin d winter dosierung",
+        "antriebslos im winter was tun"
+      ],
+      "produtos": "Lâmpadas de luz do dia e despertadores de luz na OTTO DE (Awin). Suplementos de vitamina D e humor na HOMO NATURALS (Awin).",
+      "buscas": 3060,
+      "status": "proposta",
+      "sugerido": "2026-12-24T03:35:08"
+    },
+    {
+      "categoria": "Lunge & Atemtraining",
+      "descricao": "Lungengesundheit stärken, Atemübungen bei Asthma und COPD und Atemtrainer.",
+      "distancia": 2,
+      "por_que": "Une respiração, roncos e resfriados, que já são temas do site. Fumantes e ex-fumantes de 50+ buscam apoio para a respiração.",
+      "seeds": [
+        "lunge stärken übungen",
+        "atemübungen bei copd",
+        "atemtrainer erfahrungen",
+        "lungenvolumen erhöhen",
+        "asthma natürlich lindern"
+      ],
+      "produtos": "Atemtrainer, inaladores e umidificadores de ar na OTTO DE (Awin). Suplementos para imunidade e vias respiratórias via Dr.Cash (General health).",
+      "buscas": 2280,
+      "status": "proposta",
+      "sugerido": "2026-12-24T03:35:08"
+    },
+    {
+      "categoria": "Vorsorge & Früherkennung",
+      "descricao": "Check-ups, Vorsorgeuntersuchungen und Selbsttests für Erwachsene ab 40.",
+      "distancia": 2,
+      "por_que": "O leitor que lida com sintomas e diagnósticos quer saber quais exames fazer e quando. Gera confiança e muita busca informativa.",
+      "seeds": [
+        "vorsorgeuntersuchungen ab 40 liste",
+        "check up 35 was wird untersucht",
+        "vorsorge für männer ab 45",
+        "blutwerte verstehen",
+        "selbsttest zu hause gesundheit"
+      ],
+      "produtos": "Autotestes domésticos (colesterol, glicemia) e monitores na OTTO DE (Awin). Produtos de saúde geral via Dr.Cash (General health).",
+      "buscas": 2500,
+      "status": "proposta",
+      "sugerido": "2026-12-24T03:35:08"
+    },
+    {
+      "categoria": "Cellulite & Bindegewebe",
+      "descricao": "Cellulite, schwaches Bindegewebe und Hautstraffung mit Kollagen, Pflege und Bewegung.",
+      "distancia": 2,
+      "por_que": "Conecta anti-envelhecimento, emagrecimento e saúde feminina. É um tema muito buscado por mulheres 35+, que também leem sobre saúde e bem-estar.",
+      "seeds": [
+        "cellulite was hilft wirklich",
+        "bindegewebe stärken",
+        "cellulite massage anleitung",
+        "kollagen gegen cellulite",
+        "cellulite übungen für zu hause"
+      ],
+      "produtos": "Cosméticos anti-idade e anticelulite via Dr.Cash (Anti-aging cosmetics, Women's Health). Escovas de massagem e rolos na OTTO DE (Awin).",
+      "buscas": 4070,
+      "status": "proposta",
+      "sugerido": "2026-12-24T03:35:08"
     }
   ]
 }

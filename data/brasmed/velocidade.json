@@ -1,41 +1,19 @@
 {
-  "atualizado": "2026-12-23T03:30:32",
+  "atualizado": "2026-12-24T03:36:28",
   "paginas": [
     {
       "url": "https://brasmed.de/",
-      "nota": 79,
-      "lcp": "2.9 s",
-      "cls": "0.212",
-      "tbt": "0 ms",
-      "fcp": "2.9 s",
+      "nota": 77,
+      "lcp": "3.1 s",
+      "cls": "0.22",
+      "tbt": "40 ms",
+      "fcp": "3.1 s",
       "dicas": [],
       "auditorias": {
-        "cls-culprits-insight": {
-          "titulo": "Layout shift culprits",
-          "valor": null,
-          "nota": 0,
-          "itens": [
-            ""
-          ]
-        },
-        "first-contentful-paint": {
-          "titulo": "First Contentful Paint",
-          "valor": "2.9 s",
-          "nota": 0.52,
-          "itens": []
-        },
-        "cache-insight": {
-          "titulo": "Use efficient cache lifetimes",
-          "valor": "Est savings of 17 KiB",
-          "nota": 0.5,
-          "itens": [
-            "https://pagead2.googlesyndication.com/pagead/managed/js/adsense/m202612100101/show_ads_impl_fy2021.js"
-          ]
-        },
         "largest-contentful-paint": {
           "titulo": "Largest Contentful Paint",
-          "valor": "2.9 s",
-          "nota": 0.79,
+          "valor": "3.1 s",
+          "nota": 0.75,
           "itens": []
         },
         "unsized-images": {
@@ -44,26 +22,6 @@
           "nota": 0.5,
           "itens": [
             "https://brasmed.de/wp-content/uploads/2026/12/brasmed-logo_marca-5.png"
-          ]
-        },
-        "render-blocking-insight": {
-          "titulo": "Render-blocking requests",
-          "valor": null,
-          "nota": 0.5,
-          "itens": [
-            "https://brasmed.de/wp-content/themes/generatepress/assets/css/unsemantic-grid.min.css?ver=3.6.1",
-            "https://brasmed.de/wp-content/themes/generatepress/assets/css/mobile.min.css?ver=3.6.1",
-            "https://brasmed.de/wp-content/cache/min/1/wp-content/themes/generatepress/assets/css/components/font-icons.min.css?ver=1797996552",
-            "https://brasmed.de/wp-content/themes/generatepress/assets/css/style.min.css?ver=3.6.1"
-          ]
-        },
-        "unused-javascript": {
-          "titulo": "Reduce unused JavaScript",
-          "valor": "Est savings of 157 KiB",
-          "nota": 0,
-          "itens": [
-            "https://pagead2.googlesyndication.com/pagead/managed/js/adsense/m202612100101/show_ads_impl_fy2021.js",
-            "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2391232084773378"
           ]
         },
         "network-dependency-tree-insight": {
@@ -76,6 +34,12 @@
             ""
           ]
         },
+        "first-contentful-paint": {
+          "titulo": "First Contentful Paint",
+          "valor": "3.1 s",
+          "nota": 0.46,
+          "itens": []
+        },
         "layout-shifts": {
           "titulo": "Avoid large layout shifts",
           "valor": "1 layout shift found",
@@ -84,10 +48,31 @@
             "<div data-rocket-location-hash=\"8ba7ff4f31300d8fe3b33f1973b49175\" class=\"site grid-container container hfeed grid-parent\" id=\"page\">"
           ]
         },
-        "cumulative-layout-shift": {
-          "titulo": "Cumulative Layout Shift",
-          "valor": "0.212",
-          "nota": 0.59,
+        "unused-javascript": {
+          "titulo": "Reduce unused JavaScript",
+          "valor": "Est savings of 244 KiB",
+          "nota": 0,
+          "itens": [
+            "https://pagead2.googlesyndication.com/pagead/managed/js/adsense/m202612100101/show_ads_impl_fy2021.js",
+            "https://www.googletagmanager.com/gtag/js?id=G-5D5YSQTVW5",
+            "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2391232084773378"
+          ]
+        },
+        "render-blocking-insight": {
+          "titulo": "Render-blocking requests",
+          "valor": null,
+          "nota": 0.5,
+          "itens": [
+            "https://brasmed.de/wp-content/themes/generatepress/assets/css/style.min.css?ver=3.6.1",
+            "https://brasmed.de/wp-content/themes/generatepress/assets/css/mobile.min.css?ver=3.6.1",
+            "https://brasmed.de/wp-content/cache/min/1/wp-content/themes/generatepress/assets/css/components/font-icons.min.css?ver=1798083189",
+            "https://brasmed.de/wp-content/themes/generatepress/assets/css/unsemantic-grid.min.css?ver=3.6.1"
+          ]
+        },
+        "cls-culprits-insight": {
+          "titulo": "Layout shift culprits",
+          "valor": null,
+          "nota": 0,
           "itens": [
             ""
           ]
@@ -101,23 +86,6 @@
             "https://brasmed.de/wp-content/uploads/2026/12/lebensmittel-mit-vitamin-c-cover-768x432.jpg",
             "https://brasmed.de/wp-content/uploads/2026/12/baker-zyste-symptome-ursachen-behandlung-cover-768x432.jpg"
           ]
-        }
-      }
-    },
-    {
-      "url": "https://brasmed.de/ldl-cholesterin-senken-werte-ursachen/",
-      "nota": 76,
-      "lcp": "3.2 s",
-      "cls": "0.22",
-      "tbt": "30 ms",
-      "fcp": "3.2 s",
-      "dicas": [],
-      "auditorias": {
-        "interactive": {
-          "titulo": "Time to Interactive",
-          "valor": "3.8 s",
-          "nota": 0.89,
-          "itens": []
         },
         "cumulative-layout-shift": {
           "titulo": "Cumulative Layout Shift",
@@ -127,12 +95,6 @@
             ""
           ]
         },
-        "first-contentful-paint": {
-          "titulo": "First Contentful Paint",
-          "valor": "3.2 s",
-          "nota": 0.43,
-          "itens": []
-        },
         "forced-reflow-insight": {
           "titulo": "Forced reflow",
           "valor": null,
@@ -140,6 +102,60 @@
           "itens": [
             ""
           ]
+        },
+        "max-potential-fid": {
+          "titulo": "Max Potential First Input Delay",
+          "valor": "140 ms",
+          "nota": 0.87,
+          "itens": []
+        },
+        "cache-insight": {
+          "titulo": "Use efficient cache lifetimes",
+          "valor": "Est savings of 17 KiB",
+          "nota": 0.5,
+          "itens": [
+            "https://pagead2.googlesyndication.com/pagead/managed/js/adsense/m202612100101/show_ads_impl_fy2021.js"
+          ]
+        }
+      }
+    },
+    {
+      "url": "https://brasmed.de/ldl-cholesterin-senken-werte-ursachen/",
+      "nota": 70,
+      "lcp": "4.0 s",
+      "cls": "0.232",
+      "tbt": "0 ms",
+      "fcp": "3.1 s",
+      "dicas": [],
+      "auditorias": {
+        "cumulative-layout-shift": {
+          "titulo": "Cumulative Layout Shift",
+          "valor": "0.232",
+          "nota": 0.54,
+          "itens": [
+            ""
+          ]
+        },
+        "interactive": {
+          "titulo": "Time to Interactive",
+          "valor": "4.0 s",
+          "nota": 0.87,
+          "itens": []
+        },
+        "layout-shifts": {
+          "titulo": "Avoid large layout shifts",
+          "valor": "2 layout shifts found",
+          "nota": 0,
+          "itens": [
+            "<main class=\"site-main\" id=\"main\">",
+            "<div data-rocket-location-hash=\"8ba7ff4f31300d8fe3b33f1973b49175\" class=\"site grid-container container hfeed grid-parent\" id=\"page\">"
+          ]
+        },
+        "first-contentful-paint": {
+          "titulo": "First Contentful Paint",
+          "valor": "3.1 s",
+          "nota": 0.46,
+          "itens": []
         },
         "cache-insight": {
           "titulo": "Use efficient cache lifetimes",
@@ -149,24 +165,27 @@
             "https://pagead2.googlesyndication.com/pagead/managed/js/adsense/m202612100101/show_ads_impl_fy2021.js"
           ]
         },
-        "image-delivery-insight": {
-          "titulo": "Improve image delivery",
-          "valor": "Est savings of 55 KiB",
+        "unsized-images": {
+          "titulo": "Image elements do not have explicit `width` and `height`",
+          "valor": null,
           "nota": 0.5,
           "itens": [
-            "https://brasmed.de/wp-content/uploads/2026/12/ldl-cholesterin-senken-werte-ursachen-cover-768x432.jpg",
-            "https://brasmed.de/wp-content/uploads/2026/12/brasmed-logo_marca-5.png",
-            "https://brasmed.de/wp-content/uploads/2026/12/np-lipid-control-1.png"
+            "https://brasmed.de/wp-content/uploads/2026/12/brasmed-logo_marca-5.png"
           ]
         },
-        "largest-contentful-paint": {
-          "titulo": "Largest Contentful Paint",
-          "valor": "3.2 s",
-          "nota": 0.72,
-          "itens": []
+        "render-blocking-insight": {
+          "titulo": "Render-blocking requests",
+          "valor": null,
+          "nota": 0.5,
+          "itens": [
+            "https://brasmed.de/wp-content/cache/min/1/wp-content/themes/generatepress/assets/css/components/font-icons.min.css?ver=1798083189",
+            "https://brasmed.de/wp-content/themes/generatepress/assets/css/style.min.css?ver=3.6.1",
+            "https://brasmed.de/wp-content/themes/generatepress/assets/css/mobile.min.css?ver=3.6.1",
+            "https://brasmed.de/wp-content/themes/generatepress/assets/css/unsemantic-grid.min.css?ver=3.6.1"
+          ]
         },
-        "cls-culprits-insight": {
-          "titulo": "Layout shift culprits",
+        "forced-reflow-insight": {
+          "titulo": "Forced reflow",
           "valor": null,
           "nota": 0,
           "itens": [
@@ -181,62 +200,6 @@
             "",
             "",
             ""
-          ]
-        },
-        "render-blocking-insight": {
-          "titulo": "Render-blocking requests",
-          "valor": null,
-          "nota": 0.5,
-          "itens": [
-            "https://brasmed.de/wp-content/themes/generatepress/assets/css/mobile.min.css?ver=3.6.1",
-            "https://brasmed.de/wp-content/cache/min/1/wp-content/themes/generatepress/assets/css/components/font-icons.min.css?ver=1797996552",
-            "https://brasmed.de/wp-content/themes/generatepress/assets/css/style.min.css?ver=3.6.1",
-            "https://brasmed.de/wp-content/themes/generatepress/assets/css/unsemantic-grid.min.css?ver=3.6.1"
-          ]
-        },
-        "unsized-images": {
-          "titulo": "Image elements do not have explicit `width` and `height`",
-          "valor": null,
-          "nota": 0.5,
-          "itens": [
-            "https://brasmed.de/wp-content/uploads/2026/12/brasmed-logo_marca-5.png"
-          ]
-        },
-        "unused-javascript": {
-          "titulo": "Reduce unused JavaScript",
-          "valor": "Est savings of 244 KiB",
-          "nota": 0,
-          "itens": [
-            "https://pagead2.googlesyndication.com/pagead/managed/js/adsense/m202612100101/show_ads_impl_fy2021.js",
-            "https://www.googletagmanager.com/gtag/js?id=G-5D5YSQTVW5",
-            "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2391232084773378"
-          ]
-        },
-        "layout-shifts": {
-          "titulo": "Avoid large layout shifts",
-          "valor": "1 layout shift found",
-          "nota": 0,
-          "itens": [
-            "<div data-rocket-location-hash=\"8ba7ff4f31300d8fe3b33f1973b49175\" class=\"site grid-container container hfeed grid-parent\" id=\"page\">"
-          ]
-        }
-      }
-    },
-    {
-      "url": "https://brasmed.de/stoffwechsel-anregen/",
-      "nota": 83,
-      "lcp": "3.7 s",
-      "cls": "0.031",
-      "tbt": "20 ms",
-      "fcp": "3.1 s",
-      "dicas": [],
-      "auditorias": {
-        "unsized-images": {
-          "titulo": "Image elements do not have explicit `width` and `height`",
-          "valor": null,
-          "nota": 0.5,
-          "itens": [
-            "https://brasmed.de/wp-content/uploads/2026/12/brasmed-logo_marca-5.png"
           ]
         },
         "unused-javascript": {
@@ -248,13 +211,48 @@
             "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2391232084773378"
           ]
         },
-        "cache-insight": {
-          "titulo": "Use efficient cache lifetimes",
-          "valor": "Est savings of 31 KiB",
+        "image-delivery-insight": {
+          "titulo": "Improve image delivery",
+          "valor": "Est savings of 55 KiB",
+          "nota": 0,
+          "itens": [
+            "https://brasmed.de/wp-content/uploads/2026/12/ldl-cholesterin-senken-werte-ursachen-cover-768x432.jpg",
+            "https://brasmed.de/wp-content/uploads/2026/12/brasmed-logo_marca-5.png",
+            "https://brasmed.de/wp-content/uploads/2026/12/np-lipid-control-1.png"
+          ]
+        },
+        "largest-contentful-paint": {
+          "titulo": "Largest Contentful Paint",
+          "valor": "4.0 s",
           "nota": 0.5,
+          "itens": []
+        },
+        "cls-culprits-insight": {
+          "titulo": "Layout shift culprits",
+          "valor": null,
+          "nota": 0,
+          "itens": [
+            ""
+          ]
+        }
+      }
+    },
+    {
+      "url": "https://brasmed.de/stoffwechsel-anregen/",
+      "nota": 84,
+      "lcp": "3.7 s",
+      "cls": "0.035",
+      "tbt": "0 ms",
+      "fcp": "3.1 s",
+      "dicas": [],
+      "auditorias": {
+        "unused-javascript": {
+          "titulo": "Reduce unused JavaScript",
+          "valor": "Est savings of 157 KiB",
+          "nota": 0,
           "itens": [
             "https://pagead2.googlesyndication.com/pagead/managed/js/adsense/m202612100101/show_ads_impl_fy2021.js",
-            "https://i.ytimg.com/vi/EcNim27PyV8/hqdefault.jpg"
+            "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2391232084773378"
           ]
         },
         "render-blocking-insight": {
@@ -262,26 +260,11 @@
           "valor": null,
           "nota": 0.5,
           "itens": [
-            "https://brasmed.de/wp-content/cache/min/1/wp-content/themes/generatepress/assets/css/components/font-icons.min.css?ver=1797996552",
+            "https://brasmed.de/wp-content/cache/min/1/wp-content/themes/generatepress/assets/css/components/font-icons.min.css?ver=1798083189",
             "https://brasmed.de/wp-content/themes/generatepress/assets/css/mobile.min.css?ver=3.6.1",
-            "https://brasmed.de/wp-content/themes/generatepress/assets/css/unsemantic-grid.min.css?ver=3.6.1",
-            "https://brasmed.de/wp-content/themes/generatepress/assets/css/style.min.css?ver=3.6.1"
+            "https://brasmed.de/wp-content/themes/generatepress/assets/css/style.min.css?ver=3.6.1",
+            "https://brasmed.de/wp-content/themes/generatepress/assets/css/unsemantic-grid.min.css?ver=3.6.1"
           ]
-        },
-        "image-delivery-insight": {
-          "titulo": "Improve image delivery",
-          "valor": "Est savings of 45 KiB",
-          "nota": 0.5,
-          "itens": [
-            "https://brasmed.de/wp-content/uploads/2026/12/ds-metabosana-1.png",
-            "https://brasmed.de/wp-content/uploads/2026/12/brasmed-logo_marca-5.png"
-          ]
-        },
-        "first-contentful-paint": {
-          "titulo": "First Contentful Paint",
-          "valor": "3.1 s",
-          "nota": 0.45,
-          "itens": []
         },
         "network-dependency-tree-insight": {
           "titulo": "Network dependency tree",
@@ -293,18 +276,42 @@
             ""
           ]
         },
-        "forced-reflow-insight": {
-          "titulo": "Forced reflow",
-          "valor": null,
-          "nota": 0,
+        "cache-insight": {
+          "titulo": "Use efficient cache lifetimes",
+          "valor": "Est savings of 31 KiB",
+          "nota": 0.5,
           "itens": [
-            ""
+            "https://pagead2.googlesyndication.com/pagead/managed/js/adsense/m202612100101/show_ads_impl_fy2021.js",
+            "https://i.ytimg.com/vi/EcNim27PyV8/hqdefault.jpg"
+          ]
+        },
+        "unsized-images": {
+          "titulo": "Image elements do not have explicit `width` and `height`",
+          "valor": null,
+          "nota": 0.5,
+          "itens": [
+            "https://brasmed.de/wp-content/uploads/2026/12/brasmed-logo_marca-5.png"
+          ]
+        },
+        "first-contentful-paint": {
+          "titulo": "First Contentful Paint",
+          "valor": "3.1 s",
+          "nota": 0.46,
+          "itens": []
+        },
+        "image-delivery-insight": {
+          "titulo": "Improve image delivery",
+          "valor": "Est savings of 45 KiB",
+          "nota": 0.5,
+          "itens": [
+            "https://brasmed.de/wp-content/uploads/2026/12/ds-metabosana-1.png",
+            "https://brasmed.de/wp-content/uploads/2026/12/brasmed-logo_marca-5.png"
           ]
         },
         "largest-contentful-paint": {
           "titulo": "Largest Contentful Paint",
           "valor": "3.7 s",
-          "nota": 0.58,
+          "nota": 0.59,
           "itens": []
         }
       }
@@ -313,15 +320,15 @@
   "antes": [
     {
       "url": "https://brasmed.de/",
-      "nota": 77
+      "nota": 79
     },
     {
       "url": "https://brasmed.de/ldl-cholesterin-senken-werte-ursachen/",
-      "nota": 75
+      "nota": 76
     },
     {
       "url": "https://brasmed.de/stoffwechsel-anregen/",
-      "nota": 88
+      "nota": 83
     }
   ],
   "correcoes": {

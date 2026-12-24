@@ -1,46 +1,19 @@
 {
-  "atualizado": "2026-12-23T03:48:12",
+  "atualizado": "2026-12-24T04:47:14",
   "paginas": [
     {
       "url": "https://desentupebh.com.br/",
-      "nota": 87,
+      "nota": 90,
       "lcp": "3.5 s",
-      "cls": "0.002",
-      "tbt": "20 ms",
-      "fcp": "2.7 s",
+      "cls": "0.023",
+      "tbt": "30 ms",
+      "fcp": "1.0 s",
       "dicas": [],
       "auditorias": {
-        "unused-javascript": {
-          "titulo": "Reduce unused JavaScript",
-          "valor": "Est savings of 76 KiB",
-          "nota": 0,
-          "itens": [
-            "https://www.googletagmanager.com/gtag/js?id=G-F4XR8YYHSF"
-          ]
-        },
-        "forced-reflow-insight": {
-          "titulo": "Forced reflow",
-          "valor": null,
-          "nota": 0,
-          "itens": [
-            "",
-            ""
-          ]
-        },
-        "network-dependency-tree-insight": {
-          "titulo": "Network dependency tree",
-          "valor": null,
-          "nota": 0,
-          "itens": [
-            "",
-            "",
-            ""
-          ]
-        },
         "largest-contentful-paint": {
           "titulo": "Largest Contentful Paint",
           "valor": "3.5 s",
-          "nota": 0.65,
+          "nota": 0.62,
           "itens": []
         },
         "image-delivery-insight": {
@@ -51,34 +24,37 @@
             "https://desentupebh.com.br/wp-content/uploads/2026/12/desentupebh-logo_site.png"
           ]
         },
-        "first-contentful-paint": {
-          "titulo": "First Contentful Paint",
-          "valor": "2.7 s",
-          "nota": 0.58,
-          "itens": []
+        "unused-javascript": {
+          "titulo": "Reduce unused JavaScript",
+          "valor": "Est savings of 76 KiB",
+          "nota": 0,
+          "itens": [
+            "https://www.googletagmanager.com/gtag/js?id=G-F4XR8YYHSF"
+          ]
+        },
+        "network-dependency-tree-insight": {
+          "titulo": "Network dependency tree",
+          "valor": null,
+          "nota": 0,
+          "itens": [
+            "",
+            "",
+            ""
+          ]
         }
       }
     },
     {
       "url": "https://desentupebh.com.br/como-detectar-vazamento-de-agua-na-parede/",
       "nota": 100,
-      "lcp": "1.1 s",
+      "lcp": "1.3 s",
       "cls": "0.021",
-      "tbt": "10 ms",
-      "fcp": "1.1 s",
+      "tbt": "20 ms",
+      "fcp": "1.3 s",
       "dicas": [
         "Reduce unused JavaScript"
       ],
       "auditorias": {
-        "image-delivery-insight": {
-          "titulo": "Improve image delivery",
-          "valor": "Est savings of 72 KiB",
-          "nota": 0.5,
-          "itens": [
-            "https://desentupebh.com.br/wp-content/uploads/2026/12/como-detectar-vazamento-de-agua-na-parede-3.jpg",
-            "https://desentupebh.com.br/wp-content/uploads/2026/12/desentupebh-logo_site.png"
-          ]
-        },
         "network-dependency-tree-insight": {
           "titulo": "Network dependency tree",
           "valor": null,
@@ -96,6 +72,23 @@
           "itens": [
             "https://www.googletagmanager.com/gtag/js?id=G-F4XR8YYHSF"
           ]
+        },
+        "image-delivery-insight": {
+          "titulo": "Improve image delivery",
+          "valor": "Est savings of 72 KiB",
+          "nota": 0.5,
+          "itens": [
+            "https://desentupebh.com.br/wp-content/uploads/2026/12/como-detectar-vazamento-de-agua-na-parede-3.jpg",
+            "https://desentupebh.com.br/wp-content/uploads/2026/12/desentupebh-logo_site.png"
+          ]
+        },
+        "forced-reflow-insight": {
+          "titulo": "Forced reflow",
+          "valor": null,
+          "nota": 0,
+          "itens": [
+            ""
+          ]
         }
       }
     },
@@ -104,7 +97,7 @@
       "nota": 100,
       "lcp": "1.3 s",
       "cls": "0",
-      "tbt": "50 ms",
+      "tbt": "30 ms",
       "fcp": "1.3 s",
       "dicas": [
         "Reduce unused JavaScript"
@@ -118,9 +111,17 @@
             "https://desentupebh.com.br/wp-content/uploads/2026/12/desentupebh-logo_site.png"
           ]
         },
+        "forced-reflow-insight": {
+          "titulo": "Forced reflow",
+          "valor": null,
+          "nota": 0,
+          "itens": [
+            ""
+          ]
+        },
         "unused-javascript": {
           "titulo": "Reduce unused JavaScript",
-          "valor": "Est savings of 76 KiB",
+          "valor": "Est savings of 75 KiB",
           "nota": 0.5,
           "itens": [
             "https://www.googletagmanager.com/gtag/js?id=G-F4XR8YYHSF"
@@ -135,14 +136,6 @@
             "",
             ""
           ]
-        },
-        "forced-reflow-insight": {
-          "titulo": "Forced reflow",
-          "valor": null,
-          "nota": 0,
-          "itens": [
-            ""
-          ]
         }
       }
     }
@@ -150,15 +143,15 @@
   "antes": [
     {
       "url": "https://desentupebh.com.br/",
-      "nota": 91
+      "nota": 87
     },
     {
       "url": "https://desentupebh.com.br/como-detectar-vazamento-de-agua-na-parede/",
-      "nota": 99
+      "nota": 100
     },
     {
       "url": "https://desentupebh.com.br/ralo-sifonado-como-funciona/",
-      "nota": 82
+      "nota": 100
     }
   ],
   "correcoes": {
