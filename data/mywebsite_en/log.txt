@@ -2139,3 +2139,26 @@ requests.exceptions.ConnectionError: HTTPSConnectionPool(host='mywebsiteofficial
 [2026-12-24T04:32:23] Imagens: capa + 3 imagens no corpo
 [2026-12-24T04:33:01] Layout 'produto' (fisico) aplicado no artigo
 [2026-12-24T04:33:07] WordPress: post 2691 salvo como 'publish'
+[2026-12-25T03:46:30] Buscas por produto: 21 pautas (dataforseo)
+[2026-12-25T03:47:57] Atualizando https://mywebsiteofficial.com/pawbiotix/ (keyword: Pawbiotix review, 4863 palavras hoje)
+[2026-12-25T03:47:57] == Artigo: 'Pawbiotix review'
+[2026-12-25T03:47:57] Produto: ProvaDent
+[2026-12-25T03:47:58] NeuronWriter indisponivel (429 Client Error: Too Many Requests for url: https://app.neuronwriter.com/neuron-api/0.5/writer/new-query); usando briefing proprio
+[2026-12-25T03:48:28] Briefing proprio pronto: 49 termos, meta ~2400 palavras
+[2026-12-25T03:51:51] acoes auto https://mywebsiteofficial.com/pawbiotix/: Resposta cortada (max_tokens); aumente max_tokens | saida=12000 blocos=['thinking'] chars=0 fim=''
+[2026-12-25T03:53:36] == Artigo: 'best posture corrector'
+[2026-12-25T03:53:36] Produto: 14 Day Rapid
+[2026-12-25T03:53:41] NeuronWriter indisponivel (429 Client Error: Too Many Requests for url: https://app.neuronwriter.com/neuron-api/0.5/writer/new-query); usando briefing proprio
+[2026-12-25T03:54:13] Briefing proprio pronto: 53 termos, meta ~2800 palavras
+[2026-12-25T03:57:43] == Artigo: 'best glucose meter'
+[2026-12-25T03:57:43] Produto: 14 Day Rapid
+[2026-12-25T03:57:47] NeuronWriter indisponivel (429 Client Error: Too Many Requests for url: https://app.neuronwriter.com/neuron-api/0.5/writer/new-query); usando briefing proprio
+[2026-12-25T03:58:15] Briefing proprio pronto: 49 termos, meta ~2800 palavras
+[2026-12-25T04:00:38] Rascunho escrito: 1899 palavras
+[2026-12-25T04:00:38] Rodada 0: nota=36.7 | palavras=1899 | promessas proibidas=0
+[2026-12-25T04:00:38] Termos do NeuronWriter faltando: 50 -> blood sugar monitor, glucometer, ISO 15197 accuracy standard, A1C, hemoglobin A1C, fasting blood sugar, postprandial glucose, type 1 diabetes, type 2 diabetes, gestational diabetes, CGM sensor, flash glucose monitoring, Medicare coverage, prescription required, cost per test strip
+[2026-12-25T04:01:28] Revisao cortada (max_tokens) na rodada 0; seguindo com o texto atual
+[2026-12-25T04:01:36] Imagens: capa + 3 imagens no corpo
+[2026-12-25T04:02:14] Layout 'ranking' (fisico) aplicado no artigo
+[2026-12-25T04:02:14] Publicacao direta BLOQUEADA pela trava de qualidade (texto curto, nota 37 baixa): fica como rascunho
+[2026-12-25T04:02:17] WordPress: post 2717 salvo como 'draft'

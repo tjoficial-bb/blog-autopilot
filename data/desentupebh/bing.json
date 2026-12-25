@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-24T04:46:34",
+  "atualizado": "2026-12-25T04:15:58",
   "site": "https://desentupebh.com.br/",
   "serie": [
     {
@@ -56,11 +56,26 @@
       "data": "2026-12-20",
       "cliques": 0,
       "impressoes": 0
+    },
+    {
+      "data": "2026-12-21",
+      "cliques": 0,
+      "impressoes": 5
+    },
+    {
+      "data": "2026-12-22",
+      "cliques": 0,
+      "impressoes": 6
+    },
+    {
+      "data": "2026-12-23",
+      "cliques": 0,
+      "impressoes": 1
     }
   ],
   "totais": {
     "cliques": 0,
-    "impressoes": 0,
+    "impressoes": 12,
     "periodo": "ultimos 28 dias com dados"
   },
   "palavras": [],
@@ -68,9 +83,9 @@
   "paginas_dia": [],
   "paginas": [],
   "rastreamento": {
-    "data": "2026-12-23",
+    "data": "2026-12-24",
     "paginas_no_indice": 6,
-    "rastreadas": 2,
+    "rastreadas": 3,
     "erros": 0,
     "bloqueadas_robots": 0,
     "links_recebidos": 0
@@ -78,6 +93,6 @@
   "cota_envio": {
     "__type": "UrlSubmissionQuota:#Microsoft.Bing.Webmaster.Api",
     "DailyQuota": 100,
-    "MonthlyQuota": 800
+    "MonthlyQuota": 700
   }
 }

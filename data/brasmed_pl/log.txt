@@ -784,3 +784,26 @@ requests.exceptions.HTTPError: 500 Server Error: Internal Server Error for url: 
 [2026-12-24T04:15:31] Produto: Optivex Forte
 [2026-12-24T04:15:33] NeuronWriter indisponivel (429 Client Error: Too Many Requests for url: https://app.neuronwriter.com/neuron-api/0.5/writer/new-query); usando briefing proprio
 [2026-12-24T04:15:33] Briefing proprio pronto: 52 termos, meta ~2600 palavras
+[2026-12-25T03:44:08] == Artigo: 'zdrowie oczu'
+[2026-12-25T03:44:08] Produto: Optivex Forte
+[2026-12-25T03:44:11] NeuronWriter indisponivel (429 Client Error: Too Many Requests for url: https://app.neuronwriter.com/neuron-api/0.5/writer/new-query); usando briefing proprio
+[2026-12-25T03:44:11] Briefing proprio pronto: 52 termos, meta ~2600 palavras
+[2026-12-25T03:44:33] Rascunho escrito: 719 palavras
+[2026-12-25T03:44:33] Rodada 0: nota=57.5 | palavras=719 | promessas proibidas=0
+[2026-12-25T03:44:33] Termos do NeuronWriter faltando: 32 -> dbać o wzrok, dbanie o oczy, higiena wzroku, dieta dla oczu, witamina C, witamina E, nawodnienie, ekran komputera, światło niebieskie, zmęczenie wzroku, suche oczy, nawilżanie oczu, filtr UV, badanie wzroku, okulista
+[2026-12-25T03:44:58] Revisado: Dodano nowe sekcje H2 z pytaniami i bezpośrednimi odpowiedziami obejmujące brakujące terminy: higiena wzroku, dbanie o oczy, ekran komputera, światło niebieskie, zmęczenie wzroku, suche oczy, nawilżan
+[2026-12-25T03:44:58] Rodada 1: nota=93.8 | palavras=1862 | promessas proibidas=0
+[2026-12-25T03:45:05] Imagens: capa + 3 imagens no corpo
+[2026-12-25T03:45:07] WordPress: post 546 salvo como 'publish'
+[2026-12-25T03:45:08] == Artigo: 'hemoroidy leczenie domowe'
+[2026-12-25T03:45:08] Produto: Proctowell (Dr.Cash)
+[2026-12-25T03:45:10] Pulado: 'hemoroidy leczenie domowe' tem a mesma intencao de busca de https://brasmed.pl/?p=25
+[2026-12-25T03:45:10] == Artigo: 'ruchomość stawów'
+[2026-12-25T03:45:10] Produto: Flex Sana
+[2026-12-25T03:45:11] Pulado: 'ruchomość stawów' tem a mesma intencao de busca de https://brasmed.pl/?p=35
+[2026-12-25T03:45:11] == Artigo: 'zdrowe stawy'
+[2026-12-25T03:45:11] Produto: Hondrovix
+[2026-12-25T03:45:12] Pulado: 'zdrowe stawy' tem a mesma intencao de busca de https://brasmed.pl/?p=35
+[2026-12-25T03:45:12] == Artigo: 'Chrząstka stawowa jak odbudować naturalnie'
+[2026-12-25T03:45:12] Produto: Hondro Sol
+[2026-12-25T03:45:14] Pulado: 'Chrząstka stawowa jak odbudować naturalnie' tem a mesma intencao de busca de https://brasmed.pl/chrzastka-stawowa-jak-ja-wspierac-kolagen/

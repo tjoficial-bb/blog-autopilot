@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-24T03:28:59",
+  "atualizado": "2026-12-25T03:14:48",
   "site": "https://brasmed.de/",
   "serie": [
     {
@@ -296,11 +296,26 @@
       "data": "2026-12-20",
       "cliques": 0,
       "impressoes": 0
+    },
+    {
+      "data": "2026-12-21",
+      "cliques": 0,
+      "impressoes": 0
+    },
+    {
+      "data": "2026-12-22",
+      "cliques": 0,
+      "impressoes": 1
+    },
+    {
+      "data": "2026-12-23",
+      "cliques": 0,
+      "impressoes": 0
     }
   ],
   "totais": {
     "cliques": 0,
-    "impressoes": 1,
+    "impressoes": 2,
     "periodo": "ultimos 28 dias com dados"
   },
   "palavras": [
@@ -319,17 +334,17 @@
       "ctr": 0.0
     },
     {
-      "keyword": "furcht vor verlust",
-      "cliques": 0,
-      "impressoes": 1,
-      "posicao": 4.0,
-      "ctr": 0.0
-    },
-    {
       "keyword": "definition von verlustangst",
       "cliques": 0,
       "impressoes": 1,
       "posicao": 10.0,
+      "ctr": 0.0
+    },
+    {
+      "keyword": "furcht vor verlust",
+      "cliques": 0,
+      "impressoes": 1,
+      "posicao": 4.0,
       "ctr": 0.0
     }
   ],
@@ -350,17 +365,17 @@
     },
     {
       "data": "2026-09-25",
-      "keyword": "furcht vor verlust",
-      "cliques": 0,
-      "impressoes": 1,
-      "posicao": 4
-    },
-    {
-      "data": "2026-09-25",
       "keyword": "definition von verlustangst",
       "cliques": 0,
       "impressoes": 1,
       "posicao": 10
+    },
+    {
+      "data": "2026-09-25",
+      "keyword": "furcht vor verlust",
+      "cliques": 0,
+      "impressoes": 1,
+      "posicao": 4
     }
   ],
   "paginas_dia": [
@@ -388,16 +403,16 @@
     }
   ],
   "rastreamento": {
-    "data": "2026-12-23",
-    "paginas_no_indice": 21,
-    "rastreadas": 9,
-    "erros": 0,
+    "data": "2026-12-24",
+    "paginas_no_indice": 22,
+    "rastreadas": 5,
+    "erros": 2,
     "bloqueadas_robots": 0,
     "links_recebidos": 2
   },
   "cota_envio": {
     "__type": "UrlSubmissionQuota:#Microsoft.Bing.Webmaster.Api",
     "DailyQuota": 100,
-    "MonthlyQuota": 800
+    "MonthlyQuota": 700
   }
 }

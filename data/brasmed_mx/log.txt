@@ -1735,3 +1735,17 @@ requests.exceptions.HTTPError: 500 Server Error: Internal Server Error for url: 
 [2026-12-24T04:46:09] Rodada 1: nota=97.2 | palavras=2611 | promessas proibidas=0
 [2026-12-24T04:46:21] Imagens: capa + 3 imagens no corpo
 [2026-12-24T04:46:25] WordPress: post 1692 salvo como 'publish'
+[2026-12-25T04:02:39] Atualizando https://brasmed.com.mx/etiologia-de-la-hipertension-arterial/ (keyword: causas de la hipertension, 2961 palavras hoje)
+[2026-12-25T04:02:39] == Artigo: 'causas de la hipertension'
+[2026-12-25T04:02:39] Produto: Tonerin
+[2026-12-25T04:02:40] NeuronWriter indisponivel (429 Client Error: Too Many Requests for url: https://app.neuronwriter.com/neuron-api/0.5/writer/new-query); usando briefing proprio
+[2026-12-25T04:03:13] Briefing proprio pronto: 56 termos, meta ~2600 palavras
+[2026-12-25T04:06:37] acoes auto https://brasmed.com.mx/etiologia-de-la-hipertension-arterial/: Resposta cortada (max_tokens); aumente max_tokens | saida=12000 blocos=['thinking', 'text'] chars=13737 fim=',"a":"En la mayoría de los casos no se identifica una causa única; se trata de hipertensión primaria, de origen multifactorial. En una minoría, la presión alta tiene una causa secundaria, como enfermedad renal, apnea del'
+[2026-12-25T04:08:44] == Artigo: 'dormir mejor'
+[2026-12-25T04:08:44] Produto: Restilen
+[2026-12-25T04:08:48] NeuronWriter indisponivel (429 Client Error: Too Many Requests for url: https://app.neuronwriter.com/neuron-api/0.5/writer/new-query); usando briefing proprio
+[2026-12-25T04:09:18] Briefing proprio pronto: 48 termos, meta ~2800 palavras
+[2026-12-25T04:12:40] == Artigo: 'dormir mejor'
+[2026-12-25T04:12:40] Produto: Restilen
+[2026-12-25T04:12:44] NeuronWriter indisponivel (429 Client Error: Too Many Requests for url: https://app.neuronwriter.com/neuron-api/0.5/writer/new-query); usando briefing proprio
+[2026-12-25T04:12:44] Briefing proprio pronto: 48 termos, meta ~2800 palavras
