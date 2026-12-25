@@ -1,7 +1,7 @@
 {
   "data": "2026-12-25",
   "problemas": [
-    "enderecos com muitos erros 404: /hello-world/, /, /auth"
+    "enderecos com muitos erros 404: /hello-world/, /.well-known/traffic-advice, /"
   ],
   "corrigidos": [],
   "versao": "3.12",
@@ -15,6 +15,10 @@
       "n": 14,
       "ultimo": "2026-12-21"
     },
+    "/.well-known/traffic-advice": {
+      "n": 7,
+      "ultimo": "2026-12-25"
+    },
     "/": {
       "n": 6,
       "ultimo": "2026-12-16"
@@ -22,10 +26,6 @@
     "/auth": {
       "n": 6,
       "ultimo": "2026-12-22"
-    },
-    "/.well-known/traffic-advice": {
-      "n": 6,
-      "ultimo": "2026-12-23"
     },
     "/.well-known/apple-app-site-association": {
       "n": 4,
