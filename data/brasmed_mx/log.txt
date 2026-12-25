@@ -1749,3 +1749,4 @@ requests.exceptions.HTTPError: 500 Server Error: Internal Server Error for url: 
 [2026-12-25T04:12:40] Produto: Restilen
 [2026-12-25T04:12:44] NeuronWriter indisponivel (429 Client Error: Too Many Requests for url: https://app.neuronwriter.com/neuron-api/0.5/writer/new-query); usando briefing proprio
 [2026-12-25T04:12:44] Briefing proprio pronto: 48 termos, meta ~2800 palavras
+[2026-12-25T13:22:55] concorrentes 'causas de la hipertension': DataForSEO serp/google/organic/live/regular: HTTP 402 {"version":"0.1.20261210","status_code":20000,"status_message":"Ok.","time":"0 sec.","cost":0,"tasks_count":1,"tasks_error":1,"tasks":[{"id":"12251322-3368-0121-0000-5349b82c3110","status_code":40200,"status_message":"Payment Required.","time":"0 sec.","cost":0,"result_count":0,"path":["v3","serp","google","organic","live","regular"],"data":{"api":"serp","function":"live","se":"google","se_type":"
