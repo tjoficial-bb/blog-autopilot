@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-25T12:48:45",
+  "atualizado": "2026-12-26T03:09:08",
   "site": "https://brasmed.de/",
   "serie": [
     {
@@ -311,6 +311,11 @@
       "data": "2026-12-23",
       "cliques": 0,
       "impressoes": 0
+    },
+    {
+      "data": "2026-12-24",
+      "cliques": 0,
+      "impressoes": 0
     }
   ],
   "totais": {
@@ -334,6 +339,13 @@
       "ctr": 0.0
     },
     {
+      "keyword": "furcht vor verlust",
+      "cliques": 0,
+      "impressoes": 1,
+      "posicao": 4.0,
+      "ctr": 0.0
+    },
+    {
       "keyword": "definition von verlustangst",
       "cliques": 0,
       "impressoes": 1,
@@ -341,10 +353,17 @@
       "ctr": 0.0
     },
     {
-      "keyword": "furcht vor verlust",
+      "keyword": "verlustangst ohne beziehung spürbar",
       "cliques": 0,
       "impressoes": 1,
-      "posicao": 4.0,
+      "posicao": 1.0,
+      "ctr": 0.0
+    },
+    {
+      "keyword": "knoblauch bph gutartige prostatavergrößerung evidenz",
+      "cliques": 0,
+      "impressoes": 1,
+      "posicao": 5.0,
       "ctr": 0.0
     }
   ],
@@ -365,17 +384,31 @@
     },
     {
       "data": "2026-09-25",
+      "keyword": "furcht vor verlust",
+      "cliques": 0,
+      "impressoes": 1,
+      "posicao": 4
+    },
+    {
+      "data": "2026-09-25",
       "keyword": "definition von verlustangst",
       "cliques": 0,
       "impressoes": 1,
       "posicao": 10
     },
     {
-      "data": "2026-09-25",
-      "keyword": "furcht vor verlust",
+      "data": "2026-12-25",
+      "keyword": "verlustangst ohne beziehung spürbar",
       "cliques": 0,
       "impressoes": 1,
-      "posicao": 4
+      "posicao": 1
+    },
+    {
+      "data": "2026-12-25",
+      "keyword": "knoblauch bph gutartige prostatavergrößerung evidenz",
+      "cliques": 0,
+      "impressoes": 1,
+      "posicao": 5
     }
   ],
   "paginas_dia": [
@@ -403,16 +436,16 @@
     }
   ],
   "rastreamento": {
-    "data": "2026-12-24",
-    "paginas_no_indice": 22,
-    "rastreadas": 5,
-    "erros": 2,
+    "data": "2026-12-25",
+    "paginas_no_indice": 24,
+    "rastreadas": 18,
+    "erros": 0,
     "bloqueadas_robots": 0,
     "links_recebidos": 2
   },
   "cota_envio": {
     "__type": "UrlSubmissionQuota:#Microsoft.Bing.Webmaster.Api",
-    "DailyQuota": 0,
+    "DailyQuota": 100,
     "MonthlyQuota": 600
   }
 }

@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-25T13:34:19",
+  "atualizado": "2026-12-26T04:43:41",
   "site": "https://thedogbehaviorexpert.com/",
   "serie": [
     {
@@ -71,6 +71,11 @@
       "data": "2026-12-23",
       "cliques": 0,
       "impressoes": 0
+    },
+    {
+      "data": "2026-12-24",
+      "cliques": 0,
+      "impressoes": 0
     }
   ],
   "totais": {
@@ -83,16 +88,16 @@
   "paginas_dia": [],
   "paginas": [],
   "rastreamento": {
-    "data": "2026-12-24",
+    "data": "2026-12-25",
     "paginas_no_indice": 1,
-    "rastreadas": 0,
+    "rastreadas": 1,
     "erros": 0,
     "bloqueadas_robots": 0,
     "links_recebidos": 13
   },
   "cota_envio": {
     "__type": "UrlSubmissionQuota:#Microsoft.Bing.Webmaster.Api",
-    "DailyQuota": 39,
-    "MonthlyQuota": 639
+    "DailyQuota": 100,
+    "MonthlyQuota": 600
   }
 }

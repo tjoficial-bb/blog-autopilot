@@ -1,32 +1,15 @@
 {
-  "atualizado": "2026-12-25T03:21:09",
+  "atualizado": "2026-12-26T03:13:11",
   "posts": 209,
   "resumo": {
-    "links": 1408,
+    "links": 1396,
     "afiliados": 295,
-    "quebrados": 20,
+    "quebrados": 10,
     "afiliados_quebrados": 0,
-    "consertados": 10,
-    "precisam_de_voce": 10
+    "consertados": 1,
+    "precisam_de_voce": 9
   },
   "links": [
-    {
-      "url": "https://www.fitness.com/de/articles/fahrrad-ergometer-heimtrainer-test",
-      "tipo": "externo",
-      "texto": "Fahrrad-Ergometer &amp; Heimtrainer Test",
-      "status": 500,
-      "final": "https://www.fitness.com/de/articles/fahrrad-ergometer-heimtrainer-test",
-      "problema": "erro 500",
-      "posts": [
-        {
-          "id": 3967,
-          "titulo": "Bester Heimtrainer Test 2027: Ratgeber, Vergleich und Kaufberatung",
-          "url": "https://brasmed.de/bester-heimtrainer-test/"
-        }
-      ],
-      "no_catalogo": false,
-      "corrigido": false
-    },
     {
       "url": "http://zahnpflege-blog.de/34/zahnbuersten/elektro-zahnbuersten/philips-sonicare-diamond-clean-erfahrungen/",
       "tipo": "externo",
@@ -43,24 +26,6 @@
       ],
       "no_catalogo": false,
       "corrigido": false
-    },
-    {
-      "url": "https://flexikon.doccheck.com/de/Burning-Mouth-Syndrom",
-      "tipo": "externo",
-      "texto": "Burning-Mouth-Syndrom – DocCheck Flexikon",
-      "status": null,
-      "final": "https://flexikon.doccheck.com/de/Burning-Mouth-Syndrom",
-      "problema": "site fora do ar",
-      "posts": [
-        {
-          "id": 3243,
-          "titulo": "Brennender Mund Syndrom: Symptome, Ursachen und Behandlung",
-          "url": "https://brasmed.de/brennender-mund-syndrom-ursachen-symptome-behandlung/"
-        }
-      ],
-      "no_catalogo": false,
-      "conserto": "link tirado (a página não existe mais; o texto ficou)",
-      "corrigido": true
     },
     {
       "url": "https://gesundheit.zentrale.de/t/ovshk2kpykkr",
@@ -80,17 +45,17 @@
       "corrigido": false
     },
     {
-      "url": "https://www.doccheck.com",
+      "url": "https://www.phytodoc.de/heilpflanzen/vitamin-d/nebenwirkungen",
       "tipo": "externo",
-      "texto": "Baker-Zyste – DocCheck Flexikon",
+      "texto": "Vitamin D Nebenwirkungen (phytodoc)",
       "status": null,
-      "final": "https://www.doccheck.com",
+      "final": "https://www.phytodoc.de/heilpflanzen/vitamin-d/nebenwirkungen",
       "problema": "site fora do ar",
       "posts": [
         {
-          "id": 3092,
-          "titulo": "Baker-Zyste Kniekehle: Symptome, Ursachen und Behandlung",
-          "url": "https://brasmed.de/baker-zyste-kniekehle-symptome-behandlung/"
+          "id": 3178,
+          "titulo": "Vitamin D Nebenwirkungen: Symptome, Überdosierung und sichere Einnahme",
+          "url": "https://brasmed.de/vitamin-d-nebenwirkungen/"
         }
       ],
       "no_catalogo": false,
@@ -115,24 +80,6 @@
       "corrigido": false
     },
     {
-      "url": "https://flexikon.doccheck.com/de/Pulsoximetrie",
-      "tipo": "externo",
-      "texto": "Pulsoximetrie &#8211; DocCheck Flexikon",
-      "status": null,
-      "final": "https://flexikon.doccheck.com/de/Pulsoximetrie",
-      "problema": "site fora do ar",
-      "posts": [
-        {
-          "id": 2780,
-          "titulo": "Pulsoximeter Normalwerte: Was Ihr SpO2-Wert wirklich bedeutet",
-          "url": "https://brasmed.de/pulsoximeter-normalwerte-richtig-messen/"
-        }
-      ],
-      "no_catalogo": false,
-      "conserto": "fonte trocada por https://sbpt.org.br/portal/publico-geral/doencas/oximetria-de-pulso/",
-      "corrigido": true
-    },
-    {
       "url": "https://www.otto.de/suche/kniebandage/",
       "tipo": "externo",
       "texto": "große Auswahl finden Sie bei OTTO",
@@ -148,42 +95,6 @@
       ],
       "no_catalogo": false,
       "corrigido": false
-    },
-    {
-      "url": "https://www.pharmazeutische-zeitung.de/was-die-leitlinie-empfiehlt-152933/",
-      "tipo": "externo",
-      "texto": "Was die Leitlinie empfiehlt (Pharmazeutische Zeitung)",
-      "status": null,
-      "final": "https://www.pharmazeutische-zeitung.de/was-die-leitlinie-empfiehlt-152933/",
-      "problema": "site fora do ar",
-      "posts": [
-        {
-          "id": 2211,
-          "titulo": "Knieschmerzen Behandlung: Ursachen, Therapie und was wirklich hilft",
-          "url": "https://brasmed.de/knieschmerzen-behandlung/"
-        }
-      ],
-      "no_catalogo": false,
-      "conserto": "fonte trocada por https://www.pharmazeutische-zeitung.de/was-die-leitlinie-empfiehlt-152933/seite/alle",
-      "corrigido": true
-    },
-    {
-      "url": "https://flexikon.doccheck.com/de/Small-Fiber-Neuropathie",
-      "tipo": "externo",
-      "texto": "DocCheck Flexikon: Small-Fiber-Neuropathie",
-      "status": null,
-      "final": "https://flexikon.doccheck.com/de/Small-Fiber-Neuropathie",
-      "problema": "site fora do ar",
-      "posts": [
-        {
-          "id": 1699,
-          "titulo": "Small-Fiber-Neuropathie Behandlung: Ursachen, Diagnose und Therapie",
-          "url": "https://brasmed.de/small-fiber-neuropathie-behandlung/"
-        }
-      ],
-      "no_catalogo": false,
-      "conserto": "link tirado (a página não existe mais; o texto ficou)",
-      "corrigido": true
     },
     {
       "url": "https://www.otto.de/p/beurer-easyfix-heizkissen-hk-55-koerpergerechte-form-fuer-bauch-ruecken-und-gelenke-209437665/",
@@ -203,24 +114,6 @@
       "corrigido": false
     },
     {
-      "url": "https://www.pharmazeutische-zeitung.de/aufstehen-statt-ausschlafen-162740/seite/alle/?cHash=37ff2fcb31ba8ced485678d18a0da450",
-      "tipo": "externo",
-      "texto": "Pharmazeutische Zeitung",
-      "status": null,
-      "final": "https://www.pharmazeutische-zeitung.de/aufstehen-statt-ausschlafen-162740/seite/alle/?cHash=37ff2fcb31ba8ced485678d18a0da450",
-      "problema": "site fora do ar",
-      "posts": [
-        {
-          "id": 943,
-          "titulo": "Nächtlicher Harndrang beim Mann: Ursachen, Prostata und Behandlung",
-          "url": "https://brasmed.de/naechtlicher-harndrang-mann/"
-        }
-      ],
-      "no_catalogo": false,
-      "conserto": "fonte trocada por https://www.pharmazeutische-zeitung.de/aufstehen-statt-ausschlafen-162740/",
-      "corrigido": true
-    },
-    {
       "url": "https://bahnhofsapotheke-olching.de/product/betasulin/",
       "tipo": "externo",
       "texto": "Apothekenseite",
@@ -236,83 +129,6 @@
       ],
       "no_catalogo": false,
       "corrigido": false
-    },
-    {
-      "url": "https://flexikon.doccheck.com/de/Transurethrale_Prostataresektion",
-      "tipo": "externo",
-      "texto": "Transurethrale Prostataresektion – DocCheck Flexikon",
-      "status": null,
-      "final": "https://flexikon.doccheck.com/de/Transurethrale_Prostataresektion",
-      "problema": "site fora do ar",
-      "posts": [
-        {
-          "id": 765,
-          "titulo": "TUR-P Prostata Eingriff: Ablauf, Risiken, Erholung und Alternativen",
-          "url": "https://brasmed.de/tur-p-ablauf-risiken-erholung/"
-        },
-        {
-          "id": 676,
-          "titulo": "TUR-P: Ablauf, Risiken und Erholung bei der Prostata-OP",
-          "url": "https://brasmed.de/tur-p-prostata-operation-ablauf-risiken/"
-        }
-      ],
-      "no_catalogo": false,
-      "conserto": "link tirado (a página não existe mais; o texto ficou)",
-      "corrigido": true
-    },
-    {
-      "url": "https://flexikon.doccheck.com/de/Moringa",
-      "tipo": "externo",
-      "texto": "DocCheck Flexikon: Moringa",
-      "status": null,
-      "final": "https://flexikon.doccheck.com/de/Moringa",
-      "problema": "site fora do ar",
-      "posts": [
-        {
-          "id": 445,
-          "titulo": "Moringa Wirkung: Was die Studien wirklich zeigen – und was nicht",
-          "url": "https://brasmed.de/moringa-wirkung-einnahme-nebenwirkungen/"
-        }
-      ],
-      "no_catalogo": false,
-      "conserto": "link tirado (a página não existe mais; o texto ficou)",
-      "corrigido": true
-    },
-    {
-      "url": "https://www.pharmazeutische-zeitung.de/pflanzliche-arzneimittel-bei-erkaeltung-119490/",
-      "tipo": "externo",
-      "texto": "Pharmazeutische Zeitung",
-      "status": null,
-      "final": "https://www.pharmazeutische-zeitung.de/pflanzliche-arzneimittel-bei-erkaeltung-119490/",
-      "problema": "site fora do ar",
-      "posts": [
-        {
-          "id": 537,
-          "titulo": "Immunsystem stärken mit Naturheilmitteln: Was wirklich hilft und was nicht",
-          "url": "https://brasmed.de/immunsystem-staerken-hausmittel/"
-        }
-      ],
-      "no_catalogo": false,
-      "conserto": "link tirado (a página não existe mais; o texto ficou)",
-      "corrigido": true
-    },
-    {
-      "url": "https://www.aerztezeitung.de/medizin/krankheiten/urologische-krankheiten/prostata/article/874183/prostataadenom-therapie-nach-leitlinie.html",
-      "tipo": "externo",
-      "texto": "Prostataadenom: Therapie nach Leitlinie – Ärzte Zeitung",
-      "status": null,
-      "final": "https://www.aerztezeitung.de/medizin/krankheiten/urologische-krankheiten/prostata/article/874183/prostataadenom-therapie-nach-leitlinie.html",
-      "problema": "site fora do ar",
-      "posts": [
-        {
-          "id": 350,
-          "titulo": "Prostatahyperplasie: Symptome, Ursachen und Behandlung verständlich erklärt",
-          "url": "https://brasmed.de/prostatahyperplasie-symptome-behandlung/"
-        }
-      ],
-      "no_catalogo": false,
-      "conserto": "link tirado (a página não existe mais; o texto ficou)",
-      "corrigido": true
     },
     {
       "url": "https://ahhvo.doctortrf.com/l/?sub1=brasmed",
@@ -1097,6 +913,23 @@
       "corrigido": false
     },
     {
+      "url": "https://en.wikipedia.org/wiki/Low-carbohydrate_diet",
+      "tipo": "externo",
+      "texto": "Low-carbohydrate diet (Übersicht)",
+      "status": 429,
+      "final": "https://en.wikipedia.org/wiki/Low-carbohydrate_diet",
+      "problema": "bloqueia robos",
+      "posts": [
+        {
+          "id": 1165,
+          "titulo": "Low Carb oder Mittelmeerdiät: Vergleich, Unterschiede und Empfehlung",
+          "url": "https://brasmed.de/low-carb-oder-mittelmeerdiaet-vergleich/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
       "url": "https://www.academyofsports.de/de/magazin-beitraege/primaerpraevention-nach-20-sgb-v/",
       "tipo": "externo",
       "texto": "Primärprävention nach § 20 SGB V (Academy of Sports)",
@@ -1301,16 +1134,16 @@
       "corrigido": false
     },
     {
-      "url": "https://www.pharmawiki.ch/wiki/index.php?wiki=D-Mannose",
+      "url": "https://deutsch.medscape.com/artikelansicht/4913640",
       "tipo": "externo",
-      "texto": "Das Online-Nachschlagewerk PharmaWiki",
+      "texto": "Medscape: Artikel zu D-Mannose bei rezidivierenden Harnwegsinfekten",
       "status": 403,
-      "final": "https://www.pharmawiki.ch/wiki/index.php?wiki=D-Mannose",
+      "final": "https://deutsch.medscape.com/artikelansicht/4913640",
       "problema": "bloqueia robos",
       "posts": [
         {
           "id": 770,
-          "titulo": "D-Mannose bei Blasenentzündung: Was wirklich hilft",
+          "titulo": "D-Mannose bei Blasenentzündung: Was die Studien wirklich zeigen",
           "url": "https://brasmed.de/d-mannose-bei-blasenentzuendung/"
         }
       ],
@@ -1318,16 +1151,16 @@
       "corrigido": false
     },
     {
-      "url": "https://deutsch.medscape.com/artikelansicht/4913640",
+      "url": "https://www.pharmawiki.ch/wiki/index.php?wiki=D-Mannose",
       "tipo": "externo",
-      "texto": "Medscape",
+      "texto": "PharmaWiki: D-Mannose",
       "status": 403,
-      "final": "https://deutsch.medscape.com/artikelansicht/4913640",
+      "final": "https://www.pharmawiki.ch/wiki/index.php?wiki=D-Mannose",
       "problema": "bloqueia robos",
       "posts": [
         {
           "id": 770,
-          "titulo": "D-Mannose bei Blasenentzündung: Was wirklich hilft",
+          "titulo": "D-Mannose bei Blasenentzündung: Was die Studien wirklich zeigen",
           "url": "https://brasmed.de/d-mannose-bei-blasenentzuendung/"
         }
       ],
@@ -1337,14 +1170,14 @@
     {
       "url": "https://link.springer.com/10.1007/978-3-030-27909-7_7",
       "tipo": "externo",
-      "texto": "Sie wird in der Fachliteratur als vielversprechend beschrieben",
+      "texto": "Springer: Pilotstudie zu D-Mannose bei akuten Harnwegsinfekten",
       "status": 503,
       "final": "https://link.springer.com/10.1007/978-3-030-27909-7_7",
       "problema": "bloqueia robos",
       "posts": [
         {
           "id": 770,
-          "titulo": "D-Mannose bei Blasenentzündung: Was wirklich hilft",
+          "titulo": "D-Mannose bei Blasenentzündung: Was die Studien wirklich zeigen",
           "url": "https://brasmed.de/d-mannose-bei-blasenentzuendung/"
         }
       ],
@@ -3260,7 +3093,7 @@
       "posts": [
         {
           "id": 2181,
-          "titulo": "Tinnitus Behandlung: Optionen von Therapie bis Ergänzung",
+          "titulo": "Tinnitus behandeln: Was Betroffene selbst tun können und wie der Tinnitus Coach im Alltag unterstützt",
           "url": "https://brasmed.de/tinnitus-behandlung/"
         }
       ],
@@ -5470,7 +5303,7 @@
       "posts": [
         {
           "id": 770,
-          "titulo": "D-Mannose bei Blasenentzündung: Was wirklich hilft",
+          "titulo": "D-Mannose bei Blasenentzündung: Was die Studien wirklich zeigen",
           "url": "https://brasmed.de/d-mannose-bei-blasenentzuendung/"
         }
       ],
@@ -5905,7 +5738,7 @@
       "posts": [
         {
           "id": 560,
-          "titulo": "Moringa: Wirkung, Nebenwirkungen und Einnahme – was wirklich belegt ist",
+          "titulo": "Moringa Wirkung: Was wirklich belegt ist – Nebenwirkungen und Einnahme 2027",
           "url": "https://brasmed.de/moringa-wirkung-nebenwirkungen-einnahme/"
         }
       ],
@@ -6262,7 +6095,7 @@
       "posts": [
         {
           "id": 44,
-          "titulo": "Innere Unruhe: Symptome, Ursachen und Behandlung",
+          "titulo": "Innere Unruhe verstehen und abbauen: Entspannungstechniken und die Rolle von NuviaLab Relax",
           "url": "https://brasmed.de/innere-unruhe-symptome-ursachen-behandlung-2/"
         }
       ],
@@ -7386,7 +7219,7 @@
         },
         {
           "id": 44,
-          "titulo": "Innere Unruhe: Symptome, Ursachen und Behandlung",
+          "titulo": "Innere Unruhe verstehen und abbauen: Entspannungstechniken und die Rolle von NuviaLab Relax",
           "url": "https://brasmed.de/innere-unruhe-symptome-ursachen-behandlung-2/"
         }
       ],
@@ -8573,11 +8406,6 @@
           "id": 74,
           "titulo": "Gutartige Prostatavergrößerung: Symptome, Ursachen und Behandlung",
           "url": "https://brasmed.de/gutartige-prostatavergroesserung-urologie-behandlung/"
-        },
-        {
-          "id": 44,
-          "titulo": "Innere Unruhe: Symptome, Ursachen und Behandlung",
-          "url": "https://brasmed.de/innere-unruhe-symptome-ursachen-behandlung-2/"
         }
       ],
       "no_catalogo": false,
@@ -9050,7 +8878,7 @@
         },
         {
           "id": 560,
-          "titulo": "Moringa: Wirkung, Nebenwirkungen und Einnahme – was wirklich belegt ist",
+          "titulo": "Moringa Wirkung: Was wirklich belegt ist – Nebenwirkungen und Einnahme 2027",
           "url": "https://brasmed.de/moringa-wirkung-nebenwirkungen-einnahme/"
         },
         {
@@ -9257,11 +9085,6 @@
           "url": "https://brasmed.de/moringa-wirkung-einnahme-nebenwirkungen/"
         },
         {
-          "id": 560,
-          "titulo": "Moringa: Wirkung, Nebenwirkungen und Einnahme – was wirklich belegt ist",
-          "url": "https://brasmed.de/moringa-wirkung-nebenwirkungen-einnahme/"
-        },
-        {
           "id": 387,
           "titulo": "Keto-Diät: Wirkung, Risiken und was wirklich dahintersteckt",
           "url": "https://brasmed.de/keto-diaet-wirkung-risiken/"
@@ -9377,11 +9200,6 @@
           "id": 1015,
           "titulo": "Grundumsatz berechnen: Formel, Rechner & Tabelle",
           "url": "https://brasmed.de/grundumsatz-berechnen/"
-        },
-        {
-          "id": 770,
-          "titulo": "D-Mannose bei Blasenentzündung: Was wirklich hilft",
-          "url": "https://brasmed.de/d-mannose-bei-blasenentzuendung/"
         },
         {
           "id": 526,
@@ -10005,7 +9823,7 @@
         },
         {
           "id": 770,
-          "titulo": "D-Mannose bei Blasenentzündung: Was wirklich hilft",
+          "titulo": "D-Mannose bei Blasenentzündung: Was die Studien wirklich zeigen",
           "url": "https://brasmed.de/d-mannose-bei-blasenentzuendung/"
         },
         {
@@ -10032,11 +9850,6 @@
           "id": 511,
           "titulo": "Triglyceride senken: Was wirklich hilft und was nur gut klingt",
           "url": "https://brasmed.de/triglyceride-senken-was-wirklich-hilft/"
-        },
-        {
-          "id": 560,
-          "titulo": "Moringa: Wirkung, Nebenwirkungen und Einnahme – was wirklich belegt ist",
-          "url": "https://brasmed.de/moringa-wirkung-nebenwirkungen-einnahme/"
         },
         {
           "id": 392,
@@ -10071,11 +9884,6 @@
           "url": "https://brasmed.de/gesund-abnehmen-leitfaden/"
         },
         {
-          "id": 770,
-          "titulo": "D-Mannose bei Blasenentzündung: Was wirklich hilft",
-          "url": "https://brasmed.de/d-mannose-bei-blasenentzuendung/"
-        },
-        {
           "id": 472,
           "titulo": "Moringa Tee: Was er wirklich kann und was nicht",
           "url": "https://brasmed.de/moringa-tee-wirkung-zubereitung-risiken/"
@@ -10099,11 +9907,6 @@
           "id": 591,
           "titulo": "Abnehmpillen: Was wirklich hilft – und wovor du dich hüten solltest",
           "url": "https://brasmed.de/abnehmpillen-was-wirklich-hilft/"
-        },
-        {
-          "id": 560,
-          "titulo": "Moringa: Wirkung, Nebenwirkungen und Einnahme – was wirklich belegt ist",
-          "url": "https://brasmed.de/moringa-wirkung-nebenwirkungen-einnahme/"
         },
         {
           "id": 381,
@@ -10579,11 +10382,6 @@
           "id": 74,
           "titulo": "Gutartige Prostatavergrößerung: Symptome, Ursachen und Behandlung",
           "url": "https://brasmed.de/gutartige-prostatavergroesserung-urologie-behandlung/"
-        },
-        {
-          "id": 44,
-          "titulo": "Innere Unruhe: Symptome, Ursachen und Behandlung",
-          "url": "https://brasmed.de/innere-unruhe-symptome-ursachen-behandlung-2/"
         }
       ],
       "no_catalogo": false,
@@ -10663,16 +10461,6 @@
           "id": 74,
           "titulo": "Gutartige Prostatavergrößerung: Symptome, Ursachen und Behandlung",
           "url": "https://brasmed.de/gutartige-prostatavergroesserung-urologie-behandlung/"
-        },
-        {
-          "id": 44,
-          "titulo": "Innere Unruhe: Symptome, Ursachen und Behandlung",
-          "url": "https://brasmed.de/innere-unruhe-symptome-ursachen-behandlung-2/"
-        },
-        {
-          "id": 36,
-          "titulo": "Verlustangst: Symptome erkennen und überwinden",
-          "url": "https://brasmed.de/verlustangst-symptome-erkennen-und-ueberwinden/"
         }
       ],
       "no_catalogo": false,
@@ -10827,11 +10615,6 @@
           "url": "https://brasmed.de/infrarotsauna-test-kaufratgeber/"
         },
         {
-          "id": 560,
-          "titulo": "Moringa: Wirkung, Nebenwirkungen und Einnahme – was wirklich belegt ist",
-          "url": "https://brasmed.de/moringa-wirkung-nebenwirkungen-einnahme/"
-        },
-        {
           "id": 387,
           "titulo": "Keto-Diät: Wirkung, Risiken und was wirklich dahintersteckt",
           "url": "https://brasmed.de/keto-diaet-wirkung-risiken/"
@@ -10867,11 +10650,6 @@
           "id": 687,
           "titulo": "Immunsystem stärken Testsieger: Was Tests wirklich zeigen",
           "url": "https://brasmed.de/immunsystem-staerken-testsieger/"
-        },
-        {
-          "id": 560,
-          "titulo": "Moringa: Wirkung, Nebenwirkungen und Einnahme – was wirklich belegt ist",
-          "url": "https://brasmed.de/moringa-wirkung-nebenwirkungen-einnahme/"
         },
         {
           "id": 387,
@@ -10924,11 +10702,6 @@
           "id": 682,
           "titulo": "Abnehmen: Gesund und nachhaltig – was wirklich hilft",
           "url": "https://brasmed.de/abnehmen-gesund-nachhaltig/"
-        },
-        {
-          "id": 560,
-          "titulo": "Moringa: Wirkung, Nebenwirkungen und Einnahme – was wirklich belegt ist",
-          "url": "https://brasmed.de/moringa-wirkung-nebenwirkungen-einnahme/"
         }
       ],
       "no_catalogo": false,
@@ -10973,16 +10746,6 @@
           "id": 326,
           "titulo": "Klaustrophobie: Angst vor engen Räumen verstehen und Wege heraus finden",
           "url": "https://brasmed.de/klaustrophobie-angst-vor-engen-raeumen/"
-        },
-        {
-          "id": 44,
-          "titulo": "Innere Unruhe: Symptome, Ursachen und Behandlung",
-          "url": "https://brasmed.de/innere-unruhe-symptome-ursachen-behandlung-2/"
-        },
-        {
-          "id": 36,
-          "titulo": "Verlustangst: Symptome erkennen und überwinden",
-          "url": "https://brasmed.de/verlustangst-symptome-erkennen-und-ueberwinden/"
         }
       ],
       "no_catalogo": false,
@@ -11671,11 +11434,6 @@
           "url": "https://brasmed.de/krampfadern-hausmittel-was-wirklich-hilft/"
         },
         {
-          "id": 770,
-          "titulo": "D-Mannose bei Blasenentzündung: Was wirklich hilft",
-          "url": "https://brasmed.de/d-mannose-bei-blasenentzuendung/"
-        },
-        {
           "id": 413,
           "titulo": "Stoffwechsel anregen: Was wirklich hilft und was nur gut klingt",
           "url": "https://brasmed.de/stoffwechsel-anregen-natuerlich/"
@@ -12241,95 +11999,6 @@
       "corrigido": false
     },
     {
-      "url": "https://brasmed.de/abnehmpillen-was-wirklich-hilft/",
-      "tipo": "interno",
-      "texto": "Abnehmpillen: Was wirklich hilft – und wovor du dich hüten solltest",
-      "status": 200,
-      "final": "https://brasmed.de/abnehmpillen-was-wirklich-hilft/",
-      "problema": null,
-      "posts": [
-        {
-          "id": 770,
-          "titulo": "D-Mannose bei Blasenentzündung: Was wirklich hilft",
-          "url": "https://brasmed.de/d-mannose-bei-blasenentzuendung/"
-        },
-        {
-          "id": 440,
-          "titulo": "Bauchfett verlieren: Was wirklich hilft und was nicht",
-          "url": "https://brasmed.de/bauchfett-verlieren/"
-        },
-        {
-          "id": 526,
-          "titulo": "Cortisol abbauen: Was wirklich hilft (und was nur gut klingt)",
-          "url": "https://brasmed.de/cortisol-abbau-was-wirklich-hilft/"
-        },
-        {
-          "id": 381,
-          "titulo": "Darmflora aufbauen: Was wirklich hilft und was nicht",
-          "url": "https://brasmed.de/darmflora-aufbauen/"
-        },
-        {
-          "id": 336,
-          "titulo": "Übungen gegen Schmerzen im unteren Rücken: Was wirklich hilft",
-          "url": "https://brasmed.de/uebungen-unterer-ruecken-schmerzen/"
-        }
-      ],
-      "no_catalogo": false,
-      "corrigido": false
-    },
-    {
-      "url": "https://brasmed.de/darmflora-aufbauen/",
-      "tipo": "interno",
-      "texto": "Darmflora aufbauen: Was wirklich hilft und was nicht",
-      "status": 200,
-      "final": "https://brasmed.de/darmflora-aufbauen/",
-      "problema": null,
-      "posts": [
-        {
-          "id": 770,
-          "titulo": "D-Mannose bei Blasenentzündung: Was wirklich hilft",
-          "url": "https://brasmed.de/d-mannose-bei-blasenentzuendung/"
-        },
-        {
-          "id": 413,
-          "titulo": "Stoffwechsel anregen: Was wirklich hilft und was nur gut klingt",
-          "url": "https://brasmed.de/stoffwechsel-anregen-natuerlich/"
-        },
-        {
-          "id": 501,
-          "titulo": "Cholesterin senken: Was wirklich hilft, wo die Grenzen liegen und wann Medikamente nötig sind",
-          "url": "https://brasmed.de/cholesterin-senken/"
-        },
-        {
-          "id": 526,
-          "titulo": "Cortisol abbauen: Was wirklich hilft (und was nur gut klingt)",
-          "url": "https://brasmed.de/cortisol-abbau-was-wirklich-hilft/"
-        },
-        {
-          "id": 537,
-          "titulo": "Immunsystem stärken mit Naturheilmitteln: Was wirklich hilft und was nicht",
-          "url": "https://brasmed.de/immunsystem-staerken-hausmittel/"
-        },
-        {
-          "id": 591,
-          "titulo": "Abnehmpillen: Was wirklich hilft – und wovor du dich hüten solltest",
-          "url": "https://brasmed.de/abnehmpillen-was-wirklich-hilft/"
-        },
-        {
-          "id": 376,
-          "titulo": "Verstopfung was tun? Sofort-Hilfe, Ursachen und Warnzeichen",
-          "url": "https://brasmed.de/verstopfung-was-tun/"
-        },
-        {
-          "id": 336,
-          "titulo": "Übungen gegen Schmerzen im unteren Rücken: Was wirklich hilft",
-          "url": "https://brasmed.de/uebungen-unterer-ruecken-schmerzen/"
-        }
-      ],
-      "no_catalogo": false,
-      "corrigido": false
-    },
-    {
       "url": "https://brasmed.de/langzeitzuckerwert-normalwerte-hba1c/",
       "tipo": "interno",
       "texto": "Langzeitzuckerwert: Was er bedeutet, Normalwerte und HbA1c-Tabelle",
@@ -12374,6 +12043,38 @@
       "corrigido": false
     },
     {
+      "url": "https://brasmed.de/abnehmpillen-was-wirklich-hilft/",
+      "tipo": "interno",
+      "texto": "Abnehmpillen: Was wirklich hilft – und wovor du dich hüten solltest",
+      "status": 200,
+      "final": "https://brasmed.de/abnehmpillen-was-wirklich-hilft/",
+      "problema": null,
+      "posts": [
+        {
+          "id": 440,
+          "titulo": "Bauchfett verlieren: Was wirklich hilft und was nicht",
+          "url": "https://brasmed.de/bauchfett-verlieren/"
+        },
+        {
+          "id": 526,
+          "titulo": "Cortisol abbauen: Was wirklich hilft (und was nur gut klingt)",
+          "url": "https://brasmed.de/cortisol-abbau-was-wirklich-hilft/"
+        },
+        {
+          "id": 381,
+          "titulo": "Darmflora aufbauen: Was wirklich hilft und was nicht",
+          "url": "https://brasmed.de/darmflora-aufbauen/"
+        },
+        {
+          "id": 336,
+          "titulo": "Übungen gegen Schmerzen im unteren Rücken: Was wirklich hilft",
+          "url": "https://brasmed.de/uebungen-unterer-ruecken-schmerzen/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
       "url": "https://brasmed.de/tee-abnehmen/",
       "tipo": "interno",
       "texto": "Tee zum Abnehmen: Welche Sorten wirklich helfen (Test &amp; Ratgeber)",
@@ -12385,6 +12086,53 @@
           "id": 440,
           "titulo": "Bauchfett verlieren: Was wirklich hilft und was nicht",
           "url": "https://brasmed.de/bauchfett-verlieren/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
+      "url": "https://brasmed.de/darmflora-aufbauen/",
+      "tipo": "interno",
+      "texto": "Darmflora aufbauen: Was wirklich hilft und was nicht",
+      "status": 200,
+      "final": "https://brasmed.de/darmflora-aufbauen/",
+      "problema": null,
+      "posts": [
+        {
+          "id": 413,
+          "titulo": "Stoffwechsel anregen: Was wirklich hilft und was nur gut klingt",
+          "url": "https://brasmed.de/stoffwechsel-anregen-natuerlich/"
+        },
+        {
+          "id": 501,
+          "titulo": "Cholesterin senken: Was wirklich hilft, wo die Grenzen liegen und wann Medikamente nötig sind",
+          "url": "https://brasmed.de/cholesterin-senken/"
+        },
+        {
+          "id": 526,
+          "titulo": "Cortisol abbauen: Was wirklich hilft (und was nur gut klingt)",
+          "url": "https://brasmed.de/cortisol-abbau-was-wirklich-hilft/"
+        },
+        {
+          "id": 537,
+          "titulo": "Immunsystem stärken mit Naturheilmitteln: Was wirklich hilft und was nicht",
+          "url": "https://brasmed.de/immunsystem-staerken-hausmittel/"
+        },
+        {
+          "id": 591,
+          "titulo": "Abnehmpillen: Was wirklich hilft – und wovor du dich hüten solltest",
+          "url": "https://brasmed.de/abnehmpillen-was-wirklich-hilft/"
+        },
+        {
+          "id": 376,
+          "titulo": "Verstopfung was tun? Sofort-Hilfe, Ursachen und Warnzeichen",
+          "url": "https://brasmed.de/verstopfung-was-tun/"
+        },
+        {
+          "id": 336,
+          "titulo": "Übungen gegen Schmerzen im unteren Rücken: Was wirklich hilft",
+          "url": "https://brasmed.de/uebungen-unterer-ruecken-schmerzen/"
         }
       ],
       "no_catalogo": false,
@@ -12720,11 +12468,6 @@
           "url": "https://brasmed.de/verlustangst-ursachen-symptome-hilfe/"
         },
         {
-          "id": 44,
-          "titulo": "Innere Unruhe: Symptome, Ursachen und Behandlung",
-          "url": "https://brasmed.de/innere-unruhe-symptome-ursachen-behandlung-2/"
-        },
-        {
           "id": 36,
           "titulo": "Verlustangst: Symptome erkennen und überwinden",
           "url": "https://brasmed.de/verlustangst-symptome-erkennen-und-ueberwinden/"
@@ -12745,23 +12488,6 @@
           "id": 326,
           "titulo": "Klaustrophobie: Angst vor engen Räumen verstehen und Wege heraus finden",
           "url": "https://brasmed.de/klaustrophobie-angst-vor-engen-raeumen/"
-        }
-      ],
-      "no_catalogo": false,
-      "corrigido": false
-    },
-    {
-      "url": "https://brasmed.de/daumensattelgelenksarthrose-symptome-erkennen/",
-      "tipo": "interno",
-      "texto": "Daumensattelgelenksarthrose Symptome erkennen und behandeln",
-      "status": 200,
-      "final": "https://brasmed.de/daumensattelgelenksarthrose-symptome-erkennen/",
-      "problema": null,
-      "posts": [
-        {
-          "id": 36,
-          "titulo": "Verlustangst: Symptome erkennen und überwinden",
-          "url": "https://brasmed.de/verlustangst-symptome-erkennen-und-ueberwinden/"
         }
       ],
       "no_catalogo": false,
@@ -13317,7 +13043,7 @@
       "tipo": "externo",
       "texto": "Smartwatches im Test: Wie genau messen sie wirklich? (newstime.joyn.de)",
       "status": 200,
-      "final": "https://newstime.joyn.de/themen/stiftung-warentest/smartwatches-test-diese-messwerte-kaum-verlass-227108",
+      "final": "https://newstime.joyn.de/themen/stiftung-warentest/smartwatch-test-messwerte-wenig-verlass-ist-227108",
       "problema": null,
       "posts": [
         {
@@ -13437,6 +13163,23 @@
       "texto": "Stiftung Warentest: Diese Fahrradergometer bringen dich fit durchs neue Jahr",
       "status": 200,
       "final": "https://www.tvmovie.de/technik/stiftung-warentest-diese-fahrradergometer-bringen-dich-fit-durchs-neue-jahr-136670",
+      "problema": null,
+      "posts": [
+        {
+          "id": 3967,
+          "titulo": "Bester Heimtrainer Test 2027: Ratgeber, Vergleich und Kaufberatung",
+          "url": "https://brasmed.de/bester-heimtrainer-test/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
+      "url": "https://www.fitness.com/de/articles/fahrrad-ergometer-heimtrainer-test",
+      "tipo": "externo",
+      "texto": "Fahrrad-Ergometer &amp; Heimtrainer Test",
+      "status": 200,
+      "final": "https://www.fitness.com/de/articles/fahrrad-ergometer-heimtrainer-test",
       "problema": null,
       "posts": [
         {
@@ -14605,7 +14348,7 @@
       "tipo": "externo",
       "texto": "Conhecer o produto &rarr;",
       "status": 200,
-      "final": "https://ch.yenki-derm.cc/azydMZVWkp/qfetSvI87Zshkj9/?esub=-7EBRQCgQAAAdA1gMDLZUD5K43xIgBJgkAAw_x3y1rEQ0aEQ0aEQ1CEQ1aA1VTA3Vzf2FkY29tYm__UjRSc0dvQWQAA045&site_option=0&target=-7EBNQCgQAAAdA1gMDLZUABQEBEREKEQkKEQ1CEQ0SAAF_YWRjb21ibwEx",
+      "final": "https://ch.yenki-derm.cc/azVtiddajW/qfetSvI87Zshkj9/?esub=-7EBRQCgQAAAdA1gMDLZUD5K43xIgBJgkAAw8nMC9rEQ0aEQ0aEQ1CEQ1aA1VTA3Vzf2FkY29tYm__dFlwNGVqalEAA0ZK&site_option=0&target=-7EBNQCgQAAAdA1gMDLZUABQEBEREKEQkKEQ1CEQ0SAAF_YWRjb21ibwEx",
       "problema": null,
       "posts": [
         {
@@ -15039,23 +14782,6 @@
       "texto": "Vitamin D Nebenwirkungen (zentrale.de)",
       "status": 200,
       "final": "https://bavida.com/t/y15rex68y3vqn7pw7qzf/",
-      "problema": null,
-      "posts": [
-        {
-          "id": 3178,
-          "titulo": "Vitamin D Nebenwirkungen: Symptome, Überdosierung und sichere Einnahme",
-          "url": "https://brasmed.de/vitamin-d-nebenwirkungen/"
-        }
-      ],
-      "no_catalogo": false,
-      "corrigido": false
-    },
-    {
-      "url": "https://www.phytodoc.de/heilpflanzen/vitamin-d/nebenwirkungen",
-      "tipo": "externo",
-      "texto": "Vitamin D Nebenwirkungen (phytodoc)",
-      "status": 200,
-      "final": "https://www.phytodoc.de/heilpflanzen/vitamin-d/nebenwirkungen",
       "problema": null,
       "posts": [
         {
@@ -18139,6 +17865,23 @@
       "corrigido": false
     },
     {
+      "url": "https://sbpt.org.br/portal/publico-geral/doencas/oximetria-de-pulso/",
+      "tipo": "externo",
+      "texto": "Pulsoximetrie &#8211; DocCheck Flexikon",
+      "status": 200,
+      "final": "https://sbpt.org.br/portal/publico-geral/doencas/oximetria-de-pulso/",
+      "problema": null,
+      "posts": [
+        {
+          "id": 2780,
+          "titulo": "Pulsoximeter Normalwerte: Was Ihr SpO2-Wert wirklich bedeutet",
+          "url": "https://brasmed.de/pulsoximeter-normalwerte-richtig-messen/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
       "url": "https://www.mobil-bleiben.de/hilfsmittel/messgeraete/pulsoximeter/",
       "tipo": "externo",
       "texto": "Pulsoximeter: Normale Sauerstoffwerte und richtig messen (mobil-bleiben.de)",
@@ -18710,6 +18453,23 @@
       "corrigido": false
     },
     {
+      "url": "https://www.pharmazeutische-zeitung.de/was-die-leitlinie-empfiehlt-152933/seite/alle",
+      "tipo": "externo",
+      "texto": "Was die Leitlinie empfiehlt (Pharmazeutische Zeitung)",
+      "status": 200,
+      "final": "https://www.pharmazeutische-zeitung.de/was-die-leitlinie-empfiehlt-152933/seite/alle",
+      "problema": null,
+      "posts": [
+        {
+          "id": 2211,
+          "titulo": "Knieschmerzen Behandlung: Ursachen, Therapie und was wirklich hilft",
+          "url": "https://brasmed.de/knieschmerzen-behandlung/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
       "url": "https://www.gesundheits-lexikon.com/Schmerzen/Knieschmerzen-Gonalgie/Medikamentoese-Therapie",
       "tipo": "externo",
       "texto": "Medikamentöse Therapie bei Knieschmerzen",
@@ -18916,7 +18676,7 @@
       "posts": [
         {
           "id": 2181,
-          "titulo": "Tinnitus Behandlung: Optionen von Therapie bis Ergänzung",
+          "titulo": "Tinnitus behandeln: Was Betroffene selbst tun können und wie der Tinnitus Coach im Alltag unterstützt",
           "url": "https://brasmed.de/tinnitus-behandlung/"
         },
         {
@@ -18943,7 +18703,7 @@
       "posts": [
         {
           "id": 2181,
-          "titulo": "Tinnitus Behandlung: Optionen von Therapie bis Ergänzung",
+          "titulo": "Tinnitus behandeln: Was Betroffene selbst tun können und wie der Tinnitus Coach im Alltag unterstützt",
           "url": "https://brasmed.de/tinnitus-behandlung/"
         }
       ],
@@ -18960,7 +18720,7 @@
       "posts": [
         {
           "id": 2181,
-          "titulo": "Tinnitus Behandlung: Optionen von Therapie bis Ergänzung",
+          "titulo": "Tinnitus behandeln: Was Betroffene selbst tun können und wie der Tinnitus Coach im Alltag unterstützt",
           "url": "https://brasmed.de/tinnitus-behandlung/"
         }
       ],
@@ -18977,7 +18737,7 @@
       "posts": [
         {
           "id": 2181,
-          "titulo": "Tinnitus Behandlung: Optionen von Therapie bis Ergänzung",
+          "titulo": "Tinnitus behandeln: Was Betroffene selbst tun können und wie der Tinnitus Coach im Alltag unterstützt",
           "url": "https://brasmed.de/tinnitus-behandlung/"
         }
       ],
@@ -18994,7 +18754,7 @@
       "posts": [
         {
           "id": 2181,
-          "titulo": "Tinnitus Behandlung: Optionen von Therapie bis Ergänzung",
+          "titulo": "Tinnitus behandeln: Was Betroffene selbst tun können und wie der Tinnitus Coach im Alltag unterstützt",
           "url": "https://brasmed.de/tinnitus-behandlung/"
         },
         {
@@ -19016,7 +18776,7 @@
       "posts": [
         {
           "id": 2181,
-          "titulo": "Tinnitus Behandlung: Optionen von Therapie bis Ergänzung",
+          "titulo": "Tinnitus behandeln: Was Betroffene selbst tun können und wie der Tinnitus Coach im Alltag unterstützt",
           "url": "https://brasmed.de/tinnitus-behandlung/"
         }
       ],
@@ -20583,7 +20343,7 @@
       "tipo": "externo",
       "texto": "Conheça o Upvision &rarr;",
       "status": 200,
-      "final": "https://de-at.upvision.cc/azjwqrKQAb/GQvNXIxxT6uPRx3/?esub=-7EBRQCgQAAAdA1gMDE5gDOa83uIwBJgkAAw8m4C1rEQ0aEQ0aEQ1CEQ1aA1VTA3Vzf2FkY29tYm__SFNBZWZnSDQAA2pp&site_option=0&target=-7EBNQCgQAAAdA1gMDE5gABQEBEREKEQkKEQ1CEQ0SAAF_YWRjb21ibwEx",
+      "final": "https://de-at1.upvision.cc/azwXsfLEdT/u2tBJRKeIZIdZsQ/?esub=-7EBRQCgQAAAdA1gMDE5gDOa83t4wBJgkAAw9UMC9rEQ0aEQ0aEQ1CEQ1aA1VTA3Vzf2FkY29tYm__emFjNGpKRzgAA2NQ&site_option=0&target=-7EBNQCgQAAAdA1gMDE5gABQEBEREKEQkKEQ1CEQ0SAAF_YWRjb21ibwEx",
       "problema": null,
       "posts": [
         {
@@ -20917,23 +20677,6 @@
       "texto": "Mittelmeer-Diät schneidet bei Diabetes am besten ab: Kostformen im Vergleich",
       "status": 200,
       "final": "https://www.d-journal.ch/wissen/mittelmeer-diaet-schneidet-bei-diabetes-am-besten-ab-kostformen-im-vergleich/",
-      "problema": null,
-      "posts": [
-        {
-          "id": 1165,
-          "titulo": "Low Carb oder Mittelmeerdiät: Vergleich, Unterschiede und Empfehlung",
-          "url": "https://brasmed.de/low-carb-oder-mittelmeerdiaet-vergleich/"
-        }
-      ],
-      "no_catalogo": false,
-      "corrigido": false
-    },
-    {
-      "url": "https://en.wikipedia.org/wiki/Low-carbohydrate_diet",
-      "tipo": "externo",
-      "texto": "Low-carbohydrate diet (Übersicht)",
-      "status": 200,
-      "final": "https://en.wikipedia.org/wiki/Low-carbohydrate_diet",
       "problema": null,
       "posts": [
         {
@@ -22328,6 +22071,23 @@
       "corrigido": false
     },
     {
+      "url": "https://www.pharmazeutische-zeitung.de/aufstehen-statt-ausschlafen-162740/",
+      "tipo": "externo",
+      "texto": "Pharmazeutische Zeitung",
+      "status": 200,
+      "final": "https://www.pharmazeutische-zeitung.de/aufstehen-statt-ausschlafen-162740/",
+      "problema": null,
+      "posts": [
+        {
+          "id": 943,
+          "titulo": "Nächtlicher Harndrang beim Mann: Ursachen, Prostata und Behandlung",
+          "url": "https://brasmed.de/naechtlicher-harndrang-mann/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
       "url": "https://www.pharmazeutische-zeitung.de/ausgabe-452014/nykturie-erfolgreich-behandeln/",
       "tipo": "externo",
       "texto": "Pharmazeutischen Zeitung",
@@ -22901,31 +22661,14 @@
     {
       "url": "https://www.pta-in-love.de/d-mannose-schuetzt-nicht-vor-erneuter-blasenentzuendung/",
       "tipo": "externo",
-      "texto": "Fachbericht bei PTA in Love",
+      "texto": "PTA in Love: D-Mannose schützt nicht vor erneuter Blasenentzündung",
       "status": 200,
       "final": "https://www.pta-in-love.de/d-mannose-schuetzt-nicht-vor-erneuter-blasenentzuendung/",
       "problema": null,
       "posts": [
         {
           "id": 770,
-          "titulo": "D-Mannose bei Blasenentzündung: Was wirklich hilft",
-          "url": "https://brasmed.de/d-mannose-bei-blasenentzuendung/"
-        }
-      ],
-      "no_catalogo": false,
-      "corrigido": false
-    },
-    {
-      "url": "https://www.zentrum-der-gesundheit.de/krankheiten/entzuendungen-uebersicht/blasenentzuendung-uebersicht/d-mannose",
-      "tipo": "externo",
-      "texto": "Zentrum der Gesundheit",
-      "status": 200,
-      "final": "https://www.zentrum-der-gesundheit.de/krankheiten/entzuendungen-uebersicht/blasenentzuendung-uebersicht/d-mannose",
-      "problema": null,
-      "posts": [
-        {
-          "id": 770,
-          "titulo": "D-Mannose bei Blasenentzündung: Was wirklich hilft",
+          "titulo": "D-Mannose bei Blasenentzündung: Was die Studien wirklich zeigen",
           "url": "https://brasmed.de/d-mannose-bei-blasenentzuendung/"
         }
       ],
@@ -22935,14 +22678,14 @@
     {
       "url": "https://www.srf.ch/wissen/gesundheit/blasenentzuendungen-vorbeugen-d-mannose-ist-so-wirksam-wie-antibiotika",
       "tipo": "externo",
-      "texto": "Schweizer Fernsehens SRF",
+      "texto": "SRF: Blasenentzündungen vorbeugen, D-Mannose ist so wirksam wie Antibiotika",
       "status": 200,
       "final": "https://www.srf.ch/wissen/gesundheit/blasenentzuendungen-vorbeugen-d-mannose-ist-so-wirksam-wie-antibiotika",
       "problema": null,
       "posts": [
         {
           "id": 770,
-          "titulo": "D-Mannose bei Blasenentzündung: Was wirklich hilft",
+          "titulo": "D-Mannose bei Blasenentzündung: Was die Studien wirklich zeigen",
           "url": "https://brasmed.de/d-mannose-bei-blasenentzuendung/"
         }
       ],
@@ -22950,33 +22693,16 @@
       "corrigido": false
     },
     {
-      "url": "https://kraeutermax.com/pages/mannose-wirkung-naturheilkunde",
+      "url": "https://www.zentrum-der-gesundheit.de/krankheiten/entzuendungen-uebersicht/blasenentzuendung-uebersicht/d-mannose",
       "tipo": "externo",
-      "texto": "Anbieter von Naturprodukten",
+      "texto": "Zentrum der Gesundheit: Blasenentzündung und D-Mannose",
       "status": 200,
-      "final": "https://kraeutermax.com/pages/mannose-wirkung-naturheilkunde",
+      "final": "https://www.zentrum-der-gesundheit.de/krankheiten/entzuendungen-uebersicht/blasenentzuendung-uebersicht/d-mannose",
       "problema": null,
       "posts": [
         {
           "id": 770,
-          "titulo": "D-Mannose bei Blasenentzündung: Was wirklich hilft",
-          "url": "https://brasmed.de/d-mannose-bei-blasenentzuendung/"
-        }
-      ],
-      "no_catalogo": false,
-      "corrigido": false
-    },
-    {
-      "url": "https://www.infothek-gesundheit.de/d-mannose-zucker-wirkt-gegen-blasenentzuendung/",
-      "tipo": "externo",
-      "texto": "Infothek Gesundheit: D-Mannose, Zucker wirkt gegen Blasenentzündung?",
-      "status": 200,
-      "final": "https://infothek-gesundheit.de/d-mannose-zucker-wirkt-gegen-blasenentzuendung/",
-      "problema": null,
-      "posts": [
-        {
-          "id": 770,
-          "titulo": "D-Mannose bei Blasenentzündung: Was wirklich hilft",
+          "titulo": "D-Mannose bei Blasenentzündung: Was die Studien wirklich zeigen",
           "url": "https://brasmed.de/d-mannose-bei-blasenentzuendung/"
         }
       ],
@@ -23005,6 +22731,11 @@
           "id": 445,
           "titulo": "Moringa Wirkung: Was die Studien wirklich zeigen – und was nicht",
           "url": "https://brasmed.de/moringa-wirkung-einnahme-nebenwirkungen/"
+        },
+        {
+          "id": 560,
+          "titulo": "Moringa Wirkung: Was wirklich belegt ist – Nebenwirkungen und Einnahme 2027",
+          "url": "https://brasmed.de/moringa-wirkung-nebenwirkungen-einnahme/"
         },
         {
           "id": 100,
@@ -23042,6 +22773,11 @@
           "id": 445,
           "titulo": "Moringa Wirkung: Was die Studien wirklich zeigen – und was nicht",
           "url": "https://brasmed.de/moringa-wirkung-einnahme-nebenwirkungen/"
+        },
+        {
+          "id": 560,
+          "titulo": "Moringa Wirkung: Was wirklich belegt ist – Nebenwirkungen und Einnahme 2027",
+          "url": "https://brasmed.de/moringa-wirkung-nebenwirkungen-einnahme/"
         }
       ],
       "no_catalogo": false,
@@ -23069,6 +22805,11 @@
           "id": 445,
           "titulo": "Moringa Wirkung: Was die Studien wirklich zeigen – und was nicht",
           "url": "https://brasmed.de/moringa-wirkung-einnahme-nebenwirkungen/"
+        },
+        {
+          "id": 560,
+          "titulo": "Moringa Wirkung: Was wirklich belegt ist – Nebenwirkungen und Einnahme 2027",
+          "url": "https://brasmed.de/moringa-wirkung-nebenwirkungen-einnahme/"
         },
         {
           "id": 100,
@@ -23109,7 +22850,7 @@
         },
         {
           "id": 560,
-          "titulo": "Moringa: Wirkung, Nebenwirkungen und Einnahme – was wirklich belegt ist",
+          "titulo": "Moringa Wirkung: Was wirklich belegt ist – Nebenwirkungen und Einnahme 2027",
           "url": "https://brasmed.de/moringa-wirkung-nebenwirkungen-einnahme/"
         }
       ],
@@ -23301,6 +23042,11 @@
           "id": 445,
           "titulo": "Moringa Wirkung: Was die Studien wirklich zeigen – und was nicht",
           "url": "https://brasmed.de/moringa-wirkung-einnahme-nebenwirkungen/"
+        },
+        {
+          "id": 560,
+          "titulo": "Moringa Wirkung: Was wirklich belegt ist – Nebenwirkungen und Einnahme 2027",
+          "url": "https://brasmed.de/moringa-wirkung-nebenwirkungen-einnahme/"
         },
         {
           "id": 89,
@@ -24021,7 +23767,7 @@
         },
         {
           "id": 44,
-          "titulo": "Innere Unruhe: Symptome, Ursachen und Behandlung",
+          "titulo": "Innere Unruhe verstehen und abbauen: Entspannungstechniken und die Rolle von NuviaLab Relax",
           "url": "https://brasmed.de/innere-unruhe-symptome-ursachen-behandlung-2/"
         }
       ],
@@ -24057,6 +23803,11 @@
           "id": 516,
           "titulo": "Innere Unruhe: Symptome, Ursachen und was wirklich hilft",
           "url": "https://brasmed.de/innere-unruhe-ursachen-symptome-hilfe/"
+        },
+        {
+          "id": 44,
+          "titulo": "Innere Unruhe verstehen und abbauen: Entspannungstechniken und die Rolle von NuviaLab Relax",
+          "url": "https://brasmed.de/innere-unruhe-symptome-ursachen-behandlung-2/"
         }
       ],
       "no_catalogo": false,
@@ -25148,64 +24899,8 @@
       "posts": [
         {
           "id": 560,
-          "titulo": "Moringa: Wirkung, Nebenwirkungen und Einnahme – was wirklich belegt ist",
+          "titulo": "Moringa Wirkung: Was wirklich belegt ist – Nebenwirkungen und Einnahme 2027",
           "url": "https://brasmed.de/moringa-wirkung-nebenwirkungen-einnahme/"
-        }
-      ],
-      "no_catalogo": false,
-      "corrigido": false
-    },
-    {
-      "url": "https://www.klartext-nahrungsergaenzung.de/wissen/lebensmittel/nahrungsergaenzungsmittel/moringa-ein-heilendes-superfood-109776",
-      "tipo": "externo",
-      "texto": "Moringa – ein heilendes Superfood? | Klartext Nahrungsergänzung",
-      "status": 200,
-      "final": "https://www.klartext-nahrungsergaenzung.de/wissen/lebensmittel/nahrungsergaenzungsmittel/moringa-ein-heilendes-superfood-109776",
-      "problema": null,
-      "posts": [
-        {
-          "id": 560,
-          "titulo": "Moringa: Wirkung, Nebenwirkungen und Einnahme – was wirklich belegt ist",
-          "url": "https://brasmed.de/moringa-wirkung-nebenwirkungen-einnahme/"
-        }
-      ],
-      "no_catalogo": false,
-      "corrigido": false
-    },
-    {
-      "url": "https://www.ua-bw.de/pub/beitrag.asp?subid=1&Thema_ID=2&ID=2219&Pdf=No&lang=DE",
-      "tipo": "externo",
-      "texto": "Pestizidrückstände in Moringa-Pulver und -Kapseln | CVUA Stuttgart",
-      "status": 200,
-      "final": "https://www.ua-bw.de/pub/beitrag.asp?subid=1&Thema_ID=2&ID=2219&Pdf=No&lang=DE",
-      "problema": null,
-      "posts": [
-        {
-          "id": 560,
-          "titulo": "Moringa: Wirkung, Nebenwirkungen und Einnahme – was wirklich belegt ist",
-          "url": "https://brasmed.de/moringa-wirkung-nebenwirkungen-einnahme/"
-        }
-      ],
-      "no_catalogo": false,
-      "corrigido": false
-    },
-    {
-      "url": "https://www.etowi.de/moringa-oleifera-besser-leben-mit-dem-meerrettichbaum/",
-      "tipo": "externo",
-      "texto": "Moringa oleifera – besser leben mit dem Meerrettichbaum | Etowi",
-      "status": 200,
-      "final": "https://www.etowi.de/moringa-oleifera-besser-leben-mit-dem-meerrettichbaum/",
-      "problema": null,
-      "posts": [
-        {
-          "id": 560,
-          "titulo": "Moringa: Wirkung, Nebenwirkungen und Einnahme – was wirklich belegt ist",
-          "url": "https://brasmed.de/moringa-wirkung-nebenwirkungen-einnahme/"
-        },
-        {
-          "id": 79,
-          "titulo": "Bio Moringa Kapseln: vegan, Dosierung und was wirklich dahintersteckt",
-          "url": "https://brasmed.de/bio-moringa-kapseln-vegan-moringa-oleifera/"
         }
       ],
       "no_catalogo": false,
@@ -26845,6 +26540,23 @@
       "corrigido": false
     },
     {
+      "url": "https://www.etowi.de/moringa-oleifera-besser-leben-mit-dem-meerrettichbaum/",
+      "tipo": "externo",
+      "texto": "etowi",
+      "status": 200,
+      "final": "https://www.etowi.de/moringa-oleifera-besser-leben-mit-dem-meerrettichbaum/",
+      "problema": null,
+      "posts": [
+        {
+          "id": 79,
+          "titulo": "Bio Moringa Kapseln: vegan, Dosierung und was wirklich dahintersteckt",
+          "url": "https://brasmed.de/bio-moringa-kapseln-vegan-moringa-oleifera/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
       "url": "https://greenic-bio.de/blogs/wissen/moringa",
       "tipo": "externo",
       "texto": "Greenic-Bio-Wissensbeitrag",
@@ -27024,41 +26736,7 @@
       "posts": [
         {
           "id": 44,
-          "titulo": "Innere Unruhe: Symptome, Ursachen und Behandlung",
-          "url": "https://brasmed.de/innere-unruhe-symptome-ursachen-behandlung-2/"
-        }
-      ],
-      "no_catalogo": false,
-      "corrigido": false
-    },
-    {
-      "url": "https://www.t-online.de/gesundheit/krankheiten-symptome/stress/id_76711610/innere-unruhe-kribbeln-im-koerper-angst-was-kann-das-sein-.html",
-      "tipo": "externo",
-      "texto": "t-online",
-      "status": 200,
-      "final": "https://www.t-online.de/gesundheit/krankheiten-symptome/stress/id_76711610/innere-unruhe-kribbeln-im-koerper-angst-was-kann-das-sein-.html",
-      "problema": null,
-      "posts": [
-        {
-          "id": 44,
-          "titulo": "Innere Unruhe: Symptome, Ursachen und Behandlung",
-          "url": "https://brasmed.de/innere-unruhe-symptome-ursachen-behandlung-2/"
-        }
-      ],
-      "no_catalogo": false,
-      "corrigido": false
-    },
-    {
-      "url": "https://nuvialab.com/p/NuviaLab-Relax",
-      "tipo": "externo",
-      "texto": "NuviaLab",
-      "status": 200,
-      "final": "https://nuvialab.com/p/NuviaLab-Relax",
-      "problema": null,
-      "posts": [
-        {
-          "id": 44,
-          "titulo": "Innere Unruhe: Symptome, Ursachen und Behandlung",
+          "titulo": "Innere Unruhe verstehen und abbauen: Entspannungstechniken und die Rolle von NuviaLab Relax",
           "url": "https://brasmed.de/innere-unruhe-symptome-ursachen-behandlung-2/"
         }
       ],
@@ -27075,7 +26753,41 @@
       "posts": [
         {
           "id": 44,
-          "titulo": "Innere Unruhe: Symptome, Ursachen und Behandlung",
+          "titulo": "Innere Unruhe verstehen und abbauen: Entspannungstechniken und die Rolle von NuviaLab Relax",
+          "url": "https://brasmed.de/innere-unruhe-symptome-ursachen-behandlung-2/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
+      "url": "https://www.t-online.de/gesundheit/krankheiten-symptome/stress/id_76711610/innere-unruhe-kribbeln-im-koerper-angst-was-kann-das-sein-.html",
+      "tipo": "externo",
+      "texto": "Innere Unruhe: Kribbeln im Körper, Angst &#8211; was kann das sein? &#8211; t-on",
+      "status": 200,
+      "final": "https://www.t-online.de/gesundheit/krankheiten-symptome/stress/id_76711610/innere-unruhe-kribbeln-im-koerper-angst-was-kann-das-sein-.html",
+      "problema": null,
+      "posts": [
+        {
+          "id": 44,
+          "titulo": "Innere Unruhe verstehen und abbauen: Entspannungstechniken und die Rolle von NuviaLab Relax",
+          "url": "https://brasmed.de/innere-unruhe-symptome-ursachen-behandlung-2/"
+        }
+      ],
+      "no_catalogo": false,
+      "corrigido": false
+    },
+    {
+      "url": "https://formmed.de/wissen/ratgeber/stress-und-psyche/innere-unruhe-ursachen-und-natuerliche-wege-zur-entspannung",
+      "tipo": "externo",
+      "texto": "Innere Unruhe: Ursachen und natürliche Wege zur Entspannung &#8211; formmed",
+      "status": 200,
+      "final": "https://formmed.de/wissen/ratgeber/stress-und-psyche/innere-unruhe-ursachen-und-natuerliche-wege-zur-entspannung",
+      "problema": null,
+      "posts": [
+        {
+          "id": 44,
+          "titulo": "Innere Unruhe verstehen und abbauen: Entspannungstechniken und die Rolle von NuviaLab Relax",
           "url": "https://brasmed.de/innere-unruhe-symptome-ursachen-behandlung-2/"
         }
       ],
@@ -27085,7 +26797,7 @@
     {
       "url": "https://www.pharmazeutische-zeitung.de/mit-apps-gegen-depression-und-angststoerungen-128728/",
       "tipo": "externo",
-      "texto": "Pharmazeutische Zeitung zu Apps gegen Angst und Depression",
+      "texto": "Pharmazeutische Zeitung: Mit Apps gegen Depression und Angststörungen",
       "status": 200,
       "final": "https://www.pharmazeutische-zeitung.de/mit-apps-gegen-depression-und-angststoerungen-128728/",
       "problema": null,
@@ -27443,7 +27155,7 @@
       "tipo": "externo",
       "texto": "",
       "status": 200,
-      "final": "https://cortitron-06.health-line.me/azbgUoHbxx/LB65bXeCSNCaIzF/?esub=-7EBRQCgQAAAdA1gMDiJ4DpbM3mpwBJgkAAw9s4C1rEQ0aEQ0aEQ1CEQ1aA1VTA3Vzf2FkY29tYm__Ylp5T3hyV24AA0Rl&site_option=0&target=-7EBNQCgQAAAdA1gMDiJ4ABQEBEREKEQkKEQ1CEQ0SAAF_YWRjb21ibwEx",
+      "final": "https://cortitron-06.health-line.me/azziWuhcIW/LB65bXeCSNCaIzF/?esub=-7EBRQCgQAAAdA1gMDiJ4DpbM3mpwBJgkAAw-IMC9rEQ0aEQ0aEQ1CEQ1aA1VTA3Vzf2FkY29tYm__TXhnWmk1elMAA0Y5&site_option=0&target=-7EBNQCgQAAAdA1gMDiJ4ABQEBEREKEQkKEQ1CEQ0SAAF_YWRjb21ibwEx",
       "problema": null,
       "posts": [],
       "no_catalogo": true,
@@ -27454,7 +27166,7 @@
       "tipo": "externo",
       "texto": "",
       "status": 200,
-      "final": "https://cortitron-08.health-line.me/azfNQmnBRH/AD28qXSU5eRh24k/?esub=-7EBRQCgQAAAdA1gMDh54DpLM3m5wBJgkAAw9s4C1rEQ0aEQ0aEQ1CEQ1aA1VTA3Vzf2FkY29tYm__TkpWWXdiVEUAA2Z3&site_option=0&target=-7EBNQCgQAAAdA1gMDh54ABQEBEREKEQkKEQ1CEQ0SAAF_YWRjb21ibwEx",
+      "final": "https://cortitron-08.health-line.me/azTgANRwwB/AD28qXSU5eRh24k/?esub=-7EBRQCgQAAAdA1gMDh54DpLM3m5wBJgkAAw-IMC9rEQ0aEQ0aEQ1CEQ1aA1VTA3Vzf2FkY29tYm__RjhSYWdiTGcAA0JN&site_option=0&target=-7EBNQCgQAAAdA1gMDh54ABQEBEREKEQkKEQ1CEQ0SAAF_YWRjb21ibwEx",
       "problema": null,
       "posts": [],
       "no_catalogo": true,
@@ -27465,7 +27177,7 @@
       "tipo": "externo",
       "texto": "",
       "status": 200,
-      "final": "https://cortitron-07.health-line.me/azRpStRlTn/xAznm0JfAlIWHoA/?esub=-7EBRQCgQAAAdA1gMDhp4Do7M3nJwBJgkAAw9s4C1rEQ0aEQ0aEQ1CEQ1aA1VTA3Vzf2FkY29tYm__TXZCUGlHS2sAA1BB&site_option=0&target=-7EBNQCgQAAAdA1gMDhp4ABQEBEREKEQkKEQ1CEQ0SAAF_YWRjb21ibwEx",
+      "final": "https://cortitron-07.health-line.me/azpOtQEZxr/xAznm0JfAlIWHoA/?esub=-7EBRQCgQAAAdA1gMDhp4Do7M3nJwBJgkAAw-IMC9rEQ0aEQ0aEQ1CEQ1aA1VTA3Vzf2FkY29tYm__dmNjOEd1b3AAA0ZT&site_option=0&target=-7EBNQCgQAAAdA1gMDhp4ABQEBEREKEQkKEQ1CEQ0SAAF_YWRjb21ibwEx",
       "problema": null,
       "posts": [],
       "no_catalogo": true,
@@ -27476,7 +27188,7 @@
       "tipo": "externo",
       "texto": "",
       "status": 200,
-      "final": "https://congelum-de.health-line.me/azywuctloT/czTQBP0aCwd7era/?esub=-7EBRQCgQAAAdA1gMDUJsDiq83OZ4BJgkAAw9s4C1rEQ0aEQ0aEQ1CEQ1aA1VTA3Vzf2FkY29tYm__TXRqMkJQb1MAA2Z1&site_option=0&target=-7EBNQCgQAAAdA1gMDUJsABQEBEREKEQkKEQ1CEQ0SAAF_YWRjb21ibwEx",
+      "final": "https://congelum-de.health-line.me/azPdMIRYLA/czTQBP0aCwd7era/?esub=-7EBRQCgQAAAdA1gMDUJsDiq83OZ4BJgkAAw-JMC9rEQ0aEQ0aEQ1CEQ1aA1VTA3Vzf2FkY29tYm__TzRYeU9pd3AAA3ND&site_option=0&target=-7EBNQCgQAAAdA1gMDUJsABQEBEREKEQkKEQ1CEQ0SAAF_YWRjb21ibwEx",
       "problema": null,
       "posts": [],
       "no_catalogo": true,
@@ -27487,7 +27199,7 @@
       "tipo": "externo",
       "texto": "",
       "status": 200,
-      "final": "https://deat1.yenki-derm.cc/azmNrEZzsl/OkEAEm6kV1MOiMg/?esub=-7EBRQCgQAAAdA1gMDKpUDOq83hIgBJgkAAw9v4C1rEQ0aEQ0aEQ1CEQ1aA1VTA3Vzf2FkY29tYm__VFFiTDIxNWoAA2NN&site_option=0&target=-7EBNQCgQAAAdA1gMDKpUABQEBEREKEQkKEQ1CEQ0SAAF_YWRjb21ibwEx",
+      "final": "https://deat2.yenki-derm.cc/azoqKRPuFf/77ulvazTZUO4yr2/?esub=-7EBRQCgQAAAdA1gMDKpUDOq83oIcBJgkAAw-NMC9rEQ0aEQ0aEQ1CEQ1aA1VTA3Vzf2FkY29tYm__TmNIRXU0REoAAzhw&site_option=0&target=-7EBNQCgQAAAdA1gMDKpUABQEBEREKEQkKEQ1CEQ0SAAF_YWRjb21ibwEx",
       "problema": null,
       "posts": [],
       "no_catalogo": true,
@@ -27498,7 +27210,7 @@
       "tipo": "externo",
       "texto": "",
       "status": 200,
-      "final": "https://ch3.veniselle.name/azwRmqxMxT/fWXCR67d41iTsUj/?esub=-7EBRQCgQAAAdA1gMDgYwD6a43N20BJgkAAw9t4C1rEQ0aEQ0aEQ1CEQ1aA1VTA3Vzf2FkY29tYm__WVhJZGtlckUAA0Q4&site_option=0&target=-7EBNQCgQAAAdA1gMDgYwABQEBEREKEQkKEQ1CEQ0SAAF_YWRjb21ibwEx",
+      "final": "https://ch2.veniselle.name/azyqtdxMCg/UzSuqsLLsVsLXJa/?esub=-7EBRQCgQAAAdA1gMDgYwD6a43OG0BJgkAAw-JMC9rEQ0aEQ0aEQ1CEQ1aA1VTA3Vzf2FkY29tYm__Z3RVb0ZoVnIAAzlW&site_option=0&target=-7EBNQCgQAAAdA1gMDgYwABQEBEREKEQkKEQ1CEQ0SAAF_YWRjb21ibwEx",
       "problema": null,
       "posts": [],
       "no_catalogo": true,
@@ -27509,7 +27221,7 @@
       "tipo": "externo",
       "texto": "",
       "status": 200,
-      "final": "https://ch.foot-trooper.cc/azWDWQJuwy/zkKAamkM1rQBaeW/?esub=-7EBRQCgQAAAdA1gMDgIwD6q43Xm0BJgkAAw9t4C1rEQ0aEQ0aEQ1CEQ1aA1VTA3Vzf2FkY29tYm__dks1REVPYnAAA0xE&site_option=0&target=-7EBNQCgQAAAdA1gMDgIwABQEBEREKEQkKEQ1CEQ0SAAF_YWRjb21ibwEx",
+      "final": "https://ch.foot-trooper.cc/azlOrOZjpc/zkKAamkM1rQBaeW/?esub=-7EBRQCgQAAAdA1gMDgIwD6q43Xm0BJgkAAw-NMC9rEQ0aEQ0aEQ1CEQ1aA1VTA3Vzf2FkY29tYm__UGxJQWZ4YzkAA2xV&site_option=0&target=-7EBNQCgQAAAdA1gMDgIwABQEBEREKEQkKEQ1CEQ0SAAF_YWRjb21ibwEx",
       "problema": null,
       "posts": [],
       "no_catalogo": true,
@@ -27520,7 +27232,7 @@
       "tipo": "externo",
       "texto": "",
       "status": 200,
-      "final": "https://deat.foot-trooper.cc/azaWZFHSJs/5b9yqMxSyTykxRw/?esub=-7EBRQCgQAAAdA1gMDRIoDO683xWQBJgkAAw9u4C1rEQ0aEQ0aEQ1CEQ1aA1VTA3Vzf2FkY29tYm__R3RCellTT2cAA21s&site_option=0&target=-7EBNQCgQAAAdA1gMDRIoABQEBEREKEQkKEQ1CEQ0SAAF_YWRjb21ibwEx",
+      "final": "https://deat3.foot-trooper.cc/azjxNCepnc/PjN9PxBkRfvJPK6/?esub=-7EBRQCgQAAAdA1gMDRIoDO683toEBJgkAAw-NMC9rEQ0aEQ0aEQ1CEQ1aA1VTA3Vzf2FkY29tYm__ekNlWENaTkwAAzJm&site_option=0&target=-7EBNQCgQAAAdA1gMDRIoABQEBEREKEQkKEQ1CEQ0SAAF_YWRjb21ibwEx",
       "problema": null,
       "posts": [],
       "no_catalogo": true,
@@ -27531,7 +27243,7 @@
       "tipo": "externo",
       "texto": "",
       "status": 200,
-      "final": "https://deat5.veniselle.name/azbqXVufIe/YwgvNypsIJQf09R/?esub=-7EBRQCgQAAAdA1gMDyIMDNq43nmsBJgkAAw9v4C1rEQ0aEQ0aEQ1CEQ1aA1VTA3Vzf2FkY29tYm__S1ZJN2h4MFIAA3U2&site_option=0&target=-7EBNQCgQAAAdA1gMDyIMABQEBEREKEQkKEQ1CEQ0SAAF_YWRjb21ibwEx",
+      "final": "https://deat8.veniselle.name/aztrzRGraU/A6IMH68UmYTve64/?esub=-7EBRQCgQAAAdA1gMDyIMDNq43HYQBJgkAAw-NMC9rEQ0aEQ0aEQ1CEQ1aA1VTA3Vzf2FkY29tYm__T0FyRUNPYjUAA25J&site_option=0&target=-7EBNQCgQAAAdA1gMDyIMABQEBEREKEQkKEQ1CEQ0SAAF_YWRjb21ibwEx",
       "problema": null,
       "posts": [],
       "no_catalogo": true,
@@ -27543,7 +27255,7 @@
       "url": "https://brasmed.de/fruehstueck-abnehmen/",
       "titulo": "Frühstück zum Abnehmen: Rezepte, Ideen und Tipps für einen gesunden Start in den Tag",
       "palavras": 2896,
-      "tempo": 0.5,
+      "tempo": 0.4,
       "kb": 128,
       "title": "Diät-Frühstück: 10 Ideen mit Proteinen, die wirklich satt",
       "descricao": "Diät-Frühstück mit Proteinen und Ballaststoffen: Was die Studien zeigen, zuckerfreie Rezepte, Overnight Oats, Chiapudding und typische Fehler. Jetzt lesen.",
@@ -27561,7 +27273,7 @@
       "url": "https://brasmed.de/essen-fuer-abnehmen/",
       "titulo": "Essen für abnehmen: Lebensmittel, Rezepte und Tipps für den Alltag",
       "palavras": 2808,
-      "tempo": 0.5,
+      "tempo": 0.4,
       "kb": 129,
       "title": "Essen für abnehmen: Lebensmittel, Plan & Tipps 2027",
       "descricao": "Essen für abnehmen im Alltag: Welche Lebensmittel satt machen, wie Sie Portionen richtig einschätzen und ein Wochenplan, der sich durchhalten lässt.",
@@ -27597,7 +27309,7 @@
       "url": "https://brasmed.de/vitamin-c-lebensmittel-tabelle/",
       "titulo": "Vitamin C Lebensmittel: Tabelle mit Gehalt pro 100 g",
       "palavras": 3017,
-      "tempo": 0.5,
+      "tempo": 0.4,
       "kb": 124,
       "title": "Vitamin C Lebensmittel: Tabelle pro 100 g & Tagesbedarf",
       "descricao": "Welche Lebensmittel enthalten am meisten Vitamin C? Tabelle pro 100 g, DGE-Referenzwerte, Tipps zu Lagerung, Kochen und Saison – verständlich erklärt.",
@@ -27633,7 +27345,7 @@
       "url": "https://brasmed.de/vitamin-d-mit-k2-wirkung-dosierung/",
       "titulo": "Vitamin D mit K2: Wirkung, Dosierung und Einnahme im Überblick (2027)",
       "palavras": 2691,
-      "tempo": 0.6,
+      "tempo": 0.4,
       "kb": 128,
       "title": "Vitamin D mit K2: Dosierung nach BfR 2027",
       "descricao": "Vitamin D mit K2 ehrlich erklärt: was die Studien zeigen, BfR-Höchstmengen in µg und IE, Risiken bei Marcumar und wann ein Bluttest sinnvoll ist. Jetzt",
@@ -27651,7 +27363,7 @@
       "url": "https://brasmed.de/pilz-im-mund-symptome-ursachen-behandlung/",
       "titulo": "Pilz im Mund: Mundsoor erkennen, behandeln und vorbeugen",
       "palavras": 2886,
-      "tempo": 0.5,
+      "tempo": 0.4,
       "kb": 126,
       "title": "Pilz im Mund: Symptome, Ursachen, Behandlung & Vorbeugung",
       "descricao": "Pilz im Mund erkennen: Mundsoor-Symptome, Ursachen wie Antibiotika und Prothesen, Diagnose, Behandlung mit Antimykotika, Hausmittel und wann Sie zum Arzt",
@@ -27669,7 +27381,7 @@
       "url": "https://brasmed.de/mundsoor-pilz-im-mund-symptome-behandlung/",
       "titulo": "Mundsoor: Symptome, Ursachen & Behandlung – Pilz im Mund erkennen und richtig behandeln",
       "palavras": 3288,
-      "tempo": 0.2,
+      "tempo": 0.5,
       "kb": 133,
       "title": "Mundsoor erkennen: Symptome, Ursachen & Behandlung",
       "descricao": "Mundsoor erkennen: Woran du den Pilz im Mund merkst, welche Ursachen typisch sind, wann du zum Arzt musst und welche Behandlung wirklich belegt ist.",
@@ -27705,7 +27417,7 @@
       "url": "https://brasmed.de/geschwollene-lymphknoten-achsel/",
       "titulo": "Geschwollene Lymphknoten in der Achsel: Ursachen, Symptome und wann Sie zum Arzt gehen sollten",
       "palavras": 2645,
-      "tempo": 0.2,
+      "tempo": 0.3,
       "kb": 120,
       "title": "Geschwollene Lymphknoten Achsel: Ursachen, Warnzeichen und",
       "descricao": "Geschwollene Lymphknoten in der Achsel: Welche Ursachen häufig sind, welche Warnzeichen ernst zu nehmen sind und wann Sie zum Hausarzt oder Hämatologen",
@@ -27741,7 +27453,7 @@
       "url": "https://brasmed.de/wie-viel-vitamin-d-am-tag/",
       "titulo": "Wie viel Vitamin D am Tag? Tagesbedarf, Dosierung und Empfehlungen 2027",
       "palavras": 3104,
-      "tempo": 0.5,
+      "tempo": 0.4,
       "kb": 127,
       "title": "Vitamin D am Tag: Tagesdosis, Blutwert und Lebensmittel",
       "descricao": "Wie viel Vitamin D am Tag ist empfohlen? Tagesbedarf nach DGE und EFSA, Umrechnung in I.E., Obergrenze, Lebensmittel und wann ein Bluttest beim Hausarzt",
@@ -27759,7 +27471,7 @@
       "url": "https://brasmed.de/vitamin-d-tropfen-dosierung-wirkung/",
       "titulo": "Vitamin D Tropfen: Dosierung, Wirkung und was 2027 wirklich zählt",
       "palavras": 2687,
-      "tempo": 0.5,
+      "tempo": 0.4,
       "kb": 121,
       "title": "Vitamin D Tropfen: Dosierung & Wirkung 2027 erklärt",
       "descricao": "Wie viele Vitamin-D-Tropfen am Tag sinnvoll sind, worauf Sie bei I.E. und D3 achten und wann ein Bluttest nötig ist. Verständlich, mit Quellen erklärt.",
@@ -27777,7 +27489,7 @@
       "url": "https://brasmed.de/lebensmittel-mit-magnesium/",
       "titulo": "Lebensmittel mit Magnesium: Die besten Quellen mit Tabelle (mg pro 100 g)",
       "palavras": 3090,
-      "tempo": 0.5,
+      "tempo": 0.4,
       "kb": 130,
       "title": "Lebensmittel mit Magnesium: Top-Quellen & Tabelle 2027",
       "descricao": "Welche Lebensmittel mit Magnesium den meisten Gehalt liefern: Tabelle mit mg pro 100 g, Tagesbedarf nach DGE und einfache Tipps für den Alltag. Jetzt",
@@ -27795,7 +27507,7 @@
       "url": "https://brasmed.de/gesund-essen-ratgeber/",
       "titulo": "Gesund essen: Ernährung, Tipps und Alltag – der komplette Ratgeber",
       "palavras": 3288,
-      "tempo": 0.5,
+      "tempo": 0.4,
       "kb": 133,
       "title": "Gesund essen: 10 Tipps für den Alltag – DGE-Empfehlungen",
       "descricao": "Gesund essen im Alltag: DGE-Empfehlungen, 5 Portionen Obst und Gemüse, Wochenplan und Lebensmittel-Etiketten richtig lesen. Praktische Tipps für den Start.",
@@ -27867,7 +27579,7 @@
       "url": "https://brasmed.de/buerostuhl-test-2026-vergleich/",
       "titulo": "Bürostuhl Test 2026: Welcher Stuhl hält, was er verspricht?",
       "palavras": 2818,
-      "tempo": 0.3,
+      "tempo": 0.4,
       "kb": 124,
       "title": "Bürostuhl Test 2026: Die besten Modelle im Vergleich und",
       "descricao": "Bürostuhl Test 2026: Testurteile richtig lesen, Sitzhöhe und Rückenlehne einstellen, Preis-Leistungs-Sieger und Kaufcheck für Homeoffice – mit",
@@ -27885,7 +27597,7 @@
       "url": "https://brasmed.de/pulsoximeter-test/",
       "titulo": "Pulsoximeter Test 2027: Welches Gerät ist zuverlässig?",
       "palavras": 2854,
-      "tempo": 0.5,
+      "tempo": 0.4,
       "kb": 130,
       "title": "Pulsoximeter Test 2027: Messgenauigkeit & Kaufberatung",
       "descricao": "Wie genau sind Pulsoximeter? Normalwerte, Kalibrierung, Fehlerquellen und Kaufberatung mit CE-Kennzeichnung – verständlich erklärt. Jetzt lesen.",
@@ -27903,7 +27615,7 @@
       "url": "https://brasmed.de/nackenkissen-flugzeug-kaufberatung/",
       "titulo": "Nackenkissen Flugzeug: Worauf du beim Kauf wirklich achten solltest",
       "palavras": 2994,
-      "tempo": 0.4,
+      "tempo": 0.5,
       "kb": 122,
       "title": "Nackenkissen Flugzeug 2027: Kaufberatung, Test & Vergleich",
       "descricao": "Nackenkissen fürs Flugzeug richtig wählen: Füllung, Halsweite, Packmaß und Pflege im Vergleich. Mit Kaufempfehlung, Checkliste und Tabelle. Jetzt lesen.",
@@ -27939,7 +27651,7 @@
       "url": "https://brasmed.de/massagepistole-fuer-anfaenger/",
       "titulo": "Massagepistole für Anfänger: Anwendung, Aufsätze und ehrlicher Einstieg",
       "palavras": 3140,
-      "tempo": 0.5,
+      "tempo": 0.4,
       "kb": 131,
       "title": "Massagepistole für Anfänger: Stufen, Aufsätze & sanfter",
       "descricao": "Massagepistole für Anfänger: Stufen, Aufsätze, Akku-Laufzeit, Anwendungsdauer und Tabuzonen. Ehrlich erklärt mit klaren Schritten für deinen sanften",
@@ -27993,7 +27705,7 @@
       "url": "https://brasmed.de/lendenstuetze-fuers-sitzen-im-buero/",
       "titulo": "Lendenstütze fürs Sitzen im Büro: Ergonomie, Einstellung und Kaufberatung",
       "palavras": 4230,
-      "tempo": 0.4,
+      "tempo": 0.5,
       "kb": 142,
       "title": "Lendenstütze fürs Sitzen im Büro: Einstellung, Kauf & Tipps",
       "descricao": "Lendenstütze im Büro richtig einstellen: Typen, Kaufkriterien, Stuhleinstellung und was die Studienlage wirklich sagt. Mit Checkliste für den",
@@ -28011,7 +27723,7 @@
       "url": "https://brasmed.de/rueckenstuetze-autositz-buero/",
       "titulo": "Rückenstütze Autositz: Lordosenstütze im Test und Vergleich 2027",
       "palavras": 3080,
-      "tempo": 0.5,
+      "tempo": 0.4,
       "kb": 154,
       "title": "Rückenkissen Autositz 2027: Test, Kauf & Tipps",
       "descricao": "Rückenstütze Autositz im Check: Lordosenstütze, Befestigung, Maße, Material (Memory-Foam, Polyurethan, Holzkern) und Kaufberatung für Auto und Büro.",
@@ -28029,7 +27741,7 @@
       "url": "https://brasmed.de/nackenmassage-bei-bildschirmarbeit/",
       "titulo": "Nackenmassage bei Bildschirmarbeit: Anleitung, Übungen und Tipps gegen Verspannungen",
       "palavras": 3214,
-      "tempo": 0.5,
+      "tempo": 0.4,
       "kb": 131,
       "title": "Nackenmassage bei Bildschirmarbeit",
       "descricao": "Nackenmassage bei Bildschirmarbeit: Schritt-für-Schritt-Anleitung, Massagegriffe, Druckpunkte, Dehnübungen und Ergonomie am Schreibtisch gegen Verspannung",
@@ -28047,7 +27759,7 @@
       "url": "https://brasmed.de/tageslichtlampe-im-winter-richtig-nutzen/",
       "titulo": "Tageslichtlampe Winter: Wirkung, Anwendung und Kaufberatung",
       "palavras": 3075,
-      "tempo": 0.5,
+      "tempo": 0.6,
       "kb": 129,
       "title": "Tageslichtlampe Winter: Anwendung, Lux, Abstand und Test",
       "descricao": "Tageslichtlampe im Winter richtig nutzen: Dauer, Morgenlicht, Abstand, Lux, UV-Filter und Vergleich mit Rotlicht. Mit Checkliste, Kaufkriterien und",
@@ -28101,7 +27813,7 @@
       "url": "https://brasmed.de/luftbefeuchter-verdunster-oder-ultraschall/",
       "titulo": "Luftbefeuchter Verdunster: Test, Vergleich & Kaufberatung 2027",
       "palavras": 3530,
-      "tempo": 0.5,
+      "tempo": 0.4,
       "kb": 135,
       "title": "Luftbefeuchter Verdunster oder Ultraschall: Kaufberatung",
       "descricao": "Verdunster oder Ultraschall? Vergleich zu Hygiene, Geräuschpegel, Stromverbrauch und White Dust für die passende Luftbefeuchtung zu Hause.",
@@ -28119,7 +27831,7 @@
       "url": "https://brasmed.de/luftreiniger-fuer-allergiker-worauf-achten/",
       "titulo": "Luftreiniger für Allergiker: Worauf Sie achten sollten (2027)",
       "palavras": 3005,
-      "tempo": 0.5,
+      "tempo": 0.4,
       "kb": 131,
       "title": "Luftreiniger für Allergiker 2027: HEPA H13, CADR & Kosten",
       "descricao": "Luftreiniger bei Pollenallergie und Hausstaubmilben: H13-Filter, CADR-Wert, Geräuschpegel und Folgekosten im Überblick. Kaufberatung mit",
@@ -28137,7 +27849,7 @@
       "url": "https://brasmed.de/hepa-filter-luftreiniger-wie-funktioniert-er/",
       "titulo": "HEPA-Filter Luftreiniger: Wie funktioniert er wirklich?",
       "palavras": 3016,
-      "tempo": 0.5,
+      "tempo": 0.4,
       "kb": 129,
       "title": "HEPA-Filter Luftreiniger im Test: Klassen H13 & H14 erklärt",
       "descricao": "HEPA-Filter Luftreiniger erklärt: Klassen H13 und H14, Feinstaub PM2,5, Aktivkohle bei Gerüchen, Filterwechsel, Lautstärke dB(A) und Kaufberatung.",
@@ -28155,7 +27867,7 @@
       "url": "https://brasmed.de/kissen-fuer-seitenschlaefer-richtige-hoehe/",
       "titulo": "Nackenkissen Seitenschläfer: Höhe, Material und Kaufberatung 2027",
       "palavras": 3159,
-      "tempo": 0.5,
+      "tempo": 0.4,
       "kb": 129,
       "title": "Nackenkissen Seitenschläfer: Höhe, Material & Kaufberatung",
       "descricao": "Nackenkissen für Seitenschläfer richtig wählen: Höhe nach Schulterbreite, Stützkraft, atmungsaktives Material und ein 2-Wochen-Test für besseren Schlaf.",
@@ -28173,7 +27885,7 @@
       "url": "https://brasmed.de/seitenschlaeferkissen-vergleich-material/",
       "titulo": "Seitenschläferkissen im Test 2027: Material, Füllung und Kaufberatung",
       "palavras": 2709,
-      "tempo": 0.5,
+      "tempo": 0.4,
       "kb": 128,
       "title": "Seitenschläferkissen 2027: Material, Höhe & Kaufberatung",
       "descricao": "Welches Material und welche Höhe passen zu dir als Seitenschläfer? Vergleich von Polyester, Memory Foam und Naturfasern mit klarer Kaufberatung. Jetzt",
@@ -28190,9 +27902,9 @@
     {
       "url": "https://brasmed.de/koerperanalysewaage-wie-genau-sind-die-werte/",
       "titulo": "Körperanalysewaage Genauigkeit: Wie genau sind die Werte wirklich?",
-      "palavras": 2542,
+      "palavras": 2605,
       "tempo": 0.4,
-      "kb": 119,
+      "kb": 122,
       "title": "Körperanalysewaage Genauigkeit: Körperfett, BIA &",
       "descricao": "Wie genau ist eine Körperfettwaage? Erfahre, was Körperfett-, Muskel- und Körperwasserwerte wirklich aussagen, welche Einflussfaktoren Messfehler",
       "links_internos": 0,
@@ -28208,9 +27920,9 @@
     {
       "url": "https://brasmed.de/koerperfettwaage-richtig-benutzen/",
       "titulo": "Körperfettwaage richtig benutzen: Anleitung für genaue Messergebnisse",
-      "palavras": 2583,
+      "palavras": 2607,
       "tempo": 0.4,
-      "kb": 127,
+      "kb": 129,
       "title": "Körperfettwaage richtig benutzen: 7 Schritte für Klarheit",
       "descricao": "So nutzen Sie Ihre Körperfettwaage richtig: Vorbereitung, Messzeitpunkt, typische Fehler und Verlaufskontrolle. Verständlich erklärt, mit ehrlichen",
       "links_internos": 0,
@@ -28226,9 +27938,9 @@
     {
       "url": "https://brasmed.de/fussmassagegeraet-shiatsu-oder-vibration-unterschied/",
       "titulo": "Fußmassagegerät Shiatsu oder Vibration: Unterschied, Vorteile und Kaufberatung",
-      "palavras": 2767,
-      "tempo": 0.5,
-      "kb": 123,
+      "palavras": 2817,
+      "tempo": 0.4,
+      "kb": 125,
       "title": "Fußmassagegerät Shiatsu oder Vibration: Vergleich &",
       "descricao": "Fußmassagegerät Shiatsu oder Vibration? Vergleich von Knetmassage und Vibrationsmassage, Wärme, Massageintensität, Akku und Kaufkriterien für die richtige",
       "links_internos": 0,
@@ -28244,9 +27956,9 @@
     {
       "url": "https://brasmed.de/fussmassage-nach-langem-stehen-zuhause/",
       "titulo": "Fußmassage nach langem Stehen zu Hause: Anleitung, Wirkung und Tipps",
-      "palavras": 3482,
-      "tempo": 0.5,
-      "kb": 134,
+      "palavras": 3529,
+      "tempo": 0.4,
+      "kb": 136,
       "title": "Fußmassage nach langem Stehen: Anleitung, Techniken und",
       "descricao": "Müde Füße nach langem Stehen? So funktioniert eine Fußmassage zu Hause mit Öl, Ball und Händen, welche Hausmittel helfen und wann Sie zum Arzt gehen",
       "links_internos": 1,
@@ -28263,7 +27975,7 @@
       "url": "https://brasmed.de/nackenmassagegeraet-mit-waerme-vergleich/",
       "titulo": "Nackenmassagegerät mit Wärme: Test, Vergleich & Kaufberatung 2027",
       "palavras": 2539,
-      "tempo": 0.5,
+      "tempo": 0.4,
       "kb": 124,
       "title": "Nackenmassagegerät mit Wärme 2027: Kaufberatung, Vergleich",
       "descricao": "Nackenmassagegerät mit Wärme im Vergleich: Infrarot-Wärme, Shiatsu, Akku, Massagestufen, Preise und Kaufcheckliste. Mit Warnhinweisen und ehrlicher",
@@ -28280,9 +27992,9 @@
     {
       "url": "https://brasmed.de/blutdruckmessgeraet-oberarm-oder-handgelenk/",
       "titulo": "Blutdruckmessung am Handgelenk: Genau genug? Herzhöhe, Fehler und wann der Oberarm besser ist",
-      "palavras": 2955,
-      "tempo": 0.5,
-      "kb": 125,
+      "palavras": 3006,
+      "tempo": 0.4,
+      "kb": 128,
       "title": "Blutdruckmessung am Handgelenk: Genau genug? Ratgeber (2027)",
       "descricao": "Handgelenk oder Oberarm? Messgenauigkeit, Herzhöhe, Messfehler und Geräteauswahl kompakt erklärt. Mit Schritt-für-Schritt-Anleitung und Hinweisen zur",
       "links_internos": 0,
@@ -28298,9 +28010,9 @@
     {
       "url": "https://brasmed.de/blutdruckmessgeraet-kaufen-worauf-achten/",
       "titulo": "Blutdruckmessgerät kaufen: Worauf Sie 2027 achten sollten",
-      "palavras": 3058,
-      "tempo": 0.5,
-      "kb": 136,
+      "palavras": 3111,
+      "tempo": 0.4,
+      "kb": 138,
       "title": "Blutdruckmessgerät kaufen 2026: Ratgeber mit Checkliste und",
       "descricao": "Blutdruckmessgerät kaufen? Manschettengröße, klinisch validierte Geräte, Messspeicher und Krankenkasse-Erstattung im Überblick. Mit Checkliste und",
       "links_internos": 0,
@@ -28316,9 +28028,9 @@
     {
       "url": "https://brasmed.de/massagepistole-bei-verspannungen-anwenden/",
       "titulo": "Massagepistole bei Verspannungen anwenden: Anleitung, Dauer und Tipps",
-      "palavras": 3542,
-      "tempo": 0.5,
-      "kb": 132,
+      "palavras": 3588,
+      "tempo": 0.4,
+      "kb": 134,
       "title": "Massagepistole bei Verspannungen richtig anwenden",
       "descricao": "Massagepistole bei Verspannungen richtig anwenden: Dauer, Stufen, Aufsätze, Vorsicht bei Nacken und Kontraindikationen. Was die Studien sagen und wann zum",
       "links_internos": 0,
@@ -28334,9 +28046,9 @@
     {
       "url": "https://brasmed.de/waerme-bei-verspanntem-ruecken/",
       "titulo": "Wärme bei verspanntem Rücken: Wann hilft Wärme, wann Kälte und wie wendet man sie richtig an",
-      "palavras": 2572,
-      "tempo": 0.4,
-      "kb": 119,
+      "palavras": 2631,
+      "tempo": 0.3,
+      "kb": 121,
       "title": "Wärme bei verspanntem Rücken: Wann hilft sie?",
       "descricao": "Wärme bei verspanntem Rücken: Wann sie hilft, wann Kälte besser ist und wie Sie Wärmflasche und Co. sicher anwenden. Mit Tabelle und",
       "links_internos": 0,
@@ -28353,7 +28065,7 @@
       "url": "https://brasmed.de/nackenstuetzkissen-richtig-auswaehlen/",
       "titulo": "Nackenstützkissen richtig auswählen: Höhe, Material und Schlafposition im Ratgeber",
       "palavras": 3104,
-      "tempo": 0.5,
+      "tempo": 0.4,
       "kb": 129,
       "title": "Nackenstützkissen richtig auswählen: Höhe, Füllung &",
       "descricao": "Nackenstützkissen richtig auswählen: Höhe, Füllung, Körperform und Schlafposition im Überblick. Mit Selbsttest, Probeschlafen und Kaufkriterien für einen",
@@ -28497,7 +28209,7 @@
       "url": "https://brasmed.de/knieschmerzen-behandlung/",
       "titulo": "Knieschmerzen Behandlung: Ursachen, Therapie und was wirklich hilft",
       "palavras": 3205,
-      "tempo": 0.5,
+      "tempo": 0.4,
       "kb": 133,
       "title": "Knieschmerzen behandeln: Ursachen, Übungen & Therapie",
       "descricao": "Knieschmerzen behandeln: Ursachen, Symptome, Diagnose beim Orthopäden, Übungen, Medikamente und Vorbeugung. Verständlich erklärt mit Quellen der Leitlinie.",
@@ -28515,7 +28227,7 @@
       "url": "https://brasmed.de/prostatavergroesserung-behandlung/",
       "titulo": "Prostatavergrößerung Behandlung 2027: Medikamente, OP und was wirklich hilft",
       "palavras": 3622,
-      "tempo": 0.5,
+      "tempo": 0.4,
       "kb": 140,
       "title": "Prostatavergrößerung behandeln 2027: Medikamente, OP &",
       "descricao": "Prostatavergrößerung behandeln: Wann Abwarten reicht, welche Medikamente wirken, was TUR-P bringt, PSA-Wert und Leitlinie im Überblick.",
@@ -28531,12 +28243,12 @@
     },
     {
       "url": "https://brasmed.de/tinnitus-behandlung/",
-      "titulo": "Tinnitus Behandlung: Optionen von Therapie bis Ergänzung",
-      "palavras": 3145,
-      "tempo": 0.5,
-      "kb": 130,
-      "title": "Tinnitus behandeln: Was wirklich hilft und was die",
-      "descricao": "Tinnitus behandeln: Ursachen, Diagnose, Hörgeräte, Verhaltenstherapie und Selbsthilfe. Was die S3-Leitlinie belegt und wann Sie zum HNO-Arzt gehen sollten.",
+      "titulo": "Tinnitus behandeln: Was Betroffene selbst tun können und wie der Tinnitus Coach im Alltag unterstützt",
+      "palavras": 3063,
+      "tempo": 0.4,
+      "kb": 128,
+      "title": "Tinnitus behandeln: Ursachen, Diagnose und erfolgreiche",
+      "descricao": "Tinnitus behandeln ohne falsche Versprechen: Was die S3-Leitlinie zu chronischem Tinnitus, Hörverlust und Verhaltenstherapie belegt, was Sie selbst tun",
       "links_internos": 0,
       "imagens_sem_alt": 0,
       "problemas": [
@@ -28551,7 +28263,7 @@
       "url": "https://brasmed.de/tinnitus-was-hilft/",
       "titulo": "Tinnitus Therapie: Was wirklich hilft – Leitlinie, Verhaltenstherapie und Selbsthilfe im Alltag",
       "palavras": 3906,
-      "tempo": 0.5,
+      "tempo": 0.4,
       "kb": 136,
       "title": "Tinnitus Therapie: Was die Leitlinie 2026 wirklich empfiehlt",
       "descricao": "Tinnitus lässt sich meist nicht heilen, aber die Belastung oft deutlich senken. Erfahre, was die S3-Leitlinie empfiehlt und welche Selbsthilfe im Alltag",
@@ -28587,7 +28299,7 @@
       "url": "https://brasmed.de/vitamine-fuer-die-augen/",
       "titulo": "Zeaxanthin Augen: Wirkung, Dosierung und Lebensmittel für die Makula",
       "palavras": 3226,
-      "tempo": 0.4,
+      "tempo": 0.5,
       "kb": 128,
       "title": "Zeaxanthin Augen: Was Studien zu Makula, AMD & Grauem Star",
       "descricao": "Zeaxanthin für die Augen: Was Studien zu gelbem Fleck, Xanthophyllen, AMD, Grauem und Grünem Star zeigen, Dosierung, Lebensmittel und Bildschirmarbeit.",
@@ -28597,6 +28309,24 @@
         [
           "media",
           "só 0 link(s) interno(s): ligue a outros posts do blog"
+        ]
+      ],
+      "nota": 90
+    },
+    {
+      "url": "https://brasmed.de/d-mannose-bei-blasenentzuendung/",
+      "titulo": "D-Mannose bei Blasenentzündung: Was die Studien wirklich zeigen",
+      "palavras": 3237,
+      "tempo": 0.6,
+      "kb": 129,
+      "title": "D-Mannose bei Blasenentzündung: Studienlage 2014 und 2024",
+      "descricao": "D-Mannose bei Blasenentzündung: Was die Studien von 2014 und 2024 zeigen, Grenzen bei akuter und wiederkehrender Blasenentzündung, Dosierung und wann zum",
+      "links_internos": 1,
+      "imagens_sem_alt": 0,
+      "problemas": [
+        [
+          "media",
+          "só 1 link(s) interno(s): ligue a outros posts do blog"
         ]
       ],
       "nota": 90
@@ -28623,10 +28353,28 @@
       "url": "https://brasmed.de/langzeitzuckerwert-normalwerte-hba1c/",
       "titulo": "Langzeitzuckerwert: Was er bedeutet, Normalwerte und HbA1c-Tabelle",
       "palavras": 3018,
-      "tempo": 0.4,
+      "tempo": 0.6,
       "kb": 128,
       "title": "Langzeitzuckerwert: Normalwerte, HbA1c-Tabelle & Risiken",
       "descricao": "Langzeitzuckerwert (HbA1c) verständlich erklärt: Normalwerte, Umrechnung in mmol/mol, Zielwerte bei Diabetes Typ 1 und 2, Risiken und wann du zum Hausarzt",
+      "links_internos": 1,
+      "imagens_sem_alt": 0,
+      "problemas": [
+        [
+          "media",
+          "só 1 link(s) interno(s): ligue a outros posts do blog"
+        ]
+      ],
+      "nota": 90
+    },
+    {
+      "url": "https://brasmed.de/moringa-wirkung-nebenwirkungen-einnahme/",
+      "titulo": "Moringa Wirkung: Was wirklich belegt ist – Nebenwirkungen und Einnahme 2027",
+      "palavras": 3331,
+      "tempo": 0.5,
+      "kb": 134,
+      "title": "Moringa Wirkung 2027: Was belegt ist und was nicht",
+      "descricao": "Moringa Wirkung ehrlich geprüft: Was die Studien zeigen, welche Nebenwirkungen und Risiken es gibt und worauf du bei Einnahme und Kauf achten solltest.",
       "links_internos": 1,
       "imagens_sem_alt": 0,
       "problemas": [
@@ -28659,7 +28407,7 @@
       "url": "https://brasmed.de/moringa-wirkung/",
       "titulo": "Moringa Wirkung: Was die Studienlage sagt und Erfahrungen mit Moringa Actives",
       "palavras": 2842,
-      "tempo": 0.5,
+      "tempo": 0.4,
       "kb": 125,
       "title": "Moringa Wirkung 2027: Was die Studien wirklich zeigen",
       "descricao": "Moringa Wirkung sachlich geprüft: Inhaltsstoffe, Immunsystem, Blutzucker, Krebs, Pflanzenteile, Einnahme, Risiken und worauf du beim Kauf achten solltest.",
@@ -28695,7 +28443,7 @@
       "url": "https://brasmed.de/verlustangst-ursachen-symptome-hilfe/",
       "titulo": "Verlustangst: Ursachen, Symptome und was wirklich hilft",
       "palavras": 3610,
-      "tempo": 0.4,
+      "tempo": 0.5,
       "kb": 129,
       "title": "Verlustangst erkennen: Symptome, Ursachen & Hilfe",
       "descricao": "Verlustangst erkennen, Ursachen verstehen und wissen, wann professionelle Hilfe sinnvoll ist. Mit ehrlicher Einordnung, Übungen und klaren Schritten.",
@@ -28713,7 +28461,7 @@
       "url": "https://brasmed.de/tinnitus-therapie-und-behandlung-bei-tinnitus/",
       "titulo": "Tinnitus Therapie: Was wirklich hilft – und was Sie besser lassen sollten",
       "palavras": 2778,
-      "tempo": 0.4,
+      "tempo": 0.5,
       "kb": 118,
       "title": "Tinnitus Therapie: Was wirklich hilft und was die Leitlinie",
       "descricao": "Tinnitus Therapie verständlich erklärt: Ursachen, Behandlung eines chronischen Tinnitus, S3-Leitlinie, Verhaltenstherapie und wann Sie sofort zum Arzt",
@@ -28728,11 +28476,29 @@
       "nota": 90
     },
     {
+      "url": "https://brasmed.de/innere-unruhe-symptome-ursachen-behandlung-2/",
+      "titulo": "Innere Unruhe verstehen und abbauen: Entspannungstechniken und die Rolle von NuviaLab Relax",
+      "palavras": 3556,
+      "tempo": 0.6,
+      "kb": 133,
+      "title": "Innere Unruhe: Ursachen erkennen, Symptome einordnen und",
+      "descricao": "Innere Unruhe erkennen, Ursachen verstehen und Entspannungstechniken gezielt einsetzen. Wann zum Arzt gehen und was Achtsamkeit und Schlafhygiene",
+      "links_internos": 1,
+      "imagens_sem_alt": 0,
+      "problemas": [
+        [
+          "media",
+          "só 1 link(s) interno(s): ligue a outros posts do blog"
+        ]
+      ],
+      "nota": 90
+    },
+    {
       "url": "https://brasmed.de/ldl-cholesterin-senken-werte-ursachen/",
       "titulo": "LDL-Cholesterin verstehen: Werte, Risiko und was wirklich hilft",
-      "palavras": 3097,
+      "palavras": 3152,
       "tempo": 0.5,
-      "kb": 133,
+      "kb": 135,
       "title": "LDL-Cholesterin: Werte verstehen und was wirklich hilft",
       "descricao": "LDL-Cholesterin einfach erklärt: Was die Werte bedeuten, welches Risiko dahintersteckt und welche Maßnahmen wirklich helfen. Jetzt verständlich nachlesen.",
       "links_internos": 5,
@@ -28744,7 +28510,7 @@
       "url": "https://brasmed.de/stoffwechsel-anregen/",
       "titulo": "Stoffwechsel anregen: Alltagstipps, Bewegung und Ernährung im Überblick",
       "palavras": 3175,
-      "tempo": 0.6,
+      "tempo": 0.5,
       "kb": 158,
       "title": "Stoffwechsel anregen: 7 Alltagstipps für mehr Energie",
       "descricao": "Entdecken Sie einfache Alltagstipps, Bewegungsideen und Ernährungsgewohnheiten, mit denen Sie Ihren Stoffwechsel Schritt für Schritt unterstützen. Jetzt",
@@ -28756,9 +28522,9 @@
     {
       "url": "https://brasmed.de/uebungen-fuer-den-unteren-ruecken/",
       "titulo": "Übungen für den unteren Rücken: 12 effektive Übungen gegen Schmerzen",
-      "palavras": 2930,
+      "palavras": 2991,
       "tempo": 0.6,
-      "kb": 130,
+      "kb": 131,
       "title": "Übungen für den unteren Rücken: 12 Übungen 2027",
       "descricao": "Sehen Sie 12 Übungen für den unteren Rücken, die helfen können, Verspannungen zu lösen und die Rumpfmuskulatur zu stärken. Veja, wie Sie sie sicher",
       "links_internos": 5,
@@ -28795,9 +28561,9 @@
     {
       "url": "https://brasmed.de/yoga-fur-einsteiger-welcher-kurs-passt/",
       "titulo": "Yoga für Einsteiger: Welcher Kurs passt zu dir? (Aktualisiert 2027)",
-      "palavras": 3251,
+      "palavras": 3306,
       "tempo": 0.6,
-      "kb": 129,
+      "kb": 131,
       "title": "Yoga für Anfänger 2027: Studio, Online-Kurs oder Eigenübung?",
       "descricao": "Yoga für Einsteiger: Yogakurs im Studio, Online Yoga oder Eigenübung mit Trainingsplan vergleichen. Kosten, Zeit, Übungen wie Baumhaltung und Sicherheit",
       "links_internos": 5,
@@ -28822,7 +28588,7 @@
       "url": "https://brasmed.de/bester-schlafsensor-test/",
       "titulo": "Bester Schlafsensor Test 2027: Schlaftracker im Vergleich und Kaufberatung",
       "palavras": 2829,
-      "tempo": 0.6,
+      "tempo": 0.5,
       "kb": 119,
       "title": "Bester Schlafsensor Test 2027: Vergleich, Akkulaufzeit &",
       "descricao": "Welcher Schlaftracker passt zu dir? Vergleich von Smart Ring, Armband und Sensor unter der Matratze mit Genauigkeit, Akkulaufzeit, Abo-Kosten und",
@@ -28835,7 +28601,7 @@
       "url": "https://brasmed.de/bestes-akupressur-matte/",
       "titulo": "Akupressur Matte 2027: Wirkung, Studienlage und Kaufberatung ehrlich erklärt",
       "palavras": 2621,
-      "tempo": 0.6,
+      "tempo": 0.5,
       "kb": 119,
       "title": "Akupressurmatte 2027: Wirkung, Test & Kaufberatung",
       "descricao": "Akupressurmatte, Nagelmatte oder Fakirmatte? Wirkung, Studienlage, Materialien wie Kokos, Zirbe und Bio-Baumwolle, Kaufkriterien und Sicherheitshinweise",
@@ -28861,7 +28627,7 @@
       "url": "https://brasmed.de/gesundheit-wellness-kaufratgeber-2027/",
       "titulo": "Gesundheits- und Wellness-Kaufratgeber 2027: Worauf du wirklich achten solltest",
       "palavras": 2633,
-      "tempo": 0.6,
+      "tempo": 0.5,
       "kb": 121,
       "title": "Gesundheits- und Wellness-Kaufratgeber 2027: Kriterien &",
       "descricao": "Wellness-Produkte 2027 richtig bewerten: Prüfsiegel, klinisch belegt, Studienlage, Schlaf, Darmflora und Cortisol – ehrlicher Ratgeber ohne Hype.",
@@ -28875,7 +28641,7 @@
       "titulo": "Luftreiniger Allergie: Was wirklich hilft – Test, Filter und Kaufberatung",
       "palavras": 2443,
       "tempo": 0.5,
-      "kb": 117,
+      "kb": 116,
       "title": "Luftreiniger Allergie 2027: HEPA H13, Kauftipps und Grenzen",
       "descricao": "Luftreiniger für Allergiker: Welcher HEPA-Filter (H13/H14) zählt, worauf beim Kauf zu achten ist und wo die Grenzen liegen. Mit Praxisbeispielen und",
       "links_internos": 5,
@@ -28888,7 +28654,7 @@
       "titulo": "Beste Massagepistole 2026: Testsieger, Preis-Leistung und Kaufberatung",
       "palavras": 3631,
       "tempo": 0.5,
-      "kb": 137,
+      "kb": 136,
       "title": "Massagepistole Test 2026: Bestenliste, Kaufberatung &",
       "descricao": "Massagepistole im Test: Bestenliste, Vor- und Nachteile, Hub, Akku und Preis-Leistung. Testsieger, Kaufberatung und Tipps für Heimgebrauch und",
       "links_internos": 5,
@@ -28926,7 +28692,7 @@
       "url": "https://brasmed.de/atemtrainer-test-kaufberatung-vergleich/",
       "titulo": "Atemtrainer Test 2027: Kaufberatung, Vergleich und was wirklich zählt",
       "palavras": 2735,
-      "tempo": 0.5,
+      "tempo": 0.4,
       "kb": 122,
       "title": "Atemtrainer Test & Vergleich 2026: Kaufberatung",
       "descricao": "Atemtrainer im Test & Vergleich 2026: Widerstand, Preis, Hygiene und Krankenkasse einfach erklärt. Was Studien belegen, was nicht, und worauf du achten",
@@ -28965,7 +28731,7 @@
       "url": "https://brasmed.de/zahnreinigungsgeraet-test/",
       "titulo": "Zahnreinigungsgerät Test 2027: Welches Gerät lohnt sich wirklich?",
       "palavras": 4538,
-      "tempo": 0.5,
+      "tempo": 0.4,
       "kb": 171,
       "title": "Zahnreinigungsgerät: Welches lohnt sich 2027?",
       "descricao": "Welches Zahnreinigungsgerät 2027 den Aufwand wert ist und wann sich die Anschaffung lohnt. Kaufberatung mit Blick auf Nutzen und Alltag, jetzt die",
@@ -28978,7 +28744,7 @@
       "url": "https://brasmed.de/fitnessarmband-test-2026-vergleich/",
       "titulo": "Fitnessarmband Test 2026: Die besten Fitnessarmbänder im Vergleich",
       "palavras": 2434,
-      "tempo": 0.5,
+      "tempo": 0.4,
       "kb": 119,
       "title": "Fitnessarmband Test 2026: Die besten Modelle im Vergleich",
       "descricao": "Fitnessarmband Test 2026: Welches Modell passt zu deinem Budget? Testergebnisse, Pulsmessung, Akku und Datenschutz verständlich erklärt. Jetzt Vergleich",
@@ -28991,7 +28757,7 @@
       "url": "https://brasmed.de/massagesessel-test-2026-kaufberatung/",
       "titulo": "Massagesessel Test 2026: Welcher Massagesessel passt zu dir? Kaufberatung im Vergleich",
       "palavras": 2414,
-      "tempo": 0.5,
+      "tempo": 0.4,
       "kb": 117,
       "title": "Massagesessel Test 2026: Kaufberatung, Vergleich &",
       "descricao": "Massagesessel Test 2026: Kaufberatung, Vergleich der Massagearten, Preisklassen und Kriterien. Worauf du beim Massagesessel kaufen achten solltest.",
@@ -29004,7 +28770,7 @@
       "url": "https://brasmed.de/pure-magnesium-erfahrungen/",
       "titulo": "Pure Magnesium Citrat Pulver Erfahrungen: Ehrlicher Test, Wirkung und Verträglichkeit",
       "palavras": 3701,
-      "tempo": 0.5,
+      "tempo": 0.4,
       "kb": 162,
       "title": "Magnesium Citrat Pulver: Erfahrungen und Verträglichkeit",
       "descricao": "Was Erfahrungsberichte zu Magnesium Citrat Pulver zeigen, wie gut es verträglich ist und was du beachten solltest. Sachlicher Überblick, jetzt informiert",
@@ -29056,7 +28822,7 @@
       "url": "https://brasmed.de/natural-elements-creatin-monohydrat-erfahrungen/",
       "titulo": "natural elements Creatin Monohydrat Erfahrungen: Lohnt sich das Produkt wirklich?",
       "palavras": 3336,
-      "tempo": 0.5,
+      "tempo": 0.4,
       "kb": 157,
       "title": "Creatin Monohydrat: Was bringt das Produkt wirklich?",
       "descricao": "Erfahrungen mit natural elements Creatin Monohydrat im Check. Erfahren Sie, worauf es ankommt und ob sich das Produkt für Sie lohnt.",
@@ -29069,8 +28835,8 @@
       "url": "https://brasmed.de/baker-zyste-symptome-ursachen-behandlung/",
       "titulo": "Baker-Zyste: Symptome, Ursachen und Behandlung – was wirklich hilft",
       "palavras": 2761,
-      "tempo": 0.2,
-      "kb": 129,
+      "tempo": 0.4,
+      "kb": 128,
       "title": "Baker-Zyste: Symptome, Ursachen & Behandlung im Überblick",
       "descricao": "Baker-Zyste erkennen: Ursachen, Symptome, Diagnose und Behandlung der Kniekehlenzyste. Wann Sie zum Orthopäden müssen und was Ihnen wirklich hilft.",
       "links_internos": 5,
@@ -29083,7 +28849,7 @@
       "titulo": "Zink gegen Erkältung: Wirkung, Dosierung und was die Studien sagen",
       "palavras": 2712,
       "tempo": 0.4,
-      "kb": 124,
+      "kb": 123,
       "title": "Zink bei Erkältung: Dosierung und was Studien zeigen",
       "descricao": "Hilft Zink wirklich gegen Erkältungen? Wir fassen die Studien zur Wirkung und die übliche Dosierung verständlich zusammen. Jetzt nachlesen und selbst",
       "links_internos": 7,
@@ -29095,7 +28861,7 @@
       "url": "https://brasmed.de/brennender-mund-syndrom-ursachen-symptome-behandlung/",
       "titulo": "Brennender Mund Syndrom: Symptome, Ursachen und Behandlung",
       "palavras": 2810,
-      "tempo": 0.5,
+      "tempo": 0.4,
       "kb": 121,
       "title": "Brennender Mund Syndrom: Ursachen, Symptome & Hilfe 2027",
       "descricao": "Brennender Mund ohne sichtbaren Befund? Was die Forschung zum Burning-Mouth-Syndrom weiß, welche Ursachen geprüft werden und was im Alltag wirklich hilft.",
@@ -29108,7 +28874,7 @@
       "url": "https://brasmed.de/brennende-fussohlen-ursachen-behandlung/",
       "titulo": "Brennende Fußsohlen: Ursachen, Symptome & Behandlung (Hausmittel & Arzt)",
       "palavras": 2925,
-      "tempo": 0.2,
+      "tempo": 0.5,
       "kb": 131,
       "title": "Brennende Fußsohlen: Ursachen und was wirklich hilft",
       "descricao": "Brennen die Fußsohlen? Erfahren Sie, welche Ursachen dahinterstecken, welche Hausmittel sinnvoll sind und wann Sie besser einen Arzt aufsuchen sollten.",
@@ -29134,7 +28900,7 @@
       "url": "https://brasmed.de/gesund-abnehmen-leitfaden/",
       "titulo": "Gesund abnehmen: Der komplette Leitfaden für nachhaltiges Abnehmen",
       "palavras": 3129,
-      "tempo": 0.5,
+      "tempo": 0.4,
       "kb": 132,
       "title": "Gesund abnehmen: Der Leitfaden für dauerhafte Ergebnisse",
       "descricao": "Dieser Leitfaden zeigt, wie Sie gesund abnehmen und das Gewicht auch halten. Entdecken Sie Ernährung, Bewegung und Alltagstipps für nachhaltigen Erfolg.",
@@ -29147,7 +28913,7 @@
       "url": "https://brasmed.de/magnesium-schwangerschaft-bedarf-dosierung/",
       "titulo": "Magnesium in der Schwangerschaft: Bedarf, Mangel und Einnahme",
       "palavras": 2643,
-      "tempo": 0.5,
+      "tempo": 0.4,
       "kb": 119,
       "title": "Magnesium in der Schwangerschaft: Bedarf, Dosierung &",
       "descricao": "Wie viel Magnesium brauchst du in der Schwangerschaft? DGE-Werte, Dosierung, Wadenkrämpfe, Blutuntersuchung und wann du zum Frauenarzt solltest.",
@@ -29160,7 +28926,7 @@
       "url": "https://brasmed.de/baker-zyste-kniekehle-symptome-behandlung/",
       "titulo": "Baker-Zyste Kniekehle: Symptome, Ursachen und Behandlung",
       "palavras": 3818,
-      "tempo": 0.6,
+      "tempo": 0.4,
       "kb": 137,
       "title": "Baker-Zyste Kniekehle: Symptome und Behandlung",
       "descricao": "Schwellung oder Spannungsgefühl in der Kniekehle? Erfahren Sie, was eine Baker-Zyste ist, woran Sie sie erkennen und welche Behandlungsmöglichkeiten es",
@@ -29199,7 +28965,7 @@
       "url": "https://brasmed.de/kreatin-test-2026-welches-kreatin-ist-das-beste/",
       "titulo": "Kreatin Test 2027: Welches Kreatin ist das beste? Vergleich, Creapure & Preis-Leistung",
       "palavras": 3804,
-      "tempo": 0.5,
+      "tempo": 0.7,
       "kb": 164,
       "title": "Welches Kreatin ist das beste? Kaufberatung 2027 mit",
       "descricao": "Creapure, Preis-Leistung und Dosierung im Vergleich: Erfahre, welches Kreatin zu deinen Zielen passt und worauf du beim Kauf achten solltest.",
@@ -29264,7 +29030,7 @@
       "url": "https://brasmed.de/magnesiumglycinat-wirkung/",
       "titulo": "Magnesiumglycinat Wirkung: Wirkung, Dosierung und Nebenwirkungen",
       "palavras": 3213,
-      "tempo": 0.4,
+      "tempo": 0.5,
       "kb": 131,
       "title": "Magnesiumglycinat: Wirkung, Dosierung und Nebenwirkungen",
       "descricao": "Was Magnesiumglycinat bewirken kann, wie hoch die Dosierung sein sollte und welche Nebenwirkungen auftreten können. Informieren Sie sich vorab.",
@@ -29316,7 +29082,7 @@
       "url": "https://brasmed.de/omega-3-kapseln-erfahrungen-bewertung/",
       "titulo": "Omega-3 Kapseln Erfahrungen: Lohnt sich das wirklich? Eine ehrliche Bewertung",
       "palavras": 3068,
-      "tempo": 0.5,
+      "tempo": 0.4,
       "kb": 148,
       "title": "Omega-3 Kapseln: Lohnt sich die Einnahme wirklich?",
       "descricao": "Eine ehrliche Bewertung von Omega-3 Kapseln: Wirkung, Nutzen laut Studienlage und wann die Einnahme sinnvoll sein kann. Jetzt erfahren.",
@@ -29342,7 +29108,7 @@
       "url": "https://brasmed.de/vitamin-d3-erfahrungen/",
       "titulo": "Vitamin D3 Erfahrungen: Wirkung, Dosierung und ehrliche Bewertung des Vitamin D3 2000 IE Tabletten",
       "palavras": 3744,
-      "tempo": 0.3,
+      "tempo": 0.5,
       "kb": 162,
       "title": "Vitamin D3 2000 IE: Wirkung, Dosierung und Bewertung",
       "descricao": "Wirkung und Dosierung von Vitamin D3 2000 IE Tabletten im Überblick, dazu eine ehrliche Bewertung für den Alltag. Jetzt informieren.",
@@ -29355,7 +29121,7 @@
       "url": "https://brasmed.de/ashwagandha-kapseln-erfahrungen-ksm-66/",
       "titulo": "Ashwagandha Kapseln Erfahrungen: KSM-66 im ehrlichen Test und was die Forschung sagt",
       "palavras": 3880,
-      "tempo": 0.4,
+      "tempo": 0.6,
       "kb": 162,
       "title": "Ashwagandha KSM-66: Was die Forschung wirklich sagt",
       "descricao": "Ashwagandha Kapseln mit KSM-66 im Überblick: Was die Studienlage zeigt, welche Grenzen es gibt und was Sie beachten sollten. Jetzt lesen.",
@@ -29407,7 +29173,7 @@
       "url": "https://brasmed.de/moskitonetz-test-vergleich-kaufberatung/",
       "titulo": "Moskitonetz Empfehlungen 2027: so wählst du richtig",
       "palavras": 3281,
-      "tempo": 0.4,
+      "tempo": 0.5,
       "kb": 154,
       "title": "Moskitonetz kaufen: Schritt für Schritt zur richtigen Wahl",
       "descricao": "Moskitonetz kaufen ohne Fehlkauf: Erfahre, welche Netzarten, Größen und Befestigungen wirklich zu dir passen. Hier entdecken, worauf du achten solltest.",
@@ -29420,7 +29186,7 @@
       "url": "https://brasmed.de/infrarotsauna-test-kaufratgeber/",
       "titulo": "Infrarotkabine: Wirkung, Vor- und Nachteile, Kaufberatung & Vergleich 2027",
       "palavras": 4290,
-      "tempo": 0.4,
+      "tempo": 0.5,
       "kb": 165,
       "title": "Infrarotkabine: Wirkung, Vorteile und Kaufberatung 2027",
       "descricao": "Was kann eine Infrarotkabine wirklich? Wir zeigen Wirkung, Vor- und Nachteile sowie eine Kaufberatung mit Vergleich 2027. Jetzt lesen und informiert",
@@ -29433,7 +29199,7 @@
       "url": "https://brasmed.de/beste-schlafmaske/",
       "titulo": "Schlafmaske 2027: Worauf du beim Kauf achten solltest",
       "palavras": 3924,
-      "tempo": 0.3,
+      "tempo": 0.5,
       "kb": 167,
       "title": "Schlafmaske 2027: Darauf kommt es beim Kauf an",
       "descricao": "Welche Schlafmaske blockt Licht zuverlässig und sitzt bequem? Erfahre, worauf du beim Kauf achten solltest, und finde die passende Maske für deinen Schlaf.",
@@ -29459,7 +29225,7 @@
       "url": "https://brasmed.de/vibrationsplatte-test-2026-vergleich-kaufberatung/",
       "titulo": "Vibrationsplatte kaufen: 5 Modelle im Vergleich 2027",
       "palavras": 3780,
-      "tempo": 0.4,
+      "tempo": 0.5,
       "kb": 170,
       "title": "Vibrationsplatte kaufen: 5 Modelle im Vergleich 2027",
       "descricao": "Welche Vibrationsplatte lohnt sich für Training und Alltag? Wir vergleichen 5 Modelle 2027 nach Leistung, Ausstattung und Preis. Jetzt vergleichen und",
@@ -29472,7 +29238,7 @@
       "url": "https://brasmed.de/nordic-walking-stoecke-test/",
       "titulo": "Nordic Walking Stöcke Empfehlungen 2027: so wählst du richtig",
       "palavras": 3592,
-      "tempo": 0.4,
+      "tempo": 0.5,
       "kb": 159,
       "title": "Nordic Walking Stöcke kaufen: So findest du die richtigen",
       "descricao": "Welche Nordic Walking Stöcke passen zu deiner Größe und Technik? Erfahre, worauf du achten solltest, und wähle den richtigen Stock. Jetzt Tipps lesen.",
@@ -29498,7 +29264,7 @@
       "url": "https://brasmed.de/blasenschwaeche-uebungen-beckenbodentraining/",
       "titulo": "Blasenschwäche Übungen: Beckenbodentraining Schritt für Schritt",
       "palavras": 3518,
-      "tempo": 0.5,
+      "tempo": 0.4,
       "kb": 140,
       "title": "Blasenschwäche Übungen: Beckenboden Schritt für Schritt",
       "descricao": "Beckenbodentraining bei Blasenschwäche Schritt für Schritt erklärt: einfache Übungen für den Alltag und worauf du achten solltest. Jetzt Übungen entdecken.",
@@ -29511,7 +29277,7 @@
       "url": "https://brasmed.de/kniebandage-kompression-vergleich/",
       "titulo": "Kniebandage Kompression Vergleich 2027: Was wirklich hilft und worauf Sie achten sollten",
       "palavras": 4798,
-      "tempo": 0.4,
+      "tempo": 0.5,
       "kb": 177,
       "title": "Kniebandage Kompression Vergleich 2027: 5 Kriterien für die",
       "descricao": "Kniebandage im Vergleich: Welche Kompression wirklich hilft, worauf Sie bei Material und Passform achten sollten und wie Sie die richtige finden. Jetzt",
@@ -29537,7 +29303,7 @@
       "url": "https://brasmed.de/hyaluronspritze-knie-kosten/",
       "titulo": "Hyaluronspritze Knie Kosten: Was kostet die Behandlung, und lohnt sie sich?",
       "palavras": 3064,
-      "tempo": 0.5,
+      "tempo": 0.4,
       "kb": 130,
       "title": "Hyaluronspritze Knie: Was kostet die Behandlung wirklich?",
       "descricao": "Kosten einer Hyaluronspritze am Knie im Überblick: Was Sie zahlen, was die Kasse übernimmt und wann sich die Behandlung lohnen kann. Jetzt informieren.",
@@ -29563,7 +29329,7 @@
       "url": "https://brasmed.de/glucosamin-chondroitin-studienlage/",
       "titulo": "Glucosamin Chondroitin Studienlage: Was die Studien wirklich zeigen",
       "palavras": 2990,
-      "tempo": 0.5,
+      "tempo": 0.6,
       "kb": 122,
       "title": "Glucosamin und Chondroitin: Was die Studien tatsächlich",
       "descricao": "Wie die Studienlage zu Glucosamin und Chondroitin aussieht, wo die Ergebnisse uneinheitlich sind und was das für Gelenke bedeutet. Jetzt nachlesen.",
@@ -29576,7 +29342,7 @@
       "url": "https://brasmed.de/low-carb-oder-mittelmeerdiaet-vergleich/",
       "titulo": "Low Carb oder Mittelmeerdiät: Vergleich, Unterschiede und Empfehlung",
       "palavras": 4160,
-      "tempo": 0.4,
+      "tempo": 0.5,
       "kb": 142,
       "title": "Low Carb oder Mittelmeerdiät: Welche passt besser zu Ihnen?",
       "descricao": "Low Carb und Mittelmeerdiät im direkten Vergleich: Unterschiede bei Ernährung, Alltagstauglichkeit und Gesundheit sowie eine klare Empfehlung. Jetzt",
@@ -29602,7 +29368,7 @@
       "url": "https://brasmed.de/daumensattelgelenksarthrose-symptome-erkennen/",
       "titulo": "Daumensattelgelenksarthrose Symptome erkennen und behandeln",
       "palavras": 2970,
-      "tempo": 0.4,
+      "tempo": 0.5,
       "kb": 127,
       "title": "Daumensattelgelenksarthrose: Symptome früh erkennen",
       "descricao": "Typische Symptome der Daumensattelgelenksarthrose, wie Sie sie früh erkennen und welche Behandlungsmöglichkeiten es gibt. Jetzt informieren.",
@@ -29615,7 +29381,7 @@
       "url": "https://brasmed.de/praeventionskurs-abnehmen-beantragen/",
       "titulo": "Präventionskurs Abnehmen beantragen: So funktioniert die Kostenübernahme durch die Krankenkasse",
       "palavras": 3184,
-      "tempo": 0.5,
+      "tempo": 0.7,
       "kb": 160,
       "title": "Präventionskurs Abnehmen: So klappt die Kostenübernahme",
       "descricao": "Schritt für Schritt erklärt: So beantragen Sie einen Präventionskurs zum Abnehmen und klären die Kostenübernahme durch Ihre Krankenkasse. Jetzt lesen.",
@@ -29628,7 +29394,7 @@
       "url": "https://brasmed.de/sehkraft-verbessern-uebungen-studien/",
       "titulo": "Sehkraft verbessern mit Übungen: Was wirklich hilft und was nur Mythos ist",
       "palavras": 3492,
-      "tempo": 0.3,
+      "tempo": 0.5,
       "kb": 127,
       "title": "Sehkraft verbessern mit Übungen: Was wirklich hilft",
       "descricao": "Welche Augenübungen zur Sehkraft tatsächlich sinnvoll sind, was nur ein Mythos ist und wo Grenzen liegen. Sachlich erklärt. Jetzt erfahren.",
@@ -29654,7 +29420,7 @@
       "url": "https://brasmed.de/faszienrolle-test/",
       "titulo": "Faszienrollen im Vergleich: 5 Optionen 2027",
       "palavras": 3437,
-      "tempo": 0.4,
+      "tempo": 0.6,
       "kb": 159,
       "title": "Faszienrolle Test 2027: 5 Modelle im Vergleich",
       "descricao": "Welche Faszienrolle passt zu Ihnen? Wir vergleichen fünf Optionen nach Härte, Material und Einsatzzweck. Vergleichen Sie jetzt und finden Sie die richtige",
@@ -29667,7 +29433,7 @@
       "url": "https://brasmed.de/kompressionsstrumpfe-test/",
       "titulo": "Kompressionsstrümpfe kaufen: 5 Modelle im Vergleich 2027",
       "palavras": 3580,
-      "tempo": 0.5,
+      "tempo": 0.6,
       "kb": 160,
       "title": "Kompressionsstrümpfe Test: Welches Modell passt?",
       "descricao": "Kompressionsstrümpfe richtig auswählen: Wir erklären Kompressionsklassen und zeigen fünf Modelle im Vergleich. Veröffentlichen Sie Ihre Wahl mit Blick auf",
@@ -29680,7 +29446,7 @@
       "url": "https://brasmed.de/ernaehrungsberatung-kosten-krankenkasse/",
       "titulo": "Ernährungsberatung Kosten Krankenkasse: Wann die Kasse zahlt und was Sie selbst tragen",
       "palavras": 3502,
-      "tempo": 0.4,
+      "tempo": 0.5,
       "kb": 130,
       "title": "Ernährungsberatung: Wann die Krankenkasse zahlt",
       "descricao": "Ob die Krankenkasse die Ernährungsberatung übernimmt, hängt vom Anlass ab. Erfahren Sie, wann Kosten erstattet werden und welchen Anteil Sie selbst tragen.",
@@ -29693,7 +29459,7 @@
       "url": "https://brasmed.de/intervallfasten-vor-und-nachteile/",
       "titulo": "Intervallfasten Vor- und Nachteile: Vorteile, Risiken und Einstieg",
       "palavras": 3197,
-      "tempo": 0.4,
+      "tempo": 0.6,
       "kb": 127,
       "title": "Intervallfasten: Vor- und Nachteile im Überblick",
       "descricao": "Intervallfasten kann den Alltag erleichtern, birgt aber auch Risiken. Erfahren Sie die wichtigsten Vor- und Nachteile und wie Sie sicher einsteigen.",
@@ -29706,7 +29472,7 @@
       "url": "https://brasmed.de/krampfadern-hausmittel-was-wirklich-hilft/",
       "titulo": "Krampfadern Hausmittel: Was wirklich hilft – und was nur gut klingt",
       "palavras": 3717,
-      "tempo": 0.4,
+      "tempo": 0.6,
       "kb": 139,
       "title": "Krampfadern Hausmittel: Was wirklich hilft",
       "descricao": "Viele Hausmittel gegen Krampfadern klingen besser, als sie wirken. Erfahren Sie, welche Maßnahmen sinnvoll sind und welche Sie besser meiden sollten.",
@@ -29719,7 +29485,7 @@
       "url": "https://brasmed.de/bildschirmarbeit-augen-entlasten-tipps/",
       "titulo": "Bildschirmarbeit Augen entlasten: Tipps, Übungen und Pausenregeln gegen müde Augen",
       "palavras": 3582,
-      "tempo": 0.4,
+      "tempo": 0.6,
       "kb": 130,
       "title": "Müde Augen bei Bildschirmarbeit: 3 Pausenregeln",
       "descricao": "Brennende Augen nach dem Arbeiten am Bildschirm? Mit einfachen Übungen und klaren Pausenregeln entlasten Sie Ihre Augen. Lesen Sie die praktischen Tipps.",
@@ -29732,7 +29498,7 @@
       "url": "https://brasmed.de/jo-jo-effekt-vermeiden-tipps/",
       "titulo": "Jo-Jo-Effekt vermeiden: Tipps für dauerhaft stabiles Gewicht",
       "palavras": 3528,
-      "tempo": 0.4,
+      "tempo": 0.5,
       "kb": 127,
       "title": "Jo-Jo-Effekt vermeiden: So halten Sie Ihr Gewicht",
       "descricao": "Der Jo-Jo-Effekt lässt sich mit der richtigen Strategie vermeiden. Entdecken Sie Tipps für ein dauerhaft stabiles Gewicht und lesen Sie jetzt weiter.",
@@ -29745,7 +29511,7 @@
       "url": "https://brasmed.de/gelenkschmerzen-was-hilft/",
       "titulo": "Gelenkschmerzen was hilft: Ursachen, Hausmittel und wirksame Behandlung",
       "palavras": 3422,
-      "tempo": 0.4,
+      "tempo": 0.6,
       "kb": 136,
       "title": "Gelenkschmerzen: Ursachen und wirksame Hilfe",
       "descricao": "Was hilft bei Gelenkschmerzen wirklich? Wir erklären mögliche Ursachen, Hausmittel und Behandlungswege. Informieren Sie sich, bevor Sie handeln.",
@@ -29758,7 +29524,7 @@
       "url": "https://brasmed.de/ernaehrungsplan-zum-abnehmen-woche/",
       "titulo": "Diätplan: 7-Tage-Plan zum Abnehmen mit Einkaufsliste und Kalorienberechnung",
       "palavras": 3222,
-      "tempo": 0.4,
+      "tempo": 0.6,
       "kb": 134,
       "title": "Ernährungsplan Woche: 7 Tage mit Einkaufsliste",
       "descricao": "Ein Ernährungsplan für die Woche mit Einkaufsliste und Kalorienberechnung erleichtert das Abnehmen. Sehen Sie den 7-Tage-Plan und starten Sie Schritt für",
@@ -29771,7 +29537,7 @@
       "url": "https://brasmed.de/trockene-augen-was-hilft/",
       "titulo": "Trockene Augen: Ursachen, Symptome und was wirklich hilft",
       "palavras": 3242,
-      "tempo": 0.4,
+      "tempo": 0.5,
       "kb": 134,
       "title": "Trockene Augen: Was wirklich hilft im Alltag",
       "descricao": "Trockene Augen lassen sich oft gut lindern. Erfahren Sie Ursachen, typische Symptome und welche Maßnahmen tatsächlich helfen. Jetzt informieren.",
@@ -29784,7 +29550,7 @@
       "url": "https://brasmed.de/grundumsatz-berechnen/",
       "titulo": "Grundumsatz berechnen: Formel, Rechner & Tabelle",
       "palavras": 3669,
-      "tempo": 0.4,
+      "tempo": 0.6,
       "kb": 132,
       "title": "Grundumsatz berechnen: Formel, Rechner und Tabelle",
       "descricao": "Wie hoch ist Ihr Grundumsatz? Mit Formel, Rechner und Tabelle berechnen Sie Ihren Bedarf in wenigen Minuten. Probieren Sie es direkt aus.",
@@ -29797,7 +29563,7 @@
       "url": "https://brasmed.de/angststoerung-behandlung/",
       "titulo": "Angststörung Behandlung: Therapie, Medikamente und Selbsthilfe im Überblick",
       "palavras": 3772,
-      "tempo": 0.4,
+      "tempo": 0.6,
       "kb": 165,
       "title": "Angststörung Behandlung: Therapie und Selbsthilfe",
       "descricao": "Welche Behandlung hilft bei einer Angststörung? Wir geben einen Überblick über Therapie, Medikamente und Selbsthilfe. Informieren Sie sich in Ruhe.",
@@ -29810,7 +29576,7 @@
       "url": "https://brasmed.de/bluthochdruck-natuerlich-senken/",
       "titulo": "Bluthochdruck natürlich senken: Was wirklich hilft (und was nicht)",
       "palavras": 3406,
-      "tempo": 0.4,
+      "tempo": 0.5,
       "kb": 135,
       "title": "Bluthochdruck natürlich senken: Ernährung, Bewegung, Salz",
       "descricao": "Bluthochdruck natürlich senken: DASH-Diät, weniger Salz, Bewegung, Schlaf und Stressmanagement – was wissenschaftlich belegt ist, was nicht, und wann Sie",
@@ -29836,7 +29602,7 @@
       "url": "https://brasmed.de/naechtlicher-harndrang-mann/",
       "titulo": "Nächtlicher Harndrang beim Mann: Ursachen, Prostata und Behandlung",
       "palavras": 4959,
-      "tempo": 0.4,
+      "tempo": 0.5,
       "kb": 147,
       "title": "Nächtlicher Harndrang beim Mann: Ursachen verstehen",
       "descricao": "Nächtlicher Harndrang beim Mann: Welche Rolle Prostata und Blase spielen und welche Behandlungen infrage kommen. Schau nach, was hinter dem nächtlichen",
@@ -29849,7 +29615,7 @@
       "url": "https://brasmed.de/hba1c-senken/",
       "titulo": "HbA1c senken: Was wirklich hilft und was Betasulin verspricht",
       "palavras": 3920,
-      "tempo": 0.4,
+      "tempo": 0.6,
       "kb": 138,
       "title": "HbA1c senken: Was wirklich hilft und was nicht",
       "descricao": "HbA1c senken mit Ernährung, Bewegung und ärztlicher Begleitung: Was die Forschung zeigt und was Produkte wie Betasulin versprechen. Jetzt die Fakten",
@@ -29862,7 +29628,7 @@
       "url": "https://brasmed.de/blutzucker-nach-dem-essen-normalwerte/",
       "titulo": "Blutzuckerwert normal: Tabelle, Normwerte nüchtern und nach dem Essen",
       "palavras": 3178,
-      "tempo": 0.5,
+      "tempo": 0.6,
       "kb": 136,
       "title": "Blutzuckerwert normal: Tabelle & Normwerte 2027",
       "descricao": "Normaler Blutzuckerwert nüchtern und nach dem Essen: Tabelle mit mg/dl und mmol/l, Umrechnung und Grenzwerte. Erfahre, wann du zum Arzt solltest.",
@@ -29875,7 +29641,7 @@
       "url": "https://brasmed.de/knorpelaufbau-gelenke/",
       "titulo": "Arthrose Medikamente Knorpelaufbau: Was wirkt 2027 wirklich?",
       "palavras": 2970,
-      "tempo": 0.5,
+      "tempo": 0.6,
       "kb": 131,
       "title": "Arthrose Medikamente & Knorpelaufbau: Was die Studien 2027",
       "descricao": "Lässt sich Knorpel mit Medikamenten aufbauen? Ehrlicher Blick auf Glucosamin, Chondroitin, Hyaluronsäure und Schmerzmittel nach S3-Leitlinie. Jetzt lesen.",
@@ -29901,7 +29667,7 @@
       "url": "https://brasmed.de/kniearthrose-symptome-behandlung/",
       "titulo": "Kniearthrose: Symptome, Ursachen und was wirklich hilft",
       "palavras": 4481,
-      "tempo": 0.2,
+      "tempo": 0.6,
       "kb": 145,
       "title": "Kniearthrose: Symptome, Ursachen und Behandlung",
       "descricao": "Kniearthrose erkennen: Typische Symptome, Ursachen und was im Alltag wirklich hilft. Veranschaulicht mit konkreten Tipps zu Bewegung und Therapie. Jetzt",
@@ -29914,7 +29680,7 @@
       "url": "https://brasmed.de/tur-p-prostata-operation-ablauf-risiken/",
       "titulo": "TUR-P: Ablauf, Risiken und Erholung bei der Prostata-OP",
       "palavras": 4411,
-      "tempo": 0.5,
+      "tempo": 0.6,
       "kb": 148,
       "title": "TUR-P bei der Prostata: Was dich erwartet",
       "descricao": "TUR-P verständlich erklärt: Ablauf der Prostata-OP, Risiken und wie die Erholung verläuft. Lies nach, was du vor und nach dem Eingriff wissen solltest.",
@@ -29924,23 +29690,10 @@
       "nota": 100
     },
     {
-      "url": "https://brasmed.de/d-mannose-bei-blasenentzuendung/",
-      "titulo": "D-Mannose bei Blasenentzündung: Was wirklich hilft",
-      "palavras": 4296,
-      "tempo": 0.5,
-      "kb": 135,
-      "title": "D-Mannose bei Blasenentzündung: Was wirklich zählt",
-      "descricao": "D-Mannose bei Blasenentzündung: Was die Studienlage zeigt, wie sie eingesetzt wird und wo ihre Grenzen liegen. Erfahre, wann du besser zum Arzt gehst.",
-      "links_internos": 7,
-      "imagens_sem_alt": 0,
-      "problemas": [],
-      "nota": 100
-    },
-    {
       "url": "https://brasmed.de/moringa-kapseln-wirkung-dosierung-kauf-check/",
       "titulo": "Moringa Kapseln: Wirkung, Dosierung und worauf du beim Kauf achten solltest",
       "palavras": 3725,
-      "tempo": 0.4,
+      "tempo": 0.5,
       "kb": 132,
       "title": "Moringa Kapseln kaufen: Dosierung und Qualität prüfen",
       "descricao": "Moringa Kapseln im Check: Mögliche Wirkung, sinnvolle Dosierung und worauf du beim Kauf achten solltest. Veranschaulicht mit klaren Kriterien für deine",
@@ -29966,7 +29719,7 @@
       "url": "https://brasmed.de/morgenzucker-senken/",
       "titulo": "Morgenzucker senken: Ursachen erkennen und wirksame Schritte gehen",
       "palavras": 3531,
-      "tempo": 0.5,
+      "tempo": 0.6,
       "kb": 134,
       "title": "Morgenzucker senken: 5 Schritte, die wirklich helfen",
       "descricao": "Morgenzucker zu hoch? Erfahre, welche Ursachen dahinterstecken und welche Schritte im Alltag wirklich wirken. Jetzt verstehen und gezielt handeln.",
@@ -29979,7 +29732,7 @@
       "url": "https://brasmed.de/blutzucker-normalwerte/",
       "titulo": "Blutzucker Normalwerte: Tabelle, Werte und was sie bedeuten",
       "palavras": 3622,
-      "tempo": 0.4,
+      "tempo": 0.6,
       "kb": 133,
       "title": "Blutzucker Normalwerte 2027: Tabelle zum Nachschlagen",
       "descricao": "Welche Blutzucker Normalwerte gelten nüchtern und nach dem Essen? Die übersichtliche Tabelle zeigt, was die Werte bedeuten. Jetzt nachschauen.",
@@ -30005,7 +29758,7 @@
       "url": "https://brasmed.de/bauchfett-verlieren/",
       "titulo": "Bauchfett verlieren: Was wirklich hilft und was nicht",
       "palavras": 4529,
-      "tempo": 0.5,
+      "tempo": 0.6,
       "kb": 138,
       "title": "Bauchfett verlieren: Was wirklich hilft, was nicht",
       "descricao": "Hartnäckiges Bauchfett loswerden? Erfahre, welche Maßnahmen tatsächlich Wirkung zeigen und welche Mythen du dir sparen kannst. Hier mehr lesen.",
@@ -30031,7 +29784,7 @@
       "url": "https://brasmed.de/stoffwechselkur-ablauf-essen-einordnung/",
       "titulo": "Stoffwechselkur: Ablauf, Essen und ehrliche Einordnung 2027",
       "palavras": 3513,
-      "tempo": 0.4,
+      "tempo": 0.5,
       "kb": 134,
       "title": "Stoffwechselkur 2027: Ablauf, Phasen & Einordnung",
       "descricao": "Stoffwechselkur einfach erklärt: Ablauf in vier Phasen, erlaubte Lebensmittel, Beispiel-Tag und was die Studien zu Gewichtsabnahme wirklich zeigen.",
@@ -30070,7 +29823,7 @@
       "url": "https://brasmed.de/cholesterin-senken/",
       "titulo": "Cholesterin senken: Was wirklich hilft, wo die Grenzen liegen und wann Medikamente nötig sind",
       "palavras": 3854,
-      "tempo": 0.4,
+      "tempo": 0.6,
       "kb": 133,
       "title": "Cholesterin senken: Was hilft, wo die Grenzen liegen",
       "descricao": "Cholesterin senken durch Ernährung und Bewegung: Was wirklich wirkt, wo die Grenzen liegen und wann Medikamente nötig sind. Jetzt lesen.",
@@ -30083,7 +29836,7 @@
       "url": "https://brasmed.de/cholesterinsenker-ohne-statine/",
       "titulo": "Cholesterinsenker ohne Statine: Was wirklich hilft und was nicht",
       "palavras": 4409,
-      "tempo": 0.4,
+      "tempo": 0.5,
       "kb": 135,
       "title": "Cholesterinsenker ohne Statine: Welche Optionen es gibt",
       "descricao": "Statine nicht vertragen? Erfahre, welche Alternativen es gibt, was davon wirklich hilft und was nicht. Sprich dazu auch mit deiner Ärztin.",
@@ -30122,7 +29875,7 @@
       "url": "https://brasmed.de/autogenes-training-einschlafen/",
       "titulo": "Autogenes Training einschlafen: Anleitung, Übungen und was wirklich hilft",
       "palavras": 3984,
-      "tempo": 0.4,
+      "tempo": 0.5,
       "kb": 140,
       "title": "Autogenes Training zum Einschlafen: Schritt für Schritt",
       "descricao": "Mit autogenem Training schneller zur Ruhe kommen: Anleitung, einfache Übungen und Tipps für abends. Entdecken Sie, wie Sie es Schritt für Schritt erlernen.",
@@ -30135,7 +29888,7 @@
       "url": "https://brasmed.de/cortisol-abbau-was-wirklich-hilft/",
       "titulo": "Cortisol abbauen: Was wirklich hilft (und was nur gut klingt)",
       "palavras": 3657,
-      "tempo": 0.3,
+      "tempo": 0.5,
       "kb": 137,
       "title": "Cortisol abbauen: Was im Alltag wirklich wirkt",
       "descricao": "Erhöhtes Cortisol lässt sich nicht per Wundermittel stoppen. Sehen Sie, welche Routinen zu Schlaf, Stress und Erholung tatsächlich beitragen und was nur",
@@ -30160,8 +29913,8 @@
     {
       "url": "https://brasmed.de/immunsystem-staerken-hausmittel/",
       "titulo": "Immunsystem stärken mit Naturheilmitteln: Was wirklich hilft und was nicht",
-      "palavras": 3249,
-      "tempo": 0.5,
+      "palavras": 3248,
+      "tempo": 0.6,
       "kb": 127,
       "title": "Naturheilmittel Immunsystem stärken: Was 2027 wirkt",
       "descricao": "Immunsystem stärken mit Naturheilmitteln: Was Studien zu Echinacea, Vitamin D und Co. zeigen, was Mythos ist und wann Sie zum Arzt sollten. Jetzt lesen.",
@@ -30174,7 +29927,7 @@
       "url": "https://brasmed.de/blasenentzuendung-hausmittel/",
       "titulo": "Blasenentzündung Hausmittel: Was wirklich hilft und was nicht",
       "palavras": 3965,
-      "tempo": 0.5,
+      "tempo": 0.6,
       "kb": 135,
       "title": "Blasenentzündung: Welche Hausmittel wirklich helfen",
       "descricao": "Bei einer Blasenentzündung suchen viele nach schnellen Lösungen. Sehen Sie, welche Hausmittel sinnvoll sind, wo ihre Grenzen liegen und wann ein",
@@ -30187,7 +29940,7 @@
       "url": "https://brasmed.de/harnwegsinfekte-symptome-ursachen-hilfe/",
       "titulo": "Harnwegsinfekte Symptome: Anzeichen erkennen, Ursachen und Behandlung",
       "palavras": 3242,
-      "tempo": 0.4,
+      "tempo": 0.5,
       "kb": 135,
       "title": "Harnwegsinfekt Symptome: Anzeichen, Diagnose & Behandlung",
       "descricao": "Harnwegsinfekt Symptome erkennen: Brennen, Harndrang, Warnzeichen wie Fieber. Diagnose, Ursachen, Vorbeugung und wann Sie zum Arzt müssen.",
@@ -30200,7 +29953,7 @@
       "url": "https://brasmed.de/immunsystem-staerken-testsieger/",
       "titulo": "Immunsystem stärken Testsieger: Was Tests wirklich zeigen",
       "palavras": 4490,
-      "tempo": 0.5,
+      "tempo": 0.6,
       "kb": 140,
       "title": "Immunsystem stärken: Was Vergleiche wirklich aussagen",
       "descricao": "Welche Produkte versprechen starke Abwehrkräfte und was zeigen Vergleiche tatsächlich? Lesen Sie, worauf Sie achten sollten, bevor Sie etwas kaufen.",
@@ -30213,7 +29966,7 @@
       "url": "https://brasmed.de/abnehmen-gesund-nachhaltig/",
       "titulo": "Abnehmen: Gesund und nachhaltig – was wirklich hilft",
       "palavras": 3948,
-      "tempo": 0.5,
+      "tempo": 0.6,
       "kb": 138,
       "title": "Abnehmen ohne Crash-Diät: Der nachhaltige Weg",
       "descricao": "Dauerhaft abnehmen gelingt selten mit Extremkuren. Entdecken Sie, welche Ernährung, Bewegung und Gewohnheiten langfristig wirken und was Sie besser",
@@ -30239,7 +29992,7 @@
       "url": "https://brasmed.de/knieschmerzen-ursachen-symptome-behandlung/",
       "titulo": "Knieschmerzen: Ursachen, Symptome und was wirklich hilft",
       "palavras": 4725,
-      "tempo": 0.4,
+      "tempo": 0.5,
       "kb": 143,
       "title": "Knieschmerzen: Ursachen erkennen und gezielt handeln",
       "descricao": "Was steckt hinter Knieschmerzen? Lesen Sie, welche Symptome typisch sind, welche Ursachen häufig sind und welche Maßnahmen im Alltag tatsächlich",
@@ -30252,7 +30005,7 @@
       "url": "https://brasmed.de/knackende-knie-harmlos-oder-warnsignal/",
       "titulo": "Knackende Knie: Harmlos oder Warnsignal?",
       "palavras": 3779,
-      "tempo": 0.2,
+      "tempo": 0.5,
       "kb": 134,
       "title": "Knackende Knie: Harmlos oder Warnsignal erkennen",
       "descricao": "Knackende Knie sind oft harmlos. Erfahren Sie, wann Schmerzen oder Schwellungen ein Warnsignal sind und wann Sie einen Arzt aufsuchen sollten.",
@@ -30262,23 +30015,10 @@
       "nota": 100
     },
     {
-      "url": "https://brasmed.de/moringa-wirkung-nebenwirkungen-einnahme/",
-      "titulo": "Moringa: Wirkung, Nebenwirkungen und Einnahme – was wirklich belegt ist",
-      "palavras": 4030,
-      "tempo": 0.4,
-      "kb": 135,
-      "title": "Moringa 2027: Wirkung, Nebenwirkungen und Einnahme",
-      "descricao": "Was ist über Moringa wirklich wissenschaftlich belegt? Erfahren Sie Wirkung, mögliche Nebenwirkungen und die richtige Einnahme im Überblick.",
-      "links_internos": 9,
-      "imagens_sem_alt": 0,
-      "problemas": [],
-      "nota": 100
-    },
-    {
       "url": "https://brasmed.de/rauschen-auf-einem-ohr/",
       "titulo": "Rauschen auf einem Ohr: Ursachen, Warnzeichen und was Sie jetzt tun können",
       "palavras": 5063,
-      "tempo": 0.4,
+      "tempo": 0.5,
       "kb": 142,
       "title": "Rauschen auf einem Ohr? Ursachen und Warnzeichen",
       "descricao": "Ein Rauschen nur auf einem Ohr hat viele mögliche Ursachen. Sehen Sie, welche Warnzeichen ernst zu nehmen sind und was Sie jetzt tun können.",
@@ -30291,7 +30031,7 @@
       "url": "https://brasmed.de/yoga-in-meiner-naehe/",
       "titulo": "Yoga in meiner Nähe finden: Kurse, Kosten und Zuschuss",
       "palavras": 4123,
-      "tempo": 0.4,
+      "tempo": 0.5,
       "kb": 135,
       "title": "Yoga in meiner Nähe finden: Kurse, Kosten, Zuschuss",
       "descricao": "Finden Sie Yogakurse in Ihrer Nähe, vergleichen Sie Kosten und erfahren Sie, ob sich ein Zuschuss von der Krankenkasse lohnt. Jetzt informieren.",
@@ -30304,7 +30044,7 @@
       "url": "https://brasmed.de/prostatahyperplasie-symptome-behandlung/",
       "titulo": "Prostatahyperplasie: Symptome, Ursachen und Behandlung verständlich erklärt",
       "palavras": 4281,
-      "tempo": 0.4,
+      "tempo": 0.5,
       "kb": 142,
       "title": "Prostatahyperplasie verstehen: Symptome und Behandlung",
       "descricao": "Was steckt hinter einer Prostatahyperplasie? Erfahren Sie, welche Symptome typisch sind, was die Ursachen sind und welche Behandlungen es gibt.",
@@ -30330,7 +30070,7 @@
       "url": "https://brasmed.de/verstopfung-was-tun/",
       "titulo": "Verstopfung was tun? Sofort-Hilfe, Ursachen und Warnzeichen",
       "palavras": 4587,
-      "tempo": 0.4,
+      "tempo": 0.5,
       "kb": 137,
       "title": "Verstopfung: Schritt für Schritt Sofort-Hilfe",
       "descricao": "Verstopfung plagt viele Menschen. Entdecken Sie schnelle Hilfe, typische Ursachen und die Warnzeichen, bei denen Sie ärztlichen Rat einholen sollten.",
@@ -30343,7 +30083,7 @@
       "url": "https://brasmed.de/prostata-verkleinern-gutartige-vergroesserung-was-hilft/",
       "titulo": "Prostata verkleinern: Was bei gutartiger Prostatavergrößerung 2027 wirklich hilft",
       "palavras": 3255,
-      "tempo": 0.4,
+      "tempo": 0.5,
       "kb": 134,
       "title": "Prostata verkleinern: Was bei Prostatavergrößerung hilft",
       "descricao": "Lässt sich die Prostata verkleinern? Sehen Sie, welche Therapien bei gutartiger Prostatavergrößerung wirklich helfen und was Sie realistisch erwarten",
@@ -30382,7 +30122,7 @@
       "url": "https://brasmed.de/darmflora-aufbauen/",
       "titulo": "Darmflora aufbauen: Was wirklich hilft und was nicht",
       "palavras": 4851,
-      "tempo": 0.5,
+      "tempo": 0.6,
       "kb": 144,
       "title": "Darmflora aufbauen: Was wirklich hilft, was nicht",
       "descricao": "Wie lässt sich die Darmflora gezielt aufbauen? Erfahren Sie, welche Maßnahmen wissenschaftlich gut begründet sind und welche Versprechen Sie besser",
@@ -30395,7 +30135,7 @@
       "url": "https://brasmed.de/moringa-abnehmen/",
       "titulo": "Moringa abnehmen: Hilft das Superfood aus Moringa oleifera wirklich?",
       "palavras": 3560,
-      "tempo": 0.4,
+      "tempo": 0.5,
       "kb": 136,
       "title": "Moringa abnehmen 2027: Was die Forschung wirklich sagt",
       "descricao": "Kann Moringa beim Abnehmen helfen? Wir zeigen, was die Studien belegen, was nicht und worauf Sie achten sollten. Jetzt verständlich erklärt.",
@@ -30408,7 +30148,7 @@
       "url": "https://brasmed.de/kuerbiskerne-prostata/",
       "titulo": "Kürbiskerne Prostata: Was die Studien wirklich zeigen (und was nicht)",
       "palavras": 3656,
-      "tempo": 0.4,
+      "tempo": 0.6,
       "kb": 132,
       "title": "Kürbiskerne Prostata: Was Studien zeigen und was nicht",
       "descricao": "Helfen Kürbiskerne der Prostata? Erfahren Sie, was die Studien wirklich zeigen, wo die Grenzen liegen und was Sie im Alltag beachten sollten.",
@@ -30421,7 +30161,7 @@
       "url": "https://brasmed.de/rauschen-im-ohr-ursachen-arzt-tinnitus-training/",
       "titulo": "Rauschen im Ohr: Ursachen, wann zum Arzt und was hilft",
       "palavras": 5034,
-      "tempo": 0.5,
+      "tempo": 0.6,
       "kb": 140,
       "title": "Rauschen im Ohr: Wann Sie zum Arzt sollten",
       "descricao": "Rauschen im Ohr kann harmlos sein, aber auch ein Warnsignal. Erfahren Sie die häufigsten Ursachen, wann Sie zum Arzt gehen sollten und was hilft.",
@@ -30447,7 +30187,7 @@
       "url": "https://brasmed.de/klaustrophobie-angst-vor-engen-raeumen/",
       "titulo": "Klaustrophobie: Angst vor engen Räumen verstehen und Wege heraus finden",
       "palavras": 4343,
-      "tempo": 0.5,
+      "tempo": 0.4,
       "kb": 137,
       "title": "Klaustrophobie: Angst vor engen Räumen verstehen",
       "descricao": "Angst vor engen Räumen? Erfahren Sie, wie Klaustrophobie entsteht, woran Sie sie erkennen und welche Wege aus der Angst heraus führen können.",
@@ -30473,7 +30213,7 @@
       "url": "https://brasmed.de/verlustaengste-ursachen-symptome-hilfe/",
       "titulo": "Verlustangst im Erwachsenenalter: Ursachen, Symptome und Wege heraus",
       "palavras": 5075,
-      "tempo": 0.5,
+      "tempo": 0.4,
       "kb": 141,
       "title": "Verlustangst bei Erwachsenen: Ursachen und Auswege",
       "descricao": "Verlustangst im Erwachsenenalter belastet oft mehr, als man denkt. Erfahren Sie typische Ursachen, Symptome und Wege, die aus der Angst führen.",
@@ -30486,7 +30226,7 @@
       "url": "https://brasmed.de/hyperakusis-symptome-ursachen-umgang/",
       "titulo": "Hyperakusis: Symptome, Ursachen und was im Alltag wirklich hilft",
       "palavras": 3836,
-      "tempo": 0.4,
+      "tempo": 0.5,
       "kb": 132,
       "title": "Hyperakusis: Symptome, Ursachen, Diagnose & Alltag",
       "descricao": "Hyperakusis verstehen: Symptome, Ursachen, Hörtests und Hörverarbeitung erklärt. Was im Alltag bei Geräuschüberempfindlichkeit hilft – ehrlich, ohne",
@@ -30499,7 +30239,7 @@
       "url": "https://brasmed.de/bio-moringa-kapseln-vegan-moringa-oleifera/",
       "titulo": "Bio Moringa Kapseln: vegan, Dosierung und was wirklich dahintersteckt",
       "palavras": 3593,
-      "tempo": 0.4,
+      "tempo": 0.5,
       "kb": 133,
       "title": "Bio Moringa Kapseln 2027: Dosierung und Wirkung",
       "descricao": "Erfahre, was bei Bio Moringa Kapseln wirklich dahintersteckt: vegane Herkunft, übliche Dosierung und was die Forschung bisher belegt. Jetzt informieren.",
@@ -30525,7 +30265,7 @@
       "url": "https://brasmed.de/tinnitus-ohrgeraeusche-symptome-behandlung/",
       "titulo": "Tinnitus: Ursachen, Symptome und Behandlung im Überblick",
       "palavras": 3657,
-      "tempo": 0.1,
+      "tempo": 0.5,
       "kb": 136,
       "title": "Tinnitus: Ursachen, Schweregrad und Behandlung von",
       "descricao": "Tinnitus verstehen: Ohrgeräusche, Ursachen, Einteilung nach Schweregrad und Behandlung. Klar erklärt, mit Quellen und Hinweisen für den Alltag. Jetzt",
@@ -30548,27 +30288,14 @@
       "nota": 100
     },
     {
-      "url": "https://brasmed.de/innere-unruhe-symptome-ursachen-behandlung-2/",
-      "titulo": "Innere Unruhe: Symptome, Ursachen und Behandlung",
-      "palavras": 3459,
-      "tempo": 0.5,
-      "kb": 132,
-      "title": "Innere Unruhe: Ursachen erkennen und lindern",
-      "descricao": "Du fühlst dich ständig angespannt und nervös? Wir zeigen die typischen Symptome und Ursachen innerer Unruhe und welche Behandlungen Betroffenen helfen",
-      "links_internos": 7,
-      "imagens_sem_alt": 0,
-      "problemas": [],
-      "nota": 100
-    },
-    {
       "url": "https://brasmed.de/verlustangst-symptome-erkennen-und-ueberwinden/",
       "titulo": "Verlustangst: Symptome erkennen und überwinden",
-      "palavras": 4031,
-      "tempo": 0.4,
-      "kb": 135,
-      "title": "Verlustangst überwinden: Symptome und erste Schritte",
-      "descricao": "Verlustangst zeigt sich oft in Beziehungen und im Alltag. Erfahre, wie du die Symptome erkennst und welche Schritte dir helfen, mit der Angst umzugehen.",
-      "links_internos": 7,
+      "palavras": 3680,
+      "tempo": 0.6,
+      "kb": 133,
+      "title": "Verlustangst erkennen: Anzeichen, Ursachen und Hilfe",
+      "descricao": "Verlustangst erkennen: typische Symptome wie übermäßige Furcht vor dem Verlust geliebter Menschen, Ursachen, Checkliste und Wege zur Hilfe, inklusive",
+      "links_internos": 2,
       "imagens_sem_alt": 0,
       "problemas": [],
       "nota": 100
@@ -30577,7 +30304,7 @@
       "url": "https://brasmed.de/pilates-fur-anfanger-ubungen-und-vorteile/",
       "titulo": "Pilates für Anfänger: Übungen, Vorteile und der sichere Einstieg",
       "palavras": 3842,
-      "tempo": 0.4,
+      "tempo": 0.6,
       "kb": 137,
       "title": "Pilates Übungen für Anfänger: Atmung, Trainingsplan & Tipps",
       "descricao": "Pilates Übungen für Anfänger: Grundübungen, Atemtechnik, Seitlicher Unterarmstütz, Trainingstipps und ein Trainingsplan für die ersten Wochen. Mit",
@@ -30590,30 +30317,37 @@
   "velocidade": [
     {
       "url": "https://brasmed.de/",
-      "nota": 77,
-      "lcp": "3.3 s",
-      "cls": "0.211",
-      "tbt": "0 ms",
-      "fcp": "2.9 s",
+      "nota": 82,
+      "lcp": "3.4 s",
+      "cls": "0.122",
+      "tbt": "20 ms",
+      "fcp": "3.0 s",
       "dicas": [],
       "auditorias": {
-        "unsized-images": {
-          "titulo": "Image elements do not have explicit `width` and `height`",
-          "valor": null,
-          "nota": 0.5,
+        "cumulative-layout-shift": {
+          "titulo": "Cumulative Layout Shift",
+          "valor": "0.122",
+          "nota": 0.84,
           "itens": [
-            "https://brasmed.de/wp-content/uploads/2026/12/brasmed-logo_marca-5.png"
+            ""
           ]
         },
-        "render-blocking-insight": {
-          "titulo": "Render-blocking requests",
+        "network-dependency-tree-insight": {
+          "titulo": "Network dependency tree",
           "valor": null,
-          "nota": 0.5,
+          "nota": 0,
           "itens": [
-            "https://brasmed.de/wp-content/cache/min/1/wp-content/themes/generatepress/assets/css/components/font-icons.min.css?ver=1798168869",
-            "https://brasmed.de/wp-content/themes/generatepress/assets/css/mobile.min.css?ver=3.6.1",
-            "https://brasmed.de/wp-content/themes/generatepress/assets/css/style.min.css?ver=3.6.1",
-            "https://brasmed.de/wp-content/themes/generatepress/assets/css/unsemantic-grid.min.css?ver=3.6.1"
+            "",
+            "",
+            ""
+          ]
+        },
+        "cls-culprits-insight": {
+          "titulo": "Layout shift culprits",
+          "valor": null,
+          "nota": 0,
+          "itens": [
+            ""
           ]
         },
         "image-delivery-insight": {
@@ -30626,29 +30360,6 @@
             "https://brasmed.de/wp-content/uploads/2026/12/baker-zyste-symptome-ursachen-behandlung-cover-768x432.jpg"
           ]
         },
-        "cls-culprits-insight": {
-          "titulo": "Layout shift culprits",
-          "valor": null,
-          "nota": 0,
-          "itens": [
-            ""
-          ]
-        },
-        "unused-javascript": {
-          "titulo": "Reduce unused JavaScript",
-          "valor": "Est savings of 157 KiB",
-          "nota": 0,
-          "itens": [
-            "https://pagead2.googlesyndication.com/pagead/managed/js/adsense/m202612100101/show_ads_impl_fy2021.js",
-            "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2391232084773378"
-          ]
-        },
-        "largest-contentful-paint": {
-          "titulo": "Largest Contentful Paint",
-          "valor": "3.3 s",
-          "nota": 0.7,
-          "itens": []
-        },
         "cache-insight": {
           "titulo": "Use efficient cache lifetimes",
           "valor": "Est savings of 17 KiB",
@@ -30657,27 +30368,80 @@
             "https://pagead2.googlesyndication.com/pagead/managed/js/adsense/m202612100101/show_ads_impl_fy2021.js"
           ]
         },
+        "render-blocking-insight": {
+          "titulo": "Render-blocking requests",
+          "valor": null,
+          "nota": 0.5,
+          "itens": [
+            "https://brasmed.de/wp-content/cache/min/1/wp-content/themes/generatepress/assets/css/components/font-icons.min.css?ver=1798254792",
+            "https://brasmed.de/wp-content/themes/generatepress/assets/css/style.min.css?ver=3.6.1",
+            "https://brasmed.de/wp-content/themes/generatepress/assets/css/mobile.min.css?ver=3.6.1",
+            "https://brasmed.de/wp-content/themes/generatepress/assets/css/unsemantic-grid.min.css?ver=3.6.1"
+          ]
+        },
         "first-contentful-paint": {
           "titulo": "First Contentful Paint",
-          "valor": "2.9 s",
-          "nota": 0.51,
+          "valor": "3.0 s",
+          "nota": 0.49,
           "itens": []
         },
-        "cumulative-layout-shift": {
-          "titulo": "Cumulative Layout Shift",
-          "valor": "0.211",
-          "nota": 0.59,
+        "layout-shifts": {
+          "titulo": "Avoid large layout shifts",
+          "valor": "1 layout shift found",
+          "nota": 0,
+          "itens": [
+            "<div data-rocket-location-hash=\"8ba7ff4f31300d8fe3b33f1973b49175\" class=\"site grid-container container hfeed grid-parent\" id=\"page\">"
+          ]
+        },
+        "unused-javascript": {
+          "titulo": "Reduce unused JavaScript",
+          "valor": "Est savings of 244 KiB",
+          "nota": 0,
+          "itens": [
+            "https://pagead2.googlesyndication.com/pagead/managed/js/adsense/m202612100101/show_ads_impl_fy2021.js",
+            "https://www.googletagmanager.com/gtag/js?id=G-5D5YSQTVW5",
+            "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2391232084773378"
+          ]
+        },
+        "largest-contentful-paint": {
+          "titulo": "Largest Contentful Paint",
+          "valor": "3.4 s",
+          "nota": 0.68,
+          "itens": []
+        },
+        "unsized-images": {
+          "titulo": "Image elements do not have explicit `width` and `height`",
+          "valor": null,
+          "nota": 0.5,
+          "itens": [
+            "https://brasmed.de/wp-content/uploads/2026/12/brasmed-logo_marca-5.png"
+          ]
+        }
+      }
+    },
+    {
+      "url": "https://brasmed.de/tinnitus-ohrgeraeusche-symptome-behandlung/",
+      "nota": 72,
+      "lcp": "3.7 s",
+      "cls": "0.22",
+      "tbt": "30 ms",
+      "fcp": "3.2 s",
+      "dicas": [],
+      "auditorias": {
+        "forced-reflow-insight": {
+          "titulo": "Forced reflow",
+          "valor": null,
+          "nota": 0,
           "itens": [
             ""
           ]
         },
-        "layout-shifts": {
-          "titulo": "Avoid large layout shifts",
-          "valor": "2 layout shifts found",
-          "nota": 0,
+        "cache-insight": {
+          "titulo": "Use efficient cache lifetimes",
+          "valor": "Est savings of 17 KiB",
+          "nota": 0.5,
           "itens": [
-            "<div class=\"entry-content\" itemprop=\"text\">",
-            "<div data-rocket-location-hash=\"8ba7ff4f31300d8fe3b33f1973b49175\" class=\"site grid-container container hfeed grid-parent\" id=\"page\">"
+            "https://pagead2.googlesyndication.com/pagead/managed/js/adsense/m202612100101/show_ads_impl_fy2021.js"
           ]
         },
         "network-dependency-tree-insight": {
@@ -30689,48 +30453,22 @@
             "",
             ""
           ]
-        }
-      }
-    },
-    {
-      "url": "https://brasmed.de/tinnitus-ohrgeraeusche-symptome-behandlung/",
-      "nota": 73,
-      "lcp": "3.6 s",
-      "cls": "0.22",
-      "tbt": "0 ms",
-      "fcp": "3.1 s",
-      "dicas": [],
-      "auditorias": {
-        "cache-insight": {
-          "titulo": "Use efficient cache lifetimes",
-          "valor": "Est savings of 17 KiB",
-          "nota": 0.5,
-          "itens": [
-            "https://pagead2.googlesyndication.com/pagead/managed/js/adsense/m202612100101/show_ads_impl_fy2021.js"
-          ]
         },
-        "cls-culprits-insight": {
-          "titulo": "Layout shift culprits",
-          "valor": null,
+        "unused-javascript": {
+          "titulo": "Reduce unused JavaScript",
+          "valor": "Est savings of 225 KiB",
           "nota": 0,
           "itens": [
-            ""
+            "https://pagead2.googlesyndication.com/pagead/managed/js/adsense/m202612100101/show_ads_impl_fy2021.js",
+            "https://www.googletagmanager.com/gtag/js?id=G-5D5YSQTVW5",
+            "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2391232084773378"
           ]
         },
         "largest-contentful-paint": {
           "titulo": "Largest Contentful Paint",
-          "valor": "3.6 s",
-          "nota": 0.61,
+          "valor": "3.7 s",
+          "nota": 0.58,
           "itens": []
-        },
-        "image-delivery-insight": {
-          "titulo": "Improve image delivery",
-          "valor": "Est savings of 21 KiB",
-          "nota": 0.5,
-          "itens": [
-            "https://brasmed.de/wp-content/uploads/2026/12/brasmed-logo_marca-5.png",
-            "https://brasmed.de/wp-content/uploads/2026/12/tinnitus-ohrgeraeusche-symptome-behandlung-1-6.jpg"
-          ]
         },
         "unsized-images": {
           "titulo": "Image elements do not have explicit `width` and `height`",
@@ -30740,29 +30478,24 @@
             "https://brasmed.de/wp-content/uploads/2026/12/brasmed-logo_marca-5.png"
           ]
         },
-        "network-dependency-tree-insight": {
-          "titulo": "Network dependency tree",
+        "render-blocking-insight": {
+          "titulo": "Render-blocking requests",
           "valor": null,
-          "nota": 0,
+          "nota": 0.5,
           "itens": [
-            "",
-            "",
-            ""
+            "https://brasmed.de/wp-content/cache/min/1/wp-content/themes/generatepress/assets/css/components/font-icons.min.css?ver=1798254792",
+            "https://brasmed.de/wp-content/themes/generatepress/assets/css/mobile.min.css?ver=3.6.1",
+            "https://brasmed.de/wp-content/themes/generatepress/assets/css/unsemantic-grid.min.css?ver=3.6.1",
+            "https://brasmed.de/wp-content/themes/generatepress/assets/css/style.min.css?ver=3.6.1"
           ]
         },
-        "first-contentful-paint": {
-          "titulo": "First Contentful Paint",
-          "valor": "3.1 s",
-          "nota": 0.46,
-          "itens": []
-        },
-        "unused-javascript": {
-          "titulo": "Reduce unused JavaScript",
-          "valor": "Est savings of 157 KiB",
-          "nota": 0,
+        "image-delivery-insight": {
+          "titulo": "Improve image delivery",
+          "valor": "Est savings of 21 KiB",
+          "nota": 0.5,
           "itens": [
-            "https://pagead2.googlesyndication.com/pagead/managed/js/adsense/m202612100101/show_ads_impl_fy2021.js",
-            "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2391232084773378"
+            "https://brasmed.de/wp-content/uploads/2026/12/brasmed-logo_marca-5.png",
+            "https://brasmed.de/wp-content/uploads/2026/12/tinnitus-ohrgeraeusche-symptome-behandlung-1-6.jpg"
           ]
         },
         "cumulative-layout-shift": {
@@ -30781,8 +30514,90 @@
             "<div data-rocket-location-hash=\"8ba7ff4f31300d8fe3b33f1973b49175\" class=\"site grid-container container hfeed grid-parent\" id=\"page\">"
           ]
         },
+        "cls-culprits-insight": {
+          "titulo": "Layout shift culprits",
+          "valor": null,
+          "nota": 0,
+          "itens": [
+            ""
+          ]
+        },
+        "first-contentful-paint": {
+          "titulo": "First Contentful Paint",
+          "valor": "3.2 s",
+          "nota": 0.42,
+          "itens": []
+        }
+      }
+    },
+    {
+      "url": "https://brasmed.de/vitamine-fuer-die-augen/",
+      "nota": 75,
+      "lcp": "3.2 s",
+      "cls": "0.232",
+      "tbt": "20 ms",
+      "fcp": "3.2 s",
+      "dicas": [],
+      "auditorias": {
+        "largest-contentful-paint": {
+          "titulo": "Largest Contentful Paint",
+          "valor": "3.2 s",
+          "nota": 0.73,
+          "itens": []
+        },
+        "unsized-images": {
+          "titulo": "Image elements do not have explicit `width` and `height`",
+          "valor": null,
+          "nota": 0.5,
+          "itens": [
+            "https://brasmed.de/wp-content/uploads/2026/12/brasmed-logo_marca-5.png"
+          ]
+        },
+        "cache-insight": {
+          "titulo": "Use efficient cache lifetimes",
+          "valor": "Est savings of 17 KiB",
+          "nota": 0.5,
+          "itens": [
+            "https://pagead2.googlesyndication.com/pagead/managed/js/adsense/m202612100101/show_ads_impl_fy2021.js"
+          ]
+        },
+        "network-dependency-tree-insight": {
+          "titulo": "Network dependency tree",
+          "valor": null,
+          "nota": 0,
+          "itens": [
+            "",
+            "",
+            ""
+          ]
+        },
+        "unused-javascript": {
+          "titulo": "Reduce unused JavaScript",
+          "valor": "Est savings of 157 KiB",
+          "nota": 0,
+          "itens": [
+            "https://pagead2.googlesyndication.com/pagead/managed/js/adsense/m202612100101/show_ads_impl_fy2021.js",
+            "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2391232084773378"
+          ]
+        },
         "forced-reflow-insight": {
           "titulo": "Forced reflow",
+          "valor": null,
+          "nota": 0,
+          "itens": [
+            ""
+          ]
+        },
+        "image-delivery-insight": {
+          "titulo": "Improve image delivery",
+          "valor": "Est savings of 13 KiB",
+          "nota": 0.5,
+          "itens": [
+            "https://brasmed.de/wp-content/uploads/2026/12/brasmed-logo_marca-5.png"
+          ]
+        },
+        "cls-culprits-insight": {
+          "titulo": "Layout shift culprits",
           "valor": null,
           "nota": 0,
           "itens": [
@@ -30796,117 +30611,31 @@
           "itens": [
             "https://brasmed.de/wp-content/themes/generatepress/assets/css/mobile.min.css?ver=3.6.1",
             "https://brasmed.de/wp-content/themes/generatepress/assets/css/style.min.css?ver=3.6.1",
-            "https://brasmed.de/wp-content/cache/min/1/wp-content/themes/generatepress/assets/css/components/font-icons.min.css?ver=1798168869",
+            "https://brasmed.de/wp-content/cache/min/1/wp-content/themes/generatepress/assets/css/components/font-icons.min.css?ver=1798254792",
             "https://brasmed.de/wp-content/themes/generatepress/assets/css/unsemantic-grid.min.css?ver=3.6.1"
-          ]
-        }
-      }
-    },
-    {
-      "url": "https://brasmed.de/vitamine-fuer-die-augen/",
-      "nota": 76,
-      "lcp": "3.1 s",
-      "cls": "0.22",
-      "tbt": "20 ms",
-      "fcp": "3.1 s",
-      "dicas": [],
-      "auditorias": {
-        "image-delivery-insight": {
-          "titulo": "Improve image delivery",
-          "valor": "Est savings of 13 KiB",
-          "nota": 0.5,
-          "itens": [
-            "https://brasmed.de/wp-content/uploads/2026/12/brasmed-logo_marca-5.png"
-          ]
-        },
-        "cache-insight": {
-          "titulo": "Use efficient cache lifetimes",
-          "valor": "Est savings of 17 KiB",
-          "nota": 0.5,
-          "itens": [
-            "https://pagead2.googlesyndication.com/pagead/managed/js/adsense/m202612100101/show_ads_impl_fy2021.js"
-          ]
-        },
-        "cls-culprits-insight": {
-          "titulo": "Layout shift culprits",
-          "valor": null,
-          "nota": 0,
-          "itens": [
-            ""
-          ]
-        },
-        "unsized-images": {
-          "titulo": "Image elements do not have explicit `width` and `height`",
-          "valor": null,
-          "nota": 0.5,
-          "itens": [
-            "https://brasmed.de/wp-content/uploads/2026/12/brasmed-logo_marca-5.png"
-          ]
-        },
-        "forced-reflow-insight": {
-          "titulo": "Forced reflow",
-          "valor": null,
-          "nota": 0,
-          "itens": [
-            ""
-          ]
-        },
-        "cumulative-layout-shift": {
-          "titulo": "Cumulative Layout Shift",
-          "valor": "0.22",
-          "nota": 0.56,
-          "itens": [
-            ""
-          ]
-        },
-        "largest-contentful-paint": {
-          "titulo": "Largest Contentful Paint",
-          "valor": "3.1 s",
-          "nota": 0.74,
-          "itens": []
-        },
-        "render-blocking-insight": {
-          "titulo": "Render-blocking requests",
-          "valor": null,
-          "nota": 0.5,
-          "itens": [
-            "https://brasmed.de/wp-content/cache/min/1/wp-content/themes/generatepress/assets/css/components/font-icons.min.css?ver=1798168869",
-            "https://brasmed.de/wp-content/themes/generatepress/assets/css/style.min.css?ver=3.6.1",
-            "https://brasmed.de/wp-content/themes/generatepress/assets/css/unsemantic-grid.min.css?ver=3.6.1",
-            "https://brasmed.de/wp-content/themes/generatepress/assets/css/mobile.min.css?ver=3.6.1"
-          ]
-        },
-        "layout-shifts": {
-          "titulo": "Avoid large layout shifts",
-          "valor": "1 layout shift found",
-          "nota": 0,
-          "itens": [
-            "<div data-rocket-location-hash=\"8ba7ff4f31300d8fe3b33f1973b49175\" class=\"site grid-container container hfeed grid-parent\" id=\"page\">"
           ]
         },
         "first-contentful-paint": {
           "titulo": "First Contentful Paint",
-          "valor": "3.1 s",
-          "nota": 0.45,
+          "valor": "3.2 s",
+          "nota": 0.44,
           "itens": []
         },
-        "unused-javascript": {
-          "titulo": "Reduce unused JavaScript",
-          "valor": "Est savings of 157 KiB",
-          "nota": 0,
+        "cumulative-layout-shift": {
+          "titulo": "Cumulative Layout Shift",
+          "valor": "0.232",
+          "nota": 0.54,
           "itens": [
-            "https://pagead2.googlesyndication.com/pagead/managed/js/adsense/m202612100101/show_ads_impl_fy2021.js",
-            "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2391232084773378"
+            ""
           ]
         },
-        "network-dependency-tree-insight": {
-          "titulo": "Network dependency tree",
-          "valor": null,
+        "layout-shifts": {
+          "titulo": "Avoid large layout shifts",
+          "valor": "2 layout shifts found",
           "nota": 0,
           "itens": [
-            "",
-            "",
-            ""
+            "<main class=\"site-main\" id=\"main\">",
+            "<div data-rocket-location-hash=\"8ba7ff4f31300d8fe3b33f1973b49175\" class=\"site grid-container container hfeed grid-parent\" id=\"page\">"
           ]
         }
       }

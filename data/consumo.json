@@ -1,19 +1,19 @@
 {
-  "atualizado": "2026-12-25T21:06:08-03:00",
+  "atualizado": "2026-12-26T02:02:59-03:00",
   "claude": {
-    "mes": 68.3332,
-    "hoje": 0,
-    "chamadas_mes": 11498,
-    "buscas_web_mes": 3658,
+    "mes": 69.1198,
+    "hoje": 0.7866,
+    "chamadas_mes": 11683,
+    "buscas_web_mes": 3673,
     "por_tarefa": {
-      "pesquisa": 13.1178,
+      "pesquisa": 13.2375,
       "briefing": 9.6452,
       "amazon-asin": 8.9609,
-      "escrita": 7.9605,
-      "amazon-pesquisa": 5.6738,
+      "escrita": 8.1469,
+      "amazon-pesquisa": 5.7218,
       "backlinks-busca": 4.0589,
-      "links-fonte": 3.6337,
-      "revisao": 3.4323
+      "links-fonte": 3.6567,
+      "revisao": 3.4757
     },
     "por_dia": {
       "2026-12-02": 1.9454,
@@ -35,9 +35,10 @@
       "2026-12-20": 0.8672,
       "2026-12-21": 1.0631,
       "2026-12-24": 1.1485,
-      "2026-12-25": 1.0871
+      "2026-12-25": 1.0871,
+      "2026-12-26": 0.7866
     },
-    "total_registrado": 68.3332,
+    "total_registrado": 69.1198,
     "limites": {
       "diario": 15,
       "mensal": 80,
@@ -53,8 +54,8 @@
       "base": 11.9998,
       "data": "2026-12-06T00:06:08.200Z"
     },
-    "gasto_desde_recarga": 56.3334,
-    "saldo_estimado": -50.37
+    "gasto_desde_recarga": 57.12,
+    "saldo_estimado": -51.16
   },
   "dataforseo": {
     "conectado": true,
@@ -68,7 +69,7 @@
         "pesquisa": 3.0
       },
       "hoje": {
-        "dia": "2026-12-25",
+        "dia": "2026-12-26",
         "total": 0.0,
         "pesquisa": 0.0,
         "chamadas": 0,
@@ -79,15 +80,15 @@
     }
   },
   "neuronwriter": {
-    "usados": 38,
+    "usados": 51,
     "limite": 75
   },
   "github": {
-    "usados": 11493,
+    "usados": 11500,
     "limite_sistema": 16000,
     "incluidos": 3000,
-    "excedente_min": 8493,
-    "excedente_usd": 50.96,
+    "excedente_min": 8500,
+    "excedente_usd": 51.0,
     "por_acao": {
       "antes do controle": 2750,
       "status": 25,
@@ -104,7 +105,7 @@
       "aluguel-estrategia": 4,
       "aluguel-relatorio": 7,
       "dominio": 4,
-      "schedule": 1728,
+      "schedule": 1735,
       "aluguel-conectar": 24,
       "aluguel-landing": 12,
       "lead-config": 8,

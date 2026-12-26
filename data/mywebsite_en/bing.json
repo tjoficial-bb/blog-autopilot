@@ -1,12 +1,7 @@
 {
-  "atualizado": "2026-12-25T13:14:50",
+  "atualizado": "2026-12-26T03:56:04",
   "site": "https://mywebsiteofficial.com/",
   "serie": [
-    {
-      "data": "2026-09-25",
-      "cliques": 0,
-      "impressoes": 0
-    },
     {
       "data": "2026-09-26",
       "cliques": 0,
@@ -451,6 +446,11 @@
       "data": "2026-12-23",
       "cliques": 0,
       "impressoes": 0
+    },
+    {
+      "data": "2026-12-24",
+      "cliques": 0,
+      "impressoes": 0
     }
   ],
   "totais": {
@@ -492,6 +492,13 @@
       "cliques": 0,
       "impressoes": 1,
       "posicao": 9.0,
+      "ctr": 0.0
+    },
+    {
+      "keyword": "how do i get rid of dry eyes naturally",
+      "cliques": 0,
+      "impressoes": 1,
+      "posicao": 5.0,
       "ctr": 0.0
     }
   ],
@@ -537,6 +544,13 @@
       "cliques": 0,
       "impressoes": 1,
       "posicao": 9
+    },
+    {
+      "data": "2026-12-25",
+      "keyword": "how do i get rid of dry eyes naturally",
+      "cliques": 0,
+      "impressoes": 1,
+      "posicao": 5
     }
   ],
   "paginas_dia": [
@@ -603,16 +617,16 @@
     }
   ],
   "rastreamento": {
-    "data": "2026-12-24",
+    "data": "2026-12-25",
     "paginas_no_indice": 71,
-    "rastreadas": 21,
-    "erros": 6,
+    "rastreadas": 13,
+    "erros": 0,
     "bloqueadas_robots": 0,
     "links_recebidos": 5
   },
   "cota_envio": {
     "__type": "UrlSubmissionQuota:#Microsoft.Bing.Webmaster.Api",
-    "DailyQuota": 47,
-    "MonthlyQuota": 647
+    "DailyQuota": 100,
+    "MonthlyQuota": 600
   }
 }
