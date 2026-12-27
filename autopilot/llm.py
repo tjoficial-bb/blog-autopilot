@@ -139,7 +139,7 @@ def structured(
     *,
     system: str = "",
     model: str = "claude-haiku-5-5",
-    max_tokens: int = 16000,
+    max_tokens: int = 32000,
     tag: str = "",
 ) -> dict[str, Any]:
     """Pede ao Claude uma resposta que segue exatamente o JSON schema dado."""

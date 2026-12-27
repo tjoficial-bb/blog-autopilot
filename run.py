@@ -2521,7 +2521,7 @@ def main() -> None:
             _feitos_hoje = 0
             _pg2.marcar(blog, "diario", f"Artigos de hoje", 0, n_hoje)
             for _ in range(n_hoje):
-                for tentativa in range(4):  # tema repetido (canibalizacao) ja saiu da fila: tenta o proximo
+                for tentativa in range(12):  # tema repetido (canibalizacao) ja saiu da fila: tenta o proximo
                     try:
                         rep = run_one(blog)
                         print(f"[{key}] OK -> {rep.get('url') or rep['slug']} (nota {rep['neuron_score']})")
@@ -2529,7 +2529,7 @@ def main() -> None:
                         _pg2.marcar(blog, "diario", "Artigos de hoje", _feitos_hoje, n_hoje, estado="concluido" if _feitos_hoje >= n_hoje else "rodando")
                         break
                     except Exception as e:  # noqa: BLE001
-                        if "mesma intencao de busca" in str(e) and tentativa < 3:
+                        if "mesma intencao de busca" in str(e) and tentativa < 11:
                             print(f"[{key}] tema repetido, tentando o proximo: {str(e)[:120]}")
                             continue
                         failed = True
