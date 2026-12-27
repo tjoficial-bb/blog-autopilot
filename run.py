@@ -1427,6 +1427,24 @@ def main() -> None:
             _r = _wp.session.post(f"{_base}/{_pid}", json={"slug": _slug}, timeout=60)
             print(f"[{key}] slug novo: {_r.status_code} {_r.json().get('link', '')}", flush=True)
         raise SystemExit(0)
+    if args.acao == "https-teste" and (args.kw or "") == "rascunhos-claims":  # lista rascunhos de posts e as frases de promessa proibida de cada um
+        from autopilot.wordpress import WordPress as _WP7
+        from autopilot import compliance as _cp3
+        for key, b in blogs.items():
+            if key == "desentupebh" or (args.blog not in (None, "", "todos") and key != args.blog):
+                continue
+            try:
+                _wp = _WP7(b)
+                _l = _wp.session.get(f"{b.url.rstrip('/')}/wp-json/wp/v2/posts", params={"status": "draft", "per_page": 50, "context": "edit", "orderby": "date", "order": "desc"}, timeout=90).json()
+                for _p in _l:
+                    _html = (_p.get("content") or {}).get("raw") or ""
+                    _t = re.sub(r"<[^>]+>", "", (_p.get("title") or {}).get("raw") or "")[:70]
+                    for _h in _cp3.banned_claims(_html, getattr(b, "language", None) or "en")[:3]:
+                        print(f"[{key}] #{_p['id']} {_p['date'][:10]} {_t} | CLAIM: {_h[:150]}", flush=True)
+                    print(f"[{key}] #{_p['id']} {_p['date'][:10]} {_t} | palavras={len(_html.split())}", flush=True)
+            except Exception as e:  # noqa: BLE001
+                print(f"[{key}] erro rascunhos: {str(e)[:150]}")
+        raise SystemExit(0)
     if args.acao == "https-teste" and (args.kw or "") == "dedup-paginas":  # manda para a lixeira copias -2/-3 de paginas criadas hoje por engano
         from autopilot.wordpress import WordPress as _WP2
         from datetime import date as _d
