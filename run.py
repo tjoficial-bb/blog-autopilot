@@ -1446,6 +1446,45 @@ def main() -> None:
             except Exception as e:  # noqa: BLE001
                 print(f"[{key}] erro rascunhos: {str(e)[:150]}")
         raise SystemExit(0)
+    if args.acao == "https-teste" and (args.kw or "") in ("idioma-checar", "sitemap-dup"):  # posts em idioma errado e sitemaps duplicados no Search Console
+        from autopilot import seo_data as _sd2
+        from autopilot.wordpress import WordPress as _WP8
+        import sys as _sys2; _sys2.stdout.reconfigure(line_buffering=True)
+        _SW = {"en": "the and of to in is for with that your you are this", "de": "der die und das ist nicht mit für von den ein eine zu auf",
+               "fr": "le la les des et est pour une dans que qui pas sur avec", "es": "el la los las y es para una con que por del en",
+               "pl": "i w nie na to jest się z do jak dla lub przez oraz", "pt": "o a os as e é para uma com que por do da em não"}
+        _lg = {"brasmed": "de", "brasmed_fr": "fr", "brasmed_es": "es", "brasmed_pl": "pl", "brasmed_mx": "es", "mywebsite_en": "en", "thedogbehaviorexpert": "en"}
+        for key, b in blogs.items():
+            if key == "desentupebh" or (args.blog not in (None, "", "todos") and key != args.blog):
+                continue
+            try:
+                if args.kw == "sitemap-dup":
+                    _svc = _sd2._gsc()
+                    _prop = b.gsc_property
+                    _sms = [x.get("path") for x in (_svc.sitemaps().list(siteUrl=_prop).execute().get("sitemap") or [])]
+                    print(f"[{key}] sitemaps: {_sms}", flush=True)
+                    if len(_sms) > 1 and any("wp-sitemap" in x for x in _sms) and any("wp-sitemap" not in x for x in _sms):
+                        for x in _sms:
+                            if "wp-sitemap" in x:
+                                try:
+                                    _svc.sitemaps().delete(siteUrl=_prop, feedpath=x).execute()
+                                    print(f"[{key}] removido do GSC: {x}", flush=True)
+                                except Exception as e:  # noqa: BLE001
+                                    print(f"[{key}] nao removi {x}: {str(e)[:120]}", flush=True)
+                    continue
+                _lang = _lg.get(key, "en")
+                for p_ in _WP8(b).all_posts():
+                    _txt = re.sub(r"<[^>]+>", " ", ((p_.get("title") or {}).get("rendered", "") + " " + (p_.get("content") or {}).get("rendered", ""))[:6000]).lower()
+                    _w = re.findall(r"[a-zà-ž]+", _txt)
+                    if len(_w) < 40:
+                        continue
+                    _sc = {l: sum(1 for x in _w if x in set(sw.split())) for l, sw in _SW.items()}
+                    _best = max(_sc, key=_sc.get)
+                    if _best != _lang and _sc[_best] > _sc[_lang] * 1.5:
+                        print(f"[{key}] IDIOMA {_best} (esperado {_lang}) id={p_['id']} {p_['link']}", flush=True)
+            except Exception as e:  # noqa: BLE001
+                print(f"[{key}] erro: {str(e)[:150]}", flush=True)
+        raise SystemExit(0)
     if args.acao == "https-teste" and (args.kw or "") == "dedup-paginas":  # manda para a lixeira copias -2/-3 de paginas criadas hoje por engano
         from autopilot.wordpress import WordPress as _WP2
         from datetime import date as _d
