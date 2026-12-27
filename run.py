@@ -1485,6 +1485,21 @@ def main() -> None:
             except Exception as e:  # noqa: BLE001
                 print(f"[{key}] erro: {str(e)[:150]}", flush=True)
         raise SystemExit(0)
+    if args.acao == "https-teste" and (args.kw or "").startswith("idioma-remover:"):  # idioma-remover:slug=URL_destino,slug=URL_destino -> lixeira + 301
+        from autopilot.wordpress import WordPress as _WP9
+        _pares = [x.split("=", 1) for x in (args.kw or "").split(":", 1)[1].split(",") if "=" in x]
+        for key, b in blogs.items():
+            if key != args.blog:
+                continue
+            _wp = _WP9(b)
+            _base = b.url.rstrip("/")
+            for _slug, _dest in _pares:
+                _l = _wp.session.get(f"{_base}/wp-json/wp/v2/posts", params={"slug": _slug, "status": "publish", "_fields": "id,link"}, timeout=60).json()
+                for _o in _l:
+                    _red = _wp.session.post(f"{_base}/wp-json/autopilot/v1/redirects", json={"add": {_o["link"]: _dest}}, timeout=60)
+                    _del = _wp.session.delete(f"{_base}/wp-json/wp/v2/posts/{_o['id']}", timeout=60)
+                    print(f"[{key}] {_slug}: redirect {_red.status_code}, lixeira {_del.status_code} -> {_dest}", flush=True)
+        raise SystemExit(0)
     if args.acao == "https-teste" and (args.kw or "") == "dedup-paginas":  # manda para a lixeira copias -2/-3 de paginas criadas hoje por engano
         from autopilot.wordpress import WordPress as _WP2
         from datetime import date as _d
