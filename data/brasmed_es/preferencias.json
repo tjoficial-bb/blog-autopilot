@@ -1,43 +1,47 @@
 {
- "publicar_novos_direto": true,
- "aplicar_melhorias_direto": false,
- "weekdays": [
-  0,
-  1,
-  2,
-  3,
-  4,
-  5,
-  6
- ],
- "refresh_weekdays": [
-  6
- ],
- "posts_por_dia": 2,
- "cta_estilo": "ambos",
- "aprovar_auto": true,
- "trava_qualidade": true,
- "nota_minima": 70,
- "palavras_minimas": 1500,
- "semanal_links": true,
- "consertar_links": true,
- "semanal_concorrencia": true,
- "semanal_backlinks": true,
- "backlinks_auto": false,
- "backlinks_auto_limite": 5,
- "amazon_tag": "",
- "amazon_boxes": true,
- "tipo_site": "info",
- "areas_extra": [],
- "layout_digital": "auto",
- "layout_pagina": "bridge",
- "layout_home": "portal",
- "home_page_id": 216,
- "tema_modelo": "natureza",
- "logo": {
-  "cor": "#E11D2E",
-  "cor2": "#FFC300",
-  "estilo": "mono"
- },
- "email_contato": "sac@brasmed.es"
+  "publicar_novos_direto": true,
+  "aplicar_melhorias_direto": false,
+  "weekdays": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "refresh_weekdays": [
+    6
+  ],
+  "posts_por_dia": 2,
+  "cta_estilo": "ambos",
+  "aprovar_auto": true,
+  "trava_qualidade": true,
+  "nota_minima": 70,
+  "palavras_minimas": 1500,
+  "semanal_links": true,
+  "consertar_links": true,
+  "semanal_concorrencia": true,
+  "semanal_backlinks": true,
+  "backlinks_auto": false,
+  "backlinks_auto_limite": 5,
+  "amazon_tag": "",
+  "amazon_boxes": true,
+  "tipo_site": "info",
+  "areas_extra": [],
+  "layout_digital": "auto",
+  "layout_pagina": "bridge",
+  "layout_home": "portal",
+  "home_page_id": 216,
+  "tema_modelo": "natureza",
+  "logo": {
+    "cor": "#E11D2E",
+    "cor2": "#FFC300",
+    "estilo": "mono"
+  },
+  "email_contato": "sac@brasmed.es",
+  "serp": {
+    "titulo": "Brasmed | Información médica fiable sobre salud",
+    "descricao": "Encuentra información médica clara sobre medicamentos, síntomas y tratamientos, redactada para pacientes y consumidores de salud en España. Lee nuestras guías"
+  }
 }
