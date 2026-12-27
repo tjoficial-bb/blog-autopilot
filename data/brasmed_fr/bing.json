@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-26T03:26:58",
+  "atualizado": "2026-12-27T01:00:22",
   "site": "https://brasmed.fr/",
   "serie": [
     {
@@ -391,6 +391,11 @@
       "data": "2026-12-24",
       "cliques": 0,
       "impressoes": 0
+    },
+    {
+      "data": "2026-12-25",
+      "cliques": 0,
+      "impressoes": 0
     }
   ],
   "totais": {
@@ -407,13 +412,6 @@
       "ctr": 0.0
     },
     {
-      "keyword": "différence significative haute concentration glucose",
-      "cliques": 0,
-      "impressoes": 1,
-      "posicao": 6.0,
-      "ctr": 0.0
-    },
-    {
       "keyword": "tinnitus vs acouphènes",
       "cliques": 0,
       "impressoes": 1,
@@ -422,6 +420,13 @@
     },
     {
       "keyword": "tinnitus vs acouphèbnes",
+      "cliques": 0,
+      "impressoes": 1,
+      "posicao": 6.0,
+      "ctr": 0.0
+    },
+    {
+      "keyword": "différence significative haute concentration glucose",
       "cliques": 0,
       "impressoes": 1,
       "posicao": 6.0,
@@ -438,13 +443,6 @@
     },
     {
       "data": "2026-12-18",
-      "keyword": "différence significative haute concentration glucose",
-      "cliques": 0,
-      "impressoes": 1,
-      "posicao": 6
-    },
-    {
-      "data": "2026-12-18",
       "keyword": "tinnitus vs acouphènes",
       "cliques": 0,
       "impressoes": 1,
@@ -453,6 +451,13 @@
     {
       "data": "2026-12-18",
       "keyword": "tinnitus vs acouphèbnes",
+      "cliques": 0,
+      "impressoes": 1,
+      "posicao": 6
+    },
+    {
+      "data": "2026-12-18",
+      "keyword": "différence significative haute concentration glucose",
       "cliques": 0,
       "impressoes": 1,
       "posicao": 6
@@ -489,16 +494,16 @@
     }
   ],
   "rastreamento": {
-    "data": "2026-12-25",
-    "paginas_no_indice": 14,
-    "rastreadas": 3,
-    "erros": 2,
+    "data": "2026-12-26",
+    "paginas_no_indice": 13,
+    "rastreadas": 2,
+    "erros": 1,
     "bloqueadas_robots": 0,
     "links_recebidos": 12
   },
   "cota_envio": {
     "__type": "UrlSubmissionQuota:#Microsoft.Bing.Webmaster.Api",
     "DailyQuota": 100,
-    "MonthlyQuota": 600
+    "MonthlyQuota": 500
   }
 }

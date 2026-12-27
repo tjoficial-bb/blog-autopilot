@@ -1,6 +1,6 @@
 {
   "blog": "brasmed_pl",
-  "atualizado": "2026-12-25T13:09:51",
+  "atualizado": "2026-12-27T01:13:14",
   "fonte": "search_console",
   "avisos": [
     "DataForSEO: DataForSEO dataforseo_labs/google/ranked_keywords/live: HTTP 402 {\"version\":\"0.1.20261210\",\"status_code\":20000,\"status_message\":\"Ok.\",\"time\":\"0 sec.\",\"cost\":0,\"tasks_count\":1,\"tasks_error\":1,\"tasks\":["
@@ -11,8 +11,8 @@
     "sitemaps": [
       {
         "url": "https://brasmed.pl/wp-sitemap.xml",
-        "enviado": "2026-12-25T03:45:07.965Z",
-        "lido": "2026-12-25T03:45:08.975Z",
+        "enviado": "2026-12-26T05:02:39.800Z",
+        "lido": "2026-12-26T05:02:40.950Z",
         "erros": 0,
         "avisos": 0
       }
@@ -21,7 +21,7 @@
       {
         "url": "https://brasmed.pl/fortuflex-vs-hondro-sol-porownanie/",
         "veredito": "NEUTRAL",
-        "estado": "Discovered - currently not indexed",
+        "estado": "URL is unknown to Google",
         "ultimo_rastreio": null
       },
       {
@@ -56,8 +56,8 @@
       },
       {
         "url": "https://brasmed.pl/dna-moczanowa-bol-kolana-przyczyny-objawy/",
-        "veredito": "PASS",
-        "estado": "Submitted and indexed",
+        "veredito": "NEUTRAL",
+        "estado": "Crawled - currently not indexed",
         "ultimo_rastreio": "2026-12-16T22:02:25Z"
       },
       {
@@ -86,8 +86,8 @@
       },
       {
         "url": "https://brasmed.pl/hemoroidy-objawy/",
-        "veredito": "NEUTRAL",
-        "estado": "Crawled - currently not indexed",
+        "veredito": "PASS",
+        "estado": "Submitted and indexed",
         "ultimo_rastreio": "2026-12-16T22:33:37Z"
       },
       {
@@ -104,8 +104,8 @@
       },
       {
         "url": "https://brasmed.pl/cwiczenia-na-bolace-kolana/",
-        "veredito": "NEUTRAL",
-        "estado": "Crawled - currently not indexed",
+        "veredito": "PASS",
+        "estado": "Submitted and indexed",
         "ultimo_rastreio": "2026-12-17T10:38:49Z"
       },
       {
@@ -129,7 +129,7 @@
       {
         "url": "https://brasmed.pl/poradniki-zakupowe-2027/",
         "veredito": "NEUTRAL",
-        "estado": "URL is unknown to Google",
+        "estado": "Discovered - currently not indexed",
         "ultimo_rastreio": null
       },
       {
@@ -225,13 +225,13 @@
       {
         "url": "https://brasmed.pl/grzybica-po-antybiotyku-przyczyny-leczenie/",
         "veredito": "NEUTRAL",
-        "estado": "URL is unknown to Google",
+        "estado": "Discovered - currently not indexed",
         "ultimo_rastreio": null
       },
       {
         "url": "https://brasmed.pl/bol-przy-wyproznianiu-przyczyny/",
         "veredito": "NEUTRAL",
-        "estado": "Discovered - currently not indexed",
+        "estado": "URL is unknown to Google",
         "ultimo_rastreio": null
       },
       {
@@ -249,7 +249,7 @@
       {
         "url": "https://brasmed.pl/zmeczone-oczy-od-ekranu-jak-ulzyc/",
         "veredito": "NEUTRAL",
-        "estado": "URL is unknown to Google",
+        "estado": "Discovered - currently not indexed",
         "ultimo_rastreio": null
       },
       {
@@ -278,14 +278,42 @@
       },
       {
         "url": "https://brasmed.pl/zdrowie-oczu-na-co-dzien/",
+        "veredito": "PASS",
+        "estado": "Submitted and indexed",
+        "ultimo_rastreio": "2026-12-25T23:02:33Z"
+      },
+      {
+        "url": "https://brasmed.pl/jak-zapobiegac-grzybicy-stop-na-basenie-i-silowni/",
         "veredito": "NEUTRAL",
-        "estado": "URL is unknown to Google",
+        "estado": "Discovered - currently not indexed",
+        "ultimo_rastreio": null
+      },
+      {
+        "url": "https://brasmed.pl/glukozamina-chondroityna-czy-warto-brac/",
+        "veredito": "NEUTRAL",
+        "estado": "Discovered - currently not indexed",
         "ultimo_rastreio": null
       }
     ]
   },
-  "posts_publicados": 44,
+  "posts_publicados": 46,
   "posts": [
+    {
+      "id": 563,
+      "url": "https://brasmed.pl/jak-zapobiegac-grzybicy-stop-na-basenie-i-silowni/",
+      "titulo": "Jak zapobiegać grzybicy stóp na basenie i siłowni: 12 praktycznych nawyków w 2027",
+      "data": "2026-12-26",
+      "palavras": 3406,
+      "produto": "ac-38813"
+    },
+    {
+      "id": 558,
+      "url": "https://brasmed.pl/glukozamina-chondroityna-czy-warto-brac/",
+      "titulo": "Glukozamina i chondroityna – czy warto brać? Co mówią badania",
+      "data": "2026-12-26",
+      "palavras": 3788,
+      "produto": "ac-38813"
+    },
     {
       "id": 546,
       "url": "https://brasmed.pl/zdrowie-oczu-na-co-dzien/",
@@ -603,7 +631,7 @@
       "url": "https://brasmed.pl/hemoroidy-objawy/",
       "titulo": "Hemoroidy objawy: jak je rozpoznać i kiedy iść do lekarza",
       "data": "2026-12-16",
-      "palavras": 4425,
+      "palavras": 3844,
       "produto": "ac-38813"
     },
     {
@@ -649,9 +677,9 @@
   "helper_instalado": true,
   "totais": {
     "cliques": 2,
-    "impressoes": 142,
-    "ctr": 1.41,
-    "posicao": 37.0,
+    "impressoes": 145,
+    "ctr": 1.38,
+    "posicao": 36.7,
     "periodo": "ultimos 28 dias",
     "anterior": {
       "cliques": 0,
@@ -703,6 +731,16 @@
       "data": "2026-12-23",
       "cliques": 0,
       "impressoes": 0
+    },
+    {
+      "data": "2026-12-24",
+      "cliques": 0,
+      "impressoes": 2
+    },
+    {
+      "data": "2026-12-25",
+      "cliques": 0,
+      "impressoes": 1
     }
   ],
   "paginas": [
@@ -723,9 +761,9 @@
     {
       "page": "https://brasmed.pl/",
       "cliques": 0,
-      "impressoes": 15,
+      "impressoes": 16,
       "ctr": 0,
-      "posicao": 11.1
+      "posicao": 13.9
     },
     {
       "page": "https://brasmed.pl/fungokiller-cena-gdzie-kupic/",
@@ -782,6 +820,13 @@
       "impressoes": 2,
       "ctr": 0,
       "posicao": 96
+    },
+    {
+      "page": "https://brasmed.pl/tag/poradnik/",
+      "cliques": 0,
+      "impressoes": 2,
+      "ctr": 0,
+      "posicao": 6
     },
     {
       "page": "https://brasmed.pl/cwiczenia-na-bolace-kolana/",
@@ -986,6 +1031,15 @@
       "posicao": 22,
       "cliques": 0,
       "impressoes": 2,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "bruss reda",
+      "url": "https://brasmed.pl/",
+      "posicao": 56,
+      "cliques": 0,
+      "impressoes": 1,
       "ctr": 0,
       "volume": null
     },
@@ -1251,6 +1305,24 @@
       "volume": null
     },
     {
+      "keyword": "odparzenia odbytu u dorosłych",
+      "url": "https://brasmed.pl/tag/poradnik/",
+      "posicao": 7,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
+      "keyword": "odparzenie odbytu u doroslego",
+      "url": "https://brasmed.pl/tag/poradnik/",
+      "posicao": 5,
+      "cliques": 0,
+      "impressoes": 1,
+      "ctr": 0,
+      "volume": null
+    },
+    {
       "keyword": "skad sie biora hemoroidy odbytu",
       "url": "https://brasmed.pl/hemoroidy-przyczyny/",
       "posicao": 97,
@@ -1301,6 +1373,14 @@
     "impressoes": 0
   },
   "kw_principal": {
+    "https://brasmed.pl/jak-zapobiegac-grzybicy-stop-na-basenie-i-silowni/": {
+      "kw": "jak zapobiegać grzybicy stóp na basenie i siłowni",
+      "vol": 0
+    },
+    "https://brasmed.pl/glukozamina-chondroityna-czy-warto-brac/": {
+      "kw": "glukozamina i chondroityna czy warto brać",
+      "vol": 0
+    },
     "https://brasmed.pl/zdrowie-oczu-na-co-dzien/": {
       "kw": "zdrowie oczu",
       "vol": 140
@@ -1532,6 +1612,29 @@
       "impressoes": 1,
       "volume": null,
       "acao": "Esta em 9o. Melhorar o post com os termos e perguntas que os concorrentes do topo cobrem, resposta direta no inicio e FAQ. Subir para o top 3 pode multiplicar os cliques."
+    },
+    {
+      "tipo": "quase_topo",
+      "keyword": "odparzenia odbytu u dorosłych",
+      "url": "https://brasmed.pl/tag/poradnik/",
+      "posicao": 7,
+      "impressoes": 1,
+      "volume": null,
+      "acao": "Esta em 7o. Melhorar o post com os termos e perguntas que os concorrentes do topo cobrem, resposta direta no inicio e FAQ. Subir para o top 3 pode multiplicar os cliques."
+    },
+    {
+      "tipo": "sem_trafego",
+      "keyword": null,
+      "url": "https://brasmed.pl/jak-zapobiegac-grzybicy-stop-na-basenie-i-silowni/",
+      "posicao": null,
+      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
+    },
+    {
+      "tipo": "sem_trafego",
+      "keyword": null,
+      "url": "https://brasmed.pl/glukozamina-chondroityna-czy-warto-brac/",
+      "posicao": null,
+      "acao": "Nenhuma impressao em 28 dias. Pedir indexacao e, se ja indexado, melhorar o conteudo."
     },
     {
       "tipo": "sem_trafego",
