@@ -1500,6 +1500,10 @@ def main() -> None:
                     _del = _wp.session.delete(f"{_base}/wp-json/wp/v2/posts/{_o['id']}", timeout=60)
                     print(f"[{key}] {_slug}: redirect {_red.status_code}, lixeira {_del.status_code} -> {_dest}", flush=True)
         raise SystemExit(0)
+    if args.acao == "https-teste" and (args.kw or "") == "seo-checklist":  # checklist de SEO numa amostra de paginas ao vivo de cada site
+        from autopilot import seo_checklist as _sc
+        print(*_sc.rodar(blogs, "" if args.blog in (None, "", "todos") else args.blog), sep="\n", flush=True)
+        raise SystemExit(0)
     if args.acao == "https-teste" and (args.kw or "") == "dedup-paginas":  # manda para a lixeira copias -2/-3 de paginas criadas hoje por engano
         from autopilot.wordpress import WordPress as _WP2
         from datetime import date as _d
