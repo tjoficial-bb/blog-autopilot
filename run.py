@@ -1435,8 +1435,9 @@ def main() -> None:
                 continue
             try:
                 _wp = _WP7(b)
-                _l = _wp.session.get(f"{b.url.rstrip('/')}/wp-json/wp/v2/posts", params={"status": "draft", "per_page": 50, "context": "edit", "orderby": "date", "order": "desc"}, timeout=90).json()
-                for _p in _l:
+                _l = _wp.session.get(f"{b.url.rstrip('/')}/wp-json/wp/v2/posts", params={"status": "draft,pending,future,private", "per_page": 50, "context": "edit", "orderby": "date", "order": "desc"}, timeout=90).json()
+                print(f"[{key}] RASCUNHOS: {len(_l) if isinstance(_l, list) else _l}", flush=True)
+                for _p in (_l if isinstance(_l, list) else []):
                     _html = (_p.get("content") or {}).get("raw") or ""
                     _t = re.sub(r"<[^>]+>", "", (_p.get("title") or {}).get("raw") or "")[:70]
                     for _h in _cp3.banned_claims(_html, getattr(b, "language", None) or "en")[:3]:
