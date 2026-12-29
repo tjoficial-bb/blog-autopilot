@@ -280,7 +280,7 @@ def read_json_safe(p):
 
 def main() -> None:
     ap = argparse.ArgumentParser(description="Blog Autopilot")
-    ap.add_argument("acao", choices=["pins","amazon-titulos","titulos-cliques","videos","impacto","links-afiliado","pilares","resumo-semanal","youtube","amazon-links","publicar-post","apagar-post","despublicar","amazon-pautas","check", "analisar", "pautas", "escrever", "diario", "pedidos", "atualizar", "nicho", "ofertas", "catalogo", "produto-pautas", "arrumar-wp", "rascunhos", "aprovar", "seo", "indexar", "capas", "config-site", "bing", "duplicados", "confianca", "links-internos", "minutos-registrar", "minutos-ok", "idioma", "concorrencia", "links", "trocar-link", "volumes", "expandir", "backlinks", "consumo", "lead-config", "aluguel-ranking", "aluguel-estrategia", "aluguel-conectar", "aluguel-relatorio", "dominio", "aluguel-landing", "corrigir-textos", "refazer-layout", "remover-trechos", "ga4", "plugin", "home", "indexar-auto", "acoes-auto", "conteudo-auto", "gsc-diario", "plataformas", "awin", "seo-proprio", "ajustes-wp", "seo-saude", "hreflang", "logo", "configuracoes", "velocidade", "ofertas-drcash", "temas", "temas-decidir", "velocidade-auto", "adsense-nichos", "dominios-expirados", "aluguel-palavras", "aluguel-cobertura", "adsense-pronto","corrigir-site","vincular-produtos","ano-novo","dor-prazer","links-quebrados","dor-prazer","links-quebrados", "posicoes-google", "lacunas", "perguntas", "destaques", "favicon", "concorrentes-aluguel", "adulto-estrutura", "adulto-pesquisa", "adulto-serp", "mercados", "posicoes", "ativo-lote", "wp-teste", "tema", "marca", "serp", "fotos", "stats", "crm-acesso", "tendencias", "backlinks-enviar", "smartadv", "italia", "neuron-projetos", "https-teste", "funil", "mercado-funil", "catalogo-total", "video-yt", "apagar-antigos", "reforcar-indexacao"])
+    ap.add_argument("acao", choices=["pins","amazon-titulos","titulos-cliques","videos","impacto","links-afiliado","pilares","resumo-semanal","youtube","amazon-links","publicar-post","apagar-post","despublicar","amazon-pautas","check", "analisar", "pautas", "escrever", "diario", "pedidos", "atualizar", "nicho", "ofertas", "catalogo", "produto-pautas", "arrumar-wp", "rascunhos", "aprovar", "seo", "indexar", "capas", "config-site", "bing", "duplicados", "confianca", "links-internos", "minutos-registrar", "minutos-ok", "idioma", "concorrencia", "links", "trocar-link", "volumes", "expandir", "backlinks", "consumo", "lead-config", "aluguel-ranking", "aluguel-estrategia", "aluguel-conectar", "aluguel-relatorio", "dominio", "aluguel-landing", "corrigir-textos", "refazer-layout", "remover-trechos", "ga4", "plugin", "home", "indexar-auto", "acoes-auto", "conteudo-auto", "gsc-diario", "plataformas", "awin", "seo-proprio", "ajustes-wp", "seo-saude", "hreflang", "logo", "configuracoes", "velocidade", "ofertas-drcash", "temas", "temas-decidir", "velocidade-auto", "adsense-nichos", "dominios-expirados", "aluguel-palavras", "aluguel-cobertura", "adsense-pronto","corrigir-site","vincular-produtos","ano-novo","dor-prazer","links-quebrados","dor-prazer","links-quebrados", "posicoes-google", "lacunas", "perguntas", "destaques", "favicon", "concorrentes-aluguel", "adulto-estrutura", "adulto-pesquisa", "adulto-serp", "mercados", "posicoes", "ativo-lote", "wp-teste", "tema", "marca", "serp", "fotos", "stats", "crm-acesso", "tendencias", "backlinks-enviar", "smartadv", "italia", "neuron-projetos", "https-teste", "funil", "mercado-funil", "catalogo-total", "video-yt", "apagar-antigos", "reforcar-indexacao", "ferramentas"])
     ap.add_argument("blog", nargs="?")
     ap.add_argument("--kw", help="palavra-chave especifica (pula a fila)")
     ap.add_argument("--n", type=int, default=30, help="quantas pautas gerar")
@@ -1229,6 +1229,17 @@ def main() -> None:
                         print(f"   mudanca: {m}")
                 except Exception:  # noqa: BLE001
                     print(f"[{key}] ERRO concorrentes {kw}: {traceback.format_exc()[-400:]}")
+        return
+
+    if args.acao == "ferramentas":  # calculadoras gratuitas (ima de links naturais): kw = so uma ferramenta (cal, bmi, dogage, dogfood, sleep)
+        from autopilot import ferramentas
+        for key, b in blogs.items():
+            if args.blog and args.blog != "todos" and key != args.blog:
+                continue
+            try:
+                print(f"[{key}]", *ferramentas.publicar(b, args.kw or ""), sep="\n  - ")
+            except Exception:  # noqa: BLE001
+                print(f"[{key}] ERRO ferramentas: {traceback.format_exc()[-300:]}")
         return
 
     if args.acao == "destaques":  # o que cada artigo tem de destaque no Google (logo, imagem, FAQ, video, estrelas)
