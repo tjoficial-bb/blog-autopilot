@@ -79,7 +79,7 @@ def repetidas(blog: Blog, limite: int = 60) -> list[str]:
             data = requests.get(url, timeout=40).content
         except Exception:  # noqa: BLE001
             continue
-        if _tem_caixa_no_circulo(data) or "-capa" in url.rsplit("/", 1)[-1]:
+        if _tem_caixa_no_circulo(data) or ("-capa" in url.rsplit("/", 1)[-1] and "-capa-foto" not in url):
             achados.append(p)
         elif len(amostras) < 6:
             import io as _io
@@ -102,13 +102,14 @@ def repetidas(blog: Blog, limite: int = 60) -> list[str]:
     import html as _h
     lote = achados[:limite]
     tits = [_h.unescape(p["title"]["rendered"]) for p in lote]
-    queries = photo_queries(tits, blog.get("niche") or ("servico local" if blog.get("tipo") == "local" else "saude"))
+    tema = blog.get("niche") or ("servico local" if blog.get("tipo") == "local" else "saude")
+    queries = [photo_queries([t], tema)[0] for t in tits]  # um por vez: evita foto trocada entre artigos
     feitos = [f"{len(achados)} capas com caixa repetida; refazendo {len(lote)}"]
     for p, t, q in zip(lote, tits, queries):
         try:
             _, foto = images.escolher_foto(blog.data_dir, q, "large2x")
             data = images.make_cover(t, blog.url, foto, label=tr("label", blog.language_code))
-            m = wp.upload_media(data, f"{p['slug']}-capa.jpg", alt=t)
+            m = wp.upload_media(data, f"{p['slug']}-capa-foto.jpg", alt=t)
             wp.update_post(p["id"], {"featured_media": m["id"]})
             feitos.append(f"{p['slug']}: capa nova ({q})")
         except Exception as e:  # noqa: BLE001
