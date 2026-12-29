@@ -2379,7 +2379,7 @@ def main() -> None:
     if args.acao == "capas":
         from autopilot import capas
         for key, b in blogs.items():
-            if (args.blog and key != args.blog) or not os.getenv(b.get("wp_password_env") or "", ""):
+            if (args.blog not in (None, "", "todos") and key != args.blog) or not os.getenv(b.get("wp_password_env") or "", ""):
                 continue
             if (args.kw or "") == "faltando":
                 try:

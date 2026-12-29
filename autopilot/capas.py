@@ -26,7 +26,80 @@ def photo_queries(titles: list[str], tema: str = "saude") -> list[str]:
     return [q[i] if i < len(q) else titles[i] for i in range(len(titles))]
 
 
+def _tem_caixa_no_circulo(data: bytes) -> bool:
+    """Capa no formato antigo: caixa do produto num circulo claro no centro (aparece igual em varios artigos)."""
+    import io
+    from PIL import Image
+    try:
+        im = Image.open(io.BytesIO(data)).convert("RGB").resize((images.W, images.H))
+    except Exception:  # noqa: BLE001
+        return False
+    cx, cy = images.W // 2, 300
+    pts = [im.getpixel(q) for q in ((cx - 190, cy), (cx + 190, cy), (cx, cy - 190), (cx - 135, cy + 135), (cx + 135, cy + 135))]
+    for _, cream in images.PALETAS:
+        if all(max(abs(a - b) for a, b in zip(px, cream)) <= 14 for px in pts):
+            fora = im.getpixel((cx + 262, cy))  # logo fora do circulo: precisa ser diferente do creme (senao e foto clara)
+            return max(abs(a - b) for a, b in zip(fora, cream)) > 20
+    return False
+
+
+def repetidas(blog: Blog, limite: int = 60) -> list[str]:
+    """Acha capas com a mesma caixa de produto no circulo (formato antigo) em posts que NAO sao resenha do produto
+    e troca por capa nova com foto + assunto, como os artigos novos."""
+    import requests
+    from .pipeline import tr
+    wp = WordPress(blog)
+    posts = wp.all_posts()
+    midia: dict[int, str] = {}
+    for pg in range(1, 30):
+        r = wp.session.get(f"{wp.base}/media", params={"per_page": 100, "page": pg, "_fields": "id,source_url"}, timeout=60)
+        if r.status_code == 400 or not r.ok:
+            break
+        lote = r.json()
+        midia.update({m["id"]: m["source_url"] for m in lote})
+        if len(lote) < 100:
+            break
+    nomes = [p.name.lower() for p in blog.products]
+    achados = []
+    for p in posts:
+        titulo = p["title"]["rendered"]
+        url = midia.get(p.get("featured_media") or 0)
+        if not url or any(n in titulo.lower() for n in nomes):
+            continue  # resenha do produto pode manter a caixa na capa
+        try:
+            data = requests.get(url, timeout=40).content
+        except Exception:  # noqa: BLE001
+            continue
+        if _tem_caixa_no_circulo(data):
+            achados.append(p)
+    if not achados:
+        return ["nenhuma capa com caixa de produto repetida"]
+    import html as _h
+    lote = achados[:limite]
+    tits = [_h.unescape(p["title"]["rendered"]) for p in lote]
+    queries = photo_queries(tits, blog.get("niche") or ("servico local" if blog.get("tipo") == "local" else "saude"))
+    feitos = [f"{len(achados)} capas com caixa repetida; refazendo {len(lote)}"]
+    for p, t, q in zip(lote, tits, queries):
+        try:
+            _, foto = images.escolher_foto(blog.data_dir, q, "large2x")
+            data = images.make_cover(t, blog.url, foto, label=tr("label", blog.language_code))
+            m = wp.upload_media(data, f"{p['slug']}-capa.jpg", alt=t)
+            wp.update_post(p["id"], {"featured_media": m["id"]})
+            feitos.append(f"{p['slug']}: capa nova ({q})")
+        except Exception as e:  # noqa: BLE001
+            feitos.append(f"{p['slug']}: ERRO {str(e)[:100]}")
+    try:
+        wp.session.post(f"{blog.url}/wp-json/autopilot/v1/purge", timeout=60)
+    except Exception:  # noqa: BLE001
+        pass
+    from .storage import registrar
+    registrar(blog.data_dir, "capas repetidas", f"{len(lote)} capas trocadas (caixa de produto repetida)", blog.url, feitos[:12])
+    return feitos
+
+
 def run(blog: Blog, so: str = "") -> list[str]:
+    if so == "repetidas":
+        return repetidas(blog)
     from .pipeline import tr
     from . import product_media
     wp = WordPress(blog)
