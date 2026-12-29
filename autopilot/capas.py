@@ -35,9 +35,9 @@ def _tem_caixa_no_circulo(data: bytes) -> bool:
     except Exception:  # noqa: BLE001
         return False
     cx, cy = images.W // 2, 300
-    pts = [im.getpixel(q) for q in ((cx - 190, cy), (cx + 190, cy), (cx, cy - 190), (cx - 135, cy + 135), (cx + 135, cy + 135))]
+    pts = [im.getpixel(q) for q in ((cx - 165, cy), (cx + 165, cy), (cx, cy - 165), (cx - 115, cy - 115), (cx + 115, cy - 115), (cx - 115, cy + 115), (cx + 115, cy + 115))]
     for _, cream in images.PALETAS:
-        if all(max(abs(a - b) for a, b in zip(px, cream)) <= 14 for px in pts):
+        if all(max(abs(a - b) for a, b in zip(px, cream)) <= 24 for px in pts):
             fora = im.getpixel((cx + 262, cy))  # logo fora do circulo: precisa ser diferente do creme (senao e foto clara)
             return max(abs(a - b) for a, b in zip(fora, cream)) > 20
     return False
