@@ -1485,6 +1485,55 @@ def main() -> None:
             except Exception as e:  # noqa: BLE001
                 print(f"[{key}] erro: {str(e)[:150]}", flush=True)
         raise SystemExit(0)
+    if args.acao == "https-teste" and (args.kw or "") in ("alt-corrigir", "alt-plano"):  # poe texto alternativo nas imagens dos artigos que estao sem alt
+        from autopilot.wordpress import WordPress as _WPA
+        import html as _hA, sys as _sysA; _sysA.stdout.reconfigure(line_buffering=True)
+        _IMG = re.compile(r"<img\b[^>]*>", re.I)
+        def _alt_ok(tag):
+            m = re.search(r'\balt\s*=\s*"([^"]*)"', tag, re.I) or re.search(r"\balt\s*=\s*'([^']*)'", tag, re.I)
+            return bool(m and m.group(1).strip())
+        def _alt_de(tag, titulo):
+            t = re.search(r'\btitle\s*=\s*"([^"]+)"', tag, re.I)
+            if t and t.group(1).strip():
+                return t.group(1).strip()
+            s = re.search(r'\bsrc\s*=\s*"[^"]*/([^/"?]+)\.(?:jpe?g|png|webp|gif)', tag, re.I)
+            if s:
+                nome = re.sub(r"-\d+x\d+$", "", s.group(1)); nome = re.sub(r"[-_]+", " ", nome).strip()
+                if len(nome) > 6 and not re.fullmatch(r"[\d\s]+", nome):
+                    return nome.capitalize()
+            return titulo
+        _tot = 0
+        for key, b in blogs.items():
+            if key == "desentupebh" or (args.blog not in (None, "", "todos") and key != args.blog):
+                continue
+            try:
+                _wpA = _WPA(b); _n = 0; _p_n = 0
+                for p_ in _wpA.all_posts():
+                    _raw = (p_.get("content") or {}).get("rendered", "")
+                    if not any(not _alt_ok(t) for t in _IMG.findall(_raw)):
+                        continue
+                    _p_n += 1
+                    if args.kw == "alt-plano":
+                        continue
+                    _post = _wpA.get_post(p_["id"])
+                    _cont = (_post.get("content") or {}).get("raw") or ""
+                    _tit = _hA.unescape(re.sub(r"<[^>]+>", "", (p_.get("title") or {}).get("rendered", "")))
+                    def _fix(m):
+                        tag = m.group(0)
+                        if _alt_ok(tag):
+                            return tag
+                        a = _hA.escape(_alt_de(tag, _tit), quote=True)
+                        tag = re.sub(r'\salt\s*=\s*(""|\'\')', "", tag, flags=re.I)
+                        return re.sub(r"<img\b", f'<img alt="{a}"', tag, count=1, flags=re.I)
+                    _novo = _IMG.sub(_fix, _cont)
+                    if _novo != _cont:
+                        _wpA.update_post(p_["id"], {"content": _novo}); _n += 1
+                print(f"[{key}] posts com imagem sem alt: {_p_n}; corrigidos: {_n}", flush=True)
+                _tot += _n
+            except Exception as e:  # noqa: BLE001
+                print(f"[{key}] erro: {str(e)[:150]}", flush=True)
+        print(f"total corrigido: {_tot}", flush=True)
+        raise SystemExit(0)
     if args.acao == "https-teste" and (args.kw or "").startswith("idioma-remover:"):  # idioma-remover:slug=URL_destino,slug=URL_destino -> lixeira + 301
         from autopilot.wordpress import WordPress as _WP9
         _pares = [x.split("=", 1) for x in (args.kw or "").split(":", 1)[1].split(",") if "=" in x]
