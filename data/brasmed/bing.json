@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-29T04:44:13",
+  "atualizado": "2026-12-29T17:52:58",
   "site": "https://brasmed.de/",
   "serie": [
     {
@@ -354,13 +354,6 @@
       "ctr": 0.0
     },
     {
-      "keyword": "furcht vor verlust",
-      "cliques": 0,
-      "impressoes": 1,
-      "posicao": 4.0,
-      "ctr": 0.0
-    },
-    {
       "keyword": "definition von verlustangst",
       "cliques": 0,
       "impressoes": 1,
@@ -368,10 +361,10 @@
       "ctr": 0.0
     },
     {
-      "keyword": "verlustangst ohne beziehung spürbar",
+      "keyword": "furcht vor verlust",
       "cliques": 0,
       "impressoes": 1,
-      "posicao": 1.0,
+      "posicao": 4.0,
       "ctr": 0.0
     },
     {
@@ -379,6 +372,13 @@
       "cliques": 0,
       "impressoes": 1,
       "posicao": 5.0,
+      "ctr": 0.0
+    },
+    {
+      "keyword": "verlustangst ohne beziehung spürbar",
+      "cliques": 0,
+      "impressoes": 1,
+      "posicao": 1.0,
       "ctr": 0.0
     }
   ],
@@ -399,24 +399,17 @@
     },
     {
       "data": "2026-09-25",
-      "keyword": "furcht vor verlust",
-      "cliques": 0,
-      "impressoes": 1,
-      "posicao": 4
-    },
-    {
-      "data": "2026-09-25",
       "keyword": "definition von verlustangst",
       "cliques": 0,
       "impressoes": 1,
       "posicao": 10
     },
     {
-      "data": "2026-12-25",
-      "keyword": "verlustangst ohne beziehung spürbar",
+      "data": "2026-09-25",
+      "keyword": "furcht vor verlust",
       "cliques": 0,
       "impressoes": 1,
-      "posicao": 1
+      "posicao": 4
     },
     {
       "data": "2026-12-25",
@@ -424,6 +417,13 @@
       "cliques": 0,
       "impressoes": 1,
       "posicao": 5
+    },
+    {
+      "data": "2026-12-25",
+      "keyword": "verlustangst ohne beziehung spürbar",
+      "cliques": 0,
+      "impressoes": 1,
+      "posicao": 1
     }
   ],
   "paginas_dia": [
@@ -443,17 +443,17 @@
     },
     {
       "data": "2026-12-25",
-      "url": "https://brasmed.de/prostata-verkleinern-gutartige-vergroesserung-was-hilft/",
-      "cliques": 0,
-      "impressoes": 1,
-      "posicao": 5
-    },
-    {
-      "data": "2026-12-25",
       "url": "https://brasmed.de/verlustangst-symptome-erkennen-und-ueberwinden/",
       "cliques": 0,
       "impressoes": 1,
       "posicao": 1
+    },
+    {
+      "data": "2026-12-25",
+      "url": "https://brasmed.de/prostata-verkleinern-gutartige-vergroesserung-was-hilft/",
+      "cliques": 0,
+      "impressoes": 1,
+      "posicao": 5
     }
   ],
   "paginas": [
@@ -480,7 +480,7 @@
   },
   "cota_envio": {
     "__type": "UrlSubmissionQuota:#Microsoft.Bing.Webmaster.Api",
-    "DailyQuota": 100,
-    "MonthlyQuota": 300
+    "DailyQuota": 0,
+    "MonthlyQuota": 200
   }
 }
