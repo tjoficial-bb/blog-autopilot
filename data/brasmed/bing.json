@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-27T00:51:38",
+  "atualizado": "2026-12-29T04:44:13",
   "site": "https://brasmed.de/",
   "serie": [
     {
@@ -321,6 +321,16 @@
       "data": "2026-12-25",
       "cliques": 0,
       "impressoes": 0
+    },
+    {
+      "data": "2026-12-26",
+      "cliques": 0,
+      "impressoes": 0
+    },
+    {
+      "data": "2026-12-27",
+      "cliques": 0,
+      "impressoes": 0
     }
   ],
   "totais": {
@@ -430,20 +440,40 @@
       "cliques": 0,
       "impressoes": 2,
       "posicao": 7
+    },
+    {
+      "data": "2026-12-25",
+      "url": "https://brasmed.de/prostata-verkleinern-gutartige-vergroesserung-was-hilft/",
+      "cliques": 0,
+      "impressoes": 1,
+      "posicao": 5
+    },
+    {
+      "data": "2026-12-25",
+      "url": "https://brasmed.de/verlustangst-symptome-erkennen-und-ueberwinden/",
+      "cliques": 0,
+      "impressoes": 1,
+      "posicao": 1
     }
   ],
   "paginas": [
     {
       "url": "https://brasmed.de/verlustangst-symptome-erkennen-und-ueberwinden/",
       "cliques": 0,
-      "impressoes": 6,
-      "posicao": 8.3
+      "impressoes": 7,
+      "posicao": 7.3
+    },
+    {
+      "url": "https://brasmed.de/prostata-verkleinern-gutartige-vergroesserung-was-hilft/",
+      "cliques": 0,
+      "impressoes": 1,
+      "posicao": 5.0
     }
   ],
   "rastreamento": {
-    "data": "2026-12-26",
-    "paginas_no_indice": 27,
-    "rastreadas": 24,
+    "data": "2026-12-28",
+    "paginas_no_indice": 40,
+    "rastreadas": 30,
     "erros": 0,
     "bloqueadas_robots": 0,
     "links_recebidos": 2
@@ -451,6 +481,6 @@
   "cota_envio": {
     "__type": "UrlSubmissionQuota:#Microsoft.Bing.Webmaster.Api",
     "DailyQuota": 100,
-    "MonthlyQuota": 500
+    "MonthlyQuota": 300
   }
 }

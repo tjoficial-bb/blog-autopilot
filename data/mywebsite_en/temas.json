@@ -1,5 +1,5 @@
 {
-  "nucleo": "Blog de afiliados de saúde para norte-americanos de 40 a 70 anos, com foco em suplementos naturais e alívio de condições crônicas, apoiado em reviews e comparativos.",
+  "nucleo": "Blog de saúde em inglês (EUA) para adultos de 40 a 70 anos, com reviews de suplementos e informação sobre condições crônicas como próstata, zumbido, neuropatia, glicemia e peso.",
   "proibidos": [
     "financas, investimentos, previdencia, emprestimos, cartao de credito, ganhar dinheiro",
     "criptomoedas e apostas",
@@ -8,7 +8,7 @@
     "armas, drogas e medicamentos com receita para compra",
     "assuntos sem relacao com o publico do site (carros, tecnologia, games, viagens)"
   ],
-  "atualizado": "2026-12-18T22:38:17",
+  "atualizado": "2026-12-29T05:49:35",
   "propostas": [
     {
       "categoria": "Blood Sugar & Diabetes Care",
@@ -921,6 +921,214 @@
       "sugerido": "2026-12-18T22:38:17",
       "automatico": true,
       "decidido": "2026-12-23T03:41:45"
+    },
+    {
+      "categoria": "Probiotics & Gut Microbiome",
+      "descricao": "How gut bacteria, probiotics and prebiotics affect digestion, immunity, weight and mood after 40.",
+      "distancia": 1,
+      "por_que": "Quem busca alívio digestivo, controle de peso e imunidade também pesquisa probióticos. Combina com os reviews de suplementos (BellyFlush, DentaBiome).",
+      "seeds": [
+        "best probiotics for men over 50",
+        "signs of an unhealthy gut",
+        "how to improve gut health naturally",
+        "probiotics vs prebiotics",
+        "do probiotics help with weight loss"
+      ],
+      "produtos": "Suplementos probióticos e digestivos. Dr.Cash (categorias Detox e General health) e os produtos já cadastrados, como BellyFlush e DentaBiome.",
+      "buscas": 25700,
+      "status": "ativo",
+      "sugerido": "2026-12-29T05:49:35",
+      "automatico": true,
+      "decidido": "2026-12-29T05:49:35"
+    },
+    {
+      "categoria": "Intermittent Fasting & Low-Carb Eating",
+      "descricao": "Fasting schedules, low-carb and keto-style eating for weight and blood sugar in midlife.",
+      "distancia": 2,
+      "por_que": "O leitor que quer emagrecer e controlar a glicemia procura métodos de alimentação além de suplementos. Complementa as categorias de peso e glicemia sem repeti-las.",
+      "seeds": [
+        "intermittent fasting for beginners over 50",
+        "16:8 fasting schedule",
+        "low carb diet for prediabetes",
+        "keto diet for seniors pros and cons",
+        "how to lose belly fat after 50"
+      ],
+      "produtos": "Suplementos de apoio metabólico (Keyslim Drops, GLP-1 Plus, NuviaLab Sugar Control) na Dr.Cash (Diet - Weight Loss, Diabetes). Também e-books e planos alimentares.",
+      "buscas": 2450,
+      "status": "proposta",
+      "sugerido": "2026-12-29T05:49:35"
+    },
+    {
+      "categoria": "Protein, Collagen & Nutrition Shakes",
+      "descricao": "Protein powders, collagen and meal shakes for older adults who want to keep muscle, skin and joints healthy.",
+      "distancia": 2,
+      "por_que": "O mesmo público 40+ quer manter massa muscular, pele e articulações. Pesquisa pós vs. comida e compara marcas antes de comprar.",
+      "seeds": [
+        "best protein powder for seniors",
+        "how much protein do I need after 60",
+        "collagen peptides benefits for joints",
+        "are meal replacement shakes healthy",
+        "best nutrition shakes for older adults"
+      ],
+      "produtos": "Colágeno e proteína. Collagen Select, ProFlexen e Flexomore se encaixam. Dr.Cash (Anti-aging cosmetics, Joints) e lojas Amazon/Awin de nutrição.",
+      "buscas": 2300,
+      "status": "proposta",
+      "sugerido": "2026-12-29T05:49:35"
+    },
+    {
+      "categoria": "Breathing Exercises & Breathwork",
+      "descricao": "Simple breathing techniques for stress, sleep, blood pressure and lung capacity.",
+      "distancia": 2,
+      "por_que": "Quem tem sono ruim, ansiedade ou pressão alta busca técnicas gratuitas de respiração. É um complemento natural aos programas de sono e respiração.",
+      "seeds": [
+        "breathing exercises for better sleep",
+        "4-7-8 breathing technique how to",
+        "diaphragmatic breathing for beginners",
+        "breathing exercises to lower blood pressure",
+        "breathing exercises for seniors with shortness of breath"
+      ],
+      "produtos": "Programas digitais como Breathing for Sleep e The Stop Snoring and Sleep Apnea Exercise Program. Também aparelhos de treino respiratório (Amazon).",
+      "buscas": 4440,
+      "status": "proposta",
+      "sugerido": "2026-12-29T05:49:35"
+    },
+    {
+      "categoria": "Posture & Ergonomics",
+      "descricao": "Posture correction, ergonomic chairs, supports and daily habits that reduce stiffness and aches.",
+      "distancia": 2,
+      "por_que": "O leitor com dor nas costas e rigidez procura prevenção no dia a dia. A categoria alimenta a de dor, mas com foco em hábitos e equipamentos.",
+      "seeds": [
+        "how to fix bad posture after 50",
+        "best chair for lower back pain at home",
+        "posture exercises for seniors",
+        "does a posture corrector work",
+        "best lumbar support pillow"
+      ],
+      "produtos": "Produtos físicos de postura, almofadas lombares e cadeiras ergonômicas (Amazon, Awin). Dr.Cash (Pain relief, Joints) para complementos.",
+      "buscas": 7320,
+      "status": "proposta",
+      "sugerido": "2026-12-29T05:49:35"
+    },
+    {
+      "categoria": "Heat, Cold & Massage Therapy",
+      "descricao": "Heating pads, cold packs, massagers and home therapy tools for aches, circulation and recovery.",
+      "distancia": 2,
+      "por_que": "Quem sofre com dores articulares, neuropatia ou câmbios nas pernas busca alívio imediato em casa. Produtos físicos têm alta intenção de compra.",
+      "seeds": [
+        "heating pad vs ice pack for back pain",
+        "best foot massager for neuropathy",
+        "when to use heat or cold for arthritis",
+        "best handheld massager for neck and shoulders",
+        "does red light therapy help with pain"
+      ],
+      "produtos": "Massageadores, almofadas térmicas e dispositivos de terapia em casa (Amazon, Awin). Também cremes e géis na Dr.Cash (Pain relief, Nerves).",
+      "buscas": 3200,
+      "status": "proposta",
+      "sugerido": "2026-12-29T05:49:35"
+    },
+    {
+      "categoria": "Caregiver Support & Dementia Care",
+      "descricao": "Guides for adult children and spouses caring for aging parents, including memory loss and daily care.",
+      "distancia": 2,
+      "por_que": "Muitos leitores de 40 a 60 anos cuidam de pais idosos e também pesquisam saúde própria. A categoria cria vínculo com Brain Health e Senior Care.",
+      "seeds": [
+        "how to care for a parent with dementia at home",
+        "signs of caregiver burnout",
+        "best gifts for dementia patients",
+        "how to talk to a parent about memory loss",
+        "daily routine for someone with Alzheimer's"
+      ],
+      "produtos": "Suplementos para cérebro (NeuroPrime, Brain Actives) para o próprio cuidador. Também monitores, organizadores de remédios e produtos de apoio (Amazon, Awin).",
+      "buscas": 570,
+      "status": "proposta",
+      "sugerido": "2026-12-29T05:49:35"
+    },
+    {
+      "categoria": "Aromatherapy & Essential Oils",
+      "descricao": "Safe use of essential oils and aromatherapy for relaxation, sleep, headaches and mood.",
+      "distancia": 2,
+      "por_que": "Leitor que busca alívio natural pesquisa óleos essenciais para sono, estresse e dor. Aproveita o interesse em remédios naturais com produtos fáceis de vender.",
+      "seeds": [
+        "best essential oils for sleep",
+        "lavender oil benefits for anxiety",
+        "peppermint oil for headaches how to use",
+        "is aromatherapy safe for seniors",
+        "best essential oil diffuser"
+      ],
+      "produtos": "Óleos essenciais e difusores (Amazon, Awin). Kits de bem-estar natural como o Medicinal Garden Kit.",
+      "buscas": 6460,
+      "status": "proposta",
+      "sugerido": "2026-12-29T05:49:35"
+    },
+    {
+      "categoria": "Supplement Safety & Interactions",
+      "descricao": "How to read supplement labels, spot scams, avoid interactions and choose third-party tested products.",
+      "distancia": 1,
+      "por_que": "Quem pesquisa reviews antes de comprar quer saber se o suplemento é seguro e confiável. Reforça a confiança do site e a intenção de compra.",
+      "seeds": [
+        "how to tell if a supplement is legit",
+        "supplements that interact with blood pressure medication",
+        "what does third party tested mean on supplements",
+        "are herbal supplements safe for seniors",
+        "how to read a supplement facts label"
+      ],
+      "produtos": "Guias e comparativos que levam aos suplementos já cadastrados. Também organizadores de comprimidos e testes caseiros (Amazon, Awin).",
+      "buscas": 10,
+      "status": "ativo",
+      "sugerido": "2026-12-29T05:49:35",
+      "automatico": true,
+      "decidido": "2026-12-29T05:49:35"
+    },
+    {
+      "categoria": "Healthy Aging Daily Routines",
+      "descricao": "Morning and evening routines, habits and small changes that help people over 50 feel better every day.",
+      "distancia": 1,
+      "por_que": "É o guia geral para o leitor que tem várias queixas ao mesmo tempo. Liga todas as categorias de condição em uma rotina prática.",
+      "seeds": [
+        "healthy morning routine for people over 50",
+        "daily habits for healthy aging",
+        "how to have more energy after 50",
+        "evening routine for better sleep and health",
+        "small habits that improve longevity"
+      ],
+      "produtos": "Suplementos gerais de longevidade e energia (EnduNAD, Collagen Select). Dr.Cash (General health, Immunity).",
+      "buscas": 10,
+      "status": "proposta",
+      "sugerido": "2026-12-29T05:49:35"
+    },
+    {
+      "categoria": "Adaptogens & Medicinal Mushrooms",
+      "descricao": "Ashwagandha, lion's mane, reishi and other adaptogens for stress, focus, energy and immunity.",
+      "distancia": 2,
+      "por_que": "O leitor de remédios naturais compara ervas e cogumelos para foco, estresse e imunidade. É uma tendência de busca crescente nos EUA.",
+      "seeds": [
+        "lion's mane benefits for memory",
+        "ashwagandha benefits and side effects",
+        "best mushroom supplements for immune support",
+        "reishi mushroom for sleep",
+        "what are adaptogens and how do they work"
+      ],
+      "produtos": "Suplementos de cogumelos e adaptógenos (Amazon, Awin). Brain Actives, NeuroPrime e Dr.Cash (Brain, Immunity).",
+      "buscas": 2020,
+      "status": "proposta",
+      "sugerido": "2026-12-29T05:49:35"
+    },
+    {
+      "categoria": "Healthy Cooking & Kitchen Gadgets",
+      "descricao": "Easy healthy cooking methods and kitchen tools for low-sodium, low-sugar and heart-healthy meals.",
+      "distancia": 2,
+      "por_que": "Quem controla glicemia, colesterol e pressão precisa cozinhar melhor em casa. Complementa a categoria de alimentação com receitas e utensílios.",
+      "seeds": [
+        "air fryer healthy recipes for seniors",
+        "easy low sodium dinner recipes",
+        "best kitchen gadgets for arthritis hands",
+        "heart healthy meal prep ideas",
+        "how to cook for one person healthy"
+      ],
+      "produtos": "Air fryers, utensílios ergonômicos e livros de receitas (Amazon, Awin). Também livros digitais de dieta para pressão, colesterol e glicemia.",
+      "buscas": 140,
+      "status": "proposta",
+      "sugerido": "2026-12-29T05:49:35"
     }
   ]
 }

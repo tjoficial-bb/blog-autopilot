@@ -1,17 +1,7 @@
 {
-  "atualizado": "2026-12-27T01:18:22",
+  "atualizado": "2026-12-29T05:46:13",
   "site": "https://mywebsiteofficial.com/",
   "serie": [
-    {
-      "data": "2026-09-27",
-      "cliques": 0,
-      "impressoes": 0
-    },
-    {
-      "data": "2026-09-28",
-      "cliques": 0,
-      "impressoes": 0
-    },
     {
       "data": "2026-09-29",
       "cliques": 0,
@@ -451,6 +441,16 @@
       "data": "2026-12-25",
       "cliques": 0,
       "impressoes": 0
+    },
+    {
+      "data": "2026-12-26",
+      "cliques": 0,
+      "impressoes": 0
+    },
+    {
+      "data": "2026-12-27",
+      "cliques": 0,
+      "impressoes": 0
     }
   ],
   "totais": {
@@ -588,6 +588,13 @@
       "cliques": 0,
       "impressoes": 2,
       "posicao": 8
+    },
+    {
+      "data": "2026-12-25",
+      "url": "https://mywebsiteofficial.com/natural-home-remedies-for-dry-eyes-the-best-remedies/",
+      "cliques": 0,
+      "impressoes": 1,
+      "posicao": 5
     }
   ],
   "paginas": [
@@ -614,19 +621,25 @@
       "cliques": 0,
       "impressoes": 1,
       "posicao": 5.0
+    },
+    {
+      "url": "https://mywebsiteofficial.com/natural-home-remedies-for-dry-eyes-the-best-remedies/",
+      "cliques": 0,
+      "impressoes": 1,
+      "posicao": 5.0
     }
   ],
   "rastreamento": {
-    "data": "2026-12-26",
+    "data": "2026-12-28",
     "paginas_no_indice": 72,
-    "rastreadas": 24,
-    "erros": 0,
+    "rastreadas": 35,
+    "erros": 2,
     "bloqueadas_robots": 0,
     "links_recebidos": 5
   },
   "cota_envio": {
     "__type": "UrlSubmissionQuota:#Microsoft.Bing.Webmaster.Api",
     "DailyQuota": 100,
-    "MonthlyQuota": 500
+    "MonthlyQuota": 300
   }
 }

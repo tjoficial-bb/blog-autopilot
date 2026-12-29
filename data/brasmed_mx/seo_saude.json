@@ -1,7 +1,7 @@
 {
-  "data": "2026-12-27",
+  "data": "2026-12-29",
   "problemas": [
-    "enderecos com muitos erros 404: /, /feed/json/, /config.json"
+    "enderecos com muitos erros 404: /, /feed/json/, /2/"
   ],
   "corrigidos": [],
   "versao": "3.12",
@@ -12,12 +12,16 @@
   "sem_imagem": [],
   "top_404": {
     "/": {
-      "n": 20,
-      "ultimo": "2026-12-27"
+      "n": 34,
+      "ultimo": "2026-12-28"
     },
     "/feed/json/": {
-      "n": 11,
-      "ultimo": "2026-12-27"
+      "n": 18,
+      "ultimo": "2026-12-28"
+    },
+    "/2/": {
+      "n": 5,
+      "ultimo": "2026-12-29"
     },
     "/config.json": {
       "n": 5,
@@ -27,9 +31,13 @@
       "n": 3,
       "ultimo": "2026-12-20"
     },
-    "/2/": {
+    "/4/": {
       "n": 2,
-      "ultimo": "2026-12-21"
+      "ultimo": "2026-12-28"
+    },
+    "/3/": {
+      "n": 2,
+      "ultimo": "2026-12-28"
     },
     "/sitemap.rss": {
       "n": 1,

@@ -1,21 +1,15 @@
 {
-  "atualizado": "2026-12-26T04:47:53",
+  "atualizado": "2026-12-29T06:39:33",
   "paginas": [
     {
       "url": "https://thedogbehaviorexpert.com/",
-      "nota": 64,
-      "lcp": "3.5 s",
+      "nota": 65,
+      "lcp": "3.2 s",
       "cls": "0.529",
-      "tbt": "0 ms",
-      "fcp": "3.0 s",
+      "tbt": "20 ms",
+      "fcp": "3.1 s",
       "dicas": [],
       "auditorias": {
-        "largest-contentful-paint": {
-          "titulo": "Largest Contentful Paint",
-          "valor": "3.5 s",
-          "nota": 0.65,
-          "itens": []
-        },
         "network-dependency-tree-insight": {
           "titulo": "Network dependency tree",
           "valor": null,
@@ -26,14 +20,33 @@
             ""
           ]
         },
-        "image-delivery-insight": {
-          "titulo": "Improve image delivery",
-          "valor": "Est savings of 10 KiB",
+        "speed-index": {
+          "titulo": "Speed Index",
+          "valor": "3.4 s",
+          "nota": 0.89,
+          "itens": []
+        },
+        "cache-insight": {
+          "titulo": "Use efficient cache lifetimes",
+          "valor": "Est savings of 17 KiB",
           "nota": 0.5,
           "itens": [
-            "https://thedogbehaviorexpert.com/wp-content/uploads/2026/12/thedogbehaviorexpert-logo_marca-5.png",
-            "https://thedogbehaviorexpert.com/wp-content/uploads/2026/12/casper-dog-bed-review-capa-2-768x432.jpg"
+            "https://pagead2.googlesyndication.com/pagead/managed/js/adsense/m202612100101/show_ads_impl_fy2021.js"
           ]
+        },
+        "image-delivery-insight": {
+          "titulo": "Improve image delivery",
+          "valor": "Est savings of 5 KiB",
+          "nota": 0.5,
+          "itens": [
+            "https://thedogbehaviorexpert.com/wp-content/uploads/2026/12/thedogbehaviorexpert-logo_marca-5.png"
+          ]
+        },
+        "largest-contentful-paint": {
+          "titulo": "Largest Contentful Paint",
+          "valor": "3.2 s",
+          "nota": 0.73,
+          "itens": []
         },
         "layout-shifts": {
           "titulo": "Avoid large layout shifts",
@@ -44,12 +57,13 @@
             "<div class=\"site grid-container container hfeed grid-parent\" id=\"page\">"
           ]
         },
-        "cls-culprits-insight": {
-          "titulo": "Layout shift culprits",
-          "valor": null,
+        "unused-javascript": {
+          "titulo": "Reduce unused JavaScript",
+          "valor": "Est savings of 158 KiB",
           "nota": 0,
           "itens": [
-            ""
+            "https://pagead2.googlesyndication.com/pagead/managed/js/adsense/m202612100101/show_ads_impl_fy2021.js",
+            "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2391232084773378"
           ]
         },
         "unsized-images": {
@@ -60,27 +74,21 @@
             "https://thedogbehaviorexpert.com/wp-content/uploads/2026/12/thedogbehaviorexpert-logo_marca-5.png"
           ]
         },
-        "unused-javascript": {
-          "titulo": "Reduce unused JavaScript",
-          "valor": "Est savings of 157 KiB",
-          "nota": 0,
-          "itens": [
-            "https://pagead2.googlesyndication.com/pagead/managed/js/adsense/m202612100101/show_ads_impl_fy2021.js",
-            "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2391232084773378"
-          ]
-        },
         "first-contentful-paint": {
           "titulo": "First Contentful Paint",
-          "valor": "3.0 s",
-          "nota": 0.51,
+          "valor": "3.1 s",
+          "nota": 0.47,
           "itens": []
         },
-        "cache-insight": {
-          "titulo": "Use efficient cache lifetimes",
-          "valor": "Est savings of 17 KiB",
+        "render-blocking-insight": {
+          "titulo": "Render-blocking requests",
+          "valor": null,
           "nota": 0.5,
           "itens": [
-            "https://pagead2.googlesyndication.com/pagead/managed/js/adsense/m202612100101/show_ads_impl_fy2021.js"
+            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/css/style.min.css?ver=3.6.1",
+            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/css/mobile.min.css?ver=3.6.1",
+            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/css/components/font-icons.min.css?ver=3.6.1",
+            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/css/unsemantic-grid.min.css?ver=3.6.1"
           ]
         },
         "cumulative-layout-shift": {
@@ -91,44 +99,58 @@
             ""
           ]
         },
-        "render-blocking-insight": {
-          "titulo": "Render-blocking requests",
-          "valor": null,
-          "nota": 0.5,
-          "itens": [
-            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/css/mobile.min.css?ver=3.6.1",
-            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/css/style.min.css?ver=3.6.1",
-            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/css/unsemantic-grid.min.css?ver=3.6.1",
-            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/css/components/font-icons.min.css?ver=3.6.1"
-          ]
-        },
         "font-display-insight": {
           "titulo": "Font display",
-          "valor": "Est savings of 180 ms",
+          "valor": "Est savings of 140 ms",
           "nota": 0,
           "itens": [
             "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/fonts/generatepress.woff2"
+          ]
+        },
+        "cls-culprits-insight": {
+          "titulo": "Layout shift culprits",
+          "valor": null,
+          "nota": 0,
+          "itens": [
+            ""
           ]
         }
       }
     },
     {
-      "url": "https://thedogbehaviorexpert.com/best-dog-training-clickers-and-treat-pouches/",
-      "nota": 85,
-      "lcp": "3.1 s",
-      "cls": "0.097",
-      "tbt": "10 ms",
-      "fcp": "3.1 s",
+      "url": "https://thedogbehaviorexpert.com/dog-training-near-me-how-to-choose-trainer/",
+      "erro": "slice(None, 4, None)"
+    },
+    {
+      "url": "https://thedogbehaviorexpert.com/constipation-in-dogs-causes-signs-relief/",
+      "nota": 78,
+      "lcp": "3.0 s",
+      "cls": "0.212",
+      "tbt": "20 ms",
+      "fcp": "3.0 s",
       "dicas": [],
       "auditorias": {
-        "network-dependency-tree-insight": {
-          "titulo": "Network dependency tree",
-          "valor": null,
+        "first-contentful-paint": {
+          "titulo": "First Contentful Paint",
+          "valor": "3.0 s",
+          "nota": 0.49,
+          "itens": []
+        },
+        "image-delivery-insight": {
+          "titulo": "Improve image delivery",
+          "valor": "Est savings of 10 KiB",
+          "nota": 0.5,
+          "itens": [
+            "https://thedogbehaviorexpert.com/wp-content/uploads/2026/12/thedogbehaviorexpert-logo_marca-5.png",
+            "https://thedogbehaviorexpert.com/wp-content/uploads/2026/12/constipation-in-dogs-causes-signs-relief-3.jpg"
+          ]
+        },
+        "layout-shifts": {
+          "titulo": "Avoid large layout shifts",
+          "valor": "1 layout shift found",
           "nota": 0,
           "itens": [
-            "",
-            "",
-            ""
+            "<div class=\"site grid-container container hfeed grid-parent\" id=\"page\">"
           ]
         },
         "cache-insight": {
@@ -139,60 +161,26 @@
             "https://pagead2.googlesyndication.com/pagead/managed/js/adsense/m202612100101/show_ads_impl_fy2021.js"
           ]
         },
-        "forced-reflow-insight": {
-          "titulo": "Forced reflow",
+        "cls-culprits-insight": {
+          "titulo": "Layout shift culprits",
           "valor": null,
           "nota": 0,
           "itens": [
             ""
           ]
         },
-        "first-contentful-paint": {
-          "titulo": "First Contentful Paint",
-          "valor": "3.1 s",
-          "nota": 0.46,
-          "itens": []
-        },
         "largest-contentful-paint": {
           "titulo": "Largest Contentful Paint",
-          "valor": "3.1 s",
-          "nota": 0.75,
+          "valor": "3.0 s",
+          "nota": 0.77,
           "itens": []
         },
-        "unsized-images": {
-          "titulo": "Image elements do not have explicit `width` and `height`",
-          "valor": null,
-          "nota": 0.5,
+        "cumulative-layout-shift": {
+          "titulo": "Cumulative Layout Shift",
+          "valor": "0.212",
+          "nota": 0.59,
           "itens": [
-            "https://thedogbehaviorexpert.com/wp-content/uploads/2026/12/thedogbehaviorexpert-logo_marca-5.png"
-          ]
-        },
-        "render-blocking-insight": {
-          "titulo": "Render-blocking requests",
-          "valor": null,
-          "nota": 0.5,
-          "itens": [
-            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/css/unsemantic-grid.min.css?ver=3.6.1",
-            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/css/components/font-icons.min.css?ver=3.6.1",
-            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/css/style.min.css?ver=3.6.1",
-            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/css/mobile.min.css?ver=3.6.1"
-          ]
-        },
-        "font-display-insight": {
-          "titulo": "Font display",
-          "valor": "Est savings of 60 ms",
-          "nota": 0,
-          "itens": [
-            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/fonts/generatepress.woff2"
-          ]
-        },
-        "image-delivery-insight": {
-          "titulo": "Improve image delivery",
-          "valor": "Est savings of 14 KiB",
-          "nota": 0.5,
-          "itens": [
-            "https://thedogbehaviorexpert.com/wp-content/uploads/2026/12/best-dog-training-clickers-and-treat-pouches-top.jpg",
-            "https://thedogbehaviorexpert.com/wp-content/uploads/2026/12/thedogbehaviorexpert-logo_marca-5.png"
+            ""
           ]
         },
         "unused-javascript": {
@@ -203,43 +191,6 @@
             "https://pagead2.googlesyndication.com/pagead/managed/js/adsense/m202612100101/show_ads_impl_fy2021.js",
             "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2391232084773378"
           ]
-        }
-      }
-    },
-    {
-      "url": "https://thedogbehaviorexpert.com/best-dog-gates-and-playpens-for-puppies/",
-      "nota": 87,
-      "lcp": "3.1 s",
-      "cls": "0.03",
-      "tbt": "10 ms",
-      "fcp": "3.1 s",
-      "dicas": [],
-      "auditorias": {
-        "image-delivery-insight": {
-          "titulo": "Improve image delivery",
-          "valor": "Est savings of 41 KiB",
-          "nota": 0.5,
-          "itens": [
-            "https://i.ytimg.com/vi/fNtEkGtHVRw/hqdefault.jpg",
-            "https://thedogbehaviorexpert.com/wp-content/uploads/2026/12/best-dog-gates-and-playpens-for-puppies-cover-768x432.jpg",
-            "https://thedogbehaviorexpert.com/wp-content/uploads/2026/12/best-dog-gates-and-playpens-for-puppies-top.jpg",
-            "https://thedogbehaviorexpert.com/wp-content/uploads/2026/12/thedogbehaviorexpert-logo_marca-5.png"
-          ]
-        },
-        "cache-insight": {
-          "titulo": "Use efficient cache lifetimes",
-          "valor": "Est savings of 49 KiB",
-          "nota": 0.5,
-          "itens": [
-            "https://i.ytimg.com/vi/fNtEkGtHVRw/hqdefault.jpg",
-            "https://pagead2.googlesyndication.com/pagead/managed/js/adsense/m202612100101/show_ads_impl_fy2021.js"
-          ]
-        },
-        "first-contentful-paint": {
-          "titulo": "First Contentful Paint",
-          "valor": "3.1 s",
-          "nota": 0.45,
-          "itens": []
         },
         "network-dependency-tree-insight": {
           "titulo": "Network dependency tree",
@@ -251,21 +202,23 @@
             ""
           ]
         },
-        "largest-contentful-paint": {
-          "titulo": "Largest Contentful Paint",
-          "valor": "3.1 s",
-          "nota": 0.74,
-          "itens": []
-        },
         "render-blocking-insight": {
           "titulo": "Render-blocking requests",
           "valor": null,
           "nota": 0.5,
           "itens": [
             "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/css/style.min.css?ver=3.6.1",
+            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/css/mobile.min.css?ver=3.6.1",
             "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/css/unsemantic-grid.min.css?ver=3.6.1",
-            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/css/components/font-icons.min.css?ver=3.6.1",
-            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/css/mobile.min.css?ver=3.6.1"
+            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/css/components/font-icons.min.css?ver=3.6.1"
+          ]
+        },
+        "font-display-insight": {
+          "titulo": "Font display",
+          "valor": "Est savings of 150 ms",
+          "nota": 0,
+          "itens": [
+            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/fonts/generatepress.woff2"
           ]
         },
         "forced-reflow-insight": {
@@ -274,23 +227,6 @@
           "nota": 0,
           "itens": [
             ""
-          ]
-        },
-        "font-display-insight": {
-          "titulo": "Font display",
-          "valor": "Est savings of 60 ms",
-          "nota": 0,
-          "itens": [
-            "https://thedogbehaviorexpert.com/wp-content/themes/generatepress/assets/fonts/generatepress.woff2"
-          ]
-        },
-        "unused-javascript": {
-          "titulo": "Reduce unused JavaScript",
-          "valor": "Est savings of 157 KiB",
-          "nota": 0,
-          "itens": [
-            "https://pagead2.googlesyndication.com/pagead/managed/js/adsense/m202612100101/show_ads_impl_fy2021.js",
-            "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2391232084773378"
           ]
         },
         "unsized-images": {
@@ -307,15 +243,15 @@
   "antes": [
     {
       "url": "https://thedogbehaviorexpert.com/",
-      "nota": 67
+      "nota": 64
     },
     {
       "url": "https://thedogbehaviorexpert.com/best-dog-training-clickers-and-treat-pouches/",
-      "nota": 76
+      "nota": 85
     },
     {
       "url": "https://thedogbehaviorexpert.com/best-dog-gates-and-playpens-for-puppies/",
-      "nota": 96
+      "nota": 87
     }
   ],
   "correcoes": {

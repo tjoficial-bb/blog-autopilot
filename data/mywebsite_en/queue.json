@@ -1,5 +1,18 @@
 [
   {
+    "keyword": "Contour NEXT ONE review",
+    "secondary": [],
+    "intent": "review",
+    "article_type": "review",
+    "layout": "produto",
+    "origem": "amazon_us",
+    "priority": 1,
+    "category": "",
+    "angle": "Honest single-product review of Contour NEXT ONE: who it suits, key specs, pros and cons, what to check before buying. Link to our buying guide 'Best Glucose Meter in 2027: A Buyer's Guide to Accuracy, Strip Costs and Apps' for alternatives. Editorial opinion only: no price, no Amazon stars, wellness language, no cure or treatment claims.",
+    "why": "Review de produto do guia https://mywebsiteofficial.com/?p=2717",
+    "volume": 90
+  },
+  {
     "keyword": "best posture corrector",
     "secondary": [
       "best posture correctors and lumbar support cushions"
@@ -12,19 +25,6 @@
     "priority": 1,
     "origem": "amazon_us",
     "layout": "ranking"
-  },
-  {
-    "keyword": "THORNE Magnesium Glycinate review",
-    "secondary": [],
-    "intent": "review",
-    "article_type": "review",
-    "layout": "produto",
-    "origem": "amazon_us",
-    "priority": 1,
-    "category": "",
-    "angle": "Honest single-product review of THORNE Magnesium Glycinate: who it suits, key specs, pros and cons, what to check before buying. Link to our buying guide 'Best Magnesium Supplement for Sleep (and Non-Drug Sleep Tools) in 2027' for alternatives. Editorial opinion only: no price, no Amazon stars, wellness language, no cure or treatment claims.",
-    "why": "Review de produto do guia https://mywebsiteofficial.com/best-magnesium-supplement-for-sleep/",
-    "volume": 260
   },
   {
     "keyword": "best pill organizer",
@@ -41,17 +41,19 @@
     "layout": "ranking"
   },
   {
-    "keyword": "Contour NEXT ONE review",
+    "keyword": "ringing in ears",
+    "product_id": "ds-zeneara",
+    "volume": 368000,
+    "difficulty": 30,
+    "intent": "commercial",
+    "article_type": "guia",
+    "angle": "Guia sobre zumbido no ouvido e opções de suporte, com o Zeneara como solução de suplemento",
+    "category": "Zumbido e Audição",
+    "why": "Volume alto de leitores com zumbido buscando alívio, perfil ideal para suplemento de suporte auditivo",
     "secondary": [],
-    "intent": "review",
-    "article_type": "review",
-    "layout": "produto",
-    "origem": "amazon_us",
     "priority": 1,
-    "category": "",
-    "angle": "Honest single-product review of Contour NEXT ONE: who it suits, key specs, pros and cons, what to check before buying. Link to our buying guide 'Best Glucose Meter in 2027: A Buyer's Guide to Accuracy, Strip Costs and Apps' for alternatives. Editorial opinion only: no price, no Amazon stars, wellness language, no cure or treatment claims.",
-    "why": "Review de produto do guia https://mywebsiteofficial.com/?p=2717",
-    "volume": 90
+    "added_at": "2026-12-29T05:48:38",
+    "origem": "buscas_por_produto"
   },
   {
     "keyword": "tinnitus",
@@ -63,21 +65,6 @@
     "angle": "Este item nao e aplicavel ao produto; ver pauta de zumbido abaixo",
     "category": "Prostate Health",
     "why": "Busca fora do tema do produto",
-    "secondary": [],
-    "priority": 1,
-    "added_at": "2026-12-26T03:57:24",
-    "origem": "buscas_por_produto"
-  },
-  {
-    "keyword": "ringing in ears",
-    "product_id": "ds-zeneara",
-    "volume": 368000,
-    "difficulty": 30,
-    "intent": "informational",
-    "article_type": "guia",
-    "angle": "Zumbido nos ouvidos: causas comuns e como suplementos como o Zeneara podem apoiar a audicao",
-    "category": "Hearing Health",
-    "why": "Quem sofre com zumbido procura suplementos e o Zeneara e voltado a isso",
     "secondary": [],
     "priority": 1,
     "added_at": "2026-12-26T03:57:24",
@@ -105,12 +92,12 @@
     "difficulty": 70,
     "intent": "informational",
     "article_type": "guia",
-    "angle": "O que e saw palmetto, evidencias para saude prostatica e como a Advanced Prostate Formula combina o ingrediente",
-    "category": "Prostate Health",
-    "why": "Quem pesquisa saw palmetto busca a formula que contem o ingrediente",
+    "angle": "Guia sobre saw palmetto e como ele aparece em fórmulas para próstata, com a Advanced Prostate Formula como opção",
+    "category": "Saúde da Próstata",
+    "why": "Leitores interessados em saw palmetto buscam uma fórmula pronta que combine o ingrediente",
     "secondary": [],
     "priority": 1,
-    "added_at": "2026-12-19T16:08:57",
+    "added_at": "2026-12-29T05:48:38",
     "origem": "buscas_por_produto"
   },
   {
@@ -359,13 +346,13 @@
     "volume": 22200,
     "difficulty": 70,
     "intent": "commercial",
-    "article_type": "review",
-    "angle": "GLP-1 Plus como alternativa natural: o que o suplemento faz e o que nao faz",
-    "category": "Weight Management",
-    "why": "Quem busca suplemento GLP-1 quer alternativa ao medicamento e o GLP-1 Plus se apresenta assim",
+    "article_type": "guia",
+    "angle": "Guia sobre suplementos GLP-1 naturais e o GLP-1 Plus como alternativa ao Ozempic",
+    "category": "Perda de Peso",
+    "why": "Quem busca suplemento GLP-1 quer alternativa ao medicamento e chega ao produto",
     "secondary": [],
     "priority": 1,
-    "added_at": "2026-12-26T03:57:24",
+    "added_at": "2026-12-29T05:48:38",
     "origem": "buscas_por_produto"
   },
   {
@@ -859,13 +846,13 @@
     "volume": 2900,
     "difficulty": 50,
     "intent": "commercial",
-    "article_type": "review",
-    "angle": "NuviaLab Sugar Control para apoio ao acucar no sangue: o que avaliar antes de comprar",
-    "category": "Blood Sugar",
-    "why": "Busca de apoio ao acucar no sangue leva diretamente ao produto",
+    "article_type": "guia",
+    "angle": "Guia de suporte ao açúcar no sangue com o NuviaLab Sugar Control como opção de suplemento",
+    "category": "Saúde Metabólica",
+    "why": "Leitor preocupado com glicemia busca suporte natural e chega ao produto",
     "secondary": [],
     "priority": 1,
-    "added_at": "2026-12-26T03:57:24",
+    "added_at": "2026-12-29T05:48:38",
     "origem": "buscas_por_produto"
   },
   {
@@ -910,12 +897,12 @@
     "difficulty": 30,
     "intent": "informational",
     "article_type": "guia",
-    "angle": "Envelhecimento saudavel: habitos e suplementos de longevidade como o EnduNAD",
-    "category": "Healthy Aging",
-    "why": "Leitores interessados em envelhecimento saudavel buscam suporte de longevidade",
+    "angle": "Guia de envelhecimento saudável e o papel do NAD+, apresentando o EnduNAD como suporte",
+    "category": "Longevidade",
+    "why": "Leitor interessado em envelhecimento saudável busca formas de apoiar energia celular",
     "secondary": [],
     "priority": 1,
-    "added_at": "2026-12-26T03:57:24",
+    "added_at": "2026-12-29T05:48:38",
     "origem": "buscas_por_produto"
   },
   {
@@ -1177,33 +1164,33 @@
     "added_at": "2026-12-18T01:06:26"
   },
   {
-    "keyword": "kerassentials review",
-    "product_id": "ds-kerassentials",
-    "volume": 880,
-    "difficulty": 50,
-    "intent": "review",
-    "article_type": "review de produto",
-    "angle": "Kerassentials review: funciona para fungo nas unhas? Ingredientes, uso e expectativas realistas",
-    "category": "Nail Health",
-    "why": "Leitores que pesquisam review do Kerassentials ja estao avaliando a compra",
-    "secondary": [],
-    "priority": 1,
-    "added_at": "2026-12-20T16:13:52",
-    "origem": "buscas_por_produto"
-  },
-  {
     "keyword": "prostadine review",
     "product_id": "ds-prostadine",
     "volume": 880,
     "difficulty": 30,
     "intent": "review",
     "article_type": "review",
-    "angle": "Analise completa da Prostadine: ingredientes, pros e contras, preco e para quem vale a pena",
-    "category": "Prostate Health",
-    "why": "Busca explicita pelo produto com intencao de avaliacao antes da compra",
+    "angle": "Análise honesta do Prostadine: ingredientes, expectativas realistas e para quem faz sentido",
+    "category": "Reviews",
+    "why": "Quem pesquisa review já está avaliando o produto e busca uma opinião confiável antes de comprar",
     "secondary": [],
     "priority": 1,
-    "added_at": "2026-12-18T04:22:45",
+    "added_at": "2026-12-29T05:48:38",
+    "origem": "buscas_por_produto"
+  },
+  {
+    "keyword": "kerassentials review",
+    "product_id": "ds-kerassentials",
+    "volume": 880,
+    "difficulty": 50,
+    "intent": "review",
+    "article_type": "review",
+    "angle": "Review do Kerassentials para fungo de unha: aplicação, ingredientes e resultados realistas",
+    "category": "Reviews",
+    "why": "Busca de review mostra leitor avaliando o produto para fungo de unha",
+    "secondary": [],
+    "priority": 1,
+    "added_at": "2026-12-29T05:48:38",
     "origem": "buscas_por_produto"
   },
   {
@@ -1396,13 +1383,13 @@
     "volume": 480,
     "difficulty": 30,
     "intent": "review",
-    "article_type": "review de produto",
-    "angle": "iGenics review: ingredientes, beneficios para a visao e o que considerar antes de comprar",
-    "category": "Eye Health",
-    "why": "Leitores que pesquisam review do iGenics ja estao na fase de decisao de compra",
+    "article_type": "review",
+    "angle": "Review do iGenics como suplemento para saúde ocular, com ingredientes e expectativas",
+    "category": "Reviews",
+    "why": "Leitor que pesquisa review do iGenics já está considerando a compra",
     "secondary": [],
     "priority": 1,
-    "added_at": "2026-12-20T16:13:52",
+    "added_at": "2026-12-29T05:48:38",
     "origem": "buscas_por_produto"
   },
   {
@@ -1596,6 +1583,25 @@
     "added_at": "2026-12-18T01:06:26"
   },
   {
+    "keyword": "signs of an unhealthy gut",
+    "secondary": [
+      "unhealthy gut symptoms",
+      "gut health warning signs"
+    ],
+    "intent": "informational",
+    "article_type": "lista",
+    "angle": "Lista de sinais comuns de desequilíbrio intestinal (inchaço, irregularidade, cansaço) com a orientação de procurar médico quando os sintomas persistem.",
+    "why": "Dificuldade 30 e CPC de US$ 11,36; formato de lista fácil de rankear e com ângulo de segurança que reforça a confiança.",
+    "priority": 5,
+    "category": "Probiotics & Gut Microbiome",
+    "product_id": "cb-provadent",
+    "volume": 210,
+    "difficulty": 30,
+    "cpc": 11.36,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-29T05:49:54"
+  },
+  {
     "keyword": "what helps with bloating after eating",
     "secondary": [],
     "intent": "informational",
@@ -1757,12 +1763,12 @@
     "difficulty": 30,
     "intent": "review",
     "article_type": "review",
-    "angle": "Review honesto do Keyslim Drops para perda de peso acima de 40 anos",
-    "category": "Weight Loss",
-    "why": "Quem busca review do Keyslim Drops ja esta na fase de decisao de compra",
+    "angle": "Review do Keyslim Drops: o que esperar, ingredientes e considerações para adultos acima de 40",
+    "category": "Reviews",
+    "why": "Busca de review indica leitor avaliando a compra do produto",
     "secondary": [],
     "priority": 1,
-    "added_at": "2026-12-19T16:08:57",
+    "added_at": "2026-12-29T05:48:38",
     "origem": "buscas_por_produto"
   },
   {
@@ -1839,6 +1845,171 @@
     "origem": "buscas_por_produto"
   },
   {
+    "keyword": "viriflow review",
+    "product_id": "ds-viriflow",
+    "volume": null,
+    "difficulty": null,
+    "intent": "review",
+    "article_type": "review",
+    "angle": "Review do ViriFlow focado em suporte à bexiga e saúde urinária masculina",
+    "category": "Reviews",
+    "why": "Busca direta por review do produto, com intenção clara de decisão de compra",
+    "secondary": [],
+    "priority": 1,
+    "added_at": "2026-12-29T05:48:38",
+    "origem": "buscas_por_produto"
+  },
+  {
+    "keyword": "nerve fresh review",
+    "product_id": "ds-nerve-fresh",
+    "volume": null,
+    "difficulty": null,
+    "intent": "review",
+    "article_type": "review",
+    "angle": "Review do Nerve Fresh para formigamento e sensibilidade nos pés",
+    "category": "Reviews",
+    "why": "Busca direta por review, leitor com sintomas de neuropatia avaliando solução",
+    "secondary": [],
+    "priority": 1,
+    "added_at": "2026-12-29T05:48:38",
+    "origem": "buscas_por_produto"
+  },
+  {
+    "keyword": "vertigo supplement",
+    "product_id": "ds-vertigenics",
+    "volume": null,
+    "difficulty": null,
+    "intent": "commercial",
+    "article_type": "guia",
+    "angle": "Guia sobre suplementos para vertigem e equilíbrio, apresentando o Vertigenics como opção",
+    "category": "Equilíbrio e Tontura",
+    "why": "Leitor com problemas de equilíbrio procura suplemento para resolver o sintoma",
+    "secondary": [],
+    "priority": 1,
+    "added_at": "2026-12-29T05:48:38",
+    "origem": "buscas_por_produto"
+  },
+  {
+    "keyword": "nuprostate review",
+    "product_id": "np-nuprostate-us",
+    "volume": null,
+    "difficulty": null,
+    "intent": "review",
+    "article_type": "review",
+    "angle": "Review do NuProstate para próstata aumentada e urinação noturna frequente",
+    "category": "Reviews",
+    "why": "Busca direta por review, leitor avaliando o produto para próstata",
+    "secondary": [],
+    "priority": 1,
+    "added_at": "2026-12-29T05:48:38",
+    "origem": "buscas_por_produto"
+  },
+  {
+    "keyword": "urinary tract infection supplement",
+    "product_id": "np-uticarin-us",
+    "volume": null,
+    "difficulty": null,
+    "intent": "commercial",
+    "article_type": "guia",
+    "angle": "Guia sobre suplementos de suporte para infecção urinária recorrente e o Uticarin como opção",
+    "category": "Saúde Urinária",
+    "why": "Leitor com UTI recorrente busca suplemento de apoio e chega ao produto",
+    "secondary": [],
+    "priority": 1,
+    "added_at": "2026-12-29T05:48:38",
+    "origem": "buscas_por_produto"
+  },
+  {
+    "keyword": "sleep apnea treatment",
+    "product_id": "cb-vinur",
+    "volume": null,
+    "difficulty": null,
+    "intent": "informational",
+    "article_type": "guia",
+    "angle": "Guia sobre tratamentos para apneia do sono e exercícios naturais para parar de roncar",
+    "category": "Sono",
+    "why": "Leitor com apneia ou ronco busca alternativas e o programa de exercícios é uma solução",
+    "secondary": [],
+    "priority": 1,
+    "added_at": "2026-12-29T05:48:38",
+    "origem": "buscas_por_produto"
+  },
+  {
+    "keyword": "breathing exercises sleep",
+    "product_id": "cb-yoursleep",
+    "volume": null,
+    "difficulty": null,
+    "intent": "informational",
+    "article_type": "guia",
+    "angle": "Exercícios de respiração para dormir melhor, apresentando o Breathing for Sleep",
+    "category": "Sono",
+    "why": "Leitor buscando técnicas de respiração para sono encontra o programa como solução",
+    "secondary": [],
+    "priority": 1,
+    "added_at": "2026-12-29T05:48:38",
+    "origem": "buscas_por_produto"
+  },
+  {
+    "keyword": "insomnia sleep disorder",
+    "product_id": "cb-4insomnia",
+    "volume": null,
+    "difficulty": null,
+    "intent": "commercial",
+    "article_type": "guia",
+    "angle": "Guia sobre insônia e caminhos naturais para dormir, com o Natural Insomnia Program como opção",
+    "category": "Sono",
+    "why": "Leitor com insônia busca solução natural e chega ao programa",
+    "secondary": [],
+    "priority": 1,
+    "added_at": "2026-12-29T05:48:38",
+    "origem": "buscas_por_produto"
+  },
+  {
+    "keyword": "menopause symptoms relief",
+    "product_id": "np-nuvialab-meno-us",
+    "volume": null,
+    "difficulty": null,
+    "intent": "commercial",
+    "article_type": "guia",
+    "angle": "Guia sobre alívio dos sintomas da menopausa e suplementos naturais como o NuviaLab Meno",
+    "category": "Saúde da Mulher",
+    "why": "Mulheres com sintomas da menopausa buscam alívio natural e chegam ao produto",
+    "secondary": [],
+    "priority": 1,
+    "added_at": "2026-12-29T05:48:38",
+    "origem": "buscas_por_produto"
+  },
+  {
+    "keyword": "joint pain relief natural",
+    "product_id": "np-flexomore-us",
+    "volume": null,
+    "difficulty": null,
+    "intent": "commercial",
+    "article_type": "guia",
+    "angle": "Guia de alívio natural para dor nas articulações, com o Flexomore como suplemento de suporte",
+    "category": "Saúde Articular",
+    "why": "Leitor com dor articular busca alívio natural e chega ao suplemento",
+    "secondary": [],
+    "priority": 1,
+    "added_at": "2026-12-29T05:48:38",
+    "origem": "buscas_por_produto"
+  },
+  {
+    "keyword": "stress relief supplement",
+    "product_id": "np-nuvialab-relax-us",
+    "volume": null,
+    "difficulty": null,
+    "intent": "commercial",
+    "article_type": "guia",
+    "angle": "Guia de suporte natural ao estresse com o NuviaLab Relax como opção de suplemento",
+    "category": "Bem-Estar Mental",
+    "why": "Leitor estressado procura suplemento para relaxamento e chega ao produto",
+    "secondary": [],
+    "priority": 1,
+    "added_at": "2026-12-29T05:48:38",
+    "origem": "buscas_por_produto"
+  },
+  {
     "keyword": "treatment for neuropathy in legs and feet",
     "product_id": "ds-nerve-fresh",
     "volume": null,
@@ -1848,21 +2019,6 @@
     "angle": "Opcoes para formigamento e dormencia nos pes, incluindo o suplemento Nerve Fresh",
     "category": "Nerve Health",
     "why": "Leitores com formigamento nos pes buscam alivio e suplementos de nervo",
-    "secondary": [],
-    "priority": 1,
-    "added_at": "2026-12-26T03:57:24",
-    "origem": "buscas_por_produto"
-  },
-  {
-    "keyword": "vertigo supplement",
-    "product_id": "ds-vertigenics",
-    "volume": null,
-    "difficulty": null,
-    "intent": "commercial",
-    "article_type": "review",
-    "angle": "Vertigenics: suplemento para vertigem e equilibrio, o que observar antes de comprar",
-    "category": "Balance Health",
-    "why": "Quem busca suplemento para vertigem procura diretamente o Vertigenics",
     "secondary": [],
     "priority": 1,
     "added_at": "2026-12-26T03:57:24",
@@ -1974,36 +2130,6 @@
     "origem": "buscas_por_produto"
   },
   {
-    "keyword": "insomnia sleep disorder",
-    "product_id": "cb-4insomnia",
-    "volume": null,
-    "difficulty": null,
-    "intent": "informational",
-    "article_type": "guia",
-    "angle": "Guia sobre insonia: causas, habitos que ajudam e o Natural Insomnia Program como alternativa natural",
-    "category": "Sleep",
-    "why": "Quem sofre de insonia busca solucao natural para dormir melhor, e o Natural Insomnia Program foca nesse problema",
-    "secondary": [],
-    "priority": 1,
-    "added_at": "2026-12-25T03:46:30",
-    "origem": "buscas_por_produto"
-  },
-  {
-    "keyword": "joint pain relief natural",
-    "product_id": "np-flexomore-us",
-    "volume": null,
-    "difficulty": null,
-    "intent": "commercial",
-    "article_type": "review",
-    "angle": "Review do Flexomore como suplemento de suporte articular para quem busca alivio natural da dor nas juntas",
-    "category": "Joint Health",
-    "why": "Quem busca alivio natural para dor articular procura suplementos de suporte articular, e o Flexomore atende esse publico",
-    "secondary": [],
-    "priority": 1,
-    "added_at": "2026-12-25T03:46:30",
-    "origem": "buscas_por_produto"
-  },
-  {
     "keyword": "thyroid health",
     "product_id": "np-thyrolin-us",
     "volume": null,
@@ -2013,21 +2139,6 @@
     "angle": "Guia sobre saude da tireoide e energia baixa, apresentando o Thyrolin como suplemento de suporte tireoidiano",
     "category": "Thyroid Health",
     "why": "Quem se preocupa com saude da tireoide e energia baixa busca suporte natural, e o Thyrolin foca nesse tema",
-    "secondary": [],
-    "priority": 1,
-    "added_at": "2026-12-25T03:46:30",
-    "origem": "buscas_por_produto"
-  },
-  {
-    "keyword": "menopause symptoms relief",
-    "product_id": "np-nuvialab-meno-us",
-    "volume": null,
-    "difficulty": null,
-    "intent": "commercial",
-    "article_type": "guia",
-    "angle": "Guia para aliviar sintomas da menopausa como ondas de calor, com o NuviaLab Meno como opcao natural de suporte",
-    "category": "Menopause",
-    "why": "Mulheres em menopausa buscam alivio para ondas de calor e sintomas, e o NuviaLab Meno e voltado a esses sintomas",
     "secondary": [],
     "priority": 1,
     "added_at": "2026-12-25T03:46:30",
@@ -2174,21 +2285,6 @@
     "added_at": "2026-12-20T16:14:01"
   },
   {
-    "keyword": "urinary tract infection supplement",
-    "product_id": "np-uticarin-us",
-    "volume": null,
-    "difficulty": null,
-    "intent": "commercial",
-    "article_type": "review de produto",
-    "angle": "Uticarin: suplemento natural de apoio a saude urinaria e prevencao de infeccoes, o que saber antes de comprar",
-    "category": "Urinary Health",
-    "why": "Leitores que buscam suplemento para infeccao urinaria sao o publico direto do Uticarin",
-    "secondary": [],
-    "priority": 1,
-    "added_at": "2026-12-20T16:13:52",
-    "origem": "buscas_por_produto"
-  },
-  {
     "keyword": "prostate supplement",
     "product_id": "ds-advanced-prostate-formula",
     "volume": null,
@@ -2288,21 +2384,6 @@
     "angle": "Comparacao entre suplementos para colesterol e estatinas, com alertas para conversar com o medico e apresentacao do Lipid Control Plus como opcao de suporte natural",
     "category": "Heart Health",
     "why": "Quem compara suplementos e estatinas esta buscando alternativas para controlar colesterol, publico direto do Lipid Control Plus",
-    "secondary": [],
-    "priority": 1,
-    "added_at": "2026-12-18T22:37:04",
-    "origem": "buscas_por_produto"
-  },
-  {
-    "keyword": "sleep apnea treatment",
-    "product_id": "cb-vinur",
-    "volume": null,
-    "difficulty": null,
-    "intent": "informational",
-    "article_type": "guia",
-    "angle": "Guia sobre tratamentos para apneia do sono e ronco, com exercicios e mudancas de habitos, apresentando o programa Stop Snoring and Sleep Apnea Exercise",
-    "category": "Sleep Health",
-    "why": "Quem pesquisa tratamento para apneia busca solucoes nao invasivas, e o programa de exercicios responde a essa intencao",
     "secondary": [],
     "priority": 1,
     "added_at": "2026-12-18T22:37:04",
@@ -2414,21 +2495,6 @@
     "origem": "buscas_por_produto"
   },
   {
-    "keyword": "stress relief supplement",
-    "product_id": "np-nuvialab-relax-us",
-    "volume": null,
-    "difficulty": null,
-    "intent": "commercial",
-    "article_type": "review de produto",
-    "angle": "Review do NuviaLab Relax como suplemento natural para estresse",
-    "category": "Stress Relief",
-    "why": "Quem busca suporte natural para estresse procura o NuviaLab Relax",
-    "secondary": [],
-    "priority": 1,
-    "added_at": "2026-12-17T22:58:44",
-    "origem": "buscas_por_produto"
-  },
-  {
     "keyword": "how to lower a1c naturally",
     "product_id": "np-sugar-control-us",
     "volume": null,
@@ -2501,21 +2567,6 @@
     "secondary": [],
     "priority": 1,
     "added_at": "2026-12-12T04:28:30",
-    "origem": "buscas_por_produto"
-  },
-  {
-    "keyword": "nuprostate review",
-    "product_id": "np-nuprostate-us",
-    "volume": null,
-    "difficulty": null,
-    "intent": "review",
-    "article_type": "review",
-    "angle": "Review do NuProstate: ingredientes, público-alvo e considerações antes de comprar",
-    "category": "Prostate Health",
-    "why": "Quem pesquisa review do NuProstate já tem interesse de compra e precisa de avaliação clara.",
-    "secondary": [],
-    "priority": 1,
-    "added_at": "2026-12-12T04:02:41",
     "origem": "buscas_por_produto"
   },
   {
@@ -3083,6 +3134,27 @@
     "added_at": "2026-12-18T04:23:59"
   },
   {
+    "keyword": "supplements that interact with blood pressure medication",
+    "secondary": [
+      "herbs that affect blood pressure",
+      "supplements and lisinopril interactions",
+      "licorice root and blood pressure",
+      "grapefruit and blood pressure medicine"
+    ],
+    "intent": "informational",
+    "article_type": "lista",
+    "angle": "Lista organizada por categoria de interação (ex.: potássio, alcaçuz, ginkgo, erva-de-são-joão, cafeína em altas doses), com aviso claro de que a lista não substitui orientação do médico ou farmacêutico e incentivo a levar o rótulo à consulta.",
+    "why": "Tema de saúde com alto valor de utilidade e cuidado com o leitor, sem promessas. Dificuldade e CPC não verificados; a pauta é prioritária pela gravidade do tema e pelo apelo para quem toma anti-hipertensivos.",
+    "priority": 4,
+    "category": "Supplement Safety & Interactions",
+    "product_id": "cb-bloodpress",
+    "volume": null,
+    "difficulty": null,
+    "cpc": null,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-29T05:50:18"
+  },
+  {
     "keyword": "prostadine ingredients explained",
     "secondary": [
       "saw palmetto prostadine",
@@ -3288,54 +3360,6 @@
     "added_at": "2026-12-18T00:16:44"
   },
   {
-    "keyword": "nuprostate review",
-    "secondary": [
-      "nuprostate vs prostadine",
-      "nuprostate ingredients",
-      "nuprostate side effects"
-    ],
-    "intent": "review",
-    "article_type": "review",
-    "angle": "Review honesto do NuProstate e comparacao direta com Prostadine para homens 40+",
-    "product_id": "np-nuprostate-us",
-    "category": "Prostate Health",
-    "priority": 6,
-    "why": "Lacuna explicita; termo de review com intencao transacional",
-    "added_at": "2026-12-18T00:41:43"
-  },
-  {
-    "keyword": "nuprostate review",
-    "secondary": [
-      "nuprostate vs prostadine",
-      "nuprostate reviews",
-      "nuprostate side effects"
-    ],
-    "intent": "review",
-    "article_type": "review",
-    "angle": "Review independente do NuProstate comparado diretamente ao Prostadine para o leitor 40+ com nocturia",
-    "product_id": "np-nuprostate-us",
-    "category": "Prostate Health",
-    "priority": 6,
-    "why": "Lacuna explicita 'NuProstate review vs Prostadine'; intencao de review com baixa concorrencia esperada",
-    "added_at": "2026-12-18T01:36:07"
-  },
-  {
-    "keyword": "nuprostate review",
-    "secondary": [
-      "nuprostate vs prostadine",
-      "nuprostate ingredients",
-      "nuprostate reviews"
-    ],
-    "intent": "review",
-    "article_type": "review",
-    "angle": "Honest NuProstate review with a direct head-to-head against Prostadine for men over 50",
-    "product_id": "np-nuprostate-us",
-    "category": "Prostate Health",
-    "priority": 6,
-    "why": "Gap de comparativo com concorrente; termo tem demanda e ajuda a capturar comparacoes",
-    "added_at": "2026-12-18T04:23:59"
-  },
-  {
     "keyword": "iGenics vs other eye supplements",
     "secondary": [
       "best eye vitamins for dry eyes and blurry vision",
@@ -3349,21 +3373,6 @@
     "priority": 7,
     "why": "Lacuna do cluster visão com intenção comercial clara",
     "added_at": "2026-12-17T22:06:51"
-  },
-  {
-    "keyword": "nuprostate review",
-    "secondary": [
-      "nuprostate vs prostadine",
-      "nuprostate side effects"
-    ],
-    "intent": "review",
-    "article_type": "review",
-    "angle": "Review independente do NuProstate com comparação direta de preço e ingredientes frente ao Prostadine",
-    "product_id": "np-nuprostate-us",
-    "category": "Prostate Health",
-    "priority": 7,
-    "why": "Lacuna do cluster e termo de review com intenção transacional clara",
-    "added_at": "2026-12-18T00:16:44"
   },
   {
     "keyword": "saw palmetto for enlarged prostate",
@@ -3481,21 +3490,6 @@
     "priority": 8,
     "why": "Topo de funil de alto volume ('waking up multiple times a night to pee') que leva ao produto",
     "added_at": "2026-12-18T04:23:59"
-  },
-  {
-    "keyword": "nuprostate review",
-    "secondary": [
-      "nuprostate vs prostadine",
-      "nuprostate side effects"
-    ],
-    "intent": "review",
-    "article_type": "review",
-    "angle": "Review do NuProstate e comparação direta com o Prostadine para quem busca alternativa",
-    "product_id": "np-nuprostate-us",
-    "category": "Prostate Health",
-    "priority": 9,
-    "why": "Lacuna explícita de comparação; intenção de review com produto de afiliado já cadastrado.",
-    "added_at": "2026-12-17T18:10:54"
   },
   {
     "keyword": "Zeneara review",
@@ -3884,22 +3878,6 @@
     "added_at": "2026-12-18T00:41:43"
   },
   {
-    "keyword": "nerve fresh review",
-    "secondary": [
-      "nerve fresh does it work",
-      "nerve fresh tingling feet",
-      "nerve fresh ingredients"
-    ],
-    "intent": "review",
-    "article_type": "review",
-    "angle": "Review do Nerve Fresh focado em formigamento nos pes: ingredientes, resultados e limites da evidencia",
-    "product_id": "ds-nerve-fresh",
-    "category": "Nerve health and neuropathy",
-    "priority": 13,
-    "why": "Lacuna principal do cluster de neuropatia; intencao direta de review do produto",
-    "added_at": "2026-12-18T01:36:07"
-  },
-  {
     "keyword": "tinnitus relief for people over 50",
     "secondary": [
       "tinnitus over 50 what helps",
@@ -3931,22 +3909,6 @@
     "added_at": "2026-12-17T22:06:51"
   },
   {
-    "keyword": "nerve fresh review",
-    "secondary": [
-      "nerve fresh ingredients",
-      "nerve fresh price",
-      "does nerve fresh work"
-    ],
-    "intent": "review",
-    "article_type": "review",
-    "angle": "Review do Nerve Fresh: ajuda formigamento nos pes? ingredientes, preco e expectativas realistas",
-    "product_id": "ds-nerve-fresh",
-    "category": "Nerve Health and Neuropathy",
-    "priority": 14,
-    "why": "Lacuna explicita; produto de afiliado com alta intencao para pes formigando",
-    "added_at": "2026-12-18T00:41:43"
-  },
-  {
     "keyword": "nerve fresh vs arialief",
     "secondary": [
       "arialief vs nerve fresh",
@@ -3961,37 +3923,6 @@
     "priority": 14,
     "why": "Lacuna explicita entre produtos do mesmo cluster; intencao transacional",
     "added_at": "2026-12-18T01:36:07"
-  },
-  {
-    "keyword": "nerve fresh review",
-    "secondary": [
-      "nerve fresh ingredients",
-      "nerve fresh price",
-      "does nerve fresh work"
-    ],
-    "intent": "review",
-    "article_type": "review",
-    "angle": "Does Nerve Fresh help tingling feet? Honest review with ingredients and price",
-    "product_id": "ds-nerve-fresh",
-    "category": "Neuropathy",
-    "priority": 14,
-    "why": "Gap principal do cluster de neuropatia; review de produto de alta intencao",
-    "added_at": "2026-12-18T04:23:59"
-  },
-  {
-    "keyword": "nerve fresh review",
-    "secondary": [
-      "nerve fresh ingredients",
-      "nerve fresh side effects"
-    ],
-    "intent": "review",
-    "article_type": "review",
-    "angle": "Nerve Fresh na prática: ajuda com formigamento nos pés ou é só marketing?",
-    "product_id": "ds-nerve-fresh",
-    "category": "Nerve Health and Neuropathy",
-    "priority": 15,
-    "why": "Produto principal do cluster de neuropatia sem review; intenção clara de compra.",
-    "added_at": "2026-12-17T18:10:54"
   },
   {
     "keyword": "GLP-1 Plus review",
@@ -6379,6 +6310,25 @@
     "added_at": "2026-12-14T00:44:57"
   },
   {
+    "keyword": "difference between prebiotic and probiotic",
+    "secondary": [
+      "what is the difference between prebiotics and probiotics",
+      "difference between prebiotics & probiotics"
+    ],
+    "intent": "informational",
+    "article_type": "guia completo",
+    "angle": "Guia de referência que define cada termo, mostra alimentos de cada grupo e explica o papel de ambos na digestão, na imunidade e no humor depois dos 40.",
+    "why": "Maior volume da lista (9.900 buscas/mês) com CPC de US$ 2,50; é a pauta base para linkar as demais da categoria, mesmo com dificuldade 50.",
+    "priority": 6,
+    "category": "Probiotics & Gut Microbiome",
+    "product_id": null,
+    "volume": 9900,
+    "difficulty": 50,
+    "cpc": 2.5,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-29T05:49:54"
+  },
+  {
     "keyword": "remedies for sinus congestion",
     "secondary": [
       "natural sinus decongestant"
@@ -6591,6 +6541,26 @@
     "cpc": 7.13,
     "origem": "nicho-novo",
     "added_at": "2026-12-18T22:38:55"
+  },
+  {
+    "keyword": "pre vs probiotics",
+    "secondary": [
+      "prebiotic versus probiotic",
+      "probiotics vs prebiotics",
+      "difference between prebiotic and probiotic"
+    ],
+    "intent": "comparison",
+    "article_type": "comparativo",
+    "angle": "Tabela direta: o que cada um faz pela digestão e pela imunidade depois dos 40, com quem pode se beneficiar de cada um e o que a evidência ainda não comprova.",
+    "why": "Dificuldade 30 (a mais baixa da lista), 6.600 buscas/mês e CPC de US$ 4,09; comparação de alta intenção que combina com a categoria.",
+    "priority": 1,
+    "category": "Probiotics & Gut Microbiome",
+    "product_id": null,
+    "volume": 6600,
+    "difficulty": 30,
+    "cpc": 4.09,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-29T05:49:54"
   },
   {
     "keyword": "poor circulation in legs",
@@ -8687,6 +8657,26 @@
     "added_at": "2026-12-03T21:05:09"
   },
   {
+    "keyword": "do probiotics make you lose weight",
+    "secondary": [
+      "can probiotics help you lose weight",
+      "do probiotics help with weight loss",
+      "can probiotics cause weight loss"
+    ],
+    "intent": "informational",
+    "article_type": "guia de evidência",
+    "angle": "Resumo honesto dos estudos sobre probióticos e peso: os efeitos são pequenos e variam por cepa, sem promessa de emagrecimento, com o que observar antes de comprar.",
+    "why": "Dificuldade 30, 720 buscas/mês e CPC de US$ 13,10; tema sensível à saúde, por isso o ângulo é informativo e sem promessas.",
+    "priority": 2,
+    "category": "Probiotics & Gut Microbiome",
+    "product_id": null,
+    "volume": 720,
+    "difficulty": 30,
+    "cpc": 13.1,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-29T05:49:54"
+  },
+  {
     "keyword": "why are my arms so itchy at night",
     "secondary": [
       "why do my legs itch so much at night",
@@ -8800,6 +8790,25 @@
     "cpc": 2.41,
     "origem": "nicho-novo",
     "added_at": "2026-12-17T22:58:54"
+  },
+  {
+    "keyword": "fiber vs probiotics",
+    "secondary": [
+      "prebiotic fiber vs fiber",
+      "prebiotic fiber for gut health"
+    ],
+    "intent": "comparison",
+    "article_type": "comparativo",
+    "angle": "Explica por que fibra comum, fibra prebiótica e probióticos atuam de formas diferentes no intestino após os 40, e como combinar sem exagerar.",
+    "why": "Dificuldade 30, 590 buscas/mês e o CPC mais alto da lista (US$ 23,93), o que indica forte valor de anúncio.",
+    "priority": 3,
+    "category": "Probiotics & Gut Microbiome",
+    "product_id": null,
+    "volume": 590,
+    "difficulty": 30,
+    "cpc": 23.93,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-29T05:49:54"
   },
   {
     "keyword": "vitamin b12 for tiredness",
@@ -9345,6 +9354,25 @@
     "added_at": "2026-12-12T04:02:49"
   },
   {
+    "keyword": "prebiotic vs postbiotic",
+    "secondary": [
+      "what are postbiotics",
+      "postbiotics benefits"
+    ],
+    "intent": "informational",
+    "article_type": "guia explicativo",
+    "angle": "Apresenta o postbiótico como terceira categoria, separando o que já tem evidência do que ainda é marketing, com linguagem simples para leitores de 40 a 60 anos.",
+    "why": "Dificuldade 30 e CPC de US$ 3,95; termo menos disputado que ainda não foi explorado, o que permite um conteúdo diferenciado.",
+    "priority": 4,
+    "category": "Probiotics & Gut Microbiome",
+    "product_id": null,
+    "volume": 260,
+    "difficulty": 30,
+    "cpc": 3.95,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-29T05:49:54"
+  },
+  {
     "keyword": "natural remedies for migraines during pregnancy",
     "secondary": [
       "natural migraine relief during pregnancy",
@@ -9516,6 +9544,25 @@
     "cpc": 13.99,
     "origem": "nicho-novo",
     "added_at": "2026-12-14T00:44:26"
+  },
+  {
+    "keyword": "do prebiotics help you lose weight",
+    "secondary": [
+      "do prebiotics help with weight loss",
+      "can prebiotics help you lose weight"
+    ],
+    "intent": "informational",
+    "article_type": "guia de evidência",
+    "angle": "Explica o que a fibra prebiótica faz pelo apetite e pela saciedade, o que os estudos mostram e por que não substitui alimentação equilibrada e acompanhamento médico.",
+    "why": "Dificuldade 30 e CPC de US$ 14,02; complementa a pauta de probióticos e peso com foco no prebiótico, sem repetir o termo.",
+    "priority": 8,
+    "category": "Probiotics & Gut Microbiome",
+    "product_id": null,
+    "volume": 210,
+    "difficulty": 30,
+    "cpc": 14.02,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-29T05:49:54"
   },
   {
     "keyword": "bathtub safety for seniors",
@@ -10038,6 +10085,25 @@
     "added_at": "2026-12-20T16:14:01"
   },
   {
+    "keyword": "are prebiotics or probiotics better",
+    "secondary": [
+      "are prebiotics better than probiotics",
+      "which is better prebiotics or probiotics"
+    ],
+    "intent": "comparison",
+    "article_type": "guia de decisão",
+    "angle": "Fluxo de decisão por objetivo (digestão, imunidade, humor), indicando quando faz mais sentido começar pela alimentação e quando procurar orientação médica.",
+    "why": "Dificuldade 30 e CPC de US$ 15,40; ângulo de decisão diferente da tabela comparativa, o que evita canibalização.",
+    "priority": 7,
+    "category": "Probiotics & Gut Microbiome",
+    "product_id": null,
+    "volume": 50,
+    "difficulty": 30,
+    "cpc": 15.4,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-29T05:49:54"
+  },
+  {
     "keyword": "reasons for peeing a lot at night",
     "secondary": [
       "reasons for increased urination at night",
@@ -10443,6 +10509,27 @@
     "added_at": "2026-12-11T13:03:50"
   },
   {
+    "keyword": "how to read a supplement facts label",
+    "secondary": [
+      "supplement facts panel explained",
+      "proprietary blend meaning",
+      "serving size on supplement label",
+      "other ingredients list on supplements"
+    ],
+    "intent": "informational",
+    "article_type": "guia completo",
+    "angle": "Passo a passo para ler o painel Supplement Facts linha por linha, mostrando o que cada campo significa, o que o rótulo não informa e como comparar dosagens com a Ingestão Diária Recomendada (%DV). Tom neutro, sem indicar marcas.",
+    "why": "Pauta de base da categoria, com intenção clara de aprendizado e muito potencial de link interno para os demais artigos. Dificuldade e volume não foram verificados (DataForSEO indisponível), então a prioridade vem da relevância para a categoria e não de métricas.",
+    "priority": 1,
+    "category": "Supplement Safety & Interactions",
+    "product_id": null,
+    "volume": null,
+    "difficulty": null,
+    "cpc": null,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-29T05:50:18"
+  },
+  {
     "keyword": "home remedies for headache",
     "secondary": [
       "headache natural remedies",
@@ -10620,6 +10707,27 @@
     "cpc": null,
     "origem": "nicho-novo",
     "added_at": "2026-12-05T23:56:33"
+  },
+  {
+    "keyword": "what does third party tested mean on supplements",
+    "secondary": [
+      "third party tested supplements",
+      "independent lab testing supplements",
+      "does third party testing guarantee safety",
+      "how to verify supplement testing claims"
+    ],
+    "intent": "informational",
+    "article_type": "guia completo",
+    "angle": "Explica o que significa teste de terceiros, quem costuma fazer esses testes e o que eles verificam (identidade, pureza, potência e contaminantes), deixando claro que o selo não garante eficácia nem que o produto seja seguro para todas as pessoas.",
+    "why": "Tema que une educação e confiança, com forte potencial de conteúdo útil e honesto em um nicho sensível (saúde e dinheiro). Dificuldade não verificada; a prioridade vem da importância do conceito para o leitor.",
+    "priority": 2,
+    "category": "Supplement Safety & Interactions",
+    "product_id": null,
+    "volume": null,
+    "difficulty": null,
+    "cpc": null,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-29T05:50:18"
   },
   {
     "keyword": "tinnitus hearing loss age",
@@ -12651,6 +12759,107 @@
     "origem": "palavra sem artigo (concorrentes)"
   },
   {
+    "keyword": "plus size clothing near me",
+    "secondary": [],
+    "intent": "informational",
+    "article_type": "guia",
+    "angle": "cobrir a busca melhor que os concorrentes",
+    "priority": 2,
+    "added_at": "2026-12-29T05:48:38",
+    "origem": "palavra sem artigo (concorrentes)"
+  },
+  {
+    "keyword": "women outfits",
+    "secondary": [],
+    "intent": "informational",
+    "article_type": "guia",
+    "angle": "cobrir a busca melhor que os concorrentes",
+    "priority": 2,
+    "added_at": "2026-12-29T05:48:38",
+    "origem": "palavra sem artigo (concorrentes)"
+  },
+  {
+    "keyword": "discount clothing",
+    "secondary": [],
+    "intent": "informational",
+    "article_type": "guia",
+    "angle": "cobrir a busca melhor que os concorrentes",
+    "priority": 2,
+    "added_at": "2026-12-29T05:48:38",
+    "origem": "palavra sem artigo (concorrentes)"
+  },
+  {
+    "keyword": "women fashion",
+    "secondary": [],
+    "intent": "informational",
+    "article_type": "guia",
+    "angle": "cobrir a busca melhor que os concorrentes",
+    "priority": 2,
+    "added_at": "2026-12-29T05:48:38",
+    "origem": "palavra sem artigo (concorrentes)"
+  },
+  {
+    "keyword": "womens clothes online",
+    "secondary": [],
+    "intent": "informational",
+    "article_type": "guia",
+    "angle": "cobrir a busca melhor que os concorrentes",
+    "priority": 2,
+    "added_at": "2026-12-29T05:48:38",
+    "origem": "palavra sem artigo (concorrentes)"
+  },
+  {
+    "keyword": "casual clothing",
+    "secondary": [],
+    "intent": "informational",
+    "article_type": "guia",
+    "angle": "cobrir a busca melhor que os concorrentes",
+    "priority": 2,
+    "added_at": "2026-12-29T05:48:38",
+    "origem": "palavra sem artigo (concorrentes)"
+  },
+  {
+    "keyword": "professional hearing services",
+    "secondary": [],
+    "intent": "informational",
+    "article_type": "guia",
+    "angle": "cobrir a busca melhor que os concorrentes",
+    "priority": 2,
+    "added_at": "2026-12-29T05:48:38",
+    "origem": "palavra sem artigo (concorrentes)"
+  },
+  {
+    "keyword": "online clothing store",
+    "secondary": [],
+    "intent": "informational",
+    "article_type": "guia",
+    "angle": "cobrir a busca melhor que os concorrentes",
+    "priority": 2,
+    "added_at": "2026-12-29T05:48:38",
+    "origem": "palavra sem artigo (concorrentes)"
+  },
+  {
+    "keyword": "how to tell if a supplement is legit",
+    "secondary": [
+      "supplement scam red flags",
+      "signs of a fake supplement company",
+      "miracle cure claims on supplements",
+      "fda warning letters supplements"
+    ],
+    "intent": "informational",
+    "article_type": "tips e checklist",
+    "angle": "Checklist prático de sinais de alerta, como promessas de cura, pressão de assinatura recorrente, depoimentos sem fonte e ausência de endereço ou SAC, com orientação para verificar alertas da FDA antes de comprar.",
+    "why": "Foco em prevenção de golpes, com alta utilidade e tom informativo. Não há dados de volume ou dificuldade disponíveis; a escolha se baseia na necessidade real do público que compra suplementos online.",
+    "priority": 3,
+    "category": "Supplement Safety & Interactions",
+    "product_id": null,
+    "volume": null,
+    "difficulty": null,
+    "cpc": null,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-29T05:50:18"
+  },
+  {
     "keyword": "nicotinamide riboside vs NMN",
     "secondary": [
       "NMN supplement review",
@@ -13187,6 +13396,27 @@
     "added_at": "2026-12-05T23:56:33"
   },
   {
+    "keyword": "are herbal supplements safe for seniors",
+    "secondary": [
+      "herbal supplements older adults",
+      "seniors and supplement side effects",
+      "kidney function and herbal supplements",
+      "talking to doctor about supplements over 65"
+    ],
+    "intent": "informational",
+    "article_type": "guia de segurança",
+    "angle": "Analisa riscos específicos da idade, como metabolismo mais lento, uso simultâneo de vários medicamentos, função renal e quedas de pressão, e oferece perguntas para levar ao médico, sem afirmar que ervas são seguras ou perigosas em geral.",
+    "why": "Público idoso tem grande volume de busca por saúde e alto cuidado editorial exigido. Dificuldade não verificada; o ângulo de segurança para um grupo específico o diferencia de conteúdos genéricos sobre ervas.",
+    "priority": 5,
+    "category": "Supplement Safety & Interactions",
+    "product_id": null,
+    "volume": null,
+    "difficulty": null,
+    "cpc": null,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-29T05:50:18"
+  },
+  {
     "keyword": "magnesium glycinate vs citrate for headaches",
     "secondary": [
       "magnesium glycinate dosage for migraines",
@@ -13479,6 +13709,27 @@
     "added_at": "2026-12-18T00:16:44"
   },
   {
+    "keyword": "usp verified vs nsf certified supplements",
+    "secondary": [
+      "consumerlab approved seal",
+      "usp verified mark meaning",
+      "nsf certified for sport",
+      "which supplement certification to trust"
+    ],
+    "intent": "comparison",
+    "article_type": "comparativo",
+    "angle": "Tabela comparando o que cada selo (USP, NSF, ConsumerLab) avalia, quanto custa para o fabricante, quais limitações tem e como verificar o número de certificação no site oficial, sem recomendar marcas específicas.",
+    "why": "Formato comparativo com intenção de decisão de compra e bom espaço para monetização por afiliados de ferramentas e guias (com divulgação). Dificuldade não verificada; a pauta complementa o artigo de testes de terceiros sem repetir o mesmo ângulo.",
+    "priority": 6,
+    "category": "Supplement Safety & Interactions",
+    "product_id": null,
+    "volume": null,
+    "difficulty": null,
+    "cpc": null,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-29T05:50:18"
+  },
+  {
     "keyword": "magnesium glycinate for sleep and energy",
     "secondary": [
       "magnesium glycinate benefits",
@@ -13715,6 +13966,27 @@
     "cpc": null,
     "origem": "nicho-novo",
     "added_at": "2026-12-05T23:56:33"
+  },
+  {
+    "keyword": "questions to ask pharmacist about supplements",
+    "secondary": [
+      "supplement interactions with prescriptions",
+      "what to tell doctor about supplements",
+      "safe supplement use checklist",
+      "pharmacist supplement consultation"
+    ],
+    "intent": "informational",
+    "article_type": "tips",
+    "angle": "Lista de perguntas práticas para farmacêuticos e médicos sobre interações, dose máxima, duração do uso e alternativas, com modelo de lista de medicamentos e suplementos para levar à consulta.",
+    "why": "Conteúdo acionável que incentiva a consulta profissional, reduzindo risco e reforçando a autoridade do blog. Dificuldade e volume não verificados; prioridade média por ser um ângulo prático distinto dos guias de rótulo.",
+    "priority": 7,
+    "category": "Supplement Safety & Interactions",
+    "product_id": null,
+    "volume": null,
+    "difficulty": null,
+    "cpc": null,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-29T05:50:18"
   },
   {
     "keyword": "foods that don't cause acid reflux",
@@ -13992,6 +14264,27 @@
     "cpc": null,
     "origem": "nicho-novo",
     "added_at": "2026-12-05T23:56:33"
+  },
+  {
+    "keyword": "hidden ingredients found in supplements fda warnings",
+    "secondary": [
+      "undeclared drugs in supplements",
+      "sildenafil in supplements",
+      "tainted supplement recalls list",
+      "how to check supplement recalls"
+    ],
+    "intent": "informational",
+    "article_type": "lista",
+    "angle": "Lista de categorias de ingredientes não declarados que a FDA já encontrou em produtos (como estimulantes e medicamentos prescritos), explicando por que o rótulo pode não mostrar tudo e como consultar recalls, sem citar marcas.",
+    "why": "Lista de alto interesse para o tema de golpes e segurança, com apelo jornalístico e forte valor de confiança. Dificuldade não verificada; fica por último porque depende de atualização constante das informações da FDA.",
+    "priority": 8,
+    "category": "Supplement Safety & Interactions",
+    "product_id": null,
+    "volume": null,
+    "difficulty": null,
+    "cpc": null,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-29T05:50:18"
   },
   {
     "keyword": "ear wax removal at home safe",
@@ -14558,5 +14851,18 @@
     "priority": 100,
     "origem": "reescrever-fino",
     "category": ""
+  },
+  {
+    "keyword": "THORNE Magnesium Glycinate review",
+    "secondary": [],
+    "intent": "review",
+    "article_type": "review",
+    "layout": "produto",
+    "origem": "amazon_us",
+    "priority": 1,
+    "category": "",
+    "angle": "Honest single-product review of THORNE Magnesium Glycinate: who it suits, key specs, pros and cons, what to check before buying. Link to our buying guide 'Best Magnesium Supplement for Sleep (and Non-Drug Sleep Tools) in 2027' for alternatives. Editorial opinion only: no price, no Amazon stars, wellness language, no cure or treatment claims.",
+    "why": "Review de produto do guia https://mywebsiteofficial.com/best-magnesium-supplement-for-sleep/",
+    "volume": 260
   }
 ]
