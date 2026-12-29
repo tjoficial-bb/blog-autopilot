@@ -61,6 +61,7 @@ def repetidas(blog: Blog, limite: int = 60) -> list[str]:
             break
     nomes = [p.name.lower() for p in blog.products]
     achados = []
+    amostras: list = []
     for p in posts:
         titulo = p["title"]["rendered"]
         url = midia.get(p.get("featured_media") or 0)
@@ -72,9 +73,14 @@ def repetidas(blog: Blog, limite: int = 60) -> list[str]:
             continue
         if _tem_caixa_no_circulo(data):
             achados.append(p)
+        elif len(amostras) < 6:
+            import io as _io
+            from PIL import Image as _I
+            _im = _I.open(_io.BytesIO(data)).convert("RGB")
+            amostras.append((p["slug"][:30], url.rsplit("/", 1)[-1], _im.size, _im.getpixel((_im.width // 2 - 190 * _im.width // 1200, 300 * _im.height // 675)), _im.getpixel((_im.width // 2, 40))))
     if not achados:
         return [f"nenhuma capa com caixa de produto repetida (posts {len(posts)}, midias {len(midia)}, "
-                f"amostra {[ (m, url_) for m, url_ in list(midia.items())[:2]]})"]
+                f"amostras {amostras})"]
     import html as _h
     lote = achados[:limite]
     tits = [_h.unescape(p["title"]["rendered"]) for p in lote]
