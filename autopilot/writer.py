@@ -271,7 +271,7 @@ Sem H1, sem <html>/<body>, sem estilos inline (exceto nos marcadores de CTA, que
                    "Aplique TODOS os pontos abaixo no artigo:\n" + str(item["instrucoes_extra"])[:6000])
     model = blog.get("model_premium", blog.model) if item.get("premium") else blog.model
     try:
-        return llm.structured(prompt, ARTICLE_SCHEMA, system=system, model=model, max_tokens=16000, tag="escrita")
+        return llm.structured(prompt, ARTICLE_SCHEMA, system=system, model=model, max_tokens=32000, tag="escrita")
     except RuntimeError as e:
         # o modelo economico as vezes "dispara" e repete texto ate o limite: tenta de novo com ele mesmo
         # (o modelo forte custava ~20x mais e era o maior gasto por artigo)
@@ -281,7 +281,7 @@ Sem H1, sem <html>/<body>, sem estilos inline (exceto nos marcadores de CTA, que
                  "nao liste palavras-chave, termine o JSON corretamente.")
         try:
             return llm.structured(prompt + aviso, ARTICLE_SCHEMA, system=system, model=model,
-                                  max_tokens=14000, tag="escrita-retry")
+                                  max_tokens=32000, tag="escrita-retry")
         except RuntimeError as e2:
             if "max_tokens" not in str(e2):
                 raise
@@ -289,7 +289,7 @@ Sem H1, sem <html>/<body>, sem estilos inline (exceto nos marcadores de CTA, que
             aviso2 = ("\n\nIMPORTANTE: escreva um artigo ENXUTO de 1500 a 2000 palavras. Cada seção com no máximo "
                       "3 parágrafos curtos. FAQ com no máximo 4 perguntas curtas. Nao repita nada e termine o JSON.")
             return llm.structured(prompt + aviso2, ARTICLE_SCHEMA, system=system, model=model,
-                                  max_tokens=12000, tag="escrita-retry2")
+                                  max_tokens=32000, tag="escrita-retry2")
 
 
 def revise(blog: Blog, article: dict[str, Any], missing: list[str], banned: list[str],

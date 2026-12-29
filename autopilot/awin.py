@@ -75,7 +75,12 @@ def feed(adv_id: int, locale: str = "de_DE", maximo: int = 300, termos: dict = N
         raw = r.raw
         raw.decode_content = True
         txt = io.TextIOWrapper(gzip.GzipFile(fileobj=raw) if url.endswith("gzip") or "compression/gzip" in url else raw, encoding="utf-8", errors="replace", newline="")
-        for d in csv.DictReader(txt):
+        def _linhas(rd):
+            try:  # conexao que cai no meio do feed grande nao derruba tudo: usa o que ja foi lido
+                yield from rd
+            except (ValueError, OSError, EOFError, Exception) as _e:  # noqa: BLE001
+                print(f"[awin] feed {adv_id} interrompido: {type(_e).__name__}", flush=True)
+        for d in _linhas(csv.DictReader(txt)):
             lidos += 1
             img = d.get("aw_image_url") or d.get("merchant_image_url")
             nome = (d.get("product_name") or "").lower()
