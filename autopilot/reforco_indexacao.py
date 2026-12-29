@@ -1,6 +1,7 @@
 """Reforco dos posts que o Google leu mas NAO indexou ("Crawled - currently not indexed").
 
-Esse estado quase sempre quer dizer conteudo fraco, curto ou parecido com outro. Reavisar o Google nao resolve:
+Esse estado pode querer dizer conteudo fraco, curto ou parecido com outro. So reescreve posts curtos (<2.000 palavras);
+os longos recebem links internos (no site de cachorros, posts indexados tem 4x mais links recebidos). Reavisar o Google nao resolve:
 o post e reescrito/aprofundado (mesmo fluxo de atualizacao, com a trava de qualidade) mantendo a URL, e o Google
 volta a olhar quando o robo passa de novo (sitemap com data nova + IndexNow). Poucos por dia, os mais antigos primeiro.
 """
@@ -25,6 +26,7 @@ def candidatos(blog: Blog) -> list[str]:
     feitos = est.get("reforcados") or {}
     limite = (datetime.now() - timedelta(days=60)).strftime("%Y-%m-%d")
     datas = {_n(p.get("url")): p.get("data") or "" for p in seo.get("posts") or []}
+    palavras = {_n(p.get("url")): int(p.get("palavras") or 0) for p in seo.get("posts") or []}
     recente = (datetime.now() - timedelta(days=14)).strftime("%Y-%m-%d")
     out = []
     for i in insp:
@@ -32,6 +34,9 @@ def candidatos(blog: Blog) -> list[str]:
             continue
         n = _n(i["url"])
         if (feitos.get(n) or "") >= limite or (datas.get(n) or "") >= recente:
+            continue
+        # texto longo (acima de 2.000 palavras) nao e o problema: o remedio e link interno (links_internos), nao reescrever
+        if palavras.get(n, 0) >= 2000:
             continue
         out.append((datas.get(n) or "", i["url"]))
     return [u for _, u in sorted(out)]

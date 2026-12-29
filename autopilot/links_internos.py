@@ -38,7 +38,7 @@ def _post_que_vende(wp: WordPress, blog: Blog) -> str:
     return max(tot, key=tot.get) if tot and max(tot.values()) >= 3 else ""
 
 
-def run(blog: Blog, max_links: int = 5, limite: int = 60) -> list[str]:
+def run(blog: Blog, max_links: int = 5, limite: int = 250) -> list[str]:
     wp = WordPress(blog)
     posts = wp.all_posts()
     if len(posts) < 3:
@@ -52,6 +52,11 @@ def run(blog: Blog, max_links: int = 5, limite: int = 60) -> list[str]:
     ordem = sorted(info, key=lambda x: (x["u"] not in indexados, x["p"].get("modified", "")))
     tit = TITULO.get(blog.language_code, "Related articles")
     feitos: list[str] = []
+    # Medido no site de cachorros: post indexado recebe ~4,4 links de outros posts, o "rastreado e nao indexado" so 1,2 e o
+    # "desconhecido" 0. Por isso o destino com poucos links recebidos e/ou fora do Google ganha bonus grande e a conta e
+    # dividida entre todos (sem isso os mesmos posts populares levavam todos os links).
+    fora = {i["url"].rstrip("/") for i in (seo.get("indexacao") or {}).get("inspecao", []) if i.get("veredito") != "PASS"} | pend
+    recebidos: dict[str, int] = {d["u"]: 0 for d in info}
     for o in ordem:
         if len(feitos) >= limite:
             break
@@ -60,11 +65,14 @@ def run(blog: Blog, max_links: int = 5, limite: int = 60) -> list[str]:
             if d is o:
                 continue
             sc = len(o["t"] & d["t"]) + (2 if o["c"] & d["c"] else 0)
-            if sc <= 0:
+            if sc <= 0 and not (d["u"] in fora and recebidos[d["u"]] < 3):
                 continue
-            cand.append((sc + (1.5 if d["u"] in pend else 0), d))
+            bonus = (1.5 if d["u"] in pend else 0) + (2.0 if d["u"] in fora else 0) + 4.0 / (1 + recebidos[d["u"]])
+            cand.append((sc + bonus, d))
         cand.sort(key=lambda x: -x[0])
         dest = [d["p"] for _, d in cand[:max_links]]
+        for d in dest:
+            recebidos[d["link"].rstrip("/")] = recebidos.get(d["link"].rstrip("/"), 0) + 1
         if vende:  # o post que mais gera clique de afiliado entra sempre, em primeiro
             mv = next((d["p"] for d in info if d["u"].endswith(vende.lower()) and d is not o), None)
             if mv and mv not in dest:
