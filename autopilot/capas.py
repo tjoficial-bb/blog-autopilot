@@ -49,7 +49,15 @@ def repetidas(blog: Blog, limite: int = 60) -> list[str]:
     import requests
     from .pipeline import tr
     wp = WordPress(blog)
-    posts = wp.all_posts()
+    posts = []
+    for pg in range(1, 30):
+        r = wp.session.get(f"{wp.base}/posts", params={"per_page": 100, "page": pg, "status": "publish",
+                           "_fields": "id,slug,title,featured_media"}, timeout=60)
+        if not r.ok:
+            break
+        posts += r.json()
+        if len(r.json()) < 100:
+            break
     midia: dict[int, str] = {}
     for pg in range(1, 30):
         r = wp.session.get(f"{wp.base}/media", params={"per_page": 100, "page": pg, "_fields": "id,source_url"}, timeout=60)
@@ -59,7 +67,7 @@ def repetidas(blog: Blog, limite: int = 60) -> list[str]:
         midia.update({m["id"]: m["source_url"] for m in lote})
         if len(lote) < 100:
             break
-    nomes = [p.name.lower() for p in blog.products]
+    nomes = [p.name.lower().split(" (")[0].strip() for p in blog.products if len(p.name) > 3]
     achados = []
     amostras: list = []
     for p in posts:
