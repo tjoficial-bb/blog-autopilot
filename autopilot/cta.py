@@ -74,7 +74,7 @@ def _button(url: str, label: str, big: bool = False) -> str:
 def _img(product: Product, url: str, size: int) -> str:
     if not getattr(product, "image_url", ""):
         return ""
-    return (f'<a href="{_e(url)}" target="_blank" rel="nofollow sponsored noopener">'
+    return (f'<a class="bap-imglink" href="{_e(url)}" target="_blank" rel="nofollow sponsored noopener">'
             f'<img src="{_e(product.image_url)}" alt="{_e(product.name)}" loading="lazy" '
             f'style="max-height:{size}px;max-width:100%;width:auto;height:auto;display:block;margin:0 auto 14px;"></a>')
 

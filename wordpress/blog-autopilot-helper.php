@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Blog Autopilot Helper
  * Description: Blog Autopilot: campos SEO (Rank Math/Yoast/All in One SEO) pela API, barra de CTA no celular, robots.txt liberado para IAs, /llms.txt e aviso IndexNow (Bing/ChatGPT) ao publicar.
- * Version: 3.12
+ * Version: 3.13
  *
  * Instalacao: envie este arquivo para wp-content/mu-plugins/ (crie a pasta se nao existir).
  * Ou compacte em .zip e instale em Plugins > Adicionar novo > Enviar plugin.
@@ -19,7 +19,7 @@ if (defined('BAP_CARREGADO') || function_exists('bap_indexnow_key')) {
     return;
 }
 define('BAP_CARREGADO', __FILE__);
-defined('BAP_VERSION') || define('BAP_VERSION', '3.12');
+defined('BAP_VERSION') || define('BAP_VERSION', '3.13');
 // Seguranca: se este arquivo causar um erro fatal, volta sozinho para a copia anterior (.bak) no proximo acesso
 register_shutdown_function(function () {
     $e = error_get_last();
@@ -251,6 +251,8 @@ add_action('wp_head', function () {
       .bap-summary{background:#f5f5f4;border-radius:12px;padding:6px 20px;margin:20px 0}
       .bap-cta a:hover{filter:brightness(1.08);transform:translateY(-1px)}
       .bap-cta a[rel*="sponsored"]{background:linear-gradient(180deg,#ff7a1a,#e8590c)!important;font-size:1.12em!important;padding:16px 34px!important;border-radius:12px!important;box-shadow:0 6px 0 #b4440a,0 12px 26px rgba(232,89,12,.38)!important;animation:bapBtn 2.2s ease-in-out infinite}
+      /* o link da FOTO do produto nao e botao: sem fundo, sombra, margem interna nem pulso (antes herdava o estilo do botao laranja) */
+      .bap-cta a[rel*="sponsored"]:has(img),.bap-cta a.bap-imglink{background:none!important;box-shadow:none!important;padding:0!important;border-radius:0!important;animation:none!important;font-size:inherit!important;filter:none!important;transform:none!important}
       .bap-cta.bap-top{box-shadow:0 8px 28px rgba(232,89,12,.18)}
       @keyframes bapBtn{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
       @media(prefers-reduced-motion:reduce){.bap-cta a[rel*="sponsored"]{animation:none}}
