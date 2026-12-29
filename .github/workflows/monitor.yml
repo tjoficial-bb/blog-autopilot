@@ -1,0 +1,23 @@
+name: Monitor dos sites
+# Roda no servidor proprio (Hetzner): sem custo de minutos. Fica vermelho (e o GitHub avisa por e-mail) se um site cair.
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: monitor
+  cancel-in-progress: true
+jobs:
+  checar:
+    runs-on: [self-hosted, linux, autopilot]
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -q -r requirements.txt
+      - run: python scripts/monitor.py

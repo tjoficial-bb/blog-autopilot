@@ -1,0 +1,31 @@
+name: Backup dos sites
+# Copia o conteudo dos sites para uma pasta do servidor proprio (nao vai para o repositorio, que e publico).
+on:
+  schedule:
+    - cron: "30 6 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: backup
+  cancel-in-progress: false
+jobs:
+  copiar:
+    runs-on: [self-hosted, linux, autopilot]
+    timeout-minutes: 60
+    env:
+      WP_PASS_BRASMED: ${{ secrets.WP_PASS_BRASMED || secrets.BRASMED_DE }}
+      WP_PASS_FR: ${{ secrets.WP_PASS_FR || secrets.BRASMED_FR }}
+      WP_PASS_EN: ${{ secrets.WP_PASS_EN || secrets.MYWEBSITEOFFICIAL_US }}
+      WP_PASS_MX: ${{ secrets.WP_PASS_MX || secrets.BRASMED_MX }}
+      WP_PASS_ES: ${{ secrets.WP_PASS_ES }}
+      WP_PASS_PL: ${{ secrets.WP_PASS_PL }}
+      ALL_SECRETS: ${{ toJSON(secrets) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -q -r requirements.txt
+      - run: python scripts/backup.py
