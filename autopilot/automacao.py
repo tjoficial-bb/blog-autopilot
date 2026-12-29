@@ -33,6 +33,7 @@ TAREFAS = {
     "produtos": ("produtos_auto", "conteudo_auto", [0]),
     "melhorar": ("acoes_auto", None, TODOS_OS_DIAS),
     "indexar": ("indexacao_auto", None, TODOS_OS_DIAS),
+    "reforcar": ("reforco_indexacao_auto", None, TODOS_OS_DIAS),
     "links": ("semanal_links", None, [0]),
     "temas": ("temas_auto", None, [0]),
     "velocidade": ("velocidade_auto", None, [0]),
@@ -273,6 +274,12 @@ def rodar_agenda(blog: Blog, hoje: int) -> list[str]:
     out = []
     if hoje_e_dia(p, "indexar", hoje):
         out += ["indexação: " + m for m in indexar_pendentes(blog)]
+    if hoje_e_dia(p, "reforcar", hoje) and p.get("tipo_site") != "aluguel":
+        try:
+            from . import reforco_indexacao
+            out += ["reforco: " + m for m in reforco_indexacao.run(blog, quantos=int(p.get("reforco_por_dia") or 2))]
+        except Exception as e:  # noqa: BLE001
+            out.append(f"reforco: erro {str(e)[:150]}")
     if (p.get("lead") or {}).get("ativo"):  # site de aluguel: atualiza todo dia os dados do Google para a pagina /stats do cliente
         try:
             from . import stats_sync

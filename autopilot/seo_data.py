@@ -86,20 +86,43 @@ def search_console(blog: Blog, out: dict) -> bool:
     return True
 
 
-def inspecionar(blog: Blog, urls: list[str], out: dict) -> None:
-    """Pergunta ao Google se cada URL esta indexada (limite gratis: 2000/dia por site)."""
+def _norm_u(u: str) -> str:
+    return (u or "").split("#")[0].split("?")[0].rstrip("/").lower()
+
+
+def inspecionar(blog: Blog, urls: list[str], out: dict, limite: int = 400) -> None:
+    """Pergunta ao Google se cada URL esta indexada (limite gratis: 2000/dia por site).
+
+    Pagina com impressoes no Search Console esta no Google: conta como indexada sem gastar inspecao.
+    As demais sao inspecionadas (as nunca vistas e as mais antigas primeiro); o resultado anterior de quem
+    ficou de fora desta rodada e mantido, para a lista nunca ser cortada em 80 como antes."""
     svc = _gsc()
     if not svc:
         return
-    res = []
-    for u in urls[:80]:
+    antes = {_norm_u(i["url"]): i for i in ((read_json(blog.data_dir / "seo.json", {}).get("indexacao") or {}).get("inspecao") or [])}
+    gsc = read_json(blog.data_dir / "gsc_diario.json", {})
+    com_imp = {_norm_u(u) for u in (gsc.get("paginas") or [])}
+    res, fila = [], []
+    for u in urls:
+        n = _norm_u(u)
+        if n in com_imp:
+            res.append({"url": u, "veredito": "PASS", "estado": "Indexed (tem impressoes no Google)", "ultimo_rastreio": None})
+        else:
+            fila.append(u)
+    # quem nunca foi inspecionado vai primeiro, depois a inspecao mais antiga
+    fila.sort(key=lambda u: (_norm_u(u) in antes, (antes.get(_norm_u(u)) or {}).get("checado_em") or ""))
+    hoje = datetime.now().strftime("%Y-%m-%d")
+    for u in fila[:limite]:
         try:
             r = svc.urlInspection().index().inspect(body={"inspectionUrl": u, "siteUrl": blog.gsc_property}).execute()
             st = r["inspectionResult"]["indexStatusResult"]
             res.append({"url": u, "veredito": st.get("verdict"), "estado": st.get("coverageState"),
-                        "ultimo_rastreio": st.get("lastCrawlTime")})
+                        "ultimo_rastreio": st.get("lastCrawlTime"), "checado_em": hoje})
         except Exception as e:  # noqa: BLE001
-            res.append({"url": u, "veredito": "ERRO", "estado": str(e)[:120]})
+            res.append({"url": u, "veredito": "ERRO", "estado": str(e)[:120], "checado_em": hoje})
+    for u in fila[limite:]:
+        if _norm_u(u) in antes:
+            res.append(antes[_norm_u(u)])
     out["indexacao"]["inspecao"] = res
 
 
