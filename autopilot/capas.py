@@ -35,9 +35,9 @@ def _tem_caixa_no_circulo(data: bytes) -> bool:
     except Exception:  # noqa: BLE001
         return False
     cx, cy = images.W // 2, 300
-    pts = [im.getpixel(q) for q in ((cx - 185, cy), (cx + 185, cy), (cx, cy - 185), (cx - 130, cy + 130), (cx + 130, cy + 130), (cx - 130, cy - 130), (cx + 130, cy - 130))]
+    pts = [im.getpixel(q) for q in ((cx - 130, cy + 130), (cx + 130, cy + 130), (cx - 100, cy + 150), (cx + 100, cy + 150), (cx, cy + 175))]
     ref = pts[0]
-    if min(ref) < 200 or any(max(abs(a - b) for a, b in zip(px, ref)) > 22 for px in pts):
+    if min(ref) < 200 or any(max(abs(a - b) for a, b in zip(px, ref)) > 12 for px in pts):
         return False
     fora = im.getpixel((cx + 262, cy))
     return max(abs(a - b) for a, b in zip(fora, ref)) > 20
