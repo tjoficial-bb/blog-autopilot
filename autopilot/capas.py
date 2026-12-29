@@ -85,7 +85,7 @@ def repetidas(blog: Blog, limite: int = 60) -> list[str]:
             import io as _io
             from PIL import Image as _I
             _im = _I.open(_io.BytesIO(data)).convert("RGB")
-            amostras.append((p["slug"][:30], url.rsplit("/", 1)[-1], _im.size, [_im.getpixel((x, y)) for x, y in ((600-185,300),(600+185,300),(600,115),(600-130,430),(600+130,430),(862,300))]))
+            amostras.append((p["slug"][:30], url.rsplit("/", 1)[-1], _im.size, [_im.getpixel((x, y)) for x, y in ((470,430),(730,430),(500,450),(700,450),(600,475),(560,470),(640,470),(862,300))]))
     # a caixa so fica na capa mais antiga de cada produto (a resenha principal); as outras ganham foto + assunto
     vistos: set[str] = set()
     manter = []
