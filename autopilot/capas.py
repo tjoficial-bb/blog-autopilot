@@ -79,7 +79,7 @@ def repetidas(blog: Blog, limite: int = 60) -> list[str]:
             data = requests.get(url, timeout=40).content
         except Exception:  # noqa: BLE001
             continue
-        if _tem_caixa_no_circulo(data):
+        if _tem_caixa_no_circulo(data) or "-capa" in url.rsplit("/", 1)[-1]:
             achados.append(p)
         elif len(amostras) < 6:
             import io as _io
