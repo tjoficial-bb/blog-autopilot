@@ -73,8 +73,8 @@ def repetidas(blog: Blog, limite: int = 60) -> list[str]:
     for p in posts:
         titulo = p["title"]["rendered"]
         url = midia.get(p.get("featured_media") or 0)
-        if not url or any(n in titulo.lower() for n in nomes):
-            continue  # resenha do produto pode manter a caixa na capa
+        if not url:
+            continue
         try:
             data = requests.get(url, timeout=40).content
         except Exception:  # noqa: BLE001
@@ -86,6 +86,16 @@ def repetidas(blog: Blog, limite: int = 60) -> list[str]:
             from PIL import Image as _I
             _im = _I.open(_io.BytesIO(data)).convert("RGB")
             amostras.append((p["slug"][:30], url.rsplit("/", 1)[-1], _im.size, _im.getpixel((_im.width // 2 - 190 * _im.width // 1200, 300 * _im.height // 675)), _im.getpixel((_im.width // 2, 40))))
+    # a caixa so fica na capa mais antiga de cada produto (a resenha principal); as outras ganham foto + assunto
+    vistos: set[str] = set()
+    manter = []
+    for p in sorted(achados, key=lambda x: x["id"]):
+        tl = p["title"]["rendered"].lower()
+        prod = next((n for n in nomes if n in tl), "")
+        if prod and prod not in vistos:
+            vistos.add(prod)
+            manter.append(p["id"])
+    achados = [p for p in achados if p["id"] not in manter]
     if not achados:
         return [f"nenhuma capa com caixa de produto repetida (posts {len(posts)}, midias {len(midia)}, "
                 f"amostras {amostras})"]
