@@ -73,7 +73,8 @@ def repetidas(blog: Blog, limite: int = 60) -> list[str]:
         if _tem_caixa_no_circulo(data):
             achados.append(p)
     if not achados:
-        return ["nenhuma capa com caixa de produto repetida"]
+        return [f"nenhuma capa com caixa de produto repetida (posts {len(posts)}, midias {len(midia)}, "
+                f"amostra {[ (m, url_) for m, url_ in list(midia.items())[:2]]})"]
     import html as _h
     lote = achados[:limite]
     tits = [_h.unescape(p["title"]["rendered"]) for p in lote]
