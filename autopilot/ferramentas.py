@@ -160,7 +160,58 @@ PLANO = [
 ]
 
 
+# ---------------------------------------------------------------- links nos artigos
+ROTULO = {"de": "Passende Rechner", "fr": "Calculateurs utiles", "es": "Calculadoras útiles", "pl": "Przydatne kalkulatory", "en": "Free tools"}
+TEMAS = {  # ferramenta -> palavras (no titulo/slug do post) que mostram que a ferramenta ajuda quem le
+    "cal": r"abnehm|gewicht|kalor|diät|diaet|stoffwechsel|bauchfett|fett|ernähr|ernaehr|hunger|poids|maigr|calor|régime|regime|métabol|metabol|graisse|ventre|peso|adelgaz|dieta|grasa|obes|waga|wagi|odchudz|kalor|diet|tłuszcz|otyło|otylo",
+    "bmi": r"bmi|imc|übergewicht|uebergewicht|adipos|gewicht|poids|surpoids|obés|obes|peso|sobrepeso|waga|nadwag|otyło|otylo",
+    "dogage": r"(?<![a-z])(?:age(?![a-z])|aging|senior|older|puppy|puppies|lifespan|life-stage|years(?![a-z]))",
+    "dogfood": r"(?<![a-z])(?:food|diet|weight|calor|feeding|kibble|treat|obes|overweight|nutrition|portion)",
+    "sleep": r"(?<![a-z])(?:sleep|insomnia|bedtime|nap(?![a-z])|melatonin|tired|fatigue|restless)",
+}
+
+
+def linkar(blog: Blog) -> list[str]:
+    """Poe, nos artigos do mesmo assunto, um bloco com link para a(s) calculadora(s) do site (idempotente)."""
+    import re
+    wp = WordPress(blog)
+    mine = [(t, lang, T) for b, t, lang, T in PLANO if b == blog.key]
+    if not mine:
+        return []
+    lang = mine[0][1]
+    pag = {}
+    for t, _, T in mine:
+        r = wp.session.get(f"{blog.url}/wp-json/wp/v2/pages", params={"slug": T["slug"], "status": "publish", "_fields": "id,link"}, timeout=60)
+        if r.ok and r.json():
+            pag[t] = (r.json()[0]["link"], T["linktext"])
+    if not pag:
+        return ["nenhuma ferramenta publicada ainda"]
+    feitos = []
+    for p in wp.all_posts():
+        alvo = (html.unescape(p["title"]["rendered"]) + " " + p.get("slug", "")).lower()
+        escolhidas = [t for t in pag if re.search(TEMAS[t], alvo)]
+        if not escolhidas:
+            continue
+        raw = wp.get_post(p["id"])["content"]["raw"]
+        novas = [t for t in escolhidas if pag[t][0] not in raw]
+        if not novas or 'class="bap-ferramenta"' in raw and all(pag[t][0] in raw for t in escolhidas):
+            continue
+        itens = "".join(f'<li><a href="{pag[t][0]}">{html.escape(pag[t][1])}</a></li>' for t in escolhidas)
+        bloco = (f'<div class="bap-ferramenta" style="background:#eef6f0;border-radius:12px;padding:14px 20px;margin:24px 0">'
+                 f'<p style="font-weight:700;margin:0 0 8px">{ROTULO[lang]}</p><ul style="margin:0;padding-left:20px">{itens}</ul></div>')
+        base = re.sub(r'<div class="bap-ferramenta".*?</div>\s*', "", raw, flags=re.S)
+        m = re.search(r'<div class="bap-related"', base)
+        novo = base[:m.start()] + bloco + base[m.start():] if m else base + bloco
+        wp.update_post(p["id"], {"content": novo})
+        feitos.append(f"{p['slug']}: {len(escolhidas)} link(s) de ferramenta")
+    if feitos:
+        registrar(blog.data_dir, "ferramentas", f"{len(feitos)} artigos ganharam link para as calculadoras", blog.url, feitos[:12])
+    return [f"links para as calculadoras em {len(feitos)} artigos"] + feitos[:15]
+
+
 def publicar(blog: Blog, so: str = "") -> list[str]:
+    if so == "links":
+        return linkar(blog)
     wp = WordPress(blog)
     nome = (blog.get("nome") if hasattr(blog, "get") else None) or blog.url.split("//")[-1].split("/")[0]
     msgs = []
@@ -182,4 +233,8 @@ def publicar(blog: Blog, so: str = "") -> list[str]:
             msgs.append(f"{tool}: erro HTTP {r.status_code} {r.text[:120]}")
     if msgs:
         registrar(blog.data_dir, "ferramentas", f"{len(msgs)} calculadora(s) publicadas", blog.url, msgs)
+        try:
+            msgs += linkar(blog)
+        except Exception as e:  # noqa: BLE001
+            msgs.append(f"links: {str(e)[:100]}")
     return msgs or ["nenhuma ferramenta planejada para este site"]
