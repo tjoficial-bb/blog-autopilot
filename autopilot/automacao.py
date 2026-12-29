@@ -109,7 +109,8 @@ def indexar_pendentes(blog: Blog, forcar_links: bool = False) -> list[str]:
         feitos.append(f"IndexNow: {str(e)[:100]}")
     # links a partir dos posts ja indexados: o jeito que mais ajuda o Google a achar e indexar (1x por semana)
     ult = est.get("links_em") or ""
-    if ok and (forcar_links or ult < (datetime.now() - timedelta(days=7)).strftime("%Y-%m-%d")):
+    dias_links = 2 if len(pend) > 20 else 7  # muitos posts fora do Google: renova os links internos a cada 2 dias
+    if ok and (forcar_links or ult < (datetime.now() - timedelta(days=dias_links)).strftime("%Y-%m-%d")):
         try:
             from . import links_internos
             r = links_internos.run(blog)
