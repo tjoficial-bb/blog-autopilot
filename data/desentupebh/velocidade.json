@@ -1,131 +1,29 @@
 {
-  "atualizado": "2026-12-29T06:24:00",
+  "atualizado": "2026-12-30T04:04:04",
   "paginas": [
     {
       "url": "https://desentupebh.com.br/",
-      "nota": 87,
-      "lcp": "3.5 s",
-      "cls": "0.023",
-      "tbt": "30 ms",
-      "fcp": "2.7 s",
+      "nota": 100,
+      "lcp": "0.8 s",
+      "cls": "0",
+      "tbt": "0 ms",
+      "fcp": "0.8 s",
       "dicas": [],
-      "auditorias": {
-        "image-delivery-insight": {
-          "titulo": "Improve image delivery",
-          "valor": "Est savings of 18 KiB",
-          "nota": 0.5,
-          "itens": [
-            "https://desentupebh.com.br/wp-content/uploads/2026/12/desentupebh-logo_site.png"
-          ]
-        },
-        "unused-javascript": {
-          "titulo": "Reduce unused JavaScript",
-          "valor": "Est savings of 76 KiB",
-          "nota": 0,
-          "itens": [
-            "https://www.googletagmanager.com/gtag/js?id=G-F4XR8YYHSF"
-          ]
-        },
-        "network-dependency-tree-insight": {
-          "titulo": "Network dependency tree",
-          "valor": null,
-          "nota": 0,
-          "itens": [
-            "",
-            "",
-            ""
-          ]
-        },
-        "largest-contentful-paint": {
-          "titulo": "Largest Contentful Paint",
-          "valor": "3.5 s",
-          "nota": 0.64,
-          "itens": []
-        },
-        "first-contentful-paint": {
-          "titulo": "First Contentful Paint",
-          "valor": "2.7 s",
-          "nota": 0.59,
-          "itens": []
-        }
-      }
-    },
-    {
-      "url": "https://desentupebh.com.br/como-detectar-vazamento-de-agua-na-parede/",
-      "nota": 83,
-      "lcp": "4.5 s",
-      "cls": "0.021",
-      "tbt": "90 ms",
-      "fcp": "1.2 s",
-      "dicas": [],
-      "auditorias": {
-        "unused-javascript": {
-          "titulo": "Reduce unused JavaScript",
-          "valor": "Est savings of 76 KiB",
-          "nota": 0,
-          "itens": [
-            "https://www.googletagmanager.com/gtag/js?id=G-F4XR8YYHSF"
-          ]
-        },
-        "largest-contentful-paint": {
-          "titulo": "Largest Contentful Paint",
-          "valor": "4.5 s",
-          "nota": 0.37,
-          "itens": []
-        },
-        "network-dependency-tree-insight": {
-          "titulo": "Network dependency tree",
-          "valor": null,
-          "nota": 0,
-          "itens": [
-            "",
-            "",
-            ""
-          ]
-        },
-        "cache-insight": {
-          "titulo": "Use efficient cache lifetimes",
-          "valor": "Est savings of 6 KiB",
-          "nota": 0.5,
-          "itens": [
-            "https://i.ytimg.com/vi/hw4KH9wujoU/hqdefault.jpg"
-          ]
-        },
-        "image-delivery-insight": {
-          "titulo": "Improve image delivery",
-          "valor": "Est savings of 78 KiB",
-          "nota": 0,
-          "itens": [
-            "https://desentupebh.com.br/wp-content/uploads/2026/12/como-detectar-vazamento-de-agua-na-parede-3.jpg",
-            "https://desentupebh.com.br/wp-content/uploads/2026/12/desentupebh-logo_site.png",
-            "https://desentupebh.com.br/wp-content/uploads/2026/12/como-detectar-vazamento-de-agua-na-parede-video-poster.jpg"
-          ]
-        },
-        "interactive": {
-          "titulo": "Time to Interactive",
-          "valor": "4.5 s",
-          "nota": 0.82,
-          "itens": []
-        }
-      }
-    },
-    {
-      "url": "https://desentupebh.com.br/ralo-sifonado-como-funciona/",
-      "erro": "slice(None, 4, None)"
+      "auditorias": {}
     }
   ],
   "antes": [
     {
       "url": "https://desentupebh.com.br/",
-      "nota": 91
+      "nota": 87
     },
     {
       "url": "https://desentupebh.com.br/como-detectar-vazamento-de-agua-na-parede/",
-      "nota": 99
+      "nota": 83
     },
     {
       "url": "https://desentupebh.com.br/ralo-sifonado-como-funciona/",
-      "nota": 87
+      "nota": null
     }
   ],
   "correcoes": {

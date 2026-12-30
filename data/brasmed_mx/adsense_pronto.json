@@ -1,15 +1,15 @@
 {
-  "atualizado": "2026-12-29T06:08:53",
-  "publicados": 70,
+  "atualizado": "2026-12-30T04:01:15",
+  "publicados": 71,
   "meta": 30,
-  "pct": 100,
-  "pronto": true,
+  "pct": 35,
+  "pronto": false,
   "itens": [
     {
       "id": "artigos",
       "rotulo": "30 artigos publicados",
       "ok": true,
-      "detalhe": "70 no ar",
+      "detalhe": "71 no ar",
       "peso": 3
     },
     {
@@ -22,42 +22,42 @@
     {
       "id": "pg_sobre",
       "rotulo": "Página: Quiénes somos",
-      "ok": true,
-      "detalhe": "https://brasmed.com.mx/quienes-somos/",
+      "ok": false,
+      "detalhe": "falta",
       "peso": 2,
-      "criavel": false
+      "criavel": true
     },
     {
       "id": "pg_contato",
       "rotulo": "Página: Contacto",
-      "ok": true,
-      "detalhe": "https://brasmed.com.mx/contacto/",
+      "ok": false,
+      "detalhe": "falta",
       "peso": 2,
-      "criavel": false
+      "criavel": true
     },
     {
       "id": "pg_privacidade",
       "rotulo": "Página: Política de Privacidad",
-      "ok": true,
-      "detalhe": "https://brasmed.com.mx/politica-de-privacidad/",
+      "ok": false,
+      "detalhe": "falta",
       "peso": 2,
-      "criavel": false
+      "criavel": true
     },
     {
       "id": "pg_termos",
       "rotulo": "Página: Términos de Uso y Aviso Legal",
-      "ok": true,
-      "detalhe": "https://brasmed.com.mx/terminos-de-uso-y-aviso-legal/",
+      "ok": false,
+      "detalhe": "falta",
       "peso": 2,
-      "criavel": false
+      "criavel": true
     },
     {
       "id": "pg_afiliados",
       "rotulo": "Página: Divulgación de Afiliados",
-      "ok": true,
-      "detalhe": "https://brasmed.com.mx/divulgacion-de-afiliados/",
+      "ok": false,
+      "detalhe": "falta",
       "peso": 2,
-      "criavel": false
+      "criavel": true
     },
     {
       "id": "https",
@@ -67,31 +67,10 @@
       "peso": 1
     },
     {
-      "id": "noindex",
-      "rotulo": "Site aberto para o Google (sem noindex)",
-      "ok": true,
-      "detalhe": "ok",
-      "peso": 3
-    },
-    {
-      "id": "menu",
-      "rotulo": "Páginas obrigatórias ligadas no menu ou no rodapé",
-      "ok": true,
-      "detalhe": "5 de 5 aparecem na página inicial; coloque no menu ou rodapé (Aparência > Menus)",
-      "peso": 1
-    },
-    {
-      "id": "robots",
-      "rotulo": "robots.txt não bloqueia o site",
-      "ok": true,
-      "detalhe": "ok",
-      "peso": 2
-    },
-    {
       "id": "sitemap",
       "rotulo": "Mapa do site (sitemap) disponível",
-      "ok": true,
-      "detalhe": "https://brasmed.com.mx/sitemap_index.xml",
+      "ok": false,
+      "detalhe": "não encontrei",
       "peso": 1
     },
     {

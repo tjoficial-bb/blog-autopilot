@@ -1,5 +1,20 @@
 [
   {
+    "keyword": "prostatakrebs",
+    "product_id": "np-nuprostate",
+    "volume": 60500,
+    "difficulty": 30,
+    "intent": "informational",
+    "article_type": "guia",
+    "angle": "Prostatabeschwerden erkennen und natürliche Unterstützung im Alltag, mit Einordnung von Nahrungsergänzung",
+    "category": "Prostata",
+    "why": "Leser mit Prostatasorgen suchen Orientierung; ein neutraler Ratgeber führt zu NuProstate als unterstützende Option",
+    "secondary": [],
+    "priority": 1,
+    "added_at": "2026-12-30T03:36:25",
+    "origem": "buscas_por_produto"
+  },
+  {
     "keyword": "panikattacke was tun",
     "product_id": "ds-mission-angstfrei",
     "volume": 9900,
@@ -702,6 +717,26 @@
     "priority": 1,
     "added_at": "2026-12-29T04:45:21",
     "origem": "buscas_por_produto"
+  },
+  {
+    "keyword": "tageslichtlampe testsieger",
+    "secondary": [
+      "tageslichtlampe test",
+      "tageslichtlampen test",
+      "beste tageslichtlampe"
+    ],
+    "intent": "comparison",
+    "article_type": "lista comparativa",
+    "angle": "Ranking de tageslichtlampen com criterios transparentes (lux, UV, tamanho, garantia, preco), sem prometer efeito medico.",
+    "why": "Volume muito alto (720 para testsieger, 2900 para test) e CPC consistente; dificuldade 70 exige conteudo bem estruturado.",
+    "priority": 6,
+    "category": "Winterblues & Lichttherapie",
+    "product_id": "otto-tageslichtlampe",
+    "volume": 720,
+    "difficulty": 70,
+    "cpc": 1.73,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-30T03:36:34"
   },
   {
     "keyword": "atemübungen gegen stress und angst",
@@ -1439,6 +1474,36 @@
     "cpc": null,
     "origem": "otto-produto",
     "added_at": "2026-12-14T13:45:48"
+  },
+  {
+    "keyword": "Gelenkschmerzen was hilft",
+    "product_id": "np-nuvialab-flex",
+    "volume": null,
+    "difficulty": null,
+    "intent": "informational",
+    "article_type": "guia",
+    "angle": "Gelenkschmerzen verstehen, Alltagstipps und Nahrungsergänzung zur Gelenkunterstützung",
+    "category": "Gelenke",
+    "why": "Betroffene suchen nach Hilfe bei Gelenkschmerzen; NuviaLab Flex passt zur Gelenkunterstützung",
+    "secondary": [],
+    "priority": 1,
+    "added_at": "2026-12-30T03:36:25",
+    "origem": "buscas_por_produto"
+  },
+  {
+    "keyword": "Cholesterin senken natürlich",
+    "product_id": "np-lipid-control",
+    "volume": null,
+    "difficulty": null,
+    "intent": "comparison",
+    "article_type": "comparison",
+    "angle": "Cholesterin senken: Ernährung und Lebensstil im Vergleich zu Nahrungsergänzung",
+    "category": "Herz-Kreislauf",
+    "why": "Leser mit erhöhten Blutfetten suchen natürliche Wege; Lipid Control Plus wird als Ergänzung eingeordnet",
+    "secondary": [],
+    "priority": 1,
+    "added_at": "2026-12-30T03:36:25",
+    "origem": "buscas_por_produto"
   },
   {
     "keyword": "abnehmen ohne diät",
@@ -2521,21 +2586,6 @@
     "origem": "buscas_por_produto"
   },
   {
-    "keyword": "Gelenkschmerzen was hilft",
-    "product_id": "wv-artroflex-active",
-    "volume": null,
-    "difficulty": null,
-    "intent": "commercial",
-    "article_type": "artikel de comparação de soluções",
-    "angle": "Gelenkschmerzen was hilft: Bewegung, Ernährung und Nahrungsergänzung im Überblick – mit Hinweis, was Studien belegen und was nicht.",
-    "category": "Gelenke & Bewegung",
-    "why": "Wer nach Hilfe bei Gelenkschmerzen sucht, prüft oft Nahrungsergänzung; Artroflex Active passt als eine Option in diesen Überblick.",
-    "secondary": [],
-    "priority": 1,
-    "added_at": "2026-12-17T22:12:34",
-    "origem": "buscas_por_produto"
-  },
-  {
     "keyword": "Stress abbauen schnell Tipps",
     "product_id": "np-nuvialab-relax",
     "volume": null,
@@ -3599,6 +3649,61 @@
     "added_at": "2026-12-29T04:45:21",
     "origem": "palavra sem artigo (concorrentes)",
     "product_id": "ds-ketosana"
+  },
+  {
+    "keyword": "gesunde gerichte zum abnehmen",
+    "secondary": [],
+    "intent": "informational",
+    "article_type": "guia",
+    "angle": "cobrir a busca melhor que os concorrentes",
+    "priority": 2,
+    "added_at": "2026-12-30T03:36:25",
+    "origem": "palavra sem artigo (concorrentes)",
+    "product_id": "ds-ketosana"
+  },
+  {
+    "keyword": "abnehmen kalorien berechnen",
+    "secondary": [],
+    "intent": "informational",
+    "article_type": "guia",
+    "angle": "cobrir a busca melhor que os concorrentes",
+    "priority": 2,
+    "added_at": "2026-12-30T03:36:25",
+    "origem": "palavra sem artigo (concorrentes)",
+    "product_id": "ds-ketosana"
+  },
+  {
+    "keyword": "abnehmen wie am besten",
+    "secondary": [],
+    "intent": "informational",
+    "article_type": "guia",
+    "angle": "cobrir a busca melhor que os concorrentes",
+    "priority": 2,
+    "added_at": "2026-12-30T03:36:25",
+    "origem": "palavra sem artigo (concorrentes)",
+    "product_id": "ds-ketosana"
+  },
+  {
+    "keyword": "abnehmen ernährungsumstellung",
+    "secondary": [],
+    "intent": "informational",
+    "article_type": "guia",
+    "angle": "cobrir a busca melhor que os concorrentes",
+    "priority": 2,
+    "added_at": "2026-12-30T03:36:25",
+    "origem": "palavra sem artigo (concorrentes)",
+    "product_id": "ds-schlank-ohne-diaet"
+  },
+  {
+    "keyword": "vitamin d3 k2 hochdosiert",
+    "secondary": [],
+    "intent": "informational",
+    "article_type": "guia",
+    "angle": "cobrir a busca melhor que os concorrentes",
+    "priority": 2,
+    "added_at": "2026-12-30T03:36:25",
+    "origem": "palavra sem artigo (concorrentes)",
+    "product_id": "wv-osteonova"
   },
   {
     "keyword": "Rückenschmerzen Übungen für zu Hause",
@@ -6786,6 +6891,26 @@
     "added_at": "2026-12-16T01:52:14"
   },
   {
+    "keyword": "blutwerte verstehen",
+    "secondary": [
+      "laborwerte verstehen",
+      "blutbild verstehen",
+      "blutergebnisse verstehen"
+    ],
+    "intent": "informational",
+    "article_type": "guia completo",
+    "angle": "Guia para ler um hemograma e bioquímica do check-up, explicando cada valor, faixas de referência e quando procurar o médico",
+    "why": "Volume alto (2400) com dificuldade 30 e CPC de 1,78 US$; tema educativo que cobre várias variações sem repeti-las",
+    "priority": 1,
+    "category": "Vorsorge & Früherkennung",
+    "product_id": null,
+    "volume": 2400,
+    "difficulty": 30,
+    "cpc": 1.78,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-30T03:36:43"
+  },
+  {
     "keyword": "hausmittel gegen kopfschmerzen",
     "secondary": [
       "gegen kopfschmerzen hausmittel",
@@ -9540,6 +9665,26 @@
     "added_at": "2026-12-24T03:35:56"
   },
   {
+    "keyword": "winterdepression was hilft",
+    "secondary": [
+      "was hilft bei winterdepression",
+      "hausmittel gegen winterdepression",
+      "lampe winterdepression"
+    ],
+    "intent": "informational",
+    "article_type": "guia completo",
+    "angle": "Panorama das opcoes para winterdepression (lichttherapie, bewegung, psychotherapie, arzt), com nota clara de que nao substitui tratamento medico.",
+    "why": "Tema de alto volume no nicho com CPC acima de 3; angulo informativo e honesto adequado a saude.",
+    "priority": 5,
+    "category": "Winterblues & Lichttherapie",
+    "product_id": null,
+    "volume": 140,
+    "difficulty": 70,
+    "cpc": 3.13,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-30T03:36:34"
+  },
+  {
     "keyword": "glutenunverträglichkeit test arzt",
     "secondary": [
       "glutenunverträglichkeit diagnose",
@@ -9615,6 +9760,26 @@
     "cpc": 0.96,
     "origem": "nicho-novo",
     "added_at": "2026-12-19T15:42:48"
+  },
+  {
+    "keyword": "tageslichtlampe erfahrungen",
+    "secondary": [
+      "erfahrung tageslichtlampe",
+      "erfahrungen tageslichtlampe",
+      "tageslichtlampe anwendung"
+    ],
+    "intent": "review",
+    "article_type": "relato e guia de uso",
+    "angle": "Compilado de experiencias de usuarios com lichttherapie, separando relatos subjetivos de evidencias e orientando sobre uso correto (horario, distancia, duracao).",
+    "why": "Intencao de experiencia real, bom para engajamento e conteudo util; CPC 2,00 e dificuldade alta mas viavel com profundidade.",
+    "priority": 7,
+    "category": "Winterblues & Lichttherapie",
+    "product_id": null,
+    "volume": 140,
+    "difficulty": 70,
+    "cpc": 2.0,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-30T03:36:34"
   },
   {
     "keyword": "wie viel gläser wasser sollte man am tag trinken",
@@ -9785,6 +9950,25 @@
     "added_at": "2026-12-18T22:09:56"
   },
   {
+    "keyword": "vorsorgeuntersuchung ab 45 männer",
+    "secondary": [
+      "vorsorgeuntersuchung mann ab 45",
+      "vorsorge mann ab 45"
+    ],
+    "intent": "informational",
+    "article_type": "guia completo (o que é e tipos de vorsorge)",
+    "angle": "Panorama das Vorsorgeuntersuchungen para homens a partir dos 45 anos: check-up, rastreios de câncer de próstata e colorretal, e cronograma recomendado",
+    "why": "Dificuldade 30 com CPC de 3,89 US$ e tema de saúde tratado de forma informativa e neutra, sem promessas",
+    "priority": 3,
+    "category": "Vorsorge & Früherkennung",
+    "product_id": null,
+    "volume": 110,
+    "difficulty": 30,
+    "cpc": 3.89,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-30T03:36:43"
+  },
+  {
     "keyword": "behandlung bei gicht im fuß",
     "secondary": [
       "gicht behandlung fuß",
@@ -9821,6 +10005,25 @@
     "cpc": 6.39,
     "origem": "nicho-novo",
     "added_at": "2026-12-29T04:49:26"
+  },
+  {
+    "keyword": "was wird beim check up 35 untersucht",
+    "secondary": [
+      "check up 35 was wird untersucht",
+      "welche blutwerte werden beim check up 35 untersucht"
+    ],
+    "intent": "informational",
+    "article_type": "guia completo (o que é)",
+    "angle": "Lista detalhada dos exames incluídos no Check-up 35 na Alemanha (krankenkasse), com o que cada um avalia e o que não está incluído",
+    "why": "Dificuldade 30, CPC de 6,77 US$ na variante de exames de sangue; forte intenção de entender o serviço antes de agendar",
+    "priority": 2,
+    "category": "Vorsorge & Früherkennung",
+    "product_id": null,
+    "volume": 90,
+    "difficulty": 30,
+    "cpc": 3.17,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-30T03:36:43"
   },
   {
     "keyword": "bindegewebe stärken bauch",
@@ -10151,6 +10354,45 @@
     "added_at": "2026-12-17T22:16:10"
   },
   {
+    "keyword": "was tun gegen winterblues",
+    "secondary": [
+      "was hilft gegen winterblues",
+      "winterblues symptome",
+      "winterblues tipps"
+    ],
+    "intent": "informational",
+    "article_type": "guia completo",
+    "angle": "Guia pratico sobre o que ajuda no winterblues (luz, rotina, movimento, vitamina D), deixando claro quando procurar um medico.",
+    "why": "Dificuldade 50, volume bom e CPC alto; cobre a intencao inicial do leitor e tem potencial de AdSense.",
+    "priority": 1,
+    "category": "Winterblues & Lichttherapie",
+    "product_id": null,
+    "volume": 70,
+    "difficulty": 50,
+    "cpc": 2.77,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-30T03:36:34"
+  },
+  {
+    "keyword": "klarstein tageslichtlampe",
+    "secondary": [
+      "klarstein tageslichtlampe test",
+      "klarstein lichttherapie lampe"
+    ],
+    "intent": "commercial",
+    "article_type": "comparativo de produto",
+    "angle": "Analise honesta do modelo Klarstein: lux, tamanho, ruido, preco e para quem faz sentido, comparado a alternativas.",
+    "why": "Dificuldade 50, CPC 3,28 (um dos mais altos da lista) e forte intencao de compra.",
+    "priority": 2,
+    "category": "Winterblues & Lichttherapie",
+    "product_id": null,
+    "volume": 70,
+    "difficulty": 50,
+    "cpc": 3.28,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-30T03:36:34"
+  },
+  {
     "keyword": "lebensmittel entzündungsfördernd",
     "secondary": [
       "lebensmittel die entzündung fördern",
@@ -10378,6 +10620,24 @@
     "cpc": 8.98,
     "origem": "nicho-novo",
     "added_at": "2026-12-12T03:48:34"
+  },
+  {
+    "keyword": "blutbild verstehen",
+    "secondary": [
+      "blutwerte lesen und verstehen"
+    ],
+    "intent": "commercial",
+    "article_type": "comparativo (testes de sangue para casa)",
+    "angle": "Comparação informativa entre laudos do médico e testes de sangue domiciliares na Alemanha: o que medem, limites de precisão e quando não substituem a consulta",
+    "why": "Dificuldade 30 com intenção comercial; ângulo honesto que cobre o interesse em Selbsttests sem promessas de diagnóstico",
+    "priority": 8,
+    "category": "Vorsorge & Früherkennung",
+    "product_id": null,
+    "volume": 70,
+    "difficulty": 30,
+    "cpc": null,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-30T03:36:43"
   },
   {
     "keyword": "antioxidantien lebensmittel tabelle",
@@ -10725,6 +10985,44 @@
     "added_at": "2026-12-20T15:56:06"
   },
   {
+    "keyword": "beurer tl 30 test",
+    "secondary": [
+      "beurer tl30 erfahrungen",
+      "beurer tageslichtlampe tl30"
+    ],
+    "intent": "review",
+    "article_type": "review de produto",
+    "angle": "Teste detalhado da Beurer TL 30: intensidade de luz, uso diario recomendado, pontos fortes e limitacoes.",
+    "why": "Dificuldade 50 e intencao de review clara; boa oportunidade para um conteudo especifico e de longo prazo.",
+    "priority": 3,
+    "category": "Winterblues & Lichttherapie",
+    "product_id": null,
+    "volume": 40,
+    "difficulty": 50,
+    "cpc": 1.46,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-30T03:36:34"
+  },
+  {
+    "keyword": "check up 45 männer",
+    "secondary": [
+      "check up ab 45 frauen",
+      "vorsorge ab 45"
+    ],
+    "intent": "comparison",
+    "article_type": "comparativo",
+    "angle": "Comparação entre o check-up 45 para homens e mulheres: exames diferentes, custos cobertos pelo seguro e opções de pagamento próprio",
+    "why": "CPC de 4,67 US$ e dificuldade 30; ângulo comparativo diferencia o conteúdo do guia de exames",
+    "priority": 4,
+    "category": "Vorsorge & Früherkennung",
+    "product_id": null,
+    "volume": 40,
+    "difficulty": 30,
+    "cpc": 4.67,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-30T03:36:43"
+  },
+  {
     "keyword": "Reizhusten loswerden schnell",
     "secondary": [
       "Reizhusten Ursachen",
@@ -10763,6 +11061,25 @@
     "cpc": null,
     "origem": "nicho-novo",
     "added_at": "2026-12-12T03:48:34"
+  },
+  {
+    "keyword": "blutbild lesen und verstehen",
+    "secondary": [
+      "laborbefunde verstehen",
+      "laborberichte verstehen"
+    ],
+    "intent": "informational",
+    "article_type": "tutorial passo a passo",
+    "angle": "Tutorial prático para interpretar um laudo laboratorial: como ler a tabela, unidades, valores fora da faixa e o que perguntar ao médico",
+    "why": "Dificuldade 30 e intenção de aprendizado claro; complementa o guia de valores com formato de passo a passo",
+    "priority": 5,
+    "category": "Vorsorge & Früherkennung",
+    "product_id": null,
+    "volume": 40,
+    "difficulty": 30,
+    "cpc": null,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-30T03:36:43"
   },
   {
     "keyword": "hausmittel gegen spannungskopfschmerz",
@@ -10918,6 +11235,26 @@
     "added_at": "2026-12-12T03:48:23"
   },
   {
+    "keyword": "vitamin d dosierung winter",
+    "secondary": [
+      "vitamin d im winter dosierung",
+      "vitamin d tropfen winter",
+      "wie viel vitamin d im winter"
+    ],
+    "intent": "informational",
+    "article_type": "guia de dosagem",
+    "angle": "Explicacao das recomendacoes gerais de vitamina D no inverno, com fontes, exposicao solar e a importancia de consultar o medico antes de suplementar.",
+    "why": "Dificuldade 50, CPC 2,20 e tema de saude com angulo informativo e responsavel.",
+    "priority": 4,
+    "category": "Winterblues & Lichttherapie",
+    "product_id": null,
+    "volume": 30,
+    "difficulty": 50,
+    "cpc": 2.2,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-30T03:36:34"
+  },
+  {
     "keyword": "muskelaufbau frauen ab 50 ernährung",
     "secondary": [
       "proteinbedarf frauen ab 50",
@@ -10995,6 +11332,24 @@
     "added_at": "2026-12-18T22:09:56"
   },
   {
+    "keyword": "vorsorge ab 45",
+    "secondary": [
+      "vorsorge ab 45 männer"
+    ],
+    "intent": "informational",
+    "article_type": "lista",
+    "angle": "Lista das Vorsorgeuntersuchungen indicadas a partir dos 45 anos para homens e mulheres, com a periodicidade prevista pelas diretrizes e o que é coberto pelo seguro",
+    "why": "Dificuldade 50 fica acima do limite, mas tem CPC de 4,88 US$ e volume relevante; ângulo de lista amplia o alcance da categoria",
+    "priority": 6,
+    "category": "Vorsorge & Früherkennung",
+    "product_id": null,
+    "volume": 30,
+    "difficulty": 50,
+    "cpc": 4.88,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-30T03:36:43"
+  },
+  {
     "keyword": "zöliakie test kosten",
     "secondary": [
       "zöliakie test krankenkasse übernimmt",
@@ -11031,6 +11386,25 @@
     "cpc": 4.46,
     "origem": "nicho-novo",
     "added_at": "2026-12-20T15:55:56"
+  },
+  {
+    "keyword": "blut laborwerte verstehen",
+    "secondary": [
+      "laborwerte blut verstehen",
+      "blutergebnisse verstehen"
+    ],
+    "intent": "review",
+    "article_type": "tutorial com checklist",
+    "angle": "Checklist para levar ao médico: quais valores do sangue merecem atenção em adultos acima de 40 e como organizar as dúvidas antes da consulta",
+    "why": "Dificuldade 30 com CPC de 1,21 US$ e intenção de preparar a consulta; reforça o potencial de receita por anúncios de saúde",
+    "priority": 7,
+    "category": "Vorsorge & Früherkennung",
+    "product_id": null,
+    "volume": 30,
+    "difficulty": 30,
+    "cpc": 1.21,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-30T03:36:43"
   },
   {
     "keyword": "maltit zuckerersatz",
@@ -13413,6 +13787,36 @@
     "origem": "palavra sem artigo (concorrentes)"
   },
   {
+    "keyword": "plantarfasziitis symptome",
+    "secondary": [],
+    "intent": "informational",
+    "article_type": "guia",
+    "angle": "cobrir a busca melhor que os concorrentes",
+    "priority": 2,
+    "added_at": "2026-12-30T03:36:25",
+    "origem": "palavra sem artigo (concorrentes)"
+  },
+  {
+    "keyword": "baker zyste therapie",
+    "secondary": [],
+    "intent": "informational",
+    "article_type": "guia",
+    "angle": "cobrir a busca melhor que os concorrentes",
+    "priority": 2,
+    "added_at": "2026-12-30T03:36:25",
+    "origem": "palavra sem artigo (concorrentes)"
+  },
+  {
+    "keyword": "hochdosiertes vitamin d",
+    "secondary": [],
+    "intent": "informational",
+    "article_type": "guia",
+    "angle": "cobrir a busca melhor que os concorrentes",
+    "priority": 2,
+    "added_at": "2026-12-30T03:36:25",
+    "origem": "palavra sem artigo (concorrentes)"
+  },
+  {
     "keyword": "blutdruckmessgerät kaufen worauf achten",
     "secondary": [
       "blutdruckmessgerät kaufen tipps",
@@ -14732,6 +15136,26 @@
     "cpc": null,
     "origem": "nicho-novo",
     "added_at": "2026-12-06T01:47:23"
+  },
+  {
+    "keyword": "tageslichtlampe kosten",
+    "secondary": [
+      "tageslichtlampe preis",
+      "was kostet eine tageslichtlampe",
+      "tageslichtlampe krankenkasse"
+    ],
+    "intent": "commercial",
+    "article_type": "guia de kosten",
+    "angle": "Faixas de preco das tageslichtlampen, o que justifica diferencas de valor e a situacao sobre reembolso pela krankenkasse.",
+    "why": "Pergunta pratica e transacional, com potencial de CPC alto e tema de dinheiro tratado de forma informativa.",
+    "priority": 8,
+    "category": "Winterblues & Lichttherapie",
+    "product_id": null,
+    "volume": null,
+    "difficulty": null,
+    "cpc": null,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-30T03:36:34"
   },
   {
     "keyword": "tens gerät kosten beantragen",

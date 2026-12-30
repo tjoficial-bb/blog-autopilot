@@ -1,39 +1,39 @@
 {
   "fonte": "dataforseo",
-  "criado": "2026-12-29T05:48:38",
+  "criado": "2026-12-30T03:52:53",
   "pautas": [
     {
-      "keyword": "prostadine review",
+      "keyword": "frequent urination men",
       "product_id": "ds-prostadine",
-      "volume": 880,
+      "volume": 8100,
       "difficulty": 30,
-      "intent": "review",
-      "article_type": "review",
-      "angle": "Análise honesta do Prostadine: ingredientes, expectativas realistas e para quem faz sentido",
-      "category": "Reviews",
-      "why": "Quem pesquisa review já está avaliando o produto e busca uma opinião confiável antes de comprar"
-    },
-    {
-      "keyword": "viriflow review",
-      "product_id": "ds-viriflow",
-      "volume": null,
-      "difficulty": null,
-      "intent": "review",
-      "article_type": "review",
-      "angle": "Review do ViriFlow focado em suporte à bexiga e saúde urinária masculina",
-      "category": "Reviews",
-      "why": "Busca direta por review do produto, com intenção clara de decisão de compra"
-    },
-    {
-      "keyword": "saw palmetto",
-      "product_id": "ds-advanced-prostate-formula",
-      "volume": 90500,
-      "difficulty": 70,
       "intent": "informational",
       "article_type": "guia",
-      "angle": "Guia sobre saw palmetto e como ele aparece em fórmulas para próstata, com a Advanced Prostate Formula como opção",
-      "category": "Saúde da Próstata",
-      "why": "Leitores interessados em saw palmetto buscam uma fórmula pronta que combine o ingrediente"
+      "angle": "Guia sobre urinar com frequencia em homens, causas comuns e como suplementos de saude da prostata podem ajudar, apresentando Prostadine como opcao",
+      "category": "Saude Masculina",
+      "why": "Leitor que sofre com urinar demais tem exatamente o problema que o Prostadine declara atender"
+    },
+    {
+      "keyword": "frequent urination at night male",
+      "product_id": "ds-viriflow",
+      "volume": 720,
+      "difficulty": 50,
+      "intent": "informational",
+      "article_type": "guia",
+      "angle": "Como lidar com a necessidade de urinar varias vezes a noite em homens, com foco em suporte da bexiga e saude urinaria, apresentando ViriFlow",
+      "category": "Saude Urinaria",
+      "why": "Quem acorda varias vezes a noite para urinar procura suporte urinario, que e o foco do ViriFlow"
+    },
+    {
+      "keyword": "saw palmetto vs beta sitosterol",
+      "product_id": "ds-advanced-prostate-formula",
+      "volume": null,
+      "difficulty": null,
+      "intent": "comparison",
+      "article_type": "comparacao",
+      "angle": "Comparacao entre saw palmetto e beta sitosterol para saude da prostata, mostrando como a Advanced Prostate Formula combina esses ingredientes",
+      "category": "Saude da Prostata",
+      "why": "Leitor comparando ingredientes de suplementos de prostata esta perto da decisao de compra"
     },
     {
       "keyword": "keyslim drops review",
@@ -42,9 +42,20 @@
       "difficulty": 30,
       "intent": "review",
       "article_type": "review",
-      "angle": "Review do Keyslim Drops: o que esperar, ingredientes e considerações para adultos acima de 40",
-      "category": "Reviews",
-      "why": "Busca de review indica leitor avaliando a compra do produto"
+      "angle": "Review honesto do Keyslim Drops para perda de peso em adultos acima de 40, com pros, contras e para quem faz sentido",
+      "category": "Perda de Peso",
+      "why": "Busca direta por review do produto, intencao clara de avaliacao antes da compra"
+    },
+    {
+      "keyword": "weight loss over 40",
+      "product_id": "ds-keyslim",
+      "volume": 110,
+      "difficulty": 70,
+      "intent": "informational",
+      "article_type": "guia",
+      "angle": "Por que o metabolismo desacelera depois dos 40 e quais habitos e suplementos podem ajudar, com Keyslim Drops como uma das opcoes",
+      "category": "Perda de Peso",
+      "why": "Publico acima de 40 buscando emagrecer tem o perfil que o Keyslim Drops visa"
     },
     {
       "keyword": "nerve fresh review",
@@ -53,9 +64,31 @@
       "difficulty": null,
       "intent": "review",
       "article_type": "review",
-      "angle": "Review do Nerve Fresh para formigamento e sensibilidade nos pés",
-      "category": "Reviews",
-      "why": "Busca direta por review, leitor com sintomas de neuropatia avaliando solução"
+      "angle": "Review do Nerve Fresh para formigamento nos pes e neuropatia, com ingredientes, expectativas realistas e alertas",
+      "category": "Saude dos Nervos",
+      "why": "Busca de review direta do produto, com leitor que tem formigamento nos pes"
+    },
+    {
+      "keyword": "tingling feet",
+      "product_id": "ds-nerve-fresh",
+      "volume": 27100,
+      "difficulty": 30,
+      "intent": "informational",
+      "article_type": "guia",
+      "angle": "Causas do formigamento nos pes, quando procurar medico e suplementos de suporte aos nervos como o Nerve Fresh",
+      "category": "Saude dos Nervos",
+      "why": "Quem sente formigamento nos pes procura solucao para o sintoma que o Nerve Fresh atende"
+    },
+    {
+      "keyword": "eye health supplement",
+      "product_id": "ds-igenics",
+      "volume": 18100,
+      "difficulty": 70,
+      "intent": "comparison",
+      "article_type": "comparacao",
+      "angle": "Comparativo de suplementos para saude dos olhos, mostrando o que procurar no rotulo e como o iGenics se posiciona",
+      "category": "Saude Ocular",
+      "why": "Leitor comparando suplementos oculares esta avaliando opcoes para comprar"
     },
     {
       "keyword": "igenics review",
@@ -64,20 +97,20 @@
       "difficulty": 30,
       "intent": "review",
       "article_type": "review",
-      "angle": "Review do iGenics como suplemento para saúde ocular, com ingredientes e expectativas",
-      "category": "Reviews",
-      "why": "Leitor que pesquisa review do iGenics já está considerando a compra"
+      "angle": "Review do iGenics com foco em ingredientes para visao, expectativas e quem deve evitar",
+      "category": "Saude Ocular",
+      "why": "Busca direta por review do iGenics, intencao de avaliacao antes de comprar"
     },
     {
-      "keyword": "vertigo supplement",
+      "keyword": "dizziness remedies",
       "product_id": "ds-vertigenics",
-      "volume": null,
-      "difficulty": null,
-      "intent": "commercial",
+      "volume": 1900,
+      "difficulty": 50,
+      "intent": "informational",
       "article_type": "guia",
-      "angle": "Guia sobre suplementos para vertigem e equilíbrio, apresentando o Vertigenics como opção",
-      "category": "Equilíbrio e Tontura",
-      "why": "Leitor com problemas de equilíbrio procura suplemento para resolver o sintoma"
+      "angle": "Remedios e cuidados para tontura e desequilibrio, com o Vertigenics como suplemento de apoio",
+      "category": "Equilibrio e Tontura",
+      "why": "Quem busca remedios para tontura tem o problema que o Vertigenics declara atender"
     },
     {
       "keyword": "kerassentials review",
@@ -86,31 +119,53 @@
       "difficulty": 50,
       "intent": "review",
       "article_type": "review",
-      "angle": "Review do Kerassentials para fungo de unha: aplicação, ingredientes e resultados realistas",
-      "category": "Reviews",
-      "why": "Busca de review mostra leitor avaliando o produto para fungo de unha"
+      "angle": "Review do Kerassentials para fungo nas unhas dos pes, com ingredientes, tempo de uso e alertas",
+      "category": "Saude dos Pes e Unhas",
+      "why": "Busca direta por review, leitor com fungo nas unhas avaliando o produto"
     },
     {
-      "keyword": "glp-1 supplement",
-      "product_id": "ds-glp1-plus",
-      "volume": 22200,
+      "keyword": "toenail fungus",
+      "product_id": "ds-kerassentials",
+      "volume": 110000,
       "difficulty": 70,
-      "intent": "commercial",
+      "intent": "informational",
       "article_type": "guia",
-      "angle": "Guia sobre suplementos GLP-1 naturais e o GLP-1 Plus como alternativa ao Ozempic",
-      "category": "Perda de Peso",
-      "why": "Quem busca suplemento GLP-1 quer alternativa ao medicamento e chega ao produto"
+      "angle": "Guia completo sobre fungo nas unhas dos pes: sintomas, tratamentos disponiveis e o papel do Kerassentials",
+      "category": "Saude dos Pes e Unhas",
+      "why": "Volume muito alto de leitores com fungo nas unhas buscando solucao, perfil exato do Kerassentials"
+    },
+    {
+      "keyword": "appetite control",
+      "product_id": "ds-glp1-plus",
+      "volume": 1900,
+      "difficulty": 50,
+      "intent": "informational",
+      "article_type": "guia",
+      "angle": "Como controlar o apetite naturalmente e o que suplementos como o GLP-1 Plus propoem, com cuidado e expectativa realista",
+      "category": "Controle de Apetite",
+      "why": "Quem busca controle de apetite procura exatamente o beneficio que o GLP-1 Plus anuncia"
+    },
+    {
+      "keyword": "ozempic alternative",
+      "product_id": "ds-glp1-plus",
+      "volume": 4400,
+      "difficulty": 70,
+      "intent": "comparison",
+      "article_type": "comparacao",
+      "angle": "Alternativas naturais ao Ozempic e o que suplementos GLP-1 realmente oferecem em comparacao com medicamentos",
+      "category": "Controle de Apetite",
+      "why": "Leitor buscando alternativa ao Ozempic esta procurando uma opcao que o GLP-1 Plus apresenta"
     },
     {
       "keyword": "ringing in ears",
       "product_id": "ds-zeneara",
       "volume": 368000,
       "difficulty": 30,
-      "intent": "commercial",
+      "intent": "informational",
       "article_type": "guia",
-      "angle": "Guia sobre zumbido no ouvido e opções de suporte, com o Zeneara como solução de suplemento",
-      "category": "Zumbido e Audição",
-      "why": "Volume alto de leitores com zumbido buscando alívio, perfil ideal para suplemento de suporte auditivo"
+      "angle": "Guia sobre zumbido no ouvido: causas, opcoes de manejo e o Zeneara como suplemento de apoio auditivo",
+      "category": "Saude Auditiva",
+      "why": "Volume enorme de pessoas com zumbido que procuram solucao, perfil direto do Zeneara"
     },
     {
       "keyword": "nuprostate review",
@@ -119,108 +174,405 @@
       "difficulty": null,
       "intent": "review",
       "article_type": "review",
-      "angle": "Review do NuProstate para próstata aumentada e urinação noturna frequente",
-      "category": "Reviews",
-      "why": "Busca direta por review, leitor avaliando o produto para próstata"
+      "angle": "Review do NuProstate para aumento natural da prostata e urinar a noite, com ingredientes e pontos de atencao",
+      "category": "Saude da Prostata",
+      "why": "Busca direta de review com leitor que tem sintomas de prostata aumentada"
     },
     {
-      "keyword": "blood sugar support",
+      "keyword": "blood sugar supplement",
       "product_id": "np-sugar-control-us",
-      "volume": 2900,
-      "difficulty": 50,
-      "intent": "commercial",
-      "article_type": "guia",
-      "angle": "Guia de suporte ao açúcar no sangue com o NuviaLab Sugar Control como opção de suplemento",
-      "category": "Saúde Metabólica",
-      "why": "Leitor preocupado com glicemia busca suporte natural e chega ao produto"
+      "volume": null,
+      "difficulty": null,
+      "intent": "comparison",
+      "article_type": "comparacao",
+      "angle": "Comparativo de suplementos para acucar no sangue e como o NuviaLab Sugar Control se encaixa",
+      "category": "Saude Metabolica",
+      "why": "Leitor comparando suplementos de glicose esta perto da decisao de compra"
     },
     {
-      "keyword": "healthy aging",
+      "keyword": "nad booster",
       "product_id": "np-endunad-us",
-      "volume": 2400,
-      "difficulty": 30,
+      "volume": null,
+      "difficulty": null,
       "intent": "informational",
       "article_type": "guia",
-      "angle": "Guia de envelhecimento saudável e o papel do NAD+, apresentando o EnduNAD como suporte",
+      "angle": "O que sao boosters de NAD+, para quem fazem sentido e como o EnduNAD se posiciona na categoria de envelhecimento saudavel",
       "category": "Longevidade",
-      "why": "Leitor interessado em envelhecimento saudável busca formas de apoiar energia celular"
+      "why": "Quem busca booster de NAD esta procurando o tipo de suplemento que o EnduNAD oferece"
     },
     {
-      "keyword": "urinary tract infection supplement",
+      "keyword": "lower cholesterol naturally",
+      "product_id": "np-lipid-control-us",
+      "volume": null,
+      "difficulty": null,
+      "intent": "informational",
+      "article_type": "guia",
+      "angle": "Formas naturais de reduzir colesterol, mudancas de habito e o papel do Lipid Control Plus como suporte",
+      "category": "Saude Cardiovascular",
+      "why": "Leitor que quer baixar colesterol naturalmente busca exatamente o beneficio do Lipid Control Plus"
+    },
+    {
+      "keyword": "uti prevention natural",
       "product_id": "np-uticarin-us",
       "volume": null,
       "difficulty": null,
-      "intent": "commercial",
-      "article_type": "guia",
-      "angle": "Guia sobre suplementos de suporte para infecção urinária recorrente e o Uticarin como opção",
-      "category": "Saúde Urinária",
-      "why": "Leitor com UTI recorrente busca suplemento de apoio e chega ao produto"
-    },
-    {
-      "keyword": "sleep apnea treatment",
-      "product_id": "cb-vinur",
-      "volume": null,
-      "difficulty": null,
       "intent": "informational",
       "article_type": "guia",
-      "angle": "Guia sobre tratamentos para apneia do sono e exercícios naturais para parar de roncar",
-      "category": "Sono",
-      "why": "Leitor com apneia ou ronco busca alternativas e o programa de exercícios é uma solução"
+      "angle": "Formas naturais de prevenir infeccoes urinarias e o Uticarin como suporte para a saude da bexiga",
+      "category": "Saude Urinaria",
+      "why": "Quem busca prevencao natural de UTI tem o perfil direto do Uticarin"
     },
     {
-      "keyword": "breathing exercises sleep",
-      "product_id": "cb-yoursleep",
-      "volume": null,
-      "difficulty": null,
-      "intent": "informational",
-      "article_type": "guia",
-      "angle": "Exercícios de respiração para dormir melhor, apresentando o Breathing for Sleep",
-      "category": "Sono",
-      "why": "Leitor buscando técnicas de respiração para sono encontra o programa como solução"
-    },
-    {
-      "keyword": "insomnia sleep disorder",
+      "keyword": "insomnia",
       "product_id": "cb-4insomnia",
       "volume": null,
       "difficulty": null,
-      "intent": "commercial",
+      "intent": "informational",
       "article_type": "guia",
-      "angle": "Guia sobre insônia e caminhos naturais para dormir, com o Natural Insomnia Program como opção",
+      "angle": "Guia sobre insonia: causas comuns, habitos que ajudam e como o Natural Insomnia Program propoe uma abordagem natural",
       "category": "Sono",
-      "why": "Leitor com insônia busca solução natural e chega ao programa"
+      "why": "Quem sofre de insonia procura solucao natural, exatamente o publico do programa"
+    },
+    {
+      "keyword": "enlarged prostate treatment",
+      "product_id": "cb-provive",
+      "volume": null,
+      "difficulty": null,
+      "intent": "informational",
+      "article_type": "guia",
+      "angle": "Opcoes de tratamento para prostata aumentada, do acompanhamento medico a suplementos como o ProstaVive",
+      "category": "Saude da Prostata",
+      "why": "Leitor com prostata aumentada busca tratamento, perfil do ProstaVive"
+    },
+    {
+      "keyword": "cholesterol supplement",
+      "product_id": "cb-cholibrium",
+      "volume": 3600,
+      "difficulty": 70,
+      "intent": "comparison",
+      "article_type": "comparacao",
+      "angle": "Comparativo de suplementos de colesterol e como o Cholibrium se posiciona entre eles",
+      "category": "Saude Cardiovascular",
+      "why": "Leitor comparando suplementos de colesterol esta perto de comprar, perfil do Cholibrium"
+    },
+    {
+      "keyword": "memory support",
+      "product_id": "cb-neuroprime",
+      "volume": null,
+      "difficulty": null,
+      "intent": "informational",
+      "article_type": "guia",
+      "angle": "Como apoiar memoria e foco no dia a dia, com o NeuroPrime como suplemento de suporte cognitivo",
+      "category": "Saude Cerebral",
+      "why": "Quem busca suporte de memoria procura o beneficio que o NeuroPrime anuncia"
+    },
+    {
+      "keyword": "bloating",
+      "product_id": "cb-bellyfh",
+      "volume": null,
+      "difficulty": null,
+      "intent": "informational",
+      "article_type": "guia",
+      "angle": "Causas do inchaco abdominal e habitos que ajudam, com o BellyFlush como opcao de suporte digestivo",
+      "category": "Saude Digestiva",
+      "why": "Quem sofre com inchaco procura solucao, perfil direto do BellyFlush"
+    },
+    {
+      "keyword": "healthy blood pressure naturally",
+      "product_id": "cb-bloodpress",
+      "volume": null,
+      "difficulty": null,
+      "intent": "informational",
+      "article_type": "guia",
+      "angle": "Mudancas naturais para pressao arterial saudavel e o programa High Blood Pressure como apoio",
+      "category": "Saude Cardiovascular",
+      "why": "Quem quer pressao saudavel de forma natural procura exatamente este programa"
+    },
+    {
+      "keyword": "oral health",
+      "product_id": "cb-dentabiome",
+      "volume": null,
+      "difficulty": null,
+      "intent": "informational",
+      "article_type": "guia",
+      "angle": "Como manter a saude bucal com probioticos orais e o papel do DentaBiome na rotina",
+      "category": "Saude Bucal",
+      "why": "Quem busca saude bucal procura exatamente o tipo de probiotico oral que o DentaBiome oferece"
+    },
+    {
+      "keyword": "sciatic nerve",
+      "product_id": "bg-arialief",
+      "volume": null,
+      "difficulty": null,
+      "intent": "informational",
+      "article_type": "guia",
+      "angle": "O que causa dor no nervo ciatico, sinais de alerta e como o Arialief pode ajudar no conforto",
+      "category": "Dor nas Costas e Nervos",
+      "why": "Quem sofre com dor ciatica procura alivio, perfil direto do Arialief"
+    },
+    {
+      "keyword": "joint support supplement",
+      "product_id": "np-flexomore-us",
+      "volume": null,
+      "difficulty": null,
+      "intent": "comparison",
+      "article_type": "comparacao",
+      "angle": "Comparativo de suplementos de suporte articular e como o Flexomore se posiciona",
+      "category": "Saude das Articulacoes",
+      "why": "Leitor comparando suplementos articulares esta perto da compra, perfil do Flexomore"
+    },
+    {
+      "keyword": "thyroid support supplement",
+      "product_id": "np-thyrolin-us",
+      "volume": null,
+      "difficulty": null,
+      "intent": "informational",
+      "article_type": "guia",
+      "angle": "Sinais de tireoide lenta, habitos de apoio e o Thyrolin como suplemento de suporte",
+      "category": "Saude da Tireoide",
+      "why": "Quem busca suporte para tireoide procura o beneficio que o Thyrolin anuncia"
     },
     {
       "keyword": "menopause symptoms relief",
       "product_id": "np-nuvialab-meno-us",
       "volume": null,
       "difficulty": null,
-      "intent": "commercial",
+      "intent": "informational",
       "article_type": "guia",
-      "angle": "Guia sobre alívio dos sintomas da menopausa e suplementos naturais como o NuviaLab Meno",
-      "category": "Saúde da Mulher",
-      "why": "Mulheres com sintomas da menopausa buscam alívio natural e chegam ao produto"
-    },
-    {
-      "keyword": "joint pain relief natural",
-      "product_id": "np-flexomore-us",
-      "volume": null,
-      "difficulty": null,
-      "intent": "commercial",
-      "article_type": "guia",
-      "angle": "Guia de alívio natural para dor nas articulações, com o Flexomore como suplemento de suporte",
-      "category": "Saúde Articular",
-      "why": "Leitor com dor articular busca alívio natural e chega ao suplemento"
+      "angle": "Opcoes para aliviar sintomas da menopausa, incluindo suplementos de suporte como o NuviaLab Meno",
+      "category": "Saude Feminina",
+      "why": "Mulheres buscando alivio de sintomas da menopausa tem o perfil do NuviaLab Meno"
     },
     {
       "keyword": "stress relief supplement",
       "product_id": "np-nuvialab-relax-us",
       "volume": null,
       "difficulty": null,
-      "intent": "commercial",
-      "article_type": "guia",
-      "angle": "Guia de suporte natural ao estresse com o NuviaLab Relax como opção de suplemento",
+      "intent": "comparison",
+      "article_type": "comparacao",
+      "angle": "Comparativo de suplementos para estresse e relaxamento e como o NuviaLab Relax se posiciona",
       "category": "Bem-Estar Mental",
-      "why": "Leitor estressado procura suplemento para relaxamento e chega ao produto"
+      "why": "Leitor comparando suplementos para estresse esta proximo de comprar, perfil do NuviaLab Relax"
+    },
+    {
+      "keyword": "snoring remedies",
+      "product_id": "np-snoran-plus-us",
+      "volume": null,
+      "difficulty": null,
+      "intent": "informational",
+      "article_type": "guia",
+      "angle": "Remedios para roncar, mudancas de habito e o Snoran Plus como opcao de suporte",
+      "category": "Sono",
+      "why": "Quem procura remedio para ronco tem exatamente o problema que o Snoran Plus declara atender"
+    },
+    {
+      "keyword": "hair loss supplement",
+      "product_id": "np-folicerin-us",
+      "volume": null,
+      "difficulty": null,
+      "intent": "comparison",
+      "article_type": "comparacao",
+      "angle": "Comparativo de suplementos para queda de cabelo e como o Folicerin se posiciona",
+      "category": "Saude Capilar",
+      "why": "Leitor com queda de cabelo comparando suplementos esta perto de comprar"
+    },
+    {
+      "keyword": "acne natural",
+      "product_id": "np-zinamax-us",
+      "volume": null,
+      "difficulty": null,
+      "intent": "informational",
+      "article_type": "guia",
+      "angle": "Abordagens naturais para acne e o papel do Zinamax como suplemento de apoio a pele",
+      "category": "Saude da Pele",
+      "why": "Quem busca acne natural procura o beneficio que o Zinamax anuncia"
+    },
+    {
+      "keyword": "digestive cleanse",
+      "product_id": "np-detoxyn-us",
+      "volume": null,
+      "difficulty": null,
+      "intent": "informational",
+      "article_type": "guia",
+      "angle": "O que realmente significa um cleanse digestivo, o que a ciencia diz e o Detoxyn como opcao",
+      "category": "Saude Digestiva",
+      "why": "Quem busca cleanse digestivo tem o perfil do Detoxyn"
+    },
+    {
+      "keyword": "best supplement for prostate",
+      "product_id": "dc-34469",
+      "volume": 3600,
+      "difficulty": 70,
+      "intent": "comparison",
+      "article_type": "comparacao",
+      "angle": "Ranking e comparativo dos melhores suplementos para prostata, com o ProstateMax entre as opcoes",
+      "category": "Saude da Prostata",
+      "why": "Leitor buscando o melhor suplemento de prostata esta prestes a comprar, perfil do ProstateMax"
+    },
+    {
+      "keyword": "joint pain relief natural",
+      "product_id": "dc-30710",
+      "volume": null,
+      "difficulty": null,
+      "intent": "informational",
+      "article_type": "guia",
+      "angle": "Formas naturais de aliviar dor nas articulacoes e o JointVive como suporte",
+      "category": "Saude das Articulacoes",
+      "why": "Quem busca alivio natural de dor articular procura o beneficio do JointVive"
+    },
+    {
+      "keyword": "blood sugar supplement",
+      "product_id": "dc-30718",
+      "volume": null,
+      "difficulty": null,
+      "intent": "comparison",
+      "article_type": "comparacao",
+      "angle": "Comparativo de suplementos para acucar no sangue e como o SugarMute se posiciona",
+      "category": "Saude Metabolica",
+      "why": "Leitor comparando suplementos de glicose esta perto da compra, perfil do SugarMute"
+    },
+    {
+      "keyword": "hot flashes natural",
+      "product_id": "dc-29183",
+      "volume": null,
+      "difficulty": null,
+      "intent": "informational",
+      "article_type": "guia",
+      "angle": "Como lidar com ondas de calor naturalmente e o FlashBurn como opcao de apoio",
+      "category": "Saude Feminina",
+      "why": "Quem sofre com ondas de calor procura alivio natural, perfil do FlashBurn"
+    },
+    {
+      "keyword": "14 day rapid weight loss guide",
+      "product_id": "cb-ketosoup82",
+      "volume": null,
+      "difficulty": null,
+      "intent": "informational",
+      "article_type": "guia",
+      "angle": "Guia baseado em evidencias para perder peso de forma pratica, com o programa 14 Day Rapid como referencia",
+      "category": "Perda de Peso",
+      "why": "Leitor buscando guia pratico de emagrecimento tem o perfil do programa 14 Day Rapid"
+    },
+    {
+      "keyword": "dental health capsule",
+      "product_id": "cb-provadent",
+      "volume": null,
+      "difficulty": null,
+      "intent": "review",
+      "article_type": "review",
+      "angle": "Review do ProvaDent para saude bucal em capsulas, com ingredientes, uso e para quem faz sentido",
+      "category": "Saude Bucal",
+      "why": "Busca de review com leitor interessado em saude dental por suplemento"
+    },
+    {
+      "keyword": "memory support supplement",
+      "product_id": "sa-honeurix",
+      "volume": null,
+      "difficulty": null,
+      "intent": "comparison",
+      "article_type": "comparacao",
+      "angle": "Comparativo de suplementos de memoria e como o Honeurix Memory Support se posiciona",
+      "category": "Saude Cerebral",
+      "why": "Leitor comparando suplementos de memoria esta perto de comprar, perfil do Honeurix"
+    },
+    {
+      "keyword": "gut health supplement",
+      "product_id": "sa-primebiome",
+      "volume": null,
+      "difficulty": null,
+      "intent": "review",
+      "article_type": "review",
+      "angle": "Review do PrimeBiome para saude intestinal e pele, com ingredientes e expectativas",
+      "category": "Saude Digestiva",
+      "why": "Leitor buscando suplemento intestinal esta avaliando opcoes, perfil do PrimeBiome"
+    },
+    {
+      "keyword": "brain fog",
+      "product_id": "sa-neurovera",
+      "volume": null,
+      "difficulty": null,
+      "intent": "informational",
+      "article_type": "guia",
+      "angle": "O que causa a nevoa mental, habitos que ajudam e o NeuroVera Brain Clarify como suporte de clareza",
+      "category": "Saude Cerebral",
+      "why": "Quem sente nevoa mental procura clareza mental, beneficio do NeuroVera"
+    },
+    {
+      "keyword": "joint pain",
+      "product_id": "sa-jointvive",
+      "volume": null,
+      "difficulty": null,
+      "intent": "informational",
+      "article_type": "guia",
+      "angle": "Causas de dor nas articulacoes, cuidados diarios e o JointVive Joint Comfort Drops como opcao de conforto",
+      "category": "Saude das Articulacoes",
+      "why": "Quem sente dor articular procura conforto, perfil direto do JointVive"
+    },
+    {
+      "keyword": "memory support supplement",
+      "product_id": "sa-memocept",
+      "volume": null,
+      "difficulty": null,
+      "intent": "review",
+      "article_type": "review",
+      "angle": "Review do Memocept Memory Support com ingredientes, expectativas e alertas",
+      "category": "Saude Cerebral",
+      "why": "Busca de review com leitor avaliando suplemento de memoria antes de comprar"
+    },
+    {
+      "keyword": "sleep",
+      "product_id": "sa-driftly",
+      "volume": null,
+      "difficulty": null,
+      "intent": "informational",
+      "article_type": "guia",
+      "angle": "Como melhorar o sono com rotina e o Driftly Sleep Patches como opcao de suporte",
+      "category": "Sono",
+      "why": "Quem busca melhorar o sono procura a solucao que o Driftly propoe"
+    },
+    {
+      "keyword": "bedtime routine",
+      "product_id": "sa-orionsleep",
+      "volume": null,
+      "difficulty": null,
+      "intent": "informational",
+      "article_type": "guia",
+      "angle": "Como montar uma rotina de dormir eficaz e o papel do Orion Sleep Support na rotina",
+      "category": "Sono",
+      "why": "Leitor buscando rotina de sono tem o perfil do Orion Sleep Support"
+    },
+    {
+      "keyword": "joint support supplement",
+      "product_id": "sa-movana",
+      "volume": null,
+      "difficulty": null,
+      "intent": "comparison",
+      "article_type": "comparacao",
+      "angle": "Comparativo de suplementos de suporte articular com o Movana Joint Support",
+      "category": "Saude das Articulacoes",
+      "why": "Leitor comparando suplementos articulares esta perto da compra, perfil do Movana"
+    },
+    {
+      "keyword": "stress support",
+      "product_id": "sa-neuroquiet",
+      "volume": null,
+      "difficulty": null,
+      "intent": "informational",
+      "article_type": "guia",
+      "angle": "Como lidar com estresse e manter o foco, com o NeuroQuiet Calm Support como opcao",
+      "category": "Bem-Estar Mental",
+      "why": "Quem busca suporte para estresse procura o beneficio do NeuroQuiet"
+    },
+    {
+      "keyword": "skin care routine",
+      "product_id": "sa-southbeach",
+      "volume": null,
+      "difficulty": null,
+      "intent": "informational",
+      "article_type": "guia",
+      "angle": "Rotina de skincare anti-idade passo a passo e o papel da South Beach Skin Lab na rotina",
+      "category": "Cuidados com a Pele",
+      "why": "Leitor buscando rotina de skincare tem o perfil da South Beach Skin Lab"
     }
   ]
 }

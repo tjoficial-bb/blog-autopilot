@@ -1,77 +1,77 @@
 {
-  "atualizado": "2026-12-29T04:50:07",
-  "publicados": 211,
+  "atualizado": "2026-12-30T03:36:53",
+  "publicados": 214,
   "meta": 30,
-  "pct": 100,
-  "pronto": true,
+  "pct": 29,
+  "pronto": false,
   "itens": [
     {
       "id": "artigos",
       "rotulo": "30 artigos publicados",
       "ok": true,
-      "detalhe": "211 no ar",
+      "detalhe": "214 no ar",
       "peso": 3
     },
     {
       "id": "tamanho",
       "rotulo": "Artigos com conteúdo de verdade (mais de 800 palavras)",
       "ok": true,
-      "detalhe": "mediana de 1968 palavras; 0 artigo(s) com menos de 600",
+      "detalhe": "mediana de 1970 palavras; 0 artigo(s) com menos de 600",
       "peso": 1
     },
     {
       "id": "pg_sobre",
       "rotulo": "Página: Über uns",
-      "ok": true,
-      "detalhe": "https://brasmed.de/ueber-uns/",
+      "ok": false,
+      "detalhe": "falta",
       "peso": 2,
-      "criavel": false
+      "criavel": true
     },
     {
       "id": "pg_contato",
       "rotulo": "Página: Kontakt",
-      "ok": true,
-      "detalhe": "https://brasmed.de/kontakt/",
+      "ok": false,
+      "detalhe": "falta",
       "peso": 2,
-      "criavel": false
+      "criavel": true
     },
     {
       "id": "pg_privacidade",
       "rotulo": "Página: Datenschutzerklärung",
-      "ok": true,
-      "detalhe": "https://brasmed.de/datenschutz-laerm-hoerschutz-rechner/",
+      "ok": false,
+      "detalhe": "falta",
       "peso": 2,
-      "criavel": false
+      "criavel": true
     },
     {
       "id": "pg_termos",
       "rotulo": "Página: Nutzungsbedingungen und Haftungsausschluss",
-      "ok": true,
-      "detalhe": "https://brasmed.de/nutzungsbedingungen-und-haftungsausschluss/",
+      "ok": false,
+      "detalhe": "falta",
       "peso": 2,
-      "criavel": false
+      "criavel": true
     },
     {
       "id": "pg_afiliados",
       "rotulo": "Página: Affiliate-Hinweis",
-      "ok": true,
-      "detalhe": "https://brasmed.de/affiliate-hinweis/",
+      "ok": false,
+      "detalhe": "falta",
       "peso": 2,
-      "criavel": false
+      "criavel": true
     },
     {
       "id": "pg_cookies",
       "rotulo": "Página: Cookie-Richtlinie",
-      "ok": true,
-      "detalhe": "https://brasmed.de/cookie-richtlinie/",
+      "ok": false,
+      "detalhe": "falta",
       "peso": 2,
-      "criavel": false
+      "criavel": true
     },
     {
       "id": "pg_impressum",
       "rotulo": "Página: Impressum",
-      "ok": true,
-      "detalhe": "https://brasmed.de/impressum/",
+      "ok": false,
+      "detalhe": "falta (precisa do seu nome e endereço reais: crie à mão)",
       "peso": 2,
       "criavel": false
     },
@@ -83,31 +83,10 @@
       "peso": 1
     },
     {
-      "id": "noindex",
-      "rotulo": "Site aberto para o Google (sem noindex)",
-      "ok": true,
-      "detalhe": "ok",
-      "peso": 3
-    },
-    {
-      "id": "menu",
-      "rotulo": "Páginas obrigatórias ligadas no menu ou no rodapé",
-      "ok": true,
-      "detalhe": "7 de 7 aparecem na página inicial; coloque no menu ou rodapé (Aparência > Menus)",
-      "peso": 1
-    },
-    {
-      "id": "robots",
-      "rotulo": "robots.txt não bloqueia o site",
-      "ok": true,
-      "detalhe": "ok",
-      "peso": 2
-    },
-    {
       "id": "sitemap",
       "rotulo": "Mapa do site (sitemap) disponível",
-      "ok": true,
-      "detalhe": "https://brasmed.de/sitemap_index.xml",
+      "ok": false,
+      "detalhe": "não encontrei",
       "peso": 1
     },
     {

@@ -1,131 +1,29 @@
 {
-  "atualizado": "2026-12-29T04:50:02",
+  "atualizado": "2026-12-30T03:36:50",
   "paginas": [
     {
       "url": "https://brasmed.de/",
-      "nota": 77,
-      "lcp": "3.1 s",
-      "cls": "0.22",
-      "tbt": "20 ms",
-      "fcp": "3.1 s",
+      "nota": 100,
+      "lcp": "0.8 s",
+      "cls": "0",
+      "tbt": "0 ms",
+      "fcp": "0.8 s",
       "dicas": [],
-      "auditorias": {
-        "cache-insight": {
-          "titulo": "Use efficient cache lifetimes",
-          "valor": "Est savings of 17 KiB",
-          "nota": 0.5,
-          "itens": [
-            "https://pagead2.googlesyndication.com/pagead/managed/js/adsense/m202612100101/show_ads_impl_fy2021.js"
-          ]
-        },
-        "layout-shifts": {
-          "titulo": "Avoid large layout shifts",
-          "valor": "1 layout shift found",
-          "nota": 0,
-          "itens": [
-            "<div data-rocket-location-hash=\"8ba7ff4f31300d8fe3b33f1973b49175\" class=\"site grid-container container hfeed grid-parent\" id=\"page\">"
-          ]
-        },
-        "image-delivery-insight": {
-          "titulo": "Improve image delivery",
-          "valor": "Est savings of 24 KiB",
-          "nota": 0.5,
-          "itens": [
-            "https://brasmed.de/wp-content/uploads/2026/12/brasmed-logo_marca-5.png",
-            "https://brasmed.de/wp-content/uploads/2026/12/lebensmittel-mit-vitamin-c-cover-768x432.jpg",
-            "https://brasmed.de/wp-content/uploads/2026/12/baker-zyste-symptome-ursachen-behandlung-cover-768x432.jpg"
-          ]
-        },
-        "cumulative-layout-shift": {
-          "titulo": "Cumulative Layout Shift",
-          "valor": "0.22",
-          "nota": 0.56,
-          "itens": [
-            ""
-          ]
-        },
-        "unused-javascript": {
-          "titulo": "Reduce unused JavaScript",
-          "valor": "Est savings of 244 KiB",
-          "nota": 0,
-          "itens": [
-            "https://pagead2.googlesyndication.com/pagead/managed/js/adsense/m202612100101/show_ads_impl_fy2021.js",
-            "https://www.googletagmanager.com/gtag/js?id=G-5D5YSQTVW5",
-            "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2391232084773378"
-          ]
-        },
-        "render-blocking-insight": {
-          "titulo": "Render-blocking requests",
-          "valor": null,
-          "nota": 0.5,
-          "itens": [
-            "https://brasmed.de/wp-content/cache/min/1/wp-content/themes/generatepress/assets/css/components/font-icons.min.css?ver=1798519442",
-            "https://brasmed.de/wp-content/themes/generatepress/assets/css/mobile.min.css?ver=3.6.1",
-            "https://brasmed.de/wp-content/themes/generatepress/assets/css/style.min.css?ver=3.6.1",
-            "https://brasmed.de/wp-content/themes/generatepress/assets/css/unsemantic-grid.min.css?ver=3.6.1"
-          ]
-        },
-        "largest-contentful-paint": {
-          "titulo": "Largest Contentful Paint",
-          "valor": "3.1 s",
-          "nota": 0.76,
-          "itens": []
-        },
-        "network-dependency-tree-insight": {
-          "titulo": "Network dependency tree",
-          "valor": null,
-          "nota": 0,
-          "itens": [
-            "",
-            "",
-            ""
-          ]
-        },
-        "first-contentful-paint": {
-          "titulo": "First Contentful Paint",
-          "valor": "3.1 s",
-          "nota": 0.48,
-          "itens": []
-        },
-        "cls-culprits-insight": {
-          "titulo": "Layout shift culprits",
-          "valor": null,
-          "nota": 0,
-          "itens": [
-            ""
-          ]
-        },
-        "unsized-images": {
-          "titulo": "Image elements do not have explicit `width` and `height`",
-          "valor": null,
-          "nota": 0.5,
-          "itens": [
-            "https://brasmed.de/wp-content/uploads/2026/12/brasmed-logo_marca-5.png"
-          ]
-        }
-      }
-    },
-    {
-      "url": "https://brasmed.de/verstopfung-loesen-hausmittel-ernaehrung/",
-      "erro": "slice(None, 4, None)"
-    },
-    {
-      "url": "https://brasmed.de/bauchfett-verlieren-2/",
-      "erro": "slice(None, 4, None)"
+      "auditorias": {}
     }
   ],
   "antes": [
     {
       "url": "https://brasmed.de/",
-      "nota": 76
+      "nota": 77
     },
     {
-      "url": "https://brasmed.de/ldl-cholesterin-senken-werte-ursachen/",
-      "nota": 87
+      "url": "https://brasmed.de/verstopfung-loesen-hausmittel-ernaehrung/",
+      "nota": null
     },
     {
-      "url": "https://brasmed.de/stoffwechsel-anregen/",
-      "nota": 83
+      "url": "https://brasmed.de/bauchfett-verlieren-2/",
+      "nota": null
     }
   ],
   "correcoes": {

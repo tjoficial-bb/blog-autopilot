@@ -1,204 +1,39 @@
 {
   "fonte": "dataforseo",
-  "criado": "2026-12-29T04:45:21",
+  "criado": "2026-12-30T03:36:25",
   "pautas": [
     {
-      "keyword": "pilates",
-      "product_id": "ds-yoga-praevention",
-      "volume": 135000,
-      "difficulty": 30,
-      "intent": "commercial",
-      "article_type": "guia de compra",
-      "angle": "Pilates ou Yoga: qual combina com seu corpo e como começar em casa com um curso online",
-      "category": "Fitness",
-      "why": "Quem busca pilates quer começar a praticar; o curso online de yoga e prevenção oferece uma forma prática de iniciar em casa."
-    },
-    {
-      "keyword": "prostata",
+      "keyword": "prostatakrebs",
       "product_id": "np-nuprostate",
-      "volume": 74000,
-      "difficulty": 30,
-      "intent": "commercial",
-      "article_type": "guia de suplementos",
-      "angle": "Prostata natural: o que os suplementos à base de plantas podem oferecer e o que a ciência diz",
-      "category": "Männergesundheit",
-      "why": "Quem pesquisa prostata com foco em soluções naturais tende a considerar cápsulas específicas como NuProstate."
-    },
-    {
-      "keyword": "panikattacken symptome",
-      "product_id": "ds-mission-angstfrei",
-      "volume": 18100,
+      "volume": 60500,
       "difficulty": 30,
       "intent": "informational",
-      "article_type": "artigo informativo com CTA",
-      "angle": "Panikattacken erkennen: Symptome, Soforthilfe und wie ein Programm gegen Angst Schritt für Schritt hilft",
-      "category": "Psychische Gesundheit",
-      "why": "Quem pesquisa os sintomas de panikattacken busca alívio e caminhos concretos, o que leva ao programa Mission Angstfrei."
+      "article_type": "guia",
+      "angle": "Prostatabeschwerden erkennen und natürliche Unterstützung im Alltag, mit Einordnung von Nahrungsergänzung",
+      "category": "Prostata",
+      "why": "Leser mit Prostatasorgen suchen Orientierung; ein neutraler Ratgeber führt zu NuProstate als unterstützende Option"
     },
     {
-      "keyword": "innere unruhe",
-      "product_id": "np-nuvialab-relax",
-      "volume": 12100,
-      "difficulty": 50,
-      "intent": "commercial",
-      "article_type": "guia de solução",
-      "angle": "Innere Unruhe loswerden: Ursachen, Entspannungsübungen und natürliche Unterstützung",
-      "category": "Stress & Entspannung",
-      "why": "Quem sente innere Unruhe procura alívio rápido; NuviaLab Relax é posicionado para estresse e nervosismo."
-    },
-    {
-      "keyword": "tinnitus stress",
-      "product_id": "ds-tinnitus-coach",
-      "volume": 880,
-      "difficulty": 30,
-      "intent": "informational",
-      "article_type": "artigo de problema e solução",
-      "angle": "Tinnitus durch Stress: warum Anspannung die Ohrgeräusche verstärkt und was Betroffenen hilft",
-      "category": "Tinnitus",
-      "why": "Quem associa tinnitus ao estresse busca formas de lidar com isso, o que se conecta ao método de autoajuda do Tinnitus Coach."
-    },
-    {
-      "keyword": "moringa abnehmen",
-      "product_id": "np-moringa-actives",
-      "volume": 720,
-      "difficulty": 30,
-      "intent": "commercial",
-      "article_type": "review de produto",
-      "angle": "Moringa abnehmen: Mythos oder Wahrheit und welche Kapseln sich lohnen",
-      "category": "Abnehmen",
-      "why": "Quem pesquisa moringa para emagrecer está próximo da compra e pode avaliar Moringa Actives."
-    },
-    {
-      "keyword": "abnehmen ohne diät",
-      "product_id": "ds-schlank-ohne-diaet",
-      "volume": null,
-      "difficulty": null,
-      "intent": "commercial",
-      "article_type": "guia comparativo",
-      "angle": "Abnehmen ohne Diät: Ernährungsumstellung ohne Verzicht und was ein strukturierter Kurs leistet",
-      "category": "Abnehmen",
-      "why": "Quem busca abnehmen ohne diät quer um método sem restrições; o Abnehmkurs Schlank ohne Diät responde diretamente a isso."
-    },
-    {
-      "keyword": "blutzucker senken natürlich",
-      "product_id": "np-sugar-control",
-      "volume": null,
-      "difficulty": null,
-      "intent": "commercial",
-      "article_type": "guia de suplementos",
-      "angle": "Blutzucker natürlich senken: Ernährung, Bewegung und ergänzende Unterstützung im Überblick",
-      "category": "Gesundheit",
-      "why": "Quem quer baixar a glicemia de forma natural pode considerar o suplemento NuviaLab Sugar Control como apoio."
-    },
-    {
-      "keyword": "gelenkschmerzen was hilft",
+      "keyword": "Gelenkschmerzen was hilft",
       "product_id": "np-nuvialab-flex",
       "volume": null,
       "difficulty": null,
-      "intent": "commercial",
-      "article_type": "guia de solução",
-      "angle": "Gelenkschmerzen was hilft: Bewegung, Ernährung und gelenkfreundliche Nahrungsergänzung",
+      "intent": "informational",
+      "article_type": "guia",
+      "angle": "Gelenkschmerzen verstehen, Alltagstipps und Nahrungsergänzung zur Gelenkunterstützung",
       "category": "Gelenke",
-      "why": "Quem sofre com dores articulares busca soluções práticas; NuviaLab Flex é uma opção de apoio para as articulações."
+      "why": "Betroffene suchen nach Hilfe bei Gelenkschmerzen; NuviaLab Flex passt zur Gelenkunterstützung"
     },
     {
-      "keyword": "verstopfung was tun",
-      "product_id": "ds-magen-darm-edition",
+      "keyword": "Cholesterin senken natürlich",
+      "product_id": "np-lipid-control",
       "volume": null,
       "difficulty": null,
-      "intent": "commercial",
-      "article_type": "guia de solução",
-      "angle": "Verstopfung was tun: Sofortmaßnahmen, Ballaststoffe und ein Darmprogramm als Unterstützung",
-      "category": "Darmgesundheit",
-      "why": "Quem pesquisa o que fazer contra prisão de ventre busca alívio imediato, o que leva ao programa Magen Darm Edition."
-    },
-    {
-      "keyword": "haarausfall nahrungsergänzung",
-      "product_id": "np-folicerin",
-      "volume": null,
-      "difficulty": null,
-      "intent": "commercial",
-      "article_type": "review de produto",
-      "angle": "Haarausfall nahrungsergänzung: welche Inhaltsstoffe wirklich relevant sind und was Folicerin bietet",
-      "category": "Haare",
-      "why": "Quem busca suplementos contra queda de cabelo está pronto para avaliar produtos específicos como Folicerin."
-    },
-    {
-      "keyword": "akne natürlich",
-      "product_id": "np-zinamax",
-      "volume": null,
-      "difficulty": null,
-      "intent": "commercial",
-      "article_type": "guia de solução",
-      "angle": "Akne natürlich behandeln: Hautpflege, Ernährung und unterstützende Nahrungsergänzung",
-      "category": "Haut",
-      "why": "Quem procura tratamentos naturais para acne pode avaliar Zinamax como apoio complementar."
-    },
-    {
-      "keyword": "Blasenentzündung Hausmittel",
-      "product_id": "ac-40584",
-      "volume": null,
-      "difficulty": null,
-      "intent": "commercial",
-      "article_type": "guia de solução",
-      "angle": "Blasenentzündung Hausmittel: was wirklich hilft, wann zum Arzt und welche Präparate unterstützen",
-      "category": "Blase",
-      "why": "Quem busca hausmittel para cistite procura alívio rápido; Cortitron é apresentado como opção de apoio."
-    },
-    {
-      "keyword": "Gelenkschmerzen Tabletten",
-      "product_id": "ac-39760",
-      "volume": null,
-      "difficulty": null,
-      "intent": "commercial",
-      "article_type": "guia de comparação",
-      "angle": "Gelenkschmerzen Tabletten im Vergleich: rezeptfrei, pflanzlich und wann ein Arztbesuch nötig ist",
-      "category": "Gelenke",
-      "why": "Quem procura comprimidos para dor articular pode considerar Congelum como alternativa."
-    },
-    {
-      "keyword": "Sehkraft verbessern",
-      "product_id": "ac-38931",
-      "volume": null,
-      "difficulty": null,
-      "intent": "commercial",
-      "article_type": "guia de solução",
-      "angle": "Sehkraft verbessern: Augenübungen, Ernährung und Nahrungsergänzung für die Augengesundheit",
-      "category": "Augen",
-      "why": "Quem quer melhorar a visão busca soluções complementares; Upvision é uma opção de suplemento para os olhos."
-    },
-    {
-      "keyword": "Schuppenflechte natürlich behandeln",
-      "product_id": "ac-38189",
-      "volume": null,
-      "difficulty": null,
-      "intent": "commercial",
-      "article_type": "guia de solução",
-      "angle": "Schuppenflechte natürlich behandeln: Pflege, Auslöser vermeiden und unterstützende Cremes",
-      "category": "Haut",
-      "why": "Quem busca tratamento natural para psoríase procura cremes de apoio; Yenki Derm é indicado para essa situação."
-    },
-    {
-      "keyword": "Krampfadern Hausmittel",
-      "product_id": "ac-35969",
-      "volume": null,
-      "difficulty": null,
-      "intent": "commercial",
-      "article_type": "guia de solução",
-      "angle": "Krampfadern Hausmittel: Bewegung, Kompression und Creme zur Unterstützung der Venen",
-      "category": "Venen",
-      "why": "Quem procura hausmittel para varizes pode considerar Veniselle como creme de apoio às veias."
-    },
-    {
-      "keyword": "Fußpilz Hausmittel",
-      "product_id": "ac-35968",
-      "volume": null,
-      "difficulty": null,
-      "intent": "commercial",
-      "article_type": "guia de solução",
-      "angle": "Fußpilz Hausmittel und Behandlung: was hilft, wie man ansteckung vermeidet und welche Creme sinnvoll ist",
-      "category": "Hygiene",
-      "why": "Quem busca hausmittel para micose de pé procura um tratamento rápido; Foot Trooper é uma opção de creme antifúngico."
+      "intent": "comparison",
+      "article_type": "comparison",
+      "angle": "Cholesterin senken: Ernährung und Lebensstil im Vergleich zu Nahrungsergänzung",
+      "category": "Herz-Kreislauf",
+      "why": "Leser mit erhöhten Blutfetten suchen natürliche Wege; Lipid Control Plus wird als Ergänzung eingeordnet"
     }
   ]
 }

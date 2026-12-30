@@ -1,63 +1,63 @@
 {
-  "atualizado": "2026-12-29T06:39:35",
-  "publicados": 76,
+  "atualizado": "2026-12-30T04:08:02",
+  "publicados": 77,
   "meta": 30,
-  "pct": 100,
-  "pronto": true,
+  "pct": 35,
+  "pronto": false,
   "itens": [
     {
       "id": "artigos",
       "rotulo": "30 artigos publicados",
       "ok": true,
-      "detalhe": "76 no ar",
+      "detalhe": "77 no ar",
       "peso": 3
     },
     {
       "id": "tamanho",
       "rotulo": "Artigos com conteúdo de verdade (mais de 800 palavras)",
       "ok": true,
-      "detalhe": "mediana de 2531 palavras; 0 artigo(s) com menos de 600",
+      "detalhe": "mediana de 2577 palavras; 0 artigo(s) com menos de 600",
       "peso": 1
     },
     {
       "id": "pg_sobre",
       "rotulo": "Página: About Us",
-      "ok": true,
-      "detalhe": "https://thedogbehaviorexpert.com/about-us/",
+      "ok": false,
+      "detalhe": "falta",
       "peso": 2,
-      "criavel": false
+      "criavel": true
     },
     {
       "id": "pg_contato",
       "rotulo": "Página: Contact",
-      "ok": true,
-      "detalhe": "https://thedogbehaviorexpert.com/contact/",
+      "ok": false,
+      "detalhe": "falta",
       "peso": 2,
-      "criavel": false
+      "criavel": true
     },
     {
       "id": "pg_privacidade",
       "rotulo": "Página: Privacy Policy",
-      "ok": true,
-      "detalhe": "https://thedogbehaviorexpert.com/privacy-policy/",
+      "ok": false,
+      "detalhe": "falta",
       "peso": 2,
-      "criavel": false
+      "criavel": true
     },
     {
       "id": "pg_termos",
       "rotulo": "Página: Terms of Use and Disclaimer",
-      "ok": true,
-      "detalhe": "https://thedogbehaviorexpert.com/terms-of-use-and-disclaimer/",
+      "ok": false,
+      "detalhe": "falta",
       "peso": 2,
-      "criavel": false
+      "criavel": true
     },
     {
       "id": "pg_afiliados",
       "rotulo": "Página: Affiliate Disclosure",
-      "ok": true,
-      "detalhe": "https://thedogbehaviorexpert.com/affiliate-disclosure/",
+      "ok": false,
+      "detalhe": "falta",
       "peso": 2,
-      "criavel": false
+      "criavel": true
     },
     {
       "id": "https",
@@ -67,31 +67,10 @@
       "peso": 1
     },
     {
-      "id": "noindex",
-      "rotulo": "Site aberto para o Google (sem noindex)",
-      "ok": true,
-      "detalhe": "ok",
-      "peso": 3
-    },
-    {
-      "id": "menu",
-      "rotulo": "Páginas obrigatórias ligadas no menu ou no rodapé",
-      "ok": true,
-      "detalhe": "5 de 5 aparecem na página inicial; coloque no menu ou rodapé (Aparência > Menus)",
-      "peso": 1
-    },
-    {
-      "id": "robots",
-      "rotulo": "robots.txt não bloqueia o site",
-      "ok": true,
-      "detalhe": "ok",
-      "peso": 2
-    },
-    {
       "id": "sitemap",
       "rotulo": "Mapa do site (sitemap) disponível",
-      "ok": true,
-      "detalhe": "https://thedogbehaviorexpert.com/sitemap_index.xml",
+      "ok": false,
+      "detalhe": "não encontrei",
       "peso": 1
     },
     {

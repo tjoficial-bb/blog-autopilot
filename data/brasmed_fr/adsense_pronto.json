@@ -1,77 +1,77 @@
 {
-  "atualizado": "2026-12-29T05:22:57",
-  "publicados": 50,
+  "atualizado": "2026-12-30T03:41:44",
+  "publicados": 53,
   "meta": 30,
-  "pct": 100,
-  "pronto": true,
+  "pct": 29,
+  "pronto": false,
   "itens": [
     {
       "id": "artigos",
       "rotulo": "30 artigos publicados",
       "ok": true,
-      "detalhe": "50 no ar",
+      "detalhe": "53 no ar",
       "peso": 3
     },
     {
       "id": "tamanho",
       "rotulo": "Artigos com conteúdo de verdade (mais de 800 palavras)",
       "ok": true,
-      "detalhe": "mediana de 2254 palavras; 0 artigo(s) com menos de 600",
+      "detalhe": "mediana de 2252 palavras; 0 artigo(s) com menos de 600",
       "peso": 1
     },
     {
       "id": "pg_sobre",
       "rotulo": "Página: À propos",
-      "ok": true,
-      "detalhe": "https://brasmed.fr/a-propos/",
+      "ok": false,
+      "detalhe": "falta",
       "peso": 2,
-      "criavel": false
+      "criavel": true
     },
     {
       "id": "pg_contato",
       "rotulo": "Página: Contact",
-      "ok": true,
-      "detalhe": "https://brasmed.fr/contact/",
+      "ok": false,
+      "detalhe": "falta",
       "peso": 2,
-      "criavel": false
+      "criavel": true
     },
     {
       "id": "pg_privacidade",
       "rotulo": "Página: Politique de confidentialité",
-      "ok": true,
-      "detalhe": "https://brasmed.fr/politique-de-confidentialite-extension-imc/",
+      "ok": false,
+      "detalhe": "falta",
       "peso": 2,
-      "criavel": false
+      "criavel": true
     },
     {
       "id": "pg_termos",
       "rotulo": "Página: Conditions d'utilisation et avertissement",
-      "ok": true,
-      "detalhe": "https://brasmed.fr/mentions-legales/",
+      "ok": false,
+      "detalhe": "falta",
       "peso": 2,
-      "criavel": false
+      "criavel": true
     },
     {
       "id": "pg_afiliados",
       "rotulo": "Página: Transparence et liens d'affiliation",
-      "ok": true,
-      "detalhe": "https://brasmed.fr/transparence-et-liens-d-affiliation/",
+      "ok": false,
+      "detalhe": "falta",
       "peso": 2,
-      "criavel": false
+      "criavel": true
     },
     {
       "id": "pg_cookies",
       "rotulo": "Página: Politique de cookies",
-      "ok": true,
-      "detalhe": "https://brasmed.fr/politique-de-cookies/",
+      "ok": false,
+      "detalhe": "falta",
       "peso": 2,
-      "criavel": false
+      "criavel": true
     },
     {
       "id": "pg_mentions",
       "rotulo": "Página: Mentions légales",
-      "ok": true,
-      "detalhe": "https://brasmed.fr/mentions-legales/",
+      "ok": false,
+      "detalhe": "falta (precisa do seu nome e endereço reais: crie à mão)",
       "peso": 2,
       "criavel": false
     },
@@ -83,31 +83,10 @@
       "peso": 1
     },
     {
-      "id": "noindex",
-      "rotulo": "Site aberto para o Google (sem noindex)",
-      "ok": true,
-      "detalhe": "ok",
-      "peso": 3
-    },
-    {
-      "id": "menu",
-      "rotulo": "Páginas obrigatórias ligadas no menu ou no rodapé",
-      "ok": true,
-      "detalhe": "6 de 6 aparecem na página inicial; coloque no menu ou rodapé (Aparência > Menus)",
-      "peso": 1
-    },
-    {
-      "id": "robots",
-      "rotulo": "robots.txt não bloqueia o site",
-      "ok": true,
-      "detalhe": "ok",
-      "peso": 2
-    },
-    {
       "id": "sitemap",
       "rotulo": "Mapa do site (sitemap) disponível",
-      "ok": true,
-      "detalhe": "https://brasmed.fr/wp-sitemap.xml",
+      "ok": false,
+      "detalhe": "não encontrei",
       "peso": 1
     },
     {
