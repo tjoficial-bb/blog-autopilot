@@ -76,9 +76,44 @@ def gasto_do_dia(dia: str | None = None) -> dict[str, Any]:
     return {"dia": dia, "total": round(tot, 4), "pesquisa": round(pesq, 4), "chamadas": n, "por_origem": por_origem, "por_endpoint": por_endpoint}
 
 
+SEM_CREDITO = DATA_DIR / "dataforseo" / "sem_credito.json"
+_sem_credito_mem: dict[str, float] = {}
+
+
+def _sem_credito_ativo() -> bool:
+    """HTTP 402 = saldo acabou. Pula as chamadas por 6 h (depois testa uma vez; se o saldo voltou, segue normal)."""
+    t = _sem_credito_mem.get("t")
+    if t is None:
+        try:
+            t = float(json.loads(SEM_CREDITO.read_text()).get("ts") or 0)
+        except Exception:  # noqa: BLE001
+            t = 0.0
+    return bool(t) and (time.time() - t) < 6 * 3600
+
+
+def _marcar_sem_credito() -> None:
+    _sem_credito_mem["t"] = time.time()
+    try:
+        SEM_CREDITO.parent.mkdir(parents=True, exist_ok=True)
+        SEM_CREDITO.write_text(json.dumps({"ts": time.time(), "desde": datetime.now(timezone(timedelta(hours=-3))).strftime("%Y-%m-%d %H:%M"),
+                                           "aviso": "Saldo do DataForSEO acabou (HTTP 402); recarregue em app.dataforseo.com. Consultas pausadas."}))
+    except Exception:  # noqa: BLE001
+        pass
+
+
+def _limpar_sem_credito() -> None:
+    _sem_credito_mem.clear()
+    try:
+        SEM_CREDITO.unlink()
+    except Exception:  # noqa: BLE001
+        pass
+
+
 def _checar_limite(path: str) -> None:
     if path.startswith("appendix"):
         return
+    if _sem_credito_ativo():
+        raise LimiteDataForSEO("DataForSEO sem saldo (HTTP 402): consultas pausadas ate a recarga")
     lim, g = limites(), gasto_do_dia()
     if g["total"] >= lim["diario"]:
         raise LimiteDataForSEO(f"Limite diario do DataForSEO atingido (US$ {g['total']:.2f} de US$ {lim['diario']:.2f}): o resto fica para amanha")
@@ -145,6 +180,11 @@ def _post(path: str, payload: list[dict[str, Any]]) -> list[dict[str, Any]]:
         if r.status_code == 429 and tentativa < 5:
             time.sleep(20 * (tentativa + 1))
             continue
+        if r.status_code == 402:
+            _marcar_sem_credito()
+            raise LimiteDataForSEO("DataForSEO sem saldo (HTTP 402): consultas pausadas ate a recarga")
+        if r.ok and _sem_credito_mem.get("t") is not None or (r.ok and SEM_CREDITO.exists()):
+            _limpar_sem_credito()
         if not r.ok:
             raise RuntimeError(f"DataForSEO {path}: HTTP {r.status_code} {r.text[:400]}")
         data = r.json()
