@@ -33,13 +33,13 @@
     "volume": 368000,
     "difficulty": 30,
     "intent": "informational",
-    "article_type": "guia",
-    "angle": "Guia sobre zumbido no ouvido: causas, opcoes de manejo e o Zeneara como suplemento de apoio auditivo",
-    "category": "Saude Auditiva",
-    "why": "Volume enorme de pessoas com zumbido que procuram solucao, perfil direto do Zeneara",
+    "article_type": "guia informativo",
+    "angle": "Por que os ouvidos zumbem e como cuidar da saude auditiva no dia a dia",
+    "category": "Tinnitus",
+    "why": "Volume muito alto e dificuldade baixa para captar leitores com zumbido que podem se interessar pelo Zeneara",
     "secondary": [],
     "priority": 1,
-    "added_at": "2026-12-30T03:52:53",
+    "added_at": "2026-12-31T03:55:01",
     "origem": "buscas_por_produto"
   },
   {
@@ -88,6 +88,36 @@
     "origem": "buscas_por_produto"
   },
   {
+    "keyword": "diabetic neuropathy",
+    "product_id": "ds-nerve-fresh",
+    "volume": 74000,
+    "difficulty": 30,
+    "intent": "informational",
+    "article_type": "guia informativo",
+    "angle": "Neuropatia diabetica: sintomas, cuidados e suplementos de apoio nervoso",
+    "category": "Nerve Health",
+    "why": "Pacientes com neuropatia buscam apoio nervoso e podem avaliar o Nerve Fresh",
+    "secondary": [],
+    "priority": 1,
+    "added_at": "2026-12-31T03:55:01",
+    "origem": "buscas_por_produto"
+  },
+  {
+    "keyword": "uti symptoms men",
+    "product_id": "np-uticarin-us",
+    "volume": 74000,
+    "difficulty": 30,
+    "intent": "informational",
+    "article_type": "guia informativo",
+    "angle": "Sintomas de infeccao urinaria em homens e opcoes de suporte natural para o trato urinario",
+    "category": "Urinary Health",
+    "why": "Homens com sintomas de UTI que buscam suporte natural podem avaliar o Uticarin",
+    "secondary": [],
+    "priority": 1,
+    "added_at": "2026-12-31T03:55:01",
+    "origem": "buscas_por_produto"
+  },
+  {
     "keyword": "nad supplement",
     "product_id": "np-endunad-us",
     "volume": 74000,
@@ -118,33 +148,33 @@
     "origem": "buscas_por_produto"
   },
   {
-    "keyword": "diabetic neuropathy",
-    "product_id": "ds-nerve-fresh",
-    "volume": 74000,
-    "difficulty": 30,
-    "intent": "informational",
-    "article_type": "guia",
-    "angle": "Neuropatia diabetica: sintomas, cuidados essenciais e como suplementos de nervo como a Nerve Fresh podem complementar o tratamento",
-    "category": "Nerve Health",
-    "why": "Pessoas com neuropatia diabetica buscam suporte complementar ao tratamento medico",
-    "secondary": [],
-    "priority": 1,
-    "added_at": "2026-12-18T04:22:45",
-    "origem": "buscas_por_produto"
-  },
-  {
     "keyword": "nail fungus treatment",
     "product_id": "ds-kerassentials",
     "volume": 60500,
     "difficulty": 70,
-    "intent": "transactional",
-    "article_type": "review",
-    "angle": "Kerassentials: o que o oleo promete para fungo nas unhas e o que considerar antes de comprar",
+    "intent": "commercial",
+    "article_type": "review de produto",
+    "angle": "Review do Kerassentials como opcao para fungo nas unhas, com comparativo de tratamentos",
     "category": "Nail Health",
-    "why": "Busca de tratamento para fungo nas unhas leva diretamente ao produto",
+    "why": "Quem busca tratamento para fungo nas unhas e compara opcoes pode decidir pelo Kerassentials",
     "secondary": [],
     "priority": 1,
-    "added_at": "2026-12-26T03:57:24",
+    "added_at": "2026-12-31T03:55:01",
+    "origem": "buscas_por_produto"
+  },
+  {
+    "keyword": "foot fungus",
+    "product_id": "ds-kerassentials",
+    "volume": 60500,
+    "difficulty": 30,
+    "intent": "informational",
+    "article_type": "guia informativo",
+    "angle": "Sinais de fungo no pe e opcoes de cuidado, incluindo oleos e suplementos",
+    "category": "Nail Health",
+    "why": "Leitor com fungo no pe que descobre o Kerassentials pode considerar a compra",
+    "secondary": [],
+    "priority": 1,
+    "added_at": "2026-12-31T03:55:01",
     "origem": "buscas_por_produto"
   },
   {
@@ -163,18 +193,18 @@
     "origem": "buscas_por_produto"
   },
   {
-    "keyword": "foot fungus",
-    "product_id": "ds-kerassentials",
-    "volume": 60500,
-    "difficulty": 30,
+    "keyword": "tinnitus treatment",
+    "product_id": "ds-zeneara",
+    "volume": 49500,
+    "difficulty": 50,
     "intent": "informational",
-    "article_type": "guia",
-    "angle": "Fungo nos pes: sinais, causas e cuidados diarios para impedir a volta",
-    "category": "Nail Health",
-    "why": "Leitor com fungo nos pes e candidato natural ao Kerassentials",
+    "article_type": "guia informativo",
+    "angle": "Opcoes de tratamento para zumbido nos ouvidos e o papel de suplementos de suporte auditivo",
+    "category": "Tinnitus",
+    "why": "Quem busca tratamento para zumbido pode ser levado a avaliar o Zeneara como suporte natural",
     "secondary": [],
     "priority": 1,
-    "added_at": "2026-12-18T01:34:48",
+    "added_at": "2026-12-31T03:55:01",
     "origem": "buscas_por_produto"
   },
   {
@@ -238,21 +268,6 @@
     "origem": "buscas_por_produto"
   },
   {
-    "keyword": "tinnitus treatment",
-    "product_id": "sa-neurovera",
-    "volume": 49500,
-    "difficulty": 50,
-    "intent": "informational",
-    "article_type": "guia de solucao",
-    "angle": "Opcoes de tratamento para tinnitus e o papel de suporte cerebral e auditivo",
-    "category": "Hearing Health",
-    "why": "Quem busca tratamento para tinnitus pode se interessar por suporte de clareza mental e auditivo",
-    "secondary": [],
-    "priority": 1,
-    "added_at": "2026-12-17T22:58:44",
-    "origem": "buscas_por_produto"
-  },
-  {
     "keyword": "uti in men",
     "product_id": "ds-viriflow",
     "volume": 33100,
@@ -283,33 +298,33 @@
     "origem": "buscas_por_produto"
   },
   {
+    "keyword": "enlarged prostate symptoms",
+    "product_id": "ds-prostadine",
+    "volume": 27100,
+    "difficulty": 30,
+    "intent": "informational",
+    "article_type": "guia informativo",
+    "angle": "Sintomas de prostata aumentada e como suplementos naturais podem ajudar a aliviar a frequencia urinaria",
+    "category": "Prostate Health",
+    "why": "Homens com sintomas de prostata aumentada buscam alivio natural e podem ser levados a avaliar o Prostadine",
+    "secondary": [],
+    "priority": 1,
+    "added_at": "2026-12-31T03:55:01",
+    "origem": "buscas_por_produto"
+  },
+  {
     "keyword": "tingling feet",
     "product_id": "ds-nerve-fresh",
     "volume": 27100,
     "difficulty": 30,
     "intent": "informational",
-    "article_type": "guia",
-    "angle": "Causas do formigamento nos pes, quando procurar medico e suplementos de suporte aos nervos como o Nerve Fresh",
-    "category": "Saude dos Nervos",
-    "why": "Quem sente formigamento nos pes procura solucao para o sintoma que o Nerve Fresh atende",
+    "article_type": "guia informativo",
+    "angle": "Causas de formigamento nos pes e como suplementos de saude nervosa podem ajudar",
+    "category": "Nerve Health",
+    "why": "Quem sente formigamento nos pes pode ser levado ao Nerve Fresh como suporte nervoso",
     "secondary": [],
     "priority": 1,
-    "added_at": "2026-12-30T03:52:53",
-    "origem": "buscas_por_produto"
-  },
-  {
-    "keyword": "enlarged prostate symptoms",
-    "product_id": "np-nuprostate-us",
-    "volume": 27100,
-    "difficulty": 30,
-    "intent": "informational",
-    "article_type": "lista de sintomas",
-    "angle": "Sinais de prostata aumentada e quando suplementos como o NuProstate podem fazer parte da rotina",
-    "category": "Prostate Health",
-    "why": "Quem reconhece os sintomas busca solucoes naturais para o problema",
-    "secondary": [],
-    "priority": 1,
-    "added_at": "2026-12-26T03:57:24",
+    "added_at": "2026-12-31T03:55:01",
     "origem": "buscas_por_produto"
   },
   {
@@ -347,14 +362,14 @@
     "product_id": "ds-igenics",
     "volume": 18100,
     "difficulty": 70,
-    "intent": "comparison",
-    "article_type": "comparacao",
-    "angle": "Comparativo de suplementos para saude dos olhos, mostrando o que procurar no rotulo e como o iGenics se posiciona",
-    "category": "Saude Ocular",
-    "why": "Leitor comparando suplementos oculares esta avaliando opcoes para comprar",
+    "intent": "commercial",
+    "article_type": "review de produto",
+    "angle": "Review do iGenics e o que procurar em um suplemento para saude ocular",
+    "category": "Eye Health",
+    "why": "Quem busca suplementos para os olhos compara opcoes e pode escolher o iGenics",
     "secondary": [],
     "priority": 1,
-    "added_at": "2026-12-30T03:52:53",
+    "added_at": "2026-12-31T03:55:01",
     "origem": "buscas_por_produto"
   },
   {
@@ -407,14 +422,14 @@
     "product_id": "np-nuprostate-us",
     "volume": 12100,
     "difficulty": 30,
-    "intent": "transactional",
-    "article_type": "review",
-    "angle": "NuProstate para quem acorda varias vezes a noite para urinar: o que observar antes de comprar",
+    "intent": "informational",
+    "article_type": "guia informativo",
+    "angle": "Causas de urinar muitas vezes a noite em homens e opcoes de suplementos para prostata",
     "category": "Prostate Health",
-    "why": "Busca de noctúria direta ao problema que o NuProstate visa",
+    "why": "Quem sofre com urinar a noite busca solucoes naturais e pode considerar o NuProstate",
     "secondary": [],
     "priority": 1,
-    "added_at": "2026-12-26T03:57:24",
+    "added_at": "2026-12-31T03:55:01",
     "origem": "buscas_por_produto"
   },
   {
@@ -430,6 +445,21 @@
     "secondary": [],
     "priority": 1,
     "added_at": "2026-12-18T00:15:25",
+    "origem": "buscas_por_produto"
+  },
+  {
+    "keyword": "best appetite suppressant",
+    "product_id": "ds-glp1-plus",
+    "volume": 9900,
+    "difficulty": 70,
+    "intent": "commercial",
+    "article_type": "comparativo",
+    "angle": "Comparativo de supressores de apetite naturais e o papel do GLP-1 Plus",
+    "category": "Weight Loss",
+    "why": "Quem compara supressores de apetite pode optar pelo GLP-1 Plus",
+    "secondary": [],
+    "priority": 1,
+    "added_at": "2026-12-31T03:55:01",
     "origem": "buscas_por_produto"
   },
   {
@@ -588,6 +618,26 @@
     "origem": "buscas_por_produto"
   },
   {
+    "keyword": "deep breathing exercises for high blood pressure",
+    "secondary": [
+      "deep breathing for high blood pressure",
+      "deep breathing and high blood pressure",
+      "deep breathing for hypertension"
+    ],
+    "intent": "informational",
+    "article_type": "guia completo",
+    "angle": "Como a respiração diafragmática pode apoiar o controle da pressão arterial, o que dizem os estudos e quando consultar o médico.",
+    "why": "Dificuldade 30, volume 8100/mês, CPC de US$ 9,40 indica forte valor de AdSense.",
+    "priority": 2,
+    "category": "Breathing Exercises & Breathwork",
+    "product_id": "cb-bloodpress",
+    "volume": 8100,
+    "difficulty": 30,
+    "cpc": 0.67,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-31T03:55:10"
+  },
+  {
     "keyword": "how to lower ldl without medication",
     "secondary": [],
     "intent": "informational",
@@ -613,13 +663,13 @@
     "volume": 6600,
     "difficulty": 30,
     "intent": "informational",
-    "article_type": "guia",
-    "angle": "Por que surgem os desejos por acucar e como o NuviaLab Sugar Control pode apoiar o controle",
+    "article_type": "guia informativo",
+    "angle": "Por que surgem vontades de doce e como controlar a glicemia naturalmente",
     "category": "Blood Sugar",
-    "why": "Quem sente desejo por acucar busca controle e o Sugar Control visa esse problema",
+    "why": "Quem sofre com vontade de acucar pode ser levado ao NuviaLab Sugar Control",
     "secondary": [],
     "priority": 1,
-    "added_at": "2026-12-26T03:57:24",
+    "added_at": "2026-12-31T03:55:01",
     "origem": "buscas_por_produto"
   },
   {
@@ -643,13 +693,13 @@
     "volume": 5400,
     "difficulty": 30,
     "intent": "informational",
-    "article_type": "guia",
-    "angle": "Problemas de equilibrio: causas comuns e opcoes de suporte como o Vertigenics",
-    "category": "Balance Health",
-    "why": "Leitores com problemas de equilibrio buscam suporte e o Vertigenics visa isso",
+    "article_type": "guia informativo",
+    "angle": "Problemas de equilibrio e tontura: causas e opcoes de suporte natural",
+    "category": "Balance & Dizziness",
+    "why": "Quem sofre de desequilibrio pode ser levado ao Vertigenics como suporte",
     "secondary": [],
     "priority": 1,
-    "added_at": "2026-12-26T03:57:24",
+    "added_at": "2026-12-31T03:55:01",
     "origem": "buscas_por_produto"
   },
   {
@@ -763,6 +813,26 @@
     "origem": "buscas_por_produto"
   },
   {
+    "keyword": "breathing techniques to lower blood pressure",
+    "secondary": [
+      "breathing exercises to lower blood pressure",
+      "breathing techniques for blood pressure",
+      "breathing techniques to reduce blood pressure"
+    ],
+    "intent": "comparison",
+    "article_type": "comparativo",
+    "angle": "Comparação entre respiração diafragmática, respiração alternada e respiração lenta de 6 respirações por minuto para pressão arterial.",
+    "why": "Dificuldade 30, volume 4400/mês, CPC de US$ 7,61, com intenção de comparar métodos antes de escolher.",
+    "priority": 3,
+    "category": "Breathing Exercises & Breathwork",
+    "product_id": "cb-ketosoup82",
+    "volume": 4400,
+    "difficulty": 30,
+    "cpc": 7.61,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-31T03:55:10"
+  },
+  {
     "keyword": "how to cure snoring naturally",
     "secondary": [],
     "intent": "informational",
@@ -781,21 +851,6 @@
     "tipo_marketing": "dor",
     "origem": "dor-prazer",
     "added_at": "2026-12-18T01:11:24"
-  },
-  {
-    "keyword": "cholesterol supplement",
-    "product_id": "cb-cholibrium",
-    "volume": 3600,
-    "difficulty": 70,
-    "intent": "comparison",
-    "article_type": "comparacao",
-    "angle": "Comparativo de suplementos de colesterol e como o Cholibrium se posiciona entre eles",
-    "category": "Saude Cardiovascular",
-    "why": "Leitor comparando suplementos de colesterol esta perto de comprar, perfil do Cholibrium",
-    "secondary": [],
-    "priority": 1,
-    "added_at": "2026-12-30T03:52:53",
-    "origem": "buscas_por_produto"
   },
   {
     "keyword": "best supplement for prostate",
@@ -979,14 +1034,14 @@
     "product_id": "ds-vertigenics",
     "volume": 1900,
     "difficulty": 50,
-    "intent": "informational",
-    "article_type": "guia",
-    "angle": "Remedios e cuidados para tontura e desequilibrio, com o Vertigenics como suplemento de apoio",
-    "category": "Equilibrio e Tontura",
-    "why": "Quem busca remedios para tontura tem o problema que o Vertigenics declara atender",
+    "intent": "commercial",
+    "article_type": "guia de solucoes",
+    "angle": "Remedios para tontura e o papel de suplementos para vertigem",
+    "category": "Balance & Dizziness",
+    "why": "Quem busca remedios para tontura pode avaliar o Vertigenics",
     "secondary": [],
     "priority": 1,
-    "added_at": "2026-12-30T03:52:53",
+    "added_at": "2026-12-31T03:55:01",
     "origem": "buscas_por_produto"
   },
   {
@@ -1048,6 +1103,26 @@
     "priority": 1,
     "added_at": "2026-12-14T04:29:32",
     "origem": "buscas_por_produto"
+  },
+  {
+    "keyword": "4 7 8 breathing to sleep",
+    "secondary": [
+      "how to do 4 7 8 breathing",
+      "4 7 8 breathing to fall asleep",
+      "478 method to sleep"
+    ],
+    "intent": "informational",
+    "article_type": "guia completo",
+    "angle": "Passo a passo do método 4-7-8 para dormir, com cronograma de prática noturna e limites do que a evidência mostra.",
+    "why": "Dificuldade 30, volume 1600/mês, CPC baixo mas tema de sono com alto interesse e baixa concorrência.",
+    "priority": 1,
+    "category": "Breathing Exercises & Breathwork",
+    "product_id": "cb-sleepreviv",
+    "volume": 1600,
+    "difficulty": 30,
+    "cpc": 0.25,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-31T03:55:10"
   },
   {
     "keyword": "best carpal tunnel brace for sleeping",
@@ -1158,6 +1233,25 @@
     "priority": 1,
     "added_at": "2026-12-18T01:34:48",
     "origem": "buscas_por_produto"
+  },
+  {
+    "keyword": "best essential oils for sleep",
+    "secondary": [
+      "essential oils to help you sleep",
+      "relaxing essential oil blends"
+    ],
+    "intent": "comparison",
+    "article_type": "lista comparativa",
+    "angle": "Comparação dos óleos mais estudados para sono (lavanda, camomila romana, vetiver), com o nível de evidência de cada um e como aplicar com segurança em difusor ou diluído.",
+    "why": "Volume de 1000 buscas por mês, dificuldade alta mas com intenção clara e CPC de 4 dólares; lista comparativa tem bom potencial de cliques.",
+    "priority": 3,
+    "category": "Aromatherapy & Essential Oils",
+    "product_id": "cb-sleepreviv",
+    "volume": 1000,
+    "difficulty": 70,
+    "cpc": 4.07,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-31T03:55:22"
   },
   {
     "keyword": "ringing in ears dizziness pressure in head",
@@ -1292,6 +1386,25 @@
     "cpc": 0.74,
     "origem": "nicho-novo",
     "added_at": "2026-12-18T22:38:37"
+  },
+  {
+    "keyword": "relaxation exercises to lower blood pressure",
+    "secondary": [
+      "breathing to reduce blood pressure",
+      "best breathing to lower blood pressure"
+    ],
+    "intent": "informational",
+    "article_type": "guia completo",
+    "angle": "Relaxamento e respiração combinados: rotina de 10 minutos diários e como acompanhar a pressão em casa.",
+    "why": "Dificuldade 30, volume 880/mês, CPC de US$ 7,38, ângulo de rotina diária diferente dos guias de técnica.",
+    "priority": 5,
+    "category": "Breathing Exercises & Breathwork",
+    "product_id": "cb-ketosoup82",
+    "volume": 880,
+    "difficulty": 30,
+    "cpc": 7.38,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-31T03:55:10"
   },
   {
     "keyword": "best orthopedic seat cushion for lower back pain",
@@ -1479,6 +1592,25 @@
     "added_at": "2026-12-16T05:27:03"
   },
   {
+    "keyword": "breathing tips to lower blood pressure",
+    "secondary": [
+      "lower blood pressure through breathing",
+      "breathing to lower your blood pressure"
+    ],
+    "intent": "informational",
+    "article_type": "lista",
+    "angle": "Dicas práticas de respiração para o dia a dia, com cuidados sobre medicação e sinais de alerta que exigem atendimento médico.",
+    "why": "Dificuldade 30, volume 480/mês com CPC de US$ 7,82, ângulo prático e honesto para tema sensível de saúde.",
+    "priority": 8,
+    "category": "Breathing Exercises & Breathwork",
+    "product_id": "cb-ketosoup82",
+    "volume": 480,
+    "difficulty": 30,
+    "cpc": 7.82,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-31T03:55:10"
+  },
+  {
     "keyword": "knees hurt in morning",
     "secondary": [],
     "intent": "informational",
@@ -1497,6 +1629,26 @@
     "tipo_marketing": "dor",
     "origem": "dor-prazer",
     "added_at": "2026-12-18T01:06:26"
+  },
+  {
+    "keyword": "essential oils for sleep and anxiety",
+    "secondary": [
+      "essential oils to help you sleep",
+      "best essential oils for sleep",
+      "essential oils for sleeping"
+    ],
+    "intent": "informational",
+    "article_type": "guia completo",
+    "angle": "Guia honesto sobre o que a pesquisa diz (e não diz) sobre óleos essenciais para dormir e ansiedade, com precauções de uso seguro e quando procurar um médico.",
+    "why": "Dificuldade baixa para o nicho (70 é alta, mas esse termo tem volume combinado relevante e CPC alto de 4 dólares em sono/ansiedade), tema de saúde pede abordagem informativa e sem promessas.",
+    "priority": 1,
+    "category": "Aromatherapy & Essential Oils",
+    "product_id": "cb-sleepreviv",
+    "volume": 320,
+    "difficulty": 70,
+    "cpc": 4.12,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-31T03:55:22"
   },
   {
     "keyword": "blood sugar formula",
@@ -1823,6 +1975,25 @@
     "origem": "buscas_por_produto"
   },
   {
+    "keyword": "deep breathing exercises lower blood pressure",
+    "secondary": [
+      "deep breathing techniques to lower blood pressure",
+      "best breathing exercises to lower blood pressure"
+    ],
+    "intent": "informational",
+    "article_type": "guia completo",
+    "angle": "Guia de respiração profunda para a pressão, explicando o que acontece no corpo e quanto tempo levar para notar mudanças, sem promessas de cura.",
+    "why": "Dificuldade 30, volume 110/mês com CPC de US$ 8,79, complementa a pauta de pressão com foco em mecanismo fisiológico.",
+    "priority": 7,
+    "category": "Breathing Exercises & Breathwork",
+    "product_id": "cb-ketosoup82",
+    "volume": 110,
+    "difficulty": 30,
+    "cpc": 8.79,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-31T03:55:10"
+  },
+  {
     "keyword": "keyslim drops review",
     "product_id": "ds-keyslim",
     "volume": 90,
@@ -1889,6 +2060,70 @@
     "secondary": [],
     "priority": 1,
     "added_at": "2026-12-18T04:22:45",
+    "origem": "buscas_por_produto"
+  },
+  {
+    "keyword": "breathing exercises for better sleep",
+    "secondary": [
+      "best breathing techniques for sleep",
+      "4 7 8 breathing to fall asleep"
+    ],
+    "intent": "comparison",
+    "article_type": "comparativo",
+    "angle": "Comparativo entre 4-7-8, respiração de caixa e suspiro fisiológico para escolher a técnica de sono ideal para cada perfil.",
+    "why": "Dificuldade 30, volume somado acima de 200/mês, tema de sono com ângulo de comparação de técnicas, distinto da pauta de pressão.",
+    "priority": 6,
+    "category": "Breathing Exercises & Breathwork",
+    "product_id": "cb-sleepreviv",
+    "volume": 30,
+    "difficulty": 30,
+    "cpc": 1.23,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-31T03:55:10"
+  },
+  {
+    "keyword": "cholesterol supplement",
+    "product_id": "np-lipid-control-us",
+    "volume": null,
+    "difficulty": null,
+    "intent": "commercial",
+    "article_type": "review de produto",
+    "angle": "Review do Lipid Control Plus e como suplementos podem apoiar o colesterol",
+    "category": "Heart Health",
+    "why": "Quem busca suplementos para colesterol pode decidir pelo Lipid Control Plus",
+    "secondary": [],
+    "priority": 1,
+    "added_at": "2026-12-31T03:55:01",
+    "origem": "buscas_por_produto"
+  },
+  {
+    "keyword": "insomnia",
+    "product_id": "cb-4insomnia",
+    "volume": null,
+    "difficulty": null,
+    "intent": "informational",
+    "article_type": "guia informativo",
+    "angle": "Insonia: causas comuns e caminhos naturais para dormir melhor",
+    "category": "Sleep",
+    "why": "Quem sofre de insonia pode ser levado ao Natural Insomnia Program",
+    "secondary": [],
+    "priority": 1,
+    "added_at": "2026-12-31T03:55:01",
+    "origem": "buscas_por_produto"
+  },
+  {
+    "keyword": "snoring remedies",
+    "product_id": "np-snoran-plus-us",
+    "volume": null,
+    "difficulty": null,
+    "intent": "commercial",
+    "article_type": "guia de solucoes",
+    "angle": "Remedios para roncar e o que suplementos como o Snoran Plus prometem",
+    "category": "Sleep",
+    "why": "Quem busca remedios para roncar pode avaliar o Snoran Plus",
+    "secondary": [],
+    "priority": 1,
+    "added_at": "2026-12-31T03:55:01",
     "origem": "buscas_por_produto"
   },
   {
@@ -2011,21 +2246,6 @@
     "angle": "Formas naturais de prevenir infeccoes urinarias e o Uticarin como suporte para a saude da bexiga",
     "category": "Saude Urinaria",
     "why": "Quem busca prevencao natural de UTI tem o perfil direto do Uticarin",
-    "secondary": [],
-    "priority": 1,
-    "added_at": "2026-12-30T03:52:53",
-    "origem": "buscas_por_produto"
-  },
-  {
-    "keyword": "insomnia",
-    "product_id": "cb-4insomnia",
-    "volume": null,
-    "difficulty": null,
-    "intent": "informational",
-    "article_type": "guia",
-    "angle": "Guia sobre insonia: causas comuns, habitos que ajudam e como o Natural Insomnia Program propoe uma abordagem natural",
-    "category": "Sono",
-    "why": "Quem sofre de insonia procura solucao natural, exatamente o publico do programa",
     "secondary": [],
     "priority": 1,
     "added_at": "2026-12-30T03:52:53",
@@ -2176,21 +2396,6 @@
     "angle": "Comparativo de suplementos para estresse e relaxamento e como o NuviaLab Relax se posiciona",
     "category": "Bem-Estar Mental",
     "why": "Leitor comparando suplementos para estresse esta proximo de comprar, perfil do NuviaLab Relax",
-    "secondary": [],
-    "priority": 1,
-    "added_at": "2026-12-30T03:52:53",
-    "origem": "buscas_por_produto"
-  },
-  {
-    "keyword": "snoring remedies",
-    "product_id": "np-snoran-plus-us",
-    "volume": null,
-    "difficulty": null,
-    "intent": "informational",
-    "article_type": "guia",
-    "angle": "Remedios para roncar, mudancas de habito e o Snoran Plus como opcao de suporte",
-    "category": "Sono",
-    "why": "Quem procura remedio para ronco tem exatamente o problema que o Snoran Plus declara atender",
     "secondary": [],
     "priority": 1,
     "added_at": "2026-12-30T03:52:53",
@@ -7175,6 +7380,26 @@
     "added_at": "2026-12-03T21:03:35"
   },
   {
+    "keyword": "top essential oil brands",
+    "secondary": [
+      "brands of essential oils",
+      "essential oils best brands",
+      "top quality essential oils"
+    ],
+    "intent": "review",
+    "article_type": "review comparativa de marcas",
+    "angle": "Critérios para avaliar qualidade de óleos essenciais (pureza, teste de terceiros, rotulagem botânica) e como as principais marcas se comparam nesses pontos, sem recomendação exagerada.",
+    "why": "CPC de 13 dólares, o mais alto da lista, com bom volume; reviews de marca têm forte intenção comercial e monetização por afiliados.",
+    "priority": 6,
+    "category": "Aromatherapy & Essential Oils",
+    "product_id": null,
+    "volume": 5400,
+    "difficulty": 70,
+    "cpc": 13.28,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-31T03:55:22"
+  },
+  {
     "keyword": "pcos weight loss",
     "secondary": [
       "pcos and weight loss diet",
@@ -7341,6 +7566,25 @@
     "cpc": 1.2,
     "origem": "nicho-novo",
     "added_at": "2026-12-18T22:38:37"
+  },
+  {
+    "keyword": "peppermint oil for headaches",
+    "secondary": [
+      "essential oils for headaches",
+      "lavender oil for headache"
+    ],
+    "intent": "informational",
+    "article_type": "guia completo",
+    "angle": "Como o óleo de hortelã-pimenta é usado para dores de cabeça tensionais, dosagem diluída, riscos (não usar em crianças pequenas ou perto do rosto de bebês) e sinais de alerta que exigem avaliação médica.",
+    "why": "Volume de 4400 buscas por mês com CPC de 13 dólares, alto potencial de AdSense, e tema sensível que se beneficia de conteúdo cuidadoso.",
+    "priority": 2,
+    "category": "Aromatherapy & Essential Oils",
+    "product_id": null,
+    "volume": 4400,
+    "difficulty": 70,
+    "cpc": 13.06,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-31T03:55:22"
   },
   {
     "keyword": "non alcoholic fatty liver disease symptoms",
@@ -9517,6 +9761,25 @@
     "added_at": "2026-12-14T04:33:58"
   },
   {
+    "keyword": "best home diffuser system",
+    "secondary": [
+      "best home scent diffuser",
+      "best fragrance diffuser for home"
+    ],
+    "intent": "commercial",
+    "article_type": "lista de produtos",
+    "angle": "Panorama dos sistemas de difusão para casa (ambiente, doméstico, inteligente) com prós, contras e custo de manutenção de óleos ao longo do tempo.",
+    "why": "CPC muito alto (acima de 26 dólares em alguns termos) e volume de 4400 buscas; combina bem com conteúdo de afiliados e AdSense.",
+    "priority": 7,
+    "category": "Aromatherapy & Essential Oils",
+    "product_id": null,
+    "volume": 480,
+    "difficulty": 70,
+    "cpc": 32.04,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-31T03:55:22"
+  },
+  {
     "keyword": "homeopathic for sinus infection",
     "secondary": [
       "homeopathic ear infection remedy",
@@ -9551,6 +9814,26 @@
     "cpc": 14.1,
     "origem": "demanda",
     "added_at": "2026-12-16T01:52:14"
+  },
+  {
+    "keyword": "breathing exercise for high bp",
+    "secondary": [
+      "breathing exercise for hypertension",
+      "breathing exercises for high blood pressure",
+      "breathing exercises for blood pressure control"
+    ],
+    "intent": "review",
+    "article_type": "lista",
+    "angle": "Lista de 5 exercícios respiratórios simples para pressão alta, com tempo de prática e sinais para não forçar a respiração.",
+    "why": "Dificuldade 30, volume 390/mês somado a variações de 480, formato lista fácil de ranquear e monetizar.",
+    "priority": 4,
+    "category": "Breathing Exercises & Breathwork",
+    "product_id": null,
+    "volume": 390,
+    "difficulty": 30,
+    "cpc": 5.77,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-31T03:55:10"
   },
   {
     "keyword": "low thyroid and menopause",
@@ -9841,6 +10124,25 @@
     "cpc": 5.15,
     "origem": "nicho-novo",
     "added_at": "2026-12-12T04:02:49"
+  },
+  {
+    "keyword": "essential oil diffuser for large room",
+    "secondary": [
+      "large essential oil diffuser",
+      "best essential oil diffuser for large space"
+    ],
+    "intent": "commercial",
+    "article_type": "comparativo de produtos",
+    "angle": "Como escolher um difusor para ambientes grandes: tipo (ultrassônico, nebulizador, aquecimento), área coberta, manutenção e custo-benefício, sem promessas de efeito terapêutico.",
+    "why": "Termos de compra com CPC alto (até 10 dólares) e bom volume combinado; conteúdo comercial gera receita por afiliados e AdSense.",
+    "priority": 4,
+    "category": "Aromatherapy & Essential Oils",
+    "product_id": null,
+    "volume": 260,
+    "difficulty": 70,
+    "cpc": 8.69,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-31T03:55:22"
   },
   {
     "keyword": "prebiotic vs postbiotic",
@@ -13467,6 +13769,86 @@
     "origem": "palavra sem artigo (concorrentes)"
   },
   {
+    "keyword": "t shirt store",
+    "secondary": [],
+    "intent": "informational",
+    "article_type": "guia",
+    "angle": "cobrir a busca melhor que os concorrentes",
+    "priority": 2,
+    "added_at": "2026-12-31T03:55:02",
+    "origem": "palavra sem artigo (concorrentes)"
+  },
+  {
+    "keyword": "women summer clothes",
+    "secondary": [],
+    "intent": "informational",
+    "article_type": "guia",
+    "angle": "cobrir a busca melhor que os concorrentes",
+    "priority": 2,
+    "added_at": "2026-12-31T03:55:02",
+    "origem": "palavra sem artigo (concorrentes)"
+  },
+  {
+    "keyword": "plus size stores for women",
+    "secondary": [],
+    "intent": "informational",
+    "article_type": "guia",
+    "angle": "cobrir a busca melhor que os concorrentes",
+    "priority": 2,
+    "added_at": "2026-12-31T03:55:02",
+    "origem": "palavra sem artigo (concorrentes)"
+  },
+  {
+    "keyword": "fashionable plus size clothing",
+    "secondary": [],
+    "intent": "informational",
+    "article_type": "guia",
+    "angle": "cobrir a busca melhor que os concorrentes",
+    "priority": 2,
+    "added_at": "2026-12-31T03:55:02",
+    "origem": "palavra sem artigo (concorrentes)"
+  },
+  {
+    "keyword": "black & white store",
+    "secondary": [],
+    "intent": "informational",
+    "article_type": "guia",
+    "angle": "cobrir a busca melhor que os concorrentes",
+    "priority": 2,
+    "added_at": "2026-12-31T03:55:02",
+    "origem": "palavra sem artigo (concorrentes)"
+  },
+  {
+    "keyword": "avenue clothes",
+    "secondary": [],
+    "intent": "informational",
+    "article_type": "guia",
+    "angle": "cobrir a busca melhor que os concorrentes",
+    "priority": 2,
+    "added_at": "2026-12-31T03:55:02",
+    "origem": "palavra sem artigo (concorrentes)"
+  },
+  {
+    "keyword": "better hearing center",
+    "secondary": [],
+    "intent": "informational",
+    "article_type": "guia",
+    "angle": "cobrir a busca melhor que os concorrentes",
+    "priority": 2,
+    "added_at": "2026-12-31T03:55:02",
+    "origem": "palavra sem artigo (concorrentes)"
+  },
+  {
+    "keyword": "best rated hearing aids",
+    "secondary": [],
+    "intent": "informational",
+    "article_type": "guia",
+    "angle": "cobrir a busca melhor que os concorrentes",
+    "priority": 2,
+    "added_at": "2026-12-31T03:55:02",
+    "origem": "palavra sem artigo (concorrentes)"
+  },
+  {
     "keyword": "how to tell if a supplement is legit",
     "secondary": [
       "supplement scam red flags",
@@ -14022,6 +14404,25 @@
     "cpc": null,
     "origem": "nicho-novo",
     "added_at": "2026-12-05T23:56:33"
+  },
+  {
+    "keyword": "how to use essential oils safely",
+    "secondary": [
+      "essential oil dilution guide",
+      "are essential oils safe for pets"
+    ],
+    "intent": "informational",
+    "article_type": "guia de tipos (tutorial)",
+    "angle": "Guia prático de diluição, aplicação tópica e inalação segura, com tabela de concentrações e alerta para pets e gestantes.",
+    "why": "Tema de segurança é a base de confiança do nicho; ângulo informativo e honesto reduz risco e atende quem chega pela busca de uso seguro.",
+    "priority": 5,
+    "category": "Aromatherapy & Essential Oils",
+    "product_id": null,
+    "volume": null,
+    "difficulty": null,
+    "cpc": null,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-31T03:55:22"
   },
   {
     "keyword": "small habits that improve longevity",
@@ -14932,6 +15333,25 @@
     "cpc": null,
     "origem": "nicho-novo",
     "added_at": "2026-12-05T23:56:33"
+  },
+  {
+    "keyword": "what is aromatherapy and does it work",
+    "secondary": [
+      "aromatherapy benefits for mood",
+      "aromatherapy for stress relief"
+    ],
+    "intent": "informational",
+    "article_type": "guia de conceito (o que é)",
+    "angle": "Explicação honesta do que é aromaterapia, o que tem respaldo científico para humor e relaxamento e o que é apenas tradição, com orientação de segurança e limites.",
+    "why": "Conteúdo informativo de entrada para a nova categoria, com dificuldade baixa em termos de definição e perfil de autoridade para o blog, mantendo tom responsável em tema de saúde.",
+    "priority": 8,
+    "category": "Aromatherapy & Essential Oils",
+    "product_id": null,
+    "volume": null,
+    "difficulty": null,
+    "cpc": null,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-31T03:55:22"
   },
   {
     "keyword": "daily habits to reduce back stiffness",

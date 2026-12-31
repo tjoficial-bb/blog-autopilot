@@ -1,14 +1,14 @@
 {
-  "atualizado": "2026-12-30T04:04:05",
+  "atualizado": "2026-12-31T04:01:19",
   "cidade": "Belo Horizonte",
   "servico": "desentupidora",
   "resumo": {
     "buscas": 300,
     "volume_total": 21540,
     "coberta": 15680,
-    "fila": 1450,
-    "lacuna": 4410,
-    "n_lacuna": 116,
+    "fila": 1160,
+    "lacuna": 4700,
+    "n_lacuna": 120,
     "pct_coberta": 73
   },
   "buscas": [
@@ -334,14 +334,9 @@
       "keyword": "limpeza caixa de gordura",
       "volume": 140,
       "cpc": 48.61,
-      "situacao": "fila",
-      "pagina": {
-        "titulo": "Limpeza caixa de gordura em Belo Horizonte: responder as buscas reais da cidade (280 buscas/mes somando as variacoes)",
-        "url": null,
-        "tipo": "serviço",
-        "keyword": "limpeza caixa de gordura"
-      },
-      "sugestao": null
+      "situacao": "lacuna",
+      "pagina": null,
+      "sugestao": "serviço"
     },
     {
       "keyword": "desentupidora de ralo",
@@ -451,14 +446,9 @@
       "keyword": "limpeza de caixa de gordura",
       "volume": 110,
       "cpc": 47.79,
-      "situacao": "fila",
-      "pagina": {
-        "titulo": "Limpeza caixa de gordura em Belo Horizonte: responder as buscas reais da cidade (280 buscas/mes somando as variacoes)",
-        "url": null,
-        "tipo": "serviço",
-        "keyword": "limpeza caixa de gordura"
-      },
-      "sugestao": null
+      "situacao": "lacuna",
+      "pagina": null,
+      "sugestao": "serviço"
     },
     {
       "keyword": "produto para desentupir vaso",
@@ -1281,14 +1271,9 @@
       "keyword": "limpeza de caixa de gordura preço",
       "volume": 30,
       "cpc": 55.22,
-      "situacao": "fila",
-      "pagina": {
-        "titulo": "Limpeza caixa de gordura em Belo Horizonte: responder as buscas reais da cidade (280 buscas/mes somando as variacoes)",
-        "url": null,
-        "tipo": "serviço",
-        "keyword": "limpeza caixa de gordura"
-      },
-      "sugestao": null
+      "situacao": "lacuna",
+      "pagina": null,
+      "sugestao": "artigo"
     },
     {
       "keyword": "desentupidores",
@@ -2903,14 +2888,9 @@
       "keyword": "serviço de limpeza de caixa de gordura",
       "volume": 10,
       "cpc": 57.77,
-      "situacao": "fila",
-      "pagina": {
-        "titulo": "Limpeza caixa de gordura em Belo Horizonte: responder as buscas reais da cidade (280 buscas/mes somando as variacoes)",
-        "url": null,
-        "tipo": "serviço",
-        "keyword": "limpeza caixa de gordura"
-      },
-      "sugestao": null
+      "situacao": "lacuna",
+      "pagina": null,
+      "sugestao": "serviço"
     },
     {
       "keyword": "desentupidora valor",
@@ -4273,9 +4253,6 @@
     "https://desentupebh.com.br/desentupidora-de-caixa-de-gordura/": "2026-12-11",
     "https://desentupebh.com.br/fossa-ecologica-belo-horizonte/": "2026-12-03"
   },
-  "ultimo": [
-    "nao consegui enriquecer https://desentupebh.com.br/fossa-ecologica-belo-horizonte/: 404 Client Error: Not Found for url: https://desentupebh.com.br/wp-json/wp/v2/posts?per_page=100&page=1&status=publish&_"
-  ],
   "a_enriquecer": [
     {
       "url": "https://desentupebh.com.br/desentupidora-de-vaso/",

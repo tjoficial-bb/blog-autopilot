@@ -1,39 +1,149 @@
 {
   "fonte": "dataforseo",
-  "criado": "2026-12-30T03:36:25",
+  "criado": "2026-12-31T03:46:07",
   "pautas": [
     {
-      "keyword": "prostatakrebs",
-      "product_id": "np-nuprostate",
-      "volume": 60500,
+      "keyword": "rauschen im ohr",
+      "product_id": "ds-tinnitus-coach",
+      "volume": 9900,
       "difficulty": 30,
       "intent": "informational",
       "article_type": "guia",
-      "angle": "Prostatabeschwerden erkennen und natürliche Unterstützung im Alltag, mit Einordnung von Nahrungsergänzung",
-      "category": "Prostata",
-      "why": "Leser mit Prostatasorgen suchen Orientierung; ein neutraler Ratgeber führt zu NuProstate als unterstützende Option"
+      "angle": "Rauschen im Ohr: Ursachen und Selbsthilfe mit dem Tinnitus Coach",
+      "category": "Tinnitus",
+      "why": "Leser mit Ohrgeräuschen suchen Ursachen und Hilfe, der Tinnitus Coach bietet Selbsthilfe bei genau diesem Problem"
     },
     {
-      "keyword": "Gelenkschmerzen was hilft",
+      "keyword": "pilates für anfänger",
+      "product_id": "ds-yoga-praevention",
+      "volume": 2900,
+      "difficulty": 50,
+      "intent": "commercial",
+      "article_type": "guia",
+      "angle": "Pilates für Anfänger zu Hause: Einstieg mit dem Online-Präventionskurs",
+      "category": "Yoga & Pilates",
+      "why": "Anfänger suchen einen strukturierten Einstieg, den der Online-Kurs liefert"
+    },
+    {
+      "keyword": "angststörung symptome",
+      "product_id": "ds-mission-angstfrei",
+      "volume": 8100,
+      "difficulty": 30,
+      "intent": "informational",
+      "article_type": "guia",
+      "angle": "Angststörung erkennen: Symptome und der Weg zur Besserung mit Mission Angstfrei",
+      "category": "Angst & Panik",
+      "why": "Betroffene recherchieren Symptome und suchen danach konkrete Hilfe zum Überwinden der Angst"
+    },
+    {
+      "keyword": "prostatavergrößerung behandlung",
+      "product_id": "ds-ketosana",
+      "volume": null,
+      "difficulty": null,
+      "intent": "informational",
+      "article_type": "guia",
+      "angle": "Prostatavergrößerung",
+      "category": "Männergesundheit",
+      "why": "Sin relación real entre KetoSana y la búsqueda; no se usa"
+    },
+    {
+      "keyword": "vergrößerte prostata",
+      "product_id": "np-nuprostate",
+      "volume": 12100,
+      "difficulty": 50,
+      "intent": "commercial",
+      "article_type": "comparativa",
+      "angle": "Vergrößerte Prostata natürlich unterstützen: Kapseln wie NuProstate im Vergleich",
+      "category": "Prostata",
+      "why": "Männer mit vergrößerter Prostata suchen natürliche Unterstützung und vergleichen Kapseln"
+    },
+    {
+      "keyword": "moringa wirkung",
+      "product_id": "np-moringa-actives",
+      "volume": 6600,
+      "difficulty": 70,
+      "intent": "review",
+      "article_type": "review",
+      "angle": "Moringa Actives im Test: Was die Moringa-Kapseln wirklich bewirken",
+      "category": "Nahrungsergänzung",
+      "why": "Interessenten fragen nach der Wirkung von Moringa und landen bei konkreten Produkten"
+    },
+    {
+      "keyword": "blutzucker senken natürlich",
+      "product_id": "np-sugar-control",
+      "volume": 5400,
+      "difficulty": 70,
+      "intent": "commercial",
+      "article_type": "guia",
+      "angle": "Blutzucker natürlich senken: Ernährung, Alltag und NuviaLab Sugar Control",
+      "category": "Blutzucker",
+      "why": "Leser mit erhöhtem Blutzucker suchen natürliche Wege und Unterstützung"
+    },
+    {
+      "keyword": "cholesterin senken natürlich",
+      "product_id": "np-lipid-control",
+      "volume": 5400,
+      "difficulty": 70,
+      "intent": "commercial",
+      "article_type": "guia",
+      "angle": "Cholesterin natürlich senken: Maßnahmen und Lipid Control Plus im Überblick",
+      "category": "Herz & Blutfette",
+      "why": "Menschen mit hohem Cholesterin suchen natürliche Lösungen, die Lipid Control Plus adressiert"
+    },
+    {
+      "keyword": "innere unruhe",
+      "product_id": "np-nuvialab-relax",
+      "volume": 12100,
+      "difficulty": 50,
+      "intent": "commercial",
+      "article_type": "guia",
+      "angle": "Innere Unruhe loswerden: Ursachen und Unterstützung mit NuviaLab Relax",
+      "category": "Stress & Entspannung",
+      "why": "Wer innere Unruhe spürt sucht Entspannungshilfe, die Relax bietet"
+    },
+    {
+      "keyword": "immunsystem stärken",
+      "product_id": "np-nuvialab-immune",
+      "volume": 27100,
+      "difficulty": 70,
+      "intent": "commercial",
+      "article_type": "guia",
+      "angle": "Immunsystem stärken im Alltag und mit NuviaLab Immune",
+      "category": "Immunsystem",
+      "why": "Hohes Suchinteresse an Abwehrstärkung führt zu einem Produkt zur Vorbeugung"
+    },
+    {
+      "keyword": "abnehmen über nacht",
+      "product_id": "np-night-mega-burner",
+      "volume": null,
+      "difficulty": null,
+      "intent": "informational",
+      "article_type": "review",
+      "angle": "Abnehmen über Nacht: Was der Night Mega Burner verspricht und was realistisch ist",
+      "category": "Abnehmen",
+      "why": "Leser suchen schnelle Lösungen zur Fettverbrennung im Schlaf"
+    },
+    {
+      "keyword": "blasenentzündung vorbeugen",
+      "product_id": "np-uticarin",
+      "volume": null,
+      "difficulty": null,
+      "intent": "informational",
+      "article_type": "guia",
+      "angle": "Blasenentzündung vorbeugen: Tipps und Uticarin als Unterstützung",
+      "category": "Blase & Harnwege",
+      "why": "Betroffene wollen Rückfälle verhindern und suchen dafür Präparate"
+    },
+    {
+      "keyword": "gelenkschmerzen was hilft",
       "product_id": "np-nuvialab-flex",
       "volume": null,
       "difficulty": null,
       "intent": "informational",
       "article_type": "guia",
-      "angle": "Gelenkschmerzen verstehen, Alltagstipps und Nahrungsergänzung zur Gelenkunterstützung",
+      "angle": "Gelenkschmerzen: Was hilft wirklich und welche Unterstützung NuviaLab Flex bietet",
       "category": "Gelenke",
-      "why": "Betroffene suchen nach Hilfe bei Gelenkschmerzen; NuviaLab Flex passt zur Gelenkunterstützung"
-    },
-    {
-      "keyword": "Cholesterin senken natürlich",
-      "product_id": "np-lipid-control",
-      "volume": null,
-      "difficulty": null,
-      "intent": "comparison",
-      "article_type": "comparison",
-      "angle": "Cholesterin senken: Ernährung und Lebensstil im Vergleich zu Nahrungsergänzung",
-      "category": "Herz-Kreislauf",
-      "why": "Leser mit erhöhten Blutfetten suchen natürliche Wege; Lipid Control Plus wird als Ergänzung eingeordnet"
+      "why": "Menschen mit Gelenkschmerzen suchen Hilfe und finden dort ein passendes Produkt"
     }
   ]
 }

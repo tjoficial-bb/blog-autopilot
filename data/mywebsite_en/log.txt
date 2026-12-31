@@ -2250,3 +2250,36 @@ requests.exceptions.ConnectionError: HTTPSConnectionPool(host='mywebsiteofficial
 [2026-12-30T04:00:30] Imagens falharam (artigo segue sem): 404 Client Error: Not Found for url: https://mywebsiteofficial.com/wp-json/wp/v2/media
 [2026-12-30T04:00:30] Capa de reserva falhou: 404 Client Error: Not Found for url: https://mywebsiteofficial.com/wp-json/wp/v2/media
 [2026-12-30T04:00:50] Layout 'ranking' (fisico) aplicado no artigo
+[2026-12-31T03:55:02] Buscas por produto: 17 pautas (dataforseo)
+[2026-12-31T03:55:12] expandir Breathing Exercises & Breathwork: categoria no WP HTTPSConnectionPool(host='mywebsiteofficial.com', port=443): Max retries exceeded with url: /wp-json/wp/v2/categories?search=Breathing+Exercises+%26+Breathwork&per_page=100 (Caused by NameResolutionError("HTTPSConnection(host='mywebsiteofficial.com', port=443): Failed to resolve 'mywebsiteofficial.com' ([Errno -3] Temporary failure in name resolution)"))
+[2026-12-31T03:55:12] nicho novo 'Breathing Exercises & Breathwork': 8 pautas na fila
+[2026-12-31T03:55:23] expandir Aromatherapy & Essential Oils: categoria no WP HTTPSConnectionPool(host='mywebsiteofficial.com', port=443): Max retries exceeded with url: /wp-json/wp/v2/categories?search=Aromatherapy+%26+Essential+Oils&per_page=100 (Caused by NameResolutionError("HTTPSConnection(host='mywebsiteofficial.com', port=443): Failed to resolve 'mywebsiteofficial.com' ([Errno -3] Temporary failure in name resolution)"))
+[2026-12-31T03:55:23] nicho novo 'Aromatherapy & Essential Oils': 8 pautas na fila
+[2026-12-31T03:56:03] == Artigo: 'best posture corrector'
+[2026-12-31T03:56:03] Produto: 14 Day Rapid
+[2026-12-31T03:56:04] NeuronWriter: briefing pronto (concorrentes ~1870 palavras)
+[2026-12-31T03:56:26] Rascunho escrito: 1166 palavras
+[2026-12-31T03:56:27] Rodada 0: nota=69.0 | palavras=1166 | promessas proibidas=0
+[2026-12-31T03:56:27] Termos do NeuronWriter faltando: 51 -> improve posture, poor posture, physical therapy, posture correction, shoulder back, slouching, upright go, wear a posture corrector, aware of your posture, hunch, orthopedic, board-certified, help improve posture, using a posture corrector, back brace
+[2026-12-31T03:56:36] Revisado: Adicionadas seções novas sobre importância da postura, como os correctors funcionam, dor no pescoço e nas costas, fisioterapia, erros comuns, se é para você, uso para homens e mulheres e comparação co
+[2026-12-31T03:56:36] Rodada 1: nota=84.0 | palavras=1812 | promessas proibidas=0
+[2026-12-31T03:56:36] Termos do NeuronWriter faltando: 33 -> improve posture, poor posture, posture correction, shoulder back, upright go, wear a posture corrector, aware of your posture, help improve posture, back support, bad posture, spinal alignment, posture issues, posture habits, encourage better posture, reminders to correct your posture
+[2026-12-31T03:56:46] Revisado: Adicionadas seções novas com exemplos práticos, passo a passo para usar sem depender do aparelho, erros comuns, dicas de escolha, FAQ expandida e termos faltantes (improve posture, poor posture, prope
+[2026-12-31T03:56:47] Rodada 2: nota=88.0 | palavras=2517 | promessas proibidas=0
+[2026-12-31T03:56:49] Imagens falharam (artigo segue sem): HTTPSConnectionPool(host='mywebsiteofficial.com', port=443): Max retries exceeded with url: /wp-json/wp/v2/media (Caused by NameResolutionError("HTTPSConnection(host='mywebsiteofficial.com', port=443): Failed to resolve 'mywebsiteofficial.com' ([Errno -3] Temporary failure in name resolution)"))
+[2026-12-31T03:56:49] Capa de reserva falhou: HTTPSConnectionPool(host='mywebsiteofficial.com', port=443): Max retries exceeded with url: /wp-json/wp/v2/media (Caused by NameResolutionError("HTTPSConnection(host='mywebsiteofficial.com', port=443): Failed to resolve 'mywebsiteofficial.com' ([Errno -3] Temporary failure in name resolution)"))
+[2026-12-31T03:57:10] Layout 'ranking' (fisico) aplicado no artigo
+[2026-12-31T03:57:10] == Artigo: 'best posture corrector'
+[2026-12-31T03:57:10] Produto: 14 Day Rapid
+[2026-12-31T03:57:11] NeuronWriter: briefing pronto (concorrentes ~1870 palavras)
+[2026-12-31T03:57:30] Rascunho escrito: 960 palavras
+[2026-12-31T03:57:31] Rodada 0: nota=60.0 | palavras=960 | promessas proibidas=0
+[2026-12-31T03:57:31] Termos do NeuronWriter faltando: 51 -> improve posture, back pain, poor posture, physical therapy, posture correction, posture brace, shoulder back, slouching, upright go, aware of your posture, adjustable straps, neck pain, hunch, orthopedic, board-certified
+[2026-12-31T03:57:39] Revisado: Adicionadas seis seções novas em H2-pergunta com resposta direta, cobrindo importância da boa postura, funcionamento dos posture correctors, diferença para physical therapy, erros comuns e uso para do
+[2026-12-31T03:57:40] Rodada 1: nota=73.0 | palavras=1494 | promessas proibidas=0
+[2026-12-31T03:57:40] Termos do NeuronWriter faltando: 50 -> improve posture, posture correction, posture brace, shoulder back, upright go, aware of your posture, adjustable straps, orthopedic, board-certified, vibrate, shoulder braces, help improve posture, posture trainer, fit geno posture corrector, according to dr
+[2026-12-31T03:57:51] Revisado: Adicionadas 10 seções novas (inserts) com exemplos, cuidados, perfis de quem deve evitar o uso e orientações de ajuste, cobrindo termos como posture correction, bad posture, knee pain, sciatica, scoli
+[2026-12-31T03:57:51] Rodada 2: nota=80.0 | palavras=2189 | promessas proibidas=0
+[2026-12-31T03:57:53] Imagens falharam (artigo segue sem): HTTPSConnectionPool(host='mywebsiteofficial.com', port=443): Max retries exceeded with url: /wp-json/wp/v2/media (Caused by NameResolutionError("HTTPSConnection(host='mywebsiteofficial.com', port=443): Failed to resolve 'mywebsiteofficial.com' ([Errno -3] Temporary failure in name resolution)"))
+[2026-12-31T03:57:54] Capa de reserva falhou: HTTPSConnectionPool(host='mywebsiteofficial.com', port=443): Max retries exceeded with url: /wp-json/wp/v2/media (Caused by NameResolutionError("HTTPSConnection(host='mywebsiteofficial.com', port=443): Failed to resolve 'mywebsiteofficial.com' ([Errno -3] Temporary failure in name resolution)"))
+[2026-12-31T03:58:12] Layout 'ranking' (fisico) aplicado no artigo

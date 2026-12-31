@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-30T04:03:45",
+  "atualizado": "2026-12-31T04:00:56",
   "site": "https://desentupebh.com.br/",
   "serie": [
     {
@@ -96,11 +96,16 @@
       "data": "2026-12-28",
       "cliques": 1,
       "impressoes": 4
+    },
+    {
+      "data": "2026-12-29",
+      "cliques": 0,
+      "impressoes": 2
     }
   ],
   "totais": {
     "cliques": 1,
-    "impressoes": 20,
+    "impressoes": 22,
     "periodo": "ultimos 28 dias com dados"
   },
   "palavras": [
@@ -112,13 +117,6 @@
       "ctr": 0.0
     },
     {
-      "keyword": "da pra usar veda rosca no reparo ou estraga",
-      "cliques": 0,
-      "impressoes": 1,
-      "posicao": 6.0,
-      "ctr": 0.0
-    },
-    {
       "keyword": "veda rosca como usar",
       "cliques": 0,
       "impressoes": 1,
@@ -126,17 +124,10 @@
       "ctr": 0.0
     },
     {
-      "keyword": "veda rosca engate flexivel vaza depois relatos reddit",
+      "keyword": "veda rosca em tubo conexão engate rápido não usar",
       "cliques": 0,
       "impressoes": 1,
-      "posicao": 5.0,
-      "ctr": 0.0
-    },
-    {
-      "keyword": "como colocar sifão",
-      "cliques": 0,
-      "impressoes": 1,
-      "posicao": 7.0,
+      "posicao": 6.0,
       "ctr": 0.0
     },
     {
@@ -161,10 +152,24 @@
       "ctr": 0.0
     },
     {
-      "keyword": "veda rosca em tubo conexão engate rápido não usar",
+      "keyword": "veda rosca engate flexivel vaza depois relatos reddit",
+      "cliques": 0,
+      "impressoes": 1,
+      "posicao": 5.0,
+      "ctr": 0.0
+    },
+    {
+      "keyword": "da pra usar veda rosca no reparo ou estraga",
       "cliques": 0,
       "impressoes": 1,
       "posicao": 6.0,
+      "ctr": 0.0
+    },
+    {
+      "keyword": "como colocar sifão",
+      "cliques": 0,
+      "impressoes": 1,
+      "posicao": 7.0,
       "ctr": 0.0
     }
   ],
@@ -178,13 +183,6 @@
     },
     {
       "data": "2026-12-25",
-      "keyword": "da pra usar veda rosca no reparo ou estraga",
-      "cliques": 0,
-      "impressoes": 1,
-      "posicao": 6
-    },
-    {
-      "data": "2026-12-25",
       "keyword": "veda rosca como usar",
       "cliques": 0,
       "impressoes": 1,
@@ -192,17 +190,10 @@
     },
     {
       "data": "2026-12-25",
-      "keyword": "veda rosca engate flexivel vaza depois relatos reddit",
+      "keyword": "veda rosca em tubo conexão engate rápido não usar",
       "cliques": 0,
       "impressoes": 1,
-      "posicao": 5
-    },
-    {
-      "data": "2026-12-25",
-      "keyword": "como colocar sifão",
-      "cliques": 0,
-      "impressoes": 1,
-      "posicao": 7
+      "posicao": 6
     },
     {
       "data": "2026-12-25",
@@ -227,10 +218,24 @@
     },
     {
       "data": "2026-12-25",
-      "keyword": "veda rosca em tubo conexão engate rápido não usar",
+      "keyword": "veda rosca engate flexivel vaza depois relatos reddit",
+      "cliques": 0,
+      "impressoes": 1,
+      "posicao": 5
+    },
+    {
+      "data": "2026-12-25",
+      "keyword": "da pra usar veda rosca no reparo ou estraga",
       "cliques": 0,
       "impressoes": 1,
       "posicao": 6
+    },
+    {
+      "data": "2026-12-25",
+      "keyword": "como colocar sifão",
+      "cliques": 0,
+      "impressoes": 1,
+      "posicao": 7
     }
   ],
   "paginas_dia": [
@@ -290,9 +295,9 @@
     }
   ],
   "rastreamento": {
-    "data": "2026-12-28",
-    "paginas_no_indice": 6,
-    "rastreadas": 4,
+    "data": "2026-12-30",
+    "paginas_no_indice": 7,
+    "rastreadas": 3,
     "erros": 0,
     "bloqueadas_robots": 0,
     "links_recebidos": 0
@@ -300,6 +305,6 @@
   "cota_envio": {
     "__type": "UrlSubmissionQuota:#Microsoft.Bing.Webmaster.Api",
     "DailyQuota": 100,
-    "MonthlyQuota": 200
+    "MonthlyQuota": 100
   }
 }
