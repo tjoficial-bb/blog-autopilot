@@ -1,48 +1,24 @@
 {
-  "atualizado": "2026-12-31T19:43:40-03:00",
+  "atualizado": "2027-01-01T02:04:34-03:00",
   "claude": {
-    "mes": 71.4464,
-    "hoje": 0.2378,
-    "chamadas_mes": 12655,
-    "buscas_web_mes": 3757,
+    "mes": 0.8224,
+    "hoje": 0.8224,
+    "chamadas_mes": 88,
+    "buscas_web_mes": 11,
     "por_tarefa": {
-      "pesquisa": 13.6622,
-      "briefing": 9.961,
-      "amazon-asin": 8.9609,
-      "escrita": 8.6068,
-      "amazon-pesquisa": 6.0274,
-      "backlinks-busca": 4.0589,
-      "links-fonte": 3.6793,
-      "revisao": 3.6524
+      "escrita": 0.2325,
+      "amazon-pesquisa": 0.1643,
+      "temas-propor": 0.1568,
+      "revisao": 0.1142,
+      "escrita-retry": 0.0668,
+      "outros": 0.0236,
+      "pesquisa": 0.0132,
+      "expandir-nicho": 0.013
     },
     "por_dia": {
-      "2026-12-02": 1.9454,
-      "2026-12-03": 4.786,
-      "2026-12-04": 2.5893,
-      "2026-12-05": 2.6705,
-      "2026-12-06": 9.9367,
-      "2026-12-07": 0.0002,
-      "2026-12-08": 0.3888,
-      "2026-12-11": 2.4345,
-      "2026-12-12": 1.9832,
-      "2026-12-13": 1.0902,
-      "2026-12-14": 6.8803,
-      "2026-12-15": 2.4203,
-      "2026-12-16": 7.96,
-      "2026-12-17": 3.4054,
-      "2026-12-18": 12.3489,
-      "2026-12-19": 3.3275,
-      "2026-12-20": 0.8672,
-      "2026-12-21": 1.0631,
-      "2026-12-24": 1.1485,
-      "2026-12-25": 1.0871,
-      "2026-12-26": 0.7868,
-      "2026-12-27": 0.3138,
-      "2026-12-29": 1.3599,
-      "2026-12-30": 0.4149,
-      "2026-12-31": 0.2378
+      "2027-01-01": 0.8224
     },
-    "total_registrado": 71.4464,
+    "total_registrado": 72.2688,
     "limites": {
       "diario": 15,
       "mensal": 80,
@@ -58,22 +34,22 @@
       "base": 11.9998,
       "data": "2026-12-06T00:06:08.200Z"
     },
-    "gasto_desde_recarga": 59.4466,
-    "saldo_estimado": -53.49
+    "gasto_desde_recarga": 60.269,
+    "saldo_estimado": -54.31
   },
   "dataforseo": {
     "conectado": true,
     "saldo": -0.01,
     "depositado_total": 66.0,
     "gasto_hoje": 0.0,
-    "gasto_mes": 59.7192,
+    "gasto_mes": 0.0,
     "controle": {
       "limites": {
         "diario": 3.0,
         "pesquisa": 3.0
       },
       "hoje": {
-        "dia": "2026-12-31",
+        "dia": "2027-01-01",
         "total": 0.0,
         "pesquisa": 0.0,
         "chamadas": 0,
@@ -84,15 +60,15 @@
     }
   },
   "neuronwriter": {
-    "usados": 64,
+    "usados": 3,
     "limite": 75
   },
   "github": {
-    "usados": 12337,
+    "usados": 12342,
     "limite_sistema": 16000,
     "incluidos": 3000,
-    "excedente_min": 9337,
-    "excedente_usd": 56.02,
+    "excedente_min": 9342,
+    "excedente_usd": 56.05,
     "por_acao": {
       "antes do controle": 2750,
       "status": 25,
@@ -109,7 +85,7 @@
       "aluguel-estrategia": 4,
       "aluguel-relatorio": 7,
       "dominio": 4,
-      "schedule": 2164,
+      "schedule": 2169,
       "aluguel-conectar": 24,
       "aluguel-landing": 12,
       "lead-config": 8,

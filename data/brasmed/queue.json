@@ -1,448 +1,33 @@
 [
   {
-    "keyword": "rauschen im ohr",
-    "product_id": "ds-tinnitus-coach",
-    "volume": 9900,
+    "keyword": "prostata",
+    "product_id": "ds-vigorsana",
+    "volume": 74000,
     "difficulty": 30,
     "intent": "informational",
     "article_type": "guia",
-    "angle": "Rauschen im Ohr: Ursachen und Selbsthilfe mit dem Tinnitus Coach",
-    "category": "Tinnitus",
-    "why": "Leser mit Ohrgeräuschen suchen Ursachen und Hilfe, der Tinnitus Coach bietet Selbsthilfe bei genau diesem Problem",
-    "secondary": [],
-    "priority": 1,
-    "added_at": "2026-12-31T03:46:07",
-    "origem": "buscas_por_produto"
-  },
-  {
-    "keyword": "pilates für anfänger",
-    "product_id": "ds-yoga-praevention",
-    "volume": 2900,
-    "difficulty": 50,
-    "intent": "commercial",
-    "article_type": "guia",
-    "angle": "Pilates für Anfänger zu Hause: Einstieg mit dem Online-Präventionskurs",
-    "category": "Yoga & Pilates",
-    "why": "Anfänger suchen einen strukturierten Einstieg, den der Online-Kurs liefert",
-    "secondary": [],
-    "priority": 1,
-    "added_at": "2026-12-31T03:46:07",
-    "origem": "buscas_por_produto"
-  },
-  {
-    "keyword": "atemübungen bei copd",
-    "secondary": [
-      "copd atemübungen",
-      "atemübungen für copd",
-      "einfache atemübungen bei copd"
-    ],
-    "intent": "informational",
-    "article_type": "guia completo",
-    "angle": "Guia passo a passo das principais técnicas de respiração para COPD (lábios franzidos, respiração diafragmática), com aviso de que não substituem o acompanhamento médico.",
-    "why": "Volume alto (1300/mês), dificuldade 50 e CPC de US$ 2,53; tema de saúde pede abordagem informativa e honesta.",
-    "priority": 1,
-    "category": "Lunge & Atemtraining",
-    "product_id": null,
-    "volume": 1300,
-    "difficulty": 50,
-    "cpc": 2.53,
-    "origem": "nicho-novo",
-    "added_at": "2026-12-31T03:46:26"
-  },
-  {
-    "keyword": "analekzem was tun",
-    "secondary": [
-      "analekzem behandlung",
-      "analekzem ursachen",
-      "juckreiz am after was hilft"
-    ],
-    "intent": "informational",
-    "article_type": "guia completo",
-    "angle": "Guia completo sobre o que fazer em caso de eczema anal: causas, medidas de higiene e quando procurar um médico.",
-    "why": "Dificuldade 50, volume 390/mês e CPC de US$ 3,85; tema central da categoria com boa intenção informativa.",
-    "priority": 1,
-    "category": "Hämorrhoiden & Analbeschwerden",
-    "product_id": null,
-    "volume": 390,
-    "difficulty": 50,
-    "cpc": 3.85,
-    "origem": "nicho-novo",
-    "added_at": "2026-12-31T03:46:17"
-  },
-  {
-    "keyword": "atemtherapie übungen copd pdf",
-    "secondary": [
-      "atemtherapie übungen copd"
-    ],
-    "intent": "informational",
-    "article_type": "lista com material para download",
-    "angle": "Organizar um roteiro de exercícios de fisioterapia respiratória em formato imprimível, orientando a conversar com o pneumologista antes de iniciar.",
-    "why": "Dificuldade baixa (30), CPC alto de US$ 3,01 e concorrência baixa; boa oportunidade de ranqueamento rápido.",
-    "priority": 2,
-    "category": "Lunge & Atemtraining",
-    "product_id": null,
-    "volume": 50,
-    "difficulty": 30,
-    "cpc": 3.01,
-    "origem": "nicho-novo",
-    "added_at": "2026-12-31T03:46:26"
-  },
-  {
-    "keyword": "angststörung symptome",
-    "product_id": "ds-mission-angstfrei",
-    "volume": 8100,
-    "difficulty": 30,
-    "intent": "informational",
-    "article_type": "guia",
-    "angle": "Angststörung erkennen: Symptome und der Weg zur Besserung mit Mission Angstfrei",
-    "category": "Angst & Panik",
-    "why": "Betroffene recherchieren Symptome und suchen danach konkrete Hilfe zum Überwinden der Angst",
-    "secondary": [],
-    "priority": 1,
-    "added_at": "2026-12-31T03:46:07",
-    "origem": "buscas_por_produto"
-  },
-  {
-    "keyword": "atemübungen bei copd youtube",
-    "secondary": [
-      "atemübungen bei copd video anleitung"
-    ],
-    "intent": "comparison",
-    "article_type": "comparativo de canais e vídeos",
-    "angle": "Critérios para avaliar vídeos de exercícios respiratórios (autoria de profissionais, clareza, segurança) e como usá-los junto com a orientação médica.",
-    "why": "Dificuldade 30, concorrência baixa e CPC de US$ 2,52; ângulo comparativo diferente dos guias.",
-    "priority": 3,
-    "category": "Lunge & Atemtraining",
-    "product_id": null,
-    "volume": 30,
-    "difficulty": 30,
-    "cpc": 2.52,
-    "origem": "nicho-novo",
-    "added_at": "2026-12-31T03:46:26"
-  },
-  {
-    "keyword": "hämorrhoiden salbe ohne rezept",
-    "secondary": [
-      "hämorrhoiden creme apotheke",
-      "welche salbe hilft bei hämorrhoiden",
-      "hämorrhoiden salbe wirkstoffe"
-    ],
-    "intent": "comparison",
-    "article_type": "comparativo",
-    "angle": "Comparativo das principais pomadas sem receita para hemorroidas, explicando os tipos de princípio ativo e seus limites, sem prometer cura.",
-    "why": "Volume 140/mês e CPC de US$ 3,52; intenção comercial forte, mas com dificuldade alta (70), por isso fica como segunda prioridade.",
-    "priority": 2,
-    "category": "Hämorrhoiden & Analbeschwerden",
-    "product_id": null,
-    "volume": 140,
-    "difficulty": 70,
-    "cpc": 3.52,
-    "origem": "nicho-novo",
-    "added_at": "2026-12-31T03:46:17"
-  },
-  {
-    "keyword": "atemübungen für die lunge",
-    "secondary": [
-      "lunge stärken übungen",
-      "lungengesundheit stärken"
-    ],
-    "intent": "informational",
-    "article_type": "lista de exercícios para lungengesundheit",
-    "angle": "Exercícios simples de respiração para o dia a dia de quem quer cuidar da saúde pulmonar, com ressalvas sobre o que o treino realmente faz.",
-    "why": "Volume de 210/mês e CPC de US$ 2,42 com dificuldade 50; cobre o tema geral da categoria.",
-    "priority": 4,
-    "category": "Lunge & Atemtraining",
-    "product_id": null,
-    "volume": 210,
-    "difficulty": 50,
-    "cpc": 2.42,
-    "origem": "nicho-novo",
-    "added_at": "2026-12-31T03:46:26"
-  },
-  {
-    "keyword": "prostatavergrößerung behandlung",
-    "product_id": "ds-ketosana",
-    "volume": null,
-    "difficulty": null,
-    "intent": "informational",
-    "article_type": "guia",
-    "angle": "Prostatavergrößerung",
+    "angle": "Prostata natürlich unterstützen: was Männer ab 50 wissen sollten und welche Nahrungsergänzung sinnvoll sein kann",
     "category": "Männergesundheit",
-    "why": "Sin relación real entre KetoSana y la búsqueda; no se usa",
+    "why": "Leser mit Interesse an Prostatagesundheit suchen nach natürlichen Optionen, die zu VigorSana als Männergesundheits-Produkt führen.",
     "secondary": [],
     "priority": 1,
-    "added_at": "2026-12-31T03:46:07",
+    "added_at": "2027-01-01T03:52:53",
     "origem": "buscas_por_produto"
   },
   {
-    "keyword": "atemtrainer kosten",
-    "secondary": [
-      "atemtrainer beantragen krankenkasse",
-      "atemtrainer kaufen"
-    ],
-    "intent": "commercial",
-    "article_type": "guia de custos e reembolso",
-    "angle": "Explicar faixas de preço dos aparelhos de treino respiratório e as situações em que o seguro pode cobrir, sem prometer aprovação.",
-    "why": "Pauta de custo e solicitação, formato útil e de CPC potencialmente alto; tema financeiro pede tom informativo.",
-    "priority": 5,
-    "category": "Lunge & Atemtraining",
-    "product_id": null,
-    "volume": null,
-    "difficulty": null,
-    "cpc": null,
-    "origem": "nicho-novo",
-    "added_at": "2026-12-31T03:46:26"
-  },
-  {
-    "keyword": "hämorrhoiden was ist das",
-    "secondary": [
-      "hämorrhoiden symptome",
-      "hämorrhoiden grade",
-      "hämorrhoiden entstehung"
-    ],
-    "intent": "informational",
-    "article_type": "guia 'was ist'",
-    "angle": "Explicação didática do que são hemorroidas, seus graus e sintomas comuns, com orientação para avaliação médica.",
-    "why": "Pauta de baixa complexidade que atende a busca inicial do leitor e reforça a autoridade da categoria.",
-    "priority": 3,
-    "category": "Hämorrhoiden & Analbeschwerden",
-    "product_id": null,
-    "volume": null,
-    "difficulty": null,
-    "cpc": null,
-    "origem": "nicho-novo",
-    "added_at": "2026-12-31T03:46:17"
-  },
-  {
-    "keyword": "lungenvolumen erhöhen durch atemübungen",
-    "secondary": [
-      "lungenvolumen erhöhen",
-      "lungenkapazität verbessern"
-    ],
-    "intent": "informational",
-    "article_type": "explicação com evidências",
-    "angle": "O que a ciência diz sobre exercícios respiratórios e capacidade pulmonar, separando o que é comprovado do que é exagero comercial.",
-    "why": "Volume de 880/mês para o termo principal; mesmo com dificuldade 70, o ângulo honesto diferencia o conteúdo.",
-    "priority": 6,
-    "category": "Lunge & Atemtraining",
-    "product_id": null,
-    "volume": 70,
-    "difficulty": 70,
-    "cpc": 2.59,
-    "origem": "nicho-novo",
-    "added_at": "2026-12-31T03:46:26"
-  },
-  {
-    "keyword": "vergrößerte prostata",
+    "keyword": "prostatakrebs",
     "product_id": "np-nuprostate",
-    "volume": 12100,
-    "difficulty": 50,
-    "intent": "commercial",
-    "article_type": "comparativa",
-    "angle": "Vergrößerte Prostata natürlich unterstützen: Kapseln wie NuProstate im Vergleich",
+    "volume": 60500,
+    "difficulty": 30,
+    "intent": "informational",
+    "article_type": "guia",
+    "angle": "Prostatabeschwerden erkennen und natürliche Unterstützung im Alltag, mit Einordnung von Nahrungsergänzung",
     "category": "Prostata",
-    "why": "Männer mit vergrößerter Prostata suchen natürliche Unterstützung und vergleichen Kapseln",
+    "why": "Leser mit Prostatasorgen suchen Orientierung; ein neutraler Ratgeber führt zu NuProstate als unterstützende Option",
     "secondary": [],
     "priority": 1,
-    "added_at": "2026-12-31T03:46:07",
+    "added_at": "2026-12-30T03:36:25",
     "origem": "buscas_por_produto"
-  },
-  {
-    "keyword": "atemgymnastik bei copd",
-    "secondary": [
-      "atemtherapie übungen bei copd"
-    ],
-    "intent": "informational",
-    "article_type": "guia de fisioterapia respiratória",
-    "angle": "Panorama de técnicas de atemgymnastik aplicadas à COPD e quando procurar um fisioterapeuta especializado.",
-    "why": "CPC de US$ 3,00, o mais alto do grupo; dificuldade 70 exige conteúdo aprofundado e bem referenciado.",
-    "priority": 7,
-    "category": "Lunge & Atemtraining",
-    "product_id": null,
-    "volume": 70,
-    "difficulty": 70,
-    "cpc": 3.0,
-    "origem": "nicho-novo",
-    "added_at": "2026-12-31T03:46:26"
-  },
-  {
-    "keyword": "hämorrhoiden tipps alltag",
-    "secondary": [
-      "hämorrhoiden vorbeugen",
-      "hämorrhoiden ernährung ballaststoffe",
-      "hämorrhoiden sitzen vermeiden"
-    ],
-    "intent": "informational",
-    "article_type": "lista de dicas",
-    "angle": "Lista prática de hábitos do dia a dia (fibras, hidratação, postura ao sentar) que ajudam na prevenção, com ressalvas claras.",
-    "why": "Formato de lista com alta chance de compartilhamento e tema de baixa dificuldade que sustenta tráfego orgânico.",
-    "priority": 4,
-    "category": "Hämorrhoiden & Analbeschwerden",
-    "product_id": null,
-    "volume": null,
-    "difficulty": null,
-    "cpc": null,
-    "origem": "nicho-novo",
-    "added_at": "2026-12-31T03:46:17"
-  },
-  {
-    "keyword": "atemtrainer test",
-    "secondary": [
-      "atemtrainer vergleich",
-      "inspiratory muscle trainer test"
-    ],
-    "intent": "review",
-    "article_type": "comparativo de produtos",
-    "angle": "Comparar tipos de atemtrainer (resistência inspiratória e expiratória) com critérios de escolha e limitações de uso doméstico.",
-    "why": "Termo de produto ligado à categoria, com potencial de afiliado; a pauta foi escolhida dentro do tema, sem repetir variações de palavras já listadas.",
-    "priority": 8,
-    "category": "Lunge & Atemtraining",
-    "product_id": null,
-    "volume": null,
-    "difficulty": null,
-    "cpc": null,
-    "origem": "nicho-novo",
-    "added_at": "2026-12-31T03:46:26"
-  },
-  {
-    "keyword": "moringa wirkung",
-    "product_id": "np-moringa-actives",
-    "volume": 6600,
-    "difficulty": 70,
-    "intent": "review",
-    "article_type": "review",
-    "angle": "Moringa Actives im Test: Was die Moringa-Kapseln wirklich bewirken",
-    "category": "Nahrungsergänzung",
-    "why": "Interessenten fragen nach der Wirkung von Moringa und landen bei konkreten Produkten",
-    "secondary": [],
-    "priority": 1,
-    "added_at": "2026-12-31T03:46:07",
-    "origem": "buscas_por_produto"
-  },
-  {
-    "keyword": "juckreiz after ursachen",
-    "secondary": [
-      "juckreiz enddarm",
-      "analjuckreiz nachts",
-      "pilzinfektion after"
-    ],
-    "intent": "informational",
-    "article_type": "guia completo",
-    "angle": "Panorama das causas mais comuns de coceira na região anal e quais sinais indicam necessidade de consulta médica.",
-    "why": "Tema relacionado ao juckreiz pedido pelo blog, com intenção informativa e espaço para conteúdo honesto e não promissor.",
-    "priority": 5,
-    "category": "Hämorrhoiden & Analbeschwerden",
-    "product_id": null,
-    "volume": null,
-    "difficulty": null,
-    "cpc": null,
-    "origem": "nicho-novo",
-    "added_at": "2026-12-31T03:46:17"
-  },
-  {
-    "keyword": "blutzucker senken natürlich",
-    "product_id": "np-sugar-control",
-    "volume": 5400,
-    "difficulty": 70,
-    "intent": "commercial",
-    "article_type": "guia",
-    "angle": "Blutzucker natürlich senken: Ernährung, Alltag und NuviaLab Sugar Control",
-    "category": "Blutzucker",
-    "why": "Leser mit erhöhtem Blutzucker suchen natürliche Wege und Unterstützung",
-    "secondary": [],
-    "priority": 1,
-    "added_at": "2026-12-31T03:46:07",
-    "origem": "buscas_por_produto"
-  },
-  {
-    "keyword": "hämorrhoiden operation kosten",
-    "secondary": [
-      "hämorrhoiden op krankenkasse",
-      "hämorrhoiden behandlung kosten",
-      "hämorrhoiden ligaturen"
-    ],
-    "intent": "commercial",
-    "article_type": "guia 'kosten'",
-    "angle": "Explicação de quais tratamentos cirúrgicos existem para hemorroidas, o que a seguradora costuma cobrir e o que perguntar ao médico antes.",
-    "why": "Tema de dinheiro e seguro com CPC tipicamente alto; abordagem informativa e cuidadosa atende o critério de tema sensível.",
-    "priority": 6,
-    "category": "Hämorrhoiden & Analbeschwerden",
-    "product_id": null,
-    "volume": null,
-    "difficulty": null,
-    "cpc": null,
-    "origem": "nicho-novo",
-    "added_at": "2026-12-31T03:46:17"
-  },
-  {
-    "keyword": "cholesterin senken natürlich",
-    "product_id": "np-lipid-control",
-    "volume": 5400,
-    "difficulty": 70,
-    "intent": "commercial",
-    "article_type": "guia",
-    "angle": "Cholesterin natürlich senken: Maßnahmen und Lipid Control Plus im Überblick",
-    "category": "Herz & Blutfette",
-    "why": "Menschen mit hohem Cholesterin suchen natürliche Lösungen, die Lipid Control Plus adressiert",
-    "secondary": [],
-    "priority": 1,
-    "added_at": "2026-12-31T03:46:07",
-    "origem": "buscas_por_produto"
-  },
-  {
-    "keyword": "hämorrhoiden zäpfchen ohne rezept",
-    "secondary": [
-      "hämorrhoiden zäpfchen wirkung",
-      "zäpfchen gegen juckreiz after",
-      "zäpfchen anwendung"
-    ],
-    "intent": "comparison",
-    "article_type": "comparativo",
-    "angle": "Comparação entre supositórios de venda livre para hemorroidas, com foco em modo de uso, tempo de aplicação e precauções.",
-    "why": "Volume 30/mês e CPC de US$ 3,77; ângulo de formato (zäpfchen) distinto das pomadas, cobrindo outra forma de aplicação.",
-    "priority": 7,
-    "category": "Hämorrhoiden & Analbeschwerden",
-    "product_id": null,
-    "volume": 30,
-    "difficulty": 70,
-    "cpc": 3.77,
-    "origem": "nicho-novo",
-    "added_at": "2026-12-31T03:46:17"
-  },
-  {
-    "keyword": "innere unruhe",
-    "product_id": "np-nuvialab-relax",
-    "volume": 12100,
-    "difficulty": 50,
-    "intent": "commercial",
-    "article_type": "guia",
-    "angle": "Innere Unruhe loswerden: Ursachen und Unterstützung mit NuviaLab Relax",
-    "category": "Stress & Entspannung",
-    "why": "Wer innere Unruhe spürt sucht Entspannungshilfe, die Relax bietet",
-    "secondary": [],
-    "priority": 1,
-    "added_at": "2026-12-31T03:46:07",
-    "origem": "buscas_por_produto"
-  },
-  {
-    "keyword": "wann zum arzt bei analbeschwerden",
-    "secondary": [
-      "blut beim stuhlgang was tun",
-      "analbeschwerden warnsignale",
-      "proktologe aufsuchen"
-    ],
-    "intent": "informational",
-    "article_type": "guia 'beantragen' e orientação médica",
-    "angle": "Checklist de sinais de alerta que justificam consulta ao proctologista e como se preparar para a primeira visita.",
-    "why": "Conteúdo de segurança e utilidade real para o leitor, com tom honesto e informativo, fechando a categoria com um guia de decisão.",
-    "priority": 8,
-    "category": "Hämorrhoiden & Analbeschwerden",
-    "product_id": null,
-    "volume": null,
-    "difficulty": null,
-    "cpc": null,
-    "origem": "nicho-novo",
-    "added_at": "2026-12-31T03:46:17"
   },
   {
     "keyword": "immunsystem stärken",
@@ -460,63 +45,78 @@
     "origem": "buscas_por_produto"
   },
   {
-    "keyword": "abnehmen über nacht",
-    "product_id": "np-night-mega-burner",
-    "volume": null,
-    "difficulty": null,
+    "keyword": "Panikattacken Symptome und Soforthilfe",
+    "product_id": "ds-mission-angstfrei",
+    "volume": 18100,
+    "difficulty": 30,
     "intent": "informational",
-    "article_type": "review",
-    "angle": "Abnehmen über Nacht: Was der Night Mega Burner verspricht und was realistisch ist",
-    "category": "Abnehmen",
-    "why": "Leser suchen schnelle Lösungen zur Fettverbrennung im Schlaf",
+    "article_type": "ratgeber",
+    "angle": "Panikattacken: Soforthilfe in der Akutsituation und langfristige Strategien zur Überwindung",
+    "category": "Angst & Panik",
+    "why": "Akut Betroffene suchen Hilfe und langfristige Lösungen, was das Programm Mission Angstfrei als Begleitung nahelegt.",
     "secondary": [],
     "priority": 1,
-    "added_at": "2026-12-31T03:46:07",
+    "added_at": "2027-01-01T03:52:53",
     "origem": "buscas_por_produto"
   },
   {
-    "keyword": "blasenentzündung vorbeugen",
-    "product_id": "np-uticarin",
-    "volume": null,
-    "difficulty": null,
-    "intent": "informational",
-    "article_type": "guia",
-    "angle": "Blasenentzündung vorbeugen: Tipps und Uticarin als Unterstützung",
-    "category": "Blase & Harnwege",
-    "why": "Betroffene wollen Rückfälle verhindern und suchen dafür Präparate",
+    "keyword": "innere Unruhe",
+    "product_id": "np-nuvialab-relax",
+    "volume": 12100,
+    "difficulty": 50,
+    "intent": "commercial",
+    "article_type": "ratgeber",
+    "angle": "Innere Unruhe: Ursachen, Soforttipps und Ergänzungen, die bei Stress und Nervosität unterstützen können",
+    "category": "Stress & Entspannung",
+    "why": "Betroffene mit innerer Unruhe suchen Hilfe gegen Nervosität, was NuviaLab Relax als Ergänzung naheliegend macht.",
     "secondary": [],
     "priority": 1,
-    "added_at": "2026-12-31T03:46:07",
+    "added_at": "2027-01-01T03:52:53",
     "origem": "buscas_por_produto"
   },
   {
-    "keyword": "gelenkschmerzen was hilft",
-    "product_id": "np-nuvialab-flex",
-    "volume": null,
-    "difficulty": null,
-    "intent": "informational",
-    "article_type": "guia",
-    "angle": "Gelenkschmerzen: Was hilft wirklich und welche Unterstützung NuviaLab Flex bietet",
-    "category": "Gelenke",
-    "why": "Menschen mit Gelenkschmerzen suchen Hilfe und finden dort ein passendes Produkt",
-    "secondary": [],
-    "priority": 1,
-    "added_at": "2026-12-31T03:46:07",
-    "origem": "buscas_por_produto"
-  },
-  {
-    "keyword": "prostatakrebs",
+    "keyword": "vergrößerte prostata",
     "product_id": "np-nuprostate",
-    "volume": 60500,
+    "volume": 12100,
+    "difficulty": 50,
+    "intent": "commercial",
+    "article_type": "comparativa",
+    "angle": "Vergrößerte Prostata natürlich unterstützen: Kapseln wie NuProstate im Vergleich",
+    "category": "Prostata",
+    "why": "Männer mit vergrößerter Prostata suchen natürliche Unterstützung und vergleichen Kapseln",
+    "secondary": [],
+    "priority": 1,
+    "added_at": "2026-12-31T03:46:07",
+    "origem": "buscas_por_produto"
+  },
+  {
+    "keyword": "innere unruhe",
+    "product_id": "np-nuvialab-relax",
+    "volume": 12100,
+    "difficulty": 50,
+    "intent": "commercial",
+    "article_type": "guia",
+    "angle": "Innere Unruhe loswerden: Ursachen und Unterstützung mit NuviaLab Relax",
+    "category": "Stress & Entspannung",
+    "why": "Wer innere Unruhe spürt sucht Entspannungshilfe, die Relax bietet",
+    "secondary": [],
+    "priority": 1,
+    "added_at": "2026-12-31T03:46:07",
+    "origem": "buscas_por_produto"
+  },
+  {
+    "keyword": "rauschen im ohr",
+    "product_id": "ds-tinnitus-coach",
+    "volume": 9900,
     "difficulty": 30,
     "intent": "informational",
     "article_type": "guia",
-    "angle": "Prostatabeschwerden erkennen und natürliche Unterstützung im Alltag, mit Einordnung von Nahrungsergänzung",
-    "category": "Prostata",
-    "why": "Leser mit Prostatasorgen suchen Orientierung; ein neutraler Ratgeber führt zu NuProstate als unterstützende Option",
+    "angle": "Rauschen im Ohr: Ursachen und Selbsthilfe mit dem Tinnitus Coach",
+    "category": "Tinnitus",
+    "why": "Leser mit Ohrgeräuschen suchen Ursachen und Hilfe, der Tinnitus Coach bietet Selbsthilfe bei genau diesem Problem",
     "secondary": [],
     "priority": 1,
-    "added_at": "2026-12-30T03:36:25",
+    "added_at": "2026-12-31T03:46:07",
     "origem": "buscas_por_produto"
   },
   {
@@ -565,6 +165,36 @@
     "origem": "buscas_por_produto"
   },
   {
+    "keyword": "Angststörung Symptome erkennen",
+    "product_id": "ds-mission-angstfrei",
+    "volume": 8100,
+    "difficulty": 30,
+    "intent": "informational",
+    "article_type": "guia",
+    "angle": "Angststörung erkennen: Symptome, Selbsttest und wann professionelle Hilfe sinnvoll ist, plus Selbsthilfeoptionen",
+    "category": "Angst & Panik",
+    "why": "Leser, die Symptome erkennen wollen, sind im Prozess der Hilfesuche und finden im Angst-Programm einen naheliegenden nächsten Schritt.",
+    "secondary": [],
+    "priority": 1,
+    "added_at": "2027-01-01T03:52:53",
+    "origem": "buscas_por_produto"
+  },
+  {
+    "keyword": "angststörung symptome",
+    "product_id": "ds-mission-angstfrei",
+    "volume": 8100,
+    "difficulty": 30,
+    "intent": "informational",
+    "article_type": "guia",
+    "angle": "Angststörung erkennen: Symptome und der Weg zur Besserung mit Mission Angstfrei",
+    "category": "Angst & Panik",
+    "why": "Betroffene recherchieren Symptome und suchen danach konkrete Hilfe zum Überwinden der Angst",
+    "secondary": [],
+    "priority": 1,
+    "added_at": "2026-12-31T03:46:07",
+    "origem": "buscas_por_produto"
+  },
+  {
     "keyword": "abnehmen ohne sport",
     "product_id": "ds-schlank-ohne-diaet",
     "volume": 8100,
@@ -610,6 +240,36 @@
     "origem": "buscas_por_produto"
   },
   {
+    "keyword": "Yoga für Anfänger",
+    "product_id": "ds-yoga-praevention",
+    "volume": 6600,
+    "difficulty": 30,
+    "intent": "commercial",
+    "article_type": "ratgeber",
+    "angle": "Yoga für Anfänger: Einstieg zu Hause, typische Fehler und wann ein Online-Präventionskurs sinnvoll ist",
+    "category": "Yoga & Entspannung",
+    "why": "Einsteiger suchen Struktur und Anleitung, was den Online-Präventionskurs als passende Lösung naheliegend macht.",
+    "secondary": [],
+    "priority": 1,
+    "added_at": "2027-01-01T03:52:53",
+    "origem": "buscas_por_produto"
+  },
+  {
+    "keyword": "moringa wirkung",
+    "product_id": "np-moringa-actives",
+    "volume": 6600,
+    "difficulty": 70,
+    "intent": "review",
+    "article_type": "review",
+    "angle": "Moringa Actives im Test: Was die Moringa-Kapseln wirklich bewirken",
+    "category": "Nahrungsergänzung",
+    "why": "Interessenten fragen nach der Wirkung von Moringa und landen bei konkreten Produkten",
+    "secondary": [],
+    "priority": 1,
+    "added_at": "2026-12-31T03:46:07",
+    "origem": "buscas_por_produto"
+  },
+  {
     "keyword": "yoga für anfänger",
     "product_id": "ds-yoga-praevention",
     "volume": 6600,
@@ -637,6 +297,36 @@
     "secondary": [],
     "priority": 1,
     "added_at": "2026-12-18T04:16:23",
+    "origem": "buscas_por_produto"
+  },
+  {
+    "keyword": "blutzucker senken natürlich",
+    "product_id": "np-sugar-control",
+    "volume": 5400,
+    "difficulty": 70,
+    "intent": "commercial",
+    "article_type": "guia",
+    "angle": "Blutzucker natürlich senken: Ernährung, Alltag und NuviaLab Sugar Control",
+    "category": "Blutzucker",
+    "why": "Leser mit erhöhtem Blutzucker suchen natürliche Wege und Unterstützung",
+    "secondary": [],
+    "priority": 1,
+    "added_at": "2026-12-31T03:46:07",
+    "origem": "buscas_por_produto"
+  },
+  {
+    "keyword": "cholesterin senken natürlich",
+    "product_id": "np-lipid-control",
+    "volume": 5400,
+    "difficulty": 70,
+    "intent": "commercial",
+    "article_type": "guia",
+    "angle": "Cholesterin natürlich senken: Maßnahmen und Lipid Control Plus im Überblick",
+    "category": "Herz & Blutfette",
+    "why": "Menschen mit hohem Cholesterin suchen natürliche Lösungen, die Lipid Control Plus adressiert",
+    "secondary": [],
+    "priority": 1,
+    "added_at": "2026-12-31T03:46:07",
     "origem": "buscas_por_produto"
   },
   {
@@ -832,6 +522,21 @@
     "tipo_marketing": "dor",
     "origem": "dor-prazer",
     "added_at": "2026-12-18T01:03:06"
+  },
+  {
+    "keyword": "pilates für anfänger",
+    "product_id": "ds-yoga-praevention",
+    "volume": 2900,
+    "difficulty": 50,
+    "intent": "commercial",
+    "article_type": "guia",
+    "angle": "Pilates für Anfänger zu Hause: Einstieg mit dem Online-Präventionskurs",
+    "category": "Yoga & Pilates",
+    "why": "Anfänger suchen einen strukturierten Einstieg, den der Online-Kurs liefert",
+    "secondary": [],
+    "priority": 1,
+    "added_at": "2026-12-31T03:46:07",
+    "origem": "buscas_por_produto"
   },
   {
     "keyword": "moringa kapseln",
@@ -1921,18 +1626,78 @@
     "added_at": "2026-12-14T13:45:48"
   },
   {
-    "keyword": "Gelenkschmerzen was hilft",
-    "product_id": "np-nuvialab-flex",
+    "keyword": "abnehmen ohne diät",
+    "product_id": "ds-schlank-ohne-diaet",
+    "volume": null,
+    "difficulty": null,
+    "intent": "commercial",
+    "article_type": "vergleich",
+    "angle": "Abnehmen ohne Diät: Wie ein strukturierter Abnehmkurs funktioniert und worauf man bei Angeboten achten sollte",
+    "category": "Abnehmen",
+    "why": "Wer ohne Diät abnehmen will, sucht aktiv nach Kursen und Alternativen, was direkt zum Abnehmkurs führt.",
+    "secondary": [],
+    "priority": 1,
+    "added_at": "2027-01-01T03:52:53",
+    "origem": "buscas_por_produto"
+  },
+  {
+    "keyword": "Rückenschmerzen Übungen",
+    "product_id": "ds-yoga-praevention",
+    "volume": null,
+    "difficulty": null,
+    "intent": "informational",
+    "article_type": "ratgeber",
+    "angle": "Rückenschmerzen Übungen: sanfte Bewegungsroutinen und wie ein Präventionskurs helfen kann",
+    "category": "Rücken & Beweglichkeit",
+    "why": "Leser mit Rückenproblemen suchen Übungsanleitungen und finden im Online-Kurs eine geführte Lösung.",
+    "secondary": [],
+    "priority": 1,
+    "added_at": "2027-01-01T03:52:53",
+    "origem": "buscas_por_produto"
+  },
+  {
+    "keyword": "Tinnitus Therapie",
+    "product_id": "ds-tinnitus-coach",
     "volume": null,
     "difficulty": null,
     "intent": "informational",
     "article_type": "guia",
-    "angle": "Gelenkschmerzen verstehen, Alltagstipps und Nahrungsergänzung zur Gelenkunterstützung",
-    "category": "Gelenke",
-    "why": "Betroffene suchen nach Hilfe bei Gelenkschmerzen; NuviaLab Flex passt zur Gelenkunterstützung",
+    "angle": "Tinnitus Therapie: Was Betroffene selbst tun können, welche Methoden helfen und wie ein Selbsthilfeprogramm einzuordnen ist",
+    "category": "Tinnitus",
+    "why": "Betroffene suchen nach Therapieoptionen und Selbsthilfe, was zum Tinnitus Coach als Begleitprogramm führt.",
     "secondary": [],
     "priority": 1,
-    "added_at": "2026-12-30T03:36:25",
+    "added_at": "2027-01-01T03:52:53",
+    "origem": "buscas_por_produto"
+  },
+  {
+    "keyword": "Tinnitus durch Stress Entspannungstechniken",
+    "product_id": "ds-tinnitus-coach",
+    "volume": null,
+    "difficulty": null,
+    "intent": "informational",
+    "article_type": "ratgeber",
+    "angle": "Tinnitus durch Stress: Zusammenhang verstehen und Entspannungstechniken, die im Alltag helfen",
+    "category": "Tinnitus",
+    "why": "Wer Stress als Auslöser vermutet, sucht Bewältigungsstrategien, die das Coaching-Programm konkret anbietet.",
+    "secondary": [],
+    "priority": 1,
+    "added_at": "2027-01-01T03:52:53",
+    "origem": "buscas_por_produto"
+  },
+  {
+    "keyword": "Blutzucker senken natürlich",
+    "product_id": "np-sugar-control",
+    "volume": null,
+    "difficulty": null,
+    "intent": "commercial",
+    "article_type": "vergleich",
+    "angle": "Blutzucker senken natürlich: Lebensstil, Ernährung und welche Nahrungsergänzungen Sinn machen",
+    "category": "Blutzucker",
+    "why": "Leser mit erhöhten Blutzuckerwerten suchen natürliche Optionen, die zu Sugar Control als Nahrungsergänzung führen.",
+    "secondary": [],
+    "priority": 1,
+    "added_at": "2027-01-01T03:52:53",
     "origem": "buscas_por_produto"
   },
   {
@@ -1940,29 +1705,209 @@
     "product_id": "np-lipid-control",
     "volume": null,
     "difficulty": null,
-    "intent": "comparison",
-    "article_type": "comparison",
-    "angle": "Cholesterin senken: Ernährung und Lebensstil im Vergleich zu Nahrungsergänzung",
-    "category": "Herz-Kreislauf",
-    "why": "Leser mit erhöhten Blutfetten suchen natürliche Wege; Lipid Control Plus wird als Ergänzung eingeordnet",
+    "intent": "commercial",
+    "article_type": "guia",
+    "angle": "Cholesterin natürlich senken: Ernährung, Bewegung und unterstützende Nahrungsergänzung im Überblick",
+    "category": "Herz & Blutfette",
+    "why": "Wer Cholesterin natürlich senken will, sucht nach Optionen, die zu Lipid Control Plus als Ergänzung führen.",
     "secondary": [],
     "priority": 1,
-    "added_at": "2026-12-30T03:36:25",
+    "added_at": "2027-01-01T03:52:53",
     "origem": "buscas_por_produto"
   },
   {
-    "keyword": "abnehmen ohne diät",
-    "product_id": "ds-schlank-ohne-diaet",
+    "keyword": "Moringa abnehmen",
+    "product_id": "np-moringa-actives",
+    "volume": null,
+    "difficulty": null,
+    "intent": "review",
+    "article_type": "review",
+    "angle": "Moringa Actives im Test: Was Moringa beim Abnehmen wirklich leisten kann und was nicht",
+    "category": "Abnehmen",
+    "why": "Leser, die Moringa zum Abnehmen suchen, wollen Erfahrungen und Einordnung, was direkt zum Produkt führt.",
+    "secondary": [],
+    "priority": 1,
+    "added_at": "2027-01-01T03:52:53",
+    "origem": "buscas_por_produto"
+  },
+  {
+    "keyword": "Prostatavergrößerung Behandlung",
+    "product_id": "dc-15025",
     "volume": null,
     "difficulty": null,
     "intent": "commercial",
-    "article_type": "guia comparativo",
-    "angle": "Abnehmen ohne Diät: Ernährungsumstellung ohne Verzicht und was ein strukturierter Kurs leistet",
-    "category": "Abnehmen",
-    "why": "Quem busca abnehmen ohne diät quer um método sem restrições; o Abnehmkurs Schlank ohne Diät responde diretamente a isso.",
+    "article_type": "guia",
+    "angle": "Prostatavergrößerung: Behandlungsoptionen von Beobachtung bis Medikamente und die Rolle pflanzlicher Präparate",
+    "category": "Prostata",
+    "why": "Betroffene suchen nach Behandlungswegen, was zu Prostatricum als pflanzlicher Option führt.",
     "secondary": [],
     "priority": 1,
-    "added_at": "2026-12-29T04:45:21",
+    "added_at": "2027-01-01T03:52:53",
+    "origem": "buscas_por_produto"
+  },
+  {
+    "keyword": "Gelenkschmerzen was hilft",
+    "product_id": "dc-32035",
+    "volume": null,
+    "difficulty": null,
+    "intent": "commercial",
+    "article_type": "ratgeber",
+    "angle": "Gelenkschmerzen was hilft: Bewegung, Wärme, Ernährung und unterstützende Präparate im Überblick",
+    "category": "Gelenke",
+    "why": "Leser mit Gelenkbeschwerden suchen konkrete Hilfe, was Osteomed als Gelenk-Präparat nahelegt.",
+    "secondary": [],
+    "priority": 1,
+    "added_at": "2027-01-01T03:52:53",
+    "origem": "buscas_por_produto"
+  },
+  {
+    "keyword": "Blasenentzündung Hausmittel",
+    "product_id": "np-uticarin",
+    "volume": null,
+    "difficulty": null,
+    "intent": "commercial",
+    "article_type": "ratgeber",
+    "angle": "Blasenentzündung Hausmittel: Was wirklich hilft, Vorbeugung und wann ein Arzt nötig ist",
+    "category": "Blase & Harnwege",
+    "why": "Wer Hausmittel sucht, ist offen für unterstützende Präparate zur Harnwegsgesundheit wie Uticarin.",
+    "secondary": [],
+    "priority": 1,
+    "added_at": "2027-01-01T03:52:53",
+    "origem": "buscas_por_produto"
+  },
+  {
+    "keyword": "Verstopfung was tun",
+    "product_id": "ds-magen-darm-edition",
+    "volume": null,
+    "difficulty": null,
+    "intent": "informational",
+    "article_type": "ratgeber",
+    "angle": "Verstopfung was tun: Sofortmaßnahmen, Ernährung und Darmaufbau im Alltag",
+    "category": "Darm & Verdauung",
+    "why": "Leser mit Verstopfung suchen Lösungen, was die Magen-Darm-Edition als Darmprogramm naheliegend macht.",
+    "secondary": [],
+    "priority": 1,
+    "added_at": "2027-01-01T03:52:53",
+    "origem": "buscas_por_produto"
+  },
+  {
+    "keyword": "Darmflora aufbauen",
+    "product_id": "wv-parazax-complex",
+    "volume": null,
+    "difficulty": null,
+    "intent": "commercial",
+    "article_type": "guia",
+    "angle": "Darmflora aufbauen: Ernährung, Probiotika und worauf man bei Darmkuren achten sollte",
+    "category": "Darm & Verdauung",
+    "why": "Wer die Darmflora aufbauen will, sucht Nahrungsergänzung, was Parazax Complex als Option nahelegt.",
+    "secondary": [],
+    "priority": 1,
+    "added_at": "2027-01-01T03:52:53",
+    "origem": "buscas_por_produto"
+  },
+  {
+    "keyword": "Abnehmen in den Wechseljahren",
+    "product_id": "np-nuvialab-meno",
+    "volume": null,
+    "difficulty": null,
+    "intent": "informational",
+    "article_type": "ratgeber",
+    "angle": "Abnehmen in den Wechseljahren: Warum der Stoffwechsel sich verändert und was bei Gewichtszunahme hilft",
+    "category": "Wechseljahre",
+    "why": "Frauen in den Wechseljahren mit Gewichtsproblemen suchen Erklärungen und Unterstützung, was NuviaLab Meno nahelegt.",
+    "secondary": [],
+    "priority": 1,
+    "added_at": "2027-01-01T03:52:53",
+    "origem": "buscas_por_produto"
+  },
+  {
+    "keyword": "Gelenkschmerzen Hausmittel",
+    "product_id": "ac-40582",
+    "volume": null,
+    "difficulty": null,
+    "intent": "commercial",
+    "article_type": "ratgeber",
+    "angle": "Gelenkschmerzen Hausmittel: Wärme, Bewegung und Ernährung sowie wann Cortitron als Ergänzung in Betracht kommt",
+    "category": "Gelenke",
+    "why": "Leser mit Gelenkschmerzen suchen Hausmittel und Mittel, die Cortitron als Option nahelegen.",
+    "secondary": [],
+    "priority": 1,
+    "added_at": "2027-01-01T03:52:53",
+    "origem": "buscas_por_produto"
+  },
+  {
+    "keyword": "Sehkraft verbessern",
+    "product_id": "ac-38931",
+    "volume": null,
+    "difficulty": null,
+    "intent": "commercial",
+    "article_type": "guia",
+    "angle": "Sehkraft verbessern: Augenübungen, Ernährung und welche Nahrungsergänzung bei Augenschwäche unterstützen kann",
+    "category": "Augengesundheit",
+    "why": "Wer Sehkraft verbessern will, sucht Nahrungsergänzung, was Upvision als Augenprodukt naheliegend macht.",
+    "secondary": [],
+    "priority": 1,
+    "added_at": "2027-01-01T03:52:53",
+    "origem": "buscas_por_produto"
+  },
+  {
+    "keyword": "prostatavergrößerung behandlung",
+    "product_id": "ds-ketosana",
+    "volume": null,
+    "difficulty": null,
+    "intent": "informational",
+    "article_type": "guia",
+    "angle": "Prostatavergrößerung",
+    "category": "Männergesundheit",
+    "why": "Sin relación real entre KetoSana y la búsqueda; no se usa",
+    "secondary": [],
+    "priority": 1,
+    "added_at": "2026-12-31T03:46:07",
+    "origem": "buscas_por_produto"
+  },
+  {
+    "keyword": "abnehmen über nacht",
+    "product_id": "np-night-mega-burner",
+    "volume": null,
+    "difficulty": null,
+    "intent": "informational",
+    "article_type": "review",
+    "angle": "Abnehmen über Nacht: Was der Night Mega Burner verspricht und was realistisch ist",
+    "category": "Abnehmen",
+    "why": "Leser suchen schnelle Lösungen zur Fettverbrennung im Schlaf",
+    "secondary": [],
+    "priority": 1,
+    "added_at": "2026-12-31T03:46:07",
+    "origem": "buscas_por_produto"
+  },
+  {
+    "keyword": "blasenentzündung vorbeugen",
+    "product_id": "np-uticarin",
+    "volume": null,
+    "difficulty": null,
+    "intent": "informational",
+    "article_type": "guia",
+    "angle": "Blasenentzündung vorbeugen: Tipps und Uticarin als Unterstützung",
+    "category": "Blase & Harnwege",
+    "why": "Betroffene wollen Rückfälle verhindern und suchen dafür Präparate",
+    "secondary": [],
+    "priority": 1,
+    "added_at": "2026-12-31T03:46:07",
+    "origem": "buscas_por_produto"
+  },
+  {
+    "keyword": "gelenkschmerzen was hilft",
+    "product_id": "np-nuvialab-flex",
+    "volume": null,
+    "difficulty": null,
+    "intent": "informational",
+    "article_type": "guia",
+    "angle": "Gelenkschmerzen: Was hilft wirklich und welche Unterstützung NuviaLab Flex bietet",
+    "category": "Gelenke",
+    "why": "Menschen mit Gelenkschmerzen suchen Hilfe und finden dort ein passendes Produkt",
+    "secondary": [],
+    "priority": 1,
+    "added_at": "2026-12-31T03:46:07",
     "origem": "buscas_por_produto"
   },
   {
@@ -2011,21 +1956,6 @@
     "origem": "buscas_por_produto"
   },
   {
-    "keyword": "Blasenentzündung Hausmittel",
-    "product_id": "ac-40584",
-    "volume": null,
-    "difficulty": null,
-    "intent": "commercial",
-    "article_type": "guia de solução",
-    "angle": "Blasenentzündung Hausmittel: was wirklich hilft, wann zum Arzt und welche Präparate unterstützen",
-    "category": "Blase",
-    "why": "Quem busca hausmittel para cistite procura alívio rápido; Cortitron é apresentado como opção de apoio.",
-    "secondary": [],
-    "priority": 1,
-    "added_at": "2026-12-29T04:45:21",
-    "origem": "buscas_por_produto"
-  },
-  {
     "keyword": "Gelenkschmerzen Tabletten",
     "product_id": "ac-39760",
     "volume": null,
@@ -2035,21 +1965,6 @@
     "angle": "Gelenkschmerzen Tabletten im Vergleich: rezeptfrei, pflanzlich und wann ein Arztbesuch nötig ist",
     "category": "Gelenke",
     "why": "Quem procura comprimidos para dor articular pode considerar Congelum como alternativa.",
-    "secondary": [],
-    "priority": 1,
-    "added_at": "2026-12-29T04:45:21",
-    "origem": "buscas_por_produto"
-  },
-  {
-    "keyword": "Sehkraft verbessern",
-    "product_id": "ac-38931",
-    "volume": null,
-    "difficulty": null,
-    "intent": "commercial",
-    "article_type": "guia de solução",
-    "angle": "Sehkraft verbessern: Augenübungen, Ernährung und Nahrungsergänzung für die Augengesundheit",
-    "category": "Augen",
-    "why": "Quem quer melhorar a visão busca soluções complementares; Upvision é uma opção de suplemento para os olhos.",
     "secondary": [],
     "priority": 1,
     "added_at": "2026-12-29T04:45:21",
@@ -2155,36 +2070,6 @@
     "angle": "Knieschmerzen natürlich lindern: Übungen, Alltagstipps und unterstützende Ergänzungen für die Gelenke",
     "category": "Gelenke & Bewegung",
     "why": "Menschen mit Knieschmerzen suchen Linderung; NuviaLab Flex unterstützt die Gelenkgesundheit ergänzend.",
-    "secondary": [],
-    "priority": 1,
-    "added_at": "2026-12-26T03:10:14",
-    "origem": "buscas_por_produto"
-  },
-  {
-    "keyword": "Verstopfung was tun",
-    "product_id": "ds-magen-darm-edition",
-    "volume": null,
-    "difficulty": null,
-    "intent": "informational",
-    "article_type": "guia",
-    "angle": "Verstopfung was tun: Sofortmaßnahmen, Ernährung und Darmpflege mit der Magen Darm Edition",
-    "category": "Darmgesundheit",
-    "why": "Betroffene von Verstopfung suchen praktische Lösungen; die Magen Darm Edition setzt bei der Verdauung an.",
-    "secondary": [],
-    "priority": 1,
-    "added_at": "2026-12-26T03:10:14",
-    "origem": "buscas_por_produto"
-  },
-  {
-    "keyword": "Darmflora aufbauen",
-    "product_id": "wv-parazax-complex",
-    "volume": null,
-    "difficulty": null,
-    "intent": "commercial",
-    "article_type": "guia",
-    "angle": "Darmflora aufbauen: Lebensmittel, Probiotika und Darmreinigung im Überblick mit Parazax Complex",
-    "category": "Darmgesundheit",
-    "why": "Leser, die ihre Darmflora aufbauen wollen, prüfen Nahrungsergänzung; Parazax Complex passt zur Verdauungsunterstützung.",
     "secondary": [],
     "priority": 1,
     "added_at": "2026-12-26T03:10:14",
@@ -2383,21 +2268,6 @@
     "secondary": [],
     "priority": 1,
     "added_at": "2026-12-18T14:12:37",
-    "origem": "buscas_por_produto"
-  },
-  {
-    "keyword": "Blutzucker senken natürlich",
-    "product_id": "np-sugar-control",
-    "volume": null,
-    "difficulty": null,
-    "intent": "commercial",
-    "article_type": "produkttest",
-    "angle": "Blutzucker natürlich senken: Was die Ernährung leistet und welche Nahrungsergänzung unterstützen kann",
-    "category": "Blutzucker",
-    "why": "Leser mit erhöhten Blutzuckerwerten suchen aktiv nach natürlichen Unterstützungen, die zum Präparat führen.",
-    "secondary": [],
-    "priority": 1,
-    "added_at": "2026-12-18T04:16:23",
     "origem": "buscas_por_produto"
   },
   {
@@ -3519,22 +3389,6 @@
     "added_at": "2026-12-18T01:23:45"
   },
   {
-    "keyword": "Tinnitus durch Stress Entspannungstechniken",
-    "secondary": [
-      "Tinnitus durch Stress",
-      "Ohrgeräusche durch Stress",
-      "Stress Tinnitus Zusammenhang"
-    ],
-    "intent": "informational",
-    "article_type": "guia how-to",
-    "angle": "Como o estresse agrava o zumbido e quais técnicas de relaxamento têm mais efeito prático",
-    "product_id": "ds-tinnitus-coach",
-    "category": "Tinnitus und Gehör",
-    "priority": 2,
-    "why": "Termo 'tinnitus durch stress' já aparece no autocomplete e na lista de queries já em fila; conecta o tema ao público de tinnitus",
-    "added_at": "2026-12-18T01:23:45"
-  },
-  {
     "keyword": "Mission Angstfrei 2.0 Test",
     "secondary": [
       "Mission Angstfrei kaufen",
@@ -4091,6 +3945,72 @@
     "product_id": "wv-osteonova"
   },
   {
+    "keyword": "vitamin d3 und k2 nebenwirkungen",
+    "secondary": [],
+    "intent": "informational",
+    "article_type": "guia",
+    "angle": "cobrir a busca melhor que os concorrentes",
+    "priority": 2,
+    "added_at": "2026-12-31T03:46:07",
+    "origem": "palavra sem artigo (concorrentes)",
+    "product_id": "wv-osteonova"
+  },
+  {
+    "keyword": "übungen zum abnehmen",
+    "secondary": [],
+    "intent": "informational",
+    "article_type": "guia",
+    "angle": "cobrir a busca melhor que os concorrentes",
+    "priority": 2,
+    "added_at": "2027-01-01T03:52:53",
+    "origem": "palavra sem artigo (concorrentes)",
+    "product_id": "ds-ketosana"
+  },
+  {
+    "keyword": "abnehmen gesunde ernährung",
+    "secondary": [],
+    "intent": "informational",
+    "article_type": "guia",
+    "angle": "cobrir a busca melhor que os concorrentes",
+    "priority": 2,
+    "added_at": "2027-01-01T03:52:53",
+    "origem": "palavra sem artigo (concorrentes)",
+    "product_id": "ds-ketosana"
+  },
+  {
+    "keyword": "fasten abnehmen",
+    "secondary": [],
+    "intent": "informational",
+    "article_type": "guia",
+    "angle": "cobrir a busca melhor que os concorrentes",
+    "priority": 2,
+    "added_at": "2027-01-01T03:52:53",
+    "origem": "palavra sem artigo (concorrentes)",
+    "product_id": "ds-ketosana"
+  },
+  {
+    "keyword": "übungen abnehmen",
+    "secondary": [],
+    "intent": "informational",
+    "article_type": "guia",
+    "angle": "cobrir a busca melhor que os concorrentes",
+    "priority": 2,
+    "added_at": "2027-01-01T03:52:53",
+    "origem": "palavra sem artigo (concorrentes)",
+    "product_id": "ds-ketosana"
+  },
+  {
+    "keyword": "fasten zum abnehmen",
+    "secondary": [],
+    "intent": "informational",
+    "article_type": "guia",
+    "angle": "cobrir a busca melhor que os concorrentes",
+    "priority": 2,
+    "added_at": "2027-01-01T03:52:53",
+    "origem": "palavra sem artigo (concorrentes)",
+    "product_id": "ds-ketosana"
+  },
+  {
     "keyword": "Rückenschmerzen Übungen für zu Hause",
     "secondary": [
       "Rückenübungen Anfänger",
@@ -4620,38 +4540,6 @@
     "priority": 5,
     "why": "Termo com busca ativa ('tinnitus durch stress') e ponte natural para o produto de tinnitus",
     "added_at": "2026-12-17T16:13:08"
-  },
-  {
-    "keyword": "Tinnitus durch Stress Entspannungstechniken",
-    "secondary": [
-      "Tinnitus Stress Zusammenhang",
-      "Tinnitus Stress lindern",
-      "Tinnitus Ursachen Stress"
-    ],
-    "intent": "informational",
-    "article_type": "Guia",
-    "angle": "Wie Stress den Tinnitus verstärkt und welche Entspannungstechniken nachweislich helfen",
-    "product_id": "ds-tinnitus-coach",
-    "category": "Tinnitus und Hörgesundheit",
-    "priority": 5,
-    "why": "Já existe 'tinnitus stress' na fila; aqui o ângulo é técnicas práticas (não repetir o tema) e leva ao Tinnitus Coach",
-    "added_at": "2026-12-17T21:54:04"
-  },
-  {
-    "keyword": "Tinnitus durch Stress Entspannungstechniken",
-    "secondary": [
-      "Tinnitus Stress was tun",
-      "Ohrgeräusche durch Stress",
-      "Entspannung bei Tinnitus"
-    ],
-    "intent": "informational",
-    "article_type": "guia",
-    "angle": "O ciclo estresse-tinnitus e quais técnicas de relaxamento têm mais respaldo para reduzir a percepção do zumbido",
-    "product_id": "ds-yoga-praevention",
-    "category": "Tinnitus und Gehör",
-    "priority": 5,
-    "why": "Já há o post 'Tinnitus stress' na fila; este ângulo aprofunda com técnicas práticas e cruza com o público de yoga/entspannung",
-    "added_at": "2026-12-18T04:17:44"
   },
   {
     "keyword": "blutzuckermessgerät test",
@@ -5712,22 +5600,6 @@
     "priority": 28,
     "why": "Termo de Rücken com volume alto, lacuna relevante e tema compatível com o Yoga-Präventionskurs.",
     "added_at": "2026-12-18T00:04:08"
-  },
-  {
-    "keyword": "Panikattacken Symptome und Soforthilfe",
-    "secondary": [
-      "Panikattacke was tun akut",
-      "Panikattacken Hilfe sofort",
-      "Panikattacke Symptome"
-    ],
-    "intent": "informational",
-    "article_type": "how-to",
-    "angle": "Passo a passo para lidar com uma crise no momento e sinais que exigem atendimento de emergência",
-    "product_id": "ds-mission-angstfrei",
-    "category": "Psychische Gesundheit und Angst",
-    "priority": 28,
-    "why": "'panikattacken' tem 33.100 de volume e dificuldade 30; tema de urgência com porta de entrada para o produto",
-    "added_at": "2026-12-18T04:17:44"
   },
   {
     "keyword": "Pilates Übungen für den Rücken",
@@ -7711,6 +7583,26 @@
     "added_at": "2026-12-16T01:52:14"
   },
   {
+    "keyword": "atemübungen bei copd",
+    "secondary": [
+      "copd atemübungen",
+      "atemübungen für copd",
+      "einfache atemübungen bei copd"
+    ],
+    "intent": "informational",
+    "article_type": "guia completo",
+    "angle": "Guia passo a passo das principais técnicas de respiração para COPD (lábios franzidos, respiração diafragmática), com aviso de que não substituem o acompanhamento médico.",
+    "why": "Volume alto (1300/mês), dificuldade 50 e CPC de US$ 2,53; tema de saúde pede abordagem informativa e honesta.",
+    "priority": 1,
+    "category": "Lunge & Atemtraining",
+    "product_id": null,
+    "volume": 1300,
+    "difficulty": 50,
+    "cpc": 2.53,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-31T03:46:26"
+  },
+  {
     "keyword": "muskelzucken ursachen",
     "secondary": [
       "faszikulation ursachen",
@@ -8610,6 +8502,26 @@
     "cpc": 2.55,
     "origem": "demanda",
     "added_at": "2026-12-16T01:52:14"
+  },
+  {
+    "keyword": "analekzem was tun",
+    "secondary": [
+      "analekzem behandlung",
+      "analekzem ursachen",
+      "juckreiz am after was hilft"
+    ],
+    "intent": "informational",
+    "article_type": "guia completo",
+    "angle": "Guia completo sobre o que fazer em caso de eczema anal: causas, medidas de higiene e quando procurar um médico.",
+    "why": "Dificuldade 50, volume 390/mês e CPC de US$ 3,85; tema central da categoria com boa intenção informativa.",
+    "priority": 1,
+    "category": "Hämorrhoiden & Analbeschwerden",
+    "product_id": null,
+    "volume": 390,
+    "difficulty": 50,
+    "cpc": 3.85,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-31T03:46:17"
   },
   {
     "keyword": "richtige sitzposition am schreibtisch",
@@ -9553,6 +9465,25 @@
     "added_at": "2026-12-14T00:48:49"
   },
   {
+    "keyword": "atemübungen für die lunge",
+    "secondary": [
+      "lunge stärken übungen",
+      "lungengesundheit stärken"
+    ],
+    "intent": "informational",
+    "article_type": "lista de exercícios para lungengesundheit",
+    "angle": "Exercícios simples de respiração para o dia a dia de quem quer cuidar da saúde pulmonar, com ressalvas sobre o que o treino realmente faz.",
+    "why": "Volume de 210/mês e CPC de US$ 2,42 com dificuldade 50; cobre o tema geral da categoria.",
+    "priority": 4,
+    "category": "Lunge & Atemtraining",
+    "product_id": null,
+    "volume": 210,
+    "difficulty": 50,
+    "cpc": 2.42,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-31T03:46:26"
+  },
+  {
     "keyword": "fructoseintoleranz was darf man nicht essen",
     "secondary": [
       "fructose meiden welche lebensmittel",
@@ -9972,6 +9903,26 @@
     "cpc": 1.98,
     "origem": "nicho-novo",
     "added_at": "2026-12-14T00:49:24"
+  },
+  {
+    "keyword": "hämorrhoiden salbe ohne rezept",
+    "secondary": [
+      "hämorrhoiden creme apotheke",
+      "welche salbe hilft bei hämorrhoiden",
+      "hämorrhoiden salbe wirkstoffe"
+    ],
+    "intent": "comparison",
+    "article_type": "comparativo",
+    "angle": "Comparativo das principais pomadas sem receita para hemorroidas, explicando os tipos de princípio ativo e seus limites, sem prometer cura.",
+    "why": "Volume 140/mês e CPC de US$ 3,52; intenção comercial forte, mas com dificuldade alta (70), por isso fica como segunda prioridade.",
+    "priority": 2,
+    "category": "Hämorrhoiden & Analbeschwerden",
+    "product_id": null,
+    "volume": 140,
+    "difficulty": 70,
+    "cpc": 3.52,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-31T03:46:17"
   },
   {
     "keyword": "zirkulin leber vital nebenwirkungen",
@@ -10950,6 +10901,25 @@
     "added_at": "2026-12-12T03:48:34"
   },
   {
+    "keyword": "lungenvolumen erhöhen durch atemübungen",
+    "secondary": [
+      "lungenvolumen erhöhen",
+      "lungenkapazität verbessern"
+    ],
+    "intent": "informational",
+    "article_type": "explicação com evidências",
+    "angle": "O que a ciência diz sobre exercícios respiratórios e capacidade pulmonar, separando o que é comprovado do que é exagero comercial.",
+    "why": "Volume de 880/mês para o termo principal; mesmo com dificuldade 70, o ângulo honesto diferencia o conteúdo.",
+    "priority": 6,
+    "category": "Lunge & Atemtraining",
+    "product_id": null,
+    "volume": 70,
+    "difficulty": 70,
+    "cpc": 2.59,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-31T03:46:26"
+  },
+  {
     "keyword": "unruhige beine nachts was tun",
     "secondary": [
       "nervöse beine was tun",
@@ -10988,6 +10958,24 @@
     "added_at": "2026-12-16T04:57:46"
   },
   {
+    "keyword": "atemgymnastik bei copd",
+    "secondary": [
+      "atemtherapie übungen bei copd"
+    ],
+    "intent": "informational",
+    "article_type": "guia de fisioterapia respiratória",
+    "angle": "Panorama de técnicas de atemgymnastik aplicadas à COPD e quando procurar um fisioterapeuta especializado.",
+    "why": "CPC de US$ 3,00, o mais alto do grupo; dificuldade 70 exige conteúdo aprofundado e bem referenciado.",
+    "priority": 7,
+    "category": "Lunge & Atemtraining",
+    "product_id": null,
+    "volume": 70,
+    "difficulty": 70,
+    "cpc": 3.0,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-31T03:46:26"
+  },
+  {
     "keyword": "autogenes training lernen",
     "secondary": [
       "autogenes training anleitung",
@@ -11023,6 +11011,24 @@
     "cpc": null,
     "origem": "nicho-novo",
     "added_at": "2026-12-30T03:36:43"
+  },
+  {
+    "keyword": "atemtherapie übungen copd pdf",
+    "secondary": [
+      "atemtherapie übungen copd"
+    ],
+    "intent": "informational",
+    "article_type": "lista com material para download",
+    "angle": "Organizar um roteiro de exercícios de fisioterapia respiratória em formato imprimível, orientando a conversar com o pneumologista antes de iniciar.",
+    "why": "Dificuldade baixa (30), CPC alto de US$ 3,01 e concorrência baixa; boa oportunidade de ranqueamento rápido.",
+    "priority": 2,
+    "category": "Lunge & Atemtraining",
+    "product_id": null,
+    "volume": 50,
+    "difficulty": 30,
+    "cpc": 3.01,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-31T03:46:26"
   },
   {
     "keyword": "antioxidantien lebensmittel tabelle",
@@ -11601,6 +11607,24 @@
     "added_at": "2026-12-25T03:22:19"
   },
   {
+    "keyword": "atemübungen bei copd youtube",
+    "secondary": [
+      "atemübungen bei copd video anleitung"
+    ],
+    "intent": "comparison",
+    "article_type": "comparativo de canais e vídeos",
+    "angle": "Critérios para avaliar vídeos de exercícios respiratórios (autoria de profissionais, clareza, segurança) e como usá-los junto com a orientação médica.",
+    "why": "Dificuldade 30, concorrência baixa e CPC de US$ 2,52; ângulo comparativo diferente dos guias.",
+    "priority": 3,
+    "category": "Lunge & Atemtraining",
+    "product_id": null,
+    "volume": 30,
+    "difficulty": 30,
+    "cpc": 2.52,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-31T03:46:26"
+  },
+  {
     "keyword": "periphere nervenschädigung behandlung",
     "secondary": [
       "periphere neuropathie behandlung",
@@ -11771,6 +11795,26 @@
     "cpc": 4.46,
     "origem": "nicho-novo",
     "added_at": "2026-12-20T15:55:56"
+  },
+  {
+    "keyword": "hämorrhoiden zäpfchen ohne rezept",
+    "secondary": [
+      "hämorrhoiden zäpfchen wirkung",
+      "zäpfchen gegen juckreiz after",
+      "zäpfchen anwendung"
+    ],
+    "intent": "comparison",
+    "article_type": "comparativo",
+    "angle": "Comparação entre supositórios de venda livre para hemorroidas, com foco em modo de uso, tempo de aplicação e precauções.",
+    "why": "Volume 30/mês e CPC de US$ 3,77; ângulo de formato (zäpfchen) distinto das pomadas, cobrindo outra forma de aplicação.",
+    "priority": 7,
+    "category": "Hämorrhoiden & Analbeschwerden",
+    "product_id": null,
+    "volume": 30,
+    "difficulty": 70,
+    "cpc": 3.77,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-31T03:46:17"
   },
   {
     "keyword": "blut laborwerte verstehen",
@@ -14202,6 +14246,126 @@
     "origem": "palavra sem artigo (concorrentes)"
   },
   {
+    "keyword": "ernährung ohne kohlenhydrate",
+    "secondary": [],
+    "intent": "informational",
+    "article_type": "guia",
+    "angle": "cobrir a busca melhor que os concorrentes",
+    "priority": 2,
+    "added_at": "2026-12-31T03:46:07",
+    "origem": "palavra sem artigo (concorrentes)"
+  },
+  {
+    "keyword": "d3 mangel",
+    "secondary": [],
+    "intent": "informational",
+    "article_type": "guia",
+    "angle": "cobrir a busca melhor que os concorrentes",
+    "priority": 2,
+    "added_at": "2026-12-31T03:46:07",
+    "origem": "palavra sem artigo (concorrentes)"
+  },
+  {
+    "keyword": "vitamin d k2 magnesium",
+    "secondary": [],
+    "intent": "informational",
+    "article_type": "guia",
+    "angle": "cobrir a busca melhor que os concorrentes",
+    "priority": 2,
+    "added_at": "2026-12-31T03:46:07",
+    "origem": "palavra sem artigo (concorrentes)"
+  },
+  {
+    "keyword": "vitamin d wirkung",
+    "secondary": [],
+    "intent": "informational",
+    "article_type": "guia",
+    "angle": "cobrir a busca melhor que os concorrentes",
+    "priority": 2,
+    "added_at": "2026-12-31T03:46:07",
+    "origem": "palavra sem artigo (concorrentes)"
+  },
+  {
+    "keyword": "d3 mangel symptome",
+    "secondary": [],
+    "intent": "informational",
+    "article_type": "guia",
+    "angle": "cobrir a busca melhor que os concorrentes",
+    "priority": 2,
+    "added_at": "2026-12-31T03:46:07",
+    "origem": "palavra sem artigo (concorrentes)"
+  },
+  {
+    "keyword": "vitamin d mangel folgen",
+    "secondary": [],
+    "intent": "informational",
+    "article_type": "guia",
+    "angle": "cobrir a busca melhor que os concorrentes",
+    "priority": 2,
+    "added_at": "2026-12-31T03:46:07",
+    "origem": "palavra sem artigo (concorrentes)"
+  },
+  {
+    "keyword": "folgen vitamin d mangel",
+    "secondary": [],
+    "intent": "informational",
+    "article_type": "guia",
+    "angle": "cobrir a busca melhor que os concorrentes",
+    "priority": 2,
+    "added_at": "2026-12-31T03:46:07",
+    "origem": "palavra sem artigo (concorrentes)"
+  },
+  {
+    "keyword": "folgen von vitamin d mangel",
+    "secondary": [],
+    "intent": "informational",
+    "article_type": "guia",
+    "angle": "cobrir a busca melhor que os concorrentes",
+    "priority": 2,
+    "added_at": "2027-01-01T03:52:53",
+    "origem": "palavra sem artigo (concorrentes)"
+  },
+  {
+    "keyword": "wirkung vitamin d",
+    "secondary": [],
+    "intent": "informational",
+    "article_type": "guia",
+    "angle": "cobrir a busca melhor que os concorrentes",
+    "priority": 2,
+    "added_at": "2027-01-01T03:52:53",
+    "origem": "palavra sem artigo (concorrentes)"
+  },
+  {
+    "keyword": "formula diät",
+    "secondary": [],
+    "intent": "informational",
+    "article_type": "guia",
+    "angle": "cobrir a busca melhor que os concorrentes",
+    "priority": 2,
+    "added_at": "2027-01-01T03:52:53",
+    "origem": "palavra sem artigo (concorrentes)"
+  },
+  {
+    "keyword": "hämorrhoiden was ist das",
+    "secondary": [
+      "hämorrhoiden symptome",
+      "hämorrhoiden grade",
+      "hämorrhoiden entstehung"
+    ],
+    "intent": "informational",
+    "article_type": "guia 'was ist'",
+    "angle": "Explicação didática do que são hemorroidas, seus graus e sintomas comuns, com orientação para avaliação médica.",
+    "why": "Pauta de baixa complexidade que atende a busca inicial do leitor e reforça a autoridade da categoria.",
+    "priority": 3,
+    "category": "Hämorrhoiden & Analbeschwerden",
+    "product_id": null,
+    "volume": null,
+    "difficulty": null,
+    "cpc": null,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-31T03:46:17"
+  },
+  {
     "keyword": "blutdruckmessgerät kaufen worauf achten",
     "secondary": [
       "blutdruckmessgerät kaufen tipps",
@@ -14453,6 +14617,26 @@
     "priority": 3,
     "why": "Lacuna clara do cluster de tinnitus; 'tinnitus kaufen' e 'tinnitus gerät kaufen' aparecem no autocomplete com forte intenção de compra",
     "added_at": "2026-12-18T04:17:44"
+  },
+  {
+    "keyword": "hämorrhoiden tipps alltag",
+    "secondary": [
+      "hämorrhoiden vorbeugen",
+      "hämorrhoiden ernährung ballaststoffe",
+      "hämorrhoiden sitzen vermeiden"
+    ],
+    "intent": "informational",
+    "article_type": "lista de dicas",
+    "angle": "Lista prática de hábitos do dia a dia (fibras, hidratação, postura ao sentar) que ajudam na prevenção, com ressalvas claras.",
+    "why": "Formato de lista com alta chance de compartilhamento e tema de baixa dificuldade que sustenta tráfego orgânico.",
+    "priority": 4,
+    "category": "Hämorrhoiden & Analbeschwerden",
+    "product_id": null,
+    "volume": null,
+    "difficulty": null,
+    "cpc": null,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-31T03:46:17"
   },
   {
     "keyword": "pulsoximeter was ist normal und wie misst man richtig",
@@ -14743,6 +14927,45 @@
     "added_at": "2026-12-18T04:17:44"
   },
   {
+    "keyword": "atemtrainer kosten",
+    "secondary": [
+      "atemtrainer beantragen krankenkasse",
+      "atemtrainer kaufen"
+    ],
+    "intent": "commercial",
+    "article_type": "guia de custos e reembolso",
+    "angle": "Explicar faixas de preço dos aparelhos de treino respiratório e as situações em que o seguro pode cobrir, sem prometer aprovação.",
+    "why": "Pauta de custo e solicitação, formato útil e de CPC potencialmente alto; tema financeiro pede tom informativo.",
+    "priority": 5,
+    "category": "Lunge & Atemtraining",
+    "product_id": null,
+    "volume": null,
+    "difficulty": null,
+    "cpc": null,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-31T03:46:26"
+  },
+  {
+    "keyword": "juckreiz after ursachen",
+    "secondary": [
+      "juckreiz enddarm",
+      "analjuckreiz nachts",
+      "pilzinfektion after"
+    ],
+    "intent": "informational",
+    "article_type": "guia completo",
+    "angle": "Panorama das causas mais comuns de coceira na região anal e quais sinais indicam necessidade de consulta médica.",
+    "why": "Tema relacionado ao juckreiz pedido pelo blog, com intenção informativa e espaço para conteúdo honesto e não promissor.",
+    "priority": 5,
+    "category": "Hämorrhoiden & Analbeschwerden",
+    "product_id": null,
+    "volume": null,
+    "difficulty": null,
+    "cpc": null,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-31T03:46:17"
+  },
+  {
     "keyword": "Nahrungsergänzung Gedächtnis Ginkgo Wirkung",
     "secondary": [
       "Ginkgo Gedächtnis Studienlage",
@@ -14955,6 +15178,26 @@
     "priority": 5,
     "why": "Intenção comercial forte (termos 'kaufen' e 'Test' aparecem no autocomplete) e lacuna clara no cluster.",
     "added_at": "2026-12-18T00:04:08"
+  },
+  {
+    "keyword": "hämorrhoiden operation kosten",
+    "secondary": [
+      "hämorrhoiden op krankenkasse",
+      "hämorrhoiden behandlung kosten",
+      "hämorrhoiden ligaturen"
+    ],
+    "intent": "commercial",
+    "article_type": "guia 'kosten'",
+    "angle": "Explicação de quais tratamentos cirúrgicos existem para hemorroidas, o que a seguradora costuma cobrir e o que perguntar ao médico antes.",
+    "why": "Tema de dinheiro e seguro com CPC tipicamente alto; abordagem informativa e cuidadosa atende o critério de tema sensível.",
+    "priority": 6,
+    "category": "Hämorrhoiden & Analbeschwerden",
+    "product_id": null,
+    "volume": null,
+    "difficulty": null,
+    "cpc": null,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-31T03:46:17"
   },
   {
     "keyword": "Erkältung Kosten Behandlung Apotheke",
@@ -15523,6 +15766,45 @@
     "added_at": "2026-12-06T01:47:23"
   },
   {
+    "keyword": "atemtrainer test",
+    "secondary": [
+      "atemtrainer vergleich",
+      "inspiratory muscle trainer test"
+    ],
+    "intent": "review",
+    "article_type": "comparativo de produtos",
+    "angle": "Comparar tipos de atemtrainer (resistência inspiratória e expiratória) com critérios de escolha e limitações de uso doméstico.",
+    "why": "Termo de produto ligado à categoria, com potencial de afiliado; a pauta foi escolhida dentro do tema, sem repetir variações de palavras já listadas.",
+    "priority": 8,
+    "category": "Lunge & Atemtraining",
+    "product_id": null,
+    "volume": null,
+    "difficulty": null,
+    "cpc": null,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-31T03:46:26"
+  },
+  {
+    "keyword": "wann zum arzt bei analbeschwerden",
+    "secondary": [
+      "blut beim stuhlgang was tun",
+      "analbeschwerden warnsignale",
+      "proktologe aufsuchen"
+    ],
+    "intent": "informational",
+    "article_type": "guia 'beantragen' e orientação médica",
+    "angle": "Checklist de sinais de alerta que justificam consulta ao proctologista e como se preparar para a primeira visita.",
+    "why": "Conteúdo de segurança e utilidade real para o leitor, com tom honesto e informativo, fechando a categoria com um guia de decisão.",
+    "priority": 8,
+    "category": "Hämorrhoiden & Analbeschwerden",
+    "product_id": null,
+    "volume": null,
+    "difficulty": null,
+    "cpc": null,
+    "origem": "nicho-novo",
+    "added_at": "2026-12-31T03:46:17"
+  },
+  {
     "keyword": "tageslichtlampe kosten",
     "secondary": [
       "tageslichtlampe preis",
@@ -15905,21 +16187,6 @@
     "priority": 9,
     "why": "Gap de unruhe e suplementos; 'magnesium bei stress wirkung' aparece no cluster e alimenta o funil",
     "added_at": "2026-12-17T21:54:04"
-  },
-  {
-    "keyword": "Angststörung Symptome erkennen",
-    "secondary": [
-      "Angststörung Test",
-      "Generalisierte Angststörung Symptome"
-    ],
-    "intent": "informational",
-    "article_type": "Guia",
-    "angle": "Sintomas da angststörung e diferenças em relação a ansiedade passageira, com orientação sobre quando procurar ajuda",
-    "product_id": null,
-    "category": "Psychische Gesundheit",
-    "priority": 9,
-    "why": "Angststörung tem volume de 22.200 e baixa dificuldade; topo de funil que alimenta o cluster de saúde mental.",
-    "added_at": "2026-12-18T00:04:08"
   },
   {
     "keyword": "Sägepalme Wirkung bei Prostatavergrößerung",
@@ -16638,86 +16905,5 @@
     "difficulty": null,
     "origem": "404_substituir",
     "added_at": "2026-12-19T11:14:38"
-  },
-  {
-    "keyword": "ernährung ohne kohlenhydrate",
-    "secondary": [],
-    "intent": "informational",
-    "article_type": "guia",
-    "angle": "cobrir a busca melhor que os concorrentes",
-    "priority": 2,
-    "added_at": "2026-12-31T03:46:07",
-    "origem": "palavra sem artigo (concorrentes)"
-  },
-  {
-    "keyword": "d3 mangel",
-    "secondary": [],
-    "intent": "informational",
-    "article_type": "guia",
-    "angle": "cobrir a busca melhor que os concorrentes",
-    "priority": 2,
-    "added_at": "2026-12-31T03:46:07",
-    "origem": "palavra sem artigo (concorrentes)"
-  },
-  {
-    "keyword": "vitamin d k2 magnesium",
-    "secondary": [],
-    "intent": "informational",
-    "article_type": "guia",
-    "angle": "cobrir a busca melhor que os concorrentes",
-    "priority": 2,
-    "added_at": "2026-12-31T03:46:07",
-    "origem": "palavra sem artigo (concorrentes)"
-  },
-  {
-    "keyword": "vitamin d wirkung",
-    "secondary": [],
-    "intent": "informational",
-    "article_type": "guia",
-    "angle": "cobrir a busca melhor que os concorrentes",
-    "priority": 2,
-    "added_at": "2026-12-31T03:46:07",
-    "origem": "palavra sem artigo (concorrentes)"
-  },
-  {
-    "keyword": "d3 mangel symptome",
-    "secondary": [],
-    "intent": "informational",
-    "article_type": "guia",
-    "angle": "cobrir a busca melhor que os concorrentes",
-    "priority": 2,
-    "added_at": "2026-12-31T03:46:07",
-    "origem": "palavra sem artigo (concorrentes)"
-  },
-  {
-    "keyword": "vitamin d3 und k2 nebenwirkungen",
-    "secondary": [],
-    "intent": "informational",
-    "article_type": "guia",
-    "angle": "cobrir a busca melhor que os concorrentes",
-    "priority": 2,
-    "added_at": "2026-12-31T03:46:07",
-    "origem": "palavra sem artigo (concorrentes)",
-    "product_id": "wv-osteonova"
-  },
-  {
-    "keyword": "vitamin d mangel folgen",
-    "secondary": [],
-    "intent": "informational",
-    "article_type": "guia",
-    "angle": "cobrir a busca melhor que os concorrentes",
-    "priority": 2,
-    "added_at": "2026-12-31T03:46:07",
-    "origem": "palavra sem artigo (concorrentes)"
-  },
-  {
-    "keyword": "folgen vitamin d mangel",
-    "secondary": [],
-    "intent": "informational",
-    "article_type": "guia",
-    "angle": "cobrir a busca melhor que os concorrentes",
-    "priority": 2,
-    "added_at": "2026-12-31T03:46:07",
-    "origem": "palavra sem artigo (concorrentes)"
   }
 ]

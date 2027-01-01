@@ -1,5 +1,35 @@
 [
   {
+    "keyword": "gut",
+    "product_id": "mw-pawbiotix",
+    "volume": 110000,
+    "difficulty": 30,
+    "intent": "informational",
+    "article_type": "guia",
+    "angle": "Como a saúde intestinal do cão afeta digestão, energia e imunidade, e quando um probiótico como o PawBiotix pode ajudar",
+    "category": "Dog Health",
+    "why": "Quem busca 'gut' para cães está preocupado com a saúde intestinal e pode considerar um probiótico para cães como o PawBiotix.",
+    "secondary": [],
+    "priority": 1,
+    "added_at": "2027-01-01T04:53:30",
+    "origem": "buscas_por_produto"
+  },
+  {
+    "keyword": "training",
+    "product_id": "cb-brain-training-for-dogs",
+    "volume": 110000,
+    "difficulty": 30,
+    "intent": "commercial",
+    "article_type": "review",
+    "angle": "Treinamento mental para cães: como o programa Brain Training for Dogs ensina a família a treinar a mente do cachorro passo a passo",
+    "category": "Dog Training",
+    "why": "Quem busca 'training' quer um método de treino confiável, e o Brain Training for Dogs oferece um programa estruturado para isso.",
+    "secondary": [],
+    "priority": 1,
+    "added_at": "2027-01-01T04:53:30",
+    "origem": "buscas_por_produto"
+  },
+  {
     "keyword": "diet",
     "product_id": "mw-ultrak9-pro",
     "volume": 74000,
@@ -28,6 +58,27 @@
     "priority": 1,
     "added_at": "2026-12-18T04:24:56",
     "origem": "buscas_por_produto"
+  },
+  {
+    "keyword": "why do dogs eat poop",
+    "secondary": [
+      "why do dogs eat feces",
+      "why would a dog eat poop",
+      "why do dogs eat their own poop",
+      "why do dogs eat dog poop"
+    ],
+    "intent": "informational",
+    "article_type": "guia completo",
+    "angle": "Guia completo sobre as causas mais comuns (tédio, fome, aprendizado, estresse) e o que fazer em casa, com atenção a quando procurar o veterinário.",
+    "why": "Maior volume do grupo (27.100/mês) com CPC de US$0,86. KD 30 fica um pouco acima do limite de 25, mas a competição é baixa. Tema de saúde: o texto deve ser informativo, sem promessas de cura.",
+    "priority": 1,
+    "category": "Dog Eating Problems & Food Guarding",
+    "product_id": "cb-brain-training-for-dogs",
+    "volume": 27100,
+    "difficulty": 30,
+    "cpc": 0.86,
+    "origem": "nicho-novo",
+    "added_at": "2027-01-01T04:55:08"
   },
   {
     "keyword": "gout diet",
@@ -340,6 +391,27 @@
     "added_at": "2026-12-16T15:10:08"
   },
   {
+    "keyword": "why do dogs eat cat poop",
+    "secondary": [
+      "why do dogs eat cat feces",
+      "why does my dog eat cat poop",
+      "why do dogs eat cat turds",
+      "why do dogs eat cat poop out of litter box"
+    ],
+    "intent": "informational",
+    "article_type": "guia com dicas praticas",
+    "angle": "Por que cães comem cocô de gato e como proteger a caixa de areia (posição, tampa, limpeza frequente) sem depender de punição.",
+    "why": "6.600 buscas/mês com CPC de US$0,88 e KD 30. Problema muito específico de casas com gato e cão, o que facilita um texto prático com soluções concretas de manejo.",
+    "priority": 2,
+    "category": "Dog Eating Problems & Food Guarding",
+    "product_id": "cb-brain-training-for-dogs",
+    "volume": 6600,
+    "difficulty": 30,
+    "cpc": 0.88,
+    "origem": "nicho-novo",
+    "added_at": "2027-01-01T04:55:08"
+  },
+  {
     "keyword": "names for white dogs",
     "secondary": [
       "cute names for white dogs",
@@ -396,6 +468,26 @@
     "assunto": "gravidez alimentacao",
     "origem": "funil",
     "added_at": "2026-12-16T17:13:11"
+  },
+  {
+    "keyword": "why do dogs eat dirt soil",
+    "secondary": [
+      "why do dogs eat dirt",
+      "why do dogs eat soil and grass",
+      "pica in dogs"
+    ],
+    "intent": "informational",
+    "article_type": "guia completo",
+    "angle": "Explica o comportamento de comer terra (pica) e diferencia o hábito ocasional de sinais de deficiência nutricional ou problema digestivo, com orientação sobre quando ir ao veterinário.",
+    "why": "5.400 buscas/mês e CPC de US$1,14. KD 30 é aceitável com competição baixa. Tema de saúde: o texto precisa ser cauteloso e não sugerir diagnóstico ou suplemento.",
+    "priority": 3,
+    "category": "Dog Eating Problems & Food Guarding",
+    "product_id": "cb-brain-training-for-dogs",
+    "volume": 5400,
+    "difficulty": 30,
+    "cpc": 1.14,
+    "origem": "nicho-novo",
+    "added_at": "2027-01-01T04:55:08"
   },
   {
     "keyword": "are hydrangeas poisonous to dogs",
@@ -751,6 +843,26 @@
     "cpc": 8.15,
     "origem": "nicho-novo",
     "added_at": "2026-12-31T04:10:02"
+  },
+  {
+    "keyword": "why do dogs eat other dogs poop",
+    "secondary": [
+      "why do dogs eat poop from other dogs",
+      "why do dogs eat another dog's poop",
+      "why do dogs eat other dogs feces"
+    ],
+    "intent": "informational",
+    "article_type": "guia com dicas praticas",
+    "angle": "Como lidar com cães que comem cocô de outros cães em parques e passeios: recall, guia curta, momento do passeio e orientação sobre vermes intestinais para conversar com o veterinário.",
+    "why": "1.900 buscas/mês com CPC de US$0,91 e KD 30. Público muito ligado a passeios e parques de cães, com intenção prática e boa chance de conteúdo útil e honesto.",
+    "priority": 5,
+    "category": "Dog Eating Problems & Food Guarding",
+    "product_id": "cb-brain-training-for-dogs",
+    "volume": 1900,
+    "difficulty": 30,
+    "cpc": 0.91,
+    "origem": "nicho-novo",
+    "added_at": "2027-01-01T04:55:08"
   },
   {
     "keyword": "how much is dog training",
@@ -1224,6 +1336,26 @@
     "added_at": "2026-12-14T00:52:26"
   },
   {
+    "keyword": "why do dogs eat rabbit poop",
+    "secondary": [
+      "why do dogs eat rabbit droppings",
+      "why do dogs eat deer poop",
+      "why do dogs eat deer droppings"
+    ],
+    "intent": "informational",
+    "article_type": "lista",
+    "angle": "Lista de cocôs de animais silvestres que cães costumam comer no quintal ou na trilha (coelho, veado) e como reduzir o acesso no dia a dia.",
+    "why": "720 buscas/mês com CPC de US$1,94, um dos mais altos do grupo. KD 30 com competição baixa. Formato de lista combina com a intenção de quem procura uma solução rápida para o quintal.",
+    "priority": 4,
+    "category": "Dog Eating Problems & Food Guarding",
+    "product_id": "cb-brain-training-for-dogs",
+    "volume": 720,
+    "difficulty": 30,
+    "cpc": 1.94,
+    "origem": "nicho-novo",
+    "added_at": "2027-01-01T04:55:08"
+  },
+  {
     "keyword": "cute names for small dogs",
     "secondary": [
       "cute puppy names",
@@ -1298,6 +1430,26 @@
     "assunto": "cuidados",
     "origem": "funil",
     "added_at": "2026-12-16T17:13:11"
+  },
+  {
+    "keyword": "how does clicker training work",
+    "secondary": [
+      "clicker training explained",
+      "how clicker training works for dogs",
+      "clicker conditioning"
+    ],
+    "intent": "informational",
+    "article_type": "guia completo",
+    "angle": "Explicar a base do condicionamento com marcador: som associado a recompensa, timing do clique e por que o cão aprende a relação. Sem promessas de resultados, com exemplos práticos.",
+    "why": "Volume de 590/mês com dificuldade 30 e CPC de US$ 1,68. Palavra de entrada ideal para a categoria, com boa chance de ranquear e levar leitores para os demais artigos.",
+    "priority": 1,
+    "category": "Dog Training Tools & Clicker Training",
+    "product_id": "cb-brain-training-for-dogs",
+    "volume": 590,
+    "difficulty": 30,
+    "cpc": 1.68,
+    "origem": "nicho-novo",
+    "added_at": "2027-01-01T04:54:44"
   },
   {
     "keyword": "how to clean dogs ears without solution",
@@ -1534,6 +1686,26 @@
     "added_at": "2026-12-30T04:07:53"
   },
   {
+    "keyword": "why do dogs eat grass and mud",
+    "secondary": [
+      "why do dogs eat grass and dirt",
+      "why do dogs eat soil and grass",
+      "do dogs eat grass when sick"
+    ],
+    "intent": "comparison",
+    "article_type": "comparativo",
+    "angle": "Compara comer grama e comer lama ou terra: o que as pesquisas e veterinários sugerem sobre cada um, quando é comportamento normal e quais sinais exigem avaliação.",
+    "why": "320 buscas/mês com CPC de US$2,93, bem alto. KD 30. Formato comparativo atende quem está em dúvida entre dois hábitos parecidos e ajuda a separar o normal do preocupante.",
+    "priority": 7,
+    "category": "Dog Eating Problems & Food Guarding",
+    "product_id": "cb-brain-training-for-dogs",
+    "volume": 320,
+    "difficulty": 30,
+    "cpc": 2.93,
+    "origem": "nicho-novo",
+    "added_at": "2027-01-01T04:55:08"
+  },
+  {
     "keyword": "best apartment dogs medium sized",
     "secondary": [
       "best medium sized dogs for an apartment",
@@ -1572,6 +1744,26 @@
     "cpc": 13.44,
     "origem": "nicho-novo",
     "added_at": "2026-12-14T00:52:26"
+  },
+  {
+    "keyword": "why do dogs eat human poop",
+    "secondary": [
+      "why do dogs eat human feces",
+      "dog eating human stool risks",
+      "dog ate human poop what to do"
+    ],
+    "intent": "informational",
+    "article_type": "guia de saude",
+    "angle": "Explica por que cães podem ingerir fezes humanas (acesso em banheiro, fraldas, odor) e o que observar, incluindo riscos de parasitas e medicamentos presentes nas fezes, com orientação ao veterinário.",
+    "why": "320 buscas/mês com CPC de US$1,01 e KD 30. Tema de saúde sensível: o texto deve tratar riscos com honestidade, sem alarmismo e sem sugerir tratamento caseiro.",
+    "priority": 8,
+    "category": "Dog Eating Problems & Food Guarding",
+    "product_id": "cb-brain-training-for-dogs",
+    "volume": 320,
+    "difficulty": 30,
+    "cpc": 1.01,
+    "origem": "nicho-novo",
+    "added_at": "2027-01-01T04:55:08"
   },
   {
     "keyword": "best gut health supplement for dogs",
@@ -1669,6 +1861,26 @@
     "cpc": 23.17,
     "origem": "nicho-novo",
     "added_at": "2026-12-19T16:28:12"
+  },
+  {
+    "keyword": "why do dogs eat cat litter",
+    "secondary": [
+      "why do dogs eat cat litter box",
+      "why is my dog eating cat litter",
+      "cat litter eating dog risks"
+    ],
+    "intent": "informational",
+    "article_type": "guia de segurança",
+    "angle": "Por que cães comem areia de gato e quais riscos existem, especialmente com areia aglomerante e blocos de sílica, com orientação para procurar o veterinário caso haja ingestão grande.",
+    "why": "260 buscas/mês, mas CPC de US$2,65, o mais alto da lista. KD 30. Tema de segurança: o texto deve ser honesto sobre riscos e não prometer que um produto resolve o problema.",
+    "priority": 6,
+    "category": "Dog Eating Problems & Food Guarding",
+    "product_id": "cb-brain-training-for-dogs",
+    "volume": 260,
+    "difficulty": 30,
+    "cpc": 2.65,
+    "origem": "nicho-novo",
+    "added_at": "2027-01-01T04:55:08"
   },
   {
     "keyword": "why is my dog aggressive toward other dogs",
@@ -1824,6 +2036,46 @@
     "cpc": 104.72,
     "origem": "nicho-novo",
     "added_at": "2026-12-14T00:51:21"
+  },
+  {
+    "keyword": "soft training treats for puppies",
+    "secondary": [
+      "soft puppy treats for training",
+      "soft dog training treats",
+      "soft puppy treats for training"
+    ],
+    "intent": "comparison",
+    "article_type": "comparativo e lista",
+    "angle": "Comparar petiscos macios com opções secas e liofilizadas para treino: textura, facilidade de quebrar em pedaços pequenos, custo por sessão e cuidado com calorias. Explicar o critério de escolha sem indicar marcas com promessas.",
+    "why": "210 buscas/mês com dificuldade 50 e CPC de US$ 14,79, um dos mais altos da lista. Bom para artigos de comparação com potencial de afiliados e anúncios.",
+    "priority": 5,
+    "category": "Dog Training Tools & Clicker Training",
+    "product_id": "cb-brain-training-for-dogs",
+    "volume": 210,
+    "difficulty": 50,
+    "cpc": 14.79,
+    "origem": "nicho-novo",
+    "added_at": "2027-01-01T04:54:44"
+  },
+  {
+    "keyword": "pupford freeze dried dog training treats",
+    "secondary": [
+      "pupford freeze dried treats",
+      "pupford training treats review",
+      "freeze dried training treats for dogs"
+    ],
+    "intent": "review",
+    "article_type": "review de produto",
+    "angle": "Análise honesta de petiscos liofilizados de marca específica: ingredientes listados no rótulo, tamanho das peças, custo por unidade e para quais cães pode ou não ser adequado. Deixar claro que a avaliação é baseada no produto e na experiência de uso.",
+    "why": "210 buscas/mês com dificuldade 50 e intenção de compra direta. Reviews de marca têm bom potencial de conversão, e o tema de petiscos de treino complementa a categoria.",
+    "priority": 7,
+    "category": "Dog Training Tools & Clicker Training",
+    "product_id": "cb-brain-training-for-dogs",
+    "volume": 210,
+    "difficulty": 50,
+    "cpc": null,
+    "origem": "nicho-novo",
+    "added_at": "2027-01-01T04:54:44"
   },
   {
     "keyword": "what are the best training treats for dogs",
@@ -4102,6 +4354,26 @@
     "added_at": "2026-12-30T04:07:43"
   },
   {
+    "keyword": "high value dog treats",
+    "secondary": [
+      "high value treat",
+      "high value dog treats for training",
+      "what are high value treats for dogs"
+    ],
+    "intent": "informational",
+    "article_type": "guia completo",
+    "angle": "Explicar o que torna um petisco de alto valor para um cão específico (cheiro, textura, raridade), como testar preferências em casa e como usar esses petiscos em distrações crescentes sem dar calorias em excesso.",
+    "why": "1900 buscas/mês com CPC de US$ 7,12. Volume grande e tema de base para toda a categoria, embora a dificuldade 70 exija conteúdo bem aprofundado para competir.",
+    "priority": 8,
+    "category": "Dog Training Tools & Clicker Training",
+    "product_id": null,
+    "volume": 1900,
+    "difficulty": 70,
+    "cpc": 7.12,
+    "origem": "nicho-novo",
+    "added_at": "2027-01-01T04:54:44"
+  },
+  {
     "keyword": "service dog vs emotional support dog",
     "secondary": [
       "emotional support vs service dog",
@@ -4457,6 +4729,26 @@
     "cpc": 4.62,
     "origem": "nicho-novo",
     "added_at": "2026-12-14T00:52:44"
+  },
+  {
+    "keyword": "how to use a clicker to train a dog",
+    "secondary": [
+      "how to clicker train a dog",
+      "how do you use a clicker to train a dog",
+      "how do you clicker train a dog"
+    ],
+    "intent": "informational",
+    "article_type": "tutorial passo a passo",
+    "angle": "Sequência prática de sessões curtas: carregar o clicker, marcar o comportamento certo, adicionar sinal verbal e reduzir os cliques com o tempo. Inclui sinais de que o cão ainda não entendeu e quando pedir ajuda a um treinador.",
+    "why": "880 buscas/mês e dificuldade 50 com CPC de US$ 3,72. Volume alto para um tutorial com muita intenção de aprendizado e boas oportunidades de anúncios.",
+    "priority": 2,
+    "category": "Dog Training Tools & Clicker Training",
+    "product_id": null,
+    "volume": 880,
+    "difficulty": 50,
+    "cpc": 3.72,
+    "origem": "nicho-novo",
+    "added_at": "2027-01-01T04:54:44"
   },
   {
     "keyword": "how does invisible fence work",
@@ -5171,6 +5463,26 @@
     "added_at": "2026-12-26T04:47:07"
   },
   {
+    "keyword": "how to use a dog clicker",
+    "secondary": [
+      "dog clicker how to use",
+      "how to use a training clicker",
+      "how do you use a dog clicker"
+    ],
+    "intent": "informational",
+    "article_type": "guia de ferramenta",
+    "angle": "Foco no próprio objeto: como segurar, como evitar barulho excessivo em ambientes com outros animais, como limpar e quando trocar por um modelo com outro tom. Ajuda quem acabou de comprar e não sabe começar.",
+    "why": "320 buscas/mês com dificuldade 50. Tema de produto que liga diretamente à categoria de ferramentas, com intenção clara de uso prático.",
+    "priority": 3,
+    "category": "Dog Training Tools & Clicker Training",
+    "product_id": null,
+    "volume": 320,
+    "difficulty": 50,
+    "cpc": 1.14,
+    "origem": "nicho-novo",
+    "added_at": "2027-01-01T04:54:44"
+  },
+  {
     "keyword": "how to get a dog to stop chasing a cat",
     "secondary": [
       "how to stop dog from chasing cat",
@@ -5693,6 +6005,26 @@
     "cpc": 8.16,
     "origem": "nicho-novo",
     "added_at": "2026-12-16T06:32:55"
+  },
+  {
+    "keyword": "how to train a puppy with a clicker",
+    "secondary": [
+      "puppy clicker training",
+      "clicker training a puppy",
+      "how to clicker train a puppy"
+    ],
+    "intent": "informational",
+    "article_type": "guia para filhotes",
+    "angle": "Ajustar o clicker para filhotes: sessões de 2 a 5 minutos, atenção que dura pouco, comandos simples e a importância de sair de ambientes com muita distração. Sem prometer resultados rápidos.",
+    "why": "140 buscas/mês, dificuldade 50 e CPC de US$ 5,68. Público de filhotes tem alto valor comercial (acessórios, treinamento, seguro pet) e pouca concorrência específica sobre o clicker.",
+    "priority": 4,
+    "category": "Dog Training Tools & Clicker Training",
+    "product_id": null,
+    "volume": 140,
+    "difficulty": 50,
+    "cpc": 5.68,
+    "origem": "nicho-novo",
+    "added_at": "2027-01-01T04:54:44"
   },
   {
     "keyword": "gps dog tracker for iphone",
@@ -6767,6 +7099,26 @@
     "cpc": 2.26,
     "origem": "nicho-novo",
     "added_at": "2026-12-13T05:34:39"
+  },
+  {
+    "keyword": "homemade high value dog treats",
+    "secondary": [
+      "homemade dog training treats",
+      "diy high value treats for dogs",
+      "easy homemade treats for training"
+    ],
+    "intent": "informational",
+    "article_type": "receita e guia prático",
+    "angle": "Receitas simples de petiscos caseiros para treino com porções pequenas, cuidados com ingredientes comuns que não devem ser usados e armazenamento. Orientar a contar calorias do treino para não exagerar.",
+    "why": "30 buscas/mês com dificuldade 50, mas é um nicho de baixa concorrência que combina com o tema de ferramentas e sessões. Artigo útil para quem quer economizar sem perder qualidade.",
+    "priority": 6,
+    "category": "Dog Training Tools & Clicker Training",
+    "product_id": null,
+    "volume": 30,
+    "difficulty": 50,
+    "cpc": null,
+    "origem": "nicho-novo",
+    "added_at": "2027-01-01T04:54:44"
   },
   {
     "keyword": "how to train a dog to stay home alone",
