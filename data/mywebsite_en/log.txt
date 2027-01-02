@@ -2309,3 +2309,29 @@ requests.exceptions.ConnectionError: HTTPSConnectionPool(host='mywebsiteofficial
 [2027-01-01T04:35:34] Imagens falharam (artigo segue sem): HTTPSConnectionPool(host='mywebsiteofficial.com', port=443): Max retries exceeded with url: /wp-json/wp/v2/media (Caused by NameResolutionError("HTTPSConnection(host='mywebsiteofficial.com', port=443): Failed to resolve 'mywebsiteofficial.com' ([Errno -3] Temporary failure in name resolution)"))
 [2027-01-01T04:35:34] Capa de reserva falhou: HTTPSConnectionPool(host='mywebsiteofficial.com', port=443): Max retries exceeded with url: /wp-json/wp/v2/media (Caused by NameResolutionError("HTTPSConnection(host='mywebsiteofficial.com', port=443): Failed to resolve 'mywebsiteofficial.com' ([Errno -3] Temporary failure in name resolution)"))
 [2027-01-01T04:36:00] Layout 'ranking' (fisico) aplicado no artigo
+[2027-01-02T04:05:17] expandir Protein, Collagen & Nutrition Shakes: categoria no WP HTTPSConnectionPool(host='mywebsiteofficial.com', port=443): Max retries exceeded with url: /wp-json/wp/v2/categories?search=Protein%2C+Collagen+%26+Nutrition+Shakes&per_page=100 (Caused by NameResolutionError("HTTPSConnection(host='mywebsiteofficial.com', port=443): Failed to resolve 'mywebsiteofficial.com' ([Errno -3] Temporary failure in name resolution)"))
+[2027-01-02T04:05:17] nicho novo 'Protein, Collagen & Nutrition Shakes': 8 pautas na fila
+[2027-01-02T04:05:35] expandir Adaptogens & Medicinal Mushrooms: categoria no WP HTTPSConnectionPool(host='mywebsiteofficial.com', port=443): Max retries exceeded with url: /wp-json/wp/v2/categories?search=Adaptogens+%26+Medicinal+Mushrooms&per_page=100 (Caused by NameResolutionError("HTTPSConnection(host='mywebsiteofficial.com', port=443): Failed to resolve 'mywebsiteofficial.com' ([Errno -3] Temporary failure in name resolution)"))
+[2027-01-02T04:05:35] nicho novo 'Adaptogens & Medicinal Mushrooms': 8 pautas na fila
+[2027-01-02T04:06:18] == Artigo: 'best posture corrector'
+[2027-01-02T04:06:18] Produto: 14 Day Rapid
+[2027-01-02T04:06:20] NeuronWriter: briefing pronto (concorrentes ~1870 palavras)
+[2027-01-02T04:08:06] Rascunho escrito: 2476 palavras
+[2027-01-02T04:08:06] Rodada 0: nota=69.0 | palavras=2476 | promessas proibidas=0
+[2027-01-02T04:08:06] Termos do NeuronWriter faltando: 51 -> improve posture, poor posture, posture correction, shoulder back, upright go, types of posture correctors, aware of your posture, hunch, orthopedic, board-certified, shoulder braces, help improve posture, using a posture corrector, back brace, fit geno posture corrector
+[2027-01-02T04:08:31] Revisado: Adicionadas 6 seções novas com parágrafos úteis (explicação, exemplo, dados de contexto) cobrindo termos que faltavam: postura ideal/ruim, alinhamento espinhal, dor no pescoço e nas costas, exercícios
+[2027-01-02T04:08:31] Rodada 1: nota=87.0 | palavras=3113 | promessas proibidas=0
+[2027-01-02T04:08:33] Imagens falharam (artigo segue sem): HTTPSConnectionPool(host='mywebsiteofficial.com', port=443): Max retries exceeded with url: /wp-json/wp/v2/media (Caused by NameResolutionError("HTTPSConnection(host='mywebsiteofficial.com', port=443): Failed to resolve 'mywebsiteofficial.com' ([Errno -3] Temporary failure in name resolution)"))
+[2027-01-02T04:08:33] Capa de reserva falhou: HTTPSConnectionPool(host='mywebsiteofficial.com', port=443): Max retries exceeded with url: /wp-json/wp/v2/media (Caused by NameResolutionError("HTTPSConnection(host='mywebsiteofficial.com', port=443): Failed to resolve 'mywebsiteofficial.com' ([Errno -3] Temporary failure in name resolution)"))
+[2027-01-02T04:09:00] Layout 'ranking' (fisico) aplicado no artigo
+[2027-01-02T04:09:00] == Artigo: 'best posture corrector'
+[2027-01-02T04:09:00] Produto: 14 Day Rapid
+[2027-01-02T04:09:02] NeuronWriter: briefing pronto (concorrentes ~1870 palavras)
+[2027-01-02T04:10:11] Rascunho escrito: 2329 palavras
+[2027-01-02T04:10:12] Rodada 0: nota=68.0 | palavras=2329 | promessas proibidas=0
+[2027-01-02T04:10:12] Termos do NeuronWriter faltando: 51 -> improve posture, poor posture, posture correction, shoulder back, upright go, wear a posture corrector, aware of your posture, hunch, orthopedic, board-certified, help improve posture, using a posture corrector, back brace, posture trainer, fit geno posture corrector
+[2027-01-02T04:10:47] Revisado: Adicionadas nove seções novas cobrindo termos que faltavam (posture, spinal alignment, orthopedic, board-certified, doctor of physical therapy, knee/shoulder/neck pain, marcas citadas sem afirmações n
+[2027-01-02T04:10:47] Rodada 1: nota=89.0 | palavras=3385 | promessas proibidas=0
+[2027-01-02T04:10:50] Imagens falharam (artigo segue sem): HTTPSConnectionPool(host='mywebsiteofficial.com', port=443): Max retries exceeded with url: /wp-json/wp/v2/media (Caused by NameResolutionError("HTTPSConnection(host='mywebsiteofficial.com', port=443): Failed to resolve 'mywebsiteofficial.com' ([Errno -3] Temporary failure in name resolution)"))
+[2027-01-02T04:10:50] Capa de reserva falhou: HTTPSConnectionPool(host='mywebsiteofficial.com', port=443): Max retries exceeded with url: /wp-json/wp/v2/media (Caused by NameResolutionError("HTTPSConnection(host='mywebsiteofficial.com', port=443): Failed to resolve 'mywebsiteofficial.com' ([Errno -3] Temporary failure in name resolution)"))
+[2027-01-02T04:11:27] Layout 'ranking' (fisico) aplicado no artigo

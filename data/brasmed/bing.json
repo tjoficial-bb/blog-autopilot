@@ -1,5 +1,5 @@
 {
-  "atualizado": "2027-01-01T03:51:51",
+  "atualizado": "2027-01-02T03:33:20",
   "site": "https://brasmed.de/",
   "serie": [
     {
@@ -346,11 +346,16 @@
       "data": "2026-12-30",
       "cliques": 0,
       "impressoes": 2
+    },
+    {
+      "data": "2026-12-31",
+      "cliques": 1,
+      "impressoes": 2
     }
   ],
   "totais": {
-    "cliques": 0,
-    "impressoes": 8,
+    "cliques": 1,
+    "impressoes": 10,
     "periodo": "ultimos 28 dias com dados"
   },
   "palavras": [
@@ -394,6 +399,62 @@
       "cliques": 0,
       "impressoes": 1,
       "posicao": 5.0,
+      "ctr": 0.0
+    },
+    {
+      "keyword": "beeinflussen glucosamin chondroitin einen endokrinologischen bluttest",
+      "cliques": 1,
+      "impressoes": 1,
+      "posicao": 6.0,
+      "ctr": 100.0
+    },
+    {
+      "keyword": "d-mannose blasenentzündung rückfall symptome nach einer woche arzt",
+      "cliques": 0,
+      "impressoes": 1,
+      "posicao": 6.0,
+      "ctr": 0.0
+    },
+    {
+      "keyword": "triglyceride selektiv senken",
+      "cliques": 0,
+      "impressoes": 1,
+      "posicao": 9.0,
+      "ctr": 0.0
+    },
+    {
+      "keyword": "glucosamin chondroitin endokrinologischer bluttest",
+      "cliques": 0,
+      "impressoes": 1,
+      "posicao": 2.0,
+      "ctr": 0.0
+    },
+    {
+      "keyword": "büro-gleitsichtbrille vs gleitsichtbrille computer nahkomfort unterschied",
+      "cliques": 0,
+      "impressoes": 1,
+      "posicao": 5.0,
+      "ctr": 0.0
+    },
+    {
+      "keyword": "langzeitzuckerwert normwerte",
+      "cliques": 0,
+      "impressoes": 1,
+      "posicao": 7.0,
+      "ctr": 0.0
+    },
+    {
+      "keyword": "verlustangst überwinden",
+      "cliques": 0,
+      "impressoes": 1,
+      "posicao": 1.0,
+      "ctr": 0.0
+    },
+    {
+      "keyword": "triglyceride senken ernährung bewegung alkohol",
+      "cliques": 0,
+      "impressoes": 1,
+      "posicao": 3.0,
       "ctr": 0.0
     }
   ],
@@ -439,6 +500,62 @@
       "cliques": 0,
       "impressoes": 1,
       "posicao": 5
+    },
+    {
+      "data": "2027-01-01",
+      "keyword": "beeinflussen glucosamin chondroitin einen endokrinologischen bluttest",
+      "cliques": 1,
+      "impressoes": 1,
+      "posicao": 6
+    },
+    {
+      "data": "2027-01-01",
+      "keyword": "d-mannose blasenentzündung rückfall symptome nach einer woche arzt",
+      "cliques": 0,
+      "impressoes": 1,
+      "posicao": 6
+    },
+    {
+      "data": "2027-01-01",
+      "keyword": "triglyceride selektiv senken",
+      "cliques": 0,
+      "impressoes": 1,
+      "posicao": 9
+    },
+    {
+      "data": "2027-01-01",
+      "keyword": "glucosamin chondroitin endokrinologischer bluttest",
+      "cliques": 0,
+      "impressoes": 1,
+      "posicao": 2
+    },
+    {
+      "data": "2027-01-01",
+      "keyword": "büro-gleitsichtbrille vs gleitsichtbrille computer nahkomfort unterschied",
+      "cliques": 0,
+      "impressoes": 1,
+      "posicao": 5
+    },
+    {
+      "data": "2027-01-01",
+      "keyword": "langzeitzuckerwert normwerte",
+      "cliques": 0,
+      "impressoes": 1,
+      "posicao": 7
+    },
+    {
+      "data": "2027-01-01",
+      "keyword": "verlustangst überwinden",
+      "cliques": 0,
+      "impressoes": 1,
+      "posicao": 1
+    },
+    {
+      "data": "2027-01-01",
+      "keyword": "triglyceride senken ernährung bewegung alkohol",
+      "cliques": 0,
+      "impressoes": 1,
+      "posicao": 3
     }
   ],
   "paginas_dia": [
@@ -486,16 +603,16 @@
     }
   ],
   "rastreamento": {
-    "data": "2026-12-31",
-    "paginas_no_indice": 50,
-    "rastreadas": 30,
-    "erros": 4,
+    "data": "2027-01-01",
+    "paginas_no_indice": 54,
+    "rastreadas": 15,
+    "erros": 15,
     "bloqueadas_robots": 0,
     "links_recebidos": 2
   },
   "cota_envio": {
     "__type": "UrlSubmissionQuota:#Microsoft.Bing.Webmaster.Api",
     "DailyQuota": 100,
-    "MonthlyQuota": 3100
+    "MonthlyQuota": 3000
   }
 }

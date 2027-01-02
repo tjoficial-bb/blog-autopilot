@@ -1,5 +1,5 @@
 {
-  "atualizado": "2027-01-01T04:06:29",
+  "atualizado": "2027-01-02T03:48:14",
   "site": "https://brasmed.fr/",
   "serie": [
     {
@@ -421,6 +421,11 @@
       "data": "2026-12-30",
       "cliques": 0,
       "impressoes": 0
+    },
+    {
+      "data": "2026-12-31",
+      "cliques": 0,
+      "impressoes": 0
     }
   ],
   "totais": {
@@ -437,17 +442,17 @@
       "ctr": 0.0
     },
     {
-      "keyword": "tinnitus vs acouphènes",
-      "cliques": 0,
-      "impressoes": 1,
-      "posicao": 7.0,
-      "ctr": 0.0
-    },
-    {
       "keyword": "tinnitus en fr",
       "cliques": 0,
       "impressoes": 1,
       "posicao": 9.0,
+      "ctr": 0.0
+    },
+    {
+      "keyword": "tinnitus vs acouphènes",
+      "cliques": 0,
+      "impressoes": 1,
+      "posicao": 7.0,
       "ctr": 0.0
     },
     {
@@ -468,17 +473,17 @@
     },
     {
       "data": "2026-12-18",
-      "keyword": "tinnitus vs acouphènes",
-      "cliques": 0,
-      "impressoes": 1,
-      "posicao": 7
-    },
-    {
-      "data": "2026-12-18",
       "keyword": "tinnitus en fr",
       "cliques": 0,
       "impressoes": 1,
       "posicao": 9
+    },
+    {
+      "data": "2026-12-18",
+      "keyword": "tinnitus vs acouphènes",
+      "cliques": 0,
+      "impressoes": 1,
+      "posicao": 7
     },
     {
       "data": "2026-12-18",
@@ -519,16 +524,16 @@
     }
   ],
   "rastreamento": {
-    "data": "2026-12-31",
+    "data": "2027-01-01",
     "paginas_no_indice": 8,
-    "rastreadas": 16,
-    "erros": 2,
+    "rastreadas": 1,
+    "erros": 1,
     "bloqueadas_robots": 0,
     "links_recebidos": 13
   },
   "cota_envio": {
     "__type": "UrlSubmissionQuota:#Microsoft.Bing.Webmaster.Api",
     "DailyQuota": 100,
-    "MonthlyQuota": 3100
+    "MonthlyQuota": 3000
   }
 }
